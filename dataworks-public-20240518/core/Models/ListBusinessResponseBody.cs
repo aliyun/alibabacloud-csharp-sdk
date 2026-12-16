@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListBusinessResponseBody : TeaModel {
         /// <summary>
-        /// <para>Details of workflows.</para>
+        /// <para>The details of the workflows.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListBusinessResponseBodyData Data { get; set; }
         public class ListBusinessResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Information about the workflow list.</para>
+            /// <para>The information about the workflows.</para>
             /// </summary>
             [NameInMap("Business")]
             [Validation(Required=false)]
             public List<ListBusinessResponseBodyDataBusiness> Business { get; set; }
             public class ListBusinessResponseBodyDataBusiness : TeaModel {
                 /// <summary>
-                /// <para>The workflow ID.</para>
+                /// <para>The ID of the workflow.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3000001</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manually Triggered Workflow).</para>
+                /// <para>The functional module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (manual workflow).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NORMAL</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of records on the current page.</para>
+            /// <para>The number of entries on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that meet the query conditions.</para>
+            /// <para>The total number of entries that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>13</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Used for troubleshooting when an error occurs.</para>
+        /// <para>The request ID, which is used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-EFG****</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

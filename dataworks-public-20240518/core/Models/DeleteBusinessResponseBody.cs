@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID. Used to troubleshoot issues when an error occurs.</para>
+        /// <para>The request ID. You can use the ID to troubleshoot issues when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-EFG****</para>
@@ -50,11 +50,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: success.</para>
+        /// <item><description><para>true: The call was successful.</para>
         /// </description></item>
-        /// <item><description><para>false: failure.</para>
+        /// <item><description><para>false: The call failed.</para>
         /// </description></item>
         /// </list>
         /// 

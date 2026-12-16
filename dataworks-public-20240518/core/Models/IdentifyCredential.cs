@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public IdentifyCredentialDataSource DataSource { get; set; }
         public class IdentifyCredentialDataSource : TeaModel {
             /// <summary>
-            /// <para>The data source instance ID.</para>
+            /// <para>The ID of the data source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>710007423244</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The data source instance name.</para>
+            /// <para>The name of the data source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rm-2zez82ho69yex7s7g</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The data source password.</para>
+            /// <para>The password of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ExamplePass***2026</para>
@@ -49,12 +49,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The data source user type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Admin: administrator.</description></item>
-            /// <item><description>RegularUser: regular user.</description></item>
+            /// <item><description>Admin</description></item>
+            /// <item><description>RegularUser</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>admin</para>
+            /// <para>RegularUser</para>
             /// </summary>
             [NameInMap("Role")]
             [Validation(Required=false)]
@@ -69,14 +69,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>hologres</para>
+            /// <para>starrocks</para>
             /// </summary>
             [NameInMap("Type")]
             [Validation(Required=false)]
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The data source username.</para>
+            /// <para>The username of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tom</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The workspace ID. This parameter is optional.</para>
+        /// <para>The ID of the workspace. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -98,10 +98,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The user ID. For a role, add the ROLE_ prefix.</para>
+        /// <para>The DataWorks user ID (baseId) of the target user. This parameter is required when you create an identity credential. To configure a credential for a workspace member, call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers">ListProjectMembers</a> operation and obtain the ID of the target member from PagingInfo.ProjectMembers[].UserId. If UserType is set to Role, prefix the role ID with ROLE_.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ROLE_300888674340307309</para>
+        /// <para>1234567890123456</para>
         /// </summary>
         [NameInMap("UserId")]
         [Validation(Required=false)]
@@ -112,11 +112,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <list type="bullet">
         /// <item><description>PrimaryAccount: Alibaba Cloud account.</description></item>
         /// <item><description>SubAccount: RAM user.</description></item>
-        /// <item><description>Role: role.</description></item>
+        /// <item><description>Role: Role.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>primaryAccount</para>
+        /// <para>SubAccount</para>
         /// </summary>
         [NameInMap("UserType")]
         [Validation(Required=false)]

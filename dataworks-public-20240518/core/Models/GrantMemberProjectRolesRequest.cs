@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GrantMemberProjectRolesRequest : TeaModel {
         /// <summary>
-        /// <para>The DataWorks workspace ID. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace page to query the ID.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,8 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The codes of the roles in the workspace. You can call the <a href="https://help.aliyun.com/document_detail/2853930.html">ListProjectRoles</a> operation to query the codes of all roles in the workspace.</para>
-        /// <para>You must configure this parameter to specify the roles that you want to assign to members in the workspace.</para>
+        /// <para>The codes of the new workspace roles to be granted. You can specify 1 to 10 role codes. You can obtain the codes from the <c>PagingInfo.ProjectRoles[].Code</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles">ListProjectRoles</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("RoleCodes")]
@@ -30,7 +29,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<string> RoleCodes { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks account ID. You can log on to the <a href="https://dataworks.console.aliyun.com/product/ms_menu">DataWorks console</a>, choose More &gt; Management Center in the left-side navigation pane, select the desired workspace on the Management Center page, and then click Go to Management Center. In the left-side navigation pane of the SettingCenter page, click Tenant Members and Roles. On the Tenant Members and Roles page, view the IDs of the accounts used by the members in the workspace.</para>
+        /// <para>The account ID of the existing workspace member to whom you want to grant the roles. You can obtain the ID from the <c>PagingInfo.ProjectMembers[].UserId</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers">ListProjectMembers</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

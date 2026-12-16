@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The client unique code of the node, used to uniquely identify a node. This code is used to implement asynchronous operations and idempotence. If not specified during creation, the system automatically generates one, and the code is uniquely bound to the resource ID. When updating or deleting a resource, if this parameter is specified, it must be consistent with the client unique code used during creation.</para>
+        /// <para>The client unique code of the task, which is used to uniquely identify the task. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the task, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Task_0bc5213917368545132902xxxxxxxx</para>
@@ -46,8 +46,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The project environment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Prod: production.</description></item>
-        /// <item><description>Dev: development.</description></item>
+        /// <item><description>Prod: production</description></item>
+        /// <item><description>Dev: development</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string EnvType { get; set; }
 
         /// <summary>
-        /// <para>The node ID.</para>
+        /// <para>The ID of the task to update. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -78,8 +78,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The instance generation mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>T+1: The instance is generated the next day.</description></item>
-        /// <item><description>Immediately: The instance is generated immediately. Note: Only periodic instances whose scheduled time is at least ten minutes after the node deployment time are generated normally. During the full instance generation period (22:00 to 24:00), real-time instance generation is not available. You can submit and deploy nodes, but new nodes do not automatically generate instances.</description></item>
+        /// <item><description>T+1: generated on the next day</description></item>
+        /// <item><description>Immediately: generated immediately. Note: Periodic instances are generated normally only when the scheduled time of the node is at least 10 minutes after the node is published. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and publish nodes, but new nodes are not automatically converted into instances.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string OutputsShrink { get; set; }
 
         /// <summary>
-        /// <para>The account ID of the node owner.</para>
+        /// <para>The account ID of the task owner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -127,11 +127,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? RerunInterval { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node can be rerun. Valid values:</para>
+        /// <para>Specifies whether the task can be rerun. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.</description></item>
-        /// <item><description>FailureAllowed: The node can be rerun only when it fails.</description></item>
-        /// <item><description>AllAllowed: The node can be rerun regardless of whether it succeeds or fails.</description></item>
+        /// <item><description>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</description></item>
+        /// <item><description>FailureAllowed: The task can be rerun only when it fails.</description></item>
+        /// <item><description>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RerunMode { get; set; }
 
         /// <summary>
-        /// <para>The number of retries. This parameter takes effect when the node is configured to allow reruns.</para>
+        /// <para>The number of retries. This parameter takes effect only when the task is configured to be rerunnable.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? RerunTimes { get; set; }
 
         /// <summary>
-        /// <para>The environment configuration, such as resource group information.</para>
+        /// <para>The runtime environment configuration, such as the resource group information.</para>
         /// </summary>
         [NameInMap("RuntimeResource")]
         [Validation(Required=false)]
@@ -166,14 +166,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ScriptShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of node tags.</para>
+        /// <para>The list of task tags.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
         public string TagsShrink { get; set; }
 
         /// <summary>
-        /// <para>The node execution timeout period, in seconds. The value must be greater than 3600.</para>
+        /// <para>The timeout period for task execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? Timeout { get; set; }
 
         /// <summary>
-        /// <para>The node trigger method.</para>
+        /// <para>The task trigger method.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateResourceFileRequest : TeaModel {
         /// <summary>
-        /// <para>The code content of the file. The code format varies depending on the code type (fileType). You can locate a job of the corresponding type in the Operation Center, right-click it, and select View Code to check the specific code format.</para>
+        /// <para>The code content of the file. The code format varies based on the file type. You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SHOW TABLES;</para>
@@ -52,9 +52,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The code type of the file.</para>
-        /// <para>Different file types correspond to different code types. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks Node Types</a>.<br>
-        /// You can also invoke the <a href="https://help.aliyun.com/document_detail/212428.html">ListFileType</a> API to query the code types of files.</para>
+        /// <para>The code type of the file. The code format depends on the file type. For more information, see DataWorks node types. To query the code type, call <c>ListFileType</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string OriginResourceName { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud User ID of the file owner. If this parameter is empty, the Alibaba Cloud User ID of the caller is used by default.</para>
+        /// <para>The Alibaba Cloud user ID of the file owner. If this parameter is left empty, the Alibaba Cloud user ID of the caller is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000000001</para>
@@ -86,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the DataWorks console, go to the workspace configuration page, and obtain the workspace ID. This parameter is required to identify the DataWorks workspace for this API call.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. This parameter is used to determine the DataWorks workspace for the current API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -97,7 +95,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether to synchronize and upload the resource to the compute engine.</para>
+        /// <para>Specifies whether to synchronously upload the resource to the compute engine.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -108,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? RegisterToCalcEngine { get; set; }
 
         /// <summary>
-        /// <para>The OSS URL for file upload provided by POP.</para>
+        /// <para>The OSS URL provided by POP for uploading the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://bucketname1.oss-cn-shanghai.aliyuncs.com/example">http://bucketname1.oss-cn-shanghai.aliyuncs.com/example</a></para>
@@ -118,7 +116,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ResourceFile { get; set; }
 
         /// <summary>
-        /// <para>The Storage Path of the resource file on the compute engine. This field is currently used only by EMR and CDH. The EMR format is [osshdfs]://path/to/object, and for CDH, the default value must be /user/admin/lib.</para>
+        /// <para>The storage path of the resource file in the compute engine. This field is used only by EMR and CDH. The EMR format is [osshdfs]://path/to/object, and the default value for CDH is /user/admin/lib.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://oss-cn-shanghai.aliyuncs.com/emr-test</para>
@@ -128,11 +126,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string StorageURL { get; set; }
 
         /// <summary>
-        /// <para>The upload mode for the resource file. This parameter currently applies only to File-type files in MaxCompute. Valid values:</para>
+        /// <para>The upload mode of the file resource. This parameter takes effect only for File-type files in MaxCompute. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Downloadable resource mode.</para>
+        /// <item><description><para>true: Uses the downloadable resource mode.</para>
         /// </description></item>
-        /// <item><description><para>false: Online-editable text mode.</para>
+        /// <item><description><para>false: Uses the online editing text mode.</para>
         /// </description></item>
         /// </list>
         /// 

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateDataQualityScanShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The compute engine used during execution. If it\&quot;s not specified, the data source connection defined in the Spec will be used.</para>
+        /// <para>The compute engine used when the data quality scan runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.</para>
         /// </summary>
         [NameInMap("ComputeResource")]
         [Validation(Required=false)]
         public string ComputeResourceShrink { get; set; }
 
         /// <summary>
-        /// <para>Description of the data quality monitor.</para>
+        /// <para>The description of the data quality scan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Daily data quality scanning of ods tables.</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The hook configuration after the data quality monitor stops.</para>
+        /// <para>The hook configurations that take effect after the data quality scan finishes running.</para>
         /// </summary>
         [NameInMap("Hooks")]
         [Validation(Required=false)]
         public string HooksShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data quality monitor.</para>
+        /// <para>The ID of the data quality scan. You can obtain the ID from the <c>PageInfo.DataQualityScans[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The name of the data quality monitor.</para>
+        /// <para>The name of the data quality scan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>data_quality_scan_001</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The user ID of the owner of the data quality monitor.</para>
+        /// <para>The user ID of the owner of the data quality scan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>231263586109857423</para>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The definition of execution parameters for the data quality monitor.</para>
+        /// <para>The execution parameters defined for the data quality scan.</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]
         public string ParametersShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace where the data quality monitor resides. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/2852607.html">ListProjects</a> operation.</para>
+        /// <para>The ID of the DataWorks workspace to which the data quality scan belongs. You can call the <a href="https://help.aliyun.com/document_detail/2852607.html">ListProjects</a> operation to obtain the workspace ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>101</para>
@@ -81,14 +81,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The resource group used during the execution of the data quality monitor.</para>
+        /// <para>The resource group used when the data quality scan runs.</para>
         /// </summary>
         [NameInMap("RuntimeResource")]
         [Validation(Required=false)]
         public string RuntimeResourceShrink { get; set; }
 
         /// <summary>
-        /// <para>The Spec code of the data quality monitoring content. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality Spec configuration description</a>.</para>
+        /// <para>The spec code of the data quality scan. This parameter is required. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Spec { get; set; }
 
         /// <summary>
-        /// <para>Trigger settings for the data quality monitor.</para>
+        /// <para>The trigger settings for the data quality scan.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class DeleteKnowledgeBaseBuildTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code, which is used to determine the error type when the request fails.</para>
+        /// <para>The business error code. This code is used to determine the error type when the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public DeleteKnowledgeBaseBuildTaskResponseBodyData Data { get; set; }
         public class DeleteKnowledgeBaseBuildTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the knowledge base.</para>
+            /// <para>The ID of the knowledge base to which the task belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the source task.</para>
+            /// <para>The source task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10001</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

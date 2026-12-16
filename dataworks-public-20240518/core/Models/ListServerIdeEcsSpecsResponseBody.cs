@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The accelerator type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CPU: uses only CPU.</description></item>
-            /// <item><description>GPU: uses GPU acceleration.</description></item>
+            /// <item><description>CPU: Uses only CPUs.</description></item>
+            /// <item><description>GPU: Uses GPU acceleration.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? Cpu { get; set; }
 
             /// <summary>
-            /// <para>The number of compute units (CUs) consumed by this instance type.</para>
+            /// <para>The number of compute units (CUs) occupied by the instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public float? Cu { get; set; }
 
             /// <summary>
-            /// <para>The number of GPU cards.</para>
+            /// <para>The number of GPUs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the instance type is available.</para>
+            /// <para>Indicates whether the current instance type is available.</para>
             /// </summary>
             [NameInMap("IsAvailable")]
             [Validation(Required=false)]
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records returned in this response.</para>
+        /// <para>The maximum number of records returned in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

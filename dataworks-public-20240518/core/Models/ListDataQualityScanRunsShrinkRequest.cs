@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataQualityScanRunsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The earliest start time of the data quality monitoring run.</para>
+        /// <para>The earliest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1710239005403</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? CreateTimeFrom { get; set; }
 
         /// <summary>
-        /// <para>The latest start time of the data quality monitoring run.</para>
+        /// <para>The latest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1710239005403</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DataQualityScanId { get; set; }
 
         /// <summary>
-        /// <para>The extension query filter. The following filter parameters are supported:</para>
+        /// <para>Additional filters for the query. Supported filters:</para>
         /// <list type="bullet">
-        /// <item><description>TaskInstanceId: the scheduled task instance ID.</description></item>
-        /// <item><description>RunNumber: the number of times the instance has run.</description></item>
+        /// <item><description><c>TaskInstanceId</c>: the ID of the scheduled task instance.</description></item>
+        /// <item><description><c>RunNumber</c>: the number of times the instance has run.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The list of sort fields. Fields such as modification time and creation time are supported. The format is &quot;SortField+SortOrder(Desc/Asc)&quot;. The default value is Asc, which can be omitted. Valid values for the sort field:</para>
+        /// <para>The list of sort fields. Fields such as modification time and creation time are supported. The format is sort field + sort order (Desc/Asc). The default value is Asc, which can be omitted. Valid values for the sort field:</para>
         /// <list type="bullet">
         /// <item><description>CreateTime (Desc/Asc)</description></item>
         /// <item><description>Id (Desc/Asc)</description></item>

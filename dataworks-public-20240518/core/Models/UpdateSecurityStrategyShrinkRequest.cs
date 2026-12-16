@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateSecurityStrategyShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>A client token to ensure request idempotence.</para>
+        /// <para>The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AFAE64E-D1BE-432B-A9*****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The policy content, which is constrained by the <c>SecurityStrategySchema</c>.</para>
+        /// <para>The policy content. The content is constrained by SecurityStrategySchema.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Content")]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para><b>The policy description.</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>Controls the security behavior of query results in the Data Analysis module</para>
+        /// <para>Controls the security behavior of query results in the DataAnalysis module</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -52,14 +52,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para><b>The policy name.</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>Default data analysis policy</para>
+        /// <para>Default DataAnalysis policy</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para><b>A list of associated workspace IDs.</b></para>
+        /// <para><b>The list of associated workspace IDs.</b></para>
         /// </summary>
         [NameInMap("Workspaces")]
         [Validation(Required=false)]

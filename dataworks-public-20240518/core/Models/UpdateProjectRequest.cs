@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateProjectRequest : TeaModel {
         /// <summary>
-        /// <para>An optional description of the workspace.</para>
+        /// <para>The description of the workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Financial analysis group project data development</para>
@@ -20,14 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the development environment. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>true</c>: Enables the development environment for the workspace and isolates it from the production environment.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: Uses only the production environment.</para>
-        /// </description></item>
-        /// </list>
-        /// <para><b>Important</b>: You cannot disable the development environment after you enable it.</para>
+        /// <para>Specifies whether to enable an independent development environment. Set this parameter to true to upgrade a workspace in basic mode to standard mode and enable an independent development environment. The development environment of a workspace in standard mode cannot be disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -37,17 +30,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? DevEnvironmentEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to disable the development role, which grants permissions for workflow and code editing. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>false</c>: Enables the development role. This is the default value.</para>
-        /// </description></item>
-        /// <item><description><para><c>true</c>: Disables the development role.</para>
-        /// </description></item>
-        /// </list>
-        /// <para><b>Important</b>: After you enable the development role (by setting this parameter to <c>false</c>), you cannot disable it.</para>
+        /// <para>Specifies whether to disable the development role. Set this parameter to false to enable the development role, which allows users to edit workflows and code. After the development role is enabled, it cannot be disabled.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("DevRoleDisabled")]
         [Validation(Required=false)]
@@ -64,8 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. To find the workspace ID, log in to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace Management page.</para>
-        /// <para>This parameter specifies the DataWorks workspace to use for the API call.</para>
+        /// <para>The ID of the DataWorks workspace to update. You can obtain the ID from the PagingInfo.Projects[].Id field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,13 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable task scheduling for Machine Learning Platform for AI (PAI). Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>true</c>: You can create PAI nodes in the DataWorks workspace and run them on a schedule.</para>
-        /// </description></item>
-        /// <item><description><para><c>false</c>: Disables task scheduling for PAI.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>Specifies whether to enable Platform for AI (PAI) task scheduling. A value of true indicates that PAI task scheduling is enabled. A value of false indicates that PAI task scheduling is disabled. Before you enable this feature for the first time, PAI must be activated for the current DataWorks tenant.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -92,11 +71,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? PaiTaskEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable or disable the workspace. Valid values:</para>
+        /// <para>Disables or enables the workspace. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Available</c>: Enables the workspace.</para>
+        /// <item><description><para>Available: enables the workspace.</para>
         /// </description></item>
-        /// <item><description><para><c>Forbidden</c>: Disables the workspace.</para>
+        /// <item><description><para>Forbidden: disables the workspace.</para>
         /// </description></item>
         /// </list>
         /// 

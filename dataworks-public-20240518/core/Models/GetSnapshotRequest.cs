@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetSnapshotRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the snapshot.</para>
+        /// <para>The unique ID of the snapshot. You can obtain this ID from the Snapshots[].Id field returned by the ListSnapshots operation when you specify the Namespace, ObjectId, and Type parameters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

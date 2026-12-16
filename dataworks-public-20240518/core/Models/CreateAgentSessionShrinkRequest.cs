@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateAgentSessionShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID passed by the requester. The value is returned as is.</para>
+        /// <para>The ID passed by the requester, which is returned as-is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4758330557805415712</para>

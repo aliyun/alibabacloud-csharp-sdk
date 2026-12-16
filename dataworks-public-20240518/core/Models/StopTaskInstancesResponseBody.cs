@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class StopTaskInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request. You can use this ID to query logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22C97E95-F023-56B5-8852-B1A77A17****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information of the batch operation. The structure is a map with the task instance ID as the key and the result information as the value.</para>
+        /// <para>The batch operation results, keyed by task instance ID. For each instance, <c>Success</c> indicates whether the instance stopped successfully. If the operation fails, check <c>Message</c> for details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The instance does not exist.&quot;}}</para>

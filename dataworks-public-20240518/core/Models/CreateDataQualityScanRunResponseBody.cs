@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDataQualityScanRunResponseBody : TeaModel {
         /// <summary>
-        /// <para>The run ID of the successfully triggered task.</para>
+        /// <para>The ID of the run record for this data quality monitoring task. You can use this ID to query the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRun">run details</a> and <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRunLog">run logs</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>248840</para>

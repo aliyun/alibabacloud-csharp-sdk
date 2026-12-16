@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// </description></item>
         /// <item><description><para>role_project_data_analyst: data analyst</para>
         /// </description></item>
-        /// <item><description><para>role_project_pe: O\&amp;M engineer</para>
+        /// <item><description><para>role_project_pe: O&amp;M engineer</para>
         /// </description></item>
         /// <item><description><para>role_project_erd: model designer</para>
         /// </description></item>

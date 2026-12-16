@@ -30,8 +30,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to obtain the ID.</para>
-        /// <para>This parameter specifies the DataWorks workspace used when you invoke this API operation.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</para>
+        /// <para>This parameter specifies the DataWorks workspace used to invoke the current API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,14 +42,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The list of workspace role codes. You can call the <a href="https://help.aliyun.com/document_detail/2853930.html">ListProjectRoles</a> operation to obtain the role codes.</para>
+        /// <para>Filters members by workspace role codes. A member matches if they have any of the roles in the list. You can obtain the role codes from the <c>PagingInfo.ProjectRoles[].Code</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles">ListProjectRoles</a> operation.</para>
         /// </summary>
         [NameInMap("RoleCodes")]
         [Validation(Required=false)]
         public List<string> RoleCodes { get; set; }
 
         /// <summary>
-        /// <para>The list of DataWorks account IDs. You can log on to the <a href="https://dataworks.console.aliyun.com/product/ms_menu">DataWorks console - Administration</a>, select the workspace that you want to manage, go to the Administration page, and then go to the Tenant Members and Roles page to view the account IDs.</para>
+        /// <para>Filters workspace members by a list of DataWorks account IDs. You can obtain the account IDs on the Tenant Members and Roles page in the Management Center.</para>
         /// </summary>
         [NameInMap("UserIds")]
         [Validation(Required=false)]

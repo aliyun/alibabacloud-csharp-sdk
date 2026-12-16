@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListFoldersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of folders that meet the specified conditions.</para>
+        /// <para>The list of folders that meet the query conditions.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. You can use the ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-****</para>

@@ -10,21 +10,22 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListMyApplicationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data in the paginated results.</para>
+        /// <para>The data section of the paged result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListMyApplicationsResponseBodyData Data { get; set; }
         public class ListMyApplicationsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of request details.</para>
+            /// <para>The list of application ticket details.</para>
             /// </summary>
             [NameInMap("Data")]
             [Validation(Required=false)]
             public List<ListMyApplicationsResponseBodyDataData> Data { get; set; }
             public class ListMyApplicationsResponseBodyDataData : TeaModel {
                 /// <summary>
-                /// <para>The time when the request was submitted.</para>
+                /// <para>The time when the application was initiated.</para>
+                /// <para>The value is a 13-digit number, such as <c>1779695088000</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1779695088000</para>
@@ -34,14 +35,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ApplicationTime { get; set; }
 
                 /// <summary>
-                /// <para>The request details.</para>
+                /// <para>The application content.</para>
                 /// </summary>
                 [NameInMap("Contents")]
                 [Validation(Required=false)]
                 public List<ListMyApplicationsResponseBodyDataDataContents> Contents { get; set; }
                 public class ListMyApplicationsResponseBodyDataDataContents : TeaModel {
                     /// <summary>
-                    /// <para>The permissions requested for the resource operations.</para>
+                    /// <para>The requested resource operation permissions.</para>
                     /// </summary>
                     [NameInMap("AccessTypes")]
                     [Validation(Required=false)]
@@ -58,10 +59,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string AuthMethod { get; set; }
 
                     /// <summary>
-                    /// <para>The creation time.</para>
+                    /// <para>The creation time of the application content, as a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>2022-11-29 15:04:52</para>
+                    /// <para>1779695088000</para>
                     /// </summary>
                     [NameInMap("CreateTime")]
                     [Validation(Required=false)]
@@ -78,7 +79,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string DefSchema { get; set; }
 
                     /// <summary>
-                    /// <para>The expiration time of the permissions in milliseconds.</para>
+                    /// <para>The expiration timestamp of the permissions, in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1782354014507</para>
@@ -102,15 +103,15 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public ListMyApplicationsResponseBodyDataDataContentsGrantee Grantee { get; set; }
                     public class ListMyApplicationsResponseBodyDataDataContentsGrantee : TeaModel {
                         /// <summary>
-                        /// <para>The principal ID:</para>
+                        /// <para>The principal ID. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>RamUser: DataWorks user ID</description></item>
-                        /// <item><description>RamRole: DataWorks user ID starting with &quot;ROLE_&quot;</description></item>
-                        /// <item><description>DataworksTenantMember: DataWorks user ID</description></item>
-                        /// <item><description>DataworksTenantRole: DataWorks tenant role code</description></item>
-                        /// <item><description>DataworksProjectRole: DataWorks workspace role code</description></item>
-                        /// <item><description>DataworksProjectMember: DataWorks user ID</description></item>
-                        /// <item><description>DlfRole: DlfNext role name</description></item>
+                        /// <item><description>RamUser: DataWorks user ID.</description></item>
+                        /// <item><description>RamRole: DataWorks user ID starting with &quot;ROLE_&quot;.</description></item>
+                        /// <item><description>DataworksTenantMember: DataWorks user ID.</description></item>
+                        /// <item><description>DataworksTenantRole: DataWorks tenant roleCode.</description></item>
+                        /// <item><description>DataworksProjectRole: DataWorks workspace roleCode.</description></item>
+                        /// <item><description>DataworksProjectMember: DataWorks user ID.</description></item>
+                        /// <item><description>DlfRole: DlfNext role name.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -152,7 +153,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the approval process instance for the request.</para>
+                    /// <para>The ID of the approval workflow instance for the application.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>777799223</para>
@@ -169,7 +170,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public ListMyApplicationsResponseBodyDataDataContentsResource Resource { get; set; }
                     public class ListMyApplicationsResponseBodyDataDataContentsResource : TeaModel {
                         /// <summary>
-                        /// <para><b>The ResourceSchema.name that the resource parsing depends on</b></para>
+                        /// <para><b>The ResourceSchema.name on which resource parsing depends</b></para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>MaxCompute</para>
@@ -179,7 +180,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string DefSchema { get; set; }
 
                         /// <summary>
-                        /// <para><b>The ResourceSchema.version that the resource parsing depends on</b></para>
+                        /// <para><b>The ResourceSchema.version on which resource parsing depends</b></para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>v1.0.0</para>
@@ -189,7 +190,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string DefVersion { get; set; }
 
                         /// <summary>
-                        /// <para><b>The resource metadata. The data content is constrained by ResourceSchema.</b></para>
+                        /// <para><b>The resource metadata, where the data content is constrained by ResourceSchema</b></para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{&quot;schema&quot;: &quot;default&quot;, &quot;threeTierModel&quot;: false, &quot;project&quot;: &quot;sync_dtestn&quot;, &quot;workspace&quot;: &quot;4477656&quot;, &quot;table&quot;: &quot;order&quot;, &quot;tenant&quot;: &quot;524257424864736&quot;}</para>
@@ -213,13 +214,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>Filters by approval status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>WaitApproval: pending approval</description></item>
-                    /// <item><description>Confirmed: pending authorization</description></item>
-                    /// <item><description>RejectApproval: approval rejected</description></item>
-                    /// <item><description>AuthorizeSucceed: authorization succeeded</description></item>
-                    /// <item><description>AuthorizeFailed: authorization failed</description></item>
-                    /// <item><description>Deleted: deleted</description></item>
-                    /// <item><description>Canceled: withdrawn</description></item>
+                    /// <item><description>WaitApproval: Pending approval.</description></item>
+                    /// <item><description>Confirmed: Pending authorization.</description></item>
+                    /// <item><description>RejectApproval: Approval rejected.</description></item>
+                    /// <item><description>AuthorizeSucceed: Authorization succeeded.</description></item>
+                    /// <item><description>AuthorizeFailed: Authorization failed.</description></item>
+                    /// <item><description>Deleted: Deleted.</description></item>
+                    /// <item><description>Canceled: Withdrawn.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -240,10 +241,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string TenantId { get; set; }
 
                     /// <summary>
-                    /// <para>The update time.</para>
+                    /// <para>The update time of the application content, as a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>2022-07-08 23:58:59</para>
+                    /// <para>1779695148000</para>
                     /// </summary>
                     [NameInMap("UpdateTime")]
                     [Validation(Required=false)]
@@ -272,10 +273,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ProcessInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The reason for the request.</para>
+                /// <para>The reason for the application.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Business requirements</para>
+                /// <para>Business requirement</para>
                 /// </summary>
                 [NameInMap("Reason")]
                 [Validation(Required=false)]
@@ -284,13 +285,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>Filters by approval status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>WaitApproval: pending approval</description></item>
-                /// <item><description>Confirmed: pending authorization</description></item>
-                /// <item><description>RejectApproval: approval rejected</description></item>
-                /// <item><description>AuthorizeSucceed: authorization succeeded</description></item>
-                /// <item><description>AuthorizeFailed: authorization failed</description></item>
-                /// <item><description>Deleted: deleted</description></item>
-                /// <item><description>Canceled: withdrawn</description></item>
+                /// <item><description>WaitApproval: Pending approval.</description></item>
+                /// <item><description>Confirmed: Pending authorization.</description></item>
+                /// <item><description>RejectApproval: Approval rejected.</description></item>
+                /// <item><description>AuthorizeSucceed: Authorization succeeded.</description></item>
+                /// <item><description>AuthorizeFailed: Authorization failed.</description></item>
+                /// <item><description>Deleted: Deleted.</description></item>
+                /// <item><description>Canceled: Withdrawn.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -335,7 +336,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The API request ID generated by using a UUID.</para>
+        /// <para>The API request ID, which is a UUID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0bc5df3a17****903790e8e8a</para>

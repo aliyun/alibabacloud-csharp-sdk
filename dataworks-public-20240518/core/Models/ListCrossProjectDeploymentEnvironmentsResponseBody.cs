@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListCrossProjectDeploymentEnvironmentsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business response.</para>
+        /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PageNumber&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:1,&quot;DeploymentEnvironments&quot;:[{&quot;DeploymentEnvironmentId&quot;:101,&quot;Name&quot;:&quot;environment-101&quot;,&quot;SourceProjectId&quot;:10,&quot;TargetProjectId&quot;:20,&quot;TargetProjectName&quot;:&quot;target&quot;,&quot;Status&quot;:&quot;Enabled&quot;}]}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListCrossProjectDeploymentEnvironmentsResponseBodyData Data { get; set; }
         public class ListCrossProjectDeploymentEnvironmentsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of enabled cross-workspace deployment environments in the source project.</para>
+            /// <para>The list of enabled cross-workspace deployment environments in the source workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;DeploymentEnvironmentId&quot;:101,&quot;Name&quot;:&quot;environment-101&quot;,&quot;SourceProjectId&quot;:10,&quot;TargetProjectId&quot;:20,&quot;TargetProjectName&quot;:&quot;target&quot;,&quot;Status&quot;:&quot;Enabled&quot;}]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnvironments> DeploymentEnvironments { get; set; }
             public class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnvironments : TeaModel {
                 /// <summary>
-                /// <para>The cross-workspace deployment environment ID.</para>
+                /// <para>The ID of the cross-workspace deployment environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>101</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? DeploymentEnvironmentId { get; set; }
 
                 /// <summary>
-                /// <para>The environment name.</para>
+                /// <para>The name of the environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>environment-101</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The source project workspace ID.</para>
+                /// <para>The ID of the source workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? SourceProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The environment status.</para>
+                /// <para>The status of the environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Enabled</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The target project workspace ID.</para>
+                /// <para>The ID of the target workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? TargetProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The target project workspace name.</para>
+                /// <para>The name of the target workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>target</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of items per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate and troubleshoot this API call.</para>
+        /// <para>The request ID used to locate and troubleshoot this API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>735894D1-D5E5-50B8-8A6D-041C90A98B23</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

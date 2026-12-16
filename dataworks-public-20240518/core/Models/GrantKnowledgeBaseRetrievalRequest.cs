@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string PrincipalId { get; set; }
 
         /// <summary>
-        /// <para>The type of the principal that receives the share. This parameter is optional and defaults to USER. Currently, only USER is supported.</para>
+        /// <para>The type of principal receiving the share. This field is optional and defaults to <c>USER</c>, the only supported value in the initial release.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USER</para>

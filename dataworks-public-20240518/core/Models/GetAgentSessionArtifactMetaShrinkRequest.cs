@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetAgentSessionArtifactMetaShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>A client-provided ID that is echoed in the response.</para>
+        /// <para>The ID provided by the requester. This value is returned as-is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>900335678024</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC version. The value is <c>2.0</c>.</para>
+        /// <para>The JSON-RPC version. Fixed at 2.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Jsonrpc { get; set; }
 
         /// <summary>
-        /// <para>The container for business parameters.</para>
+        /// <para>The business parameters.</para>
         /// </summary>
         [NameInMap("Params")]
         [Validation(Required=false)]

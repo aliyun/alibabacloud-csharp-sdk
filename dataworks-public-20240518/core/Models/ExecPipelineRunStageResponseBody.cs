@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Specifies whether the call was successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The call was successful.</description></item>
         /// <item><description>false: The call failed.<remarks>
-        /// <para>Notice: This value only indicates whether the stage execution was successfully triggered, not the execution result of the deployment stage.</para>
+        /// <para>Notice: This only indicates whether the stage execution is successfully triggered, not the execution result of the deployment stage.</para>
         /// </remarks>
         /// </description></item>
         /// </list>

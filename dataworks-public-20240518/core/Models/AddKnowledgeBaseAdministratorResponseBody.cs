@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The display name of the user. This parameter is optional and is not used as an identity basis.</para>
+            /// <para>The display name of the user. This field is optional and is not used to identify the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>User A</para>

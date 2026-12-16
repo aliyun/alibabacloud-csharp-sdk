@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListTaskInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The business date. Typically, this is 00:00:00 of the day before the scheduled time of the scheduled instance, in the format of a millisecond-level timestamp, such as 1743350400000.</para>
+        /// <para>The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Bizdate { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions. The value must be in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: <c>startedTimeStart</c>, <c>startedTimeEnd</c>, <c>finishedTimeStart</c>, <c>finishedTimeEnd</c>, <c>createTimeStart</c>, and <c>createTimeEnd</c>.</para>
+        /// <para>The filter conditions in JSON format. Multiple filter conditions are connected by the AND logical operator. Supported fields: startedTimeStart, startedTimeEnd, finishedTimeStart, finishedTimeEnd, createTimeStart, and createTimeEnd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The task instance ID. Task instances may be rerun. If you specify this parameter, the response includes historical information about reruns. Each piece of historical information is distinguished by RunNumber.</para>
+        /// <para>If you specify a single task instance ID, the operation returns the paginated run history of the instance. You can use the returned <c>RunNumber</c> to distinguish the initial run from reruns.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The list of task instance IDs. You can use this parameter to query multiple task instances in batches based on task instance IDs.</para>
+        /// <para>The list of task instance IDs to query. Specify this parameter to query multiple instances in batches and omit the <c>Id</c> parameter.</para>
         /// </summary>
         [NameInMap("Ids")]
         [Validation(Required=false)]
@@ -85,10 +85,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The project environment.</para>
+        /// <para>The project environment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Prod: Production.</description></item>
-        /// <item><description>Dev: Development.</description></item>
+        /// <item><description>Prod: Production environment.</description></item>
+        /// <item><description>Dev: Development environment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProjectEnv { get; set; }
 
         /// <summary>
-        /// <para>The project ID.</para>
+        /// <para>The ID of the DataWorks workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -120,20 +120,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RuntimeResource { get; set; }
 
         /// <summary>
-        /// <para>The sort field. Fields such as scheduled time and start time are supported. The format is &quot;Sort field + Sort order (Desc/Asc)&quot; (Asc can be omitted). The valid values for the sort field are as follows:</para>
+        /// <para>The sort field. Fields such as scheduled time and start time are supported. The format is Sort field + Sort order (Desc/Asc). Asc can be omitted. Valid values for the sort field:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>TriggerTime (Desc/Asc)</c></para>
+        /// <item><description><para>TriggerTime (Desc/Asc)</para>
         /// </description></item>
-        /// <item><description><para><c>StartedTime (Desc/Asc)</c></para>
+        /// <item><description><para>StartedTime (Desc/Asc)</para>
         /// </description></item>
-        /// <item><description><para><c>FinishedTime (Desc/Asc)</c></para>
+        /// <item><description><para>FinishedTime (Desc/Asc)</para>
         /// </description></item>
-        /// <item><description><para><c>CreateTime (Desc/Asc)</c></para>
+        /// <item><description><para>CreateTime (Desc/Asc)</para>
         /// </description></item>
-        /// <item><description><para><c>Id (Desc/Asc)</c></para>
-        /// <para>Default value: <c>Id Desc</c>.</para>
+        /// <item><description><para>Id (Desc/Asc)</para>
         /// </description></item>
         /// </list>
+        /// <para>Default value: Id Desc.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Id Desc</para>
@@ -145,12 +145,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The status of the task instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>NotRun</c>: Not run.</description></item>
-        /// <item><description><c>Running</c>: Running.</description></item>
-        /// <item><description><c>Failure</c>: Failed.</description></item>
-        /// <item><description><c>Success</c>: Successful.</description></item>
-        /// <item><description><c>WaitTime</c>: Waiting for scheduled time.</description></item>
-        /// <item><description><c>WaitResource</c>: Waiting for resources.</description></item>
+        /// <item><description>NotRun: Not run.</description></item>
+        /// <item><description>Running: Running.</description></item>
+        /// <item><description>Failure: Failed.</description></item>
+        /// <item><description>Success: Succeeded.</description></item>
+        /// <item><description>WaitTime: Waiting for the scheduled time.</description></item>
+        /// <item><description>WaitResource: Waiting for resources.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -171,14 +171,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? TaskId { get; set; }
 
         /// <summary>
-        /// <para>The list of task IDs. You can use this parameter to query task instances in batches based on task IDs.</para>
+        /// <para>The IDs of the tasks. You can specify multiple task IDs to query task instances in batches.</para>
         /// </summary>
         [NameInMap("TaskIds")]
         [Validation(Required=false)]
         public List<long?> TaskIds { get; set; }
 
         /// <summary>
-        /// <para>The name of the task. Fuzzy match is supported.</para>
+        /// <para>The name of the task. Fuzzy search is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SQL node</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The task type. For the valid values of TaskType for different nodes, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</para>
+        /// <para>The task type. For the valid values of TaskType for each node, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ODPS_SQL</para>
@@ -198,11 +198,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.</para>
+        /// <para>The run mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Pause: Paused.</description></item>
         /// <item><description>Skip: Dry run.</description></item>
-        /// <item><description>Normal: Normal execution.</description></item>
+        /// <item><description>Normal: Normal run.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TriggerRecurrence { get; set; }
 
         /// <summary>
-        /// <para>The trigger type.</para>
+        /// <para>The trigger type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Scheduler: Triggered by periodic scheduling.</description></item>
         /// <item><description>Manual: Triggered manually.</description></item>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? UnifiedWorkflowInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workflow to which the task belongs.</para>
+        /// <para>The ID of the associated workflow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? WorkflowId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workflow instance.</para>
+        /// <para>The ID of the associated workflow instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>
@@ -257,9 +257,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? WorkflowInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the workflow instance.</para>
+        /// <para>The type of the workflow instance to which the task belongs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>SmokeTest: Test.</description></item>
+        /// <item><description>SmokeTest: Smoke test.</description></item>
         /// <item><description>Manual: Manual task.</description></item>
         /// <item><description>SupplementData: Data backfill.</description></item>
         /// <item><description>ManualWorkflow: Manual workflow.</description></item>

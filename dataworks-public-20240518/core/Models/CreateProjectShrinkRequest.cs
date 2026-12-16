@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateProjectShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud resource group to which the workspace belongs. You can log on to the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a> and go to the resource group list page to obtain the ID.</para>
-        /// <para>This parameter is used to manage the DataWorks workspace that you create within the specified Alibaba Cloud resource group.</para>
+        /// <para>The ID of the Alibaba Cloud resource group to which the workspace belongs. You can obtain the ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a>. If this parameter is not specified, the workspace is added to the default resource group of the account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzbn7****</para>
@@ -38,13 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the development environment. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.</para>
-        /// </description></item>
-        /// <item><description><para>false: Only the production environment is used.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>Specifies whether to enable the development environment. A value of true indicates that a workspace in standard mode is created, which provides both development and production environments. A value of false indicates that a workspace in basic mode is created, which provides only the production environment. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -81,14 +74,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The workspace name.</para>
+        /// <para>The name of the workspace.</para>
         /// <para>Constraints:</para>
         /// <list type="bullet">
         /// <item><description><para>The workspace name must be unique within the region.</para>
         /// </description></item>
-        /// <item><description><para>The name must start with a letter and can contain only letters, digits, and underscores (_).</para>
+        /// <item><description><para>It must start with a letter and can contain only letters, digits, and underscores (_).</para>
         /// </description></item>
-        /// <item><description><para>The name must be 3 to 28 characters in length.</para>
+        /// <item><description><para>It must be 3 to 28 characters in length.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -103,9 +96,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>Specifies whether to enable PAI task scheduling. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.</para>
+        /// <item><description><para>true: Enabled. You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.</para>
         /// </description></item>
-        /// <item><description><para>false: PAI task scheduling is disabled.</para>
+        /// <item><description><para>false: Disabled.</para>
         /// </description></item>
         /// </list>
         /// 

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information of the batch operation. The structure is a map where the key is the task instance ID and the value is the result information.</para>
+        /// <para>The results of the batch operation, keyed by task instance ID. For each instance, <c>Success</c> indicates whether it was paused successfully. If the operation failed for that instance, see <c>Message</c> for details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The instance does not exist.&quot;}}</para>

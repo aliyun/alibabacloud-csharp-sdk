@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The data source configuration. This parameter is required when Type is set to DATA_SOURCE.</para>
+        /// <para>The data source configuration. Required when Type is set to DATA_SOURCE.</para>
         /// </summary>
         [NameInMap("DataSource")]
         [Validation(Required=false)]
@@ -49,14 +49,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The document configuration. This parameter is required when Type is set to DOCUMENT.</para>
+        /// <para>The document configuration. Required when Type is set to DOCUMENT.</para>
         /// </summary>
         [NameInMap("Document")]
         [Validation(Required=false)]
         public CreateKnowledgeSourceRequestDocument Document { get; set; }
         public class CreateKnowledgeSourceRequestDocument : TeaModel {
             /// <summary>
-            /// <para>The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</para>
+            /// <para>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WECOM</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string McpKey { get; set; }
 
                 /// <summary>
-                /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                 /// </summary>
                 [NameInMap("SourceUrls")]
                 [Validation(Required=false)]
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string AppSecret { get; set; }
 
                 /// <summary>
-                /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                 /// </summary>
                 [NameInMap("SourceUrls")]
                 [Validation(Required=false)]
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string AppSecret { get; set; }
 
                 /// <summary>
-                /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                 /// </summary>
                 [NameInMap("SourceUrls")]
                 [Validation(Required=false)]
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Host { get; set; }
 
                     /// <summary>
-                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                     /// </summary>
                     [NameInMap("SourceUrls")]
                     [Validation(Required=false)]
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The project configuration. This parameter is required when Type is set to PROJECT.</para>
+        /// <para>The project configuration. Required when Type is set to PROJECT.</para>
         /// </summary>
         [NameInMap("Project")]
         [Validation(Required=false)]
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</para>
+        /// <para>The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

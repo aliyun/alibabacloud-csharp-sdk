@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetAgentSessionEventsRequest : TeaModel {
         /// <summary>
-        /// <para>The epoch identifier of the event stream, obtained from data.eventEpoch in the stream_open control frame of the server. Pass the original value only when Last-Event-Id of the same native session and the same epoch is provided. Omit this parameter when subscribing for the first time or when the epoch is not obtained. Do not construct it yourself or reuse it across native sessions.</para>
+        /// <para>The epoch identifier of the event stream, obtained from data.eventEpoch in the stream_open control frame of the server. Pass the original value only when a Last-Event-Id of the same native session and the same epoch is provided. Omit this parameter during the initial subscription or when the epoch is not obtained. Do not construct it manually or reuse it across native sessions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>epoch_example</para>

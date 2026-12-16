@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetAgentSessionEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The event data of the current frame. The content varies with the Event type and should be parsed according to the event type. Preserve the original session, turn, and tool invocation identifiers.</para>
+        /// <para>The event data of the current frame. The content varies with the Event type and must be parsed accordingly. It retains the original session, turn, and tool call identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Event { get; set; }
 
         /// <summary>
-        /// <para>The remote SSE event cursor. Save it after consumption for subsequent resumption using Last-Event-Id. Some control frames may not have a cursor. Do not generate a local cursor for them.</para>
+        /// <para>The remote SSE event cursor. Save it after consumption for subsequent resumption via Last-Event-Id. Some control frames may not have a cursor. Do not generate a local cursor for them.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The request ID of the current OpenAPI subscription request, used to troubleshoot subscription failures. It is not an event cursor or an interactive question ID.</para>
+        /// <para>The request ID of the current OpenAPI subscription request, used to troubleshoot subscription failures. It is not an event cursor or a human-machine interaction prompt ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A0B6E0-E005-1465-B5DE-5CD17677426F</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateAgentSessionResponseBodyJsonRpcResponse JsonRpcResponse { get; set; }
         public class CreateAgentSessionResponseBodyJsonRpcResponse : TeaModel {
             /// <summary>
-            /// <para>The JSON-RPC error message. This field is not returned when the request is successful.</para>
+            /// <para>The JSON-RPC error message. Not returned on success.</para>
             /// </summary>
             [NameInMap("Error")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The error message.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>To create a DataAgent instance, you must specify a resource group. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request</para>
+                /// <para>A resource group must be specified to create a DataAgent instance. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request</para>
                 /// </summary>
                 [NameInMap("Message")]
                 [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The ID passed by the requester. The value is returned as is.</para>
+            /// <para>The ID passed by the requester, which is returned as-is.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Jsonrpc { get; set; }
 
             /// <summary>
-            /// <para>The business data. The value is null when an error occurs.</para>
+            /// <para>The business data. Null if an error occurs.</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The response time. It is a UNIX timestamp in milliseconds.</para>
+            /// <para>The response time, which is a Unix timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1789549200000</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID for this OpenAPI call. You can use it to troubleshoot issues with the call.</para>
+        /// <para>The request ID of this API call, which is used to troubleshoot call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8A9D5E6C-5817-5837-9715-6E3967EC6123</para>

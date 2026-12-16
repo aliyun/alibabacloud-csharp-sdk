@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <remarks>
         /// <remarks>
         /// <remarks>
-        /// <para>stdout:n++++++++++++++++++executing sql: create database if not exists jindo_test location \&quot;oss://pangbei-hdfs/tmp/hive\&quot; n++n</para>
+        /// <para>stdout:n++++++++++++++++++executing sql: create database if not exists jindo_test location &quot;oss://pangbei-hdfs/tmp/hive&quot; n++n</para>
         /// </remarks>
         /// </remarks>
         /// </remarks>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Log { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use this ID to locate logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AFAE64E-D1BE-432B-A9****</para>

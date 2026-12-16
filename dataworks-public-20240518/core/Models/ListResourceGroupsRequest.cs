@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<string> ResourceGroupTypes { get; set; }
 
         /// <summary>
-        /// <para>The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is \&quot;Sort field+Sort order (Desc/Asc)\&quot;. Asc can be omitted. Valid values for the sort field:</para>
+        /// <para>The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is &quot;Sort field+Sort order (Desc/Asc)&quot;. Asc can be omitted. Valid values for the sort field:</para>
         /// <list type="bullet">
         /// <item><description>Id (Desc/Asc): The ID of the resource group.</description></item>
         /// <item><description>Name (Desc/Asc): The name of the resource group.</description></item>

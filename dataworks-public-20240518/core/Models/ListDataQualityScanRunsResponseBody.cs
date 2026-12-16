@@ -24,8 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListDataQualityScanRunsResponseBodyPageInfoDataQualityScanRuns> DataQualityScanRuns { get; set; }
             public class ListDataQualityScanRunsResponseBodyPageInfoDataQualityScanRuns : TeaModel {
                 /// <summary>
-                /// <para>The start time of the data quality monitoring run.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The creation time of the run record. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -35,8 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the data quality monitoring run.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The last update time of the run record. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -73,7 +71,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The parameter value. You can use a scheduling time expression.</para>
+                    /// <para>The parameter value. A scheduling time expression can be used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>$[yyyy-mm-dd-1]</para>
@@ -124,7 +122,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of data quality monitoring run records that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>324</para>

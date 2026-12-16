@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDataQualityScanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the created data source sharing rule, which is the unique identifier of the data source sharing rule.</para>
+        /// <para>The ID of the created data quality monitor.</para>
         /// 
         /// <b>Example:</b>
         /// <para>676303114031776</para>

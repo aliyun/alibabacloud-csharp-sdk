@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListFunctionsResponseBodyPagingInfoFunctions> Functions { get; set; }
             public class ListFunctionsResponseBodyPagingInfoFunctions : TeaModel {
                 /// <summary>
-                /// <para>The list of resource files for the ARM cluster.</para>
+                /// <para>The list of ARM cluster resource files.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>xxx.jar,yyy.jar</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ArmResource { get; set; }
 
                 /// <summary>
-                /// <para>The fully qualified class name of the UDF function.</para>
+                /// <para>The fully qualified class name of the UDF.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>com.demo.Main</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ClassName { get; set; }
 
                 /// <summary>
-                /// <para>The command description.</para>
+                /// <para>The description of the command.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testUdf(xx,yy)</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string CommandDescription { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the UDF function was created.</para>
+                /// <para>The timestamp when the UDF was created.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1655953028000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The data source information of the UDF function.</para>
+                /// <para>The data source information of the UDF.</para>
                 /// </summary>
                 [NameInMap("DataSource")]
                 [Validation(Required=false)]
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The database name. This field is used only when the function type is EMR Function.</para>
+                /// <para>The name of the database. This parameter is used only when the function type is EMR Function.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>EMR_lake</para>
@@ -113,17 +113,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The embedded function code content.</para>
+                /// <para>The content of the embedded function code.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>print(\&quot;hello,world!\&quot;)</para>
+                /// <para>print(&quot;hello,world!&quot;)</para>
                 /// </summary>
                 [NameInMap("EmbeddedCode")]
                 [Validation(Required=false)]
                 public string EmbeddedCode { get; set; }
 
                 /// <summary>
-                /// <para>The embedded code type.</para>
+                /// <para>The type of the embedded code.</para>
                 /// <para>Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Python2</description></item>
@@ -141,10 +141,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EmbeddedCodeType { get; set; }
 
                 /// <summary>
-                /// <para>The embedded resource type.</para>
+                /// <para>The type of the embedded resource.</para>
                 /// <para>Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>File: common resource file</description></item>
+                /// <item><description>File: regular resource file</description></item>
                 /// <item><description>Embedded: embedded resource</description></item>
                 /// </list>
                 /// 
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EmbeddedResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The example description.</para>
+                /// <para>The description of the example.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Example description &gt;&gt;&gt; select tsetUdf(xx,yy);
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ExampleDescription { get; set; }
 
                 /// <summary>
-                /// <para>The implementation code of the function. The list of resource files.</para>
+                /// <para>The implementation code of the function and the list of resource files.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>xxx.jar,yyy.jar</para>
@@ -177,9 +177,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FileResource { get; set; }
 
                 /// <summary>
-                /// <para>The unique identifier of the UDF function.</para>
+                /// <para>The unique identifier of the UDF.</para>
                 /// <remarks>
-                /// <para>Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. <b>This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK</b>. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.</para>
+                /// <para>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <b>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</b>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -190,8 +190,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The modification time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1655953028000</c>.</para>
+                /// <para>The time when the UDF was updated.</para>
+                /// <para>The value is a 13-digit timestamp, such as <c>1655953028000</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1655953028000</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ModifyTime { get; set; }
 
                 /// <summary>
-                /// <para>The name of the UDF function.</para>
+                /// <para>The name of the UDF.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Function name</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The owner of the UDF function.</para>
+                /// <para>The owner of the UDF.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>110755000425XXXX</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>The parameter description.</para>
+                /// <para>The description of the parameters.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>xx: parameter information XXX
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ParameterDescription { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the project to which the UDF function belongs.</para>
+                /// <para>The ID of the project to which the UDF belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>307XXX</para>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The return value description.</para>
+                /// <para>The description of the return value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>The return value is a string.</para>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ReturnValueDescription { get; set; }
 
                 /// <summary>
-                /// <para>The runtime resource group information.</para>
+                /// <para>The information about the runtime resource group.</para>
                 /// </summary>
                 [NameInMap("RuntimeResource")]
                 [Validation(Required=false)]
@@ -271,16 +271,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The script information of the UDF function.</para>
+                /// <para>The script information of the UDF.</para>
                 /// </summary>
                 [NameInMap("Script")]
                 [Validation(Required=false)]
                 public ListFunctionsResponseBodyPagingInfoFunctionsScript Script { get; set; }
                 public class ListFunctionsResponseBodyPagingInfoFunctionsScript : TeaModel {
                     /// <summary>
-                    /// <para>The script ID.</para>
+                    /// <para>The ID of the script.</para>
                     /// <remarks>
-                    /// <para>Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. <b>This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK</b>. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.</para>
+                    /// <para>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <b>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</b>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The script path.</para>
+                    /// <para>The path of the script.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>XXX/OpenAPI/function/function_name</para>
@@ -322,15 +322,15 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The type of the UDF function.</para>
+                /// <para>The type of the UDF.</para>
                 /// <para>Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Math: mathematical operation function</description></item>
+                /// <item><description>Math: mathematical operation functions</description></item>
                 /// <item><description>Aggregate: aggregate functions</description></item>
-                /// <item><description>String: character string processing function</description></item>
-                /// <item><description>Date: date function</description></item>
-                /// <item><description>Analytic: window function</description></item>
-                /// <item><description>Other: other function</description></item>
+                /// <item><description>String: string processing functions</description></item>
+                /// <item><description>Date: date functions</description></item>
+                /// <item><description>Analytic: window functions</description></item>
+                /// <item><description>Other: other functions</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The page number of the returned data. Used for pagination.</para>
+            /// <para>The page number of the returned data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -353,7 +353,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of entries returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -375,7 +375,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID. Used for troubleshooting when an error occurs.</para>
+        /// <para>The request ID. You can use this ID to troubleshoot errors.</para>
         /// 
         /// <b>Example:</b>
         /// <para>89FB2BF0-EB00-5D03-9C34-05931001XXXX</para>

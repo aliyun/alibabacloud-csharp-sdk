@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class LoadAgentSessionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error message in the SSE frame information. The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
+        /// <para>The error message in the SSE frame information. The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;code&quot;: 400, &quot;errorCode&quot;: &quot;0x50000000001&quot;, &quot;message&quot;: &quot;not exist session&quot;, &quot;data&quot;: null}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public object Error { get; set; }
 
         /// <summary>
-        /// <para>The ID passed by the requester. The value is returned as is.</para>
+        /// <para>The ID provided by the requester, which is echoed back as is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>676303114031776</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC version. The value is fixed to 2.0.</para>
+        /// <para>The JSON-RPC version. The value is always <c>2.0</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Jsonrpc { get; set; }
 
         /// <summary>
-        /// <para>The method of the SSE. The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
+        /// <para>The SSE method. The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>session/update</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The parameters of the SSE. The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
+        /// <para>The SSE parameters. The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;sessionId&quot;:&quot;af4f5ef8-e8f5-481c-ad1f-94886c6c0aed&quot;,&quot;update&quot;:{&quot;sessionUpdate&quot;:&quot;agent_message_chunk&quot;,&quot;content&quot;:{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;hello world&quot;}}}</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result set of the SSE frame. The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
+        /// <para>The result set of the SSE frame. The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;stopReason&quot;:&quot;end_turn&quot;}</para>

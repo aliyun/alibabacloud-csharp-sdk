@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The new version number.</para>
+        /// <para>The version number of the parameter generated after the update. You can query this version by calling the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameterVersions">ListParameterVersions</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

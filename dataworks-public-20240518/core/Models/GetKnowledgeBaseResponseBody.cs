@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetKnowledgeBaseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</para>
+        /// <para>The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol is followed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetKnowledgeBaseResponseBodyData Data { get; set; }
         public class GetKnowledgeBaseResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The read-only access role of the current caller for the knowledge base. Valid values: OWNER (owner), ADMIN (administrator), and VIEWER (viewer).</para>
+            /// <para>The read-only access role of the current caller for the knowledge base. Valid values: OWNER for owner, ADMIN for administrator, and VIEWER for viewer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OWNER</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the knowledge base. This field can be empty if it is not set.</para>
+            /// <para>The description of the knowledge base. This field can be empty if no description is set.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Knowledge about sales metrics, orders, and business policies</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The public status of the knowledge base. This list returns only normal and visible knowledge bases. The value is ACTIVE.</para>
+            /// <para>The public status of the knowledge base. Only normally visible knowledge bases are returned, and the value is ACTIVE.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The type of the knowledge base. Valid values: PERSONAL (personal knowledge base) and ENTERPRISE (enterprise knowledge base).</para>
+            /// <para>The type of the knowledge base. Valid values: PERSONAL for a personal knowledge base and ENTERPRISE for an enterprise knowledge base.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PERSONAL</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</para>
+        /// <para>The readable description of the business error. This field may be omitted when the request is successful. When troubleshooting a failure, provide the RequestId as well.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid.</para>

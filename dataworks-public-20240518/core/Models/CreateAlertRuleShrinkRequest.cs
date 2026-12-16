@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The condition that triggers the alert.</para>
+        /// <para>The conditions that trigger the alert.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TriggerCondition")]

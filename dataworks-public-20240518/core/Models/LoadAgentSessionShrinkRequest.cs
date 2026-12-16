@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class LoadAgentSessionShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID passed by the requester. The value is returned as is.</para>
+        /// <para>The ID provided by the requester, which is echoed back as is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4as3dasf654a</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC version. The value is fixed to 2.0.</para>
+        /// <para>The JSON-RPC version. The value is always <c>2.0</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>

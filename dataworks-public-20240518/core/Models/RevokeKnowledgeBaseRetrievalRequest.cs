@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks user ID of the target user. This is neither the RAM UID nor the caller identity.</para>
+        /// <para>The DataWorks user ID of the target user. This is not the RAM UID or the identity of the caller.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string PrincipalId { get; set; }
 
         /// <summary>
-        /// <para>The type of the principal that receives the share. This parameter is optional. If omitted, the default value is USER. Only USER is supported in the initial phase.</para>
+        /// <para>The type of principal receiving the share. This field is optional and defaults to <c>USER</c>, the only supported value in the initial release.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USER</para>

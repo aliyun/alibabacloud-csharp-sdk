@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public UpdateComputeResourceAuthUserMappingsResponseBodyData Data { get; set; }
         public class UpdateComputeResourceAuthUserMappingsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The change record ID.</para>
+            /// <para>The ID of the change record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123xx</para>
@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ChangeRecordId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the operation succeeded. Valid values:</para>
+            /// <para>Indicates whether the operation is successful. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>success: The update succeeded.</description></item>
-            /// <item><description>fail: The update failed.</description></item>
+            /// <item><description>success: The update is successful.</description></item>
+            /// <item><description>fail: The update fails.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

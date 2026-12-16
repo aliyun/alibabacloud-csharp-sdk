@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListKnowledgeBaseBuildTasksResponseBodyData Data { get; set; }
         public class ListKnowledgeBaseBuildTasksResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The cursor for the next page. If there is no next page, the value is null.</para>
+            /// <para>The pagination token for the next page. The value is null if no next page exists.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListKnowledgeBaseBuildTasksResponseBodyDataTasks> Tasks { get; set; }
             public class ListKnowledgeBaseBuildTasksResponseBodyDataTasks : TeaModel {
                 /// <summary>
-                /// <para>The content language of the task. This field is optional and is explicitly selected when the task is created.</para>
+                /// <para>The content language selected when the task was created. This field is optional.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>zh-CN</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ContentLocale { get; set; }
 
                 /// <summary>
-                /// <para>The creation time.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200400000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The description of the task. This field is optional.</para>
+                /// <para>The task description. This parameter is optional.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sales metrics and policy documents</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<ListKnowledgeBaseBuildTasksResponseBodyDataTasksInputEntities> Entities { get; set; }
                     public class ListKnowledgeBaseBuildTasksResponseBodyDataTasksInputEntities : TeaModel {
                         /// <summary>
-                        /// <para>The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.</para>
+                        /// <para>The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string EntityId { get; set; }
 
                         /// <summary>
-                        /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this against Data Map identities. The presence of an enum value does not guarantee that all engines support it.</para>
+                        /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>TABLE</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The IDs of the knowledge objects. This field is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.</para>
+                    /// <para>The knowledge object IDs. This parameter is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this parameter with SourceIds for external connector synchronization scopes.</para>
                     /// </summary>
                     [NameInMap("KnowledgeObjectIds")]
                     [Validation(Required=false)]
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<long?> ProjectIds { get; set; }
 
                     /// <summary>
-                    /// <para>The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. For more information, see the following table.</para>
+                    /// <para>The IDs of the registered sources in the knowledge base. The values must be deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table for details.</para>
                     /// </summary>
                     [NameInMap("SourceIds")]
                     [Validation(Required=false)]
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The knowledge base to which the task belongs.</para>
+                /// <para>The ID of the knowledge base that the task belongs to.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>The model configured for tasks that require a model. You can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value AUTO is used. Do not configure this parameter for tasks that do not call a model.</para>
+                /// <para>The LLM model. For tasks that require a model, you can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value is AUTO. Do not configure this parameter for tasks that do not call a model.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AUTO</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string LlmModel { get; set; }
 
                 /// <summary>
-                /// <para>The time when the definition was last modified.</para>
+                /// <para>The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200300000</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ModifyTime { get; set; }
 
                 /// <summary>
-                /// <para>The name of the task.</para>
+                /// <para>The task name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Project workspace knowledge build</para>
@@ -193,14 +193,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The resource group and Builder compute specifications for running the task.</para>
+                /// <para>The resource group and Builder compute specifications for task execution.</para>
                 /// </summary>
                 [NameInMap("RuntimeResource")]
                 [Validation(Required=false)]
                 public ListKnowledgeBaseBuildTasksResponseBodyDataTasksRuntimeResource RuntimeResource { get; set; }
                 public class ListKnowledgeBaseBuildTasksResponseBodyDataTasksRuntimeResource : TeaModel {
                     /// <summary>
-                    /// <para>The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value 4 is used. The actual value is returned when reading.</para>
+                    /// <para>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>4</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public int? Cu { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.</para>
+                    /// <para>The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that it is available in the workspace corresponding to the top-level ProjectId of the task.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rg-001</para>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public ListKnowledgeBaseBuildTasksResponseBodyDataTasksTrigger Trigger { get; set; }
                 public class ListKnowledgeBaseBuildTasksResponseBodyDataTasksTrigger : TeaModel {
                     /// <summary>
-                    /// <para>The DataWorks scheduling cron expression. This field is provided only when the trigger mode is PERIODIC.</para>
+                    /// <para>The cron expression for DataWorks scheduling. This parameter is provided only when the trigger mode is PERIODIC.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0 0 2 * * ?</para>
@@ -249,14 +249,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Cron { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether periodic automatic triggering is enabled. This field is provided only when the trigger mode is PERIODIC and does not indicate the instance status.</para>
+                    /// <para>Specifies whether to enable automatic periodic triggering. This parameter is provided only when the trigger mode is PERIODIC. It does not indicate the instance status.</para>
                     /// </summary>
                     [NameInMap("Enabled")]
                     [Validation(Required=false)]
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</para>
+                    /// <para>The trigger mode. Valid values: <c>MANUAL</c> and <c>PERIODIC</c>. Manual tasks do not create instances automatically.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MANUAL</para>
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. The SEMANTIC_MODEL value is used only for YAML import.</para>
+                /// <para>The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is used only for YAML import.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PROJECT_SPACE_BUILD</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string IdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of parameter names.</para>
+        /// <para>The list of full parameter names to query. Exact match by name.</para>
         /// </summary>
         [NameInMap("Names")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workspace. You can call the ListProjects operation to obtain the workspace ID.</para>
+        /// <para>The ID of the workspace to query. This parameter is required when Scope is set to Project. You can obtain the ID by calling the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The scope of the parameter. Default value: Project. Other types are not supported.</para>
+        /// <para>The scope of the parameter. Default value: Project. Other types are not currently supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Project</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The list of fields by which to sort the results. Supported fields include modification time and creation time. The format is &quot;SortField+SortOrder(Desc/Asc)&quot;. You can omit Asc. Valid values:</para>
+        /// <para>The list of fields by which to sort the results. Fields such as modification time and creation time are supported. The format is SortField+SortOrder(Desc/Asc), where Asc can be omitted. Valid values for the sort field:</para>
         /// <list type="bullet">
         /// <item><description>ModifyTime (Desc/Asc)</description></item>
         /// <item><description>CreateTime (Desc/Asc)</description></item>
@@ -89,11 +89,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The parameter type. Valid values:</para>
+        /// <para>The type of the parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PlainConstant: plaintext constant.</description></item>
-        /// <item><description>SecretConstant: ciphertext constant.</description></item>
-        /// <item><description>Variable: variable.</description></item>
+        /// <item><description>PlainConstant: plaintext constant</description></item>
+        /// <item><description>SecretConstant: ciphertext constant</description></item>
+        /// <item><description>Variable: variable</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

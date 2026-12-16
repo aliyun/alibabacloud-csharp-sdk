@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataSourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The environment in which the data sources are used. Valid values:</para>
+        /// <para>The environment type of the data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Dev: development environment</para>
-        /// </description></item>
-        /// <item><description><para>Prod: production environment</para>
-        /// </description></item>
+        /// <item><description>Dev: development environment.</description></item>
+        /// <item><description>Prod: production environment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string EnvType { get; set; }
 
         /// <summary>
-        /// <para>The name of the data source. Fuzzy match by data source name is supported.</para>
+        /// <para>The name of the data source. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -36,14 +34,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The order in which you want to sort the data sources. Valid values:</para>
+        /// <para>The sort order of the data sources. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Desc: descending order</para>
-        /// </description></item>
-        /// <item><description><para>Asc: ascending order</para>
-        /// </description></item>
+        /// <item><description>Desc: descending order.</description></item>
+        /// <item><description>Asc: ascending order.</description></item>
         /// </list>
-        /// <para>Default value: Desc</para>
+        /// <para>Default value: Desc.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Desc</para>
@@ -73,8 +69,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks workspace ID. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace page to query the ID.</para>
-        /// <para>You must configure this parameter to specify the DataWorks workspace to which the API operation is applied.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID.</para>
+        /// <para>This parameter specifies the DataWorks workspace for the current API call.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -85,13 +81,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The field that you want to use to sort the data sources. Valid values:</para>
+        /// <para>The field by which to sort the data sources. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CreateTime: creation time</description></item>
-        /// <item><description>Id: data source ID</description></item>
-        /// <item><description>Name: data source name</description></item>
+        /// <item><description>CreateTime: sort by creation time.</description></item>
+        /// <item><description>Id: sort by data source ID.</description></item>
+        /// <item><description>Name: sort by data source name.</description></item>
         /// </list>
-        /// <para>Default value: CreateTime</para>
+        /// <para>Default value: CreateTime.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CreateTime</para>
@@ -101,10 +97,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The tag of the data source. This parameter specifies a filter condition.</para>
+        /// <para>The tags of the data sources. You can filter data sources by tag.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple tags, which are in the logical AND relation. For example, you can query the data sources that contain the following tags: <c>[&quot;tag1&quot;, &quot;tag2&quot;, &quot;tag3&quot;]</c>.</description></item>
-        /// <item><description>If you do not configure this parameter or leave it empty, tag-based filtering is not performed. You can specify up to 10 tags.</description></item>
+        /// <item><description>Multiple values are connected by the AND operator. For example, if you specify <c>[&quot;tag1&quot;, &quot;tag2&quot;, &quot;tag3&quot;]</c>, the system queries data sources that have all three tags.</description></item>
+        /// <item><description>If you do not specify this parameter or leave it empty, no tag filtering is applied. You can specify up to 10 tags.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -115,7 +111,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Tags { get; set; }
 
         /// <summary>
-        /// <para>The data source types. This parameter specifies a filter condition. You can specify multiple data source types.</para>
+        /// <para>The types of the data sources used to filter the query results. You can specify multiple types.</para>
         /// </summary>
         [NameInMap("Types")]
         [Validation(Required=false)]

@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace.</para>
+        /// <para>The DataWorks workspace ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The account ID of the user who owns the instance. This parameter is used to filter instances.</para>
+        /// <para>The account ID of the user who owns the instance, used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20933221576142****</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The subtype of the instance. Valid values:</para>
+        /// <para>The instance subtype. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PERSONAL_DEV: personal development environment</description></item>
         /// <item><description>DATA_AGENT: Data Agent</description></item>

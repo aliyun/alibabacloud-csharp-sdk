@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
         /// <summary>
         /// <para>The FlowSpec information that describes this workflow. For specification details, see FlowSpec.</para>
-        /// <para>This operation updates only the workflow\&quot;s own information. Internal node information described in FlowSpec is not updated.</para>
+        /// <para>This operation updates only the workflow&quot;s own information. Internal node information described in FlowSpec is not updated.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateCodeReviewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the created code review.</para>
+        /// <para>The unique identifier of the created review.</para>
         /// 
         /// <b>Example:</b>
         /// <para>review-id</para>

@@ -44,14 +44,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string AcrInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The build configuration of the image.</para>
+        /// <para>The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.</para>
         /// </summary>
         [NameInMap("BuildConfig")]
         [Validation(Required=false)]
         public string BuildConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure idempotence.</para>
+        /// <para>The client token for idempotence.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.</para>
+        /// <para>The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>System_shell_20251201</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProviderImageId { get; set; }
 
         /// <summary>
-        /// <para>The reference data type of the image. Valid values:</para>
+        /// <para>The reference type of the image. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>ACR: ACR image repository.</description></item>
         /// <item><description>DataWorks: DataWorks official image.</description></item>

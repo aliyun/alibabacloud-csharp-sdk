@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ExecuteAdhocWorkflowInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The business date. The value is a timestamp.</para>
+        /// <para>The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1710239005403</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The project environment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Prod: production.</description></item>
-        /// <item><description>Dev: development.</description></item>
+        /// <item><description>Prod: Production.</description></item>
+        /// <item><description>Dev: Development.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The project ID.</para>
+        /// <para>The ID of the DataWorks workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<ExecuteAdhocWorkflowInstanceRequestTasks> Tasks { get; set; }
         public class ExecuteAdhocWorkflowInstanceRequestTasks : TeaModel {
             /// <summary>
-            /// <para>The client unique code of the task, which uniquely identifies the task.</para>
+            /// <para>The unique identifier specified by the client for the task. The <c>ClientUniqueCode</c> of each task must be unique within the same request.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ExecuteAdhocWorkflowInstanceRequestTasksDependencies> Dependencies { get; set; }
             public class ExecuteAdhocWorkflowInstanceRequestTasksDependencies : TeaModel {
                 /// <summary>
-                /// <para>The output identifier of the upstream task. Required when DependencyType is set to Normal.</para>
+                /// <para>The output identifier of the upstream task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pre.odps_sql_demo_0</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The variable value. Specify it in the <c>Upstream task Output:upstream task output variable name</c> format.</para>
+                    /// <para>The variable value. Specify the upstream task output identifier and the upstream task output variable name, separated by a colon (<c>:</c>).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>upstream_task_output:key1</para>
@@ -180,14 +180,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public ExecuteAdhocWorkflowInstanceRequestTasksOutputs Outputs { get; set; }
             public class ExecuteAdhocWorkflowInstanceRequestTasksOutputs : TeaModel {
                 /// <summary>
-                /// <para>The list of task output definitions.</para>
+                /// <para>The list of node output definitions.</para>
                 /// </summary>
                 [NameInMap("TaskOutputs")]
                 [Validation(Required=false)]
                 public List<ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs> TaskOutputs { get; set; }
                 public class ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs : TeaModel {
                     /// <summary>
-                    /// <para>The output identifier. Example: pre.odps_sql_demo_0.</para>
+                    /// <para>The output identifier.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>pre.odps_sql_demo_0</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The runtime environment configurations, such as the resource group information.</para>
+            /// <para>The runtime environment configuration, such as the resource group information.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("RuntimeResource")]

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListDeploymentPackagesResponseBodyData Data { get; set; }
         public class ListDeploymentPackagesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of deployment packages.</para>
+            /// <para>The list of returned deployment packages.</para>
             /// </summary>
             [NameInMap("Deployments")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Creator { get; set; }
 
                 /// <summary>
-                /// <para>The error message recorded when the deployment package fails to be executed.</para>
+                /// <para>The error message that is recorded when the deployment package fails to be executed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OK</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Executor { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the deployment package. You can use this ID to call the <a href="https://help.aliyun.com/document_detail/173950.html">GetDeployment</a> operation to obtain the details of the deployment package.</para>
+                /// <para>The ID of the deployment package. You can call the <a href="https://help.aliyun.com/document_detail/173950.html">GetDeployment</a> operation based on this ID to obtain the details of the deployment package.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>11111</para>
@@ -97,8 +97,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The current status of the deployment package. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>0: The deployment package is ready.</description></item>
-                /// <item><description>1: The deployment package is published.</description></item>
-                /// <item><description>2: The deployment package failed to be published.</description></item>
+                /// <item><description>1: The deployment package is deployed.</description></item>
+                /// <item><description>2: The deployment package failed to be deployed.</description></item>
                 /// <item><description>6: The deployment package is rejected.</description></item>
                 /// </list>
                 /// 
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>952795279527ab****</para>

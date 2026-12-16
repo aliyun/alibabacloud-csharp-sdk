@@ -59,10 +59,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The comparison operator. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>\&gt;</description></item>
-                    /// <item><description>\&gt;=</description></item>
-                    /// <item><description>\&lt;</description></item>
-                    /// <item><description>\&lt;=</description></item>
+                    /// <item><description>&gt;</description></item>
+                    /// <item><description>&gt;=</description></item>
+                    /// <item><description>&lt;</description></item>
+                    /// <item><description>&lt;=</description></item>
                     /// <item><description>!=</description></item>
                     /// <item><description>=</description></item>
                     /// </list>
@@ -113,8 +113,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The comparison operator. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>\&gt;</description></item>
-                    /// <item><description>\&gt;=</description></item>
+                    /// <item><description>&gt;</description></item>
+                    /// <item><description>&gt;=</description></item>
                     /// <item><description>&lt;</description></item>
                     /// <item><description>&lt;=</description></item>
                     /// <item><description>!=</description></item>
@@ -167,10 +167,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The comparison operator. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>\&gt;</description></item>
-                    /// <item><description>\&gt;=</description></item>
-                    /// <item><description>\&lt;</description></item>
-                    /// <item><description>\&lt;=</description></item>
+                    /// <item><description>&gt;</description></item>
+                    /// <item><description>&gt;=</description></item>
+                    /// <item><description>&lt;</description></item>
+                    /// <item><description>&lt;=</description></item>
                     /// <item><description>!=</description></item>
                     /// <item><description>=</description></item>
                     /// </list>

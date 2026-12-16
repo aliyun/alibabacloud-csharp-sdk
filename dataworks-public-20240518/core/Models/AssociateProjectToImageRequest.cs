@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class AssociateProjectToImageRequest : TeaModel {
         /// <summary>
-        /// <para>The image ID.</para>
+        /// <para>The ID of the image to associate with the workspace. Only custom images of the current tenant are supported. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImages">ListImages</a> operation, select the target image where <c>Official=false</c> in <c>PagingInfo.ImageList[]</c>, and use the <c>Id</c> from the same record.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when an error occurs during a deployment stage.</para>
+                /// <para>The error message returned when an error occurs in the deployment stage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Error message</para>
@@ -94,8 +94,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Message { get; set; }
 
                 /// <summary>
-                /// <para>The time when the deployment pipeline was updated.</para>
-                /// <para>The value is a 13-digit timestamp, such as <c>1702736654000</c>.</para>
+                /// <para>The update time.</para>
+                /// <para>The value is a 13-digit number, such as <c>1702736654000</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1702736654000</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Code { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the deployment stage.</para>
+                    /// <para>The description of the stage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Check before going online to development</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public Dictionary<string, object> Detail { get; set; }
 
                     /// <summary>
-                    /// <para>The error message returned when an error occurs during a deployment stage.</para>
+                    /// <para>The error message returned when an error occurs in the deployment stage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Error message</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Message { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the deployment stage.</para>
+                    /// <para>The name of the stage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Check before going online to development</para>
@@ -175,12 +175,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <para>The status of the deployment stage.</para>
                     /// <para>Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Init: Initialized.</description></item>
-                    /// <item><description>Running: Running.</description></item>
-                    /// <item><description>Success: Succeeded.</description></item>
-                    /// <item><description>Fail: Failed.</description></item>
-                    /// <item><description>Termination: Terminated.</description></item>
-                    /// <item><description>Cancel: Canceled.</description></item>
+                    /// <item><description>Init: The stage is initialized.</description></item>
+                    /// <item><description>Running: The stage is running.</description></item>
+                    /// <item><description>Success: The stage succeeded.</description></item>
+                    /// <item><description>Fail: The stage failed.</description></item>
+                    /// <item><description>Termination: The stage is terminated.</description></item>
+                    /// <item><description>Cancel: The stage is canceled.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -201,14 +201,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public int? Step { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the deployment stage. This parameter categorizes the operation type of the deployment stage.</para>
+                    /// <para>The type of the deployment stage. This parameter classifies the operation type of the deployment stage.</para>
                     /// <para>Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Deploy: Deployment operation.</description></item>
-                    /// <item><description>Check: Check operation.</description></item>
-                    /// <item><description>Offline: Undeployment operation.</description></item>
-                    /// <item><description>Build: Build operation.</description></item>
-                    /// <item><description>Delete: Delete operation.</description></item>
+                    /// <item><description>Deploy: The deployment operation.</description></item>
+                    /// <item><description>Check: The check operation.</description></item>
+                    /// <item><description>Offline: The offline operation.</description></item>
+                    /// <item><description>Build: The build operation.</description></item>
+                    /// <item><description>Delete: The delete operation.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -224,12 +224,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The status of the deployment pipeline.</para>
                 /// <para>Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Init: Initialized.</description></item>
-                /// <item><description>Running: Running.</description></item>
-                /// <item><description>Success: Succeeded.</description></item>
-                /// <item><description>Fail: Failed.</description></item>
-                /// <item><description>Termination: Terminated.</description></item>
-                /// <item><description>Cancel: Canceled.</description></item>
+                /// <item><description>Init: The pipeline is initialized.</description></item>
+                /// <item><description>Running: The pipeline is running.</description></item>
+                /// <item><description>Success: The pipeline succeeded.</description></item>
+                /// <item><description>Fail: The pipeline failed.</description></item>
+                /// <item><description>Termination: The pipeline is terminated.</description></item>
+                /// <item><description>Cancel: The pipeline is canceled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

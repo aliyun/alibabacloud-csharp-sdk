@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para>The alert condition of the data quality monitoring alert rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</para>
+        /// <para>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</para>
         /// </summary>
         [NameInMap("Condition")]
         [Validation(Required=false)]
         public string Condition { get; set; }
 
         /// <summary>
-        /// <para>The ID of the alert rule.</para>
+        /// <para>The ID of the data quality monitoring alert rule. You can obtain the ID from the <c>PageInfo.DataQualityAlertRules[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules">ListDataQualityAlertRules</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>105412</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string NotificationShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the project.</para>
+        /// <para>The ID of the DataWorks workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

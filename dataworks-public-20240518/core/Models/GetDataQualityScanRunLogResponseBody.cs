@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Log { get; set; }
 
             /// <summary>
-            /// <para>The start offset of the next log segment. A value of -1 indicates that all logs have been read.</para>
+            /// <para>The starting offset of the next log segment. A value of -1 indicates that all logs have been read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>512000</para>

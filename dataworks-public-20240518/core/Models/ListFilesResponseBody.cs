@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListFilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data details.</para>
+        /// <para>The details of the response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListFilesResponseBodyData Data { get; set; }
         public class ListFilesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The file details.</para>
+            /// <para>The details of the files.</para>
             /// </summary>
             [NameInMap("Files")]
             [Validation(Required=false)]
             public List<ListFilesResponseBodyDataFiles> Files { get; set; }
             public class ListFilesResponseBodyDataFiles : TeaModel {
                 /// <summary>
-                /// <para>The path of the folder where the file is stored.</para>
+                /// <para>The path of the folder where the file is located.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Business_process/my_first_business_process/MaxCompute/ods_layer</para>
@@ -34,12 +34,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string AbsoluteFolderPath { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the automatic parsing feature is enabled for the file. Valid values:</para>
+                /// <para>Specifies whether the automatic parsing feature is enabled for the file. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>true: The file automatically parses code.</description></item>
                 /// <item><description>false: The file does not automatically parse code.</description></item>
                 /// </list>
-                /// <para>This parameter corresponds to the &quot;Code Parsing&quot; option when you select &quot;Same Cycle&quot; in &quot;Scheduling Configuration &gt; Scheduling Dependencies&quot; for a Data Studio task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+                /// <para>This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -48,14 +48,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 [Validation(Required=false)]
                 public bool? AutoParsing { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The ID of the workflow to which the file belongs. This field is deprecated. Use the BusinessId field instead.</para>
+                /// <para><b>[Deprecated]</b> The ID of the workflow to which the file belongs. Use the BusinessId field instead.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300000</para>
                 /// </summary>
                 [NameInMap("BizId")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public long? BizId { get; set; }
 
                 /// <summary>
@@ -69,7 +72,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? BusinessId { get; set; }
 
                 /// <summary>
-                /// <para>The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).</para>
+                /// <para>The current commit status of the file. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>0: The latest code is not committed.</description></item>
+                /// <item><description>1: The latest code is committed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -79,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? CommitStatus { get; set; }
 
                 /// <summary>
-                /// <para>The name of the data source used when the task corresponding to the file is executed.</para>
+                /// <para>The name of the data source used to run the task corresponding to the file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>odps_source</para>
@@ -88,18 +95,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 [Validation(Required=false)]
                 public string ConnectionName { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> This parameter is deprecated. You can call the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation to query file content.</para>
+                /// <para>Deprecated. Call <c>GetFile</c> to retrieve the file content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SHOW TABLES;</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the file was created, in milliseconds.</para>
+                /// <para>The timestamp in milliseconds when the file was created.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1593950832000</para>
@@ -139,7 +149,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FileDescription { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the folder where the file is stored.</para>
+                /// <para>The ID of the folder where the file is located.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2735c2****</para>
@@ -169,7 +179,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>The file type. Different file types have different codes. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</para>
+                /// <para>The type of the file. Different file types use different code types. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node types</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -179,8 +189,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? FileType { get; set; }
 
                 /// <summary>
-                /// <para>If the current file is a MaxCompute resource file, this field indicates whether the resource file needs to be uploaded to MaxCompute.</para>
-                /// <para>This parameter needs to be configured only when the file is a MaxCompute resource file.</para>
+                /// <para>Indicates whether the resource file needs to be uploaded to MaxCompute if the current file is a MaxCompute resource file.</para>
+                /// <para>You need to configure this parameter only when the file is a MaxCompute resource file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -190,7 +200,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? IsMaxCompute { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp of the last file edit, in milliseconds.</para>
+                /// <para>The timestamp in milliseconds when the file was last edited.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1593950832000</para>
@@ -230,7 +240,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>If the current file is an internal file of a combined node, this field indicates the ID of the corresponding combined node file.</para>
+                /// <para>The ID of the corresponding combination node file if the current file is an internal file of a combination node file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>-1</para>
@@ -243,11 +253,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The functional module to which the file belongs. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>NORMAL: Data Studio.</description></item>
-                /// <item><description>MANUAL: manual node.</description></item>
-                /// <item><description>MANUAL_BIZ: manual workflow.</description></item>
-                /// <item><description>SKIP: dry-run scheduling in Data Studio.</description></item>
-                /// <item><description>ADHOCQUERY: ad hoc query.</description></item>
-                /// <item><description>COMPONENT: component management.</description></item>
+                /// <item><description>MANUAL: Manual task.</description></item>
+                /// <item><description>MANUAL_BIZ: Manual workflow.</description></item>
+                /// <item><description>SKIP: Dry run in Data Studio.</description></item>
+                /// <item><description>ADHOCQUERY: Ad hoc query.</description></item>
+                /// <item><description>COMPONENT: Component management.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -260,7 +270,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The page number of the returned data.</para>
+            /// <para>The page number of the requested data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -270,7 +280,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of data entries returned on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -280,7 +290,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that meet the conditions.</para>
+            /// <para>The total number of entries that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>13</para>
@@ -322,7 +332,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. You can use this ID to troubleshoot errors.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-****</para>

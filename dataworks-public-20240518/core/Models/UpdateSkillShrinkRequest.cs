@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateSkillShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.</para>
+        /// <para>The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/skill.zip">https://example.com/skill.zip</a></para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string BundleUrl { get; set; }
 
         /// <summary>
-        /// <para>The Skill description.</para>
+        /// <para>The description of the skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Data analytics skill</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? ExpectedVersion { get; set; }
 
         /// <summary>
-        /// <para>The extended metadata (key-value pairs).</para>
+        /// <para>The extended metadata as key-value pairs.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;appId\&quot;:\&quot;APP_Q2SDWKIGFWNZTR68K1GQ\&quot;}</para>
+        /// <para>{&quot;appId&quot;: &quot;APP_Q2SDWKIGFWNZTR68K1GQ&quot;}</para>
         /// </summary>
         [NameInMap("Extra")]
         [Validation(Required=false)]
         public string ExtraShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the Skill to update.</para>
+        /// <para>The name of the skill to update.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,10 +61,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The SKILL.md body content. Mutually exclusive with BundleUrl.</para>
+        /// <para>Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</para>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("PublishImmediately")]
+        [Validation(Required=false)]
+        public bool? PublishImmediately { get; set; }
+
+        /// <summary>
+        /// <para>The body of SKILL.md. Mutually exclusive with BundleUrl.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</para>
         /// </summary>
         [NameInMap("SkillMdOverride")]
         [Validation(Required=false)]
@@ -81,7 +91,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string VersionNote { get; set; }
 
         /// <summary>
-        /// <para>The visibility scope. The corresponding field is used based on the visibility level.</para>
+        /// <para>The visibility scope. The corresponding fields are used based on the visibility level.</para>
         /// </summary>
         [NameInMap("VisibilityScope")]
         [Validation(Required=false)]

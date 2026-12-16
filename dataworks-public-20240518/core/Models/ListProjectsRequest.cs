@@ -10,18 +10,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListProjectsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud resource group to which the workspaces belong. You can log on to the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a> and go to the Resource Group page to query the ID.</para>
-        /// <para>This parameter is used to query the information about workspaces that belong to a specific resource group.</para>
+        /// <para>The ID of the Alibaba Cloud resource group to which the workspace belongs. You can log on to the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a> and go to the Resource Groups page to obtain the ID. You can use this parameter to query the details of workspaces that belong to the specified resource group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>rg-acfmzbn7pti3zff</para>
+        /// <para>rg-acfmzbn****</para>
         /// </summary>
         [NameInMap("AliyunResourceGroupId")]
         [Validation(Required=false)]
         public string AliyunResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags. This parameter queries workspaces that have any of the specified tag key-value pairs.</para>
+        /// <para>The list of tags. You can use this parameter to query the details of workspaces that have any of the specified tag key-value pairs.</para>
         /// </summary>
         [NameInMap("AliyunResourceTags")]
         [Validation(Required=false)]
@@ -50,13 +49,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether the development environment is enabled. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>true: The development environment is enabled. In this case, the development environment is isolated from the production environment in a workspace.</para>
-        /// </description></item>
-        /// <item><description><para>false: The development environment is disabled. In this case, only the production environment is used in a workspace.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>Specifies whether to query only standard mode workspaces. If you set this parameter to <c>true</c>, only workspaces with an independent development environment enabled are returned. If you set this parameter to <c>false</c> or leave it empty, workspaces in both modes are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -66,7 +59,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? DevEnvironmentEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the developer role is disabled. Valid values: false (enabled, default) and true (disabled). This parameter filters workspaces by whether the developer role is enabled or disabled.</para>
+        /// <para>Specifies whether the development role is disabled. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>false: The development role is enabled. This is the default value.</description></item>
+        /// <item><description>true: The development role is disabled.</description></item>
+        /// </list>
+        /// <para>You can use this parameter to query the details of workspaces based on whether the development role is enabled or disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -76,21 +74,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? DevRoleDisabled { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the DataWorks workspaces.</para>
+        /// <para>The IDs of the DataWorks workspaces. You can use this parameter to query the details of specific workspaces by their IDs.</para>
         /// </summary>
         [NameInMap("Ids")]
         [Validation(Required=false)]
         public List<long?> Ids { get; set; }
 
         /// <summary>
-        /// <para>The names of the DataWorks workspaces.</para>
+        /// <para>The names of the DataWorks workspaces. You can use this parameter to query the details of specific workspaces by their names.</para>
         /// </summary>
         [NameInMap("Names")]
         [Validation(Required=false)]
         public List<string> Names { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number of the requested data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -110,13 +108,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether scheduling of Platform for AI (PAI) tasks is enabled. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.</para>
-        /// </description></item>
-        /// <item><description><para>false: Scheduling of PAI tasks is disabled.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>Specifies whether to query only workspaces with PAI node scheduling enabled. If you set this parameter to <c>true</c>, only workspaces with this feature enabled are returned. If you set this parameter to <c>false</c> or leave it empty, a conditional query is performed based on other conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -126,7 +118,19 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? PaiTaskEnabled { get; set; }
 
         /// <summary>
-        /// <para>The status of the workspaces. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed). This parameter filters workspaces by the specified status.</para>
+        /// <para>The workspace status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Available: The workspace runs normally.</description></item>
+        /// <item><description>Initializing: The workspace is being initialized.</description></item>
+        /// <item><description>InitFailed: The workspace fails to be initialized.</description></item>
+        /// <item><description>Forbidden: The workspace is manually disabled.</description></item>
+        /// <item><description>Deleting: The workspace is being deleted.</description></item>
+        /// <item><description>DeleteFailed: The workspace fails to be deleted.</description></item>
+        /// <item><description>Frozen: The workspace is frozen due to an overdue payment.</description></item>
+        /// <item><description>Updating: The workspace is being updated.</description></item>
+        /// <item><description>UpdateFailed: The workspace fails to be updated.</description></item>
+        /// </list>
+        /// <para>You can use this parameter to query the details of workspaces that are in the specified status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Available</para>

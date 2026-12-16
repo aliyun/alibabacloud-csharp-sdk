@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DestinationDataSourceSettingsShrink { get; set; }
 
         /// <summary>
-        /// <para>The type of the destination data source. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, Hive.</para>
+        /// <para>The type of the destination data source. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, and Hive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Hologres</para>
@@ -181,13 +181,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         ///    id          BIGINT PRIMARY KEY,
         ///    &quot;decimal&quot;   DECIMAL(38,18)
         /// );
-        /// CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;time_to_live_in_seconds\&quot;, \&quot;3153600000\&quot;);
-        /// CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;orientation\&quot;, \&quot;column\&quot;);
-        /// CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;binlog.level\&quot;, \&quot;replica\&quot;);
-        /// CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;binlog.ttl\&quot;, \&quot;2592000\&quot;);
-        /// CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;bitmap_columns\&quot;, \&quot;&quot;text&quot;,&quot;char&quot;,&quot;varchar&quot;\&quot;);
-        /// CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;dictionary_encoding_columns\&quot;, \&quot;&quot;text&quot;:auto,&quot;bytea&quot;:auto,&quot;char&quot;:auto,&quot;varchar&quot;:auto\&quot;);
-        /// CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;distribution_key\&quot;, \&quot;&quot;id&quot;\&quot;);
+        /// CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;time_to_live_in_seconds&quot;, &quot;3153600000&quot;);
+        /// CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;orientation&quot;, &quot;column&quot;);
+        /// CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;binlog.level&quot;, &quot;replica&quot;);
+        /// CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;binlog.ttl&quot;, &quot;2592000&quot;);
+        /// CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;bitmap_columns&quot;, &quot;&quot;text&quot;,&quot;char&quot;,&quot;varchar&quot;&quot;);
+        /// CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;dictionary_encoding_columns&quot;, &quot;&quot;text&quot;:auto,&quot;bytea&quot;:auto,&quot;char&quot;:auto,&quot;varchar&quot;:auto&quot;);
+        /// CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;distribution_key&quot;, &quot;&quot;id&quot;&quot;);
         /// COMMIT;
         /// &quot;,
         ///                 &quot;ddlType&quot;: &quot;STRUCT&quot;
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string JobName { get; set; }
 
         /// <summary>
-        /// <para>The task-level settings, including DDL handling policies, source-to-destination column data type mapping policies, and task runtime parameters.</para>
+        /// <para>The settings at the synchronization task level, including DDL processing policies, column data type mapping policies between the source and destination, and task runtime parameters.</para>
         /// </summary>
         [NameInMap("JobSettings")]
         [Validation(Required=false)]
@@ -250,13 +250,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>DatabaseRealtimeMigration: real-time migration of entire databases. Performs streaming synchronization of multiple tables from multiple source databases. Supports full-only, incremental-only, or full and incremental synchronization.</para>
+        /// <item><description><para>DatabaseRealtimeMigration: Real-time synchronization of an entire database. This type synchronizes multiple tables from multiple source databases in streaming mode. It supports full synchronization only, incremental synchronization only, or both full and incremental synchronization.</para>
         /// </description></item>
-        /// <item><description><para>DatabaseOfflineMigration: offline migration of entire databases. Performs batch synchronization of multiple tables from multiple source databases. Supports full-only, incremental-only, or full and incremental synchronization.</para>
+        /// <item><description><para>DatabaseOfflineMigration: Offline synchronization of an entire database. This type synchronizes multiple tables from multiple source databases in batch mode. It supports full synchronization only, incremental synchronization only, or both full and incremental synchronization.</para>
         /// </description></item>
-        /// <item><description><para>SingleTableRealtimeMigration: real-time migration of a single table. Performs streaming synchronization of a single source table.</para>
+        /// <item><description><para>SingleTableRealtimeMigration: Real-time synchronization of a single table. This type synchronizes a single source table in streaming mode.</para>
         /// </description></item>
         /// </list>
+        /// <para>The task type must be used in combination with the source data source type, destination data source type, and MigrationType. For example, to synchronize an entire MySQL database to Hologres in real time, set SourceDataSourceType to MySQL, DestinationDataSourceType to Hologres, JobType to DatabaseRealtimeMigration, and MigrationType to FullAndRealtimeIncremental. This configuration performs full synchronization first and then continuous incremental synchronization. For other source and destination data sources, refer to <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/supported-data-source-types-and-read-and-write-operations/">Supported data source types and read and write operations</a> to select a synchronization scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DatabaseRealtimeMigration</para>
@@ -268,11 +269,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The synchronization type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>FullAndRealtimeIncremental: full and real-time incremental synchronization for entire databases in real time.</description></item>
-        /// <item><description>RealtimeIncremental: real-time incremental synchronization for single tables in real time.</description></item>
-        /// <item><description>Full: full synchronization for entire databases offline.</description></item>
-        /// <item><description>OfflineIncremental: offline incremental synchronization for entire databases offline.</description></item>
-        /// <item><description>FullAndOfflineIncremental: full and offline incremental synchronization for entire databases offline.</description></item>
+        /// <item><description>FullAndRealtimeIncremental: Full and real-time incremental synchronization, which applies to real-time synchronization of an entire database.</description></item>
+        /// <item><description>RealtimeIncremental: Real-time incremental synchronization, which applies to real-time synchronization of a single table.</description></item>
+        /// <item><description>Full: Full synchronization, which applies to offline synchronization of an entire database.</description></item>
+        /// <item><description>OfflineIncremental: Offline incremental synchronization, which applies to offline synchronization of an entire database.</description></item>
+        /// <item><description>FullAndOfflineIncremental: Full and offline incremental synchronization, which applies to offline synchronization of an entire database.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -304,7 +305,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
         /// <summary>
         /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to obtain the ID.</para>
-        /// <para>This parameter specifies the DataWorks workspace for this API call.</para>
+        /// <para>This parameter is used to determine the DataWorks workspace used when you invoke this API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -314,7 +315,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The resource settings.</para>
+        /// <para>The resource settings of the synchronization task. This parameter is required when you configure the task by using request parameters. When you use FileSpec to create a task, specify the resource settings in the resourceSettings node of the script.</para>
         /// </summary>
         [NameInMap("ResourceSettings")]
         [Validation(Required=false)]
@@ -328,7 +329,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SourceDataSourceSettingsShrink { get; set; }
 
         /// <summary>
-        /// <para>The type of the source data source. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, ClickHouse.</para>
+        /// <para>The type of the source data source. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, and ClickHouse.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySQL</para>
@@ -338,7 +339,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SourceDataSourceType { get; set; }
 
         /// <summary>
-        /// <para>The list of synchronization object transformation mappings. Each element describes a group of source object selection rules and the transformation rules applied to that group.</para>
+        /// <para>The list of transformation mappings for synchronization objects. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.</para>
         /// <remarks>
         /// <para>[ { &quot;SourceObjectSelectionRules&quot;:[ { &quot;ObjectType&quot;:&quot;Database&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;biz_db&quot; }, { &quot;ObjectType&quot;:&quot;Schema&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;s1&quot; }, { &quot;ObjectType&quot;:&quot;Table&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;table1&quot; } ], &quot;TransformationRuleNames&quot;:[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot; } ] } ]</para>
         /// </remarks>
@@ -348,7 +349,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TableMappingsShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of synchronization object transformation rule definitions.</para>
+        /// <para>The list of transformation rule definitions for synchronization objects.</para>
         /// <remarks>
         /// <para>[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot;, &quot;RuleExpression&quot;:&quot;{&quot;expression&quot;:&quot;${srcDatasoureName}_${srcDatabaseName}&quot;}&quot; } ]</para>
         /// </remarks>

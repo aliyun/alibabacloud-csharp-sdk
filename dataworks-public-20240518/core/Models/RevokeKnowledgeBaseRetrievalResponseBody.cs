@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The DataWorks user ID that receives the share. When a new user is added, the system verifies that the user is a member of the same tenant.</para>
+            /// <para>The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000000000000000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string PrincipalId { get; set; }
 
             /// <summary>
-            /// <para>The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.</para>
+            /// <para>The type of principal receiving the share. This field is optional in requests and defaults to <c>USER</c>. The response always returns <c>USER</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER</para>

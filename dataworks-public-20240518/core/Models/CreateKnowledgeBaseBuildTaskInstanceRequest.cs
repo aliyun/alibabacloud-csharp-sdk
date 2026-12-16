@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateKnowledgeBaseBuildTaskInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency key for this creation request. We recommend providing it for automatic retries. Reuse the same value when retrying the same operation.</para>
+        /// <para>The idempotency token for this creation request. We recommend providing it for automatic retries. Use the same token when retrying the same operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>run-001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base ID.</para>
+        /// <para>The ID of the associated knowledge base.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The source task ID.</para>
+        /// <para>The ID of the source task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The list of workspace roles assigned to the workspace member.</para>
+                /// <para>The list of workspace roles granted to the workspace member.</para>
                 /// </summary>
                 [NameInMap("Roles")]
                 [Validation(Required=false)]
@@ -83,9 +83,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The type of the workspace role. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>UserCustom: Custom role.</para>
+                    /// <item><description><para>UserCustom: custom role.</para>
                     /// </description></item>
-                    /// <item><description><para>System: System role.</para>
+                    /// <item><description><para>System: system role.</para>
                     /// </description></item>
                     /// </list>
                     /// 
@@ -101,9 +101,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The status of the workspace member. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Normal: Normal.</para>
+                /// <item><description><para>Normal: The member is normal.</para>
                 /// </description></item>
-                /// <item><description><para>Forbidden: Disabled.</para>
+                /// <item><description><para>Forbidden: The member is disabled.</para>
                 /// </description></item>
                 /// </list>
                 /// 

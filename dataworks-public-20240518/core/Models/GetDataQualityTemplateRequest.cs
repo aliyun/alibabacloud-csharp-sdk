@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetDataQualityTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The data quality rule template ID.</para>
+        /// <para>The ID of the data quality rule template. You can use the <c>Id</c> returned when the template is created, or obtain it from <c>PageInfo.DataQualityTemplates[].Id</c> in the response of <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates">ListDataQualityTemplates</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>a7ef0634-20ec-4a7c-a214-54020f91XXXX</para>
+        /// <para>USER_DEFINED:2001</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]

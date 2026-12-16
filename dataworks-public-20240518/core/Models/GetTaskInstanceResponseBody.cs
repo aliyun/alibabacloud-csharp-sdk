@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetTaskInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22C97E95-F023-56B5-8852-B1A77****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CreateUser { get; set; }
 
             /// <summary>
-            /// <para>The information about the data source associated with the instance.</para>
+            /// <para>The data source associated with the instance.</para>
             /// </summary>
             [NameInMap("DataSource")]
             [Validation(Required=false)]
@@ -142,10 +142,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The type of the variable. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Constant: The variable is a constant.</description></item>
-                    /// <item><description>PassThrough: The variable is the output of a parameter node.</description></item>
-                    /// <item><description>System: The variable is a system variable.</description></item>
-                    /// <item><description>NodeOutput: The variable is the script output.</description></item>
+                    /// <item><description>Constant: Constant.</description></item>
+                    /// <item><description>PassThrough: Output of a parameter node.</description></item>
+                    /// <item><description>System: System variable.</description></item>
+                    /// <item><description>NodeOutput: Script output.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -245,10 +245,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The type of the variable. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Constant: The variable is a constant.</description></item>
-                    /// <item><description>PassThrough: The variable is the output of a parameter node.</description></item>
-                    /// <item><description>System: The variable is a system variable.</description></item>
-                    /// <item><description>NodeOutput: The variable is the script output.</description></item>
+                    /// <item><description>Constant: Constant.</description></item>
+                    /// <item><description>PassThrough: Output of a parameter node.</description></item>
+                    /// <item><description>System: System variable.</description></item>
+                    /// <item><description>NodeOutput: Script output.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The period number. This indicates the sequence of the execution cycle for the task instance on the current day.</para>
+            /// <para>The period sequence number, which indicates the cycle round of the task instance on the current day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PeriodNumber { get; set; }
 
             /// <summary>
-            /// <para>The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</para>
+            /// <para>The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ProjectEnv { get; set; }
 
             /// <summary>
-            /// <para>The project ID.</para>
+            /// <para>The ID of the DataWorks workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -327,10 +327,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The configuration that specifies whether the task can be rerun. Valid values:</para>
+            /// <para>Specifies whether the task can be rerun. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>AllDenied: The task cannot be rerun regardless of whether it fails or succeeds.</description></item>
-            /// <item><description>AllAllowed: The task can be rerun regardless of whether it fails or succeeds.</description></item>
+            /// <item><description>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</description></item>
+            /// <item><description>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</description></item>
             /// <item><description>FailureAllowed: The task can be rerun only if it fails.</description></item>
             /// </list>
             /// 
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RerunMode { get; set; }
 
             /// <summary>
-            /// <para>The current number of runs. Default value: 1.</para>
+            /// <para>The run sequence number of the task instance, starting from <c>1</c>. The sequence number increments each time the task is rerun.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -359,7 +359,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetTaskInstanceResponseBodyTaskInstanceRuntime Runtime { get; set; }
             public class GetTaskInstanceResponseBodyTaskInstanceRuntime : TeaModel {
                 /// <summary>
-                /// <para>The machine on which the task is executed.</para>
+                /// <para>The machine where the task is executed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai.1.2</para>
@@ -381,7 +381,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The information about the resource group associated with the instance.</para>
+            /// <para>The resource group associated with the instance.</para>
             /// </summary>
             [NameInMap("RuntimeResource")]
             [Validation(Required=false)]
@@ -420,7 +420,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The information about the execution script.</para>
+            /// <para>The script execution information.</para>
             /// </summary>
             [NameInMap("Script")]
             [Validation(Required=false)]
@@ -461,15 +461,15 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The running status of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>NotRun: Not run.</description></item>
-            /// <item><description>Running: Running.</description></item>
-            /// <item><description>WaitTime: Waiting for the trigger time.</description></item>
-            /// <item><description>CheckingCondition: Checking branch conditions.</description></item>
-            /// <item><description>WaitResource: Waiting for resources.</description></item>
-            /// <item><description>Failure: Execution failed.</description></item>
-            /// <item><description>Success: Execution succeeded.</description></item>
-            /// <item><description>Checking: Submitted for data quality check.</description></item>
-            /// <item><description>WaitTrigger: Waiting for an external trigger. Triggered nodes change to this status after the waiting time.</description></item>
+            /// <item><description>NotRun: The instance is not run.</description></item>
+            /// <item><description>Running: The instance is running.</description></item>
+            /// <item><description>WaitTime: The instance is waiting for the trigger time.</description></item>
+            /// <item><description>CheckingCondition: The branch condition is being checked.</description></item>
+            /// <item><description>WaitResource: The instance is waiting for resources.</description></item>
+            /// <item><description>Failure: The execution failed.</description></item>
+            /// <item><description>Success: The execution succeeded.</description></item>
+            /// <item><description>Checking: The instance is submitted for data quality check.</description></item>
+            /// <item><description>WaitTrigger: The instance is waiting for an external trigger. A trigger node changes to this status after the waiting time.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -480,7 +480,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The list of task tags.</para>
+            /// <para>The list of node tags.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
@@ -539,8 +539,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The timeout period for task execution, in seconds.</para>
-            /// <para>Note: The scheduling system rounds the configured value to the nearest hour.</para>
+            /// <para>The timeout period for task execution, in seconds. Note: The scheduling system rounds the configured value to a whole number of hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3600</para>
@@ -550,18 +549,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? Timeout { get; set; }
 
             /// <summary>
-            /// <para>The run mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</para>
+            /// <para>The running mode when the task is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Normal: The task is a normal scheduled task and is scheduled on a daily basis.</description></item>
-            /// <item><description>Manual: The task is a manual task and is not scheduled on a daily basis.</description></item>
-            /// <item><description>Pause: The task is paused. It is scheduled on a daily basis, but is directly set to failed when the scheduling is triggered.</description></item>
-            /// <item><description>Skip: The task performs a dry run. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.</description></item>
-            /// <item><description>SkipUnchoose: The task is an unselected task in a temporary workflow. It exists only in temporary workflows and is directly set to successful when the scheduling is triggered.</description></item>
-            /// <item><description>SkipCycle: The task is a weekly or monthly task that has not reached its execution cycle. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.</description></item>
-            /// <item><description>ConditionUnchoose: The downstream node is not selected by an upstream branch (IF) node. The task is directly set to a dry run.</description></item>
-            /// <item><description>RealtimeDeprecated: The task is an expired periodic instance generated in real time. It is directly set to successful.</description></item>
-            /// <item><description>PauseCalendar: The instance is paused due to a referenced calendar.</description></item>
-            /// <item><description>SkipCalendar: The instance performs a dry run due to a referenced calendar.</description></item>
+            /// <item><description>Normal: Normal scheduled task, which is scheduled on a daily basis.</description></item>
+            /// <item><description>Manual: Manual task, which is not scheduled on a daily basis.</description></item>
+            /// <item><description>Pause: Paused task, which is scheduled on a daily basis but is directly set to failed when the scheduling starts.</description></item>
+            /// <item><description>Skip: Dry-run task, which is scheduled on a daily basis but is directly set to successful when the scheduling starts.</description></item>
+            /// <item><description>SkipUnchoose: Unselected task in a temporary workflow. This type of task exists only in temporary workflows and is directly set to successful when the scheduling starts.</description></item>
+            /// <item><description>SkipCycle: Weekly or monthly task that has not reached its running cycle. It is scheduled on a daily basis but is directly set to successful when the scheduling starts.</description></item>
+            /// <item><description>ConditionUnchoose: Downstream node that is not selected by an upstream branch (IF) node. The task directly becomes a dry-run task.</description></item>
+            /// <item><description>RealtimeDeprecated: Real-time generated periodic instance that has expired. Instances of this type are directly set to successful.</description></item>
+            /// <item><description>PauseCalendar: Instance paused due to a referenced calendar.</description></item>
+            /// <item><description>SkipCalendar: Instance set to dry-run due to a referenced calendar.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -584,8 +583,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The trigger type. You can obtain the trigger type from the Trigger.Type response parameter of the GetTask operation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Scheduler: The task is triggered by a scheduling cycle.</description></item>
-            /// <item><description>Manual: The task is triggered manually.</description></item>
+            /// <item><description>Scheduler: Triggered by a scheduling cycle.</description></item>
+            /// <item><description>Manual: Manually triggered.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -606,7 +605,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? UnifiedWorkflowInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance starts waiting for resources.</para>
+            /// <para>The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1710239005403</para>
@@ -616,7 +615,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? WaitingResourceTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance starts waiting for the scheduled trigger. The value is a 13-digit UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the instance entered the trigger waiting state. The value is a 13-digit UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1710239005403</para>
@@ -626,7 +625,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? WaitingTriggerTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the workflow to which the task instance belongs.</para>
+            /// <para>The ID of the workflow.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234</para>
@@ -636,7 +635,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? WorkflowId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the workflow instance to which the task instance belongs.</para>
+            /// <para>The ID of the workflow instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1234</para>
@@ -646,14 +645,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? WorkflowInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the workflow instance to which the task instance belongs. Valid values:</para>
+            /// <para>The type of the workflow instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SmokeTest: The instance is a smoke test.</description></item>
-            /// <item><description>SupplementData: The instance is for data backfill.</description></item>
-            /// <item><description>Manual: The instance is a manual task.</description></item>
-            /// <item><description>ManualWorkflow: The instance is a manual workflow.</description></item>
-            /// <item><description>Normal: The instance uses periodic scheduling.</description></item>
-            /// <item><description>ManualFlow: The instance is a manually executed business flow.</description></item>
+            /// <item><description>SmokeTest: Test.</description></item>
+            /// <item><description>SupplementData: Data backfill.</description></item>
+            /// <item><description>Manual: Manual task.</description></item>
+            /// <item><description>ManualWorkflow: Manual workflow.</description></item>
+            /// <item><description>Normal: Periodic scheduling.</description></item>
+            /// <item><description>ManualFlow: Manually executed business flow.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -664,7 +663,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string WorkflowInstanceType { get; set; }
 
             /// <summary>
-            /// <para>The name of the workflow to which the task instance belongs.</para>
+            /// <para>The name of the workflow.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test workflow</para>

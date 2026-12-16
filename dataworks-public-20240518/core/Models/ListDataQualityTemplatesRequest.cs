@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataQualityTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The catalog path to which the data quality template belongs.</para>
+        /// <para>The directory path where the template is located. Directory levels are separated by a forward slash (/). If specified, only templates in the specified directory are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/timeliness/ods_layer</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Catalog { get; set; }
 
         /// <summary>
-        /// <para>The template rule name for fuzzy match.</para>
+        /// <para>The keyword for fuzzy matching the template rule name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>table_rows</para>

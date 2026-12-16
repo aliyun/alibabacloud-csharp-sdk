@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ReplyAgentSessionShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The JSON-RPC correlation ID for the current reply request. It is returned as-is in the response and is different from PermissionRequestId.</para>
+        /// <para>The JSON-RPC correlation ID for this reply request. It is returned as-is in the response and is different from PermissionRequestId.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

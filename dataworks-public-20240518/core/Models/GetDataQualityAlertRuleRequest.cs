@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetDataQualityAlertRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The data quality monitoring alert rule ID.</para>
+        /// <para>The ID of the data quality alert rule. You can obtain the ID from the <c>PageInfo.DataQualityAlertRules[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules">ListDataQualityAlertRules</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113642</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetDataQualityScanRunRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the data quality monitor run record.</para>
+        /// <para>The ID of the data quality scan run. This parameter is required. You can obtain the ID from the PageInfo.DataQualityScanRuns[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScanRuns">ListDataQualityScanRuns</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1006059507</para>

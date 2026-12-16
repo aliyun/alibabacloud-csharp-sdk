@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class BatchUpdateTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The comment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>this is a comment</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The list of tasks.</para>
+        /// <para>The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.</para>
         /// </summary>
         [NameInMap("Tasks")]
         [Validation(Required=false)]
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The description of the task.</para>
+            /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -56,10 +56,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The project environment. Valid values:</para>
+            /// <para>The workspace environment. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Prod: Production.</description></item>
-            /// <item><description>Dev: Development.</description></item>
+            /// <item><description><c>Prod</c>: production</description></item>
+            /// <item><description><c>Dev</c>: development</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the task.</para>
+            /// <para>The ID of the node to update. You can obtain the ID from the <c>PagingInfo.Tasks[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The name of the task.</para>
+            /// <para>The name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SQL node</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The account ID of the task owner.</para>
+            /// <para>The account ID of the node owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The retry time interval, in seconds.</para>
+            /// <para>The retry interval, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -111,11 +111,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? RerunInterval { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the task can be rerun. Valid values:</para>
+            /// <para>The configuration that specifies whether a node can be rerun. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>AllDenied: The task cannot be rerun after either success or failure.</description></item>
-            /// <item><description>FailureAllowed: The task can be rerun only after failure.</description></item>
-            /// <item><description>AllAllowed: The task can be rerun after either success or failure.</description></item>
+            /// <item><description>AllDenied: The node cannot be rerun regardless of success or failure.</description></item>
+            /// <item><description>FailureAllowed: The node can be rerun only if it fails.</description></item>
+            /// <item><description>AllAllowed: The node can be rerun regardless of success or failure.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RerunMode { get; set; }
 
             /// <summary>
-            /// <para>The number of retries. This parameter takes effect only when the task is configured to allow reruns.</para>
+            /// <para>The number of retries. This parameter takes effect only when the node is configured to be rerunnable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -136,14 +136,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? RerunTimes { get; set; }
 
             /// <summary>
-            /// <para>The runtime environment configurations, such as the resource group information.</para>
+            /// <para>The runtime environment configuration, such as the resource group information.</para>
             /// </summary>
             [NameInMap("RuntimeResource")]
             [Validation(Required=false)]
             public BatchUpdateTasksRequestTasksRuntimeResource RuntimeResource { get; set; }
             public class BatchUpdateTasksRequestTasksRuntimeResource : TeaModel {
                 /// <summary>
-                /// <para>The number of compute units (CUs) consumed by the task run configuration.</para>
+                /// <para>The CU consumption configured for node execution.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.25</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Cu { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the image configured for task execution.</para>
+                /// <para>The ID of the image configured for node execution.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-xxxxxx</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Image { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the scheduling resource group configured for task execution.</para>
+                /// <para>The identifier of the scheduling resource group configured for node execution.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>S_res_group_524258031846018_1684XXXXXXXXX</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The list of task tags.</para>
+            /// <para>The list of node tags.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The timeout period for task execution, in seconds. The value must be greater than 3600.</para>
+            /// <para>The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The specified number of seconds is rounded down to the nearest hour.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3600</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? Timeout { get; set; }
 
             /// <summary>
-            /// <para>The task trigger type.</para>
+            /// <para>The trigger mode of the node.</para>
             /// </summary>
             [NameInMap("Trigger")]
             [Validation(Required=false)]
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Cron { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: <c>yyyy-mm-dd hh:mm:ss</c>.</para>
+                /// <para>The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is <c>yyyy-mm-dd hh:mm:ss</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9999-01-01 00:00:00</para>
@@ -242,11 +242,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EndTime { get; set; }
 
                 /// <summary>
-                /// <para>The run mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</para>
+                /// <para>The execution mode when triggered. This parameter takes effect only when type is set to Scheduler. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Pause: Paused.</description></item>
-                /// <item><description>Skip: Dry run.</description></item>
-                /// <item><description>Normal: Normal execution.</description></item>
+                /// <item><description>Pause: Pauses the task.</description></item>
+                /// <item><description>Skip: Performs a dry run.</description></item>
+                /// <item><description>Normal: Runs the task normally.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Recurrence { get; set; }
 
                 /// <summary>
-                /// <para>The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler. Format: <c>yyyy-mm-dd hh:mm:ss</c>.</para>
+                /// <para>The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is <c>yyyy-mm-dd hh:mm:ss</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1970-01-01 00:00:00</para>
@@ -269,8 +269,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The trigger type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Scheduler: Triggered by a scheduling cycle.</description></item>
-                /// <item><description>Manual: Manually triggered.</description></item>
+                /// <item><description><c>Scheduler</c>: triggered by a scheduling cycle</description></item>
+                /// <item><description><c>Manual</c>: triggered manually</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>

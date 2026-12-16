@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class DeleteAgentSessionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The JSON-RPC response. It returns Result upon success and Error upon protocol errors.</para>
+        /// <para>The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.</para>
         /// </summary>
         [NameInMap("JsonRpcResponse")]
         [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The JSON-RPC correlation identifier for the current request. It is passed by the caller and returned as-is.</para>
+            /// <para>The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as-is.</para>
             /// 
             /// <b>Example:</b>
             /// <para>delete-rpc-001</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public object Result { get; set; }
 
             /// <summary>
-            /// <para>The response time. It is a UNIX timestamp in milliseconds.</para>
+            /// <para>The response time, which is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1789549200000</para>

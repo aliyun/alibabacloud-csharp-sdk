@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListFunctionsRequest : TeaModel {
         /// <summary>
-        /// <para>The filter condition: the UDF function name. Fuzzy match is supported.</para>
+        /// <para>The name of the UDF used as a filter condition. Fuzzy search is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The filter condition: the ID of the UDF function owner.</para>
+        /// <para>The ID of the UDF owner used as a filter condition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>110755000425XXXX</para>
@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</para>
-        /// <para>This parameter specifies the DataWorks workspace for this API call operation.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to obtain the ID.</para>
+        /// <para>This parameter specifies the DataWorks workspace used to invoke this API operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,15 +62,15 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The filter condition: the function type.</para>
+        /// <para>The type of the function used as a filter condition.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Math: mathematical operation function</description></item>
+        /// <item><description>Math: mathematical operation functions</description></item>
         /// <item><description>Aggregate: aggregate functions</description></item>
-        /// <item><description>String: character string processing function</description></item>
-        /// <item><description>Date: date function</description></item>
-        /// <item><description>Analytic: window function</description></item>
-        /// <item><description>Other: other function</description></item>
+        /// <item><description>String: string processing functions</description></item>
+        /// <item><description>Date: date functions</description></item>
+        /// <item><description>Analytic: window functions</description></item>
+        /// <item><description>Other: other functions</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

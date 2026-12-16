@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public CreateKnowledgeObjectResponseBodyDataContentDocument Document { get; set; }
                 public class CreateKnowledgeObjectResponseBodyDataContentDocument : TeaModel {
                     /// <summary>
-                    /// <para>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</para>
+                    /// <para>Required when Text is present. Valid values: MARKDOWN or TEXT.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MARKDOWN</para>
@@ -51,10 +51,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string ContentFormat { get; set; }
 
                     /// <summary>
-                    /// <para>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</para>
+                    /// <para>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Updated full text</para>
+                    /// <para>Updated full body</para>
                     /// </summary>
                     [NameInMap("Text")]
                     [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The semantic model. This field exists only when Type is set to SEMANTIC_MODEL.</para>
+                /// <para>The semantic model structure. This field exists only when Type is set to SEMANTIC_MODEL.</para>
                 /// </summary>
                 [NameInMap("SemanticModel")]
                 [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets> Datasets { get; set; }
                     public class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets : TeaModel {
                         /// <summary>
-                        /// <para>The description. This field is editable. Pass an empty string to clear the description.</para>
+                        /// <para>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Sales metrics and policy document</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.</para>
+                        /// <para>The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields> Fields { get; set; }
                         public class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields : TeaModel {
                             /// <summary>
-                            /// <para>The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.</para>
+                            /// <para>The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>BIGINT</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string DataType { get; set; }
 
                             /// <summary>
-                            /// <para>The description. This field is editable. Pass an empty string to clear the description.</para>
+                            /// <para>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>Sales metrics and policy document</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string Description { get; set; }
 
                             /// <summary>
-                            /// <para>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
+                            /// <para>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>Business description</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
+                        /// <para>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Business description</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.</para>
+                        /// <para>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.</para>
                         /// </summary>
                         [NameInMap("PrimaryKey")]
                         [Validation(Required=false)]
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics> Metrics { get; set; }
                     public class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics : TeaModel {
                         /// <summary>
-                        /// <para>The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.</para>
+                        /// <para>The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>orders</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string DatasetName { get; set; }
 
                         /// <summary>
-                        /// <para>The description. This field is editable. Pass an empty string to clear the description.</para>
+                        /// <para>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Sales metrics and policy document</para>
@@ -182,14 +182,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>The executable expression. It must include at least one dialect version and is not auto-completed by the model.</para>
+                        /// <para>The executable expression. It must include at least one dialect version and is not auto-generated by the model.</para>
                         /// </summary>
                         [NameInMap("Expression")]
                         [Validation(Required=false)]
                         public CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression Expression { get; set; }
                         public class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression : TeaModel {
                             /// <summary>
-                            /// <para>The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.</para>
+                            /// <para>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.</para>
                             /// </summary>
                             [NameInMap("Dialects")]
                             [Validation(Required=false)]
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
+                        /// <para>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Business description</para>
@@ -242,14 +242,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.</para>
+                    /// <para>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.</para>
                     /// </summary>
                     [NameInMap("Relationships")]
                     [Validation(Required=false)]
                     public List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships> Relationships { get; set; }
                     public class CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships : TeaModel {
                         /// <summary>
-                        /// <para>The SemanticDataset.Name of the starting point.</para>
+                        /// <para>The name of the starting SemanticDataset.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>orders</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string FromField { get; set; }
 
                             /// <summary>
-                            /// <para>The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</para>
+                            /// <para>The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>id</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
+                        /// <para>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Business description</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>The SemanticDataset.Name of the ending point.</para>
+                        /// <para>The name of the destination SemanticDataset.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>customers</para>
@@ -314,7 +314,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The time when the object was first created.</para>
+            /// <para>The time when the object was first created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200800000</para>
@@ -324,7 +324,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description. This field is editable. Pass an empty string to clear the description.</para>
+            /// <para>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sales metrics and policy document</para>
@@ -363,7 +363,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The temporary download URL for the original uploaded file of the DOCUMENT or the current specification YAML of the SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.</para>
+            /// <para>The temporary download URL for the uploaded original file of a DOCUMENT or the current specification YAML of a SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></para>
@@ -373,14 +373,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string DownloadUrl { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.</para>
+            /// <para>Indicates whether the caller has full editing permissions for the content. The value is true for <c>OWNER</c> and <c>ADMIN</c>, and false for <c>VIEWER</c>. The service checks authorization again for write operations.</para>
             /// </summary>
             [NameInMap("Editable")]
             [Validation(Required=false)]
             public bool? Editable { get; set; }
 
             /// <summary>
-            /// <para>The validity period of the download URL, in seconds. This field is returned together with DownloadUrl.</para>
+            /// <para>The validity period of the download URL in seconds. This field is returned together with DownloadUrl.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300</para>
@@ -410,7 +410,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.</para>
+            /// <para>The ID used to look up the knowledge object. For a semantic model, use the <c>modelId</c> from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>obj-document-001</para>
@@ -420,7 +420,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeObjectId { get; set; }
 
             /// <summary>
-            /// <para>The time when the object was last modified, in milliseconds. This value is used for conditional updates of the DOCUMENT body. This field does not indicate that optimistic locking updates are supported for semantic models.</para>
+            /// <para>The time when the object was last modified. The value is a UNIX timestamp in milliseconds. This value is used for conditional updates of DOCUMENT content. This field does not indicate that optimistic locking updates are supported for semantic models.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200800000</para>
@@ -430,7 +430,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
+            /// <para>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Business description</para>
@@ -440,7 +440,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body.</para>
+            /// <para>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10240</para>
@@ -457,7 +457,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<CreateKnowledgeObjectResponseBodyDataSourceReferences> SourceReferences { get; set; }
             public class CreateKnowledgeObjectResponseBodyDataSourceReferences : TeaModel {
                 /// <summary>
-                /// <para>The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.</para>
+                /// <para>The source ID registered in the knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>src-001</para>
@@ -479,7 +479,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The object type. The value is fixed to DOCUMENT.</para>
+            /// <para>The type of the knowledge object. The value is fixed to DOCUMENT.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DOCUMENT</para>

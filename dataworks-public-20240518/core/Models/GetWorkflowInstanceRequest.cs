@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetWorkflowInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the workflow instance.</para>
+        /// <para>The ID of the workflow instance to query. Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowInstances">ListWorkflowInstances</a> with <c>ProjectId</c> and <c>BizDate</c>, and obtain the ID from <c>PagingInfo.WorkflowInstances[].Id</c> in the response.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

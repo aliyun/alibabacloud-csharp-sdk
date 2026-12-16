@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListKnowledgeBaseRetrievalGrantsRequest : TeaModel {
         /// <summary>
-        /// <para>The knowledge base ID.</para>
+        /// <para>The ID of the knowledge base.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. This parameter is optional. Default value: 20. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Default value: 20. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The cursor returned from the previous page. Do not specify this parameter for the first request.</para>
+        /// <para>The pagination token returned from the previous call. Do not specify this parameter for the first request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The type of the principal that receives the share. This parameter is optional. Default value: USER. Only USER is supported in the initial release.</para>
+        /// <para>The type of principal receiving the share. This field is optional and defaults to <c>USER</c>, the only supported value in the initial release.</para>
         /// 
         /// <b>Example:</b>
         /// <para>USER</para>

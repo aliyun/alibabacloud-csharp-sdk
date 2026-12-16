@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The list of workflow instance IDs.</para>
+        /// <para>The IDs of the workflow instances to start. You can obtain the IDs from the <c>PagingInfo.WorkflowInstances[].Id</c> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowInstances">ListWorkflowInstances</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Ids")]

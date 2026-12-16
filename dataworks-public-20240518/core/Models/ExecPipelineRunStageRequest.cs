@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ExecPipelineRunStageRequest : TeaModel {
         /// <summary>
-        /// <para>The code of the stage in the deployment pipeline. For the specific value, refer to the return values of the GetPipelineRun operation.</para>
+        /// <para>The code of the deployment pipeline stage. For more information, see the response of the GetPipelineRun operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,6 +41,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         [NameInMap("ProjectId")]
         [Validation(Required=false)]
         public long? ProjectId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to skip the DeleteNode stage. A value of true indicates that the deletion is skipped and the node is retained. A value of false or no value indicates that the original logic is executed. This parameter takes effect only for the DeleteNode stage.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("Skip")]
+        [Validation(Required=false)]
+        public bool? Skip { get; set; }
 
     }
 

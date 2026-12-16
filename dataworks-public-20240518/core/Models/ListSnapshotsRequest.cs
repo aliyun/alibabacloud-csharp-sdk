@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListSnapshotsRequest : TeaModel {
         /// <summary>
-        /// <para>The namespace (project space projectId or personal space baseId).</para>
+        /// <para>The namespace (project workspace ID).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

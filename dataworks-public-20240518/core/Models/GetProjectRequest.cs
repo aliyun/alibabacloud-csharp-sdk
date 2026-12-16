@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetProjectRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace management page to obtain the ID.</para>
-        /// <para>This parameter specifies the DataWorks workspace for this API call.</para>
+        /// <para>The ID of the DataWorks workspace to query. You can obtain this ID from the <c>Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateProject">CreateProject</a> operation or the <c>PagingInfo.Projects[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

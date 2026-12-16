@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetUpdateTaskResultRequest : TeaModel {
         /// <summary>
-        /// <para>The operation ID, which is used to query the result of the asynchronous node update. You can obtain this ID from the UpdateTaskAsync operation.</para>
+        /// <para>The ID of the asynchronous update operation. You can obtain this ID from the <c>OperationId</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/UpdateTaskAsync">UpdateTaskAsync</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

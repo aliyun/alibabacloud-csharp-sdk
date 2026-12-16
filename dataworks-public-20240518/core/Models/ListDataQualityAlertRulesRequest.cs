@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataQualityAlertRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the data quality monitor that the alert rule targets.</para>
+        /// <para>The ID of the data quality scan used to filter alert rules. You can use the <c>PageInfo.DataQualityScans[].Id</c> value returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DataQualityScanId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the results.</para>
+        /// <para>The page number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The project ID.</para>
+        /// <para>The ID of the DataWorks workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,12 +53,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The list of sorting fields. Supports fields such as last modified time and creation time. Format: &quot;SortField+SortOrder (Desc/Asc)&quot;, where Asc is the default. Valid values:</para>
+        /// <para>The list of fields by which to sort the results. You can sort by fields such as modification time and creation time. The format is &quot;Sort field + Sort order (Desc/Asc)&quot;. The default sort order is Asc and can be omitted. Valid values for the sort field:</para>
         /// <list type="bullet">
-        /// <item><description><para>CreateTime (Desc/Asc)</para>
-        /// </description></item>
-        /// <item><description><para>Id (Desc/Asc)</para>
-        /// </description></item>
+        /// <item><description>CreateTime (Desc/Asc)</description></item>
+        /// <item><description>Id (Desc/Asc)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

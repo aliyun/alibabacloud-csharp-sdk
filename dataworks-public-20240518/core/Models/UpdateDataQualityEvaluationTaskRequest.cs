@@ -67,8 +67,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <summary>
                         /// <para>The comparison operator. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>\&gt;</description></item>
-                        /// <item><description>\&gt;=</description></item>
+                        /// <item><description>&gt;</description></item>
+                        /// <item><description>&gt;=</description></item>
                         /// <item><description>&lt;</description></item>
                         /// <item><description>&lt;=</description></item>
                         /// <item><description>!=</description></item>
@@ -122,8 +122,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <summary>
                         /// <para>The comparison operator. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>\&gt;</description></item>
-                        /// <item><description>\&gt;=</description></item>
+                        /// <item><description>&gt;</description></item>
+                        /// <item><description>&gt;=</description></item>
                         /// <item><description>&lt;</description></item>
                         /// <item><description>&lt;=</description></item>
                         /// <item><description>!=</description></item>
@@ -176,10 +176,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <summary>
                         /// <para>The comparison operator. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>\&gt;</description></item>
-                        /// <item><description>\&gt;=</description></item>
-                        /// <item><description>\&lt;</description></item>
-                        /// <item><description>\&lt;=</description></item>
+                        /// <item><description>&gt;</description></item>
+                        /// <item><description>&gt;=</description></item>
+                        /// <item><description>&lt;</description></item>
+                        /// <item><description>&lt;=</description></item>
                         /// <item><description>!=</description></item>
                         /// <item><description>=</description></item>
                         /// </list>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The SQL statement used to filter error data. This parameter is required if the rule is a custom SQL rule.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>SELECT * FROM ods_d_openapi_log WHERE status = \&quot;Error\&quot;</para>
+                /// <para>SELECT * FROM ods_d_openapi_log WHERE status = &quot;Error&quot;</para>
                 /// </summary>
                 [NameInMap("ErrorDataFilter")]
                 [Validation(Required=false)]
@@ -345,7 +345,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The conditions used to filter out unneeded data during sampling. The maximum length is 16,777,215 characters.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>status != \&quot;Succeeded\&quot;</para>
+                /// <para>status != &quot;Succeeded&quot;</para>
                 /// </summary>
                 [NameInMap("SamplingFilter")]
                 [Validation(Required=false)]

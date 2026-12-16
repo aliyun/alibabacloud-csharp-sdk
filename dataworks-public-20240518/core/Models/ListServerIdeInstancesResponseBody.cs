@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListServerIdeInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries used for this response.</para>
+        /// <para>The maximum number of entries returned in the current response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfig CredentialConfig { get; set; }
                 public class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfig : TeaModel {
                     /// <summary>
-                    /// <para>The environment variable key for the role.</para>
+                    /// <para>The key of the environment variable role.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigsRolesUserInfo UserInfo { get; set; }
                             public class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigsRolesUserInfo : TeaModel {
                                 /// <summary>
-                                /// <para>The temporary access key ID used for credential injection.</para>
+                                /// <para>The temporary AccessKey ID used for credential injection.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>STS.N*********7</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The type of the credential configuration. Valid values:</para>
+                        /// <para>The credential configuration type. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description>Role: single role assumption</description></item>
                         /// <item><description>RoleChain: role chain assumption</description></item>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether credential injection is enabled.</para>
+                    /// <para>Specifies whether to enable credential injection.</para>
                     /// </summary>
                     [NameInMap("Enable")]
                     [Validation(Required=false)]
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets> Datasets { get; set; }
                 public class ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets : TeaModel {
                     /// <summary>
-                    /// <para>The custom mount properties of the dataset. The content is passed as mount options.</para>
+                    /// <para>The custom mount attributes of the dataset. The content is passed as mount options.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string ExtOptions { get; set; }
 
                     /// <summary>
-                    /// <para>The identifier of the dataset.</para>
+                    /// <para>The dataset identifier.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>d-vsqjvs****rp5l206u</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string MountPath { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the dataset is mounted in read-only mode.</para>
+                    /// <para>Specifies whether to mount the dataset in read-only mode.</para>
                     /// </summary>
                     [NameInMap("ReadOnly")]
                     [Validation(Required=false)]
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Uri { get; set; }
 
                     /// <summary>
-                    /// <para>The version number of the dataset.</para>
+                    /// <para>The dataset version number.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -366,7 +366,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string OwnerId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the DataWorks workspace.</para>
+                /// <para>The DataWorks workspace ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -467,7 +467,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string EipAllocationId { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies whether the port forwarding configuration is enabled.</para>
+                        /// <para>Specifies whether to enable the port forwarding configuration.</para>
                         /// </summary>
                         [NameInMap("Enable")]
                         [Validation(Required=false)]
@@ -504,7 +504,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the NAT gateway.</para>
+                        /// <para>The NAT gateway ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ngw-bp1****</para>
@@ -526,7 +526,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The ID of the security group.</para>
+                    /// <para>The security group ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sg-bp1****</para>
@@ -536,7 +536,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string SecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the vSwitch.</para>
+                    /// <para>The vSwitch ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vsw-bp1****</para>
@@ -546,7 +546,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string VSwitchId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the VPC.</para>
+                    /// <para>The VPC ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vpc-bp1****</para>
@@ -570,7 +570,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -580,7 +580,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that meet the query conditions.</para>
+            /// <para>The total number of entries that meet the conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -592,7 +592,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E7D55162-4489-1619-AAF5-3F97D5FCA948</para>

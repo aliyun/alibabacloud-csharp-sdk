@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Command { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The creation time. The value is a millisecond timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1793145600000</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The account ID of the final approver. This field is empty if no approval decision has been made.</para>
+            /// <para>The account ID of the final reviewer. This field is empty if the review has not been approved.</para>
             /// 
             /// <b>Example:</b>
             /// <para>209000000000000001</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The modification time. The value is a millisecond timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1793145600000</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ObjectName { get; set; }
 
             /// <summary>
-            /// <para>The object type of the root object.</para>
+            /// <para>The root object type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WorkflowDefinition</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The approval time. This field is empty if no approval decision has been made.</para>
+            /// <para>The review time. This field is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1793145660000</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ReviewTime { get; set; }
 
             /// <summary>
-            /// <para>The account IDs of the designated reviewers.</para>
+            /// <para>The list of account IDs of the specified reviewers.</para>
             /// </summary>
             [NameInMap("Reviewers")]
             [Validation(Required=false)]

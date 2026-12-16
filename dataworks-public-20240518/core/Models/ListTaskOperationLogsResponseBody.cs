@@ -24,8 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListTaskOperationLogsResponseBodyPagingInfoOperationLogs> OperationLogs { get; set; }
             public class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs : TeaModel {
                 /// <summary>
-                /// <para>The time when the operation logs are generated.</para>
-                /// <para>The format is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The time when the operation was performed. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -37,8 +36,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The object type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Task: task.</description></item>
-                /// <item><description>TaskInstance: task instance.</description></item>
+                /// <item><description>Task: task</description></item>
+                /// <item><description>TaskInstance: task instance</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -49,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ObjectType { get; set; }
 
                 /// <summary>
-                /// <para>The operation content.</para>
+                /// <para>The content of the operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Freeze tasks</para>
@@ -59,7 +58,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string OperationContent { get; set; }
 
                 /// <summary>
-                /// <para>The operation sequence number.</para>
+                /// <para>The serial number of the operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1111</para>
@@ -69,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? OperationSeq { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the operated task.</para>
+                /// <para>The ID of the task on which the operation was performed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234</para>
@@ -79,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? TaskId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the operated task instance.</para>
+                /// <para>The ID of the task instance on which the operation was performed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234</para>
@@ -89,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? TaskInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The account ID of the operator.</para>
+                /// <para>The ID of the account that performed the operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -121,7 +120,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of operation logs for the scheduled task on the specified date.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -133,7 +132,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22C97E95-F023-56B5-8852-B1A77A17XXXX</para>

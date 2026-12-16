@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<GetComputeResourceAuthUserMappingsResponseBodyDataAccounts> Accounts { get; set; }
             public class GetComputeResourceAuthUserMappingsResponseBodyDataAccounts : TeaModel {
                 /// <summary>
-                /// <para>The Alibaba Cloud user ID.</para>
+                /// <para>The Alibaba Cloud UID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12747300953xxx62</para>

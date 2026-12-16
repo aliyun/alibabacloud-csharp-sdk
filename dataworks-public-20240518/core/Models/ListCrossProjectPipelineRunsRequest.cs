@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListCrossProjectPipelineRunsRequest : TeaModel {
         /// <summary>
-        /// <para>The start of the creation time range. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time of creation. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1788739200000</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? CreateTimeFrom { get; set; }
 
         /// <summary>
-        /// <para>The end of the creation time range. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time of creation. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1788825599999</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Creator { get; set; }
 
         /// <summary>
-        /// <para>The cross-workspace publish environment ID.</para>
+        /// <para>The cross-workspace publishing environment ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>101</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Executor { get; set; }
 
         /// <summary>
-        /// <para>The publish object ID.</para>
+        /// <para>The publishing object ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ObjectId { get; set; }
 
         /// <summary>
-        /// <para>The publish object type.</para>
+        /// <para>The publishing object type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ODPS_SQL</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of items per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID.</para>
+        /// <para>The project workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -111,15 +111,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The publish flow status. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Building: Building.</description></item>
-        /// <item><description>Ready: Ready and waiting for execution.</description></item>
-        /// <item><description>Running: Running.</description></item>
-        /// <item><description>Termination: Terminated.</description></item>
-        /// <item><description>Success: Succeeded.</description></item>
-        /// <item><description>Fail: Failed.</description></item>
-        /// </list>
+        /// <para>The publishing flow status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ready</para>

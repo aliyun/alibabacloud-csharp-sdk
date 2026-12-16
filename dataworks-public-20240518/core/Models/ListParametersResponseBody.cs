@@ -37,15 +37,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The list of parameters.</para>
+            /// <para>The parameter list.</para>
             /// </summary>
             [NameInMap("Parameters")]
             [Validation(Required=false)]
             public List<ListParametersResponseBodyPagingInfoParameters> Parameters { get; set; }
             public class ListParametersResponseBodyPagingInfoParameters : TeaModel {
                 /// <summary>
-                /// <para>The creation time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1640000000000</c>.</para>
+                /// <para>The creation time of the parameter. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1640000000000</para>
@@ -85,8 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The modification time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1640000000000</c>.</para>
+                /// <para>The modification time of the parameter settings for this version. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1640000000000</para>
@@ -145,8 +143,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The project environment. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Prod: production environment.</description></item>
-                    /// <item><description>Dev: development environment.</description></item>
+                    /// <item><description>Prod: production</description></item>
+                    /// <item><description>Dev: development</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -179,11 +177,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Scope { get; set; }
 
                 /// <summary>
-                /// <para>The parameter type. Valid values:</para>
+                /// <para>The type of the parameter. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PlainConstant: plaintext constant.</description></item>
-                /// <item><description>SecretConstant: ciphertext constant.</description></item>
-                /// <item><description>Variable: variable.</description></item>
+                /// <item><description>PlainConstant: plaintext constant</description></item>
+                /// <item><description>SecretConstant: ciphertext constant</description></item>
+                /// <item><description>Variable: variable</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -206,7 +204,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of parameters that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

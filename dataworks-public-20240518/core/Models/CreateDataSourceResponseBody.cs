@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDataSourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the created data source, which is the unique identifier of the data source.</para>
+        /// <para>The ID of the created data source, which identifies the data source created for the development or production environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22130</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListDIJobEventsResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListDIJobEventsResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The events returned. The value of this parameter is an array.</para>
+            /// <para>The array of events.</para>
             /// </summary>
             [NameInMap("DIJobEvent")]
             [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The alert notification method. Valid values: Phone, Mail, Sms, Ding, and Webhook.</para>
+                /// <para>The notification method of the alert. Valid values: Phone, Mail, Sms, Ding, and Webhook.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Phone</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Channels { get; set; }
 
                 /// <summary>
-                /// <para>The time when the event was created.</para>
+                /// <para>The creation time. The value is a 10-digit UNIX timestamp, such as <c>1663573162</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1663573162</para>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The alert details.</para>
+                /// <para>The details of the alert.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Data Integration synchronization task exception: Level: WARNING, DataWorks project name:** [Region: cn-shanghai], Task name:, Alert rule: business latency, aggregator:avg [] for 5 minutes, service maybe abnormal</para>
+                /// <para>Data integration synchronization task exception: Level: WARNING, DataWorks workspace name:** [Region: cn-shanghai], Task name:<b>, Alert rule: Business latency, aggregator:avg [</b>] for 5 minutes, service maybe abnormal</para>
                 /// </summary>
                 [NameInMap("Detail")]
                 [Validation(Required=false)]
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DstTable { get; set; }
 
                 /// <summary>
-                /// <para>The error logs for failovers.</para>
+                /// <para>The error log of the failover.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-05-29 15:11:31,377 [main] INFO com.<em>.<b>.di.core.metrics.:21 []  {</b></em><em>} 
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FailoverMessage { get; set; }
 
                 /// <summary>
-                /// <para>The event ID.</para>
+                /// <para>The unique ID of the event.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The severity level of the alert. Valid values: Warning and Critical.</para>
+                /// <para>The severity of the alert. Valid values: Warning and Critical.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Warning</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SrcTable { get; set; }
 
                 /// <summary>
-                /// <para>The sending status of an alert notification. Valid values: Success, Fail, and Silence.</para>
+                /// <para>The sending status of the alert. Valid values: Success, Fail, and Silence.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Success</para>
@@ -146,13 +146,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The type of the alert event.</para>
+                /// <para>The alert event type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Heartbeat: task heartbeat alert.</description></item>
-                /// <item><description>Delay: task latency alert.</description></item>
-                /// <item><description>FailoverCount: failover count alert.</description></item>
+                /// <item><description>Heartbeat: Task heartbeat alert.</description></item>
+                /// <item><description>Delay: Task latency alert.</description></item>
+                /// <item><description>FailoverCount: Failover count alert.</description></item>
                 /// <item><description>DdlReport: DDL notification.</description></item>
-                /// <item><description>ResourceUtilization: resource group utilization.</description></item>
+                /// <item><description>ResourceUtilization: Resource group utilization.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the returned data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -197,10 +197,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID. You can locate logs and troubleshoot issues based on the ID.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>645F6D68-9C29-5961-80B1-BDD4B794C22D</para>
+        /// <para>645F6D68-9C29-5961-80B1-BDD4****</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The workflow instance ID.</para>
+        /// <para>The ID of the temporary workflow instance created by this execution. You can pass this ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance">GetWorkflowInstance</a> to query the instance details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The ID of the file. You can call <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> to query the file ID. You need to specify only one of this parameter and the NodeId parameter settings.</para>
+        /// <para>The ID of the file. You can invoke the <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> operation to query the file ID. You only need to specify the parameter settings for either this parameter or NodeId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000001</para>
@@ -30,8 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? FileId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the node in the scheduling system that corresponds to the file to be published.</para>
-        /// <para>You need to specify only one of this parameter and the FileId parameter settings.</para>
+        /// <para>The ID of the node that corresponds to the file to be published in the scheduling system. You only need to specify the parameter settings for either this parameter or FileId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000001</para>
@@ -41,8 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? NodeId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace.</para>
-        /// <para>You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API call.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -52,8 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The name of the DataWorks workspace.</para>
-        /// <para>You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.</para>
+        /// <para>The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dw_project</para>

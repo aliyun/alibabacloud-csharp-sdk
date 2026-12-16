@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetAgentRequest : TeaModel {
         /// <summary>
-        /// <para>If omitted, the current definition is retrieved. If a published version is specified, the corresponding snapshot and the fixed versions of official skills and suite artifacts are retrieved. If the current unpublished version is specified, the draft is returned without fixed artifact versions. This is not the POP system parameter Version.</para>
+        /// <para>If omitted, the current definition is retrieved. If a published version is specified, the corresponding snapshot and the fixed versions of official skills and suite artifacts are retrieved. If an unpublished version is specified, the draft is returned without the fixed artifact versions. This parameter is not the POP system parameter Version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? AgentVersion { get; set; }
 
         /// <summary>
-        /// <para>The name of the skill to retrieve.</para>
+        /// <para>The name of the agent to retrieve.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>my-skill</para>
+        /// <para>my-agent</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]

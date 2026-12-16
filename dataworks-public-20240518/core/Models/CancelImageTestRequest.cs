@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CancelImageTestRequest : TeaModel {
         /// <summary>
-        /// <para>The image ID.</para>
+        /// <para>The ID of the image for which you want to cancel the test.</para>
+        /// <list type="bullet">
+        /// <item><description>If you omit <c>ProcessId</c>, the current test of the image is canceled. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImages">ListImages</a> operation to find the target image and confirm that <c>PagingInfo.ImageList[].PublishStage</c> is <c>Testing</c>.</description></item>
+        /// <item><description>If you specify <c>ProcessId</c>, the specified test execution is canceled. Use the <c>Data.ProcessId</c> value returned when you call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest">RunImageTest</a> operation for the same image.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

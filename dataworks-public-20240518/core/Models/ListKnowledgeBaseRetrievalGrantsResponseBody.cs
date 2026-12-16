@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListKnowledgeBaseRetrievalGrantsResponseBodyData Data { get; set; }
         public class ListKnowledgeBaseRetrievalGrantsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The user grants on the current page.</para>
+            /// <para>The retrieval grants for users on the current page.</para>
             /// </summary>
             [NameInMap("KnowledgeBaseRetrievalGrants")]
             [Validation(Required=false)]
             public List<ListKnowledgeBaseRetrievalGrantsResponseBodyDataKnowledgeBaseRetrievalGrants> KnowledgeBaseRetrievalGrants { get; set; }
             public class ListKnowledgeBaseRetrievalGrantsResponseBodyDataKnowledgeBaseRetrievalGrants : TeaModel {
                 /// <summary>
-                /// <para>The knowledge base ID.</para>
+                /// <para>The ID of the knowledge base.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>The DataWorks user ID of the principal that receives the share. When a principal is added, the system verifies whether the user is a member of the same tenant.</para>
+                /// <para>The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000000000000000</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string PrincipalId { get; set; }
 
                 /// <summary>
-                /// <para>The type of principal that receives the share. Default value: USER. Only USER is supported in the initial release.</para>
+                /// <para>The object type to accept the share. Default value: USER. Only USER is allowed in the initial phase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>USER</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries per page used in the current request. If you do not specify this parameter in the request, the value is 20. This value is not the actual number of entries returned on the current page.</para>
+            /// <para>The maximum number of entries per page used in the current request. If the input parameter is not specified, the value is 20. This value is not the actual number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The cursor for the next page. If no subsequent pages exist, null is returned.</para>
+            /// <para>The pagination token for the next page. If no more pages are available, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The error message returned when the request fails.</para>
+        /// <para>The security error message returned when the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid</para>

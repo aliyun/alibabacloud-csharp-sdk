@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para>The business response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Deploy objects already deployed in the source project to the target project&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}</para>
+        /// <para>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Deploy published objects from the source workspace to the destination workspace&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Abolisher { get; set; }
 
             /// <summary>
-            /// <para>The change type.</para>
+            /// <para>The type of the change.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ADD</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Creator { get; set; }
 
             /// <summary>
-            /// <para>The cross-workspace deployment environment ID.</para>
+            /// <para>The ID of the cross-workspace deployment environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>101</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The deployment description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Deploy objects already deployed in the source project to the target project</para>
+            /// <para>Deploy published objects from the source workspace to the destination workspace</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the deployment object.</para>
+            /// <para>The ID of the deployed object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ObjectId { get; set; }
 
             /// <summary>
-            /// <para>The name of the deployment object.</para>
+            /// <para>The name of the deployed object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>object-1</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ObjectType { get; set; }
 
             /// <summary>
-            /// <para>The version of the deployment object.</para>
+            /// <para>The version of the deployed object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate and troubleshoot the current API call.</para>
+        /// <para>The request ID, which is used to locate and troubleshoot the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>735894D1-D5E5-50B8-8A6D-041C90A98B23</para>

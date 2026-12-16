@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class DeleteCalendarRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the scheduling calendar.</para>
+        /// <para>The ID of the scheduling calendar to delete. You can obtain the ID from the <c>PagingInfo.Calendars[].Id</c> field returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars">ListCalendars</a> operation. Dissociate tasks from the calendar before deletion.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The list of task IDs. You can query multiple tasks at a time by specifying task IDs.</para>
+        /// <para>The list of task IDs. You can use this parameter to query multiple tasks in a batch.</para>
         /// </summary>
         [NameInMap("Ids")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProjectEnv { get; set; }
 
         /// <summary>
-        /// <para>The project ID.</para>
+        /// <para>The ID of the DataWorks workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RuntimeResource { get; set; }
 
         /// <summary>
-        /// <para>The sort field. You can sort by fields such as modification time and creation time. The format is &quot;Sort field + Sort order (Desc/Asc)&quot;. Asc can be omitted. Valid values for the sort field:</para>
+        /// <para>The sort field. Fields such as modification time and creation time are supported. The format is &quot;Sort field + Sort order (Desc/Asc)&quot; (Asc can be omitted). Valid values for the sort field:</para>
         /// <list type="bullet">
         /// <item><description><c>ModifyTime (Desc/Asc)</c></description></item>
         /// <item><description><c>CreateTime (Desc/Asc)</c></description></item>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TaskType { get; set; }
 
         /// <summary>
-        /// <para>The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.</para>
+        /// <para>The running mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Normal</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TriggerRecurrence { get; set; }
 
         /// <summary>
-        /// <para>The trigger type.</para>
+        /// <para>Filters tasks by trigger type. <c>Scheduler</c> indicates a periodically scheduled task, and <c>Manual</c> indicates a manually triggered task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Scheduler</para>

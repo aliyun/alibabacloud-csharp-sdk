@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The accelerator type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CPU: uses only CPU.</description></item>
-        /// <item><description>GPU: uses GPU acceleration.</description></item>
+        /// <item><description>CPU: Uses only CPUs.</description></item>
+        /// <item><description>GPU: Uses GPU acceleration.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token used to retrieve the next page of results. You do not need to specify this parameter for the first request.</para>
+        /// <para>The pagination token for subsequent queries. You do not need to specify this parameter for the first call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CAESG****</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</para>
+        /// <para>The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

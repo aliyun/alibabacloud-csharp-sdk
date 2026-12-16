@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information of the batch operation. The structure is a map, where the key is the task ID and the value is the result information.</para>
+        /// <para>The batch update results keyed by node ID. The <c>Success</c> field in each item indicates whether the node was updated successfully. If the update fails, check the <c>Message</c> field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The task does not exist.&quot;}}</para>

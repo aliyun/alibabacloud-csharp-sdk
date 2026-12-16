@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateKnowledgeSourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. It is used to determine the error type when the request fails.</para>
+        /// <para>The business error code. You can use this code to determine the error type when a request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data returned upon success.</para>
+        /// <para>The business data returned when the request succeeds.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The description of the source’s purpose. This field is optional.</para>
+            /// <para>The description of the purpose. This field is optional.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sales metrics and policy documents</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public CreateKnowledgeSourceResponseBodyDataDocument Document { get; set; }
             public class CreateKnowledgeSourceResponseBodyDataDocument : TeaModel {
                 /// <summary>
-                /// <para>The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</para>
+                /// <para>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>WECOM</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string AppId { get; set; }
 
                     /// <summary>
-                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                     /// </summary>
                     [NameInMap("SourceUrls")]
                     [Validation(Required=false)]
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string AppId { get; set; }
 
                     /// <summary>
-                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                     /// </summary>
                     [NameInMap("SourceUrls")]
                     [Validation(Required=false)]
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string AppId { get; set; }
 
                     /// <summary>
-                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                    /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                     /// </summary>
                     [NameInMap("SourceUrls")]
                     [Validation(Required=false)]
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Host { get; set; }
 
                         /// <summary>
-                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</para>
+                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
                         /// </summary>
                         [NameInMap("SourceUrls")]
                         [Validation(Required=false)]
@@ -313,7 +313,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The name used to identify the source.</para>
+            /// <para>The name used by users to identify the source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sales topic project</para>
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string SourceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</para>
+            /// <para>The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROJECT</para>
@@ -384,7 +384,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

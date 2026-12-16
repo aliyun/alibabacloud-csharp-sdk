@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string AcrInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The build configuration of the image.</para>
+        /// <para>The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.</para>
         /// </summary>
         [NameInMap("BuildConfig")]
         [Validation(Required=false)]
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string BuildType { get; set; }
 
             /// <summary>
-            /// <para>The list of pre-installation execution scripts.</para>
+            /// <para>The list of pre-installation scripts. This parameter is required and must be a non-empty array when BuildType is set to PackageInstallation.</para>
             /// </summary>
             [NameInMap("PackageInstallationScripts")]
             [Validation(Required=false)]
             public List<CreateImageRequestBuildConfigPackageInstallationScripts> PackageInstallationScripts { get; set; }
             public class CreateImageRequestBuildConfigPackageInstallationScripts : TeaModel {
                 /// <summary>
-                /// <para>The content of the script. If the content is a list of installation package names, separate the names with commas (,).</para>
+                /// <para>The content of the script. When you specify package names, separate multiple package names with commas (,). To find the supported package names for a specific type, log on to the DataWorks console in the target region, go to the Image Management page, and view the package drop-down list when you create a custom image. For more information, see <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/custom-image/">Custom image</a>. If an unsupported package name is specified, error code 100701 (Not supported package name) is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>requests</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The type of the script.</para>
+                /// <para>The script type. Specify the value with the exact capitalization as the enumerated value. When you construct a request based on the response of an image query operation, use the corresponding enumerated value. For example, write PYTHON3 as Python3.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Python3</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure idempotence.</para>
+        /// <para>The client token for idempotence.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.</para>
+        /// <para>The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>System_shell_20251201</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProviderImageId { get; set; }
 
         /// <summary>
-        /// <para>The reference data type of the image. Valid values:</para>
+        /// <para>The reference type of the image. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>ACR: ACR image repository.</description></item>
         /// <item><description>DataWorks: DataWorks official image.</description></item>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The sub-module of the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Scheduler: Data Studio.</description></item>
+            /// <item><description>Scheduler: DataStudio.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

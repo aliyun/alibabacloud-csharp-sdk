@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateAgentSessionTitleRequest : TeaModel {
         /// <summary>
-        /// <para>The JSON-RPC correlation ID for the current request. It is specified by the caller and used to correlate the request and response.</para>
+        /// <para>The JSON-RPC correlation ID for the current request. This ID is specified by the caller and used to associate the request with the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>updateagentsessiontitle-rpc-001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC protocol version. Set the value to 2.0.</para>
+        /// <para>The JSON-RPC protocol version. Valid value: 2.0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The new title. The length must be 1 to 512 characters after leading and trailing whitespaces are removed.</para>
+            /// <para>The new title. The length must be 1 to 512 characters after leading and trailing whitespace is removed.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

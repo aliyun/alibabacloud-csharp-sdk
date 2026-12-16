@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The input configuration that completely replaces the original input.</para>
+        /// <para>The new input configuration that completely replaces the original input.</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<UpdateKnowledgeBaseBuildTaskRequestInputEntities> Entities { get; set; }
             public class UpdateKnowledgeBaseBuildTaskRequestInputEntities : TeaModel {
                 /// <summary>
-                /// <para>The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.</para>
+                /// <para>The metadata entity ID returned by Data Map. The client must pass this value as is without concatenating database, schema, or table identifiers.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
-                /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</para>
+                /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TABLE</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>Required when building from document objects in this knowledge base. The list cannot be empty and must contain unique values. Each item is a KnowledgeObjectId with Type=DOCUMENT in this knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.</para>
+            /// <para>Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a document with Type=DOCUMENT in the current knowledge base. Do not mix this with SourceIds used for external connector synchronization scopes.</para>
             /// </summary>
             [NameInMap("KnowledgeObjectIds")]
             [Validation(Required=false)]
@@ -80,14 +80,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<long?> ProjectIds { get; set; }
 
             /// <summary>
-            /// <para>The IDs of registered sources in this knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table.</para>
+            /// <para>The IDs of registered sources in the current knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.</para>
             /// </summary>
             [NameInMap("SourceIds")]
             [Validation(Required=false)]
             public List<string> SourceIds { get; set; }
 
             /// <summary>
-            /// <para>The YAML upload session ID in this knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</para>
+            /// <para>The YAML upload session ID in the current knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>upload-yaml-001</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The associated knowledge base.</para>
+        /// <para>The ID of the knowledge base that the task belongs to.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -120,10 +120,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string LlmModel { get; set; }
 
         /// <summary>
-        /// <para>The new task name.</para>
+        /// <para>The new name of the task.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Sales Project Knowledge Building</para>
+        /// <para>Sales Project Knowledge Build</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public UpdateKnowledgeBaseBuildTaskRequestRuntimeResource RuntimeResource { get; set; }
         public class UpdateKnowledgeBaseBuildTaskRequestRuntimeResource : TeaModel {
             /// <summary>
-            /// <para>The compute specifications of the Builder. Valid values: 4 to 16. If this parameter is omitted during creation, the valid value is 4. The read operation returns the valid value.</para>
+            /// <para>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? Cu { get; set; }
 
             /// <summary>
-            /// <para>The DataWorks resource group ID used by the actual Builder node. The server validates that it is available in the workspace corresponding to the top-level ProjectId of the task.</para>
+            /// <para>The DataWorks resource group ID used by the actual builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-001</para>
@@ -180,14 +180,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The trigger configuration that completely replaces the original trigger.</para>
+        /// <para>The new trigger configuration that completely replaces the original trigger.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]
         public UpdateKnowledgeBaseBuildTaskRequestTrigger Trigger { get; set; }
         public class UpdateKnowledgeBaseBuildTaskRequestTrigger : TeaModel {
             /// <summary>
-            /// <para>The DataWorks scheduling cron expression. This parameter is provided only when Mode is set to PERIODIC.</para>
+            /// <para>The DataWorks scheduling cron expression. This parameter is only provided when Mode is set to PERIODIC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 0 2 * * ?</para>
@@ -197,14 +197,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Cron { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether periodic automatic triggering is enabled. This parameter is provided only when Mode is set to PERIODIC. This parameter does not indicate the instance status.</para>
+            /// <para>Specifies whether to enable or disable periodic automatic triggering. This parameter is only provided when Mode is set to PERIODIC and does not indicate the instance status.</para>
             /// </summary>
             [NameInMap("Enabled")]
             [Validation(Required=false)]
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</para>
+            /// <para>The trigger mode. Valid values: MANUAL and PERIODIC. Automatic creation of instances is not supported for manual nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MANUAL</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.</para>
+        /// <para>The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public UpdateKnowledgeObjectRequestContentDocument Document { get; set; }
             public class UpdateKnowledgeObjectRequestContentDocument : TeaModel {
                 /// <summary>
-                /// <para>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</para>
+                /// <para>The content format. This parameter is required when Text is specified. Valid values: MARKDOWN and TEXT.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MARKDOWN</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ContentFormat { get; set; }
 
                 /// <summary>
-                /// <para>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</para>
+                /// <para>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Updated full body text</para>
+                /// <para>Updated full text</para>
                 /// </summary>
                 [NameInMap("Text")]
                 [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public UpdateKnowledgeObjectRequestContentSemanticModel SemanticModel { get; set; }
             public class UpdateKnowledgeObjectRequestContentSemanticModel : TeaModel {
                 /// <summary>
-                /// <para>The logical datasets contained in the model. This is an empty array if no public datasets are available.</para>
+                /// <para>The logical datasets contained in the model. This is an empty array if no public datasets exist.</para>
                 /// </summary>
                 [NameInMap("Datasets")]
                 [Validation(Required=false)]
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The DataWorks Data Map table entity ID. This field is returned when a reliable association exists. If the ID is omitted for an existing dataset of the same name, the existing ID is retained. Submitted values are processed according to the semantic layer rules for saving data.</para>
+                    /// <para>The DataWorks Data Map table entity ID. This ID is returned when a reliable association exists. If an existing dataset with the same name is not passed, the original value is retained. Submitted values are processed according to semantic layer saving rules.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -148,14 +148,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The executable metrics in the model. This is an empty array if no metrics are available. Metrics with only candidate formulas are not included.</para>
+                /// <para>The executable metrics in the model. This is an empty array if no metrics exist. Metrics with only candidate formulas are not included.</para>
                 /// </summary>
                 [NameInMap("Metrics")]
                 [Validation(Required=false)]
                 public List<UpdateKnowledgeObjectRequestContentSemanticModelMetrics> Metrics { get; set; }
                 public class UpdateKnowledgeObjectRequestContentSemanticModelMetrics : TeaModel {
                     /// <summary>
-                    /// <para>The name of the associated SemanticDataset. This must be locatable within the Datasets of this model.</para>
+                    /// <para>The name of the SemanticDataset to which the metric belongs. This dataset must be locatable in the Datasets of this model.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>orders</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string DatasetName { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the metric calculation logic. This parameter is optional.</para>
+                    /// <para>The description of the metric definition. This parameter is optional.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Actual paid amount minus refund amount</para>
@@ -175,14 +175,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The executable expression. This must include at least one dialect version and is not auto-generated by the model.</para>
+                    /// <para>The executable expression. This parameter must contain at least one dialect version and is not auto-generated by the model.</para>
                     /// </summary>
                     [NameInMap("Expression")]
                     [Validation(Required=false)]
                     public UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpression Expression { get; set; }
                     public class UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpression : TeaModel {
                         /// <summary>
-                        /// <para>The expressions for the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.</para>
+                        /// <para>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.</para>
                         /// </summary>
                         [NameInMap("Dialects")]
                         [Validation(Required=false)]
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The defined relationships in the model expressed by field pairs. This is an empty array if no relationships are available. Relationships are not inferred from graph paths.</para>
+                /// <para>The defined relationships in the model expressed by field pairs. This is an empty array if no relationships exist. Relationships are not inferred from graph paths.</para>
                 /// </summary>
                 [NameInMap("Relationships")]
                 [Validation(Required=false)]
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string FromDataset { get; set; }
 
                     /// <summary>
-                    /// <para>The equi-join key pairs for the fields at both ends. At least one item is required. Composite joins are listed item by item.</para>
+                    /// <para>The equi-join key pairs of fields at both ends. At least one pair is required. Composite joins are listed pair by pair.</para>
                     /// </summary>
                     [NameInMap("JoinKeys")]
                     [Validation(Required=false)]
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the target SemanticDataset.</para>
+                    /// <para>The name of the destination SemanticDataset.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>customers</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.</para>
+        /// <para>The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1790200800000</para>

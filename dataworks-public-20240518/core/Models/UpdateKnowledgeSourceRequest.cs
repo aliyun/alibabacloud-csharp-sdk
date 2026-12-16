@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateKnowledgeSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The complete configuration for Type=DATA_SOURCE.</para>
+        /// <para>The full configuration for Type=DATA_SOURCE.</para>
         /// </summary>
         [NameInMap("DataSource")]
         [Validation(Required=false)]
         public UpdateKnowledgeSourceRequestDataSource DataSource { get; set; }
         public class UpdateKnowledgeSourceRequestDataSource : TeaModel {
             /// <summary>
-            /// <para>The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.</para>
+            /// <para>The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345</para>
@@ -39,14 +39,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.</para>
+        /// <para>The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.</para>
         /// </summary>
         [NameInMap("Document")]
         [Validation(Required=false)]
         public UpdateKnowledgeSourceRequestDocument Document { get; set; }
         public class UpdateKnowledgeSourceRequestDocument : TeaModel {
             /// <summary>
-            /// <para>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.</para>
+            /// <para>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WECOM</para>
@@ -56,14 +56,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ConnectorType { get; set; }
 
             /// <summary>
-            /// <para>The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.</para>
+            /// <para>Present only when the connector type is DingTalk.</para>
             /// </summary>
             [NameInMap("DingTalk")]
             [Validation(Required=false)]
             public UpdateKnowledgeSourceRequestDocumentDingTalk DingTalk { get; set; }
             public class UpdateKnowledgeSourceRequestDocumentDingTalk : TeaModel {
                 /// <summary>
-                /// <para>The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.</para>
+                /// <para>The MCP authorization credential for the DingTalk document connector. It is used only for creation or updates and is not returned in the response.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123456****</para>
@@ -82,14 +82,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The Feishu configuration. This parameter is present only when the connector type is FEISHU.</para>
+            /// <para>Present only when the connector type is Feishu.</para>
             /// </summary>
             [NameInMap("Feishu")]
             [Validation(Required=false)]
             public UpdateKnowledgeSourceRequestDocumentFeishu Feishu { get; set; }
             public class UpdateKnowledgeSourceRequestDocumentFeishu : TeaModel {
                 /// <summary>
-                /// <para>The application ID of Feishu or Lark. This is not the AppSecret.</para>
+                /// <para>The ID of the Feishu or Lark application. This is not the AppSecret.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>app-001</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string AppId { get; set; }
 
                 /// <summary>
-                /// <para>The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.</para>
+                /// <para>The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123456****</para>
@@ -118,14 +118,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The Lark configuration. This parameter is present only when the connector type is LARK.</para>
+            /// <para>Present only when the connector type is Lark.</para>
             /// </summary>
             [NameInMap("Lark")]
             [Validation(Required=false)]
             public UpdateKnowledgeSourceRequestDocumentLark Lark { get; set; }
             public class UpdateKnowledgeSourceRequestDocumentLark : TeaModel {
                 /// <summary>
-                /// <para>The application ID of Feishu or Lark. This is not the AppSecret.</para>
+                /// <para>The ID of the Feishu or Lark application. This is not the AppSecret.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>app-001</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string AppId { get; set; }
 
                 /// <summary>
-                /// <para>The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.</para>
+                /// <para>The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123456****</para>
@@ -154,14 +154,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The WeCom configuration. This parameter is present only when the connector type is WECOM.</para>
+            /// <para>Present only when the connector type is WeCom.</para>
             /// </summary>
             [NameInMap("WeCom")]
             [Validation(Required=false)]
             public UpdateKnowledgeSourceRequestDocumentWeCom WeCom { get; set; }
             public class UpdateKnowledgeSourceRequestDocumentWeCom : TeaModel {
                 /// <summary>
-                /// <para>The WeCom bot ID.</para>
+                /// <para>The ID of the WeCom bot.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bot-001</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string BotId { get; set; }
 
                 /// <summary>
-                /// <para>The secret of the WeCom bot. This secret is used only for creation or updates and is not returned in the response.</para>
+                /// <para>The secret of the WeCom bot. It is used only for creation or updates and is not returned in the response.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123456****</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The Yuque configuration. This parameter is present only when the connector type is YUQUE.</para>
+            /// <para>Present only when the connector type is Yuque.</para>
             /// </summary>
             [NameInMap("Yuque")]
             [Validation(Required=false)]
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<string> SourceUrls { get; set; }
 
                     /// <summary>
-                    /// <para>The Yuque team access credential. This credential is used only for creation or updates and is not returned in the response.</para>
+                    /// <para>The access credential for the Yuque team. It is used only for creation or updates and is not returned in the response.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>123456****</para>
@@ -258,14 +258,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The complete configuration for Type=PROJECT.</para>
+        /// <para>The full configuration for Type=PROJECT.</para>
         /// </summary>
         [NameInMap("Project")]
         [Validation(Required=false)]
         public UpdateKnowledgeSourceRequestProject Project { get; set; }
         public class UpdateKnowledgeSourceRequestProject : TeaModel {
             /// <summary>
-            /// <para>Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.</para>
+            /// <para>Optional. Restricts reads to <c>Dev</c> or <c>Prod</c>. If this field is omitted, the caller still needs authorization to read either environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Prod</para>
@@ -275,7 +275,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para>The DataWorks workspace ID, which is used to locate the source.</para>
+            /// <para>The ID of the DataWorks workspace. This field is used to locate the source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345</para>
@@ -287,7 +287,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The source ID.</para>
+        /// <para>The ID of the source.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

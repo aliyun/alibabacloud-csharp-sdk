@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetRerunWorkflowInstancesResultRequest : TeaModel {
         /// <summary>
-        /// <para>The operation ID used to asynchronously query the result of the workflow instance rerun. This value is obtained from the RerunWorkflowInstances operation.</para>
+        /// <para>The ID of the asynchronous rerun operation. You can obtain the value from the <c>OperationId</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/RerunWorkflowInstances">RerunWorkflowInstances</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

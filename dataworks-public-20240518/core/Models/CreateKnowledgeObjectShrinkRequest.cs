@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateKnowledgeObjectShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token for the creation request. Keep the original request unchanged when retrying.</para>
+        /// <para>The client token for idempotent creation. Send the same request when retrying.</para>
         /// 
         /// <b>Example:</b>
         /// <para>create-document-001</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ContentShrink { get; set; }
 
         /// <summary>
-        /// <para>The document description.</para>
+        /// <para>The description of the document.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Sales metrics and policy document</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The document name. Existing objects are not overwritten based on the name.</para>
+        /// <para>The name of the document. Existing objects are not overwritten based on the name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.</para>
+        /// <para>The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678-1234-4234-8234-123456789abd</para>

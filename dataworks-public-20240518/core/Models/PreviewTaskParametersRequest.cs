@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PreviewCount { get; set; }
 
         /// <summary>
-        /// <para>The project environment. Valid values:</para>
+        /// <para>The workspace environment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Prod: production</description></item>
-        /// <item><description>Dev: development
+        /// <item><description>Prod: production environment.</description></item>
+        /// <item><description>Dev: development environment.
         /// Default value: Prod.</description></item>
         /// </list>
         /// 
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProjectEnv { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID. The workspace must belong to the current tenant.</para>
+        /// <para>The workspace ID. It must belong to the current calling tenant. You can call the ListProjects operation to query the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily schedules and is used to filter out cycles that occur before this time on the first scheduling day.</para>
+        /// <para>The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily scheduling and is used to filter out cycles earlier than this time on the first scheduling day.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00:00:00</para>

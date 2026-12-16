@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateKnowledgeSourceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The complete configuration for Type=DATA_SOURCE.</para>
+        /// <para>The full configuration for Type=DATA_SOURCE.</para>
         /// </summary>
         [NameInMap("DataSource")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.</para>
+        /// <para>The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.</para>
         /// </summary>
         [NameInMap("Document")]
         [Validation(Required=false)]
@@ -55,14 +55,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The complete configuration for Type=PROJECT.</para>
+        /// <para>The full configuration for Type=PROJECT.</para>
         /// </summary>
         [NameInMap("Project")]
         [Validation(Required=false)]
         public string ProjectShrink { get; set; }
 
         /// <summary>
-        /// <para>The source ID.</para>
+        /// <para>The ID of the source.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

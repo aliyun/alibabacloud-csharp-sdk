@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The approval action. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Agree: approves the request.</para>
+        /// <item><description><para>Agree: Approves the request.</para>
         /// </description></item>
-        /// <item><description><para>Deny: rejects the request.</para>
+        /// <item><description><para>Deny: Rejects the request.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ApprovalComment { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token. We recommend that you use a UUID.</para>
+        /// <para>The idempotency token. A UUID is recommended.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AFAE64E-D1BE-432B-A9*****</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The modified authorization expiration time. The value is a millisecond-level timestamp.</para>
+        /// <para>The new expiration time of the authorization. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1782541464000</para>
@@ -58,7 +58,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? NewExpiration { get; set; }
 
         /// <summary>
-        /// <para>The flow instance ID. Both new and legacy Security Center approval orders are supported.</para>
+        /// <para>The process instance ID. Approval tickets from both the new and legacy Security Center are supported.</para>
+        /// <para>Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals">ListPendingApprovals</a> operation with the same caller identity and filter the results by the <c>DefSchema</c> and <c>ResourceType</c> of the application ticket, such as <c>DefSchema=MaxCompute</c> and <c>ResourceType=[&quot;table&quot;]</c>. Obtain the value from <c>Data.Data[].ProcessInstanceId</c> of the target record. When you call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals">ListMyRelatedApprovals</a> operation, you can also specify <c>Statuses=[&quot;WaitApproval&quot;]</c> to filter pending approval records. The return path for the process instance ID is the same.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

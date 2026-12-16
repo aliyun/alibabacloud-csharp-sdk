@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListFoldersRequest : TeaModel {
         /// <summary>
-        /// <para>The page number for pagination.</para>
+        /// <para>The number of the page to return.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
+        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,8 +43,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ParentFolderPath { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace.</para>
-        /// <para>You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API call.</para>
+        /// <para>The ID of the DataWorks workspace. You can obtain the ID from the workspace configuration in the DataWorks console. You must specify at least <c>ProjectId</c> or <c>ProjectIdentifier</c> when you call this operation. If both are specified, <c>ProjectId</c> takes precedence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -54,8 +53,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The name of the DataWorks workspace.</para>
-        /// <para>You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.</para>
+        /// <para>The name of the DataWorks workspace. You can obtain the name from the workspace configuration in the DataWorks console. If <c>ProjectId</c> is not specified, you must specify <c>ProjectIdentifier</c>. The system searches for the workspace by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dw_project</para>

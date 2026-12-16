@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListKnowledgeObjectsResponseBodyDataObjects> Objects { get; set; }
             public class ListKnowledgeObjectsResponseBodyDataObjects : TeaModel {
                 /// <summary>
-                /// <para>The typed content of the knowledge object. The semantic model content or document content is returned based on the Type.</para>
+                /// <para>The typed content of the knowledge object. Returns semantic model content or document content based on the Type.</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public ListKnowledgeObjectsResponseBodyDataObjectsContentDocument Document { get; set; }
                     public class ListKnowledgeObjectsResponseBodyDataObjectsContentDocument : TeaModel {
                         /// <summary>
-                        /// <para>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</para>
+                        /// <para>The content format. This field is required when Text exists. Valid values: MARKDOWN and TEXT.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>MARKDOWN</para>
@@ -68,10 +68,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string ContentFormat { get; set; }
 
                         /// <summary>
-                        /// <para>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</para>
+                        /// <para>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Updated full body text</para>
+                        /// <para>Updated full text</para>
                         /// </summary>
                         [NameInMap("Text")]
                         [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModel SemanticModel { get; set; }
                     public class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModel : TeaModel {
                         /// <summary>
-                        /// <para>The logical datasets included in the model. An empty array is returned if no public datasets are available.</para>
+                        /// <para>The logical datasets contained in the model. An empty array is returned if no public datasets are available.</para>
                         /// </summary>
                         [NameInMap("Datasets")]
                         [Validation(Required=false)]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string Description { get; set; }
 
                             /// <summary>
-                            /// <para>The metadata entity ID returned by Data Map. Clients must pass this value as is and must not concatenate it.</para>
+                            /// <para>The metadata entity ID returned by Data Map. Clients must pass this value as-is and must not concatenate it.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -172,14 +172,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The executable metrics in the model. An empty array is returned if no metrics are available. Metrics with only candidate formulas are not included.</para>
+                        /// <para>The executable metrics in the model. An empty array is returned if no metrics exist. Metrics with only candidate formulas are not included.</para>
                         /// </summary>
                         [NameInMap("Metrics")]
                         [Validation(Required=false)]
                         public List<ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics> Metrics { get; set; }
                         public class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics : TeaModel {
                             /// <summary>
-                            /// <para>The name of the semantic dataset to which the metric belongs. This value must be locatable in the Datasets of the current model.</para>
+                            /// <para>The name of the semantic dataset to which the metric belongs. This name must be locatable in the Datasets of the current model.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>orders</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpression Expression { get; set; }
                             public class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpression : TeaModel {
                                 /// <summary>
-                                /// <para>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects are not duplicated.</para>
+                                /// <para>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.</para>
                                 /// </summary>
                                 [NameInMap("Dialects")]
                                 [Validation(Required=false)]
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships are available. Relationships are not inferred from graph paths.</para>
+                        /// <para>The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships exist. Relationships are not inferred from graph paths.</para>
                         /// </summary>
                         [NameInMap("Relationships")]
                         [Validation(Required=false)]
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string FromDataset { get; set; }
 
                             /// <summary>
-                            /// <para>The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired one by one.</para>
+                            /// <para>The equi-join key pairs for the fields at both ends of the relationship. For composite relationships, fields are paired one by one.</para>
                             /// </summary>
                             [NameInMap("JoinKeys")]
                             [Validation(Required=false)]
@@ -331,7 +331,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The time when the object was first created.</para>
+                /// <para>The time when the object was first created, in Unix milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200800000</para>
@@ -358,7 +358,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles> DownloadFiles { get; set; }
                 public class ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles : TeaModel {
                     /// <summary>
-                    /// <para>The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.</para>
+                    /// <para>The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></para>
@@ -380,7 +380,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.</para>
+                /// <para>The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></para>
@@ -390,14 +390,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DownloadUrl { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.</para>
+                /// <para>Indicates whether the caller has full editing permissions for the content. The value is true for <c>OWNER</c> and <c>ADMIN</c>, and false for <c>VIEWER</c>. The service checks authorization again for write operations.</para>
                 /// </summary>
                 [NameInMap("Editable")]
                 [Validation(Required=false)]
                 public bool? Editable { get; set; }
 
                 /// <summary>
-                /// <para>The validity period of the knowledge object download URL in seconds. The current value is 300 seconds.</para>
+                /// <para>The validity period of the download URL for the knowledge object, in seconds. The current value is 300 seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300</para>
@@ -417,7 +417,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>The knowledge base to which the object belongs.</para>
+                /// <para>The ID of the knowledge base to which the object belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -427,7 +427,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.</para>
+                /// <para>The ID used to look up the knowledge object. For a semantic model, use the <c>modelId</c> from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>obj-001</para>
@@ -437,7 +437,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeObjectId { get; set; }
 
                 /// <summary>
-                /// <para>The time when the current content was last updated.</para>
+                /// <para>The time when the current content was last updated, in Unix milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200800000</para>
@@ -457,7 +457,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body text.</para>
+                /// <para>The size of the original uploaded file in bytes. This field is read-only and does not represent the length of the edited text.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1024</para>
@@ -474,7 +474,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences> SourceReferences { get; set; }
                 public class ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences : TeaModel {
                     /// <summary>
-                    /// <para>The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.</para>
+                    /// <para>The ID of the knowledge source registered in the current knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>src-001</para>
@@ -496,7 +496,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The knowledge object type. The current values are SEMANTIC_MODEL and DOCUMENT. More types may be added in the future.</para>
+                /// <para>The type of the object. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible in the future.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DOCUMENT</para>
@@ -506,7 +506,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.</para>
+                /// <para>The current version of the semantic model being read. Pass this value when updating content. The version can be edited in place.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>

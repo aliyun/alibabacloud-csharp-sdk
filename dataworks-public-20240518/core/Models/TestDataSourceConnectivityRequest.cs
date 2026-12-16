@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class TestDataSourceConnectivityRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the data source for which you want to test the network connectivity.</para>
+        /// <para>The ID of the data source to be tested. Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources">ListDataSources</a> and select the data source ID for the corresponding environment from PagingInfo.DataSources[].DataSource[].Id.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DataSourceId { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks workspace ID.</para>
+        /// <para>The ID of the DataWorks workspace where the connectivity test is performed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group on which the connectivity test is performed. Select a resource group available to the workspace specified by ProjectId.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

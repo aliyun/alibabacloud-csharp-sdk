@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? SuccessCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of tables in the batch.</para>
+            /// <para>The total number of tables in the current batch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>

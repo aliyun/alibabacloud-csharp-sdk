@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetCreateWorkflowInstancesResultRequest : TeaModel {
         /// <summary>
-        /// <para>The operation ID. This parameter is used to query the result of asynchronously creating a workflow instance. You can call the CreateWorkflowInstances operation to query the ID.</para>
+        /// <para>The ID of the asynchronous creation operation. You can obtain this ID from the <c>OperationId</c> returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateWorkflowInstances">CreateWorkflowInstances</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

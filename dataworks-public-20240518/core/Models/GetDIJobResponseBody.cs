@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetDIJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination information.</para>
+        /// <para>The configuration details of the synchronization task.</para>
         /// </summary>
         [NameInMap("PagingInfo")]
         [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string DestinationDataSourceType { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The ID of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32601</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The task name.</para>
+            /// <para>The name of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>imp_ods_dms_det_dealer_info_df</para>
@@ -110,10 +110,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <item><description>Holo2Holo</description></item>
                 /// </ol>
                 /// <list type="bullet">
-                /// <item><description>Example: {&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</description></item>
-                /// <item><description>conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).</description></item>
-                /// <item><description>writeMode: the method used to write data to Hologres. Valid values: replay and insert.</description></item>
-                /// <item><description>dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay, insert, and ignore.</description></item>
+                /// <item><description><para>Example: {&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</para>
+                /// </description></item>
+                /// <item><description><para>conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).</para>
+                /// </description></item>
+                /// <item><description><para>writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).</para>
+                /// </description></item>
+                /// <item><description><para>dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -131,7 +135,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<GetDIJobResponseBodyPagingInfoJobSettingsColumnDataTypeSettings> ColumnDataTypeSettings { get; set; }
                 public class GetDIJobResponseBodyPagingInfoJobSettingsColumnDataTypeSettings : TeaModel {
                     /// <summary>
-                    /// <para>The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.</para>
+                    /// <para>The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>text</para>
@@ -141,7 +145,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string DestinationDataType { get; set; }
 
                     /// <summary>
-                    /// <para>The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.</para>
+                    /// <para>The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bigint</para>
@@ -163,7 +167,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <para>The synchronization type that requires periodic scheduling. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>Full: full data synchronization.</description></item>
-                    /// <item><description>OfflineIncremental: batch incremental synchronization.</description></item>
+                    /// <item><description>OfflineIncremental: batch incremental data synchronization.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -197,7 +201,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <list type="bullet">
                     /// <item><description>Ignore: ignores the DDL statement.</description></item>
                     /// <item><description>Critical: reports an error.</description></item>
-                    /// <item><description>Normal: processes the DDL statement normally.</description></item>
+                    /// <item><description>Normal: handles the DDL statement normally.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -234,7 +238,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<GetDIJobResponseBodyPagingInfoJobSettingsRuntimeSettings> RuntimeSettings { get; set; }
                 public class GetDIJobResponseBodyPagingInfoJobSettingsRuntimeSettings : TeaModel {
                     /// <summary>
-                    /// <para>The setting name. Valid values:</para>
+                    /// <para>The name of the setting. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>src.offline.datasource.max.connection: the maximum number of connections to the source for batch tasks.</description></item>
                     /// <item><description>dst.offline.truncate: specifies whether to truncate the destination table.</description></item>
@@ -254,7 +258,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The setting value.</para>
+                    /// <para>The value of the setting.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -268,14 +272,15 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The task status. Valid values:</para>
+            /// <para>The status of the task.
+            /// Synchronization status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Finished: the task ran successfully and has finished.</description></item>
-            /// <item><description>Failed: the task failed to run.</description></item>
-            /// <item><description>Running: the task is running.</description></item>
-            /// <item><description>Initialized: the task is initialized but not started.</description></item>
-            /// <item><description>Stopping: the task is being stopped.</description></item>
-            /// <item><description>Stop: the task is stopped.</description></item>
+            /// <item><description>Finished: The task is completed successfully.</description></item>
+            /// <item><description>Failed: The task failed.</description></item>
+            /// <item><description>Running: The task is running.</description></item>
+            /// <item><description>Initialized: The task is initialized but not started.</description></item>
+            /// <item><description>Stopping: The task is being stopped.</description></item>
+            /// <item><description>Stop: The task is stopped.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -288,9 +293,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The task type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>DatabaseRealtimeMigration: performs stream synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.</description></item>
-            /// <item><description>DatabaseOfflineMigration: performs batch synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.</description></item>
-            /// <item><description>SingleTableRealtimeMigration: performs stream synchronization for a single source table.</description></item>
+            /// <item><description><para>DatabaseRealtimeMigration: real-time synchronization for the entire database. Synchronizes multiple tables from multiple source databases in streaming mode. Supports full data only, incremental data only, or both full and incremental data.</para>
+            /// </description></item>
+            /// <item><description><para>DatabaseOfflineMigration: batch synchronization for the entire database. Synchronizes multiple tables from multiple source databases in batch mode. Supports full data only, incremental data only, or both full and incremental data.</para>
+            /// </description></item>
+            /// <item><description><para>SingleTableRealtimeMigration: real-time synchronization for a single table. Synchronizes a single source table in streaming mode.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -303,11 +311,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The synchronization type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>FullAndRealtimeIncremental: full and real-time incremental synchronization (real-time synchronization for the entire database).</description></item>
-            /// <item><description>RealtimeIncremental: real-time incremental synchronization (real-time synchronization for a single table).</description></item>
+            /// <item><description>FullAndRealtimeIncremental: full and real-time incremental data synchronization (real-time synchronization for the entire database).</description></item>
+            /// <item><description>RealtimeIncremental: real-time incremental data synchronization (real-time synchronization for a single table).</description></item>
             /// <item><description>Full: full data synchronization (batch synchronization for the entire database).</description></item>
-            /// <item><description>OfflineIncremental: batch incremental synchronization (batch synchronization for the entire database).</description></item>
-            /// <item><description>FullAndOfflineIncremental: full and batch incremental synchronization (batch synchronization for the entire database).</description></item>
+            /// <item><description>OfflineIncremental: batch incremental data synchronization (batch synchronization for the entire database).</description></item>
+            /// <item><description>FullAndOfflineIncremental: full and batch incremental data synchronization (batch synchronization for the entire database).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -318,7 +326,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string MigrationType { get; set; }
 
             /// <summary>
-            /// <para>The task owner.</para>
+            /// <para>The owner of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3726346</para>
@@ -329,7 +337,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
             /// <summary>
             /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID.</para>
-            /// <para>This parameter specifies the DataWorks workspace used for this API call.</para>
+            /// <para>This parameter specifies the DataWorks workspace for the current API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>98330</para>
@@ -392,7 +400,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public double? RequestedCu { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the data integration resource group used for real-time tasks.</para>
+                    /// <para>The name of the data integration resource group used by the real-time task.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>di_resourcegroup_v1</para>
@@ -404,7 +412,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The scheduling resource.</para>
+                /// <para>The scheduling resources.</para>
                 /// </summary>
                 [NameInMap("ScheduleResourceSettings")]
                 [Validation(Required=false)]
@@ -493,7 +501,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string SourceDataSourceType { get; set; }
 
             /// <summary>
-            /// <para>The list of synchronization object transformation mappings. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.</para>
+            /// <para>The list of transformation mappings for synchronization objects. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.</para>
             /// <remarks>
             /// <para>[
             ///   {
@@ -610,7 +618,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string RuleActionType { get; set; }
 
                     /// <summary>
-                    /// <para>The rule name. The rule name must be unique when the action type and the target type of the action are the same.</para>
+                    /// <para>The name of the rule. The rule name must be unique when the action type and the target type of the action are the same.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rename_rule_1</para>
@@ -646,7 +654,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             ///     &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;,
             ///     &quot;RuleActionType&quot;:&quot;Rename&quot;,
             ///     &quot;RuleTargetType&quot;:&quot;Schema&quot;,
-            ///     &quot;RuleExpression&quot;:&quot;{\&quot;expression\&quot;:\&quot;${srcDatasoureName}_${srcDatabaseName}\&quot;}&quot;
+            ///     &quot;RuleExpression&quot;:&quot;{&quot;expression&quot;:&quot;${srcDatasoureName}_${srcDatabaseName}&quot;}&quot;
             ///   }
             /// ]</para>
             /// </remarks>
@@ -680,7 +688,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <item><description>Rename rule (Rename)</description></item>
                 /// </ol>
                 /// <list type="bullet">
-                /// <item><description>Example: {&quot;expression&quot;:&quot;${srcDatasourceName}_${srcDatabaseName}_0922&quot;}</description></item>
+                /// <item><description>Example: {&quot;expression&quot;:&quot;${srcDatasourceName}_${srcDatabaseName}_0922&quot; }</description></item>
                 /// <item><description>expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).</description></item>
                 /// </list>
                 /// <ol start="2">
@@ -689,9 +697,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <list type="bullet">
                 /// <item><description>Example: {&quot;columns&quot;:[{&quot;columnName&quot;:&quot;my_add_column&quot;,&quot;columnValueType&quot;:&quot;Constant&quot;,&quot;columnValue&quot;:&quot;123&quot;}]}</description></item>
                 /// <item><description>If not specified, the default rule is to add no columns and perform no replication.</description></item>
-                /// <item><description>columnName: the name of the appended column.</description></item>
-                /// <item><description>columnValueType: the value type of the appended column. Valid values: Constant and Variable.</description></item>
-                /// <item><description>columnValue: the value of the appended column. When columnValueType is Constant, the value is a custom constant of the String type. When columnValueType is Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</description></item>
+                /// <item><description>columnName: the name of the added column.</description></item>
+                /// <item><description>columnValueType: the value type of the added column. Valid values: Constant and Variable.</description></item>
+                /// <item><description>columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</description></item>
                 /// </list>
                 /// <ol start="3">
                 /// <item><description>Specify the primary key column names for the destination table (DefinePrimaryKey)</description></item>
@@ -700,7 +708,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <item><description>Example: {&quot;columns&quot;:[&quot;ukcolumn1&quot;,&quot;ukcolumn2&quot;]}</description></item>
                 /// <item><description>If not specified, the source primary key columns are used by default.</description></item>
                 /// <item><description>When the destination is an existing table: the data integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</description></item>
-                /// <item><description>When the destination is a table to be created automatically: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</description></item>
+                /// <item><description>When the destination uses automatic table creation: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</description></item>
                 /// </list>
                 /// <ol start="4">
                 /// <item><description>DML handling rule (HandleDml)</description></item>
@@ -710,15 +718,15 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// {&quot;dmlPolicies&quot;:[{&quot;dmlType&quot;:&quot;Delete&quot;,&quot;dmlAction&quot;:&quot;Filter&quot;,&quot;filterCondition&quot;:&quot;id &gt; 1&quot;}]}</description></item>
                 /// <item><description>If not specified, the default rule is Normal for Insert, Update, and Delete.</description></item>
                 /// <item><description>dmlType: the DML operations type. Valid values: Insert, Update, and Delete.</description></item>
-                /// <item><description>dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</description></item>
-                /// <item><description>filterCondition: the DML filter condition, used when dmlAction is Filter.</description></item>
+                /// <item><description>dmlAction: the DML handling policy. Valid values: Normal (normal handling), Ignore (ignore), Filter (conditional normal handling, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</description></item>
+                /// <item><description>filterCondition: the DML filter condition, used when dmlAction is set to Filter.</description></item>
                 /// </list>
                 /// <ol start="5">
                 /// <item><description>Incremental condition (DefineIncrementalCondition)</description></item>
                 /// </ol>
                 /// <list type="bullet">
                 /// <item><description>Example:
-                /// {&quot;where&quot;:&quot;id &gt; 0&quot;}</description></item>
+                /// {&quot;where&quot;:&quot;id &gt; 0&quot;} </description></item>
                 /// <item><description>Specifies the incremental filter condition.</description></item>
                 /// </list>
                 /// <ol start="6">
@@ -727,14 +735,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <list type="bullet">
                 /// <item><description>Example:
                 /// {&quot;cronExpress&quot;:&quot; * * * * * *&quot;, &quot;cycleType&quot;:&quot;1&quot;}</description></item>
-                /// <item><description>Specifies the scheduling parameters for the scheduled task.</description></item>
+                /// <item><description>Specifies the scheduling parameters for the periodic task.</description></item>
                 /// </list>
                 /// <ol start="7">
                 /// <item><description>Specify the partition key (DefinePartitionKey)</description></item>
                 /// </ol>
                 /// <list type="bullet">
                 /// <item><description>Example:
-                /// {&quot;columns&quot;:[&quot;id&quot;]}</description></item>
+                /// {&quot;columns&quot;:[&quot;id&quot;]} </description></item>
                 /// <item><description>Specifies the partition key.</description></item>
                 /// </list>
                 /// 
@@ -746,7 +754,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RuleExpression { get; set; }
 
                 /// <summary>
-                /// <para>The rule name. The rule name must be unique under a specific combination of action type and target type.</para>
+                /// <para>The name of the rule. The rule name must be unique under a specific combination of action type and target type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rename_rule_1</para>
@@ -775,7 +783,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID. You can use the ID to locate logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C99E2BE6-9DEA-5C2E-8F51-1DDCFEADE490</para>

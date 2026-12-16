@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateProcessDefinitionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the flow definition.</para>
+        /// <para>The ID of the process definition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1010543619</para>

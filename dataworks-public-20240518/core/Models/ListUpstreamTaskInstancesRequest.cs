@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListUpstreamTaskInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The task instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

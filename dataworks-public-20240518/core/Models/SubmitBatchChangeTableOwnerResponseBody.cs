@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class SubmitBatchChangeTableOwnerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The submit result of the batch table ownership transfer task.</para>
+        /// <para>The submission result of the batch table owner transfer task.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public SubmitBatchChangeTableOwnerResponseBodyData Data { get; set; }
         public class SubmitBatchChangeTableOwnerResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The batch transfer task ID. You can use this ID to call GetBatchChangeTableOwnerStatus to query the task progress.</para>
+            /// <para>The ID of the batch transfer task. You can use this ID to call GetBatchChangeTableOwnerStatus to query the progress.</para>
             /// 
             /// <b>Example:</b>
             /// <para>524257_xxxxx</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The total number of tables submitted in this batch.</para>
+            /// <para>The total number of tables submitted in the current batch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>13</para>

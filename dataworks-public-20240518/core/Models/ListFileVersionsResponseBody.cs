@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListFileVersionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The version list of the file.</para>
+        /// <para>The list of file versions.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Comment { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp in milliseconds when the file version was generated.</para>
+                /// <para>The timestamp when the file version was generated, in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1593881265000</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? CommitTime { get; set; }
 
                 /// <summary>
-                /// <para>The Alibaba Cloud user ID that generated this file version.</para>
+                /// <para>The ID of the Alibaba Cloud user that generated this file version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>73842342****</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string CommitUser { get; set; }
 
                 /// <summary>
-                /// <para>The file code that generated this file version.</para>
+                /// <para>The code of the file in this version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SHOW TABLES;</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FileContent { get; set; }
 
                 /// <summary>
-                /// <para>The file name that generated this file version.</para>
+                /// <para>The name of the file for this version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ods_user_info_d</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FileName { get; set; }
 
                 /// <summary>
-                /// <para>The basic text information that generated this file version.</para>
+                /// <para>The basic text information of this file version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</para>
@@ -104,10 +104,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? FileVersion { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether this file version is the latest version in the production environment.</para>
+                /// <para>Indicates whether this file version is the latest version in the current production environment. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: The version is the latest version.</description></item>
-                /// <item><description>false: The version is not the latest version.</description></item>
+                /// <item><description>true: It is the latest version.</description></item>
+                /// <item><description>false: It is not the latest version.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? IsCurrentProd { get; set; }
 
                 /// <summary>
-                /// <para>The scheduling configuration that generated this file version.</para>
+                /// <para>The scheduling configuration of this file version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;cycleType&quot;:0,&quot;cronExpress&quot;:&quot;00 05 00 * * ?&quot;}</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string NodeContent { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the scheduling node associated with the file version.</para>
+                /// <para>The ID of the scheduling task that corresponds to the file version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The functional module to which the file belongs. Valid values: NORMAL (Data Studio), MANUAL (manual node), MANUAL_BIZ (manual workflow), SKIP (dry-run scheduling in Data Studio), ADHOCQUERY (ad hoc query), and COMPONENT (component management).</para>
+                /// <para>The functional module to which the file belongs. Valid values: NORMAL (DataStudio), MANUAL (manual task), MANUAL_BIZ (manual workflow), SKIP (dry-run scheduling in DataStudio), ADHOCQUERY (ad hoc query), and COMPONENT (component management).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NORMAL</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The size of the current page.</para>
+            /// <para>The number of entries on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

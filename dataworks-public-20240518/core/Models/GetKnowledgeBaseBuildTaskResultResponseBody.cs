@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetKnowledgeBaseBuildTaskResultResponseBodyData Data { get; set; }
         public class GetKnowledgeBaseBuildTaskResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The temporary Object Storage Service (OSS) download URL issued to the current caller when this operation is called. The URL is not stored.</para>
+            /// <para>The short-term Object Storage Service (OSS) download URL issued to the current caller for GET requests. This URL is not persisted.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string DownloadUrl { get; set; }
 
             /// <summary>
-            /// <para>The validity period of the download URL, in seconds. Request a new URL after it expires.</para>
+            /// <para>The validity period of the download URL, in seconds. Retrieve a new URL after the current one expires.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The error message returned when the request fails.</para>
+        /// <para>The security error message returned when the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used for troubleshooting.</para>
+        /// <para>The unique identifier of the request, which can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

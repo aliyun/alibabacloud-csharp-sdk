@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string AdministratorUserId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the knowledge base.</para>
+        /// <para>The knowledge base ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

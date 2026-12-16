@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded MD5 hash value of the original file.</para>
+        /// <para>The Base64-encoded MD5 hash of the original file.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ContentType { get; set; }
 
         /// <summary>
-        /// <para>The original file name, which is not used as the object ID.</para>
+        /// <para>The original file name. This is not used as the object ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The size of the original file in bytes. This parameter reuses the existing maximum size limit for single-file uploads, which defaults to 100 MiB. If the size exceeds the limit, the InputTooLarge error is returned.</para>
+        /// <para>The size of the original file in bytes. The existing maximum size configured for single-file uploads applies, with a default of 100 MiB. If the size exceeds this limit, the InputTooLarge error is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

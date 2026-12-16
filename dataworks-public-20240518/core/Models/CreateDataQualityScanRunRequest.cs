@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDataQualityScanRunRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the data quality monitoring task.</para>
+        /// <para>The ID of the data quality monitoring task to run. This parameter is required. Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a> operation to query the quality monitoring tasks in the destination workspace, read the <c>Id</c> from the target record in <c>PageInfo.DataQualityScans[]</c>, and use the corresponding <c>ProjectId</c> to submit the run.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20000001</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<CreateDataQualityScanRunRequestParameters> Parameters { get; set; }
         public class CreateDataQualityScanRunRequestParameters : TeaModel {
             /// <summary>
-            /// <para>The parameter name. Currently supported parameter:</para>
+            /// <para>The parameter name. Supported parameters:</para>
             /// <list type="bullet">
             /// <item><description>triggerTime</description></item>
             /// </list>
@@ -41,13 +41,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The parameter value:</para>
-            /// <list type="bullet">
-            /// <item><description>If the parameter name is triggerTime, the value must be the timestamp of the scheduling time.</description></item>
-            /// </list>
+            /// <para>The value of the run parameter. If <c>Name</c> is <c>triggerTime</c>, specify the millisecond-level UNIX timestamp corresponding to the scheduling time as a string.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>1775812636</para>
+            /// <para>1775812636000</para>
             /// </summary>
             [NameInMap("Value")]
             [Validation(Required=false)]
@@ -66,14 +63,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.</para>
+        /// <para>The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.</para>
         /// </summary>
         [NameInMap("RuntimeResource")]
         [Validation(Required=false)]
         public CreateDataQualityScanRunRequestRuntimeResource RuntimeResource { get; set; }
         public class CreateDataQualityScanRunRequestRuntimeResource : TeaModel {
             /// <summary>
-            /// <para>The CU configuration reserved for the resource group when running the data quality monitoring task.</para>
+            /// <para>The reserved compute unit (CU) configuration when the resource group runs the data quality monitoring task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.25</para>
@@ -83,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public float? Cu { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID.</para>
+            /// <para>The ID of the resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>e9455a13-ff00-4965-833c-337546ba4854</para>
@@ -93,7 +90,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The image settings used when running the data quality monitoring task on the resource group.</para>
+            /// <para>The image settings when the resource group is used to run the data quality monitoring task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-xxxxxx</para>

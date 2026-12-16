@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetDataQualityTemplateResponseBodyDataQualityTemplate DataQualityTemplate { get; set; }
         public class GetDataQualityTemplateResponseBodyDataQualityTemplate : TeaModel {
             /// <summary>
-            /// <para>The time when the data quality rule template was created.</para>
+            /// <para>The creation time of the rule template. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1606724043000</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The ID of the data quality rule template.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>10001</para>
+            /// <para>USER_DEFINED:2001</para>
             /// </summary>
             [NameInMap("Id")]
             [Validation(Required=false)]
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The time when the data quality rule template was updated.</para>
+            /// <para>The last modification time of the rule template. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1606724043000</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The last updater of the data quality rule template.</para>
+            /// <para>The user who last updated the data quality rule template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>238428342865</para>
@@ -87,16 +87,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>Specific configurations of the data quality rule template. For more information, see <a href="~2963394~">Data quality Spec configuration description</a>.</para>
+            /// <para>The specific configurations of the data quality rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration instructions</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{
-            ///     &quot;assertion&quot;: &quot;anomaly detection fro id_not_null_cnt&quot;,
-            ///     &quot;id_not_null_cnt&quot;: {
-            ///         &quot;query&quot;: &quot;SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \&quot;$[yyyymmdd-1]\&quot;;&quot;
-            ///     },
-            ///     &quot;identity&quot;: &quot;819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a&quot;
-            /// }</para>
+            /// <para>name: Order table row count check
+            /// catalog: Data quality/Completeness
+            /// assertion: &quot;row_count &gt; 0&quot;</para>
             /// </summary>
             [NameInMap("Spec")]
             [Validation(Required=false)]
@@ -105,7 +101,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The API request ID, which is generated as a UUID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0bc14115***159376359</para>

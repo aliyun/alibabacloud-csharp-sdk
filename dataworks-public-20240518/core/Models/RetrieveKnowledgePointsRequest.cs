@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<RetrieveKnowledgePointsRequestFocusObjects> FocusObjects { get; set; }
         public class RetrieveKnowledgePointsRequestFocusObjects : TeaModel {
             /// <summary>
-            /// <para>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</para>
+            /// <para>The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated <c>KnowledgeBaseId</c> and <c>Type</c>. Do not parse or convert it.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</para>
+            /// <para>The ID of the knowledge base that contains the knowledge point. Use it with <c>Type</c> and <c>Id</c> to locate the knowledge point.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</para>
+            /// <para>The category used to read the knowledge point. Use <c>GRAPH</c> for current focus objects and graph nodes.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -52,14 +52,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>A list of 1 to 50 unique knowledge base IDs that restricts the search. If you omit this parameter, the operation discovers knowledge bases within the caller’s authorized scope. If you provide IDs, the operation checks access to each knowledge base and the entire request fails if the caller lacks access to any of them.</para>
+        /// <para>The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.</para>
         /// </summary>
         [NameInMap("KnowledgeBaseIds")]
         [Validation(Required=false)]
         public List<string> KnowledgeBaseIds { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of hits across all knowledge bases. Default value: 10. Valid values: 1 to 50. This parameter does not specify the quota for each knowledge base or the page size.</para>
+        /// <para>The types of knowledge points to include in the search. Specify 1 to 3 distinct types: <c>GRAPH</c> (knowledge graph), <c>WIKI</c> (wiki page), or <c>KNOWLEDGE_CONTENT</c> (knowledge content). If omitted, no type filter is applied. If you specify <c>FocusObjects</c>, the list must include <c>GRAPH</c>. The service returns results for a selected type only if it finds relevant matches of that type.</para>
+        /// </summary>
+        [NameInMap("KnowledgePointTypes")]
+        [Validation(Required=false)]
+        public List<string> KnowledgePointTypes { get; set; }
+
+        /// <summary>
+        /// <para>The maximum number of hits across all knowledge bases combined. Default value: 10. Valid values: 1 to 50. This is not a quota per knowledge base, nor is it a page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -69,7 +76,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The natural language question. The length cannot exceed 256 Unicode code points after leading and trailing whitespaces are removed.</para>
+        /// <para>The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

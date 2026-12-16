@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListCalendarVersionsResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListCalendarVersionsResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The complete list of historical versions of the scheduling calendar, sorted in descending order by version number.</para>
+            /// <para>The scheduling calendar configurations returned by page in descending order of version numbers. The version list includes the current version.</para>
             /// </summary>
             [NameInMap("CalendarVersions")]
             [Validation(Required=false)]
             public List<ListCalendarVersionsResponseBodyPagingInfoCalendarVersions> CalendarVersions { get; set; }
             public class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether the calendar applies to all workspaces.</para>
+                /// <para>Specifies whether the scheduling calendar applies to all workspaces.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The end date of the calendar validity period, in the <c>yyyy-mm-dd</c> format. This parameter is returned only for strongly constrained calendars.</para>
+                /// <para>The end date of the calendar validity period. Format: <c>yyyy-MM-dd</c>. This parameter is returned only for strongly constrained calendars.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-10-09</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>The list of applicable workspace IDs. An empty array is returned if AllProjects is set to true.</para>
+                /// <para>The IDs of the applicable workspaces. An empty array is returned if AllProjects is set to true.</para>
                 /// </summary>
                 [NameInMap("ProjectIds")]
                 [Validation(Required=false)]
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The start date of the calendar validity period, in the <c>yyyy-mm-dd</c> format. This parameter is returned only for strongly constrained calendars.</para>
+                /// <para>The start date of the calendar validity period. Format: <c>yyyy-MM-dd</c>. This parameter is returned only for strongly constrained calendars.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-10-08</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of versions for the scheduling calendar.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateCodeReviewRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the code review. The maximum length is 1,024 characters.</para>
+        /// <para>The review description. The maximum length is 1,024 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Code review</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of a single release pipeline.</para>
+        /// <para>The ID of a single deployment pipeline run.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the reviewers. Separate multiple accounts with commas (,). At least one reviewer is required, and the maximum length is 512 characters after deduplication.</para>
+        /// <para>The reviewers. Specify at least one account. Separate multiple accounts with commas (,). After duplicate accounts are removed, the comma-separated list can be up to 512 characters long.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

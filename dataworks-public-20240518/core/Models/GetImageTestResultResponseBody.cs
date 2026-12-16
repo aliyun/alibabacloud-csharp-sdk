@@ -79,13 +79,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The image publishing status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Untest: Not tested.</description></item>
+            /// <item><description>Untest: Untested.</description></item>
             /// <item><description>Testing: Testing.</description></item>
             /// <item><description>TestFailed: Test failed.</description></item>
             /// <item><description>Unpublished: Unpublished.</description></item>
             /// <item><description>Publishing: Publishing.</description></item>
             /// <item><description>Published: Published.</description></item>
-            /// <item><description>PublishFailed: Publishing failed.</description></item>
+            /// <item><description>PublishFailed: Publish failed.</description></item>
             /// <item><description>Building: Building.</description></item>
             /// <item><description>BuildSuccess: Build succeeded.</description></item>
             /// <item><description>BuildFailed: Build failed.</description></item>
@@ -114,10 +114,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The test process status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>running: Running.</description></item>
-            /// <item><description>completed: Completed.</description></item>
-            /// <item><description>failed: Failed.</description></item>
-            /// <item><description>cancelled: Canceled.</description></item>
+            /// <item><description>running: The process is running.</description></item>
+            /// <item><description>completed: The process is completed.</description></item>
+            /// <item><description>failed: The process failed.</description></item>
+            /// <item><description>cancelled: The process is canceled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

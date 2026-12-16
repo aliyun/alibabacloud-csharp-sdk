@@ -65,13 +65,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <remarks>
         /// <para>How to specify the node content?</para>
         /// <list type="bullet">
-        /// <item><description>Specify the node content in the $.spec.nodes[\*\].script.content field.</description></item>
+        /// <item><description>Specify the node content in the $.spec.nodes[*].script.content field.</description></item>
         /// </list>
         /// </remarks>
         /// <remarks>
         /// <para>How to configure the content of a batch synchronization node?</para>
         /// <list type="bullet">
-        /// <item><description>Write a script by following Step 4 in <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/configure-a-batch-synchronization-node-by-using-the-code-editor">Configure a batch synchronization node by using the code editor</a>, and specify the content in the $.spec.nodes[\*\].script.content field. Alternatively, create a batch synchronization node on the page and obtain the script content by viewing the version.</description></item>
+        /// <item><description>Write a script by following Step 4 in <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/configure-a-batch-synchronization-node-by-using-the-code-editor">Configure a batch synchronization node by using the code editor</a>, and specify the content in the $.spec.nodes[*].script.content field. Alternatively, create a batch synchronization node on the page and obtain the script content by viewing the version.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>

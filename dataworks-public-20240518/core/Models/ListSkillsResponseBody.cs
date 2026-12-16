@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListSkillsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination information.</para>
+        /// <para>The pagination result.</para>
         /// </summary>
         [NameInMap("PagingInfo")]
         [Validation(Required=false)]
         public ListSkillsResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListSkillsResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The maximum number of entries returned in the current response.</para>
+            /// <para>The maximum number of entries returned in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -96,6 +96,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
+                /// <para>The stable resource identifier of the skill.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>skill_mj7a4p2x9k3q</para>
+                /// </summary>
+                [NameInMap("SkillId")]
+                [Validation(Required=false)]
+                public string SkillId { get; set; }
+
+                /// <summary>
                 /// <para><b>The visibility level.</b></para>
                 /// 
                 /// <b>Example:</b>
@@ -108,7 +118,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries that meet the specified conditions.</para>
+            /// <para>The total number of entries that meet the conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

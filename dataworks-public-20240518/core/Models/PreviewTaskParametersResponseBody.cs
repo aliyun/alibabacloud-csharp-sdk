@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Parameters { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the scheduling parameters for the cycle are parsed successfully. Valid values:</para>
+            /// <para>Indicates whether the scheduling parameters for the cycle are parsed successfully. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: The parsing is successful.</description></item>
             /// <item><description>false: The parsing fails.</description></item>

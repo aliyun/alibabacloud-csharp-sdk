@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Comment { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the file version was generated, in milliseconds.</para>
+            /// <para>The millisecond timestamp when the file version was generated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1593881265000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? CommitTime { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud user ID that generated this file version.</para>
+            /// <para>The ID of the Alibaba Cloud user that generated this file version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7384234****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CommitUser { get; set; }
 
             /// <summary>
-            /// <para>The file code that generated this file version.</para>
+            /// <para>The file code in this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SHOW TABLES;</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string FileContent { get; set; }
 
             /// <summary>
-            /// <para>The name of the file that generated this file version.</para>
+            /// <para>The file name in this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ods_user_info_d</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The basic file information when this file version was generated.</para>
+            /// <para>The basic properties of the file in this version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</para>
@@ -97,10 +97,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? FileVersion { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether this file version is the latest version in the production environment. Valid values:</para>
+            /// <para>Indicates whether this file version is the latest version in the current production environment. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: The version is the latest version.</description></item>
-            /// <item><description>false: The version is not the latest version.</description></item>
+            /// <item><description>true: It is the latest version.</description></item>
+            /// <item><description>false: It is not the latest version.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string NodeContent { get; set; }
 
             /// <summary>
-            /// <para>The ID of the scheduling node associated with the file version when it was generated.</para>
+            /// <para>The ID of the scheduling node that corresponds to the file version when it was generated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3000001</para>
@@ -133,12 +133,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The current status of the file version. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>COMMITTING: The version is being committed.</description></item>
-            /// <item><description>COMMITTED or CHECK_OK: The version has been committed.</description></item>
-            /// <item><description>PACKAGED: The version is ready for deployment.</description></item>
-            /// <item><description>DEPLOYING: The version is being deployed.</description></item>
-            /// <item><description>DEPLOYED: The version has been deployed.</description></item>
-            /// <item><description>CANCELLED: The deployment has been canceled.</description></item>
+            /// <item><description>COMMITTING: committing</description></item>
+            /// <item><description>COMMITTED or CHECK_OK: committed</description></item>
+            /// <item><description>PACKAGED: ready for deployment</description></item>
+            /// <item><description>DEPLOYING: deploying</description></item>
+            /// <item><description>DEPLOYED: deployed</description></item>
+            /// <item><description>CANCELLED: canceled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -151,10 +151,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The functional module to which the file belongs. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: NORMAL (Data Studio)</description></item>
-            /// <item><description>1: MANUAL (manual node)</description></item>
+            /// <item><description>0: NORMAL (DataStudio)</description></item>
+            /// <item><description>1: MANUAL (manual task)</description></item>
             /// <item><description>2: MANUAL_BIZ (manual workflow)</description></item>
-            /// <item><description>3: SKIP (dry-run scheduling in Data Studio)</description></item>
+            /// <item><description>3: SKIP (dry-run scheduling in DataStudio)</description></item>
             /// <item><description>10: ADHOCQUERY (ad hoc query)</description></item>
             /// <item><description>30: COMPONENT (component management)</description></item>
             /// </list>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-EFG****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.</para>
+        /// <para>The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Name&quot;:&quot;data-analysis&quot;}]</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</para>
+        /// <para>The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? ExpectedVersion { get; set; }
 
         /// <summary>
-        /// <para>The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</para>
+        /// <para>The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;SuiteId&quot;:&quot;suite_example&quot;,&quot;Version&quot;:3}]</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<UpdateAgentRequestExpertSuites> ExpertSuites { get; set; }
         public class UpdateAgentRequestExpertSuites : TeaModel {
             /// <summary>
-            /// <para>The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and the version fields apply only to custom resources.</para>
+            /// <para>The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and version fields apply only to custom resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OFFICIAL</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? Version { get; set; }
 
             /// <summary>
-            /// <para>The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</para>
+            /// <para>The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>^1.2.3</para>
@@ -114,7 +114,46 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.</para>
+        /// <para>Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.</para>
+        /// </summary>
+        [NameInMap("InitialConfigOptions")]
+        [Validation(Required=false)]
+        public UpdateAgentRequestInitialConfigOptions InitialConfigOptions { get; set; }
+        public class UpdateAgentRequestInitialConfigOptions : TeaModel {
+            /// <summary>
+            /// <para>The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>plan</para>
+            /// </summary>
+            [NameInMap("Mode")]
+            [Validation(Required=false)]
+            public string Mode { get; set; }
+
+            /// <summary>
+            /// <para>The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>qwen4-max</para>
+            /// </summary>
+            [NameInMap("Model")]
+            [Validation(Required=false)]
+            public string Model { get; set; }
+
+            /// <summary>
+            /// <para>The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>high</para>
+            /// </summary>
+            [NameInMap("ReasoningEffort")]
+            [Validation(Required=false)]
+            public string ReasoningEffort { get; set; }
+
+        }
+
+        /// <summary>
+        /// <para>The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -147,7 +186,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.</para>
+        /// <para>Specifies whether to publish the agent immediately after the update. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Saves a new draft version and then requests publication.</description></item>
+        /// <item><description>false or omitted: Saves only the definition.
+        /// Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -157,7 +201,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? PublishImmediately { get; set; }
 
         /// <summary>
-        /// <para>The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</para>
+        /// <para>The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SkillId&quot;:&quot;dataworks-semantic&quot;}]</para>
@@ -207,7 +251,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? Version { get; set; }
 
             /// <summary>
-            /// <para>The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</para>
+            /// <para>The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>^1.2.3</para>
@@ -229,7 +273,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SystemPrompt { get; set; }
 
         /// <summary>
-        /// <para>The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</para>
+        /// <para>The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Kind&quot;:&quot;MCP_TOOLSET&quot;,&quot;McpServerName&quot;:&quot;mcp-a&quot;,&quot;McpItems&quot;:[&quot;only-this-tool&quot;]}]</para>
@@ -249,7 +293,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string BuiltinName { get; set; }
 
             /// <summary>
-            /// <para>The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.</para>
+            /// <para>The type of the tool. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MCP_TOOLSET</para>
@@ -259,7 +303,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Kind { get; set; }
 
             /// <summary>
-            /// <para>The list of selected MCP tool names. If this parameter is omitted or an empty array is provided, no filtering by tool name is performed. Each item must be an actual tool name in the target service.</para>
+            /// <para>The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;only-this-tool&quot;]</para>
@@ -269,7 +313,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<string> McpItems { get; set; }
 
             /// <summary>
-            /// <para>The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and that has an active published version.</para>
+            /// <para>The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and has an active published version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp-a</para>
@@ -279,7 +323,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string McpServerName { get; set; }
 
             /// <summary>
-            /// <para>A field retained from the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.</para>
+            /// <para>A reserved field for the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.</para>
             /// 
             /// <b>Example:</b>
             /// <para>search_tables</para>
@@ -291,7 +335,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.</para>
+        /// <para>The visibility level.<br>Valid values:<br>- <c>TENANT</c>: Visible within the account.<br>- <c>PROJECT</c>: Visible to specified projects.<br>- <c>USER</c>: Visible to specified users.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TENANT</para>
@@ -301,21 +345,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Visibility { get; set; }
 
         /// <summary>
-        /// <para>The visibility scope. The corresponding field is used based on the Visibility value.</para>
+        /// <para>The visibility scope. The applicable fields depend on the Visibility value.</para>
         /// </summary>
         [NameInMap("VisibilityScope")]
         [Validation(Required=false)]
         public UpdateAgentRequestVisibilityScope VisibilityScope { get; set; }
         public class UpdateAgentRequestVisibilityScope : TeaModel {
             /// <summary>
-            /// <para>The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.</para>
+            /// <para>The list of visible project IDs. This parameter takes effect only when Visibility is set to <c>PROJECT</c>.</para>
             /// </summary>
             [NameInMap("ProjectIds")]
             [Validation(Required=false)]
             public List<string> ProjectIds { get; set; }
 
             /// <summary>
-            /// <para>The list of visible user IDs. This parameter is used when Visibility is set to USER.</para>
+            /// <para>The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.</para>
             /// </summary>
             [NameInMap("UserIds")]
             [Validation(Required=false)]

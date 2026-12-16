@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The list of task instances.</para>
+        /// <para>The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.</para>
         /// </summary>
         [NameInMap("TaskInstances")]
         [Validation(Required=false)]
         public List<UpdateTaskInstancesRequestTaskInstances> TaskInstances { get; set; }
         public class UpdateTaskInstancesRequestTaskInstances : TeaModel {
             /// <summary>
-            /// <para>The associated data source information.</para>
+            /// <para>The information about the associated data source.</para>
             /// </summary>
             [NameInMap("DataSource")]
             [Validation(Required=false)]
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The node instance ID.</para>
+            /// <para>The ID of the task instance to update. You can obtain the ID from the <c>PagingInfo.TaskInstances[].Id</c> field in the response to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a>.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

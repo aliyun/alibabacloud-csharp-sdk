@@ -10,24 +10,30 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class TestDataSourceConnectivityResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the connectivity test.</para>
+        /// <para>The connectivity details.</para>
         /// </summary>
         [NameInMap("Connectivity")]
         [Validation(Required=false)]
         public TestDataSourceConnectivityResponseBodyConnectivity Connectivity { get; set; }
         public class TestDataSourceConnectivityResponseBodyConnectivity : TeaModel {
             /// <summary>
-            /// <para>The error message returned if the connectivity test fails. No such a message is returned if the connectivity test is successful.</para>
+            /// <para>The detailed description when the connectivity test fails. This message is not returned when the connectivity test succeeds.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Failed to connect to the database.</para>
+            /// <para>Failed to connect to the database</para>
             /// </summary>
             [NameInMap("ConnectMessage")]
             [Validation(Required=false)]
             public string ConnectMessage { get; set; }
 
             /// <summary>
-            /// <para>The result of the connectivity test. Valid values: Connectable: The network can be connected. ConfigError: The network can be connected, but the configurations are incorrect. Unreachable: The network cannot be connected. Unsupport: The scenario is not supported. For example, the desired resource group is being initialized.</para>
+            /// <para>The connectivity status after the test. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>Connectable: The data source is reachable.</description></item>
+            /// <item><description>ConfigError: The network is reachable, but the configuration is incorrect.</description></item>
+            /// <item><description>Unreachable: The data source is unreachable.</description></item>
+            /// <item><description>Unsupport: Other unsupported scenarios, such as the resource group being initialized.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Connectable</para>
@@ -37,7 +43,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ConnectState { get; set; }
 
             /// <summary>
-            /// <para>The detailed logs of each step in the connectivity test.</para>
+            /// <para>The detailed logs for each stage of the connectivity test.</para>
             /// </summary>
             [NameInMap("DetailLogs")]
             [Validation(Required=false)]
@@ -54,7 +60,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The end time of a step.</para>
+                /// <para>The end time of the step. The value is a 13-digit number, such as 1730217604002.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1730217604002</para>
@@ -64,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? EndTime { get; set; }
 
                 /// <summary>
-                /// <para>The name of the step.</para>
+                /// <para>The name of the test step.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Validate input parameters</para>
@@ -74,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Message { get; set; }
 
                 /// <summary>
-                /// <para>The start time of a step.</para>
+                /// <para>The start time of the step. The value is a 13-digit number, such as 1730217600001.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1730217600001</para>

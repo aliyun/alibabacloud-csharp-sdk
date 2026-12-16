@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<CreateProcessDefinitionRequestApprovalNodes> ApprovalNodes { get; set; }
         public class CreateProcessDefinitionRequestApprovalNodes : TeaModel {
             /// <summary>
-            /// <para>The approver type for the node. Valid values:</para>
+            /// <para>The node approver type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>DataWorksProjectRole: workspace role</description></item>
             /// <item><description>DataWorksProjectMember: workspace member</description></item>
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <item><description>TableOrProjectAdministrator: table or workspace administrator</description></item>
             /// <item><description>AliyunResourceOwner: Alibaba Cloud account</description></item>
             /// <item><description>MaxComputeRole: MaxCompute administrator</description></item>
-            /// <item><description>DLFAdmin: DLF legacy administrator</description></item>
+            /// <item><description>DLFAdmin: DlfLegacy administrator</description></item>
             /// <item><description>DLFNextAdmin: DLFNext administrator</description></item>
             /// <item><description>TenantRole: tenant role</description></item>
             /// <item><description>EmrAdministrator: EMR administrator</description></item>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The assignees. The semantics vary based on the value of AccountType:</para>
             /// <list type="bullet">
             /// <item><description>DataWorksProjectMember: specifies the user ID of the workspace member.</description></item>
-            /// <item><description>DataWorksProjectRole: specifies the code of the workspace role. If a custom workspace role is required, set this parameter to &quot;custom-role&quot; and further configure it in ExtensionProperties.</description></item>
+            /// <item><description>DataWorksProjectRole: specifies the code of the workspace role. If a custom workspace role is required, set this parameter to &quot;custom-role&quot; and configure it further in ExtensionProperties.</description></item>
             /// <item><description>MaxComputeRole: specifies the MaxCompute role.</description></item>
             /// <item><description>TenantRole: specifies the code of the tenant role.</description></item>
             /// <item><description>AliyunRamUser: specifies the RAM user ID.</description></item>
@@ -56,13 +56,22 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<string> Assignees { get; set; }
 
             /// <summary>
-            /// <para>The extended properties. Different additional declarations are required based on the value of AccountType:</para>
+            /// <para>The extension properties. Different additional declarations are required based on the value of AccountType:</para>
             /// <list type="bullet">
-            /// <item><description><para>DataWorksProjectMember: You must set the user IDs of different workspace members. The key is the workspace ID, and the value is the user ID of the workspace member. Separate multiple values with commas (,).</para>
+            /// <item><description><para>DataWorksProjectMember: You must set the user IDs of different workspace members.</para>
+            /// <list type="bullet">
+            /// <item><description>The key is the workspace ID, and the value is the user ID of the workspace member. Separate multiple values with commas (,).</description></item>
+            /// </list>
             /// </description></item>
-            /// <item><description><para>DataWorksProjectRole: You must set the codes of different custom workspace roles. The key is the workspace ID, and the value is the code of the custom workspace role. Separate multiple values with commas (,).</para>
+            /// <item><description><para>DataWorksProjectRole: You must set the codes of different custom workspace roles.</para>
+            /// <list type="bullet">
+            /// <item><description>The key is the workspace ID, and the value is the code of the custom workspace role. Separate multiple values with commas (,).</description></item>
+            /// </list>
             /// </description></item>
-            /// <item><description><para>MaxComputeRole: You must set the roles under the MaxCompute project. The key is the MaxCompute project, and the value is the role name in MaxCompute. Separate multiple values with commas (,).</para>
+            /// <item><description><para>MaxComputeRole: You must set the roles under the MaxCompute project.</para>
+            /// <list type="bullet">
+            /// <item><description>The key is the MaxCompute project, and the value is the role name in MaxCompute. Separate multiple values with commas (,).</description></item>
+            /// </list>
             /// </description></item>
             /// </list>
             /// 
@@ -86,7 +95,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure idempotence. We recommend using a UUID.</para>
+        /// <para>The client token that is used to ensure idempotence. Use a UUID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-EFG****</para>
@@ -96,7 +105,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The description of the flow definition.</para>
+        /// <para>The description of the process definition.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -107,14 +116,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the flow definition.</para>
+        /// <para>Specifies whether to enable the process definition.</para>
         /// </summary>
         [NameInMap("Enabled")]
         [Validation(Required=false)]
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The name of the flow definition.</para>
+        /// <para>The name of the process definition.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -148,7 +157,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Channel { get; set; }
 
             /// <summary>
-            /// <para>The extended information in JSON format. For example, <c>{&quot;atAll&quot;:&quot;true&quot;}</c> specifies whether to mention all users.</para>
+            /// <para>The extended information in JSON format. For example, <c>{&quot;atAll&quot;:&quot;true&quot;}</c> specifies whether to mention all members.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;atAll&quot;:&quot;true&quot;}</para>
@@ -170,7 +179,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The list of condition rules.</para>
+        /// <para>The list of rule conditions.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("RuleConditions")]
@@ -178,20 +187,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<CreateProcessDefinitionRequestRuleConditions> RuleConditions { get; set; }
         public class CreateProcessDefinitionRequestRuleConditions : TeaModel {
             /// <summary>
-            /// <para>The conditional expression, in the format of ((#type==\&quot;typeValue\&quot;)). Example: ((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;)).</para>
+            /// <para>The conditional expression, in the format of <c>((#type==\&quot;typeValue\&quot;))</c>. Example: <c>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</c>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</para>
+            /// <para>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</para>
             /// </summary>
             [NameInMap("Expression")]
             [Validation(Required=false)]
             public string Expression { get; set; }
 
             /// <summary>
-            /// <para>The stage where the rule takes effect. Valid values:</para>
+            /// <para>The stage in which the rule takes effect. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><c>Deployment</c>: Used to determine whether the approval policy is matched when the application is submitted.</description></item>
-            /// <item><description><c>Running</c>: Used to determine whether the approval process is exempt from approval during execution. This value is supported only for the MaxCompute type.</description></item>
+            /// <item><description><c>Deployment</c>: Used to determine whether the approval policy is matched when an application is submitted.</description></item>
+            /// <item><description><c>Running</c>: Used to determine whether the approval process is exempted from approval during execution. This value is supported only for the MaxCompute type.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -238,7 +247,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SubType { get; set; }
 
         /// <summary>
-        /// <para>The type of the flow definition. Valid values:</para>
+        /// <para>The type of the process definition. Valid values:</para>
         /// <ol>
         /// <item><description>MaxCompute</description></item>
         /// <item><description>DataService</description></item>

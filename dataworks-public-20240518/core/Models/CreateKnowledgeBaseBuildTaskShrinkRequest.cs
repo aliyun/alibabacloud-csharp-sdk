@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateKnowledgeBaseBuildTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token for the creation request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the creation request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>task-create-001</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies the input scope by selecting projects, entities, sources, or files based on the type.</para>
+        /// <para>The input scope, which includes projects, entities, sources, or files selected based on the task type.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Input")]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the knowledge base to which the task belongs.</para>
+        /// <para>The ID of the knowledge base that the task belongs to.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -99,14 +99,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RuntimeResourceShrink { get; set; }
 
         /// <summary>
-        /// <para>The manual or periodic trigger configuration.</para>
+        /// <para>The trigger configuration, which can be manual or periodic.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]
         public string TriggerShrink { get; set; }
 
         /// <summary>
-        /// <para>The available build types.</para>
+        /// <para>The supported build types.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

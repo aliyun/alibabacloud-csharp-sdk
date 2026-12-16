@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListCrossProjectPipelineRunsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business response data.</para>
+        /// <para>The business response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PageNumber&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:1,&quot;PipelineRuns&quot;:[{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Publish objects that have been published in the source project to the target project&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}]}</para>
+        /// <para>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PageNumber&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:1,&quot;PipelineRuns&quot;:[{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Publish published objects from the source project to the destination project&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}]}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of items per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The list of cross-workspace publish pipelines that match the query conditions.</para>
+            /// <para>The list of cross-workspace publishing pipelines that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Publish objects that have been published in the source project to the target project&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}]</para>
+            /// <para>[{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Publish published objects from the source project to the destination project&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}]</para>
             /// </summary>
             [NameInMap("PipelineRuns")]
             [Validation(Required=false)]
             public List<ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns> PipelineRuns { get; set; }
             public class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns : TeaModel {
                 /// <summary>
-                /// <para>The termination time. This value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.</para>
+                /// <para>The termination time. The value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1788739260000</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ChangeType { get; set; }
 
                 /// <summary>
-                /// <para>The creation time. This value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1788739200000</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Creator { get; set; }
 
                 /// <summary>
-                /// <para>The cross-workspace publish environment ID.</para>
+                /// <para>The cross-workspace publishing environment ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>101</para>
@@ -110,10 +110,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? DeploymentEnvironmentId { get; set; }
 
                 /// <summary>
-                /// <para>The description of the publish operation.</para>
+                /// <para>The publishing description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Publish objects that have been published in the source project to the target project</para>
+                /// <para>Publish published objects from the source project to the destination project</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The execution time. This value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The execution time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1788739260000</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Executor { get; set; }
 
                 /// <summary>
-                /// <para>The completion time. This value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The completion time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1788739320000</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? FinishTime { get; set; }
 
                 /// <summary>
-                /// <para>The publish object ID.</para>
+                /// <para>The publishing object ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ObjectName { get; set; }
 
                 /// <summary>
-                /// <para>The publish object type.</para>
+                /// <para>The publishing object type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ODPS_SQL</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ObjectVersion { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the cross-workspace publish pipeline.</para>
+                /// <para>The ID of the cross-workspace publishing pipeline.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>fcfd4160-e2ff-4603-9719-09128fe733df</para>
@@ -230,15 +230,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RequestId { get; set; }
 
                 /// <summary>
-                /// <para>The publish flow status. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>Building: Building.</description></item>
-                /// <item><description>Ready: Ready and waiting for execution.</description></item>
-                /// <item><description>Running: Running.</description></item>
-                /// <item><description>Termination: Terminated.</description></item>
-                /// <item><description>Success: Succeeded.</description></item>
-                /// <item><description>Fail: Failed.</description></item>
-                /// </list>
+                /// <para>The publishing flow status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Ready</para>
@@ -282,7 +274,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

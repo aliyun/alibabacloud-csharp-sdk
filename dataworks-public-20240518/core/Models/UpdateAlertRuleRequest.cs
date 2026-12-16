@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateAlertRuleRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the rule.</para>
+        /// <para>Specifies whether to enable the alert rule. This parameter is required. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The rule ID.</para>
+        /// <para>The ID of the alert rule to update. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules">ListAlertRules</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>105412</para>
@@ -30,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The name of the rule.</para>
+        /// <para>The name of the alert rule. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>collection_name</para>
@@ -40,21 +44,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The configuration for the alert notification.</para>
+        /// <para>The alert notification configuration.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
         public UpdateAlertRuleRequestNotification Notification { get; set; }
         public class UpdateAlertRuleRequestNotification : TeaModel {
             /// <summary>
-            /// <para>The alert notification channels.</para>
+            /// <para>The list of alert channels.</para>
             /// </summary>
             [NameInMap("Channels")]
             [Validation(Required=false)]
             public List<string> Channels { get; set; }
 
             /// <summary>
-            /// <para>The interval at which an alert notification is sent. Unit: minutes. Valid values: [5,10000].</para>
+            /// <para>The alert interval. Unit: minutes. Valid values: 5 to 10000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -64,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? IntervalInMinutes { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of times an alert notification can be sent within a calendar day. Valid values: [1, 10000].</para>
+            /// <para>The maximum number of alerts per calendar day. Valid values: 1 to 10000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -81,7 +85,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<UpdateAlertRuleRequestNotificationReceivers> Receivers { get; set; }
             public class UpdateAlertRuleRequestNotificationReceivers : TeaModel {
                 /// <summary>
-                /// <para>The additional configuration of the alert recipient. If the ReceiverType parameter is set to DingdingUrl, you can set this parameter to {&quot;atAll&quot;:true} to remind all members in a DingTalk group.</para>
+                /// <para>The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to <c>{&quot;atAll&quot;:true}</c> to mention all members.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;atAll&quot;:true}</para>
@@ -91,13 +95,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Extension { get; set; }
 
                 /// <summary>
-                /// <para>The type of the alert recipient. Valid valves:</para>
+                /// <para>The alert recipient type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>AliUid: Alibaba Cloud account ID.</description></item>
-                /// <item><description>ShiftSchedule: the personnel in a shift schedule.</description></item>
-                /// <item><description>TaskOwner: the task owner. The task owner can receive custom alerts and event alerts.</description></item>
-                /// <item><description>Owner: the baseline owner. The baseline owner can receive baseline alerts.</description></item>
-                /// <item><description>WebhookUrl: URL of a custom webhook.</description></item>
+                /// <item><description>AliUid: Alibaba Cloud UID.</description></item>
+                /// <item><description>ShiftSchedule: Shift schedule.</description></item>
+                /// <item><description>TaskOwner: Node owner. This value applies to custom alerting and event alerting.</description></item>
+                /// <item><description>Owner: Owner. This value applies to baseline alerting.</description></item>
+                /// <item><description>WebhookUrl: Custom webhook URL.</description></item>
                 /// <item><description>DingdingUrl: DingTalk webhook URL.</description></item>
                 /// <item><description>FeishuUrl: Lark webhook URL.</description></item>
                 /// <item><description>WeixinUrl: WeCom webhook URL.</description></item>
@@ -111,7 +115,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ReceiverType { get; set; }
 
                 /// <summary>
-                /// <para>The alert recipients.</para>
+                /// <para>The values of the alert recipients.</para>
                 /// </summary>
                 [NameInMap("ReceiverValues")]
                 [Validation(Required=false)]
@@ -120,20 +124,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The end time for silence. The time is in the HH:mm:ss format.</para>
+            /// <para>The end time of the alert silence period. Use the 24-hour clock. Format: <c>HH:mm</c>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>00:00:00</para>
+            /// <para>23:00</para>
             /// </summary>
             [NameInMap("SilenceEndTime")]
             [Validation(Required=false)]
             public string SilenceEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time for silence. The time is in the HH:mm:ss format.</para>
+            /// <para>The start time of the alert silence period. Use the 24-hour clock. Format: <c>HH:mm</c>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>00:00:00</para>
+            /// <para>22:00</para>
             /// </summary>
             [NameInMap("SilenceStartTime")]
             [Validation(Required=false)]
@@ -142,7 +146,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account used by the owner of the rule.</para>
+        /// <para>The UID of the Alibaba Cloud account of the alert rule owner. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>193379****</para>
@@ -152,35 +156,35 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The alert triggering condition.</para>
+        /// <para>The condition that triggers the alert. This parameter is required.</para>
         /// </summary>
         [NameInMap("TriggerCondition")]
         [Validation(Required=false)]
         public UpdateAlertRuleRequestTriggerCondition TriggerCondition { get; set; }
         public class UpdateAlertRuleRequestTriggerCondition : TeaModel {
             /// <summary>
-            /// <para>The extended information about the rule. This parameter is required for specific types of alerts.</para>
+            /// <para>The extension information. This parameter is required for specific trigger conditions.</para>
             /// </summary>
             [NameInMap("Extension")]
             [Validation(Required=false)]
             public UpdateAlertRuleRequestTriggerConditionExtension Extension { get; set; }
             public class UpdateAlertRuleRequestTriggerConditionExtension : TeaModel {
                 /// <summary>
-                /// <para>The configuration for an alert of the CycleUnfinished type.</para>
+                /// <para>The settings for alerts when a cycle has not finished.</para>
                 /// </summary>
                 [NameInMap("CycleUnfinished")]
                 [Validation(Required=false)]
                 public UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinished CycleUnfinished { get; set; }
                 public class UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinished : TeaModel {
                     /// <summary>
-                    /// <para>The configurations of the scheduling cycle and timeout period of the instance.</para>
+                    /// <para>The list of cycle and time configurations.</para>
                     /// </summary>
                     [NameInMap("CycleAndTime")]
                     [Validation(Required=false)]
                     public List<UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinishedCycleAndTime> CycleAndTime { get; set; }
                     public class UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinishedCycleAndTime : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the scheduling cycle of the instance. Valid values: [1,288].</para>
+                        /// <para>The cycle ID. Valid values: 1 to 288.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -190,7 +194,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public int? CycleId { get; set; }
 
                         /// <summary>
-                        /// <para>The latest completion time of the instance within the scheduling cycle. The time is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].</para>
+                        /// <para>The deadline for completion, in <c>hh:mm</c> format. Valid values for <c>hh</c>: 0 to 47. Valid values for <c>mm</c>: 0 to 59.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>01:00</para>
@@ -204,14 +208,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The configuration for an alert of the Error type.</para>
+                /// <para>The alert configuration for error alerting.</para>
                 /// </summary>
                 [NameInMap("Error")]
                 [Validation(Required=false)]
                 public UpdateAlertRuleRequestTriggerConditionExtensionError Error { get; set; }
                 public class UpdateAlertRuleRequestTriggerConditionExtensionError : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to trigger an alert if a batch task is automatically rerun upon a failure.</para>
+                    /// <para>Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -221,7 +225,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public bool? AutoRerunAlertEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The IDs of the real-time computing tasks. This parameter is required when you monitor real-time computing tasks.</para>
+                    /// <para>The IDs of the real-time computing tasks to monitor.</para>
                     /// </summary>
                     [NameInMap("StreamTaskIds")]
                     [Validation(Required=false)]
@@ -230,14 +234,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The configuration for an alert of the InstanceErrorCount type.</para>
+                /// <para>The alert configuration for node instance error count alerting.</para>
                 /// </summary>
                 [NameInMap("InstanceErrorCount")]
                 [Validation(Required=false)]
                 public UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorCount InstanceErrorCount { get; set; }
                 public class UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorCount : TeaModel {
                     /// <summary>
-                    /// <para>The maximum number of instances on which an error occurs. Valid values: [1,10000].</para>
+                    /// <para>The number of task instances with errors. Valid values: 1 to 10000.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -249,14 +253,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The configuration for an alert of the InstanceErrorPercentage type.</para>
+                /// <para>The alert configuration for node instance error percentage alerting.</para>
                 /// </summary>
                 [NameInMap("InstanceErrorPercentage")]
                 [Validation(Required=false)]
                 public UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercentage InstanceErrorPercentage { get; set; }
                 public class UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercentage : TeaModel {
                     /// <summary>
-                    /// <para>The maximum percentage of instances on which an error occurs in the workspace to the total number of instances. Valid values: [1-100].</para>
+                    /// <para>The percentage of instances with errors. Valid values: 1 to 100.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -268,14 +272,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The configuration for an alert of the InstanceTransferFluctuate type.</para>
+                /// <para>The alert configuration for transferred instance fluctuation alerting.</para>
                 /// </summary>
                 [NameInMap("InstanceTransferFluctuate")]
                 [Validation(Required=false)]
                 public UpdateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate InstanceTransferFluctuate { get; set; }
                 public class UpdateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate : TeaModel {
                     /// <summary>
-                    /// <para>The maximum percentage of fluctuation in the number of auto triggered node instances that are generated in your workspace. Valid values: [1-100].</para>
+                    /// <para>The percentage of fluctuation in the number of transferred instances. Valid values: 1 to 100.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -285,14 +289,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public int? Percentage { get; set; }
 
                     /// <summary>
-                    /// <para>The way in which the number of auto triggered node instances that are generated in your workspace fluctuates. Valid values:</para>
+                    /// <para>The type of fluctuation in the number of transferred instances. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>abs: the absolute value. The number of instances increases or decreases.</para>
-                    /// </description></item>
-                    /// <item><description><para>increase: The number of instances increases.</para>
-                    /// </description></item>
-                    /// <item><description><para>decrease: The number of instances decreases.</para>
-                    /// </description></item>
+                    /// <item><description>abs: Absolute value.</description></item>
+                    /// <item><description>increase: Increase.</description></item>
+                    /// <item><description>decrease: Decrease.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -305,7 +306,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The configuration for an alert of the Timeout type.</para>
+                /// <para>The alert configuration for timeout alerting.</para>
                 /// </summary>
                 [NameInMap("Timeout")]
                 [Validation(Required=false)]
@@ -324,14 +325,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The configuration for an alert of the UnFinished type.</para>
+                /// <para>The settings for alerts when an instance has not finished.</para>
                 /// </summary>
                 [NameInMap("UnFinished")]
                 [Validation(Required=false)]
                 public UpdateAlertRuleRequestTriggerConditionExtensionUnFinished UnFinished { get; set; }
                 public class UpdateAlertRuleRequestTriggerConditionExtensionUnFinished : TeaModel {
                     /// <summary>
-                    /// <para>The latest completion time of the instance. The period is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].</para>
+                    /// <para>The deadline for completion, in <c>hh:mm</c> format. Valid values for <c>hh</c>: 0 to 47. Valid values for <c>mm</c>: 0 to 59.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12:00</para>
@@ -345,33 +346,33 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The monitored objects.</para>
+            /// <para>The monitored object.</para>
             /// </summary>
             [NameInMap("Target")]
             [Validation(Required=false)]
             public UpdateAlertRuleRequestTriggerConditionTarget Target { get; set; }
             public class UpdateAlertRuleRequestTriggerConditionTarget : TeaModel {
                 /// <summary>
-                /// <para>The nodes that are not to be monitored.</para>
+                /// <para>The whitelist of monitored tasks.</para>
                 /// </summary>
                 [NameInMap("AllowTasks")]
                 [Validation(Required=false)]
                 public List<long?> AllowTasks { get; set; }
 
                 /// <summary>
-                /// <para>The IDs of monitored objects.</para>
+                /// <para>The list of monitored object IDs.</para>
                 /// </summary>
                 [NameInMap("Ids")]
                 [Validation(Required=false)]
                 public List<long?> Ids { get; set; }
 
                 /// <summary>
-                /// <para>The type of the monitored objects. Valid values:</para>
+                /// <para>The monitored object type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Task: node</description></item>
-                /// <item><description>Baseline: baseline</description></item>
-                /// <item><description>Project: workspace</description></item>
-                /// <item><description>BizProcess: workflow</description></item>
+                /// <item><description>Task: Node.</description></item>
+                /// <item><description>Baseline: Baseline.</description></item>
+                /// <item><description>Project: Workspace.</description></item>
+                /// <item><description>BizProcess: Business flow.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -384,25 +385,23 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The alert type. Valid values:</para>
+            /// <para>The type of the trigger condition. The value is case-sensitive. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Finished: An instance finishes running.</description></item>
-            /// <item><description>UnFinished: An instance does not finish running before a specified point in time.</description></item>
-            /// <item><description>Error: An error occurs on an instance.</description></item>
-            /// <item><description>CycleUnfinished: An instance does not finish running as expected within a specific cycle.</description></item>
-            /// <item><description>Timeout: An instance times out.</description></item>
-            /// <item><description>InstanceTransferComplete: An instance is generated by the auto triggered node.</description></item>
-            /// <item><description>InstanceTransferFluctuate: The number of generated instances fluctuates.</description></item>
-            /// <item><description>ExhaustedError: An error persists after an instance is automatically rerun.</description></item>
-            /// <item><description>InstanceKeyword: An instance with errors contains specified keywords.</description></item>
-            /// <item><description>InstanceErrorCount: The number of instances on which an error occurs reaches a specified threshold.</description></item>
-            /// <item><description>InstanceErrorPercentage: The proportion of instances on which an error occurs in the workspace to the total number of instances reaches a specified threshold.</description></item>
-            /// <item><description>ResourceGroupPercentage: The usage rate of the resource group reaches a specified threshold.</description></item>
-            /// <item><description>ResourceGroupWaitCount: The number of instances that are waiting for resources in the resource group reaches a specified threshold.</description></item>
+            /// <item><description>Finished: The instance is completed.</description></item>
+            /// <item><description>UnFinished: The instance is not completed.</description></item>
+            /// <item><description>Error: An error occurs on the instance.</description></item>
+            /// <item><description>CycleUnfinished: The instance cycle is not completed.</description></item>
+            /// <item><description>Timeout: The instance times out.</description></item>
+            /// <item><description>InstanceTransferComplete: The task is transferred to an instance.</description></item>
+            /// <item><description>InstanceTransferFluctuate: The number of instances fluctuates.</description></item>
+            /// <item><description>ExhaustedError: An error still occurs after automatic reruns.</description></item>
+            /// <item><description>InstanceKeyword: The error instance contains a keyword.</description></item>
+            /// <item><description>InstanceErrorCount: The number of error instances.</description></item>
+            /// <item><description>InstanceErrorPercentage: The percentage of error instances.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>ERROR</para>
+            /// <para>Error</para>
             /// </summary>
             [NameInMap("Type")]
             [Validation(Required=false)]

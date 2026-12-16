@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of workflow instances that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -54,8 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances> WorkflowInstances { get; set; }
             public class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances : TeaModel {
                 /// <summary>
-                /// <para>The business date.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The business date. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -65,8 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? BizDate { get; set; }
 
                 /// <summary>
-                /// <para>The creation time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The creation time of the workflow instance. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -88,8 +86,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The project environment. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Prod (Production)</description></item>
-                /// <item><description>Dev (Development)</description></item>
+                /// <item><description>Prod: Production.</description></item>
+                /// <item><description>Dev: Development.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -100,8 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EnvType { get; set; }
 
                 /// <summary>
-                /// <para>The completion time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -121,8 +118,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The update time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The last modification time of the workflow instance. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -132,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ModifyTime { get; set; }
 
                 /// <summary>
-                /// <para>The account ID of the user who updated the workflow instance.</para>
+                /// <para>The account ID of the user who last modified the workflow instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -162,7 +158,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>The project ID.</para>
+                /// <para>The ID of the DataWorks workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -172,8 +168,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The start time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -236,7 +231,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <list type="bullet">
                 /// <item><description>Normal: Periodic scheduling.</description></item>
                 /// <item><description>Manual: Manual task.</description></item>
-                /// <item><description>SmokeTest: Smoke test.</description></item>
+                /// <item><description>SmokeTest: Test.</description></item>
                 /// <item><description>SupplementData: Data backfill.</description></item>
                 /// <item><description>ManualWorkflow: Manual workflow.</description></item>
                 /// <item><description>TriggerWorkflow: Triggered workflow.</description></item>
@@ -250,7 +245,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.</para>
+                /// <para>The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234</para>
@@ -260,7 +255,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? UnifiedWorkflowInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the workflow to which the instance belongs.</para>
+                /// <para>The ID of the associated workflow.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234</para>
@@ -283,7 +278,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string WorkflowParameters { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the task instance corresponding to the workflow instance.</para>
+                /// <para>The task instance ID corresponding to the workflow instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234</para>

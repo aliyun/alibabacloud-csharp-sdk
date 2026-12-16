@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Comment { get; set; }
 
             /// <summary>
-            /// <para>The structured snapshot content. This parameter is mutually exclusive with ContentUrl.</para>
+            /// <para>The structured content of the snapshot. This parameter is mutually exclusive with ContentUrl.</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public GetSnapshotResponseBodySnapshotContent Content { get; set; }
             public class GetSnapshotResponseBodySnapshotContent : TeaModel {
                 /// <summary>
-                /// <para>The node script content.</para>
+                /// <para>The script content of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SELECT 1</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The pre-signed OSS download URL. This parameter is mutually exclusive with Content.</para>
+            /// <para>The pre-signed OSS URL for downloading the snapshot. This parameter is mutually exclusive with Content.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://oss.example.com/presigned">https://oss.example.com/presigned</a></para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ContentUrl { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the snapshot was generated, in milliseconds.</para>
+            /// <para>The time when the snapshot was generated, represented as a millisecond timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782370983000</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the parent object.</para>
+            /// <para>The unique ID of the object to which the snapshot belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8467231038932407294</para>

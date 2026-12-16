@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class SubmitBatchChangeTableOwnerRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow transferring ownership to an owner in a different tenant. Default value: false.</para>
+        /// <para>Specifies whether to allow transferring ownership to an owner across tenants. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? EnableCrossTenant { get; set; }
 
         /// <summary>
-        /// <para>The target owner after the transfer. Use the Alibaba Cloud UID.</para>
+        /// <para>The target owner after the transfer, specified by an Alibaba Cloud UID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The list of MaxCompute table metadata entity IDs to transfer. A maximum of 100 tables are allowed per request. Duplicate values are not allowed.</para>
+        /// <para>The list of MaxCompute table metadata entity IDs to be transferred. A maximum of 100 tables can be specified per request, and duplicates are not allowed.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TableMetaEntityIds")]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListKnowledgePointsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</para>
+        /// <para>The business error code. This field may be omitted on success. Failures follow the standard error response format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListKnowledgePointsResponseBodyData Data { get; set; }
         public class ListKnowledgePointsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The summaries of the knowledge points that the current caller has permission to read on the current page. The KnowledgeBaseId, Type, and Id of each item can be directly used in the GetKnowledgePoint operation.</para>
+            /// <para>The summaries of the knowledge points that the caller has permission to read on the current page. You can use the KnowledgeBaseId, Type, and Id of each item directly in GetKnowledgePoint.</para>
             /// </summary>
             [NameInMap("KnowledgePoints")]
             [Validation(Required=false)]
             public List<ListKnowledgePointsResponseBodyDataKnowledgePoints> KnowledgePoints { get; set; }
             public class ListKnowledgePointsResponseBodyDataKnowledgePoints : TeaModel {
                 /// <summary>
-                /// <para>The read identifier of the current knowledge point. For GRAPH, it is the ID of the local graph entry node. For WIKI, it is the page ID. For KNOWLEDGE_CONTENT, it is the content ID. Use this value as is in the GetKnowledgePoint operation without parsing or concatenation.</para>
+                /// <para>The read identifier of the current knowledge point. For GRAPH, it is the ID of the local graph entry node. For WIKI, it is the page ID. For KNOWLEDGE_CONTENT, it is the content ID. Use this value as is in GetKnowledgePoint without parsing or concatenation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>node-sales</para>
@@ -54,32 +54,27 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain the details, call the GetKnowledgePoint operation.</para>
+                /// <para>The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain the details, call GetKnowledgePoint.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales metrics and their associated order tables</para>
+                /// <para>The sales amount metric and its associated order table.</para>
                 /// </summary>
                 [NameInMap("Summary")]
                 [Validation(Required=false)]
                 public string Summary { get; set; }
 
                 /// <summary>
-                /// <para>The readable title of the knowledge point. For GRAPH, the name of the entry node is used.</para>
+                /// <para>The readable title of the knowledge point. For GRAPH, the entry node name is used.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales</para>
+                /// <para>Sales amount</para>
                 /// </summary>
                 [NameInMap("Title")]
                 [Validation(Required=false)]
                 public string Title { get; set; }
 
                 /// <summary>
-                /// <para>The read category of the knowledge point. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>GRAPH: local graph.</description></item>
-                /// <item><description>WIKI: topic page.</description></item>
-                /// <item><description>KNOWLEDGE_CONTENT: knowledge content.</description></item>
-                /// </list>
+                /// <para>The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GRAPH</para>
@@ -91,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value returned in the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates that no more data is available. If the current page is empty but the cursor is not empty, continue querying.</para>
+            /// <para>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value from the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates the end of the list. If the current page is empty but the cursor is not empty, continue querying.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -113,7 +108,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</para>
+        /// <para>The human-readable description of the business error. This field may be omitted on success. Include <c>RequestId</c> when troubleshooting a failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid.</para>
@@ -123,7 +118,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use the ID to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class PromptAgentSessionShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID passed by the requester, which is echoed back as is.</para>
+        /// <para>The ID passed by the requester. This value is echoed back as is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1021418411</para>

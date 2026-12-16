@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListAlertRulesResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListAlertRulesResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The rules.</para>
+            /// <para>The list of alert rules that meet the query conditions. You can pass the <c>Id</c> of a list item to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule">GetAlertRule</a> to query details such as notification configurations.</para>
             /// </summary>
             [NameInMap("AlertRules")]
             [Validation(Required=false)]
             public List<ListAlertRulesResponseBodyPagingInfoAlertRules> AlertRules { get; set; }
             public class ListAlertRulesResponseBodyPagingInfoAlertRules : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the rule is enabled.</para>
+                /// <para>Indicates whether the alert rule is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? Enabled { get; set; }
 
                 /// <summary>
-                /// <para>The rule ID.</para>
+                /// <para>The ID of the custom rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>22125</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the rule.</para>
+                /// <para>The name of the custom rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>error_test</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the Alibaba Cloud account used by the owner of the rule.</para>
+                /// <para>The Alibaba Cloud UID of the owner of the custom rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1933790683****</para>
@@ -64,35 +64,35 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>The alert triggering condition.</para>
+                /// <para>The condition that triggers the alert.</para>
                 /// </summary>
                 [NameInMap("TriggerCondition")]
                 [Validation(Required=false)]
                 public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition TriggerCondition { get; set; }
                 public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition : TeaModel {
                     /// <summary>
-                    /// <para>The extended information about the rule. This parameter is required for specific types of alerts.</para>
+                    /// <para>The extension information. Some trigger conditions require configuration.</para>
                     /// </summary>
                     [NameInMap("Extension")]
                     [Validation(Required=false)]
                     public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension Extension { get; set; }
                     public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension : TeaModel {
                         /// <summary>
-                        /// <para>The configuration for an alert of the CycleUnfinished type.</para>
+                        /// <para>The settings for alerts when a cycle has not finished.</para>
                         /// </summary>
                         [NameInMap("CycleUnfinished")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinished CycleUnfinished { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinished : TeaModel {
                             /// <summary>
-                            /// <para>The configurations of the scheduling cycle and timeout period of the instance.</para>
+                            /// <para>The list of cycle and time configurations.</para>
                             /// </summary>
                             [NameInMap("CycleAndTime")]
                             [Validation(Required=false)]
                             public List<ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinishedCycleAndTime> CycleAndTime { get; set; }
                             public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinishedCycleAndTime : TeaModel {
                                 /// <summary>
-                                /// <para>The ID of the scheduling cycle of the instance. Valid values: [1,288].</para>
+                                /// <para>The cycle ID. Valid values: 1 to 288.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>1</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                                 public int? CycleId { get; set; }
 
                                 /// <summary>
-                                /// <para>The latest completion time of the instance within the scheduling cycle. The time is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].</para>
+                                /// <para>The deadline for completion, in <c>hh:mm</c> format. Valid values for <c>hh</c>: 0 to 47. Valid values for <c>mm</c>: 0 to 59.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>01:00</para>
@@ -116,14 +116,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The configuration for an alert of the Error type.</para>
+                        /// <para>The error alert configuration.</para>
                         /// </summary>
                         [NameInMap("Error")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionError Error { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionError : TeaModel {
                             /// <summary>
-                            /// <para>Indicates whether an alert is triggered if a batch task is automatically rerun upon a failure.</para>
+                            /// <para>Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>false</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public bool? AutoRerunAlertEnabled { get; set; }
 
                             /// <summary>
-                            /// <para>The IDs of the real-time computing tasks. This parameter is required when you monitor real-time computing tasks.</para>
+                            /// <para>The IDs of the real-time computing tasks to be monitored.</para>
                             /// </summary>
                             [NameInMap("StreamTaskIds")]
                             [Validation(Required=false)]
@@ -142,14 +142,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The configuration for an alert of the InstanceErrorCount type.</para>
+                        /// <para>The alert configuration for the number of error task instances.</para>
                         /// </summary>
                         [NameInMap("InstanceErrorCount")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount InstanceErrorCount { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount : TeaModel {
                             /// <summary>
-                            /// <para>The maximum number of instances on which an error occurs. Valid values: [1,10000].</para>
+                            /// <para>The number of error task instances. Valid values: 1 to 10000.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -161,14 +161,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The configuration for an alert of the InstanceErrorPercentage type.</para>
+                        /// <para>The alert configuration for the proportion of error task instances.</para>
                         /// </summary>
                         [NameInMap("InstanceErrorPercentage")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage InstanceErrorPercentage { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage : TeaModel {
                             /// <summary>
-                            /// <para>The maximum percentage of instances on which an error occurs in the workspace to the total number of instances. Valid values: [1-100].</para>
+                            /// <para>The proportion of error instances. Valid values: 1 to 100.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -180,14 +180,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The configuration for an alert of the InstanceTransferFluctuate type.</para>
+                        /// <para>The alert configuration for the fluctuation in the number of task-to-instance transfers.</para>
                         /// </summary>
                         [NameInMap("InstanceTransferFluctuate")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate InstanceTransferFluctuate { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate : TeaModel {
                             /// <summary>
-                            /// <para>The maximum percentage of fluctuation in the number of auto triggered node instances that are generated in your workspace. Valid values: [1-100].</para>
+                            /// <para>The percentage of fluctuation in task-to-instance transfers. Valid values: 1 to 100.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -197,14 +197,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public int? Percentage { get; set; }
 
                             /// <summary>
-                            /// <para>The way in which the number of auto triggered node instances that are generated in your workspace fluctuates. Valid values:</para>
+                            /// <para>The type of fluctuation in task-to-instance transfers. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description><para>abs: the absolute value. The number of instances increases or decreases.</para>
-                            /// </description></item>
-                            /// <item><description><para>increase: The number of instances increases.</para>
-                            /// </description></item>
-                            /// <item><description><para>decrease: The number of instances decreases.</para>
-                            /// </description></item>
+                            /// <item><description>abs: Absolute value.</description></item>
+                            /// <item><description>increase: Increase.</description></item>
+                            /// <item><description>decrease: Decrease.</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -217,7 +214,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The configuration for an alert of the Timeout type.</para>
+                        /// <para>The timeout alert configuration.</para>
                         /// </summary>
                         [NameInMap("Timeout")]
                         [Validation(Required=false)]
@@ -236,14 +233,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The configuration for an alert of the UnFinished type.</para>
+                        /// <para>The settings for alerts when an instance has not finished.</para>
                         /// </summary>
                         [NameInMap("UnFinished")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished UnFinished { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished : TeaModel {
                             /// <summary>
-                            /// <para>The latest completion time of the instance. The period is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].</para>
+                            /// <para>The deadline for completion, in <c>hh:mm</c> format. Valid values for <c>hh</c>: 0 to 47. Valid values for <c>mm</c>: 0 to 59.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>12:00</para>
@@ -257,37 +254,33 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The monitored objects.</para>
+                    /// <para>The monitored object.</para>
                     /// </summary>
                     [NameInMap("Target")]
                     [Validation(Required=false)]
                     public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget Target { get; set; }
                     public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget : TeaModel {
                         /// <summary>
-                        /// <para>The nodes that are not to be monitored.</para>
+                        /// <para>The whitelist of monitored nodes.</para>
                         /// </summary>
                         [NameInMap("AllowTasks")]
                         [Validation(Required=false)]
                         public List<long?> AllowTasks { get; set; }
 
                         /// <summary>
-                        /// <para>The IDs of monitored objects.</para>
+                        /// <para>The IDs of the monitored objects.</para>
                         /// </summary>
                         [NameInMap("Ids")]
                         [Validation(Required=false)]
                         public List<long?> Ids { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the monitored objects. Valid values:</para>
+                        /// <para>The monitored object type. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><para>Task: node</para>
-                        /// </description></item>
-                        /// <item><description><para>Baseline: baseline</para>
-                        /// </description></item>
-                        /// <item><description><para>Project: workspace</para>
-                        /// </description></item>
-                        /// <item><description><para>BizProcess: workflow</para>
-                        /// </description></item>
+                        /// <item><description>Task: Node.</description></item>
+                        /// <item><description>Baseline: Baseline.</description></item>
+                        /// <item><description>Project: Workspace.</description></item>
+                        /// <item><description>BizProcess: Business flow.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -300,21 +293,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The alert type. Valid values:</para>
+                    /// <para>The type of the alert trigger. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Finished: An instance finishes running.</description></item>
-                    /// <item><description>UnFinished: An instance does not finish running before a specified point in time.</description></item>
-                    /// <item><description>Error: An error occurs on an instance.</description></item>
-                    /// <item><description>CycleUnfinished: An instance does not finish running as expected within a specific cycle.</description></item>
-                    /// <item><description>Timeout: An instance times out.</description></item>
-                    /// <item><description>InstanceTransferComplete: An instance is generated by the auto triggered node.</description></item>
-                    /// <item><description>InstanceTransferFluctuate: The number of generated instances fluctuates.</description></item>
-                    /// <item><description>ExhaustedError: An error persists after an instance is automatically rerun.</description></item>
-                    /// <item><description>InstanceKeyword: An instance with errors contains specified keywords.</description></item>
-                    /// <item><description>InstanceErrorCount: The number of instances on which an error occurs reaches a specified threshold.</description></item>
-                    /// <item><description>InstanceErrorPercentage: The proportion of instances on which an error occurs in the workspace to the total number of instances reaches a specified threshold.</description></item>
-                    /// <item><description>ResourceGroupPercentage: The usage rate of the resource group reaches a specified threshold.</description></item>
-                    /// <item><description>ResourceGroupWaitCount: The number of instances that are waiting for resources in the resource group reaches a specified threshold.</description></item>
+                    /// <item><description>Finished: The instance is completed.</description></item>
+                    /// <item><description>UnFinished: The instance is not completed.</description></item>
+                    /// <item><description>Error: An error occurs on the instance.</description></item>
+                    /// <item><description>CycleUnfinished: The instance cycle is not completed.</description></item>
+                    /// <item><description>Timeout: The instance times out.</description></item>
+                    /// <item><description>InstanceTransferComplete: The task-to-instance transfer is completed.</description></item>
+                    /// <item><description>InstanceTransferFluctuate: The number of instances fluctuates.</description></item>
+                    /// <item><description>ExhaustedError: An error still occurs after automatic reruns.</description></item>
+                    /// <item><description>InstanceKeyword: The error instance contains a keyword.</description></item>
+                    /// <item><description>InstanceErrorCount: The number of error instances.</description></item>
+                    /// <item><description>InstanceErrorPercentage: The proportion of error instances. </description></item>
+                    /// <item><description>ResourceGroupPercentage: The resource group utilization rate.</description></item>
+                    /// <item><description>ResourceGroupWaitCount: The number of instances waiting for resources in the resource group.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -349,7 +342,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that meet the conditions.</para>
+            /// <para>The total number of alert rules that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -361,10 +354,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID. You can use this ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>A6C6B486-E3A2-5D52-9E76-D9380485D946</para>
+        /// <para>A6C6B486-E3A2-5D52-9E76-D938048****</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

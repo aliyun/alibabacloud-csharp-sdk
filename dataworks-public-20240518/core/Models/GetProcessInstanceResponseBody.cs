@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Applicator { get; set; }
 
             /// <summary>
-            /// <para>The username of the applicant\&quot;s Alibaba Cloud account.</para>
+            /// <para>The Alibaba Cloud account name of the applicant.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_account</para>
@@ -53,30 +53,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The type of the approver for the node. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><c>DataWorksProjectRole</c>: A workspace role</para>
-                    /// </description></item>
-                    /// <item><description><para><c>DataWorksProjectMember</c>: A workspace member</para>
-                    /// </description></item>
-                    /// <item><description><para><c>TableAdministrator</c>: A table administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>TableOrProjectAdministrator</c>: A table or workspace administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>AliyunResourceOwner</c>: An Alibaba Cloud account</para>
-                    /// </description></item>
-                    /// <item><description><para><c>MaxComputeRole</c>: A MaxCompute role</para>
-                    /// </description></item>
-                    /// <item><description><para><c>DLFAdmin</c>: A DlfLegacy administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>DLFNextAdmin</c>: A DLFNext administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>TenantRole</c>: A tenant role</para>
-                    /// </description></item>
-                    /// <item><description><para><c>EmrAdministrator</c>: An Emr administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>LindormAdministrator</c>: A Lindorm administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>AliyunRamUser</c>: A RAM user</para>
-                    /// </description></item>
+                    /// <item><description>DataWorksProjectRole: workspace role</description></item>
+                    /// <item><description>DataWorksProjectMember: workspace member</description></item>
+                    /// <item><description>TableAdministrator: table owner</description></item>
+                    /// <item><description>TableOrProjectAdministrator: table or workspace administrator</description></item>
+                    /// <item><description>AliyunResourceOwner: Alibaba Cloud account</description></item>
+                    /// <item><description>MaxComputeRole: MaxCompute role</description></item>
+                    /// <item><description>DLFAdmin: DlfLegacy administrator</description></item>
+                    /// <item><description>DLFNextAdmin: DLFNext administrator</description></item>
+                    /// <item><description>TenantRole: tenant role</description></item>
+                    /// <item><description>EmrAdministrator: EMR administrator</description></item>
+                    /// <item><description>LindormAdministrator: Lindorm administrator</description></item>
+                    /// <item><description>AliyunRamUser: RAM user</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -169,7 +157,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the approval policy.</para>
+                /// <para>The approval policy name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SYSTEM_GENERATE_DEFAULT</para>
@@ -235,10 +223,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionRuleConditions> RuleConditions { get; set; }
                 public class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionRuleConditions : TeaModel {
                     /// <summary>
-                    /// <para>The expression of the rule condition. Format: <c>((#type==\\&quot;typeValue\\&quot;))</c>.</para>
+                    /// <para>The conditional expression for the policy to take effect, such as <c>((#type==\&quot;typeValue\&quot;))</c>.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</para>
+                    /// <para>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</para>
                     /// </summary>
                     [NameInMap("Expression")]
                     [Validation(Required=false)]
@@ -385,30 +373,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The type of the approver for the node. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><c>DataWorksProjectRole</c>: A workspace role</para>
-                    /// </description></item>
-                    /// <item><description><para><c>DataWorksProjectMember</c>: A workspace member</para>
-                    /// </description></item>
-                    /// <item><description><para><c>TableAdministrator</c>: A table administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>TableOrProjectAdministrator</c>: A table or workspace administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>AliyunResourceOwner</c>: An Alibaba Cloud account</para>
-                    /// </description></item>
-                    /// <item><description><para><c>MaxComputeRole</c>: A MaxCompute role</para>
-                    /// </description></item>
-                    /// <item><description><para><c>DLFAdmin</c>: A DlfLegacy administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>DLFNextAdmin</c>: A DLFNext administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>TenantRole</c>: A tenant role</para>
-                    /// </description></item>
-                    /// <item><description><para><c>EmrAdministrator</c>: An Emr administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>LindormAdministrator</c>: A Lindorm administrator</para>
-                    /// </description></item>
-                    /// <item><description><para><c>AliyunRamUser</c>: A RAM user</para>
-                    /// </description></item>
+                    /// <item><description>DataWorksProjectRole: workspace role</description></item>
+                    /// <item><description>DataWorksProjectMember: workspace member</description></item>
+                    /// <item><description>TableAdministrator: table owner</description></item>
+                    /// <item><description>TableOrProjectAdministrator: table or workspace administrator</description></item>
+                    /// <item><description>AliyunResourceOwner: Alibaba Cloud account</description></item>
+                    /// <item><description>MaxComputeRole: MaxCompute role</description></item>
+                    /// <item><description>DLFAdmin: DlfLegacy administrator</description></item>
+                    /// <item><description>DLFNextAdmin: DLFNext administrator</description></item>
+                    /// <item><description>TenantRole: tenant role</description></item>
+                    /// <item><description>EmrAdministrator: EMR administrator</description></item>
+                    /// <item><description>LindormAdministrator: Lindorm administrator</description></item>
+                    /// <item><description>AliyunRamUser: RAM user</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -482,6 +458,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
                 /// <summary>
                 /// <para>The time when the task was completed.</para>
+                /// <para>The value is a 13-digit number, such as <c>1715590800000</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1715590800000</para>
@@ -492,6 +469,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
                 /// <summary>
                 /// <para>The time when the task was created.</para>
+                /// <para>The value is a 13-digit number, such as <c>1715587200000</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1715587200000</para>
@@ -571,7 +549,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string AuthErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The process instance ID.</para>
+            /// <para>The ID of the process instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>332066440109224007</para>
@@ -591,7 +569,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Reason { get; set; }
 
             /// <summary>
-            /// <para>The time when the approval process started.</para>
+            /// <para>The time when the application was initiated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-05-25 10:20:18 CST</para>
@@ -603,12 +581,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The status of the process instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>Completed</c>: The request is approved.</para>
-            /// </description></item>
-            /// <item><description><para><c>Running</c>: The request is in the approval process.</para>
-            /// </description></item>
-            /// <item><description><para><c>Aborted</c>: The request is withdrawn.</para>
-            /// </description></item>
+            /// <item><description>Completed: Approved.</description></item>
+            /// <item><description>Running: Under approval.</description></item>
+            /// <item><description>Aborted: Withdrawn.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

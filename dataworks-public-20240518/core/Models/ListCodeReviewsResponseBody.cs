@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Command { get; set; }
 
                 /// <summary>
-                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The creation time as a timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1793145600000</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Creator { get; set; }
 
                 /// <summary>
-                /// <para>The review description provided upon creation.</para>
+                /// <para>The review description provided at creation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Code review</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The account ID of the final approver. This field is empty if no approval decision has been made.</para>
+                /// <para>The account ID of the final reviewer. This value is empty if the review has not been approved.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>209000000000000001</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FinalReviewer { get; set; }
 
                 /// <summary>
-                /// <para>The unique ID of the review.</para>
+                /// <para>The unique identifier of the review.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>review-id</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The modification time as a timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1793145600000</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The approval time. This field is empty if no approval decision has been made.</para>
+                /// <para>The review time. This value is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1793145660000</para>

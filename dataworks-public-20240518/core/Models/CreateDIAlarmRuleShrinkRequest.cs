@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDIAlarmRuleShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency parameter.</para>
+        /// <para>The idempotency token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ABFUOEUOTRTRJKE</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task ID associated with the alert rule.</para>
+        /// <para>The ID of the task with which the alert rule is associated.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIJobId { get; set; }
 
         /// <summary>
-        /// <para>The description of the alert rule.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alert description</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the alert rule. By default, the alert rule is disabled.</para>
+        /// <para>Specifies whether the alert rule is enabled. By default, the alert rule is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -53,11 +53,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The alert metric type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Heartbeat: task status alert.</description></item>
-        /// <item><description>FailoverCount: failover count alert.</description></item>
-        /// <item><description>Delay: task latency alert.</description></item>
-        /// <item><description>DdlReport: DDL notification.</description></item>
-        /// <item><description>ResourceUtilization: resource group utilization.</description></item>
+        /// <item><description>Heartbeat: task status alert</description></item>
+        /// <item><description>FailoverCount: failover count alert</description></item>
+        /// <item><description>Delay: task latency alert</description></item>
+        /// <item><description>DdlReport: DDL notification</description></item>
+        /// <item><description>ResourceUtilization: resource group utilization</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

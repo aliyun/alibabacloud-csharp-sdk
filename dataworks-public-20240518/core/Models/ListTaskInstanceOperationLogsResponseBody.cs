@@ -24,8 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs> OperationLogs { get; set; }
             public class ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs : TeaModel {
                 /// <summary>
-                /// <para>The time when the operation log was generated.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The time when the operation was performed. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -65,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? TaskInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The account ID of the user who performed the operation.</para>
+                /// <para>The ID of the account that performed the operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -97,7 +96,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of operation logs for the task instance on the specified date.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

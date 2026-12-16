@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListCalendarsRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the scheduling calendar. Partial match is supported.</para>
+        /// <para>The name of the scheduling calendar. Substring match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>calendar</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of items per page. Default value: 10. Valid values: 1 to 100.</para>
+        /// <para>The number of entries per page. Default value: 10. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID. Queries the calendars applicable to this workspace, including those applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.</para>
+        /// <para>The workspace ID. Queries the calendars applicable to the workspace, including calendars applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para>The sorting rule. The format is &quot;Field Direction&quot;, separated by a space.</para>
         /// <list type="bullet">
         /// <item><description>Field: ModifyTime, Name, or Id.</description></item>
-        /// <item><description>Direction: Asc for ascending order, or Desc for descending order. If this parameter is not specified, Asc is used.</description></item>
+        /// <item><description>Direction: Asc (ascending order) or Desc (descending order). If not specified, the default value is Asc.</description></item>
         /// </list>
         /// <para>Default value: ModifyTime Desc.</para>
         /// 

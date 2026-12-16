@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the approval is successful. This does not indicate that the publish process is complete.</para>
+        /// <para>Indicates whether the approval is successful. This does not mean that the release process is complete.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

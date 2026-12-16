@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class StopKnowledgeBaseBuildTaskInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The knowledge base.</para>
+        /// <para>The ID of the knowledge base.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The execution ID.</para>
+        /// <para>The ID of the task instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListAlertRulesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the rule.</para>
+        /// <para>Filters by alert rule name. Partial name matching is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>error_rule</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account used by the owner of the rule.</para>
+        /// <para>The Alibaba Cloud UID of the owner of the custom rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1933790683****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1.</para>
+        /// <para>The page number. Minimum value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account used by the alert recipient.</para>
+        /// <para>The Alibaba Cloud UID of the alert recipient.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1933790683****</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TaskIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of alert types.</para>
+        /// <para>The list of alert trigger types.</para>
         /// </summary>
         [NameInMap("Types")]
         [Validation(Required=false)]

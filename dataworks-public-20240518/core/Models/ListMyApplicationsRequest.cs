@@ -11,8 +11,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
     public class ListMyApplicationsRequest : TeaModel {
         /// <summary>
         /// <para>Filters by resource type.</para>
-        /// <para>Note: The resource types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</para>
-        /// <para>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</para>
+        /// <para>Note: The resource types supported by the system for applications are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</para>
+        /// <para>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DefSchema { get; set; }
 
         /// <summary>
-        /// <para>The end of the request submission time range, as a timestamp in milliseconds.</para>
+        /// <para>The end of the application submission time range, as a timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,8 +54,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Filters by exact or generalized resource. The resource description is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.</para>
-        /// <para>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</para>
+        /// <para>Performs exact or generalized filtering based on resources. The resource description is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.</para>
+        /// <para>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></para>
         /// </summary>
         [NameInMap("Resource")]
         [Validation(Required=false)]
@@ -63,8 +63,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public class ListMyApplicationsRequestResource : TeaModel {
             /// <summary>
             /// <para>The resource type.</para>
-            /// <para>Note: The resource types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</para>
-            /// <para>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</para>
+            /// <para>Note: The resource types supported by the system for applications are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</para>
+            /// <para>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>MaxCompute</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
             /// <summary>
             /// <para>The resource parsing version is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.version.</para>
-            /// <para><a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a></para>
+            /// <para><a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>v1.0.0</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The resource metadata.</para>
             /// <para>Note: The metadata is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.</para>
-            /// <para>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</para>
+            /// <para>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;workspace&quot;: &quot;449056&quot;, &quot;project&quot;: &quot;sync_destination&quot;}</para>
@@ -99,9 +99,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>Filters by least privilege resource type.</para>
+        /// <para>Filters by the least privilege resource type.</para>
         /// <para>Note: The least privilege resource types are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.resources[*].isValidLeaf being true.</para>
-        /// <para>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</para>
+        /// <para>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ResourceType")]
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<string> ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The start of the request submission time range, as a timestamp in milliseconds.</para>
+        /// <para>The start of the application submission time range, as a timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -122,17 +122,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>Filters by approval status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>WaitApproval: pending approval</description></item>
-        /// <item><description>Confirmed: pending authorization</description></item>
-        /// <item><description>RejectApproval: approval rejected</description></item>
-        /// <item><description>AuthorizeSucceed: authorization succeeded</description></item>
-        /// <item><description>AuthorizeFailed: authorization failed</description></item>
-        /// <item><description>Deleted: deleted</description></item>
-        /// <item><description>Canceled: withdrawn</description></item>
+        /// <item><description>WaitApproval: Pending approval.</description></item>
+        /// <item><description>Confirmed: Pending authorization.</description></item>
+        /// <item><description>RejectApproval: Approval rejected.</description></item>
+        /// <item><description>AuthorizeSucceed: Authorization succeeded.</description></item>
+        /// <item><description>AuthorizeFailed: Authorization failed.</description></item>
+        /// <item><description>Deleted: Deleted.</description></item>
+        /// <item><description>Canceled: Withdrawn.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Deleted</para>
+        /// <para>[&quot;Deleted&quot;]</para>
         /// </summary>
         [NameInMap("Statuses")]
         [Validation(Required=false)]

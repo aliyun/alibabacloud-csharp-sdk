@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public UpdateKnowledgeBaseResponseBodyData Data { get; set; }
         public class UpdateKnowledgeBaseResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This field is read-only and cannot be set in a request.</para>
+            /// <para>The read-only access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This is not a write parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OWNER</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string AccessRole { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200400000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The user-maintained description. This parameter is optional.</para>
+            /// <para>The user-maintained description. This field is optional.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sales metrics and policy documents</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The time of the last configuration modification.</para>
+            /// <para>The time when the configuration was last modified. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200300000</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The public status. Valid values: ACTIVE (normal) and DELETED (deleted). The Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.</para>
+            /// <para>The public status. Valid values: ACTIVE (normal) and DELETED (deleted). Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The personal or enterprise type of the knowledge base. The valid values are aligned with the existing permission rules.</para>
+            /// <para>The personal or enterprise type of the knowledge base. The valid values align with the existing permission rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROJECT_SPACE_BUILD</para>

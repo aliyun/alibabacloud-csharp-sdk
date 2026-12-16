@@ -10,20 +10,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ImportCertificateRequest : TeaModel {
         /// <summary>
-        /// <para>The certificate file to upload. Construct an InputStream to upload the file.</para>
+        /// <para>The OSS object URL in the HTTP request. When you use the SDK for Java to import a local certificate, pass the file stream to <c>ImportCertificateAdvanceRequest.setCertificateFileObject</c> and then call <c>importCertificateAdvance</c>. The SDK applies for an upload location, uploads the certificate to the OSS location specified by the platform, and automatically populates <c>CertificateFile</c>. You do not need to prepare a bucket or a public URL. The following example value shows only the format of the object URL after the upload.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para><a href="https://example-upload-bucket.oss-cn-shanghai.aliyuncs.com/certificate_01">https://example-upload-bucket.oss-cn-shanghai.aliyuncs.com/certificate_01</a></para>
         /// </summary>
         [NameInMap("CertificateFile")]
         [Validation(Required=false)]
         public string CertificateFile { get; set; }
 
         /// <summary>
-        /// <para>The description of the file.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is a file</para>

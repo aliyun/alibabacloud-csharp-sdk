@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateServerIdeInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</para>
+        /// <para>The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.</para>
         /// </summary>
         [NameInMap("CredentialConfig")]
         [Validation(Required=false)]
         public CreateServerIdeInstanceRequestCredentialConfig CredentialConfig { get; set; }
         public class CreateServerIdeInstanceRequestCredentialConfig : TeaModel {
             /// <summary>
-            /// <para>The environment variable role key.</para>
+            /// <para>The key of the environment variable role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string AliyunEnvRoleKey { get; set; }
 
             /// <summary>
-            /// <para>The list of credential configurations.</para>
+            /// <para>The credential configurations.</para>
             /// </summary>
             [NameInMap("Configs")]
             [Validation(Required=false)]
@@ -44,14 +44,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The list of roles in the credential configuration.</para>
+                /// <para>The roles in the credential configuration.</para>
                 /// </summary>
                 [NameInMap("Roles")]
                 [Validation(Required=false)]
                 public List<CreateServerIdeInstanceRequestCredentialConfigConfigsRoles> Roles { get; set; }
                 public class CreateServerIdeInstanceRequestCredentialConfigConfigsRoles : TeaModel {
                     /// <summary>
-                    /// <para>The Alibaba Cloud account ID of the principal that owns the role to be assumed.</para>
+                    /// <para>The Alibaba Cloud account ID of the entity to which the assumed role belongs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>123456789012****</para>
@@ -81,11 +81,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string RoleArn { get; set; }
 
                     /// <summary>
-                    /// <para>The role assumption type. Valid values:</para>
-                    /// <list type="bullet">
-                    /// <item><description>service: assumed by a service.</description></item>
-                    /// <item><description>user: assumed by a user.</description></item>
-                    /// </list>
+                    /// <para>The role assumption type. Valid values: service (assumed by a service) and user (assumed by a user).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>service</para>
@@ -95,7 +91,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string RoleType { get; set; }
 
                     /// <summary>
-                    /// <para>The information about the proxied user.</para>
+                    /// <para>The information of the proxied user.</para>
                     /// </summary>
                     [NameInMap("UserInfo")]
                     [Validation(Required=false)]
@@ -112,12 +108,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Id { get; set; }
 
                         /// <summary>
-                        /// <para>The user type. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>customer: Alibaba Cloud account.</description></item>
-                        /// <item><description>sub: RAM user.</description></item>
-                        /// <item><description>AssumedRoleUser: RAM role.</description></item>
-                        /// </list>
+                        /// <para>The user type. Valid values: customer (Alibaba Cloud account), sub (RAM user), and AssumedRoleUser (RAM role).</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>sub</para>
@@ -131,11 +122,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The credential configuration type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>Role: single role assumption.</description></item>
-                /// <item><description>RoleChain: role chain assumption.</description></item>
-                /// </list>
+                /// <para>The credential configuration type. Valid values: Role (single role assumption) and RoleChain (role chain assumption).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RoleChain</para>
@@ -159,7 +146,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The number of CUs used by the instance.</para>
+        /// <para>The number of compute units (CUs) used by the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -169,7 +156,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? Cu { get; set; }
 
         /// <summary>
-        /// <para>The list of datasets mounted to the instance.</para>
+        /// <para>The datasets mounted to the instance.</para>
         /// </summary>
         [NameInMap("Datasets")]
         [Validation(Required=false)]
@@ -216,7 +203,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public bool? ReadOnly { get; set; }
 
             /// <summary>
-            /// <para>The URI of the storage service directory for direct mounting.</para>
+            /// <para>The URI of the storage service directory used for direct mounting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://example-bucket/data/</para>
@@ -238,7 +225,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The image ID. You can call ListServerIdeImages to obtain the image ID.</para>
+        /// <para>The image ID. You can call the ListServerIdeImages operation to obtain the image ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>System_serveride_notebook_20240822</para>
@@ -248,7 +235,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The image URL. This parameter is required when you use a non-official DataWorks image.</para>
+        /// <para>The image URL. Specify this parameter when you use an image other than an official DataWorks image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</para>
@@ -269,7 +256,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.</para>
+        /// <para>The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20933221576142****</para>
@@ -290,7 +277,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</para>
+        /// <para>The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -301,21 +288,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The user command configuration to be executed when the instance starts.</para>
+        /// <para>The configuration for user commands to run when the instance starts.</para>
         /// </summary>
         [NameInMap("UserCommand")]
         [Validation(Required=false)]
         public CreateServerIdeInstanceRequestUserCommand UserCommand { get; set; }
         public class CreateServerIdeInstanceRequestUserCommand : TeaModel {
             /// <summary>
-            /// <para>The command configuration to be executed after the instance starts.</para>
+            /// <para>The configuration for the command to run after the instance starts.</para>
             /// </summary>
             [NameInMap("OnStart")]
             [Validation(Required=false)]
             public CreateServerIdeInstanceRequestUserCommandOnStart OnStart { get; set; }
             public class CreateServerIdeInstanceRequestUserCommandOnStart : TeaModel {
                 /// <summary>
-                /// <para>The command content to be executed after the instance starts. The maximum length is 1024 characters.</para>
+                /// <para>The command to run after the instance starts. The command can be up to 1,024 characters long.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>echo &quot;serveride ready&quot;</para>
@@ -329,28 +316,28 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The Virtual Private Cloud (VPC) configuration used by the instance.</para>
+        /// <para>The virtual private cloud (VPC) configuration used by the instance.</para>
         /// </summary>
         [NameInMap("UserVpc")]
         [Validation(Required=false)]
         public CreateServerIdeInstanceRequestUserVpc UserVpc { get; set; }
         public class CreateServerIdeInstanceRequestUserVpc : TeaModel {
             /// <summary>
-            /// <para>The list of port forwarding configurations.</para>
+            /// <para>The port forwarding configurations.</para>
             /// </summary>
             [NameInMap("ForwardInfos")]
             [Validation(Required=false)]
             public List<CreateServerIdeInstanceRequestUserVpcForwardInfos> ForwardInfos { get; set; }
             public class CreateServerIdeInstanceRequestUserVpcForwardInfos : TeaModel {
                 /// <summary>
-                /// <para>The list of access types.</para>
+                /// <para>The access types.</para>
                 /// </summary>
                 [NameInMap("AccessType")]
                 [Validation(Required=false)]
                 public List<string> AccessType { get; set; }
 
                 /// <summary>
-                /// <para>The name of the target container.</para>
+                /// <para>The name of the destination container.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dsw-notebook</para>
@@ -360,7 +347,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ContainerName { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the public Elastic IP Address (EIP).</para>
+                /// <para>The instance ID of the elastic IP address (EIP).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eip-bp1****</para>
@@ -370,7 +357,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EipAllocationId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable this port forwarding configuration.</para>
+                /// <para>Specifies whether to enable the port forwarding configuration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -390,7 +377,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ExternalPort { get; set; }
 
                 /// <summary>
-                /// <para>The target port in the instance container.</para>
+                /// <para>The destination port in the instance container.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>22</para>

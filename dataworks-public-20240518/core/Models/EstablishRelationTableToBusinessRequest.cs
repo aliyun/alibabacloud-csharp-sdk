@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class EstablishRelationTableToBusinessRequest : TeaModel {
         /// <summary>
-        /// <para>The workflow ID. You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the workflow ID.</para>
+        /// <para>The ID of the workflow. You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the workflow ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FolderId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can click the wrench icon in the top-right corner to access the workspace management page and view the ID.</para>
+        /// <para>The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the workspace management page and view the ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -41,8 +41,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the DataWorks workspace. This is the identifier shown in the workspace switcher at the top of the Data Studio page.</para>
-        /// <para>Either this parameter or ProjectId must be specified to determine which DataWorks workspace this API call operates on.</para>
+        /// <para>The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page.</para>
+        /// <para>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dw</para>

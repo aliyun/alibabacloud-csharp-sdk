@@ -10,12 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateAgentShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of sub-agents that can be called by this agent.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>The list of sub-agents that this agent can call.</para>
         /// </summary>
         [NameInMap("CallableAgents")]
         [Validation(Required=false)]
@@ -42,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.</para>
+        /// <para>The list of expert suite references.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SuiteId&quot;:&quot;dataworks-data-analysis-extension&quot;},{&quot;SuiteId&quot;:&quot;suite_example&quot;,&quot;Version&quot;:1}]</para>
@@ -50,6 +45,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         [NameInMap("ExpertSuites")]
         [Validation(Required=false)]
         public string ExpertSuitesShrink { get; set; }
+
+        /// <summary>
+        /// <para>Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.</para>
+        /// </summary>
+        [NameInMap("InitialConfigOptions")]
+        [Validation(Required=false)]
+        public string InitialConfigOptionsShrink { get; set; }
 
         /// <summary>
         /// <para>The extended metadata in key-value pairs.</para>
@@ -85,7 +87,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.</para>
+        /// <para>Specifies whether to publish immediately after creation. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Saves the draft and then requests publication.</description></item>
+        /// <item><description>false or omitted: Only saves the draft.
+        /// Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -95,12 +102,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? PublishImmediately { get; set; }
 
         /// <summary>
-        /// <para>The list of skills.</para>
+        /// <para>The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SkillId&quot;:&quot;dataworks-semantic&quot;}]</para>
         /// </summary>
         [NameInMap("Skills")]
         [Validation(Required=false)]
@@ -117,19 +122,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SystemPrompt { get; set; }
 
         /// <summary>
-        /// <para>The list of tools.</para>
+        /// <para>The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>[{&quot;Kind&quot;:&quot;MCP_TOOLSET&quot;,&quot;McpServerName&quot;:&quot;mcp-a&quot;,&quot;McpItems&quot;:[&quot;only-this-tool&quot;]}]</para>
         /// </summary>
         [NameInMap("Tools")]
         [Validation(Required=false)]
         public string ToolsShrink { get; set; }
 
         /// <summary>
-        /// <para>The visibility level. Valid values:<br>
+        /// <para>The visibility level.<br>
         /// <c>TENANT</c>: Visible within the account.<br>
         /// <c>PROJECT</c>: Visible to specified projects.<br>
         /// <c>USER</c>: Visible to specified users.</para>
@@ -142,7 +145,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Visibility { get; set; }
 
         /// <summary>
-        /// <para>The visibility scope. Specify the corresponding fields based on the Visibility value.</para>
+        /// <para>The visibility scope. The corresponding fields are used based on Visibility.</para>
         /// </summary>
         [NameInMap("VisibilityScope")]
         [Validation(Required=false)]

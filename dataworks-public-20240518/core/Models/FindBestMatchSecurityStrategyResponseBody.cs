@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string DisplayNameEn { get; set; }
 
                         /// <summary>
-                        /// <para>Indicates whether the control item is <b>enabled</b>.</para>
+                        /// <para><b>Indicates whether</b> the control item is enabled.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public List<int?> StandardEditionIntervalValue { get; set; }
 
                         /// <summary>
-                        /// <para>The <b>user-configured value. The data type depends on the ControllerValueType</b>.</para>
+                        /// <para>The <b>user-configured value</b>. The data type depends on ControllerValueType.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>20</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <para>The <b>display name</b>.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Data Analysis</para>
+                    /// <para>DataAnalysis</para>
                     /// </summary>
                     [NameInMap("DisplayName")]
                     [Validation(Required=false)]
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string SystemPolicyDisplayName { get; set; }
 
                     /// <summary>
-                    /// <para>The system policy name. If this parameter is not empty, automatic creation of a default policy is triggered.</para>
+                    /// <para>The system policy name. If this parameter is not empty, automatic creation of a default policy is performed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SYSTEM_GENERATE_DEFAULT_DATA_QUERY</para>
@@ -324,14 +324,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The <b>policy description</b>.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Controls the security behavior of query results in the Data Analysis module</para>
+                /// <para>Controls the security behavior of query results in the DataAnalysis module</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the policy is <b>enabled</b>.</para>
+                /// <para><b>Indicates whether</b> the policy is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The <b>policy name</b>.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Default Data Analysis policy</para>
+                /// <para>Default DataAnalysis policy</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetKnowledgeObjectRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the knowledge base.</para>
+        /// <para>The knowledge base ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeObjectId { get; set; }
 
         /// <summary>
-        /// <para>Applies only to semantic models. Specifies the version to read. If omitted, the operation returns the published version if available, or the latest version otherwise.</para>
+        /// <para>The version to retrieve. This field is supported only for semantic models. If omitted, the service returns the published version if one exists, or the latest version otherwise.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

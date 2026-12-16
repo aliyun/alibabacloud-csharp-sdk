@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the created agent.</para>
+        /// <para>The details of the agent.</para>
         /// </summary>
         [NameInMap("Agent")]
         [Validation(Required=false)]
         public GetAgentResponseBodyAgent Agent { get; set; }
         public class GetAgentResponseBodyAgent : TeaModel {
             /// <summary>
-            /// <para>The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion for UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.</para>
+            /// <para>The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion parameter of UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<GetAgentResponseBodyAgentCallableAgents> CallableAgents { get; set; }
             public class GetAgentResponseBodyAgentCallableAgents : TeaModel {
                 /// <summary>
-                /// <para>The display name of the sub-agent.</para>
+                /// <para>The sub-agent display name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sub-assistant</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the sub-agent.</para>
+                /// <para>The sub-agent name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sub-agent</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The source of the sub-agent.</para>
+                /// <para>The sub-agent source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>custom</para>
@@ -64,12 +64,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The version number of the sub-agent.</para>
+                /// <para>The sub-agent version number.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>1</para>
                 /// </summary>
                 [NameInMap("Version")]
                 [Validation(Required=false)]
@@ -108,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The expert suites bound to the agent definition, including a fixed integer revision number or a version selection policy. Official resources continue to use PackageVersion to indicate the artifact version.</para>
+            /// <para>The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.</para>
             /// </summary>
             [NameInMap("ExpertSuites")]
             [Validation(Required=false)]
@@ -155,7 +153,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string PackageVersion { get; set; }
 
                 /// <summary>
-                /// <para>An optional suite summary field that is not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version for UpdateAgent and must be omitted when writing back references. For the fixed version of official artifacts, read PackageVersion.</para>
+                /// <para>An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.2.0</para>
@@ -175,7 +173,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the expert suite.</para>
+                /// <para>The expert suite ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>suite_example</para>
@@ -185,7 +183,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SuiteId { get; set; }
 
                 /// <summary>
-                /// <para>Returned only when a personal or enterprise suite explicitly specifies a fixed integer version in the reference. Not returned for official suites. A missing value is not 0. If the SDK initializes a missing integer to 0, it must be omitted when writing back. For official items, only Source and SuiteId are written back, and Version, VersionSelector, SemanticVersion, or PackageVersion are not passed.</para>
+                /// <para>Returned only for personal or enterprise suites when a fixed integer version is explicitly specified. Not returned for official suites. An unreturned value does not mean 0. If the SDK initializes the default integer to 0, it must be omitted during write-back. For official items, only Source and SuiteId are written back. Do not pass Version, VersionSelector, SemanticVersion, or PackageVersion.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -195,7 +193,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? Version { get; set; }
 
                 /// <summary>
-                /// <para>Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.</para>
+                /// <para>Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>^1.2.3</para>
@@ -207,7 +205,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The creation time, expressed as a timestamp in milliseconds.</para>
+            /// <para>The creation time (millisecond timestamp).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1780555634000</para>
@@ -217,7 +215,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The last modified time, expressed as a timestamp in milliseconds.</para>
+            /// <para>The last modified time (millisecond timestamp).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1780555634000</para>
@@ -225,6 +223,45 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             [NameInMap("GmtModifiedTime")]
             [Validation(Required=false)]
             public long? GmtModifiedTime { get; set; }
+
+            /// <summary>
+            /// <para>The normalized default values for the agent. Sessions and single-turn prompts can override these values by field.</para>
+            /// </summary>
+            [NameInMap("InitialConfigOptions")]
+            [Validation(Required=false)]
+            public GetAgentResponseBodyAgentInitialConfigOptions InitialConfigOptions { get; set; }
+            public class GetAgentResponseBodyAgentInitialConfigOptions : TeaModel {
+                /// <summary>
+                /// <para>The default execution mode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>plan</para>
+                /// </summary>
+                [NameInMap("Mode")]
+                [Validation(Required=false)]
+                public string Mode { get; set; }
+
+                /// <summary>
+                /// <para>The default model identifier.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>qwen4-max</para>
+                /// </summary>
+                [NameInMap("Model")]
+                [Validation(Required=false)]
+                public string Model { get; set; }
+
+                /// <summary>
+                /// <para>The default reasoning effort.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>high</para>
+                /// </summary>
+                [NameInMap("ReasoningEffort")]
+                [Validation(Required=false)]
+                public string ReasoningEffort { get; set; }
+
+            }
 
             /// <summary>
             /// <para><b>The extended metadata.</b></para>
@@ -244,7 +281,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetAgentResponseBodyAgentModel Model { get; set; }
             public class GetAgentResponseBodyAgentModel : TeaModel {
                 /// <summary>
-                /// <para>The additional configuration of the model.</para>
+                /// <para>The additional configuration for the model.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -264,7 +301,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? MaxTokens { get; set; }
 
                 /// <summary>
-                /// <para>The name of the model.</para>
+                /// <para>The model name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen3-max</para>
@@ -340,7 +377,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<GetAgentResponseBodyAgentSkills> Skills { get; set; }
             public class GetAgentResponseBodyAgentSkills : TeaModel {
                 /// <summary>
-                /// <para>The name of the skill.</para>
+                /// <para>The skill name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>my-skill</para>
@@ -350,7 +387,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>Returns the fixed official artifact version when querying a published snapshot with a specified AgentVersion. Not returned when querying a draft or a custom skill.</para>
+                /// <para>Returns the fixed official artifact version when querying a published snapshot by specifying AgentVersion. Not returned when querying a draft or a custom skill.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.6.0.202608201110</para>
@@ -360,7 +397,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string PackageVersion { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the official skill.</para>
+                /// <para>The official skill ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dataworks-semantic</para>
@@ -370,7 +407,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SkillId { get; set; }
 
                 /// <summary>
-                /// <para>OFFICIAL indicates an official catalog resource. Omitted or DB indicates an original personal or enterprise resource.</para>
+                /// <para>OFFICIAL indicates an official catalog resource. Omitted or DB indicates an existing personal or enterprise resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OFFICIAL</para>
@@ -380,19 +417,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The version number of the skill.</para>
+                /// <para>The skill version number.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>1</para>
                 /// </summary>
                 [NameInMap("Version")]
                 [Validation(Required=false)]
                 public int? Version { get; set; }
 
                 /// <summary>
-                /// <para>Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.</para>
+                /// <para>Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>^1.2.3</para>
@@ -421,7 +456,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<GetAgentResponseBodyAgentTools> Tools { get; set; }
             public class GetAgentResponseBodyAgentTools : TeaModel {
                 /// <summary>
-                /// <para><b>The name of the built-in tool. Valid when Kind is builtin.</b></para>
+                /// <para><b>The built-in tool name. Valid only when Kind is <c>builtin</c>.</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>builtin_sql</para>
@@ -441,14 +476,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Kind { get; set; }
 
                 /// <summary>
-                /// <para><b>The selected MCP tool items. Valid when Kind is mcp.</b></para>
+                /// <para><b>The selected MCP tool items. Valid only when Kind is <c>mcp</c>.</b></para>
                 /// </summary>
                 [NameInMap("McpItems")]
                 [Validation(Required=false)]
                 public List<string> McpItems { get; set; }
 
                 /// <summary>
-                /// <para><b>The name of the associated MCP server. Valid when Kind is mcp.</b></para>
+                /// <para><b>The name of the associated MCP server. Valid only when Kind is <c>mcp</c>.</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>server-name</para>

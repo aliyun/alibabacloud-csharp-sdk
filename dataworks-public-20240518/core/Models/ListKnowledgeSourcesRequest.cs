@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by source type.</para>
+        /// <para>The source type used to filter results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PROJECT</para>

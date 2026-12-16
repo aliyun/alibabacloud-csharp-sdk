@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the parameter. It must be unique within the workspace. It must start with &quot;workspace.&quot;. The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.</para>
+        /// <para>The name of the parameter. The name must be unique within the workspace. It must start with &quot;workspace.&quot;. The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The account ID of the owner.</para>
+        /// <para>The ID of the account of the owner.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID. This parameter is required when Scope is set to Project.</para>
+        /// <para>The ID of the workspace. This parameter is required when Scope is set to Project.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The parameter value configurations. This parameter is required for the production environment. If duplicate environment configurations exist in the array, the subsequent configurations do not take effect.</para>
+        /// <para>Sets the values of the parameter in different environments. When you create a parameter, you must specify a production environment configuration by setting EnvType to Prod and providing a non-empty Value. To configure the development environment, add another configuration with EnvType set to Dev. If multiple configurations are specified for the same environment, the last one takes precedence.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Properties")]
@@ -63,8 +63,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The project environment. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Prod: production.</description></item>
-            /// <item><description>Dev: development.</description></item>
+            /// <item><description>Prod: Production.</description></item>
+            /// <item><description>Dev: Development.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para>The parameter value. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, \, \&quot;, &quot;, _, =, ?, space, carriage return, line feed, +, -, *, %, &amp;, @, !, $, #, {, and }.</para>
+            /// <para>The value of the parameter. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, , &quot;, &quot;, _, =, ?, space, carriage return, line feed, +, -, *, %, &amp;, @, !, $, #, {, and }.</para>
             /// 
             /// <b>Example:</b>
             /// <para>value123</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The scope of the parameter. Default value: Project. Other types are currently not supported.</para>
+        /// <para>The scope of the parameter. Default value: Project. Other types are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Project</para>
@@ -99,9 +99,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PlainConstant: plaintext constant.</description></item>
-        /// <item><description>SecretConstant: ciphertext constant.</description></item>
-        /// <item><description>Variable: variable.</description></item>
+        /// <item><description>PlainConstant: Constant (plaintext).</description></item>
+        /// <item><description>SecretConstant: Constant (ciphertext).</description></item>
+        /// <item><description>Variable: Variable.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateServerIdeInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The personal development environment instance ID.</para>
+        /// <para>The ID of the personal development environment instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>699573</para>

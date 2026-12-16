@@ -29,7 +29,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ConnectionProperties { get; set; }
 
         /// <summary>
-        /// <para>The category of the added compute resource. Different types have different subtypes, which correspond to different parameter schema constraints. Examples: InstanceMode for instance mode and UrlMode for connection string mode.</para>
+        /// <para>The connection configuration mode of the compute resource. This parameter is required when you call this operation. Select a supported mode based on the compute resource type, such as <c>InstanceMode</c> (instance mode), <c>UrlMode</c> (connection string mode), or <c>CdhMode</c> (CDH mode), and specify <c>ConnectionProperties</c> based on the selected mode.</para>
+        /// <para>To use an existing connection mode, call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetComputeResource">GetComputeResource</a> with the same <c>ProjectId</c> and compute resource <c>Id</c> to obtain the value of <c>ComputeResource.ConnectionPropertiesMode</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InstanceMode</para>

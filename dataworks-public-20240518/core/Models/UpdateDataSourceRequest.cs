@@ -10,23 +10,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateDataSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The specific connection configuration of the data source, including the endpoint, access identity, and environment context. The EnvType property of the data source environment is a member attribute of this object. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Dev: development environment.</description></item>
-        /// <item><description>Prod: production environment.</description></item>
-        /// </list>
-        /// <para>Different types of data sources have different attribute specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Connection properties</a>.</para>
+        /// <para>The connection configurations of the data source. Pass a JSON string. You must specify <c>envType</c>, which must be consistent with the current environment of the data source. Specify other fields based on the data source type and connection mode. For more information, see <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/data-source-connection-information-connectionproperties/">Connection properties of data sources</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
-        ///     &quot;envType&quot;: &quot;Prod&quot;,
-        ///     &quot;regionId&quot;: &quot;cn-beijing&quot;,
-        ///     &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
-        ///     &quot;database&quot;: &quot;testdb&quot;,
-        ///     &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
-        ///     &quot;authType&quot;: &quot;Executor&quot;,
-        ///     &quot;authIdentity&quot;: &quot;1107550004253538&quot;
+        ///   &quot;envType&quot;: &quot;Dev&quot;,
+        ///   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+        ///   &quot;database&quot;: &quot;testdb&quot;,
+        ///   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
+        ///   &quot;authType&quot;: &quot;Executor&quot;
         /// }</para>
         /// </summary>
         [NameInMap("ConnectionProperties")]
@@ -34,14 +28,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ConnectionProperties { get; set; }
 
         /// <summary>
-        /// <para>The category used to add the data source. Different types have different subtypes and corresponding parameter constraints. Examples:</para>
-        /// <list type="bullet">
-        /// <item><description>InstanceMode: instance mode.</description></item>
-        /// <item><description>UrlMode: connection string mode.</description></item>
-        /// </list>
+        /// <para>The connection configuration mode. If this parameter is not specified, the current mode of the data source is used. Example: Instance mode for Hologres over the Internet.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>UrlMode</para>
+        /// <para>InstanceMode</para>
         /// </summary>
         [NameInMap("ConnectionPropertiesMode")]
         [Validation(Required=false)]
@@ -58,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the data source.</para>
+        /// <para>The ID of the data source to be updated. Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources">ListDataSources</a> operation and obtain the data source ID for the corresponding environment from <c>PagingInfo.DataSources[].DataSource[].Id</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

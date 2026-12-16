@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetBatchChangeTableOwnerStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the batch transfer task returned by SubmitBatchChangeTableOwner.</para>
+        /// <para>The ID of the batch transfer task. This ID is returned after you call SubmitBatchChangeTableOwner to submit a batch transfer. You can use this ID to poll this operation and query the progress.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

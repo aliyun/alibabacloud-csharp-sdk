@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</para>
+        /// <para>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</para>
         /// </summary>
         [NameInMap("Condition")]
         [Validation(Required=false)]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateDataQualityAlertRuleRequestNotification Notification { get; set; }
         public class CreateDataQualityAlertRuleRequestNotification : TeaModel {
             /// <summary>
-            /// <para>The list of channels. You can specify both <c>Email</c> and <c>Sms</c> at the same time. For other types, you can specify only one channel.</para>
+            /// <para>The notification channels. You can combine email and SMS. Otherwise, specify only one channel.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Channels")]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<string> Channels { get; set; }
 
             /// <summary>
-            /// <para>The alert recipients.</para>
+            /// <para>The list of alert recipients. Specify exactly one recipient.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Receivers")]
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<CreateDataQualityAlertRuleRequestNotificationReceivers> Receivers { get; set; }
             public class CreateDataQualityAlertRuleRequestNotificationReceivers : TeaModel {
                 /// <summary>
-                /// <para>The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set <c>{&quot;atAll&quot;:true}</c> to mention all members.</para>
+                /// <para>The additional configuration for the alert recipient. When <c>ReceiverType</c> is <c>DingdingUrl</c>, you can set this parameter to <c>{&quot;atAll&quot;:true}</c> to mention all members.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;atAll&quot;:true}</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ReceiverType { get; set; }
 
                 /// <summary>
-                /// <para>The values of the alert recipients.</para>
+                /// <para>The value of the alert recipient.</para>
                 /// </summary>
                 [NameInMap("ReceiverValues")]
                 [Validation(Required=false)]
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The target of the data quality monitoring alert rule.</para>
+        /// <para>The monitoring target for the data quality alert rule.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Target")]
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateDataQualityAlertRuleRequestTarget Target { get; set; }
         public class CreateDataQualityAlertRuleRequestTarget : TeaModel {
             /// <summary>
-            /// <para>The list of monitored target IDs. Currently, only one ID is supported.</para>
+            /// <para>The ID of the data quality scan to be monitored. Specify exactly one ID. You can use the <c>PageInfo.DataQualityScans[].Id</c> value returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a>.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Ids")]

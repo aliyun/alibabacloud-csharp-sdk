@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListMcpServersShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results to return per page.</para>
+        /// <para>The maximum number of entries to return for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The next page token from a previous response. Use this token to retrieve the next page of results. Leave this parameter empty for the first request.</para>
+        /// <para>The pagination token. Do not specify this parameter for the first query. For subsequent queries, specify the NextToken returned in the previous response to retrieve the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The search keyword for a fuzzy search on MCP Server names.</para>
+        /// <para>The search keyword for fuzzy matching by MCP server name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mcp</para>
@@ -40,12 +40,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Q { get; set; }
 
         /// <summary>
-        /// <para>The visibility levels for filtering the results. You can specify multiple levels.</para>
+        /// <para>The visibility levels used to filter results. You can specify multiple values.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>[&quot;TENANT&quot;]</para>
         /// </summary>
         [NameInMap("Visibility")]
         [Validation(Required=false)]

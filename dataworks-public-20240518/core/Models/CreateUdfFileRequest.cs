@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateUdfFileRequest : TeaModel {
         /// <summary>
-        /// <para>The class name where the function is defined, corresponding to the class name field in the Create Function form.</para>
+        /// <para>The name of the class where the function is defined. This parameter corresponds to the Class Name field in the Create Function dialog box.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClassName { get; set; }
 
         /// <summary>
-        /// <para>The command format for invoking the function, corresponding to the command format field in the Create Function form.</para>
+        /// <para>The command format for calling the function. This corresponds to the Command Format field in the Create Function form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>StringConcat(String... substrs)</para>
@@ -31,12 +31,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string CmdDescription { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically create the directory if the specified path (FileFolderPath) does not exist. Valid values:</para>
+        /// <para>Specifies whether to create the folder specified by <c>FileFolderPath</c> if it does not exist. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Automatically creates the directory if it does not exist.</para>
-        /// </description></item>
-        /// <item><description><para>false: The call fails if the directory does not exist.</para>
-        /// </description></item>
+        /// <item><description><c>true</c>: Create the folder if it does not exist.</description></item>
+        /// <item><description><c>false</c>: The request fails if the folder does not exist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,17 +45,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? CreateFolderIfNotExists { get; set; }
 
         /// <summary>
-        /// <para>An example demonstrating how to call the function, corresponding to the example field in the Create Function form.</para>
+        /// <para>An example of calling the function. This corresponds to the Example field in the Create Function form.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>StringConcat(\&quot;a\&quot;, \&quot;b\&quot;, \&quot;c\&quot;)</para>
+        /// <para>StringConcat(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)</para>
         /// </summary>
         [NameInMap("Example")]
         [Validation(Required=false)]
         public string Example { get; set; }
 
         /// <summary>
-        /// <para>The path to the folder containing the function file.</para>
+        /// <para>The path of the folder where the function file resides.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -68,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileFolderPath { get; set; }
 
         /// <summary>
-        /// <para>The function name.</para>
+        /// <para>The name of the function.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -79,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The function category, corresponding to the function type field in the Create Function form. Valid values: MATH (mathematical functions), AGGREGATE (aggregate functions), STRING (string processing functions), DATE (date processing functions), ANALYTIC (window functions), and OTHER (other functions).</para>
+        /// <para>The category of the function. This parameter corresponds to the Function Type field in the Create Function dialog box. Valid values: MATH (mathematical operation functions), AGGREGATE (aggregate functions), STRING (string processing functions), DATE (date processing functions), ANALYTIC (window functions), and OTHER (other functions).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -90,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FunctionType { get; set; }
 
         /// <summary>
-        /// <para>The function parameter description, corresponding to the parameter description field in the Create Function form.</para>
+        /// <para>The description of the function&quot;s input parameters. This corresponds to the parameter description in the function creation form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>List of strings to be connected</para>
@@ -100,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ParameterDescription { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks workspace ID. To find this, click the wrench icon in the upper-right corner and navigate to the workspace management page.</para>
+        /// <para>The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page. Specify at least one of <c>ProjectId</c> and <c>ProjectIdentifier</c> to identify the workspace for this operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -110,7 +108,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the DataWorks workspace, which is the English identifier at the top of the Data Studio page where you switch workspaces.</para>
+        /// <para>The unique identifier of the DataWorks workspace. This is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dw_project</para>
@@ -120,7 +118,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProjectIdentifier { get; set; }
 
         /// <summary>
-        /// <para>A comma-separated list of resource names referenced by the function, corresponding to the resource list field in the Create Function form.</para>
+        /// <para>The list of resources referenced by the function. This parameter corresponds to the Resources field in the Create Function dialog box. Separate multiple resource names with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -131,7 +129,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Resources { get; set; }
 
         /// <summary>
-        /// <para>The return value description, corresponding to the return value field in the Create Function form.</para>
+        /// <para>The description of the return value of the function. This parameter corresponds to the Return Value field in the Create Function dialog box.</para>
         /// 
         /// <b>Example:</b>
         /// <para>New strings generated by concatenating all strings before and after the input order</para>
@@ -141,7 +139,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ReturnValue { get; set; }
 
         /// <summary>
-        /// <para>The function purpose description, corresponding to the description field in the Create Function form.</para>
+        /// <para>The description of the function purpose. This parameter corresponds to the Description field in the Create Function dialog box.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Concatenate several strings to generate a new string</para>

@@ -46,13 +46,13 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The status of the deployed item. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>UNPUBLISHED(0): not deployed</description></item>
-                /// <item><description>SUCCESS(1): deployed successfully</description></item>
-                /// <item><description>ERROR(2): deployment failed</description></item>
-                /// <item><description>CLONED(3): cloned successfully</description></item>
-                /// <item><description>DEPLOY_ERROR(4): deployment failed</description></item>
-                /// <item><description>CLONING(5): cloning in progress</description></item>
-                /// <item><description>REJECT(6): deployment rejected</description></item>
+                /// <item><description>UNPUBLISHED(0): Unpublished.</description></item>
+                /// <item><description>SUCCESS(1): Deployed successfully.</description></item>
+                /// <item><description>ERROR(2): Deployment failed.</description></item>
+                /// <item><description>CLONED(3): Cloned successfully.</description></item>
+                /// <item><description>DEPLOY_ERROR(4): Deployment failed.</description></item>
+                /// <item><description>CLONING(5): Cloning.</description></item>
+                /// <item><description>REJECT(6): Deployment rejected.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetDeploymentPackageResponseBodyDataDeployment Deployment { get; set; }
             public class GetDeploymentPackageResponseBodyDataDeployment : TeaModel {
                 /// <summary>
-                /// <para>The check status of the nodes involved in the deployment package. When the target environment is the development environment (toEnvironment=1), you can deploy the file to the production environment only when the Status of the deployment package is 1 and CheckingStatus is empty.</para>
+                /// <para>The check status of the nodes involved in the current deployment package. If the target environment of the deployment package is the development environment (ToEnvironment is 1), you can continue to deploy the files to the production environment only when the Status of the deployment package is 1 and the CheckingStatus is empty. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>7: The check failed.</description></item>
-                /// <item><description>8: The check is in progress.</description></item>
+                /// <item><description>7: Check failed.</description></item>
+                /// <item><description>8: Checking.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? CheckingStatus { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the deployment package was generated, in milliseconds.</para>
+                /// <para>The timestamp in milliseconds when the deployment package was generated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1593877765000</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string CreatorId { get; set; }
 
                 /// <summary>
-                /// <para>The error message recorded when the deployment package fails to run (status is 2).</para>
+                /// <para>The specific error message recorded when the execution of the deployment package fails (the Status parameter is set to 2).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Success</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the deployment package started to run, in milliseconds.</para>
+                /// <para>The timestamp in milliseconds when the execution of the deployment package started.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1593877765000</para>
@@ -126,11 +126,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ExecuteTime { get; set; }
 
                 /// <summary>
-                /// <para>The environment from which the deployment is initiated. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>0: local</description></item>
-                /// <item><description>1: development environment</description></item>
-                /// </list>
+                /// <para>The environment where the current deployment is executed. Valid values: 0 (Local) and 1 (Development).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -150,7 +146,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string HandlerId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the deployment package, which is displayed on the Task Publish &gt; Deployment Package List page.</para>
+                /// <para>The name of the deployment package, which is displayed on the Task Deployment &gt; Deployment Package List page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ods_user_info_d-2020-07-04_20030****</para>
@@ -160,12 +156,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The current status of the deployment package. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>0: ready</description></item>
-                /// <item><description>1: successful</description></item>
-                /// <item><description>2: failed</description></item>
-                /// </list>
+                /// <para>The current status of the deployment package. Valid values: 0 (Ready), 1 (Successful), and 2 (Failed).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -175,11 +166,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? Status { get; set; }
 
                 /// <summary>
-                /// <para>The target environment to which the file information is deployed. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>1: development environment</description></item>
-                /// <item><description>2: production environment</description></item>
-                /// </list>
+                /// <para>The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -223,7 +210,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use this ID to locate logs and troubleshoot issues.</para>
+        /// <para>The request ID. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0bc1ec92159376****</para>

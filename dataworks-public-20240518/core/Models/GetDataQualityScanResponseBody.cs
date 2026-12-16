@@ -10,27 +10,24 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetDataQualityScanResponseBody : TeaModel {
         /// <summary>
-        /// <para>Data quality monitoring details.</para>
+        /// <para>The details of the data quality scan.</para>
         /// </summary>
         [NameInMap("DataQualityScan")]
         [Validation(Required=false)]
         public GetDataQualityScanResponseBodyDataQualityScan DataQualityScan { get; set; }
         public class GetDataQualityScanResponseBodyDataQualityScan : TeaModel {
             /// <summary>
-            /// <para>The compute engine used at runtime. Optional. If not specified, the data source defined in the Spec is used.</para>
+            /// <para>The compute engine used when the data quality scan runs. This parameter can be left empty. If it is not specified, the data source connection specified in the spec is used.</para>
             /// </summary>
             [NameInMap("ComputeResource")]
             [Validation(Required=false)]
             public GetDataQualityScanResponseBodyDataQualityScanComputeResource ComputeResource { get; set; }
             public class GetDataQualityScanResponseBodyDataQualityScanComputeResource : TeaModel {
                 /// <summary>
-                /// <para>The workspace environment to which the compute engine belongs.</para>
-                /// <para>Valid values:</para>
+                /// <para>The workspace environment to which the compute engine belongs. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>Prod: production environment .</para>
-                /// </description></item>
-                /// <item><description><para>Dev: development environment.</para>
-                /// </description></item>
+                /// <item><description>Prod: production environment</description></item>
+                /// <item><description>Dev: development environment</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -41,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EnvType { get; set; }
 
                 /// <summary>
-                /// <para>The name of the compute engine, which is a unique identifier.</para>
+                /// <para>The name of the compute engine, which serves as a unique identifier.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>polardb_to_holo</para>
@@ -51,22 +48,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>More settings for data quality monitor at runtime.</para>
+                /// <para>The additional settings for the data quality scan at runtime.</para>
                 /// </summary>
                 [NameInMap("Runtime")]
                 [Validation(Required=false)]
                 public GetDataQualityScanResponseBodyDataQualityScanComputeResourceRuntime Runtime { get; set; }
                 public class GetDataQualityScanResponseBodyDataQualityScanComputeResourceRuntime : TeaModel {
                     /// <summary>
-                    /// <para>The type of the compute engine. Only EMR compute engines support these settings.</para>
-                    /// <para>Valid values:</para>
+                    /// <para>The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>Hive: Hive SQL</para>
-                    /// </description></item>
-                    /// <item><description><para>Spark: Spark SQL</para>
-                    /// </description></item>
-                    /// <item><description><para>Kyuubi</para>
-                    /// </description></item>
+                    /// <item><description>Hive: Hive SQL</description></item>
+                    /// <item><description>Spark: Spark SQL</description></item>
+                    /// <item><description>Kyuubi</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -77,20 +70,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Engine { get; set; }
 
                     /// <summary>
-                    /// <para>Additional Hive engine parameters. Currently, only the mapreduce.job.queuename parameter is supported.</para>
+                    /// <para>The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>mapreduce.job.queuename=dq_queue</para>
+                    /// <para>{&quot;mapreduce.job.queuename&quot;: &quot;dq_queue&quot;}</para>
                     /// </summary>
                     [NameInMap("HiveConf")]
                     [Validation(Required=false)]
                     public Dictionary<string, object> HiveConf { get; set; }
 
                     /// <summary>
-                    /// <para>Additional Spark engine parameters. Currently, only the spark.yarn.queue parameter is supported.</para>
+                    /// <para>The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>spark.yarn.queue=dq_queue</para>
+                    /// <para>{&quot;spark.yarn.queue&quot;: &quot;dq_queue&quot;}</para>
                     /// </summary>
                     [NameInMap("SparkConf")]
                     [Validation(Required=false)]
@@ -101,7 +94,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The creation time of the data quality monitor.</para>
+            /// <para>The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1731550150000</para>
@@ -111,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who creates the data quality monitor.</para>
+            /// <para>The ID of the user who created the data quality scan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2374924198591250</para>
@@ -121,7 +114,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CreateUser { get; set; }
 
             /// <summary>
-            /// <para>The data quality monitor description.</para>
+            /// <para>The description of the data quality scan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aily data quality scanning of ods tables.</para>
@@ -131,30 +124,29 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The Hook configurations after the data quality monitoring run ends.</para>
+            /// <para>The hook configuration after the data quality scan finishes running.</para>
             /// </summary>
             [NameInMap("Hooks")]
             [Validation(Required=false)]
             public List<GetDataQualityScanResponseBodyDataQualityScanHooks> Hooks { get; set; }
             public class GetDataQualityScanResponseBodyDataQualityScanHooks : TeaModel {
                 /// <summary>
-                /// <para>The Hook trigger condition. The hook will run if the condition is met. Currently, only one type of expression syntax is supported:</para>
+                /// <para>The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:</para>
                 /// <list type="bullet">
-                /// <item><description>You can specify multiple combinations of rule severity levels and validation statuses using an expression such as <c>results.any { r -&gt; r.status == \\&quot;Fail\\&quot; &amp;&amp; r.rule.severity == \\&quot;Normal\\&quot; || r.status == \\&quot;Error\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; || r.status == \\&quot;Warn\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; }</c>. This expression means the condition is met if any executed rule has a result of Fail with severity Normal, Error with severity High, or Warn with severity High. In the condition expression, the values of severity and status are predefined enums. The values of severity must match those defined in the Spec, and the values of status must match those in DataQualityResult.</description></item>
+                /// <item><description>Specify multiple groups of rule severity levels and rule check statuses. For example, <c>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</c> indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</para>
+                /// <para>results.any { r -&gt; r.status == &quot;Fail&quot; &amp;&amp; r.rule.severity == &quot;Normal&quot; || r.status == &quot;Error&quot; &amp;&amp; r.rule.severity == &quot;High&quot; || r.status == &quot;Warn&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</para>
                 /// </summary>
                 [NameInMap("Condition")]
                 [Validation(Required=false)]
                 public string Condition { get; set; }
 
                 /// <summary>
-                /// <para>The type of the Hook.</para>
-                /// <para>Valid values:</para>
+                /// <para>The type of the hook. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>BlockTaskInstance: BlockTaskInstance: Blocks the scheduling of the task instance.</description></item>
+                /// <item><description>BlockTaskInstance: blocks the scheduling of the node instance.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -167,7 +159,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The data quality monitoring ID.</para>
+            /// <para>The ID of the data quality scan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10001</para>
@@ -177,7 +169,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Last modified time of the data quality monitor.</para>
+            /// <para>The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1731550150000</para>
@@ -187,7 +179,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who last modifies the data quality monitor.</para>
+            /// <para>The ID of the user who last modified the data quality scan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23482597582479</para>
@@ -197,7 +189,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ModifyUser { get; set; }
 
             /// <summary>
-            /// <para>The data quality monitor name.</para>
+            /// <para>The name of the data quality scan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>data_quality_scan_001</para>
@@ -207,7 +199,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who owns the data quality monitor.</para>
+            /// <para>The ID of the owner of the data quality scan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>231263586109857423</para>
@@ -217,14 +209,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The definition of execution parameters for the data quality monitor.</para>
+            /// <para>The execution parameters defined for the data quality scan.</para>
             /// </summary>
             [NameInMap("Parameters")]
             [Validation(Required=false)]
             public List<GetDataQualityScanResponseBodyDataQualityScanParameters> Parameters { get; set; }
             public class GetDataQualityScanResponseBodyDataQualityScanParameters : TeaModel {
                 /// <summary>
-                /// <para>The parameter value.</para>
+                /// <para>The name of the parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>e2e_autolabel</para>
@@ -234,7 +226,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The parameter name.</para>
+                /// <para>The value of the parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -246,7 +238,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The workspace ID where the data quality monitor resides. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/2780068.html">ListProjects</a> operation.</para>
+            /// <para>The ID of the DataWorks workspace to which the data quality scan belongs. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/2780068.html">ListProjects</a> operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>101</para>
@@ -256,14 +248,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The resource group used during the running of the data quality monitor.</para>
+            /// <para>The resource group used when the data quality scan runs.</para>
             /// </summary>
             [NameInMap("RuntimeResource")]
             [Validation(Required=false)]
             public GetDataQualityScanResponseBodyDataQualityScanRuntimeResource RuntimeResource { get; set; }
             public class GetDataQualityScanResponseBodyDataQualityScanRuntimeResource : TeaModel {
                 /// <summary>
-                /// <para>Reserved compute units (CU) for the resource group.</para>
+                /// <para>The reserved compute units (CUs) of the resource group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -273,7 +265,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public float? Cu { get; set; }
 
                 /// <summary>
-                /// <para>The resource group ID.</para>
+                /// <para>The ID of the resource group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>122878</para>
@@ -283,7 +275,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The image ID used in the runtime configuration.</para>
+                /// <para>The ID of the image used for the runtime configuration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hp-tlp-e2e-repo-registry-vpc.cn-heyuan-acdr-1.cr.aliyuncs.com/hp-service/worker:9b28b6d-202506091008</para>
@@ -295,7 +287,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>Spec code for the content of the data quality monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality Spec configuration description</a>.</para>
+            /// <para>The spec code of the data quality scan. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -330,27 +322,24 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Spec { get; set; }
 
             /// <summary>
-            /// <para>The trigger configurations of the data quality monitoring task.</para>
+            /// <para>The trigger configuration of the data quality scan.</para>
             /// </summary>
             [NameInMap("Trigger")]
             [Validation(Required=false)]
             public GetDataQualityScanResponseBodyDataQualityScanTrigger Trigger { get; set; }
             public class GetDataQualityScanResponseBodyDataQualityScanTrigger : TeaModel {
                 /// <summary>
-                /// <para>If the trigger mode is set to BySchedule, the scheduling task ID must be specified.</para>
+                /// <para>The IDs of the scheduled nodes that trigger the data quality scan when the trigger method is set to BySchedule.</para>
                 /// </summary>
                 [NameInMap("TaskIds")]
                 [Validation(Required=false)]
                 public List<long?> TaskIds { get; set; }
 
                 /// <summary>
-                /// <para>The trigger mode of the monitoring task.</para>
-                /// <para>Valid values:</para>
+                /// <para>The trigger method of the data quality scan. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>ByManual: Manual trigger. This is the default setting.</para>
-                /// </description></item>
-                /// <item><description><para>BySchedule: Triggered by a scheduled task instance.</para>
-                /// </description></item>
+                /// <item><description>ByManual: manually triggered, which is the default value.</description></item>
+                /// <item><description>BySchedule: triggered by a scheduled node instance.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -365,7 +354,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>204EAF68-CCE3-5112-8DA0-E7A60F02XXXX</para>

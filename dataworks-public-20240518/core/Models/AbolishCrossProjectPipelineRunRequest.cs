@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class AbolishCrossProjectPipelineRunRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cross-workspace deployment pipeline.</para>
+        /// <para>The ID of the cross-workspace deployment pipeline run.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The reason for stopping the pipeline.</para>
+        /// <para>The reason for termination.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The target deployment plan has changed. Stop the pipeline that has not run yet.</para>
+        /// <para>The destination deployment plan changed. Terminate the run that has not started.</para>
         /// </summary>
         [NameInMap("Reason")]
         [Validation(Required=false)]

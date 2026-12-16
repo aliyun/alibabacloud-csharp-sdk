@@ -10,23 +10,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDataSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The specific connection configuration of the data source, including the endpoint, access identity, and environment context. The envType property of this object specifies the data source environment. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Dev: Development environment.</description></item>
-        /// <item><description>Prod: Production environment.</description></item>
-        /// </list>
-        /// <para>Different data source types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">ConnectionProperties</a>.</para>
+        /// <para>The connection configuration of the data source. Pass a JSON string. You must specify the lowercase field name <c>envType</c> and set it to <c>Dev</c> for the development environment or <c>Prod</c> for the production environment. Specify other fields based on the data source type and connection mode. For more information, see <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/data-source-connection-information-connectionproperties/">ConnectionProperties</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
-        ///     &quot;envType&quot;: &quot;Prod&quot;,
-        ///     &quot;regionId&quot;: &quot;cn-beijing&quot;,
-        ///     &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
-        ///     &quot;database&quot;: &quot;testdb&quot;,
-        ///     &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
-        ///     &quot;authType&quot;: &quot;Executor&quot;,
-        ///     &quot;authIdentity&quot;: &quot;1107550004253538&quot;
+        ///   &quot;envType&quot;: &quot;Dev&quot;,
+        ///   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+        ///   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+        ///   &quot;database&quot;: &quot;testdb&quot;,
+        ///   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
+        ///   &quot;authType&quot;: &quot;Executor&quot;
         /// }</para>
         /// </summary>
         [NameInMap("ConnectionProperties")]
@@ -34,15 +28,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ConnectionProperties { get; set; }
 
         /// <summary>
-        /// <para>The category in which the data source is added. Different data source types have different subtypes and parameter constraints. For example, a MySQL data source supports the following modes:</para>
-        /// <list type="bullet">
-        /// <item><description>InstanceMode: Instance mode.</description></item>
-        /// <item><description>UrlMode: Connection string mode.</description></item>
-        /// </list>
+        /// <para>The connection configuration mode. Valid values vary based on the <c>Type</c> parameter. For example, MySQL supports <c>InstanceMode</c> and <c>UrlMode</c>. The example shows the instance mode for Hologres over the Internet.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>UrlMode</para>
+        /// <para>InstanceMode</para>
         /// </summary>
         [NameInMap("ConnectionPropertiesMode")]
         [Validation(Required=false)]
@@ -59,7 +49,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the data source. The name can contain letters, digits, and underscores (_), and cannot start with a digit or an underscore. The name can be up to 255 characters in length.</para>
+        /// <para>The name of the data source. The name can contain letters, digits, and underscores (_), and must start with a letter. It can be up to 60 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
         /// <summary>
         /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</para>
-        /// <para>This parameter specifies the DataWorks workspace used for this API call.</para>
+        /// <para>This parameter identifies the DataWorks workspace for the API call.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -82,7 +72,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The type of the data source. More than 70 data source types are supported. References: <a href="https://help.aliyun.com/document_detail/2852465.html">Data source types</a>.</para>
+        /// <para>The type of the data source. More than 70 data source types are supported. For a list of data source types, see <a href="https://help.aliyun.com/document_detail/2852465.html">Data source types</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

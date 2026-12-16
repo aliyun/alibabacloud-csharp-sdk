@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateSecurityStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>A client token to ensure request idempotence.</para>
+        /// <para>The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AFAE64E-D1BE-432B-A9*****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The policy content, which is constrained by the <c>SecurityStrategySchema</c>.</para>
+        /// <para>The policy content. The content is constrained by SecurityStrategySchema.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Content")]
@@ -28,8 +28,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public UpdateSecurityStrategyRequestContent Content { get; set; }
         public class UpdateSecurityStrategyRequestContent : TeaModel {
             /// <summary>
-            /// <para>A list of controllers.</para>
-            /// <para>Note: The valid controllers depend on the selected schema. For more information, see the controller definition and the list of controllers for each schema.</para>
+            /// <para>The list of control items.</para>
+            /// <para>Note: Valid control items depend on the selected schema. Refer to the controller definition and the control item list for each schema.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Controllers")]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<UpdateSecurityStrategyRequestContentControllers> Controllers { get; set; }
             public class UpdateSecurityStrategyRequestContentControllers : TeaModel {
                 /// <summary>
-                /// <para>The default value for the Basic edition.</para>
+                /// <para>The default value for Basic Edition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public object BasicEditionDefaultValue { get; set; }
 
                 /// <summary>
-                /// <para>The value range for the Basic edition, specified as <c>[min, max]</c>.</para>
+                /// <para>The valid value interval [min, max] for Basic Edition.</para>
                 /// </summary>
                 [NameInMap("BasicEditionIntervalValue")]
                 [Validation(Required=false)]
                 public List<int?> BasicEditionIntervalValue { get; set; }
 
                 /// <summary>
-                /// <para>The controller identifier. For valid values, see the list of controllers for each schema.</para>
+                /// <para>The control item identifier. For valid values, see the control item list for each schema.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>viewCount</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Controller { get; set; }
 
                 /// <summary>
-                /// <para>The data type of the controller\&quot;s value. Valid values: <c>Boolean</c>, <c>Integer</c>, <c>Long</c>, and <c>String</c>.</para>
+                /// <para>The controller value type (Boolean, Integer, Long, or String).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Integer</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The display name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Query results - Maximum number of records per display</para>
+                /// <para>Query results - Maximum number of records displayed per query</para>
                 /// </summary>
                 [NameInMap("DisplayName")]
                 [Validation(Required=false)]
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DisplayNameEn { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the controller is enabled.</para>
+                /// <para>Specifies whether to enable the control item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? Enable { get; set; }
 
                 /// <summary>
-                /// <para>The default value for the Enterprise edition.</para>
+                /// <para>The default value for Enterprise Edition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -114,14 +114,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public object EnterpriseEditionDefaultValue { get; set; }
 
                 /// <summary>
-                /// <para>The value range for the Enterprise edition, specified as <c>[min, max]</c>.</para>
+                /// <para>The valid value interval [min, max] for Enterprise Edition.</para>
                 /// </summary>
                 [NameInMap("EnterpriseEditionIntervalValue")]
                 [Validation(Required=false)]
                 public List<int?> EnterpriseEditionIntervalValue { get; set; }
 
                 /// <summary>
-                /// <para>The default value for the Professional edition.</para>
+                /// <para>The default value for Professional Edition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -131,14 +131,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public object ProfessionalEditionDefaultValue { get; set; }
 
                 /// <summary>
-                /// <para>The value range for the Professional edition, specified as <c>[min, max]</c>.</para>
+                /// <para>The valid value interval [min, max] for Professional Edition.</para>
                 /// </summary>
                 [NameInMap("ProfessionalEditionIntervalValue")]
                 [Validation(Required=false)]
                 public List<int?> ProfessionalEditionIntervalValue { get; set; }
 
                 /// <summary>
-                /// <para>The default value for the Standard edition.</para>
+                /// <para>The default value for Standard Edition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -148,14 +148,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public object StandardEditionDefaultValue { get; set; }
 
                 /// <summary>
-                /// <para>The value range for the Standard edition, specified as <c>[min, max]</c>.</para>
+                /// <para>The valid value interval [min, max] for Standard Edition.</para>
                 /// </summary>
                 [NameInMap("StandardEditionIntervalValue")]
                 [Validation(Required=false)]
                 public List<int?> StandardEditionIntervalValue { get; set; }
 
                 /// <summary>
-                /// <para>The user-configured value. The type of this value is determined by the <c>ControllerValueType</c> parameter.</para>
+                /// <para>The user-configured value. The data type depends on ControllerValueType.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para><b>The policy description.</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>Controls the security behavior of query results in the Data Analysis module</para>
+        /// <para>Controls the security behavior of query results in the DataAnalysis module</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -193,14 +193,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para><b>The policy name.</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>Default data analysis policy</para>
+        /// <para>Default DataAnalysis policy</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para><b>A list of associated workspace IDs.</b></para>
+        /// <para><b>The list of associated workspace IDs.</b></para>
         /// </summary>
         [NameInMap("Workspaces")]
         [Validation(Required=false)]

@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).</para>
+        /// <para>The current commit status of the file. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: The latest code is not committed.</description></item>
+        /// <item><description>1: The latest code is committed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? CommitStatus { get; set; }
 
         /// <summary>
-        /// <para>The file name for exact match. The file name in the query result exactly matches this parameter value.</para>
+        /// <para>The file name for exact match. The file names in the query result must be identical to the value of this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ods_create.sql</para>
@@ -30,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ExactFileName { get; set; }
 
         /// <summary>
-        /// <para>The path of the folder where the file is stored.</para>
+        /// <para>The path of the folder where the file is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Business_process/my_first_business_process/MaxCompute/ods_layer</para>
@@ -40,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileFolderPath { get; set; }
 
         /// <summary>
-        /// <para>The list of file IDs. The file IDs in the query result can only be a subset of this list. A maximum of 50 file IDs can be specified at a time.</para>
+        /// <para>The list of file IDs. The file IDs in the query result must be a subset of this list. You can specify up to 50 file IDs at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>78237,816123</para>
@@ -51,7 +55,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
         /// <summary>
         /// <para>The code type of the file.</para>
-        /// <para>Common codes and their corresponding file types include 6 (Shell), 10 (ODPS SQL), 11 (ODPS MR), 23 (Data Integration), 24 (ODPS Script), 97 (PAI), 98 (combined node), 99 (virtual node), 221 (PyODPS 2), 225 (ODPS Spark), 227 (EMR Hive), 228 (EMR Spark), 229 (EMR Spark SQL), 230 (EMR MR), 239 (OSS object check), 257 (EMR Shell), 258 (EMR Spark Shell), 259 (EMR Presto), 260 (EMR Impala), 900 (real-time synchronization), 1002 (PAI internal node), 1089 (cross-tenant node), 1091 (Hologres development), 1093 (Hologres SQL), 1100 (assignment node), 1106 (foreach node), 1221 (PyODPS 3).</para>
+        /// <para>Common code types and their corresponding file types include 6 (Shell), 10 (ODPS SQL), 11 (ODPS MR), 23 (Data Integration), 24 (ODPS Script), 97 (PAI), 98 (Combination node), 99 (Virtual node), 221 (PyODPS 2), 225 (ODPS Spark), 227 (EMR Hive), 228 (EMR Spark), 229 (EMR Spark SQL), 230 (EMR MR), 239 (OSS object check), 257 (EMR Shell), 258 (EMR Spark Shell), 259 (EMR Presto), 260 (EMR Impala), 900 (Real-time synchronization), 1002 (PAI internal node), 1089 (Cross-tenant node), 1091 (Hologres development), 1093 (Hologres SQL), 1100 (Assignment node), 1106 (For-each node), and 1221 (PyODPS 3).</para>
         /// 
         /// <b>Example:</b>
         /// <para>10,23</para>
@@ -61,7 +65,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileTypes { get; set; }
 
         /// <summary>
-        /// <para>The keyword of the file name. Fuzzy match is supported. You can enter a keyword to query all files whose names contain the keyword.</para>
+        /// <para>The keyword in the file name. Fuzzy match is supported. You can enter a keyword to query all files that contain the keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ods</para>
@@ -81,7 +85,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string LastEditUser { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the query result includes the path of the folder where the file is stored.</para>
+        /// <para>Specifies whether the query result includes the path of the folder where the file is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -91,7 +95,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? NeedAbsoluteFolderPath { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the query result includes the file content. For files with large content, network transmission latency may be significant.</para>
+        /// <para>Specifies whether the query result includes the file content. A long network transmission delay may occur for files with a large amount of content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -121,7 +125,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The page number for pagination.</para>
+        /// <para>The page number of the requested data for pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -131,7 +135,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
+        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -141,8 +145,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID.</para>
-        /// <para>You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace for this API call.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID.</para>
+        /// <para>You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace on which the API operation is performed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -152,8 +156,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The name of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace name.</para>
-        /// <para>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.</para>
+        /// <para>The name of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace name.</para>
+        /// <para>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace on which the API operation is performed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dw_project</para>
@@ -166,11 +170,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para>The functional module to which the file belongs. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>NORMAL: Data Studio.</description></item>
-        /// <item><description>MANUAL: manual node.</description></item>
-        /// <item><description>MANUAL_BIZ: manual workflow.</description></item>
-        /// <item><description>SKIP: dry-run scheduling in Data Studio.</description></item>
-        /// <item><description>ADHOCQUERY: ad hoc query.</description></item>
-        /// <item><description>COMPONENT: component management.</description></item>
+        /// <item><description>MANUAL: Manual task.</description></item>
+        /// <item><description>MANUAL_BIZ: Manual workflow.</description></item>
+        /// <item><description>SKIP: Dry run in Data Studio.</description></item>
+        /// <item><description>ADHOCQUERY: Ad hoc query.</description></item>
+        /// <item><description>COMPONENT: Component management.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

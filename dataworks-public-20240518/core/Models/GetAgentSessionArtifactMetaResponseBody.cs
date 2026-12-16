@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetAgentSessionArtifactMetaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The JSON-RPC response object.</para>
+        /// <para>The JSON-RPC response result.</para>
         /// </summary>
         [NameInMap("JsonRpcResponse")]
         [Validation(Required=false)]
         public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse JsonRpcResponse { get; set; }
         public class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse : TeaModel {
             /// <summary>
-            /// <para>The ID from the original request.</para>
+            /// <para>The ID provided by the requester. This value is returned as-is.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300010555</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The JSON-RPC version. The value is <c>2.0</c>.</para>
+            /// <para>The JSON-RPC version. Fixed at 2.0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.0</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Jsonrpc { get; set; }
 
             /// <summary>
-            /// <para>Contains the metadata and content of the artifact.</para>
+            /// <para>The metadata of the model artifact.</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]
             public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult Result { get; set; }
             public class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult : TeaModel {
                 /// <summary>
-                /// <para>The content of the artifact.</para>
+                /// <para>The artifact content.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>This is md content</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ArtifactContent { get; set; }
 
                 /// <summary>
-                /// <para>The name of the artifact.</para>
+                /// <para>The artifact name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mock_report.md</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ArtifactName { get; set; }
 
                 /// <summary>
-                /// <para>The path of the artifact.</para>
+                /// <para>The artifact path.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mock/mock_report.md</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. You can use it to trace the request in logs.</para>
+        /// <para>The <c>trace_id</c> of the request. You can use it to correlate with logs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CE70C54F-A3BD-5C19-88EF-2A7D3451C449</para>

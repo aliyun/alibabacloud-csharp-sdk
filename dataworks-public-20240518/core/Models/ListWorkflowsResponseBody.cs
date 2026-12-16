@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListWorkflowsResponseBodyPagingInfoWorkflows> Workflows { get; set; }
             public class ListWorkflowsResponseBodyPagingInfoWorkflows : TeaModel {
                 /// <summary>
-                /// <para>The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.</para>
+                /// <para>The client unique code of the workflow. This code is used to implement asynchronous processing and idempotence. If you do not specify this code when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this code when updating or deleting a resource, it must match the client unique code used during creation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Workflow_0bc5213917368545132902xxxxxxxx</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The task tags.</para>
+                /// <para>The node tags.</para>
                 /// </summary>
                 [NameInMap("Tags")]
                 [Validation(Required=false)]
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
                     /// <summary>
                     /// <para>The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.</para>
-                    /// <para>The format is <c>yyyy-MM-dd HH:mm:ss</c>, such as <c>9999-01-01 00:00:00</c>. The example does not include a time zone identifier.</para>
+                    /// <para>The format is <c>yyyy-MM-dd HH:mm:ss</c>, such as <c>9999-01-01 00:00:00</c>. This example does not include a time zone identifier.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>9999-01-01 00:00:00</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string EndTime { get; set; }
 
                     /// <summary>
-                    /// <para>The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</para>
+                    /// <para>The running mode of the workflow when it is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>Pause: Paused.</description></item>
                     /// <item><description>Skip: Dry run.</description></item>
@@ -252,8 +252,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Recurrence { get; set; }
 
                     /// <summary>
-                    /// <para>The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.</para>
-                    /// <para>The format is <c>yyyy-MM-dd HH:mm:ss</c>, such as <c>1970-01-01 00:00:00</c>. The example does not include a time zone identifier.</para>
+                    /// <para>The time when the periodic trigger becomes active. This field applies only when <c>Type</c> is set to <c>Scheduler</c>.</para>
+                    /// <para>Use the format <c>yyyy-MM-dd HH:mm:ss</c>, such as <c>1970-01-01 00:00:00</c>. The example contains no time zone identifier.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1970-01-01 00:00:00</para>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID. You can use the ID to locate logs and troubleshoot issues.</para>
+        /// <para>The request ID. You can use this ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22C97E95-F023-56B5-8852-B1A77A17XXXX</para>

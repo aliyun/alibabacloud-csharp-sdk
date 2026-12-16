@@ -22,11 +22,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The synchronization type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>FullAndRealtimeIncremental: full and real-time incremental synchronization</description></item>
-        /// <item><description>RealtimeIncremental: real-time incremental synchronization</description></item>
-        /// <item><description>Full: full synchronization</description></item>
-        /// <item><description>OfflineIncremental: batch incremental synchronization</description></item>
-        /// <item><description>FullAndOfflineIncremental: full and batch incremental synchronization</description></item>
+        /// <item><description>FullAndRealtimeIncremental: full and real-time incremental synchronization.</description></item>
+        /// <item><description>RealtimeIncremental: real-time incremental synchronization.</description></item>
+        /// <item><description>Full: full synchronization.</description></item>
+        /// <item><description>OfflineIncremental: batch incremental synchronization.</description></item>
+        /// <item><description>FullAndOfflineIncremental: full and batch incremental synchronization.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,8 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string MigrationType { get; set; }
 
         /// <summary>
-        /// <para>The name of the export task.</para>
-        /// <para>The name must be unique within the current DataWorks workspace. Duplicate names are not allowed.</para>
+        /// <para>Filters tasks by synchronization task name. Partial name matching is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_export_01</para>
@@ -58,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 100.</para>
+        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -89,7 +88,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SourceDataSourceType { get; set; }
 
         /// <summary>
-        /// <para>The task configuration specification type. Valid values: FILESPEC, CLASSIC, and ALL. FILESPEC: new-version tasks based on structured filespec. CLASSIC: tasks in the traditional configuration mode.</para>
+        /// <para>The task configuration specification type. Default value: <c>FILESPEC</c>.</para>
+        /// <list type="bullet">
+        /// <item><description><c>FILESPEC</c>: queries only new-version tasks that use FileSpec configurations.</description></item>
+        /// <item><description><c>CLASSIC</c>: queries only tasks that use legacy configurations.</description></item>
+        /// <item><description><c>ALL</c>: queries both types of tasks.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>FILESPEC</para>

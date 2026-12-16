@@ -37,12 +37,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<string> DataAssetIds { get; set; }
 
         /// <summary>
-        /// <para>The asset type of the data asset.</para>
+        /// <para>The data asset type.</para>
         /// <list type="bullet">
-        /// <item><description><para>DataWorks table (ACS::DataWorks::Table)</para>
-        /// </description></item>
-        /// <item><description><para>DataWorks scheduled task (ACS::DataWorks::Task)</para>
-        /// </description></item>
+        /// <item><description>DataWorks table (<c>ACS::DataWorks::Table</c>)</description></item>
+        /// <item><description>DataWorks scheduled task (<c>ACS::DataWorks::Task</c>)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -55,8 +53,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The workspace environment to which the data asset belongs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Dev: development environment</description></item>
-        /// <item><description>Prod: production environment</description></item>
+        /// <item><description>Dev: Development environment.</description></item>
+        /// <item><description>Prod: Production environment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -109,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The list of tags associated with the data assets. This parameter is used to filter query results based on tags:</para>
         /// <list type="bullet">
-        /// <item><description>Multiple values are evaluated with an OR logical operator. For example, if you specify <c>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</c>, the system queries data assets that contain at least one of the specified tags.</description></item>
+        /// <item><description>Multiple values are evaluated with an OR logical operator. For example, if you specify <c>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</c>, the system queries data assets that contain any of the specified tags.</description></item>
         /// <item><description>If this parameter is not specified or is left empty, no tag-based filtering is performed.</description></item>
         /// </list>
         /// </summary>
@@ -119,7 +117,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public class ListDataAssetsRequestTags : TeaModel {
             /// <summary>
             /// <para>The custom tag key entered by the user.</para>
-            /// <para>The key can be up to 64 characters in length. It cannot start with <c>dw:</c> and can contain only letters, digits, and the following special characters: <c>-@#*&lt;&gt;|[]()+=&amp;%$!~</c>.</para>
+            /// <para>The key can be up to 64 characters long. It cannot start with <c>dw:</c> and can contain only Chinese characters, English letters, digits, and these special characters: <c>-@#*&lt;&gt;|[]()+=&amp;%$!~</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>key</para>

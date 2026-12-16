@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The list of task instances.</para>
+        /// <para>The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.</para>
         /// </summary>
         [NameInMap("TaskInstances")]
         [Validation(Required=false)]

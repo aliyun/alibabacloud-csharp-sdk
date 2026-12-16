@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateProjectRoleRequest : TeaModel {
         /// <summary>
-        /// <para>A reserved field.</para>
+        /// <para>Reserved field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-EFG****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the custom role.</para>
+        /// <para>The identifier of the custom role in the target workspace. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles">ListProjectRoles</a> operation and obtain the value from <c>PagingInfo.ProjectRoles[].Code</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of DataWorks module permissions.</para>
+        /// <para>The list of DataWorks module permissions to update. For each item, specify the module identifier <c>ModuleId</c> and the permission type <c>PermissionType</c>.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ModulePermissions")]
@@ -39,17 +39,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<UpdateProjectRoleRequestModulePermissions> ModulePermissions { get; set; }
         public class UpdateProjectRoleRequestModulePermissions : TeaModel {
             /// <summary>
-            /// <para>The DataWorks module ID. Valid values:</para>
+            /// <para>The DataWorks module IDs are as follows:</para>
             /// <list type="bullet">
             /// <item><description>2: HoloStudio</description></item>
             /// <item><description>3: StreamStudio</description></item>
-            /// <item><description>4: Deploy Management</description></item>
-            /// <item><description>6: Data Protection Umbrella</description></item>
+            /// <item><description>4: Deployment</description></item>
+            /// <item><description>6: Data Security Guard</description></item>
             /// <item><description>7: Data Map</description></item>
             /// <item><description>8: DataService Studio</description></item>
             /// <item><description>9: Data Integration</description></item>
             /// <item><description>10: Data Modeling (DataBlau DDM)</description></item>
-            /// <item><description>11: Data Studio</description></item>
+            /// <item><description>11: DataStudio</description></item>
             /// <item><description>12: Data Quality</description></item>
             /// <item><description>13: Data Governance Center</description></item>
             /// <item><description>14: Operation Center</description></item>
@@ -86,8 +86,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</para>
-        /// <para>This parameter specifies the DataWorks workspace for this API invocation.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace management page to obtain the ID.</para>
+        /// <para>This parameter specifies the DataWorks workspace used for this API call.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

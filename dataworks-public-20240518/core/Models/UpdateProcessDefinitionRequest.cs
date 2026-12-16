@@ -177,10 +177,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<UpdateProcessDefinitionRequestRuleConditions> RuleConditions { get; set; }
         public class UpdateProcessDefinitionRequestRuleConditions : TeaModel {
             /// <summary>
-            /// <para>The conditional expression, such as <c>((#type==\\&quot;typeValue\\&quot;))</c> or <c>((#odpsProject==\\&quot;PX_BEIJING_TEST\\&quot;))</c>.</para>
+            /// <para>The conditional expression, such as <c>((#type==\&quot;typeValue\&quot;))</c> or <c>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</c>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</para>
+            /// <para>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</para>
             /// </summary>
             [NameInMap("Expression")]
             [Validation(Required=false)]

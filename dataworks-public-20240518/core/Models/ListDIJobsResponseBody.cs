@@ -69,12 +69,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The synchronization status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Finished: finished successfully</description></item>
-                /// <item><description>Initialized: initialized</description></item>
-                /// <item><description>Stopped: stopped</description></item>
-                /// <item><description>Failed: failed</description></item>
-                /// <item><description>Running: running</description></item>
-                /// <item><description>Stopping: stopping</description></item>
+                /// <item><description>Finished: The task completed successfully.</description></item>
+                /// <item><description>Initialized: The task initialization is complete.</description></item>
+                /// <item><description>Stopped: The task is stopped.</description></item>
+                /// <item><description>Failed: The task failed.</description></item>
+                /// <item><description>Running: The task is running.</description></item>
+                /// <item><description>Stopping: The task is being stopped.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -87,11 +87,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The synchronization type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>FullAndRealtimeIncremental: full and real-time incremental synchronization</description></item>
-                /// <item><description>RealtimeIncremental: real-time incremental synchronization</description></item>
-                /// <item><description>Full: full synchronization</description></item>
-                /// <item><description>OfflineIncremental: batch incremental synchronization</description></item>
-                /// <item><description>FullAndOfflineIncremental: full and batch incremental synchronization</description></item>
+                /// <item><description>FullAndRealtimeIncremental: full and real-time incremental synchronization.</description></item>
+                /// <item><description>RealtimeIncremental: real-time incremental synchronization.</description></item>
+                /// <item><description>Full: full synchronization.</description></item>
+                /// <item><description>OfflineIncremental: batch incremental synchronization.</description></item>
+                /// <item><description>FullAndOfflineIncremental: full and batch incremental synchronization.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned on each page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateDataQualityTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The API request ID, which is generated as a UUID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0bc14115***159376359</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the rule template is updated successfully.</para>
+        /// <para>Indicates whether the rule template was updated successfully.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

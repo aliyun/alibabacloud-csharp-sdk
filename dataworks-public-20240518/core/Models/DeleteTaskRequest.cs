@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class DeleteTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the task to delete. You can obtain the ID from the <c>PagingInfo.Tasks[].Id</c> field returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The project environment.</para>
+        /// <para>The workspace environment of the task. A value of <c>Prod</c> indicates the production environment, and a value of <c>Dev</c> indicates the development environment. Default value: <c>Prod</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Prod</para>

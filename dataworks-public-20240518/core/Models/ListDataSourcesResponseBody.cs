@@ -17,38 +17,35 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListDataSourcesResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListDataSourcesResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The data source groups. Each element in the array indicates a data source group. Each data source group contains data sources in the development environment (if any) and the production environment.</para>
+            /// <para>The data sources. Each element is a data source group that contains the information about the data source in the development environment (if available) and the production environment.</para>
             /// </summary>
             [NameInMap("DataSources")]
             [Validation(Required=false)]
             public List<ListDataSourcesResponseBodyPagingInfoDataSources> DataSources { get; set; }
             public class ListDataSourcesResponseBodyPagingInfoDataSources : TeaModel {
                 /// <summary>
-                /// <para>The data sources. Each element is the information of a single data source with a unique data source ID.</para>
+                /// <para>The data sources in each environment under the data source group. When you call the API operation to query details, update, or delete a data source, use the <c>Id</c> of the entry in the corresponding environment.</para>
                 /// </summary>
                 [NameInMap("DataSource")]
                 [Validation(Required=false)]
                 public List<ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource> DataSource { get; set; }
                 public class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource : TeaModel {
                     /// <summary>
-                    /// <para>The connection configurations of the data source, including the connection address, access identity, and environment information. The envType parameter specifies the environment in which the data source is used. Valid values of the envType parameter:</para>
+                    /// <para>The detailed connection configuration of the data source, including the endpoint, access identity, and environment context. The environment type (envType) is a member property of this object. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>Dev: development environment</para>
-                    /// </description></item>
-                    /// <item><description><para>Prod: production environment</para>
-                    /// </description></item>
+                    /// <item><description>Dev: development environment.</description></item>
+                    /// <item><description>Prod: production environment.</description></item>
                     /// </list>
-                    /// <para>The parameters that you need to configure for the data source vary based on the mode in which the data source is added. For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Data source connection information (ConnectionProperties)</a>.</para>
+                    /// <para>Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">ConnectionProperties</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{
-                    ///     &quot;envType&quot;: &quot;Prod&quot;,
-                    ///     &quot;regionId&quot;: &quot;cn-beijing&quot;,
-                    ///     &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
-                    ///     &quot;database&quot;: &quot;testdb&quot;,
-                    ///     &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
-                    ///     &quot;authType&quot;: &quot;Executor&quot;,
-                    ///     &quot;authIdentity&quot;: &quot;1107550004253538&quot;
+                    ///   &quot;envType&quot;: &quot;Dev&quot;,
+                    ///   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+                    ///   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+                    ///   &quot;database&quot;: &quot;testdb&quot;,
+                    ///   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
+                    ///   &quot;authType&quot;: &quot;Executor&quot;
                     /// }</para>
                     /// </summary>
                     [NameInMap("ConnectionProperties")]
@@ -56,23 +53,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public object ConnectionProperties { get; set; }
 
                     /// <summary>
-                    /// <para>The mode in which the data source is added. The mode varies based on the data source type. Valid values:</para>
+                    /// <para>The category in which the data source is added. Different types have different subtypes, which correspond to different parameter constraints. Examples:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>InstanceMode: instance mode</para>
-                    /// </description></item>
-                    /// <item><description><para>UrlMode: connection string mode</para>
-                    /// </description></item>
+                    /// <item><description>InstanceMode: instance mode.</description></item>
+                    /// <item><description>UrlMode: connection string mode.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>UrlMode</para>
+                    /// <para>InstanceMode</para>
                     /// </summary>
                     [NameInMap("ConnectionPropertiesMode")]
                     [Validation(Required=false)]
                     public string ConnectionPropertiesMode { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the data source was added. This value is a UNIX timestamp.</para>
+                    /// <para>The time when the data source was created. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1648711113000</para>
@@ -82,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public long? CreateTime { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the user who adds the data source.</para>
+                    /// <para>The ID of the user who created the data source.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1624387842781448</para>
@@ -102,7 +97,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the data source.</para>
+                    /// <para>The ID of the data source, which is the unique identifier of the data source.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>16035</para>
@@ -112,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public long? Id { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the data source was last modified. This value is a UNIX timestamp.</para>
+                    /// <para>The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1648711113000</para>
@@ -122,7 +117,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public long? ModifyTime { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the user who modifies the data source.</para>
+                    /// <para>The ID of the user who last modified the data source.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1624387842781448</para>
@@ -132,10 +127,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string ModifyUser { get; set; }
 
                     /// <summary>
-                    /// <para>The unique business key of the data source. For example, the unique business key of a Hologres data source is in the <c>${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}</c> format.</para>
+                    /// <para>The unique business key of the data source. For example, the format for Hologres is <c>${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}</c>.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>1648711121000:cn-beijing:odps:yongxunQA_beijing_standard</para>
+                    /// <para>1107550004253538:cn-beijing:holo:hgprecn-cn-x0r3oun4k001:testdb</para>
                     /// </summary>
                     [NameInMap("QualifiedName")]
                     [Validation(Required=false)]
@@ -157,7 +152,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The type of the data source.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>mysql</para>
+                /// <para>hologres</para>
                 /// </summary>
                 [NameInMap("Type")]
                 [Validation(Required=false)]
@@ -186,7 +181,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that meet the conditions.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>131</para>
@@ -198,7 +193,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7BE1433F-6D55-5D86-9344-CA6F7DD19B13</para>

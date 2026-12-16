@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateKnowledgeBaseResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code returned when the request fails. This field is not returned when the request is successful.</para>
+        /// <para>The business error code returned when the request fails. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The knowledge base information returned upon successful creation.</para>
+        /// <para>The knowledge base information returned after the knowledge base is created.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CreateKnowledgeBaseResponseBodyData Data { get; set; }
         public class CreateKnowledgeBaseResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The access role of the current caller for the knowledge base. Upon successful creation, the value is OWNER, which indicates the owner.</para>
+            /// <para>The access role of the current caller for the knowledge base. If the knowledge base is created, the value is OWNER, which indicates the owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OWNER</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string AccessRole { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the knowledge base. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the knowledge base was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200000000</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The description of the knowledge base. This field may not be returned if it is not set.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sales metrics and business policies</para>
+            /// <para>Sales metrics and business policy knowledge</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The last modification time of the knowledge base. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the knowledge base was last modified. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200000000</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The DataWorks user ID of the knowledge base owner, which is determined by the server based on the caller identity.</para>
+            /// <para>The DataWorks user ID of the knowledge base owner. The server determines this value based on the caller identity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000000000000000</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The status of the knowledge base. Upon successful creation, the value is ACTIVE, which indicates that the knowledge base is available for normal use.</para>
+            /// <para>The status of the knowledge base. If the knowledge base is created, the value is ACTIVE, which indicates that the knowledge base is available for normal use.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The error message returned when the request fails. This field is not returned when the request is successful.</para>
+        /// <para>The error message returned when the request fails. This field is not returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

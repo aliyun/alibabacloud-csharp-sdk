@@ -11,9 +11,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
     public class CreateCalendarShrinkRequest : TeaModel {
         /// <summary>
         /// <para>Specifies whether the calendar applies to all workspaces. Default value: false.</para>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: all workspaces.</description></item>
-        /// <item><description>false: the workspaces specified by ProjectIds.</description></item>
+        /// <item><description>true: All workspaces.</description></item>
+        /// <item><description>false: The workspaces specified by ProjectIds.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,14 +29,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Weekday scheduling calendar</para>
+        /// <para>Workday scheduling calendar</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The end date of the calendar validity period. Format: <c>yyyy-mm-dd</c>. This parameter is required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.</para>
+        /// <para>The end date of the calendar validity period. Format: <c>yyyy-MM-dd</c>. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-09</para>
@@ -45,7 +46,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The expiration reminder. This parameter is required when Type is set to StrongConstraint.</para>
+        /// <para>The expiration reminder. Required when Type is set to StrongConstraint. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>OneMonthBefore: one month in advance.</description></item>
         /// <item><description>OneWeekBefore: one week in advance.</description></item>
@@ -60,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ExpirationReminder { get; set; }
 
         /// <summary>
-        /// <para>The default scheduling policy for dates that are not configured. This parameter is required when Type is set to WeakConstraint.</para>
+        /// <para>The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Normal: normal scheduling.</description></item>
         /// <item><description>Pause: pause scheduling.</description></item>
@@ -86,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The scheduling policy after the calendar expires. This parameter is required when Type is set to StrongConstraint.</para>
+        /// <para>The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Normal: normal scheduling.</description></item>
         /// <item><description>Pause: pause scheduling.</description></item>
@@ -112,10 +113,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The list of applicable workspace IDs.</para>
+        /// <para>The IDs of the applicable workspaces.</para>
         /// <list type="bullet">
-        /// <item><description>If AllProjects is set to false or left empty: This parameter is required and cannot be empty.</description></item>
-        /// <item><description>If AllProjects is set to true: Leave this parameter empty or pass an empty array.</description></item>
+        /// <item><description>Required and cannot be empty when AllProjects is false or not specified.</description></item>
+        /// <item><description>Leave this parameter empty or pass an empty array when AllProjects is true.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("ProjectIds")]
@@ -131,7 +132,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SchedulePolicyShrink { get; set; }
 
         /// <summary>
-        /// <para>The start date of the calendar validity period. Format: <c>yyyy-mm-dd</c>. This parameter is required when Type is set to StrongConstraint.</para>
+        /// <para>The start date of the calendar validity period. Format: <c>yyyy-MM-dd</c>. Required when Type is set to StrongConstraint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-08</para>
@@ -141,7 +142,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string StartDate { get; set; }
 
         /// <summary>
-        /// <para>The type of the calendar.</para>
+        /// <para>The calendar type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>StrongConstraint: strong constraint calendar.</description></item>
         /// <item><description>WeakConstraint: weak constraint calendar.</description></item>

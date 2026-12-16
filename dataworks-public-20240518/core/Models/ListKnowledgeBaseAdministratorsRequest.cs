@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The cursor returned from the previous page. Do not specify this parameter for the first request.</para>
+        /// <para>The pagination token returned from the previous page. Do not specify this parameter for the first request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ</para>

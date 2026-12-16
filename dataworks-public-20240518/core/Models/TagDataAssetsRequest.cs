@@ -28,10 +28,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<string> DataAssetIds { get; set; }
 
         /// <summary>
-        /// <para>The data asset type. Valid values:</para>
+        /// <para>The data asset type.</para>
         /// <list type="bullet">
-        /// <item><description>Data table (ACS::DataWorks::Table)</description></item>
-        /// <item><description>Scheduling task (ACS::DataWorks::Task)</description></item>
+        /// <item><description>DataWorks table (<c>ACS::DataWorks::Table</c>)</description></item>
+        /// <item><description>DataWorks scheduled task (<c>ACS::DataWorks::Task</c>)</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -45,8 +45,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The workspace environment to which the data asset belongs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Dev: development environment</description></item>
-        /// <item><description>Prod: production environment</description></item>
+        /// <item><description>Dev (development environment)</description></item>
+        /// <item><description>Prod (production environment)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

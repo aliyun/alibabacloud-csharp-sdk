@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataQualityTemplatesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paging query result of data quality rule templates.</para>
+        /// <para>The paginated results for data quality rule templates.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListDataQualityTemplatesResponseBodyPageInfo PageInfo { get; set; }
         public class ListDataQualityTemplatesResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The list of rule templates.</para>
+            /// <para>The rule templates.</para>
             /// </summary>
             [NameInMap("DataQualityTemplates")]
             [Validation(Required=false)]
             public List<ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates> DataQualityTemplates { get; set; }
             public class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates : TeaModel {
                 /// <summary>
-                /// <para>The time when the data quality rule template was created.</para>
+                /// <para>The time when the rule template was created. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1729816478147</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The user who created the data quality rule template.</para>
+                /// <para>The creator of the data quality rule template.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7892346529452</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The time when the data quality rule template was last updated.</para>
+                /// <para>The time when the rule template was last modified. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1729816478147</para>
@@ -94,16 +94,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ProjectId { get; set; }
 
                 /// <summary>
-                /// <para>The specific configuration of the data quality rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality Spec configuration</a>.</para>
+                /// <para>The specific configurations of the data quality rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{
-                ///     &quot;assertion&quot;: &quot;anomaly detection fro id_not_null_cnt&quot;,
-                ///     &quot;id_not_null_cnt&quot;: {
-                ///         &quot;query&quot;: &quot;SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \&quot;$[yyyymmdd-1]\&quot;;&quot;
-                ///     },
-                ///     &quot;identity&quot;: &quot;819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a&quot;
-                /// }</para>
+                /// <para>name: Order table row count check
+                /// catalog: Data quality/Completeness
+                /// assertion: &quot;row_count &gt; 0&quot;</para>
                 /// </summary>
                 [NameInMap("Spec")]
                 [Validation(Required=false)]
@@ -122,7 +118,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The maximum number of entries returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -132,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of data quality rule templates that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDIAlarmRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency parameter.</para>
+        /// <para>The idempotency token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ABFUOEUOTRTRJKE</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task ID associated with the alert rule.</para>
+        /// <para>The ID of the task with which the alert rule is associated.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIJobId { get; set; }
 
         /// <summary>
-        /// <para>The description of the alert rule.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alert description</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the alert rule. By default, the alert rule is disabled.</para>
+        /// <para>Specifies whether the alert rule is enabled. By default, the alert rule is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -53,11 +53,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The alert metric type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Heartbeat: task status alert.</description></item>
-        /// <item><description>FailoverCount: failover count alert.</description></item>
-        /// <item><description>Delay: task latency alert.</description></item>
-        /// <item><description>DdlReport: DDL notification.</description></item>
-        /// <item><description>ResourceUtilization: resource group utilization.</description></item>
+        /// <item><description>Heartbeat: task status alert</description></item>
+        /// <item><description>FailoverCount: failover count alert</description></item>
+        /// <item><description>Delay: task latency alert</description></item>
+        /// <item><description>DdlReport: DDL notification</description></item>
+        /// <item><description>ResourceUtilization: resource group utilization</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? InhibitionInterval { get; set; }
 
             /// <summary>
-            /// <para>The alert mute interval. Unit: minutes. Default value: 5.</para>
+            /// <para>The alert mute interval, in minutes. Default value: 5.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -120,10 +120,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The notification channel. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Mail: email.</description></item>
-                /// <item><description>Phone: phone call.</description></item>
-                /// <item><description>Sms: text message.</description></item>
-                /// <item><description>Ding: DingTalk.</description></item>
+                /// <item><description>Mail: email</description></item>
+                /// <item><description>Phone: phone call</description></item>
+                /// <item><description>Sms: text message</description></item>
+                /// <item><description>Ding: DingTalk</description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("Channels")]
@@ -147,14 +147,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The alert notification receivers.</para>
+            /// <para>The alert notification recipients.</para>
             /// </summary>
             [NameInMap("NotificationReceivers")]
             [Validation(Required=false)]
             public List<CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers> NotificationReceivers { get; set; }
             public class CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers : TeaModel {
                 /// <summary>
-                /// <para>The receiver type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.</para>
+                /// <para>The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DingToken</para>
@@ -164,10 +164,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ReceiverType { get; set; }
 
                 /// <summary>
-                /// <para>The receiver values.</para>
+                /// <para>The recipient value.</para>
                 /// <list type="bullet">
-                /// <item><description>If the receiver type is AliyunUid, the value is the Alibaba Cloud account ID.</description></item>
-                /// <item><description>If the receiver type is DingToken, the value is the DingTalk token.</description></item>
+                /// <item><description>If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.</description></item>
+                /// <item><description>If the recipient type is DingToken, the value is the specific DingTalk token.</description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("ReceiverValues")]
@@ -197,14 +197,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<string> DdlReportTags { get; set; }
 
             /// <summary>
-            /// <para>The list of DDL types that take effect. This parameter takes effect only when the metric type is DDL notification.</para>
+            /// <para>The list of DDL operations to take effect. This parameter takes effect only when DDL notifications are enabled.</para>
             /// </summary>
             [NameInMap("DdlTypes")]
             [Validation(Required=false)]
             public List<string> DdlTypes { get; set; }
 
             /// <summary>
-            /// <para>The time window for alert calculation. Unit: minutes.</para>
+            /// <para>The time interval for alert calculation, in minutes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -230,9 +230,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The alert threshold.</para>
             /// <list type="bullet">
-            /// <item><description>Task status alert: no threshold is required.</description></item>
-            /// <item><description>Failover count alert: the threshold is the number of failovers.</description></item>
-            /// <item><description>Task latency alert: the threshold is the latency duration. Unit: seconds.</description></item>
+            /// <item><description>Task status alert: No threshold is required.</description></item>
+            /// <item><description>Failover count alert: The threshold is the number of failovers.</description></item>
+            /// <item><description>Task latency alert: The threshold is the latency duration, in seconds.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListServerIdeImagesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records returned in this response.</para>
+        /// <para>The maximum number of entries returned in the current response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListServerIdeImagesResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListServerIdeImagesResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The list of images available for personal development environments.</para>
+            /// <para>The list of available images for personal development environments.</para>
             /// </summary>
             [NameInMap("Images")]
             [Validation(Required=false)]
             public List<ListServerIdeImagesResponseBodyPagingInfoImages> Images { get; set; }
             public class ListServerIdeImagesResponseBodyPagingInfoImages : TeaModel {
                 /// <summary>
-                /// <para>The image ID used by the instance.</para>
+                /// <para>The ID of the image used by the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>System_serveride_notebook_20240822</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ImageId { get; set; }
 
                 /// <summary>
-                /// <para>The image name.</para>
+                /// <para>The name of the image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>serveride_notebook</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ImageName { get; set; }
 
                 /// <summary>
-                /// <para>The image URL.</para>
+                /// <para>The URL of the image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ImageUrl { get; set; }
 
                 /// <summary>
-                /// <para>The image status.</para>
+                /// <para>The status of the image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AVAILABLE</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of records per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that match the filter conditions.</para>
+            /// <para>The total number of entries that meet the conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E7D55162-4489-1619-AAF5-3F97D5FCA948</para>

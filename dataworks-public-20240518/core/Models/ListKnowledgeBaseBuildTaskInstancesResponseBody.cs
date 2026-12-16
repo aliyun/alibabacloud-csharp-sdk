@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListKnowledgeBaseBuildTaskInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code, which is used to determine the error type when the request fails.</para>
+        /// <para>The business error code, used to determine the error type when the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -20,28 +20,28 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data returned when the request is successful.</para>
+        /// <para>The business data returned upon a successful request.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListKnowledgeBaseBuildTaskInstancesResponseBodyData Data { get; set; }
         public class ListKnowledgeBaseBuildTaskInstancesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The knowledge objects that you have permissions to read on the current page.</para>
+            /// <para>The knowledge objects that you are authorized to read on the current page.</para>
             /// </summary>
             [NameInMap("Instances")]
             [Validation(Required=false)]
             public List<ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstances> Instances { get; set; }
             public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstances : TeaModel {
                 /// <summary>
-                /// <para>The snapshot of the model, content language, and runtime resources for the execution. This snapshot does not change when the task is updated.</para>
+                /// <para>The snapshot of the model, content language, and runtime resources for this execution. This snapshot does not change when the task is updated.</para>
                 /// </summary>
                 [NameInMap("ConfigSnapshot")]
                 [Validation(Required=false)]
                 public ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesConfigSnapshot ConfigSnapshot { get; set; }
                 public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesConfigSnapshot : TeaModel {
                     /// <summary>
-                    /// <para>The content language used for the execution.</para>
+                    /// <para>The content language used for this execution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>zh-CN</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string ContentLocale { get; set; }
 
                     /// <summary>
-                    /// <para>The specific model ID actually used and frozen for the execution. AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.</para>
+                    /// <para>The specific model ID actually used and frozen for this execution. AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>model-001</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string LlmModel { get; set; }
 
                     /// <summary>
-                    /// <para>The DataWorks workspace ID used for the execution, frozen from the task definition when the instance was created.</para>
+                    /// <para>The DataWorks workspace ID used for this execution, frozen from the task definition when the instance was created.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>67890</para>
@@ -71,14 +71,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public long? ProjectId { get; set; }
 
                     /// <summary>
-                    /// <para>The resource group and Builder CUs actually used for the execution.</para>
+                    /// <para>The resource group and Builder CU actually used for this execution.</para>
                     /// </summary>
                     [NameInMap("RuntimeResource")]
                     [Validation(Required=false)]
                     public ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesConfigSnapshotRuntimeResource RuntimeResource { get; set; }
                     public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesConfigSnapshotRuntimeResource : TeaModel {
                         /// <summary>
-                        /// <para>The Builder compute specifications. Valid values: 4 to 16. If omitted during creation, the default value is 4. The read operation returns the effective value.</para>
+                        /// <para>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>4</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public int? Cu { get; set; }
 
                         /// <summary>
-                        /// <para>The DataWorks resource group ID used by the actual Builder nodes. The server verifies its availability in the workspace corresponding to the top-level ProjectId of the task.</para>
+                        /// <para>The DataWorks resource group ID used by the actual Builder nodes. The server validates its availability in the workspace corresponding to the top-level ProjectId of the task.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>rg-001</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The time when the instance was created.</para>
+                /// <para>The time when the instance was created. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200400000</para>
@@ -122,14 +122,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string CurrentStage { get; set; }
 
                 /// <summary>
-                /// <para>The error code and secure error message returned when the execution fails.</para>
+                /// <para>The error code and secure error message returned upon failure.</para>
                 /// </summary>
                 [NameInMap("Error")]
                 [Validation(Required=false)]
                 public ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesError Error { get; set; }
                 public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesError : TeaModel {
                     /// <summary>
-                    /// <para>The business error code, which is used to determine the error type when the request fails.</para>
+                    /// <para>The business error code, used to determine the error type when the request fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>InvalidParameter</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The time when the execution finished. This field is optional.</para>
+                /// <para>The time when the execution finished. The value is a UNIX timestamp in milliseconds. This field is optional.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200060000</para>
@@ -161,14 +161,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? FinishedTime { get; set; }
 
                 /// <summary>
-                /// <para>The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.</para>
+                /// <para>Applicable only to model imports: the confirmed ModelId and VersionNo. For the structure, refer to the Get instance documentation.</para>
                 /// </summary>
                 [NameInMap("GeneratedModels")]
                 [Validation(Required=false)]
                 public List<ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesGeneratedModels> GeneratedModels { get; set; }
                 public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesGeneratedModels : TeaModel {
                     /// <summary>
-                    /// <para>The model ID generated by the semantic layer. You can use it as a KnowledgeObjectId to read the corresponding semantic model.</para>
+                    /// <para>The model ID generated by the semantic layer, which can be used as a KnowledgeObjectId to read the corresponding semantic model.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>01MODELULID</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string ModelId { get; set; }
 
                     /// <summary>
-                    /// <para>The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.</para>
+                    /// <para>The currently read version of the SEMANTIC_MODEL. Pass this value when updating content. The version can be edited in place.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -190,14 +190,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The non-sensitive input snapshot after selection and parsing for the execution. This snapshot does not change when the task is updated.</para>
+                /// <para>The non-sensitive input snapshot after selection and parsing for this execution. This snapshot does not change when the task is updated.</para>
                 /// </summary>
                 [NameInMap("InputSnapshot")]
                 [Validation(Required=false)]
                 public ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshot InputSnapshot { get; set; }
                 public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshot : TeaModel {
                     /// <summary>
-                    /// <para>The number of external document sources selected for the execution. This field is not returned when not applicable.</para>
+                    /// <para>The number of external document sources selected for this execution. This field is not returned when not applicable.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -207,21 +207,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public long? DocumentSourceCount { get; set; }
 
                     /// <summary>
-                    /// <para>The relative file paths in the knowledge base processed for page upload builds in the execution. These paths are from the frozen upload list of the instance. OSS addresses or verification information are not returned, and the current task or file list is not re-read.</para>
+                    /// <para>The relative file paths within the knowledge base processed in this page upload build. These paths are from the frozen upload manifest of the instance. OSS addresses or validation information are not returned, and the current task or file list is not re-read.</para>
                     /// </summary>
                     [NameInMap("FilePaths")]
                     [Validation(Required=false)]
                     public List<string> FilePaths { get; set; }
 
                     /// <summary>
-                    /// <para>The actual Data Map entities resolved from the project, database, or schema scope for the execution. This field is not returned when not applicable.</para>
+                    /// <para>The actual Data Map entities resolved from the project, database, or schema scope for this execution. This field is not returned when not applicable.</para>
                     /// </summary>
                     [NameInMap("ResolvedEntities")]
                     [Validation(Required=false)]
                     public List<ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotResolvedEntities> ResolvedEntities { get; set; }
                     public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotResolvedEntities : TeaModel {
                         /// <summary>
-                        /// <para>The metadata entity ID returned by Data Map. The client must pass this ID as is without concatenating database, schema, or table identifiers.</para>
+                        /// <para>The metadata entity ID returned by Data Map. The client passes this ID as is, without concatenating database, schema, or table identifiers.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string EntityId { get; set; }
 
                         /// <summary>
-                        /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.</para>
+                        /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this against the Data Map identity. The presence of an enum value does not guarantee support across all engines.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>TABLE</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The total number of resolved entities. An accurate count is returned even if the array is omitted due to its size.</para>
+                    /// <para>The total number of resolved entities. This accurate count is returned even if the array is not returned due to its size.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42</para>
@@ -253,21 +253,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public long? ResolvedEntityCount { get; set; }
 
                     /// <summary>
-                    /// <para>The snapshot of the selection conditions in the task definition when the instance was created. This snapshot does not change when the task is updated. This field is omitted if no fixed object is selected for page upload builds.</para>
+                    /// <para>The snapshot of the selection conditions in the task definition when the instance was created. This snapshot does not change when the task is updated. This field is omitted if no specific objects are selected for page upload builds.</para>
                     /// </summary>
                     [NameInMap("SelectedInput")]
                     [Validation(Required=false)]
                     public ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotSelectedInput SelectedInput { get; set; }
                     public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotSelectedInput : TeaModel {
                         /// <summary>
-                        /// <para>The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped builds. The list is non-empty and deduplicated.</para>
+                        /// <para>The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values are non-empty and deduplicated.</para>
                         /// </summary>
                         [NameInMap("Entities")]
                         [Validation(Required=false)]
                         public List<ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotSelectedInputEntities> Entities { get; set; }
                         public class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotSelectedInputEntities : TeaModel {
                             /// <summary>
-                            /// <para>The metadata entity ID returned by Data Map. The client must pass this ID as is without concatenating database, schema, or table identifiers.</para>
+                            /// <para>The metadata entity ID returned by Data Map. The client passes this ID as is, without concatenating database, schema, or table identifiers.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string EntityId { get; set; }
 
                             /// <summary>
-                            /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.</para>
+                            /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this against the Data Map identity. The presence of an enum value does not guarantee support across all engines.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>TABLE</para>
@@ -289,28 +289,28 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. This field cannot be mixed with SourceIds used for external connector synchronization scopes.</para>
+                        /// <para>Required, non-empty, and deduplicated when building from document objects in this knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in this knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.</para>
                         /// </summary>
                         [NameInMap("KnowledgeObjectIds")]
                         [Validation(Required=false)]
                         public List<string> KnowledgeObjectIds { get; set; }
 
                         /// <summary>
-                        /// <para>The DataWorks workspace IDs selected for workspace-scoped builds. The list is non-empty and deduplicated.</para>
+                        /// <para>The DataWorks workspace IDs selected for workspace-scoped builds. The values are non-empty and deduplicated.</para>
                         /// </summary>
                         [NameInMap("ProjectIds")]
                         [Validation(Required=false)]
                         public List<long?> ProjectIds { get; set; }
 
                         /// <summary>
-                        /// <para>The IDs of the registered sources in the knowledge base. The list is deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.</para>
+                        /// <para>The IDs of the registered sources in this knowledge base. The values are deduplicated. Whether this field is required and the allowed source types are determined by the task input scenario. Refer to the following table.</para>
                         /// </summary>
                         [NameInMap("SourceIds")]
                         [Validation(Required=false)]
                         public List<string> SourceIds { get; set; }
 
                         /// <summary>
-                        /// <para>The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</para>
+                        /// <para>The YAML upload session ID in this knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>upload-yaml-001</para>
@@ -324,7 +324,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the knowledge base to which the instance belongs. Use it for scope validation and queries.</para>
+                /// <para>The ID of the knowledge base to which the instance belongs. This is used for scope validation and querying.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>The time when the execution started. This field is optional.</para>
+                /// <para>The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200001000</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The source task ID.</para>
+                /// <para>The ID of the source task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10001</para>
@@ -364,7 +364,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string TaskId { get; set; }
 
                 /// <summary>
-                /// <para>The task instance ID.</para>
+                /// <para>The ID of the execution.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20001</para>
@@ -386,7 +386,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The pagination token for the next page. This field is null if there is no next page.</para>
+            /// <para>The pagination cursor for the next page. This value is null if no next page exists.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>

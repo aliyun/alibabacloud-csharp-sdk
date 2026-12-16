@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The updated version number.</para>
+        /// <para>The updated version number. The version number increments by 1 after each successful update. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendarVersions">ListCalendarVersions</a> operation to query the version history.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

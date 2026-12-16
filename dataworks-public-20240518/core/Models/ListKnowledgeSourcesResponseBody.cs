@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business data returned when the request is successful.</para>
+        /// <para>The business data returned if the request is successful.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListKnowledgeSourcesResponseBodyData Data { get; set; }
         public class ListKnowledgeSourcesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The pagination token for the next page. If no next page exists, the value is null.</para>
+            /// <para>The pagination token for the next page. If there is no next page, the value is null.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListKnowledgeSourcesResponseBodyDataSources> Sources { get; set; }
             public class ListKnowledgeSourcesResponseBodyDataSources : TeaModel {
                 /// <summary>
-                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The creation time. The value is a timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200400000</para>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string CreateUser { get; set; }
 
                 /// <summary>
-                /// <para>The data source information. This field is available only when Type is set to DATA_SOURCE.</para>
+                /// <para>This field is present only when Type is set to DATA_SOURCE.</para>
                 /// </summary>
                 [NameInMap("DataSource")]
                 [Validation(Required=false)]
                 public ListKnowledgeSourcesResponseBodyDataSourcesDataSource DataSource { get; set; }
                 public class ListKnowledgeSourcesResponseBodyDataSourcesDataSource : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the DataWorks data source. The server uses this ID to resolve the workspace, environment, and data source type.</para>
+                    /// <para>The ID of the DataWorks data source. The server uses this ID to parse the associated workspace, environment, and data source type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12345</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The optional description of the purpose.</para>
+                /// <para>The description of the purpose. This field is optional.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sales metrics and policy documents</para>
@@ -93,14 +93,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The document information. This field is available only when Type is set to DOCUMENT.</para>
+                /// <para>This field is present only when Type is set to DOCUMENT.</para>
                 /// </summary>
                 [NameInMap("Document")]
                 [Validation(Required=false)]
                 public ListKnowledgeSourcesResponseBodyDataSourcesDocument Document { get; set; }
                 public class ListKnowledgeSourcesResponseBodyDataSourcesDocument : TeaModel {
                     /// <summary>
-                    /// <para>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after the source is created.</para>
+                    /// <para>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after creation.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WECOM</para>
@@ -110,21 +110,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string ConnectorType { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the credentials required by the connector are configured. This field is read-only, and the credential content or ciphertext is not returned.</para>
+                    /// <para>Indicates whether the credentials required by the connector are configured. This field is read-only and does not return the credential content or ciphertext.</para>
                     /// </summary>
                     [NameInMap("CredentialConfigured")]
                     [Validation(Required=false)]
                     public bool? CredentialConfigured { get; set; }
 
                     /// <summary>
-                    /// <para>The DingTalk configuration. This field is available only when the connector type is DingTalk.</para>
+                    /// <para>This field is present only when the connector is DingTalk.</para>
                     /// </summary>
                     [NameInMap("DingTalk")]
                     [Validation(Required=false)]
                     public ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk DingTalk { get; set; }
                     public class ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk : TeaModel {
                         /// <summary>
-                        /// <para>The Feishu or Lark application ID. This is not the AppSecret.</para>
+                        /// <para>The Feishu/Lark application ID. This is not the AppSecret.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>app-001</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string AppId { get; set; }
 
                         /// <summary>
-                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
+                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</para>
                         /// </summary>
                         [NameInMap("SourceUrls")]
                         [Validation(Required=false)]
@@ -143,14 +143,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The Feishu configuration. This field is available only when the connector type is Feishu.</para>
+                    /// <para>This field is present only when the connector is Feishu.</para>
                     /// </summary>
                     [NameInMap("Feishu")]
                     [Validation(Required=false)]
                     public ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu Feishu { get; set; }
                     public class ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu : TeaModel {
                         /// <summary>
-                        /// <para>The Feishu or Lark application ID. This is not the AppSecret.</para>
+                        /// <para>The Feishu/Lark application ID. This is not the AppSecret.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>app-001</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string AppId { get; set; }
 
                         /// <summary>
-                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
+                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</para>
                         /// </summary>
                         [NameInMap("SourceUrls")]
                         [Validation(Required=false)]
@@ -169,14 +169,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The Lark configuration. This field is available only when the connector type is Lark.</para>
+                    /// <para>This field is present only when the connector is Lark.</para>
                     /// </summary>
                     [NameInMap("Lark")]
                     [Validation(Required=false)]
                     public ListKnowledgeSourcesResponseBodyDataSourcesDocumentLark Lark { get; set; }
                     public class ListKnowledgeSourcesResponseBodyDataSourcesDocumentLark : TeaModel {
                         /// <summary>
-                        /// <para>The Feishu or Lark application ID. This is not the AppSecret.</para>
+                        /// <para>The Feishu/Lark application ID. This is not the AppSecret.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>app-001</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string AppId { get; set; }
 
                         /// <summary>
-                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
+                        /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</para>
                         /// </summary>
                         [NameInMap("SourceUrls")]
                         [Validation(Required=false)]
@@ -195,14 +195,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The WeCom configuration. This field is available only when the connector type is WeCom.</para>
+                    /// <para>This field is present only when the connector is WeCom.</para>
                     /// </summary>
                     [NameInMap("WeCom")]
                     [Validation(Required=false)]
                     public ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom WeCom { get; set; }
                     public class ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the WeCom bot.</para>
+                        /// <para>The WeCom bot ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>bot-001</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string BotId { get; set; }
 
                         /// <summary>
-                        /// <para>The selected shared spaces, including their identities and display names.</para>
+                        /// <para>The selected shared spaces, along with their identities and display names.</para>
                         /// </summary>
                         [NameInMap("Spaces")]
                         [Validation(Required=false)]
@@ -229,10 +229,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string SpaceId { get; set; }
 
                             /// <summary>
-                            /// <para>The display name verified by the server. This field is not used for identity verification.</para>
+                            /// <para>The display name verified by the server. This field is not used to determine identity.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>R&amp;D Knowledge</para>
+                            /// <para>R&amp;D knowledge</para>
                             /// </summary>
                             [NameInMap("SpaceName")]
                             [Validation(Required=false)]
@@ -243,21 +243,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The Yuque configuration. This field is available only when the connector type is Yuque.</para>
+                    /// <para>This field is present only when the connector is Yuque.</para>
                     /// </summary>
                     [NameInMap("Yuque")]
                     [Validation(Required=false)]
                     public ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuque Yuque { get; set; }
                     public class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuque : TeaModel {
                         /// <summary>
-                        /// <para>The Yuque team configurations. Each team independently selects the synchronization scope.</para>
+                        /// <para>The Yuque team configurations. Each team independently selects its synchronization scope.</para>
                         /// </summary>
                         [NameInMap("Teams")]
                         [Validation(Required=false)]
                         public List<ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams> Teams { get; set; }
                         public class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams : TeaModel {
                             /// <summary>
-                            /// <para>The URL of the team site.</para>
+                            /// <para>The team site address.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para><a href="https://www.yuque.com">https://www.yuque.com</a></para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public string Host { get; set; }
 
                             /// <summary>
-                            /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</para>
+                            /// <para>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</para>
                             /// </summary>
                             [NameInMap("SourceUrls")]
                             [Validation(Required=false)]
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             /// <para>The team name. This is read-only display information.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>Sample Team</para>
+                            /// <para>Sample team</para>
                             /// </summary>
                             [NameInMap("TeamName")]
                             [Validation(Required=false)]
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after it is created.</para>
+                /// <para>The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after creation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -320,7 +320,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>The last modification time. The value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The last modification time. The value is a timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200300000</para>
@@ -333,21 +333,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The name used to identify the source.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales Topic Project</para>
+                /// <para>Sales topic project</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The project information. This field is available only when Type is set to PROJECT.</para>
+                /// <para>This field is present only when Type is set to PROJECT.</para>
                 /// </summary>
                 [NameInMap("Project")]
                 [Validation(Required=false)]
                 public ListKnowledgeSourcesResponseBodyDataSourcesProject Project { get; set; }
                 public class ListKnowledgeSourcesResponseBodyDataSourcesProject : TeaModel {
                     /// <summary>
-                    /// <para>The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.</para>
+                    /// <para>Optional. Limits the read environment to Dev or Prod. If this field is not specified, it does not grant permissions to read both environments.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Prod</para>
@@ -403,7 +403,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the request fails.</para>
+        /// <para>The secure error message returned when the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid</para>
@@ -413,7 +413,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

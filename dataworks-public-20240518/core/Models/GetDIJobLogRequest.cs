@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated. Use the Id parameter instead.</para>
+        /// <para><b>[Deprecated]</b> Use the Id field instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIJobId { get; set; }
 
         /// <summary>
-        /// <para>The failover ID.</para>
+        /// <para>The ID of the failover.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? FailoverId { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the data integration synchronization task for which you want to query runtime logs. This parameter is required. You can obtain the ID from the PagingInfo.DIJobs[].Id field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The ID of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6153616438</para>
@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The node type. This parameter is applicable only to tasks that run on resource group 2.0. Valid values:</para>
+        /// <para>The node type. This parameter is applicable only to tasks in Resource Group 2.0. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>MASTER</b>: retrieves the JobManager logs.</description></item>
-        /// <item><description><b>WORKER</b>: retrieves the TaskManager logs.</description></item>
+        /// <item><description><b>MASTER</b>: Retrieves JobManager logs.</description></item>
+        /// <item><description><b>WORKER</b>: Retrieves TaskManager logs.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

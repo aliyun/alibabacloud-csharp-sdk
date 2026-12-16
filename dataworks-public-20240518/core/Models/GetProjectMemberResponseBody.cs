@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The list of workspace roles assigned to the workspace member.</para>
+            /// <para>The list of workspace roles granted to the workspace member.</para>
             /// </summary>
             [NameInMap("Roles")]
             [Validation(Required=false)]
             public List<GetProjectMemberResponseBodyProjectMemberRoles> Roles { get; set; }
             public class GetProjectMemberResponseBodyProjectMemberRoles : TeaModel {
                 /// <summary>
-                /// <para>The code of the workspace role. Built-in workspace roles in DataWorks:</para>
+                /// <para>The code of the workspace role. The following built-in workspace roles are provided in DataWorks:</para>
                 /// <list type="bullet">
                 /// <item><description>role_project_admin: workspace administrator</description></item>
                 /// <item><description>role_project_dev: developer</description></item>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The type of the workspace role. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>UserCustom: custom role</description></item>
+                /// <item><description>UserCustom: user-defined role</description></item>
                 /// <item><description>System: system role</description></item>
                 /// </list>
                 /// 
@@ -84,8 +84,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The status of the workspace member. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Normal: The member is normal.</description></item>
-            /// <item><description>Forbidden: The member is disabled.</description></item>
+            /// <item><description><para>Normal: The member is normal.</para>
+            /// </description></item>
+            /// <item><description><para>Forbidden: The member is disabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -96,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of the DataWorks account.</para>
+            /// <para>The DataWorks account ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123422344899</para>

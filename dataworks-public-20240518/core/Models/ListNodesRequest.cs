@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The ID of the container. This parameter is used as a filter condition to query nodes in a specified container. If you do not specify this parameter, leave it empty. This parameter is independent of the ResourceGroupId parameter.</para>
         /// <remarks>
-        /// <para>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <b>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</b>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</para>
+        /// <para>Notice: The data type of this parameter is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK</b>. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -31,6 +31,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// <para>The field by which to sort nodes. Valid values: CreateTime and ModifyTime. Nodes are sorted in descending order based on the specified field. If you do not specify this parameter, nodes are sorted by creation time by default.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ModifyTime</para>
+        /// </summary>
+        [NameInMap("OrderBy")]
+        [Validation(Required=false)]
+        public string OrderBy { get; set; }
 
         /// <summary>
         /// <para>The page number of the requested data.</para>
@@ -53,7 +63,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID.</para>
+        /// <para>The full path of the directory. Only direct child nodes in the directory are returned. To query the root directory, set this parameter to /. To query a subdirectory, set this parameter to the full path of the subdirectory. The Path and ContainerId parameters are mutually exclusive.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Business flow/Order analysis</para>
+        /// </summary>
+        [NameInMap("Path")]
+        [Validation(Required=false)]
+        public string Path { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,11 +86,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The scheduling type. This parameter is used as a filter condition. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para>Normal: The node runs as expected.</para>
+        /// <item><description><para>Normal: The node runs normally.</para>
         /// </description></item>
-        /// <item><description><para>Pause: The node is paused, and the execution of its downstream nodes is blocked.</para>
+        /// <item><description><para>Pause: The node is paused, and the execution of downstream nodes that depend on the current node is blocked.</para>
         /// </description></item>
-        /// <item><description><para>Skip: The node is set to dry run. The system directly returns a success response with an execution duration of 0 seconds. This does not block the execution of downstream nodes or consume resources.</para>
+        /// <item><description><para>Skip: The node is set to dry run. The system directly returns a success response with an execution duration of 0 seconds. The execution of downstream nodes is not blocked, and no resources are consumed.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -86,7 +106,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <list type="bullet">
         /// <item><description><para>Allowed: The node can be rerun regardless of whether it is successfully run or fails to run.</para>
         /// </description></item>
-        /// <item><description><para>FailureAllowed: The node can be rerun only after it fails to run.</para>
+        /// <item><description><para>FailureAllowed: The node cannot be rerun after it is successfully run, but can be rerun after it fails to run.</para>
         /// </description></item>
         /// <item><description><para>Denied: The node cannot be rerun regardless of whether it is successfully run or fails to run.</para>
         /// </description></item>

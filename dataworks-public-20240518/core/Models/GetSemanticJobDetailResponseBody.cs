@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetSemanticJobDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The job details returned by the executor. Used to determine the run status and view the actual runtime configuration.</para>
+        /// <para>The job details returned by the executor. You can use these details to determine the run status and view the effective runtime configuration.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -18,13 +18,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public class GetSemanticJobDetailResponseBodyData : TeaModel {
             /// <summary>
             /// <para>The advanced runtime settings returned by the executor.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{}</para>
             /// </summary>
             [NameInMap("AdvanceSettings")]
             [Validation(Required=false)]
             public Dictionary<string, object> AdvanceSettings { get; set; }
 
             /// <summary>
-            /// <para>The code parameter information returned by the executor. Used to troubleshoot the runtime configuration of this run.</para>
+            /// <para>The code parameter information returned by the executor. You can use this information to troubleshoot the runtime configuration of the current run.</para>
             /// 
             /// <b>Example:</b>
             /// <para>--limit 100</para>
@@ -34,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CodeParameters { get; set; }
 
             /// <summary>
-            /// <para>The index of the SQL fragment currently being processed by the executor.</para>
+            /// <para>The index of the SQL snippet currently processed by the executor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -54,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CustomerName { get; set; }
 
             /// <summary>
-            /// <para>The data source identifier used by the executor job.</para>
+            /// <para>The identifier of the data source used by the executor job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>maxcompute</para>
@@ -91,7 +94,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ExecutorJobId { get; set; }
 
             /// <summary>
-            /// <para>The node type code of the executor. Semantic jobs use Shell node code 6.</para>
+            /// <para>The code of the executor node type. Semantic jobs use the Shell node code 6.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -101,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? FileType { get; set; }
 
             /// <summary>
-            /// <para>The DataWorks workspace ID associated with the executor job.</para>
+            /// <para>The ID of the DataWorks workspace associated with the executor job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -111,7 +114,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group that actually executed the job.</para>
+            /// <para>The identifier of the resource group that actually executes the job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-demo</para>
@@ -128,7 +131,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<Dictionary<string, object>> ResourceUrls { get; set; }
 
             /// <summary>
-            /// <para>The list of status codes returned by the executor. Used to determine the current or final status of the job.</para>
+            /// <para>The list of status codes returned by the executor. You can use this list to determine the current or final status of the job.</para>
             /// </summary>
             [NameInMap("Statuses")]
             [Validation(Required=false)]
@@ -137,7 +140,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID. Used for locating logs and troubleshooting issues.</para>
+        /// <para>The request ID. You can use this ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>676271D6-53B4-57BE-89FA-72F7AE1418DF</para>
@@ -147,7 +150,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

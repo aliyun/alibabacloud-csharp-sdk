@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetKnowledgeSourceResponseBodyData Data { get; set; }
         public class GetKnowledgeSourceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The creation time. The value is a timestamp in milliseconds.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200000000</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetKnowledgeSourceResponseBodyDataDataSource DataSource { get; set; }
             public class GetKnowledgeSourceResponseBodyDataDataSource : TeaModel {
                 /// <summary>
-                /// <para>The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.</para>
+                /// <para>The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The optional description of the purpose.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sales metrics and policy documents</para>
+            /// <para>Sales Metrics and Policy Documents</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public GetKnowledgeSourceResponseBodyDataDocumentWeCom WeCom { get; set; }
                 public class GetKnowledgeSourceResponseBodyDataDocumentWeCom : TeaModel {
                     /// <summary>
-                    /// <para>The WeCom bot ID.</para>
+                    /// <para>The ID of the WeCom bot.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bot-001</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <para>The display name verified by the server. This field is not used for identity verification.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>R&amp;D knowledge</para>
+                        /// <para>R&amp;D Knowledge</para>
                         /// </summary>
                         [NameInMap("SpaceName")]
                         [Validation(Required=false)]
@@ -233,14 +233,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public GetKnowledgeSourceResponseBodyDataDocumentYuque Yuque { get; set; }
                 public class GetKnowledgeSourceResponseBodyDataDocumentYuque : TeaModel {
                     /// <summary>
-                    /// <para>The Yuque team configuration. Each team independently selects the synchronization scope.</para>
+                    /// <para>The Yuque team configurations. Each team independently selects the synchronization scope.</para>
                     /// </summary>
                     [NameInMap("Teams")]
                     [Validation(Required=false)]
                     public List<GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams> Teams { get; set; }
                     public class GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams : TeaModel {
                         /// <summary>
-                        /// <para>The team site address.</para>
+                        /// <para>The URL of the team site.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="https://www.yuque.com">https://www.yuque.com</a></para>
@@ -280,7 +280,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <para>The team name. This is read-only display information.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Sample team</para>
+                        /// <para>Sample Team</para>
                         /// </summary>
                         [NameInMap("TeamName")]
                         [Validation(Required=false)]
@@ -303,7 +303,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The last modification time. The value is a timestamp in milliseconds.</para>
+            /// <para>The last modification time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1790200300000</para>
@@ -316,7 +316,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The name used by users to identify the source.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sales topic project</para>
+            /// <para>Sales Topic Project</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetKnowledgeSourceResponseBodyDataProject Project { get; set; }
             public class GetKnowledgeSourceResponseBodyDataProject : TeaModel {
                 /// <summary>
-                /// <para>The optional environment type that restricts read access to Dev or Prod. If this field is not specified, it does not mean that cross-environment read access is granted.</para>
+                /// <para>The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Prod</para>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EnvType { get; set; }
 
                 /// <summary>
-                /// <para>The DataWorks workspace ID. This is a source location field.</para>
+                /// <para>The ID of the DataWorks workspace. This field is used to locate the source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345</para>
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string SourceId { get; set; }
 
             /// <summary>
-            /// <para>The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</para>
+            /// <para>The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROJECT</para>

@@ -54,8 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? BaselineId { get; set; }
 
                 /// <summary>
-                /// <para>The creation time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The creation time of the scheduling task. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -128,8 +127,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string InstanceMode { get; set; }
 
                 /// <summary>
-                /// <para>The modification time.</para>
-                /// <para>The value is a 13-digit number, such as <c>1710239005403</c>.</para>
+                /// <para>The last modification time of the scheduling task. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1710239005403</para>
@@ -139,7 +137,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? ModifyTime { get; set; }
 
                 /// <summary>
-                /// <para>The account ID of the user who modified the task.</para>
+                /// <para>The account ID of the user who last modified the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -189,7 +187,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ProjectEnv { get; set; }
 
                 /// <summary>
-                /// <para>The project ID.</para>
+                /// <para>The ID of the DataWorks workspace.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -209,7 +207,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? RerunInterval { get; set; }
 
                 /// <summary>
-                /// <para>The rerun configuration of the task.</para>
+                /// <para>The configuration that specifies whether the task can be rerun.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AllAllowed</para>
@@ -236,7 +234,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public ListTasksResponseBodyPagingInfoTasksRuntimeResource RuntimeResource { get; set; }
                 public class ListTasksResponseBodyPagingInfoTasksRuntimeResource : TeaModel {
                     /// <summary>
-                    /// <para>The number of compute units (CUs) consumed by the task run configuration.</para>
+                    /// <para>The compute unit (CU) consumption configured for task execution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.25</para>
@@ -246,7 +244,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Cu { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the image configured for the task runtime.</para>
+                    /// <para>The ID of the image configured for task execution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>i-xxxxxx</para>
@@ -256,7 +254,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Image { get; set; }
 
                     /// <summary>
-                    /// <para>The identifier of the scheduling resource group configured for the task runtime.</para>
+                    /// <para>The identifier of the scheduling resource group configured for task execution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>S_res_group_524258031846018_1684XXXXXXXXX</para>
@@ -288,7 +286,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? Timeout { get; set; }
 
                 /// <summary>
-                /// <para>The trigger type of the task.</para>
+                /// <para>The task trigger method.</para>
                 /// </summary>
                 [NameInMap("Trigger")]
                 [Validation(Required=false)]
@@ -305,7 +303,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Cron { get; set; }
 
                     /// <summary>
-                    /// <para>The expiration time for periodic triggers. This parameter takes effect only when type is set to Scheduler.</para>
+                    /// <para>The expiration time for periodic triggering. This parameter takes effect only when type is set to Scheduler.</para>
                     /// <para>The format is <c>yyyy-MM-dd HH:mm:ss</c>, such as <c>9999-01-01 00:00:00</c>. The example does not include a time zone identifier.</para>
                     /// 
                     /// <b>Example:</b>
@@ -316,7 +314,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string EndTime { get; set; }
 
                     /// <summary>
-                    /// <para>The running mode upon trigger. This parameter takes effect only when type is set to Scheduler.</para>
+                    /// <para>The running mode upon triggering. This parameter takes effect only when type is set to Scheduler.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Normal</para>
@@ -326,8 +324,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Recurrence { get; set; }
 
                     /// <summary>
-                    /// <para>The effective time for periodic triggers. This parameter takes effect only when type is set to Scheduler.</para>
-                    /// <para>The format is <c>yyyy-MM-dd HH:mm:ss</c>, such as <c>1970-01-01 00:00:00</c>. The example does not include a time zone identifier.</para>
+                    /// <para>The time when periodic triggering starts. This parameter applies only when <c>Type</c> is set to <c>Scheduler</c>.</para>
+                    /// <para>The format is <c>yyyy-MM-dd HH:mm:ss</c>, such as <c>1970-01-01 00:00:00</c>. This example does not include a time zone identifier.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1970-01-01 00:00:00</para>
@@ -371,7 +369,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of scheduling tasks that match the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -383,7 +381,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID. You can use this ID to locate logs and troubleshoot issues.</para>
+        /// <para>The request ID, which is used to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22C97E95-F023-56B5-8852-B1A77A17XXXX</para>

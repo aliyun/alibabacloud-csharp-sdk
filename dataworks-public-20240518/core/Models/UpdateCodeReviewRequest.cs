@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The final decision. Valid values: Accepted, Rejected.</para>
+        /// <para>The final decision. Valid values: Accepted and Rejected.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

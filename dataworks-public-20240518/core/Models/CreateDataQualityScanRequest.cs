@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.</para>
+        /// <para>The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.</para>
         /// </summary>
         [NameInMap("ComputeResource")]
         [Validation(Required=false)]
@@ -52,14 +52,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The additional settings for the data quality monitor at runtime.</para>
+            /// <para>The advanced settings for the data quality monitor at runtime.</para>
             /// </summary>
             [NameInMap("Runtime")]
             [Validation(Required=false)]
             public CreateDataQualityScanRequestComputeResourceRuntime Runtime { get; set; }
             public class CreateDataQualityScanRequestComputeResourceRuntime : TeaModel {
                 /// <summary>
-                /// <para>The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:</para>
+                /// <para>The type of the engine. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Hive: Hive SQL</description></item>
                 /// <item><description>Spark: Spark SQL</description></item>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Engine { get; set; }
 
                 /// <summary>
-                /// <para>The additional parameter settings when the Hive engine is used. Currently, only the queue can be set by using mapreduce.job.queuename.</para>
+                /// <para>The advanced parameter settings for the Hive engine. Currently, you can only use mapreduce.job.queuename to specify a queue.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;mapreduce.job.queuename&quot;: &quot;dq_queue&quot;}</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public Dictionary<string, object> HiveConf { get; set; }
 
                 /// <summary>
-                /// <para>The additional parameter settings when the Spark engine is used. Currently, only the queue can be set by using spark.yarn.queue.</para>
+                /// <para>The advanced parameter settings for the Spark engine. Currently, you can only use spark.yarn.queue to specify a queue.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;spark.yarn.queue&quot;: &quot;dq_queue&quot;}</para>
@@ -108,18 +108,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The configuration for hooks that run after the data quality monitor finishes.</para>
+        /// <para>The hook configurations after the data quality monitor finishes running.</para>
         /// </summary>
         [NameInMap("Hooks")]
         [Validation(Required=false)]
         public List<CreateDataQualityScanRequestHooks> Hooks { get; set; }
         public class CreateDataQualityScanRequestHooks : TeaModel {
             /// <summary>
-            /// <para>The condition that triggers the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:</para>
-            /// <para>Specify multiple groups of rule severity levels and rule check statuses. For example, <c>results.any { r -&gt; r.status == \\&quot;Fail\\&quot; &amp;&amp; r.rule.severity == \\&quot;Normal\\&quot; || r.status == \\&quot;Error\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; || r.status == \\&quot;Warn\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; }</c> indicates that among the executed rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.</para>
+            /// <para>The trigger condition for the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:</para>
+            /// <para>Specify multiple groups of rule severity levels and rule check statuses. For example, <c>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</c> indicates that the condition is met if any of the executed rules has a severity of Normal and a check result of Fail, a severity of High and a check result of Error, or a severity of High and a check result of Warn. The enumerations for severity in the conditional expression are the same as those in the spec, and the enumerations for status are the same as those in DataQualityResult.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</para>
+            /// <para>results.any { r -&gt; r.status == &quot;Fail&quot; &amp;&amp; r.rule.severity == &quot;Normal&quot; || r.status == &quot;Error&quot; &amp;&amp; r.rule.severity == &quot;High&quot; || r.status == &quot;Warn&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</para>
             /// </summary>
             [NameInMap("Condition")]
             [Validation(Required=false)]
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The type of the hook. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>BlockTaskInstance: blocks task instance scheduling.</description></item>
+            /// <item><description>BlockTaskInstance: Blocks the scheduling of task instances.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The execution parameter definitions of the data quality monitor.</para>
+        /// <para>The execution parameters for the data quality monitor.</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>101</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateDataQualityScanRequestRuntimeResource RuntimeResource { get; set; }
         public class CreateDataQualityScanRequestRuntimeResource : TeaModel {
             /// <summary>
-            /// <para>The compute unit (CU) consumption of the runtime configuration.</para>
+            /// <para>The number of compute units (CUs) consumed by the runtime configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.25</para>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The image ID of the runtime configuration.</para>
+            /// <para>The ID of the image used in the runtime configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-xxxxxx</para>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The Spec code that defines the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</para>
+        /// <para>The spec code for the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Spec { get; set; }
 
         /// <summary>
-        /// <para>The trigger settings of the data quality monitor.</para>
+        /// <para>The trigger settings for the data quality monitor.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]
@@ -288,10 +288,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<long?> TaskIds { get; set; }
 
             /// <summary>
-            /// <para>The trigger method of the data quality monitor. Valid values:</para>
+            /// <para>The trigger method for the data quality monitor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ByManual: manual trigger. This is the default value.</description></item>
-            /// <item><description>BySchedule: scheduled task instance trigger.</description></item>
+            /// <item><description>ByManual: Manual trigger. This is the default value.</description></item>
+            /// <item><description>BySchedule: Triggered by a scheduled task instance.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

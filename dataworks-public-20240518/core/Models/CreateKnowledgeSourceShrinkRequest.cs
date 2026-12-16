@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The data source configuration. This parameter is required when Type is set to DATA_SOURCE.</para>
+        /// <para>The data source configuration. Required when Type is set to DATA_SOURCE.</para>
         /// </summary>
         [NameInMap("DataSource")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The document configuration. This parameter is required when Type is set to DOCUMENT.</para>
+        /// <para>The document configuration. Required when Type is set to DOCUMENT.</para>
         /// </summary>
         [NameInMap("Document")]
         [Validation(Required=false)]
@@ -66,14 +66,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The project configuration. This parameter is required when Type is set to PROJECT.</para>
+        /// <para>The project configuration. Required when Type is set to PROJECT.</para>
         /// </summary>
         [NameInMap("Project")]
         [Validation(Required=false)]
         public string ProjectShrink { get; set; }
 
         /// <summary>
-        /// <para>The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</para>
+        /// <para>The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

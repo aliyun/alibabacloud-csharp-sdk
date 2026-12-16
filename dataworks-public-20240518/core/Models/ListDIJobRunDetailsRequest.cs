@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDIJobRunDetailsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the synchronization task.</para>
+        /// <para>The ID of the data integration task. To obtain the ID, call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation by using a workspace ID (<c>ProjectId</c>) and obtain the ID from the <c>PagingInfo.DIJobs[].Id</c> parameter in the response. If you want to find the workspace from a general resource group, call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups">ListResourceGroups</a> operation to obtain the resource group ID, and then call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroupAssociateProjects">ListResourceGroupAssociateProjects</a> operation by using the resource group ID to obtain the associated workspace ID from the <c>ProjectIdList</c> parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIJobId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The ID of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number of the requested data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The name of the source.</para>
+        /// <para>The name of the source data source used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ds_name</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SourceDataSourceName { get; set; }
 
         /// <summary>
-        /// <para>The name of the database in the source.</para>
+        /// <para>The name of the source database used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>db_name</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SourceDatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The name of the schema of the source.</para>
+        /// <para>The name of the source schema used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>schema_name</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SourceSchemaName { get; set; }
 
         /// <summary>
-        /// <para>The name of the table in the source.</para>
+        /// <para>The name of the source table used for filtering.</para>
         /// 
         /// <b>Example:</b>
         /// <para>table_name</para>

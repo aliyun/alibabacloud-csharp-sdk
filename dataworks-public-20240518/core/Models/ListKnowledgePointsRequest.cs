@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListKnowledgePointsRequest : TeaModel {
         /// <summary>
-        /// <para>The stable ID of the target knowledge base. You can obtain the ID by calling the ListKnowledgeBases operation.</para>
+        /// <para>The stable ID of the target knowledge base. You can obtain this ID by calling ListKnowledgeBases.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value returned in the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates that no more data is available. If the current page is empty but the cursor is not empty, continue querying.</para>
+        /// <para>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value from the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates the end of the list. If the current page is empty but the cursor is not empty, continue querying.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -41,13 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The type of the knowledge point. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>GRAPH: local graph entry.</description></item>
-        /// <item><description>WIKI: Wiki page.</description></item>
-        /// <item><description>KNOWLEDGE_CONTENT: knowledge content.
-        /// If you do not specify this parameter, knowledge points of all types are listed.</description></item>
-        /// </list>
+        /// <para>The type of the knowledge point. GRAPH indicates a local graph entry, WIKI indicates a Wiki page, and KNOWLEDGE_CONTENT indicates knowledge content. If this parameter is omitted, all types are listed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GRAPH</para>

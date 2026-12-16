@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Jsonrpc { get; set; }
 
         /// <summary>
-        /// <para>The session operation parameters. The parameters are serialized as a JSON object and submitted as a form field. The parameters must include SessionId.</para>
+        /// <para>The session operation parameters. Serialize the parameters as a JSON object and submit them as a form field. The parameters must include SessionId.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Params")]

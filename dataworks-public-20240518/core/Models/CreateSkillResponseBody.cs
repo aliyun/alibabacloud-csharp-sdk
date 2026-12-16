@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateSkillResponseBodySkill Skill { get; set; }
         public class CreateSkillResponseBodySkill : TeaModel {
             /// <summary>
-            /// <para>The body of the SKILL.md file.</para>
+            /// <para>The body of SKILL.md.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Body { get; set; }
 
             /// <summary>
-            /// <para>The ID of the creator.</para>
+            /// <para>The creator ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CreatorId { get; set; }
 
             /// <summary>
-            /// <para>The description of the skill.</para>
+            /// <para>The skill description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Data analytics skill</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The creation time (UNIX timestamp in milliseconds).</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The update time in milliseconds.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ModifierId { get; set; }
 
             /// <summary>
-            /// <para>The name of the skill.</para>
+            /// <para>The skill name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-skill</para>
@@ -101,6 +101,46 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
+
+            /// <summary>
+            /// <para>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <c>PublishImmediately</c> is <c>true</c> and publishing succeeds, this field contains the version saved by this request.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("PublishedVersion")]
+            [Validation(Required=false)]
+            public int? PublishedVersion { get; set; }
+
+            /// <summary>
+            /// <para>The stable resource identifier of the skill.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>skill_mj7a4p2x9k3q</para>
+            /// </summary>
+            [NameInMap("SkillId")]
+            [Validation(Required=false)]
+            public string SkillId { get; set; }
+
+            /// <summary>
+            /// <para>The integer definition version saved in this request. This value can be used as ExpectedVersion for concurrency control in subsequent updates.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("SkillVersion")]
+            [Validation(Required=false)]
+            public int? SkillVersion { get; set; }
+
+            /// <summary>
+            /// <para>The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check this status together with SkillVersion and PublishedVersion.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>PUBLISHED</para>
+            /// </summary>
+            [NameInMap("Status")]
+            [Validation(Required=false)]
+            public string Status { get; set; }
 
             /// <summary>
             /// <para>The visibility level.</para>
@@ -120,14 +160,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public CreateSkillResponseBodySkillVisibilityScope VisibilityScope { get; set; }
             public class CreateSkillResponseBodySkillVisibilityScope : TeaModel {
                 /// <summary>
-                /// <para>The IDs of the projects in which the skill is visible.</para>
+                /// <para>The list of visible project IDs.</para>
                 /// </summary>
                 [NameInMap("ProjectIds")]
                 [Validation(Required=false)]
                 public List<string> ProjectIds { get; set; }
 
                 /// <summary>
-                /// <para>The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.</para>
+                /// <para>The list of visible user IDs. This field applies when <c>Visibility</c> is set to <c>USER</c>.</para>
                 /// </summary>
                 [NameInMap("UserIds")]
                 [Validation(Required=false)]

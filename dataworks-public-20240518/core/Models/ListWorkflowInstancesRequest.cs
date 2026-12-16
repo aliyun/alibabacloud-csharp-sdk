@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListWorkflowInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The business date. Typically, this is 00:00:00 on the day before the scheduled time of the periodic instance, formatted as a millisecond timestamp, such as 1743350400000.</para>
+        /// <para>The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string EnvType { get; set; }
 
         /// <summary>
-        /// <para>The filter. The value is in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: <c>status</c> and <c>executionDate</c>.</para>
+        /// <para>The filter conditions, passed as a JSON string. Multiple conditions must be met simultaneously. Use <c>status</c> to filter by instance running status, and <c>executionDate</c> to filter by instance creation date. For <c>executionDate</c>, enter a 13-digit millisecond-level UNIX timestamp string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{<br>    &quot;status&quot;: &quot;Success&quot;,
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The project ID.</para>
+        /// <para>The ID of the DataWorks workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The list of sort fields. Fields such as the scheduled time and start time are supported. The format is &quot;Sort field + Sort order (Desc/Asc)&quot;, where Asc can be omitted. Valid values for sort fields:</para>
+        /// <para>The list of sort fields. Fields such as scheduled time and start time are supported. The format is &quot;SortField+SortOrder(Desc/Asc)&quot;. Asc can be omitted. Valid values for sort fields:</para>
         /// <list type="bullet">
         /// <item><description>TriggerTime (Desc/Asc)</description></item>
         /// <item><description>StartedTime (Desc/Asc)</description></item>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <list type="bullet">
         /// <item><description>Normal: Periodic scheduling.</description></item>
         /// <item><description>Manual: Manual task.</description></item>
-        /// <item><description>SmokeTest: Smoke test.</description></item>
+        /// <item><description>SmokeTest: Test.</description></item>
         /// <item><description>SupplementData: Data backfill.</description></item>
         /// <item><description>ManualWorkflow: Manual workflow.</description></item>
         /// <item><description>TriggerWorkflow: Triggered workflow.</description></item>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.</para>
+        /// <para>The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? UnifiedWorkflowInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workflow to which the instance belongs.</para>
+        /// <para>The ID of the associated workflow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>

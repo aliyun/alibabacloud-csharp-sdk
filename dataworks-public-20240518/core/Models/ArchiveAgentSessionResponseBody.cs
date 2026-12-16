@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ArchiveAgentSessionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The JSON-RPC response. Result is returned if the call is successful, and Error is returned if a protocol error occurs.</para>
+        /// <para>The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.</para>
         /// </summary>
         [NameInMap("JsonRpcResponse")]
         [Validation(Required=false)]
         public ArchiveAgentSessionResponseBodyJsonRpcResponse JsonRpcResponse { get; set; }
         public class ArchiveAgentSessionResponseBodyJsonRpcResponse : TeaModel {
             /// <summary>
-            /// <para>The JSON-RPC fault message. This field is not returned if the call is successful.</para>
+            /// <para>The error message of the JSON-RPC fault. This field is not returned upon success.</para>
             /// </summary>
             [NameInMap("Error")]
             [Validation(Required=false)]
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Jsonrpc { get; set; }
 
             /// <summary>
-            /// <para>The session archive status.</para>
+            /// <para>The archive status of the session.</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? Archived { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the session for which the archive status is set.</para>
+                /// <para>The ID of the session whose archive status is set.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>session_example</para>

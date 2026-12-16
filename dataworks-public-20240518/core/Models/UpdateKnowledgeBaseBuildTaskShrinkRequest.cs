@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The input configuration that completely replaces the original input.</para>
+        /// <para>The new input configuration that completely replaces the original input.</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public string InputShrink { get; set; }
 
         /// <summary>
-        /// <para>The associated knowledge base.</para>
+        /// <para>The ID of the knowledge base that the task belongs to.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,10 +58,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string LlmModel { get; set; }
 
         /// <summary>
-        /// <para>The new task name.</para>
+        /// <para>The new name of the task.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Sales Project Knowledge Building</para>
+        /// <para>Sales Project Knowledge Build</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The trigger configuration that completely replaces the original trigger.</para>
+        /// <para>The new trigger configuration that completely replaces the original trigger.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]

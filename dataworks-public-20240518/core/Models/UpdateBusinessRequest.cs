@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateBusinessRequest : TeaModel {
         /// <summary>
-        /// <para>The workflow ID.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the ID.</para>
+        /// <para>The ID of the business flow.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? BusinessId { get; set; }
 
         /// <summary>
-        /// <para>The name of the workflow.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the name.</para>
+        /// <para>The name of the business flow.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>firstBusiness</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string BusinessName { get; set; }
 
         /// <summary>
-        /// <para>The description of the workflow.</para>
+        /// <para>The description of the business flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>modified from first business</para>
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The owner of the workflow.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the owner.</para>
+        /// <para>The owner of the business flow.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the owner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34842****</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks workspace ID. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace page to obtain the workspace ID. You must configure either this parameter or the <c>ProjectIdentifier</c> parameter to determine the DataWorks workspace to which the operation is applied.</para>
+        /// <para>The ID of the DataWorks workspace. You can <a href="https://dataworks.console.aliyun.com/workspace/list">log on to the DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or the <c>ProjectIdentifier</c> parameter to determine the DataWorks workspace for this API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The name of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace page to obtain the name. You must configure either this parameter or the <c>ProjectId</c> parameter to determine the DataWorks workspace to which the operation is applied.</para>
+        /// <para>The name of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or the <c>ProjectId</c> parameter to determine the DataWorks workspace for this API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>project_dw</para>

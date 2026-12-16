@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateUdfFileRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the class where the function is defined, which corresponds to the class name in the create function form.</para>
+        /// <para>The name of the class where the function is defined. This parameter corresponds to the class name in the create function form.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClassName { get; set; }
 
         /// <summary>
-        /// <para>The command format used to call the function, which corresponds to the command format in the create function form.</para>
+        /// <para>The command format used to call the function. This parameter corresponds to the command format in the create function form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>StringConcat(String... substrs)</para>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string CmdDescription { get; set; }
 
         /// <summary>
-        /// <para>The call example of the function, which corresponds to the example in the create function form.</para>
+        /// <para>The call example of the function. This parameter corresponds to the example in the create function form.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>StringConcat(\&quot;a\&quot;, \&quot;b\&quot;, \&quot;c\&quot;)</para>
+        /// <para>StringConcat(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)</para>
         /// </summary>
         [NameInMap("Example")]
         [Validation(Required=false)]
@@ -73,17 +73,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FunctionType { get; set; }
 
         /// <summary>
-        /// <para>The description of the input parameters for the function, which corresponds to the parameter description in the create function form.</para>
+        /// <para>The description of the function&quot;s input parameters. This corresponds to the parameter description in the function creation form.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>List of strings to be connected</para>
+        /// <para>ALL_ALLOWD</para>
         /// </summary>
         [NameInMap("ParameterDescription")]
         [Validation(Required=false)]
         public string ParameterDescription { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can view the ID on the Workspace Management page by clicking the Settings icon in the upper-right corner.</para>
+        /// <para>The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -93,8 +93,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the Data Studio page.</para>
-        /// <para>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.</para>
+        /// <para>The unique identifier of the DataWorks workspace. This is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dw_project</para>
@@ -104,7 +103,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProjectIdentifier { get; set; }
 
         /// <summary>
-        /// <para>The list of resource names referenced by the function. Separate multiple resource names with commas (,). This corresponds to the resources in the create function form.</para>
+        /// <para>The list of resource names referenced by the function. Separate multiple resource names with commas (,). This parameter corresponds to the resources in the create function form.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -115,7 +114,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Resources { get; set; }
 
         /// <summary>
-        /// <para>The description of the return value of the function, which corresponds to the return value in the create function form.</para>
+        /// <para>The description of the return value of the function. This parameter corresponds to the return value in the create function form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>New strings generated by concatenating all strings before and after the input order</para>
@@ -125,7 +124,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ReturnValue { get; set; }
 
         /// <summary>
-        /// <para>The description of the function purpose, which corresponds to the description in the create function form.</para>
+        /// <para>The description of the function purpose. This parameter corresponds to the description in the create function form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Concatenate several strings to generate a new string</para>

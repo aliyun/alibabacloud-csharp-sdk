@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.</para>
+        /// <para>The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.</para>
         /// </summary>
         [NameInMap("ComputeResource")]
         [Validation(Required=false)]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The configuration for hooks that run after the data quality monitor finishes.</para>
+        /// <para>The hook configurations after the data quality monitor finishes running.</para>
         /// </summary>
         [NameInMap("Hooks")]
         [Validation(Required=false)]
@@ -65,14 +65,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The execution parameter definitions of the data quality monitor.</para>
+        /// <para>The execution parameters for the data quality monitor.</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]
         public string ParametersShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>101</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RuntimeResourceShrink { get; set; }
 
         /// <summary>
-        /// <para>The Spec code that defines the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</para>
+        /// <para>The spec code for the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Spec { get; set; }
 
         /// <summary>
-        /// <para>The trigger settings of the data quality monitor.</para>
+        /// <para>The trigger settings for the data quality monitor.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]

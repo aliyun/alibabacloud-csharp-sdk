@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ManagersShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of tag values.</para>
+        /// <para>The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.</para>
         /// </summary>
         [NameInMap("Values")]
         [Validation(Required=false)]

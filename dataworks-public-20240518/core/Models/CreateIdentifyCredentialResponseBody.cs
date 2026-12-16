@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateIdentifyCredentialResponseBody : TeaModel {
         /// <summary>
-        /// <para>success true or false</para>
+        /// <para>The additional response fields. A successful response may only include <c>RequestId</c>. The result of the call is determined by the HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{   &quot;HttpStatusCode&quot;: 200,   &quot;Success&quot;: true }</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID, which is used to troubleshoot API call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-EFG****</para>

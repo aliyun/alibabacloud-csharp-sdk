@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListDIJobRunDetailsResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListDIJobRunDetailsResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The running information about the synchronization task.</para>
+            /// <para>The list of synchronization progress records returned by table, including the running information of schema synchronization, full batch synchronization, and real-time synchronization.</para>
             /// </summary>
             [NameInMap("JobRunInfos")]
             [Validation(Required=false)]
             public List<ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos> JobRunInfos { get; set; }
             public class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos : TeaModel {
                 /// <summary>
-                /// <para>The name of the database in the destination.</para>
+                /// <para>The name of the destination database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dst_db</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DestinationDatabaseName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the destination.</para>
+                /// <para>The name of the destination data source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dst_name</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DestinationDatasourceName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the schema of the destination.</para>
+                /// <para>The name of the destination schema.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dst_schema</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DestinationSchemaName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the table in the destination.</para>
+                /// <para>The name of the destination table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dst_name</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DestinationTableName { get; set; }
 
                 /// <summary>
-                /// <para>The error message that is returned if an error occurs during full batch synchronization. If no error occurs, no value is returned for this parameter.</para>
+                /// <para>The error message of full batch migration. This parameter is empty if no error occurs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sync table t1 fail.</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FullMigrationErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The status of full batch synchronization.</para>
+                /// <para>The status of full batch migration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string FullMigrationStatus { get; set; }
 
                 /// <summary>
-                /// <para>The total number of errors that occur during full synchronization.</para>
+                /// <para>The number of error records in the full batch synchronization of the table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? OfflineErrorRecords { get; set; }
 
                 /// <summary>
-                /// <para>The total number of bytes that are synchronized during full synchronization.</para>
+                /// <para>The total amount of data in the full batch synchronization of the table. Unit: bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? OfflineTotalBytes { get; set; }
 
                 /// <summary>
-                /// <para>The total number of data records that are synchronized during full synchronization.</para>
+                /// <para>The total number of records in the full batch synchronization of the table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? OfflineTotalRecords { get; set; }
 
                 /// <summary>
-                /// <para>The error message that is returned if an error occurs during real-time synchronization. If no error occurs, no value is returned for this parameter.</para>
+                /// <para>The error message of real-time synchronization. This parameter is empty if no error occurs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sync table t1 fail.</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RealtimeMigrationStatus { get; set; }
 
                 /// <summary>
-                /// <para>The name of the database in the source.</para>
+                /// <para>The name of the source database.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>db_name</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SourceDatabaseName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the source.</para>
+                /// <para>The name of the source data source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ds_name</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SourceDatasourceName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the schema of the source.</para>
+                /// <para>The name of the source schema.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>schema_name</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SourceSchemaName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the table in the source.</para>
+                /// <para>The name of the source table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>table_name</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SourceTableName { get; set; }
 
                 /// <summary>
-                /// <para>The error message that is returned if an error occurs during schema synchronization. If no error occurs, no value is returned for this parameter.</para>
+                /// <para>The error message of schema synchronization. This parameter is empty if no error occurs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>create table t1 fail.</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string StructureMigrationErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The synchronization status of the schema.</para>
+                /// <para>The status of schema synchronization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the returned page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that meet the conditions.</para>
+            /// <para>The total number of table synchronization progress records that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>131</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID. You can use the ID to query logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>691CA452-D37A-4ED0-9441</para>

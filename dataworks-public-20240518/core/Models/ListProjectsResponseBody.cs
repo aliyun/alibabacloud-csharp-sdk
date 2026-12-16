@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListProjectsResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListProjectsResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the requested data.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>10</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("PageNumber")]
             [Validation(Required=false)]
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>1</para>
+            /// <para>10</para>
             /// </summary>
             [NameInMap("PageSize")]
             [Validation(Required=false)]
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The workspaces.</para>
+            /// <para>The list of workspaces.</para>
             /// </summary>
             [NameInMap("Projects")]
             [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The description of the workspace.</para>
+                /// <para>The workspace description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Financial analysis group project data development</para>
@@ -95,10 +95,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>Indicates whether the development environment is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>true: The development environment is enabled. In this case, the development environment is isolated from the production environment in the workspace.</para>
-                /// </description></item>
-                /// <item><description><para>false: The development environment is disabled. In this case, only the production environment is used in the workspace.</para>
-                /// </description></item>
+                /// <item><description>true: The development environment is enabled. The workspace supports the isolation of the development and production environments.</description></item>
+                /// <item><description>false: The development environment is disabled. Only the production environment is used.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -109,7 +107,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? DevEnvironmentEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the developer role is disabled. Valid values: false (enabled) and true (disabled).</para>
+                /// <para>Indicates whether the development role is disabled. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>false: The development role is enabled.</description></item>
+                /// <item><description>true: The development role is disabled.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -139,7 +141,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the workspace.</para>
+                /// <para>The workspace name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sora_finance</para>
@@ -149,7 +151,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the Alibaba Cloud account to which the workspace belongs.</para>
+                /// <para>The user ID of the workspace owner, which is the Alibaba Cloud account ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123532153125</para>
@@ -159,12 +161,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether scheduling of PAI tasks is enabled. Valid values:</para>
+                /// <para>Indicates whether PAI node scheduling is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.</para>
-                /// </description></item>
-                /// <item><description><para>false: Scheduling of PAI tasks is disabled.</para>
-                /// </description></item>
+                /// <item><description>true: PAI node scheduling is enabled. You can create machine learning (PAI) nodes in the DataWorks workspace and run them on a recurring schedule based on the node configurations.</description></item>
+                /// <item><description>false: PAI node scheduling is disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -175,7 +175,18 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? PaiTaskEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The status of the workspace. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed).</para>
+                /// <para>The workspace status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>Available: The workspace runs normally.</description></item>
+                /// <item><description>Initializing: The workspace is being initialized.</description></item>
+                /// <item><description>InitFailed: The workspace fails to be initialized.</description></item>
+                /// <item><description>Forbidden: The workspace is manually disabled.</description></item>
+                /// <item><description>Deleting: The workspace is being deleted.</description></item>
+                /// <item><description>DeleteFailed: The workspace fails to be deleted.</description></item>
+                /// <item><description>Frozen: The workspace is frozen due to an overdue payment.</description></item>
+                /// <item><description>Updating: The workspace is being updated.</description></item>
+                /// <item><description>UpdateFailed: The workspace fails to be updated.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Available</para>
@@ -187,7 +198,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries that meet the conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -199,7 +210,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6D24AD9A-652F-59E2-AC1F-05029300F8A4</para>

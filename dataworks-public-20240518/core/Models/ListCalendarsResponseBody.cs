@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The end date of the calendar validity period. Format: <c>yyyy-mm-dd</c>. This parameter is returned only for strongly constrained calendars.</para>
+                /// <para>The end date of the calendar validity period. Format: <c>yyyy-MM-dd</c>. This parameter is returned only for strongly constrained calendars.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-10-09</para>
@@ -54,7 +54,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EndDate { get; set; }
 
                 /// <summary>
-                /// <para>The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:</para>
+                /// <para>The expiration reminder. This parameter is returned only for strongly constrained calendars.</para>
+                /// <para>Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>OneMonthBefore: One month in advance.</description></item>
                 /// <item><description>OneWeekBefore: One week in advance.</description></item>
@@ -69,7 +70,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ExpirationReminder { get; set; }
 
                 /// <summary>
-                /// <para>The default scheduling policy for dates that are not configured. This parameter is returned only for weakly constrained calendars. Valid values:</para>
+                /// <para>The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars.</para>
+                /// <para>Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Normal: Normal scheduling.</description></item>
                 /// <item><description>Pause: Pause scheduling.</description></item>
@@ -114,7 +116,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:</para>
+                /// <para>The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars.</para>
+                /// <para>Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Normal: Normal scheduling.</description></item>
                 /// <item><description>Pause: Pause scheduling.</description></item>
@@ -160,7 +163,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<string> NormalDates { get; set; }
 
                     /// <summary>
-                    /// <para>The list of non-scheduling dates. Tasks perform dry runs on these dates.</para>
+                    /// <para>The list of non-scheduling dates. Nodes perform dry runs on these dates.</para>
                     /// </summary>
                     [NameInMap("SkipDates")]
                     [Validation(Required=false)]
@@ -169,7 +172,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The start date of the calendar validity period. Format: <c>yyyy-mm-dd</c>. This parameter is returned only for strongly constrained calendars.</para>
+                /// <para>The start date of the calendar validity period. Format: <c>yyyy-MM-dd</c>. This parameter is returned only for strongly constrained calendars.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-10-08</para>
@@ -179,7 +182,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string StartDate { get; set; }
 
                 /// <summary>
-                /// <para>The calendar type. Valid values:</para>
+                /// <para>The calendar type.</para>
+                /// <para>Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>StrongConstraint: Strongly constrained calendar.</description></item>
                 /// <item><description>WeakConstraint: Weakly constrained calendar.</description></item>
@@ -215,7 +219,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of items per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -225,7 +229,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of items.</para>
+            /// <para>The total number of scheduling calendars that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

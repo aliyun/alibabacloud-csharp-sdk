@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateBusinessResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the business process.</para>
+        /// <para>The ID of the workflow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100001</para>
@@ -20,12 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? BusinessId { get; set; }
 
         /// <summary>
-        /// <para>The error code. Description:</para>
-        /// <list type="bullet">
-        /// <item><description>If the request was successful, this parameter is not returned.</description></item>
-        /// <item><description>If the request failed, this parameter is returned.</description></item>
-        /// </list>
-        /// <para>For more information, see the error codes in this topic.</para>
+        /// <para>The error code. The <c>ErrorCode</c> field is returned only when the request fails. For details, see the error code list for this operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid.Tenant.ConnectionNotExists</para>
@@ -55,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0000-ABCD-EFG****</para>
@@ -65,10 +60,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Specifies whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request was successful.</description></item>
-        /// <item><description>false: The request failed.</description></item>
+        /// <item><description>true: The call was successful.</description></item>
+        /// <item><description>false: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The unique identifier of the data development node.</para>
                 /// <remarks>
-                /// <para>Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</b>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
+                /// <para>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.</b> The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The node input.</para>
+                /// <para>The node inputs.</para>
                 /// </summary>
                 [NameInMap("Inputs")]
                 [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<ListNodesResponseBodyPagingInfoNodesInputsNodeOutputs> NodeOutputs { get; set; }
                     public class ListNodesResponseBodyPagingInfoNodesInputsNodeOutputs : TeaModel {
                         /// <summary>
-                        /// <para>The node output.</para>
+                        /// <para>The output of the node.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>623731286945488XXXX</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <summary>
                         /// <para>The ID of the variable.</para>
                         /// <remarks>
-                        /// <para>Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</b>. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
+                        /// <para>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</b>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public ListNodesResponseBodyPagingInfoNodesInputsVariablesNode Node { get; set; }
                         public class ListNodesResponseBodyPagingInfoNodesInputsVariablesNode : TeaModel {
                             /// <summary>
-                            /// <para>The node output.</para>
+                            /// <para>The output of the node.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>623731286945488XXXX</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The node output.</para>
+                /// <para>The output of the node.</para>
                 /// </summary>
                 [NameInMap("Outputs")]
                 [Validation(Required=false)]
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<ListNodesResponseBodyPagingInfoNodesOutputsNodeOutputs> NodeOutputs { get; set; }
                     public class ListNodesResponseBodyPagingInfoNodesOutputsNodeOutputs : TeaModel {
                         /// <summary>
-                        /// <para>The node output.</para>
+                        /// <para>The output of the node.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>860438872620113XXXX</para>
@@ -341,7 +341,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <summary>
                         /// <para>The ID of the variable.</para>
                         /// <remarks>
-                        /// <para>Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</b>. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
+                        /// <para>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</b>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -369,7 +369,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode Node { get; set; }
                         public class ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode : TeaModel {
                             /// <summary>
-                            /// <para>The node output.</para>
+                            /// <para>The output of the node.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>860438872620113XXXX</para>
@@ -381,7 +381,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The scope of the variable. Valid values:</para>
+                        /// <para>The scope of the variable.</para>
                         /// <list type="bullet">
                         /// <item><description>NodeParameter</description></item>
                         /// <item><description>NodeContext</description></item>
@@ -397,7 +397,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Scope { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the variable. Valid values:</para>
+                        /// <para>The type of the variable.</para>
                         /// <list type="bullet">
                         /// <item><description>NoKvVariableExpression</description></item>
                         /// <item><description>Constant</description></item>
@@ -438,7 +438,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace storage management page to view the ID.</para>
+                /// <para>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the storage management page to view the ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>33233</para>
@@ -501,7 +501,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The script ID.</para>
                     /// <remarks>
-                    /// <para>Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</b>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
+                    /// <para>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.</b> The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -529,7 +529,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public ListNodesResponseBodyPagingInfoNodesScriptRuntime Runtime { get; set; }
                     public class ListNodesResponseBodyPagingInfoNodesScriptRuntime : TeaModel {
                         /// <summary>
-                        /// <para>The command used to distinguish node types.</para>
+                        /// <para>The command, which is used to distinguish node types.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ODPS_SQL</para>
@@ -550,7 +550,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public ListNodesResponseBodyPagingInfoNodesStrategy Strategy { get; set; }
                 public class ListNodesResponseBodyPagingInfoNodesStrategy : TeaModel {
                     /// <summary>
-                    /// <para>The mode for generating instances. Valid values:</para>
+                    /// <para>The mode in which instances are generated.</para>
                     /// <list type="bullet">
                     /// <item><description>T+1</description></item>
                     /// <item><description>Immediately</description></item>
@@ -564,7 +564,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string InstanceMode { get; set; }
 
                     /// <summary>
-                    /// <para>The retry time interval, in milliseconds.</para>
+                    /// <para>The retry time interval. Unit: milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>180000</para>
@@ -574,7 +574,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public int? RerunInterval { get; set; }
 
                     /// <summary>
-                    /// <para>The rerun mode. Valid values:</para>
+                    /// <para>The rerun mode.</para>
                     /// <list type="bullet">
                     /// <item><description>Allowed</description></item>
                     /// <item><description>Denied</description></item>
@@ -599,7 +599,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public int? RerunTimes { get; set; }
 
                     /// <summary>
-                    /// <para>The timeout period.</para>
+                    /// <para>The timeout period. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -611,7 +611,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The tag information. This field is currently not used.</para>
+                /// <para>The tag information. This field is not used.</para>
                 /// </summary>
                 [NameInMap("Tags")]
                 [Validation(Required=false)]
@@ -679,7 +679,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The trigger ID.</para>
                     /// <remarks>
-                    /// <para>Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</b>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
+                    /// <para>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <b>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.</b> The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -712,9 +712,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <summary>
                     /// <para>The trigger type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Scheduler: periodic scheduling.</description></item>
-                    /// <item><description>Manual: manual trigger.</description></item>
-                    /// <item><description>Steaming: streaming task.</description></item>
+                    /// <item><description>Scheduler: Periodic scheduling.</description></item>
+                    /// <item><description>Manual: Manual trigger.</description></item>
+                    /// <item><description>Steaming: Streaming task.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -739,7 +739,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries displayed per page.</para>
+            /// <para>The number of entries returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -749,7 +749,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that meet the conditions.</para>
+            /// <para>The total number of entries that meet the specified conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>42</para>

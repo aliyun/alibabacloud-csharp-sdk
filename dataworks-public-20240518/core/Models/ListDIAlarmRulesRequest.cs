@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDIAlarmRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the alert rule. If you leave this parameter empty, all alert rules of the task are queried.</para>
+        /// <para>The ID of the specific alert rule to query. If you leave this parameter empty, all alert rules for the specified task are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34988</para>
@@ -20,7 +20,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIAlarmRuleId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task for which alert rules are configured.</para>
+        /// <para>The ID of the data integration task for which you want to query alert rules. This parameter is required. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation to query the target workspace and obtain the <c>Id</c> of the target task from <c>PagingInfo.DIJobs[]</c>.</para>
+        /// <para>If <c>DI.Job.NotFound</c> is returned, use the same caller identity and region to call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDIJob">GetDIJob</a> with this task ID to query the details, and verify the workspace and access permissions of the target task. Both querying task details and querying alert rules by task ID verify the task version, source and destination channels, and synchronization type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000001</para>
@@ -40,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
+        /// <para>The number of entries to return on each page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

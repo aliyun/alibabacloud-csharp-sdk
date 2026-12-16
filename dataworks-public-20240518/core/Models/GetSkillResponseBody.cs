@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetSkillResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique ID for the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>824F80BA-1778-5D8A-BAFF-668A4D9C4CC7</para>
@@ -20,24 +20,24 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned Skill object.</para>
+        /// <para>The skill.</para>
         /// </summary>
         [NameInMap("Skill")]
         [Validation(Required=false)]
         public GetSkillResponseBodySkill Skill { get; set; }
         public class GetSkillResponseBodySkill : TeaModel {
             /// <summary>
-            /// <para><b>The content of the SKILL.md file.</b></para>
+            /// <para><b>The SKILL.md body.</b></para>
             /// 
             /// <b>Example:</b>
-            /// <para>Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant inside, and close the door.</para>
+            /// <para>It takes three steps to put an elephant in a refrigerator: open the refrigerator door, put the elephant in, and close the refrigerator door</para>
             /// </summary>
             [NameInMap("Body")]
             [Validation(Required=false)]
             public string Body { get; set; }
 
             /// <summary>
-            /// <para>A temporary download link for <c>bundle.zip</c>, which does not require authentication and will expire.</para>
+            /// <para>The download URL for bundle.zip. This is a temporary URL that does not require authentication and expires after a certain period.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://your-bucket.oss-cn-hangzhou.aliyuncs.com/xxx.zip?Expires=...&Signature=">https://your-bucket.oss-cn-hangzhou.aliyuncs.com/xxx.zip?Expires=...&amp;Signature=</a>...</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string BundleUrl { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who created the Skill.</para>
+            /// <para>The creator ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CreatorId { get; set; }
 
             /// <summary>
-            /// <para><b>The Skill description.</b></para>
+            /// <para><b>The skill description.</b></para>
             /// 
             /// <b>Example:</b>
             /// <para>Data analysis skill</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The time the Skill was created, provided as a UNIX timestamp in milliseconds.</para>
+            /// <para>The creation time. The value is a 13-digit millisecond UNIX timestamp returned as a string.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time the Skill was last modified, provided as a UNIX timestamp in milliseconds.</para>
+            /// <para>The last modification time. The value is a 13-digit millisecond UNIX timestamp returned as a string.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
             /// <b>Example:</b>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string GmtModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who last modified the Skill.</para>
+            /// <para>The last modifier ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ModifierId { get; set; }
 
             /// <summary>
-            /// <para><b>The name of the Skill.</b></para>
+            /// <para><b>The skill name.</b></para>
             /// 
             /// <b>Example:</b>
             /// <para>my-skill</para>
@@ -107,6 +107,46 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
+
+            /// <summary>
+            /// <para>The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("PublishedVersion")]
+            [Validation(Required=false)]
+            public int? PublishedVersion { get; set; }
+
+            /// <summary>
+            /// <para>The stable resource identifier of the skill.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>skill_mj7a4p2x9k3q</para>
+            /// </summary>
+            [NameInMap("SkillId")]
+            [Validation(Required=false)]
+            public string SkillId { get; set; }
+
+            /// <summary>
+            /// <para>The integer definition version retrieved in this request. If no historical version is specified, this value is used as the ExpectedVersion for the next UpdateSkill call.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("SkillVersion")]
+            [Validation(Required=false)]
+            public int? SkillVersion { get; set; }
+
+            /// <summary>
+            /// <para>The status of the retrieved skill. To determine whether the current draft is consistent with the published version, check both SkillVersion and PublishedVersion.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>PUBLISHED</para>
+            /// </summary>
+            [NameInMap("Status")]
+            [Validation(Required=false)]
+            public string Status { get; set; }
 
             /// <summary>
             /// <para><b>The visibility level.</b></para>
@@ -126,14 +166,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetSkillResponseBodySkillVisibilityScope VisibilityScope { get; set; }
             public class GetSkillResponseBodySkillVisibilityScope : TeaModel {
                 /// <summary>
-                /// <para><b>A list of project IDs that can access the Skill.</b></para>
+                /// <para><b>The list of visible project IDs.</b></para>
                 /// </summary>
                 [NameInMap("ProjectIds")]
                 [Validation(Required=false)]
                 public List<string> ProjectIds { get; set; }
 
                 /// <summary>
-                /// <para>A list of user IDs that can access the Skill.</para>
+                /// <para>The list of visible user IDs.</para>
                 /// </summary>
                 [NameInMap("UserIds")]
                 [Validation(Required=false)]

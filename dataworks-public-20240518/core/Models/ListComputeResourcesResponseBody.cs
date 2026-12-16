@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <para>The category of the added compute resource. Different types have different subtypes with corresponding parameter constraints. Examples: InstanceMode: The instance mode. UrlMode: The connection string mode.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{\n    \&quot;clusterIdentifier\&quot;: \&quot;c-da123456\&quot;,\n    \&quot;database\&quot;: \&quot;testdb\&quot;,\n    \&quot;loginMode\&quot;:\&quot;Anonymous\&quot;,\n    \&quot;defaultFS\&quot;:\&quot;127.0.0.1\&quot;,\n    \&quot;envType\&quot;: \&quot;Prod\&quot;\n}</para>
+                    /// <para>{\n    &quot;clusterIdentifier&quot;: &quot;c-da123456&quot;,\n    &quot;database&quot;: &quot;testdb&quot;,\n    &quot;loginMode&quot;:&quot;Anonymous&quot;,\n    &quot;defaultFS&quot;:&quot;127.0.0.1&quot;,\n    &quot;envType&quot;: &quot;Prod&quot;\n}</para>
                     /// </summary>
                     [NameInMap("ConnectionProperties")]
                     [Validation(Required=false)]

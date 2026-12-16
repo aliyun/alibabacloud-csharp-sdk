@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetTaskInstanceLogRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The ID of the task instance. You can obtain the ID from the <c>PagingInfo.TaskInstances[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The sequence number of an instance run. Minimum value: 1. By default, the latest run is used.</para>
+        /// <para>The sequence number of the run to query. The value starts from <c>1</c>. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation by specifying the instance <c>Id</c> and obtain the sequence number from the <c>PagingInfo.TaskInstances[].RunNumber</c> parameter in the response. By default, the most recent run is queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataQualityScansRequest : TeaModel {
         /// <summary>
-        /// <para>The data quality scan task name for fuzzy match.</para>
+        /// <para>The name of the data quality check task. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -53,14 +53,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The list of sorting fields. Supports fields such as last modified time and creation time. Format: &quot;SortField+SortOrder (Desc/Asc)&quot;, where Asc is the default. Valid values:</para>
+        /// <para>The list of sort fields. You can sort by fields such as modification time and creation time. The format is SortField+SortOrder (Desc/Asc). The default value is Asc and can be omitted. Valid values for the sort field:</para>
         /// <list type="bullet">
-        /// <item><description><para>ModifyTime (Desc/Asc)</para>
-        /// </description></item>
-        /// <item><description><para>CreateTime (Desc/Asc)</para>
-        /// </description></item>
-        /// <item><description><para>Id (Desc/Asc)</para>
-        /// </description></item>
+        /// <item><description>ModifyTime (Desc/Asc)</description></item>
+        /// <item><description>CreateTime (Desc/Asc)</description></item>
+        /// <item><description>Id (Desc/Asc)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>Fuzzy match for the monitored table name.</para>
+        /// <para>The name of the monitored table. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>video_album</para>

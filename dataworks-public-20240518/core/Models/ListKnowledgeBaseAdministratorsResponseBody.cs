@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdministrators> KnowledgeBaseAdministrators { get; set; }
             public class ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdministrators : TeaModel {
                 /// <summary>
-                /// <para>The creation time of the record, represented as a UNIX timestamp in milliseconds.</para>
+                /// <para>The time when the record was created, represented as a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1790200400000</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the user. This field is optional and is not used to verify the user’s identity.</para>
+                /// <para>The display name of the user. This parameter is optional and is not used to identify the user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>User A</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries per page used for the current request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.</para>
+            /// <para>The maximum number of entries per page used for this request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The cursor for the next page. If no subsequent pages exist, null is returned.</para>
+            /// <para>The pagination token for the next page. If no subsequent pages exist, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>

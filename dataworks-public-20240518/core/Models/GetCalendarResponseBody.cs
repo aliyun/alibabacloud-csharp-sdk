@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetCalendarResponseBodyCalendar Calendar { get; set; }
         public class GetCalendarResponseBodyCalendar : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the calendar applies to all workspaces.</para>
+            /// <para>Indicates whether the calendar applies to all workspaces.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The end date of the calendar validity period, in the <c>yyyy-mm-dd</c> format. This parameter is returned only for strongly constrained calendars.</para>
+            /// <para>The end date of the validity period of the calendar, in the <c>yyyy-MM-dd</c> format. This parameter is returned only for strongly constrained calendars.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-09</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<string> NormalDates { get; set; }
 
                 /// <summary>
-                /// <para>The list of non-scheduling dates. Tasks perform dry runs on these dates.</para>
+                /// <para>The list of non-scheduling dates. Nodes perform dry runs on these dates.</para>
                 /// </summary>
                 [NameInMap("SkipDates")]
                 [Validation(Required=false)]
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The start date of the calendar validity period, in the <c>yyyy-mm-dd</c> format. This parameter is returned only for strongly constrained calendars.</para>
+            /// <para>The start date of the validity period of the calendar, in the <c>yyyy-MM-dd</c> format. This parameter is returned only for strongly constrained calendars.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-08</para>

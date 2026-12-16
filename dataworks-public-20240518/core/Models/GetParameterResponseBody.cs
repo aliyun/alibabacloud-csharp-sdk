@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetParameterResponseBodyParameter Parameter { get; set; }
         public class GetParameterResponseBodyParameter : TeaModel {
             /// <summary>
-            /// <para>The time when the parameter was created.</para>
+            /// <para>The time when the parameter was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1640000000000</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The creator of the parameter.</para>
+            /// <para>The user who created the parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456789</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <para>The description of the parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This is a test parameter.</para>
+            /// <para>This is a test parameter</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The time when the parameter was last modified.</para>
+            /// <para>The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1640000000000</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The modifier of the parameter.</para>
+            /// <para>The user who last updated the parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456789</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The value configurations of the parameter.</para>
+            /// <para>The parameter value configuration.</para>
             /// </summary>
             [NameInMap("Properties")]
             [Validation(Required=false)]
@@ -116,10 +116,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The project environment. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>Prod</c>: production.</para>
-                /// </description></item>
-                /// <item><description><para><c>Dev</c>: development.</para>
-                /// </description></item>
+                /// <item><description>Prod: production</description></item>
+                /// <item><description>Dev: development</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -154,12 +152,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             /// <summary>
             /// <para>The type of the parameter. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>PlainConstant</c>: a constant in plaintext.</para>
-            /// </description></item>
-            /// <item><description><para><c>SecretConstant</c>: a constant in ciphertext.</para>
-            /// </description></item>
-            /// <item><description><para><c>Variable</c>: a variable.</para>
-            /// </description></item>
+            /// <item><description>PlainConstant: plaintext constant</description></item>
+            /// <item><description>SecretConstant: ciphertext constant</description></item>
+            /// <item><description>Variable: variable</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -170,7 +165,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The version of the parameter.</para>
+            /// <para>The current version number of the parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -182,7 +177,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6A6CBE87-9F91-1323-B680-E7A7065XXXXX</para>

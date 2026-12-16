@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListKnowledgeBasesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</para>
+        /// <para>The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol applies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -27,19 +27,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListKnowledgeBasesResponseBodyData Data { get; set; }
         public class ListKnowledgeBasesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of knowledge bases that the current caller has permission to view in the current region.</para>
+            /// <para>The list of knowledge bases that the current caller has permission to view in the local region.</para>
             /// </summary>
             [NameInMap("KnowledgeBases")]
             [Validation(Required=false)]
             public List<ListKnowledgeBasesResponseBodyDataKnowledgeBases> KnowledgeBases { get; set; }
             public class ListKnowledgeBasesResponseBodyDataKnowledgeBases : TeaModel {
                 /// <summary>
-                /// <para>The read-only access role of the current caller for the knowledge base. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>OWNER: owner</description></item>
-                /// <item><description>ADMIN: administrator</description></item>
-                /// <item><description>VIEWER: viewer</description></item>
-                /// </list>
+                /// <para>The read-only access role of the current caller for the knowledge base. Valid values: OWNER for the owner, ADMIN for the administrator, and VIEWER for the viewer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OWNER</para>
@@ -109,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>The public status of the knowledge base. This list returns only normally visible knowledge bases, and the value is ACTIVE.</para>
+                /// <para>The public status of the knowledge base. This list returns only normally visible knowledge bases. The value is ACTIVE.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACTIVE</para>
@@ -119,11 +114,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The type of the knowledge base. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>PERSONAL: personal knowledge base</description></item>
-                /// <item><description>ENTERPRISE: enterprise knowledge base</description></item>
-                /// </list>
+                /// <para>The type of the knowledge base. Valid values: PERSONAL for personal knowledge bases and ENTERPRISE for enterprise knowledge bases.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PERSONAL</para>
@@ -135,7 +126,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response as is. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.</para>
+            /// <para>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -157,7 +148,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</para>
+        /// <para>The readable description of the business error. This field can be omitted when the request is successful. Provide the RequestId when you troubleshoot failures.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid.</para>

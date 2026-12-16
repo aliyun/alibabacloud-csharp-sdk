@@ -10,24 +10,24 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetDataQualityAlertRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>Data quality monitoring alert rules.</para>
+        /// <para>The data quality alert rule.</para>
         /// </summary>
         [NameInMap("DataQualityAlertRule")]
         [Validation(Required=false)]
         public GetDataQualityAlertRuleResponseBodyDataQualityAlertRule DataQualityAlertRule { get; set; }
         public class GetDataQualityAlertRuleResponseBodyDataQualityAlertRule : TeaModel {
             /// <summary>
-            /// <para>Alert conditions of the data quality monitoring alert rule.</para>
+            /// <para>The alert condition of the data quality alert rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</para>
+            /// <para>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</para>
             /// </summary>
             [NameInMap("Condition")]
             [Validation(Required=false)]
             public string Condition { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data quality monitoring alert rule.</para>
+            /// <para>The ID of the data quality alert rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>21045</para>
@@ -37,28 +37,28 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>Alert notification settings.</para>
+            /// <para>The alert notification configuration.</para>
             /// </summary>
             [NameInMap("Notification")]
             [Validation(Required=false)]
             public GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification Notification { get; set; }
             public class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification : TeaModel {
                 /// <summary>
-                /// <para>In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.</para>
+                /// <para>The notification channels. You can combine email and SMS. Otherwise, specify only one channel.</para>
                 /// </summary>
                 [NameInMap("Channels")]
                 [Validation(Required=false)]
                 public List<string> Channels { get; set; }
 
                 /// <summary>
-                /// <para>The alert recipients.</para>
+                /// <para>The list of recipients for this alert rule. The list contains one recipient.</para>
                 /// </summary>
                 [NameInMap("Receivers")]
                 [Validation(Required=false)]
                 public List<GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceivers> Receivers { get; set; }
                 public class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceivers : TeaModel {
                     /// <summary>
-                    /// <para>Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set <c>{&quot;atAll&quot;:true}</c> to mention all members.</para>
+                    /// <para>The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set this parameter to <c>{&quot;atAll&quot;:true}</c> to mention all members.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;atAll&quot;:true}</para>
@@ -68,24 +68,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Extension { get; set; }
 
                     /// <summary>
-                    /// <para>The type of alert recipients.</para>
+                    /// <para>The type of the alert recipient. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para>ShiftSchedule</para>
-                    /// </description></item>
-                    /// <item><description><para>WebhookUrl</para>
-                    /// </description></item>
-                    /// <item><description><para>FeishuUrl</para>
-                    /// </description></item>
-                    /// <item><description><para>TaskOwner</para>
-                    /// </description></item>
-                    /// <item><description><para>WeixinUrl</para>
-                    /// </description></item>
-                    /// <item><description><para>DingdingUrl</para>
-                    /// </description></item>
-                    /// <item><description><para>DataQualityScanOwner</para>
-                    /// </description></item>
-                    /// <item><description><para>AliUid</para>
-                    /// </description></item>
+                    /// <item><description>ShiftSchedule</description></item>
+                    /// <item><description>WebhookUrl</description></item>
+                    /// <item><description>FeishuUrl</description></item>
+                    /// <item><description>TaskOwner</description></item>
+                    /// <item><description>WeixinUrl</description></item>
+                    /// <item><description>DingdingUrl</description></item>
+                    /// <item><description>DataQualityScanOwner</description></item>
+                    /// <item><description>AliUid</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -96,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string ReceiverType { get; set; }
 
                     /// <summary>
-                    /// <para>The value of alert recipients.</para>
+                    /// <para>The value of the alert recipient.</para>
                     /// </summary>
                     [NameInMap("ReceiverValues")]
                     [Validation(Required=false)]
@@ -107,7 +99,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The project ID.</para>
+            /// <para>The ID of the DataWorks workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>90912</para>
@@ -117,21 +109,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The monitored target of the data quality monitoring alert rule.</para>
+            /// <para>The target of the data quality alert rule.</para>
             /// </summary>
             [NameInMap("Target")]
             [Validation(Required=false)]
             public GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget Target { get; set; }
             public class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget : TeaModel {
                 /// <summary>
-                /// <para>The list of monitored target IDs.</para>
+                /// <para>The list of data quality monitoring IDs associated with this alert rule. The list contains one ID.</para>
                 /// </summary>
                 [NameInMap("Ids")]
                 [Validation(Required=false)]
                 public List<long?> Ids { get; set; }
 
                 /// <summary>
-                /// <para>The type of the monitored target. Only <c>DataQualityScan</c> is supported.</para>
+                /// <para>The type of the monitored object. Only <c>DataQualityScan</c> is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DataQualityScan</para>

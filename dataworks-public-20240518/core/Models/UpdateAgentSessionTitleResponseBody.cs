@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateAgentSessionTitleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.</para>
+        /// <para>The JSON-RPC response. It returns Result on success and Error on protocol errors.</para>
         /// </summary>
         [NameInMap("JsonRpcResponse")]
         [Validation(Required=false)]
         public UpdateAgentSessionTitleResponseBodyJsonRpcResponse JsonRpcResponse { get; set; }
         public class UpdateAgentSessionTitleResponseBodyJsonRpcResponse : TeaModel {
             /// <summary>
-            /// <para>The JSON-RPC error message. This field is not returned upon success.</para>
+            /// <para>The JSON-RPC fault message. This field is not returned on success.</para>
             /// </summary>
             [NameInMap("Error")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The error message.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The session does not exist or the current account is not authorized to access it. Return to the session list and select another session</para>
+                /// <para>The session does not exist or the current account does not have access permissions. Return to the session list and select another session</para>
                 /// </summary>
                 [NameInMap("Message")]
                 [Validation(Required=false)]
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The JSON-RPC correlation ID for the current request. It is passed by the caller and returned as is.</para>
+            /// <para>The JSON-RPC correlation ID for the current request. This ID is passed by the caller and returned as is.</para>
             /// 
             /// <b>Example:</b>
             /// <para>updateagentsessiontitle-rpc-001</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult Result { get; set; }
             public class UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult : TeaModel {
                 /// <summary>
-                /// <para>The ID of the agent session whose title is modified. It corresponds to the SessionId in the request.</para>
+                /// <para>The ID of the agent session whose title is modified. This corresponds to the SessionId in the request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123e4567-e89b-42d3-a456-426614174000</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the current OpenAPI request. You can use it to troubleshoot request issues.</para>
+        /// <para>The unique ID of the current OpenAPI request. You can use this ID to troubleshoot request issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A0B6E0-E005-1465-B5DE-5CD17677426F</para>

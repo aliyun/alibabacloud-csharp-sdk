@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The suite description of the bound version.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Data analytics expert capability collection</para>
+                /// <para>Data analytics expert capability set</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SemanticVersion { get; set; }
 
                 /// <summary>
-                /// <para>The source of the expert suite.</para>
+                /// <para>The expert suite source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OFFICIAL</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the expert suite.</para>
+                /// <para>The expert suite ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>suite_example</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The time when the agent was created. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The agent creation time. It is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1780555634000</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The last time the agent was modified. It is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1780555634000</para>
@@ -136,7 +136,46 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? GmtModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the agent.</para>
+            /// <para>The default configurations of the agent after the current save operation. Sessions and single-turn prompts can overwrite these settings by field.</para>
+            /// </summary>
+            [NameInMap("InitialConfigOptions")]
+            [Validation(Required=false)]
+            public UpdateAgentResponseBodyAgentInitialConfigOptions InitialConfigOptions { get; set; }
+            public class UpdateAgentResponseBodyAgentInitialConfigOptions : TeaModel {
+                /// <summary>
+                /// <para>The default execution mode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>plan</para>
+                /// </summary>
+                [NameInMap("Mode")]
+                [Validation(Required=false)]
+                public string Mode { get; set; }
+
+                /// <summary>
+                /// <para>The default model identifier.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>qwen4-max</para>
+                /// </summary>
+                [NameInMap("Model")]
+                [Validation(Required=false)]
+                public string Model { get; set; }
+
+                /// <summary>
+                /// <para>The default reasoning effort.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>high</para>
+                /// </summary>
+                [NameInMap("ReasoningEffort")]
+                [Validation(Required=false)]
+                public string ReasoningEffort { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The agent name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-agent</para>
@@ -173,7 +212,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string SkillId { get; set; }
 
                 /// <summary>
-                /// <para>The source of the skill.</para>
+                /// <para>The skill source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OFFICIAL</para>

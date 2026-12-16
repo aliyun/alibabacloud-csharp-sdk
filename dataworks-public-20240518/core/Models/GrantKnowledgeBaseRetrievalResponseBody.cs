@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GrantKnowledgeBaseRetrievalResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code, which is used to determine the error type when the request fails.</para>
+        /// <para>The business error code. You can use this code to determine the error type when a request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The DataWorks user ID of the principal that receives the share. The system verifies that the user belongs to the same tenant when the principal is added.</para>
+            /// <para>The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000000000000000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string PrincipalId { get; set; }
 
             /// <summary>
-            /// <para>The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.</para>
+            /// <para>The type of principal receiving the share. This field is optional in requests and defaults to <c>USER</c>. The response always returns <c>USER</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

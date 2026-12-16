@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateComputeResourceAuthUserMappingsRequest : TeaModel {
         /// <summary>
-        /// <para>The compute resource ID.</para>
+        /// <para>The ID of the compute resource.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ComputeResourceId { get; set; }
 
         /// <summary>
-        /// <para>The workspace ID.</para>
+        /// <para>The ID of the workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<UpdateComputeResourceAuthUserMappingsRequestUpserts> Upserts { get; set; }
         public class UpdateComputeResourceAuthUserMappingsRequestUpserts : TeaModel {
             /// <summary>
-            /// <para>The password of the target system for the mapping, such as an LDAP password.</para>
+            /// <para>The password for the target system mapping, such as an LDAP password.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123xx</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud UID.</para>
+            /// <para>The Alibaba Cloud user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12747300953xxx62</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string UserId { get; set; }
 
             /// <summary>
-            /// <para>The username of the target system for the mapping, such as an LDAP username.</para>
+            /// <para>The username for the target system mapping, such as an LDAP username.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lisa</para>

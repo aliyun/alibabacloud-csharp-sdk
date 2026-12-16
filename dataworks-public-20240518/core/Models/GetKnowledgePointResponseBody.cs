@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetKnowledgePointResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</para>
+        /// <para>The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetKnowledgePointResponseBodyData Data { get; set; }
         public class GetKnowledgePointResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The one-hop local graph with the requested Id as the entry point. This parameter is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.</para>
+            /// <para>The one-hop local graph with the requested Id as the entry point. This field is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.</para>
             /// </summary>
             [NameInMap("Graph")]
             [Validation(Required=false)]
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<GetKnowledgePointResponseBodyDataGraphEdges> Edges { get; set; }
                 public class GetKnowledgePointResponseBodyDataGraphEdges : TeaModel {
                     /// <summary>
-                    /// <para>The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.</para>
+                    /// <para>The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Sales revenue is calculated based on the actual paid amount of orders</para>
+                    /// <para>Sales are calculated based on the actual paid amount of orders</para>
                     /// </summary>
                     [NameInMap("Description")]
                     [Validation(Required=false)]
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string EdgeId { get; set; }
 
                     /// <summary>
-                    /// <para>The NodeId of the start node of the relationship. The start node must exist in the Graph.Nodes of the same page.</para>
+                    /// <para>The NodeId of the start node of the relationship. The start node should exist in Graph.Nodes on the same page.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>node-sales</para>
@@ -71,14 +71,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string FromNodeId { get; set; }
 
                     /// <summary>
-                    /// <para>The typed field association information for verified relationships. This parameter is omitted when no reliable and complete field pairing is available.</para>
+                    /// <para>The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.</para>
                     /// </summary>
                     [NameInMap("Join")]
                     [Validation(Required=false)]
                     public GetKnowledgePointResponseBodyDataGraphEdgesJoin Join { get; set; }
                     public class GetKnowledgePointResponseBodyDataGraphEdgesJoin : TeaModel {
                         /// <summary>
-                        /// <para>The association cardinality from the start node to the end node. Valid values: ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, and MANY_TO_MANY. This parameter is returned when the cardinality is reliable.</para>
+                        /// <para>The association cardinality from the start node to the end node. Returns ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, or MANY_TO_MANY when reliable.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>MANY_TO_ONE</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Cardinality { get; set; }
 
                         /// <summary>
-                        /// <para>The equivalent association field pairing for the nodes at both ends. Composite keys are returned in full.</para>
+                        /// <para>The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.</para>
                         /// </summary>
                         [NameInMap("JoinKeys")]
                         [Validation(Required=false)]
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</para>
+                    /// <para>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string KnowledgeBaseId { get; set; }
 
                     /// <summary>
-                    /// <para>The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula based solely on the type.</para>
+                    /// <para>The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula solely based on the type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CALCULATED_FROM</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string RelationType { get; set; }
 
                     /// <summary>
-                    /// <para>The NodeId of the end node of the relationship. The end node must exist in the Graph.Nodes of the same page.</para>
+                    /// <para>The NodeId of the end node of the relationship. The end node should exist in Graph.Nodes on the same page.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>node-orders</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</para>
+                /// <para>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -161,41 +161,41 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string KnowledgeBaseId { get; set; }
 
                 /// <summary>
-                /// <para>All visible endpoints involved by the entry node and the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.</para>
+                /// <para>The entry node and all visible endpoints involved in the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.</para>
                 /// </summary>
                 [NameInMap("Nodes")]
                 [Validation(Required=false)]
                 public List<GetKnowledgePointResponseBodyDataGraphNodes> Nodes { get; set; }
                 public class GetKnowledgePointResponseBodyDataGraphNodes : TeaModel {
                     /// <summary>
-                    /// <para>The list of reliable aliases for the node. This parameter is omitted when no aliases are available.</para>
+                    /// <para>The list of reliable aliases for the node. This field may be omitted when no aliases are available.</para>
                     /// </summary>
                     [NameInMap("Aliases")]
                     [Validation(Required=false)]
                     public List<string> Aliases { get; set; }
 
                     /// <summary>
-                    /// <para>The reliable business definition of the graph node. This parameter is omitted when no public definition is available.</para>
+                    /// <para>The reliable business definition of the graph node. This field is omitted when no public definition is available.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>The sum of the actual paid amounts of paid orders</para>
+                    /// <para>Sum of the actual paid amounts of paid orders</para>
                     /// </summary>
                     [NameInMap("Definition")]
                     [Validation(Required=false)]
                     public string Definition { get; set; }
 
                     /// <summary>
-                    /// <para>The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.</para>
+                    /// <para>The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Sales revenue is calculated based on the actual paid amount of orders</para>
+                    /// <para>Sales are calculated based on the actual paid amount of orders</para>
                     /// </summary>
                     [NameInMap("Description")]
                     [Validation(Required=false)]
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This parameter is omitted when no unique and reliable asset mapping is available.</para>
+                    /// <para>The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This field is omitted when no unique and reliable asset mapping is available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>maxcompute-table:::sales:public:orders</para>
@@ -205,7 +205,27 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string EntityId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</para>
+                    /// <para>The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>COUNT(DISTINCT refund_id)</para>
+                    /// </summary>
+                    [NameInMap("Expression")]
+                    [Validation(Required=false)]
+                    public string Expression { get; set; }
+
+                    /// <summary>
+                    /// <para>The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sql</para>
+                    /// </summary>
+                    [NameInMap("ExpressionDialect")]
+                    [Validation(Required=false)]
+                    public string ExpressionDialect { get; set; }
+
+                    /// <summary>
+                    /// <para>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -218,14 +238,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     /// <para>The display name of the graph node.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Sales revenue</para>
+                    /// <para>Sales</para>
                     /// </summary>
                     [NameInMap("Name")]
                     [Validation(Required=false)]
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the node in the current knowledge base graph. You can use this value as the Id parameter when Type is set to GRAPH to read the local graph of this node.</para>
+                    /// <para>The ID of the node in the current knowledge base graph. You can use this value as the Id when Type is set to GRAPH to read the local graph of this node.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>node-sales</para>
@@ -235,7 +255,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string NodeId { get; set; }
 
                     /// <summary>
-                    /// <para>The business category of the graph node, such as TABLE for a data table. This is not the read category of the knowledge point.</para>
+                    /// <para>The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>TABLE</para>
@@ -257,7 +277,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RootNodeId { get; set; }
 
                 /// <summary>
-                /// <para>The time when the current graph was last published. This parameter is returned when the time is reliable.</para>
+                /// <para>The time when the current graph was last published, in UNIX milliseconds. Returned when a valid publish time is obtained.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1794373200000</para>
@@ -279,7 +299,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</para>
+            /// <para>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345678-1234-4234-8234-123456789abc</para>
@@ -289,31 +309,31 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>The title, Markdown body, and optional sources of the knowledge content. This parameter is returned only when Type is set to KNOWLEDGE_CONTENT.</para>
+            /// <para>The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.</para>
             /// </summary>
             [NameInMap("KnowledgeContent")]
             [Validation(Required=false)]
             public GetKnowledgePointResponseBodyDataKnowledgeContent KnowledgeContent { get; set; }
             public class GetKnowledgePointResponseBodyDataKnowledgeContent : TeaModel {
                 /// <summary>
-                /// <para>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
+                /// <para>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales revenue is aggregated based on the actual paid amount of paid orders</para>
+                /// <para>Sales are aggregated by the actual paid amount of paid orders</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</para>
+                /// <para>The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</para>
                 /// </summary>
                 [NameInMap("Sources")]
                 [Validation(Required=false)]
                 public List<GetKnowledgePointResponseBodyDataKnowledgeContentSources> Sources { get; set; }
                 public class GetKnowledgePointResponseBodyDataKnowledgeContentSources : TeaModel {
                     /// <summary>
-                    /// <para>The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</para>
+                    /// <para>The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://example.com/sales-policy.pdf">https://example.com/sales-policy.pdf</a></para>
@@ -348,7 +368,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The display title of the current knowledge point.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales revenue</para>
+                /// <para>Sales</para>
                 /// </summary>
                 [NameInMap("Title")]
                 [Validation(Required=false)]
@@ -357,7 +377,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</para>
+            /// <para>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -367,7 +387,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The read category of the knowledge point. Valid values: GRAPH for local graphs, WIKI for topic pages, and KNOWLEDGE_CONTENT for knowledge content.</para>
+            /// <para>The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GRAPH</para>
@@ -406,31 +426,31 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The title, Markdown body, and optional sources of the topic page. This parameter is returned only when Type is set to WIKI.</para>
+            /// <para>The title, Markdown body, and optional sources of the topic page. This field is returned only when Type is set to WIKI.</para>
             /// </summary>
             [NameInMap("Wiki")]
             [Validation(Required=false)]
             public GetKnowledgePointResponseBodyDataWiki Wiki { get; set; }
             public class GetKnowledgePointResponseBodyDataWiki : TeaModel {
                 /// <summary>
-                /// <para>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
+                /// <para>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales revenue is aggregated based on the actual paid amount of paid orders</para>
+                /// <para>Sales are aggregated by the actual paid amount of paid orders</para>
                 /// </summary>
                 [NameInMap("Content")]
                 [Validation(Required=false)]
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</para>
+                /// <para>The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</para>
                 /// </summary>
                 [NameInMap("Sources")]
                 [Validation(Required=false)]
                 public List<GetKnowledgePointResponseBodyDataWikiSources> Sources { get; set; }
                 public class GetKnowledgePointResponseBodyDataWikiSources : TeaModel {
                     /// <summary>
-                    /// <para>The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</para>
+                    /// <para>The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://example.com/sales-policy.pdf">https://example.com/sales-policy.pdf</a></para>
@@ -465,7 +485,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The display title of the current knowledge point.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sales revenue</para>
+                /// <para>Sales</para>
                 /// </summary>
                 [NameInMap("Title")]
                 [Validation(Required=false)]
@@ -476,7 +496,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</para>
+        /// <para>The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid.</para>

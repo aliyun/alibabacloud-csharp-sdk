@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public PublishImageResponseBodyData Data { get; set; }
         public class PublishImageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The image publishing execution ID.</para>
+            /// <para>The image publication execution ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>582d4896-d224-413b-b883-239eeebe0bc5</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ProcessId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the operation was triggered successfully.</para>
+            /// <para>Indicates whether the trigger was successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

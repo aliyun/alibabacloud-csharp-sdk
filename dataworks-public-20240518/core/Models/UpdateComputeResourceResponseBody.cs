@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the compute resource is updated:</para>
+        /// <para>Indicates whether the compute resource was updated:</para>
         /// <list type="bullet">
         /// <item><description>true: Yes.</description></item>
         /// <item><description>false: No.</description></item>

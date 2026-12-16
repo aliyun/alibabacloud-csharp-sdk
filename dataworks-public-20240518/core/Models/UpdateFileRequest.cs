@@ -11,8 +11,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
     public class UpdateFileRequest : TeaModel {
         /// <summary>
         /// <para>The advanced settings of the task.</para>
-        /// <para>This parameter corresponds to the Advanced Settings section in the right-side navigation pane of the edit page for EMR Spark Streaming and EMR Streaming SQL data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
-        /// <para>Currently, only EMR Spark Streaming and EMR Streaming SQL tasks support this parameter, and the parameter value must be in JSON format.</para>
+        /// <para>This parameter corresponds to the Advanced Settings in the right-side navigation pane of the edit page for EMR Spark Streaming and EMR Streaming SQL data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>Currently, only EMR Spark Streaming and EMR Streaming SQL tasks support this parameter, and the value must be in JSON format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;queue&quot;:&quot;default&quot;,&quot;SPARK_CONF&quot;:&quot;--conf spark.driver.memory=2g&quot;}</para>
@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>Specifies whether to enable the automatic parsing feature for the file. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The file automatically parses code.</description></item>
-        /// <item><description>false: The file does not automatically parse code.</description></item>
+        /// <item><description>true: The file automatically parses the code.</description></item>
+        /// <item><description>false: The file does not automatically parse the code.</description></item>
         /// </list>
-        /// <para>This parameter corresponds to the Code Parsing parameter in the Schedule &gt; Scheduling Dependencies section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>This parameter corresponds to the Code Parsing setting in Schedule Configuration &gt; Scheduling Dependencies for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -47,8 +47,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? AutoParsing { get; set; }
 
         /// <summary>
-        /// <para>The interval between automatic reruns after a failure, in milliseconds. The maximum value is 1800000, which indicates 30 minutes.</para>
-        /// <para>This parameter corresponds to the Rerun Interval parameter in the Schedule &gt; Time Attributes &gt; Auto Rerun upon Failure section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. The unit of the Rerun Interval parameter in the console is minutes. Convert the time unit when you call this operation.</para>
+        /// <para>The interval for automatic reruns after a failure, in milliseconds. The maximum value is 1800000 (30 minutes).</para>
+        /// <para>This parameter corresponds to the Rerun Interval setting in Schedule Configuration &gt; Time Attributes &gt; Automatic Rerun after Failure for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. The rerun interval in the console is measured in minutes. Convert the time unit when you call this operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>120000</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? AutoRerunIntervalMillis { get; set; }
 
         /// <summary>
-        /// <para>The number of automatic reruns allowed after an error occurs.</para>
+        /// <para>The number of automatic reruns after the file fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ConnectionName { get; set; }
 
         /// <summary>
-        /// <para>The code content of the file. The code format varies based on the file type. You can go to Operation Center, right-click a task of the corresponding type, and select View Code to view the specific code format.</para>
+        /// <para>The code content of the file. The code format varies based on the file type (fileType). To view the specific code format, go to Operation Center, right-click a task of the corresponding type, and select View Code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELECT &quot;1&quot;;</para>
@@ -88,25 +88,25 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The cron expression for periodic scheduling. This parameter corresponds to the cron expression in the Schedule &gt; Time Property section for the data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. After you configure the scheduling cycle and timed scheduling time, DataWorks automatically generates the corresponding cron expression.</para>
+        /// <para>The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Schedule Configuration &gt; Time Properties &gt; Cron Expression for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. After you configure the scheduling cycle and timed scheduling time, DataWorks automatically generates the corresponding cron expression.</para>
         /// <para>Examples:</para>
         /// <list type="bullet">
-        /// <item><description><para>Schedule a task at 05:30 every day: <c>00 30 05 * * ?</c>.</para>
+        /// <item><description><para>Timed scheduling at 05:30 every day: <c>00 30 05 * * ?</c>.</para>
         /// </description></item>
-        /// <item><description><para>Schedule a task at the 15th minute of every hour: <c>00 15 * * * ?</c>.</para>
+        /// <item><description><para>Timed scheduling at the 15th minute of every hour: <c>00 15 * * * ?</c>.</para>
         /// </description></item>
-        /// <item><description><para>Schedule a task every 10 minutes: <c>00 00/10 * * * ?</c>.</para>
+        /// <item><description><para>Timed scheduling every 10 minutes: <c>00 00/10 * * * ?</c>.</para>
         /// </description></item>
-        /// <item><description><para>Schedule a task every 10 minutes from 08:00 to 17:00 every day: <c>00 00-59/10 8-23 * * * ?</c>.</para>
+        /// <item><description><para>Timed scheduling every 10 minutes from 08:00 to 17:00 every day: <c>00 00-59/10 8-23 * * * ?</c>.</para>
         /// </description></item>
-        /// <item><description><para>Schedule a task at 00:20 on the first day of every month: <c>00 20 00 1 * ?</c>.</para>
+        /// <item><description><para>Automatic scheduling at 00:20 on the 1st day of every month: <c>00 20 00 1 * ?</c>.</para>
         /// </description></item>
-        /// <item><description><para>Schedule a task every three months starting from 00:10 on January 1: <c>00 10 00 1 1-12/3 ?</c>.</para>
+        /// <item><description><para>Scheduling every 3 months starting from 00:10 on January 1: <c>00 10 00 1 1-12/3 ?</c>.</para>
         /// </description></item>
-        /// <item><description><para>Schedule a task at 00:05 every Tuesday and Friday: <c>00 05 00 * * 2,5</c>.</para>
+        /// <item><description><para>Automatic scheduling at 00:05 every Tuesday and Friday: <c>00 05 00 * * 2,5</c>.</para>
         /// </description></item>
         /// </list>
-        /// <para>Due to the rules of the DataWorks scheduling system, cron expressions have the following limits:</para>
+        /// <para>Due to the rules of the DataWorks scheduling system, the cron expression has the following limits:</para>
         /// <list type="bullet">
         /// <item><description><para>The minimum scheduling interval is 5 minutes.</para>
         /// </description></item>
@@ -122,8 +122,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string CronExpress { get; set; }
 
         /// <summary>
-        /// <para>The type of the scheduling cycle. Valid values: NOT_DAY (minutes and hours) and DAY (days, weeks, and months).</para>
-        /// <para>This parameter corresponds to the Schedule Type parameter in the Schedule &gt; Time Attributes section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).</para>
+        /// <para>This parameter corresponds to the Schedule Cycle setting in Schedule Configuration &gt; Time Attributes &gt; Schedule Cycle for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NOT_DAY</para>
@@ -133,8 +133,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string CycleType { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the nodes on which the current file depends when the parameter settings of DependentType are set to USER_DEFINE. Separate multiple node IDs with commas (,).</para>
-        /// <para>This parameter corresponds to the content configured when you set the Dependency parameter to Cross-cycle Dependency (Previous Cycle) and select Other Nodes in the Schedule &gt; Scheduling Dependencies section for the data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>The IDs of the nodes on which the current file depends. This parameter takes effect when the DependentType parameter is set to USER_DEFINE. Separate multiple node IDs with commas (,).</para>
+        /// <para>This parameter corresponds to the parameter settings when you configure Dependency to Cross-cycle Dependency (Previous Cycle) and select Other Nodes for the dependency item in Schedule Configuration &gt; Scheduling Dependencies for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5,10,15,20</para>
@@ -146,10 +146,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The dependency on the previous cycle. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>SELF: The current node.</description></item>
-        /// <item><description>CHILD: The child nodes at the first level.</description></item>
-        /// <item><description>USER_DEFINE: Other nodes.</description></item>
-        /// <item><description>NONE: No dependency on the previous cycle.</description></item>
+        /// <item><description>SELF: Depends on the current node.</description></item>
+        /// <item><description>CHILD: Depends on the child nodes at the first level.</description></item>
+        /// <item><description>USER_DEFINE: Depends on other nodes.</description></item>
+        /// <item><description>NONE: Does not depend on the previous cycle.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -160,8 +160,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DependentType { get; set; }
 
         /// <summary>
-        /// <para>The end time of automatic scheduling, in the form of a millisecond timestamp.</para>
-        /// <para>This parameter corresponds to the end time in the Schedule &gt; Time Attributes &gt; Effective Date section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>The timestamp in milliseconds when automatic scheduling stops.</para>
+        /// <para>This parameter corresponds to the end time in the Effective Date setting in Schedule Configuration &gt; Time Attributes &gt; Effective Date for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4155787800000</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileDescription { get; set; }
 
         /// <summary>
-        /// <para>The path where the file is stored.</para>
+        /// <para>The path of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Business_process/First_Business_Process/data_integration/Folder_1/Folder_2</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? FileId { get; set; }
 
         /// <summary>
-        /// <para>The name of the file. You can change the file name by resetting the value of FileName. For example, you can call the <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> operation to query the ID of a file in the destination directory, call the <a href="https://help.aliyun.com/document_detail/173951.html">UpdateFile</a> operation, specify the queried file ID in the FileId parameter, and configure the FileName parameter to change the name of the file.</para>
+        /// <para>The name of the file. You can change the file name by resetting the value of FileName. For example, you can call the <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> operation to query the ID of a file in the destination directory, and then call the <a href="https://help.aliyun.com/document_detail/173951.html">UpdateFile</a> operation. In the UpdateFile request, set the FileId parameter to the queried file ID and specify the FileName parameter to change the name of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ods_user_info_d</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>This parameter corresponds to the Skip Dry Run of Upstream Nodes parameter that is configured when you set the Dependency parameter to Cross-cycle Dependency (Previous Cycle) and select Current Node or Child Nodes at First Level in the Schedule &gt; Scheduling Dependencies section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>This parameter corresponds to the Skip Dry-Run Property of Upstream Nodes setting when you set Dependency to Cross-cycle Dependency (Previous Cycle) and select Current Node or Child Nodes at First Level for the dependency item in Schedule Configuration &gt; Scheduling Dependencies for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -232,11 +232,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The output names of the upstream files on which the current file depends. Separate multiple output names with commas (,).</para>
-        /// <para>This parameter corresponds to the Output Name of Upstream Node parameter in the Schedule &gt; Scheduling Dependencies section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
-        /// <remarks>
-        /// <para>This parameter is required when you create a offline synchronization task by calling the CreateDISyncTask or UpdateFile operation.</para>
-        /// </remarks>
+        /// <para>The output names of the upstream files on which the current file depends. Separate multiple names with commas (,). This corresponds to Upstream Node Output Name in the scheduling dependencies of a data development task in the DataWorks console. This parameter is required when you create a batch synchronization task by using <c>CreateDISyncTask</c> or <c>UpdateFile</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>project_root,project.file1,project.001_out</para>
@@ -246,8 +242,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string InputList { get; set; }
 
         /// <summary>
-        /// <para>The context input parameters of the node. The parameter value is in JSON format. For the included fields, refer to the InputContextParameterList parameter structure in the response of the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation.</para>
-        /// <para>This parameter corresponds to the Input Parameters of Current Node parameter in the Schedule &gt; Node Context Parameters section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>The context input parameters of the node. The value is in JSON format. For the included fields, refer to the InputContextParameterList parameter structure in the response of the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation.</para>
+        /// <para>This parameter corresponds to the Input Parameters of Current Node setting in Schedule Configuration &gt; Node Context Parameters &gt; Input Parameters of Current Node for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;ValueSource&quot;: &quot;project_001.first_node:bizdate_param&quot;,&quot;ParameterName&quot;: &quot;bizdate_input&quot;}]</para>
@@ -258,7 +254,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
         /// <summary>
         /// <para>The output of the file.</para>
-        /// <para>This parameter corresponds to the Output Name of Current Node parameter in the Schedule &gt; Scheduling Dependencies section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>This parameter corresponds to the Output Name of Current Node setting in Schedule Configuration &gt; Scheduling Dependencies for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dw_project.ods_user_info_d</para>
@@ -268,8 +264,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string OutputList { get; set; }
 
         /// <summary>
-        /// <para>The context output parameters of the node. The parameter value is in JSON format. For the included fields, refer to the OutputContextParameterList parameter structure in the response of the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation.</para>
-        /// <para>This parameter corresponds to the Output Parameters of Current Node parameter in the Schedule &gt; Node Context Parameters section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>The context output parameters of the node. The value is in JSON format. For the included fields, refer to the OutputContextParameterList parameter structure in the response of the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation.</para>
+        /// <para>This parameter corresponds to the Output Parameters of Current Node setting in Schedule Configuration &gt; Node Context Parameters &gt; Output Parameters of Current Node for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Type&quot;: 1,&quot;Value&quot;: &quot;${bizdate}&quot;,&quot;ParameterName&quot;: &quot;bizdate_param&quot;}]</para>
@@ -290,7 +286,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
         /// <summary>
         /// <para>The scheduling parameters.</para>
-        /// <para>This parameter corresponds to the Scheduling Parameters section in the Schedule section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/137548.html">Scheduling parameters</a>.</para>
+        /// <para>This parameter corresponds to the Schedule Parameters setting in Schedule Configuration &gt; Schedule Parameters for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/137548.html">Schedule parameters</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>x=a y=b z=c</para>
@@ -300,7 +296,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ParaValue { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</para>
+        /// <para>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100001</para>
@@ -310,7 +306,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The name of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Settings page to obtain the workspace name.</para>
+        /// <para>The name of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace name.</para>
         /// <para>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.</para>
         /// 
         /// <b>Example:</b>
@@ -323,11 +319,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The rerun mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALL_ALLOWED: The task can be rerun regardless of whether it is successfully run or fails to run.</description></item>
-        /// <item><description>FAILURE_ALLOWED: The task can be rerun only after it fails to run.</description></item>
-        /// <item><description>ALL_DENIED: The task cannot be rerun regardless of whether it is successfully run or fails to run.</description></item>
+        /// <item><description>ALL_ALLOWED: The task can be rerun after it succeeds or fails.</description></item>
+        /// <item><description>FAILURE_ALLOWED: The task cannot be rerun after it succeeds, but can be rerun after it fails.</description></item>
+        /// <item><description>ALL_DENIED: The task cannot be rerun regardless of whether it succeeds or fails.</description></item>
         /// </list>
-        /// <para>This parameter corresponds to the Rerun Mode parameter in the Schedule &gt; Time Attributes section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>This parameter corresponds to the Rerun Mode setting in Schedule Configuration &gt; Time Attributes &gt; Rerun Mode for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ALL_ALLOWED</para>
@@ -363,8 +359,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string SchedulerType { get; set; }
 
         /// <summary>
-        /// <para>The start time of automatic scheduling, in the form of a millisecond timestamp.</para>
-        /// <para>This parameter corresponds to the start time in the Schedule &gt; Time Attributes &gt; Effective Date section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>The timestamp in milliseconds when automatic scheduling starts.</para>
+        /// <para>This parameter corresponds to the start time in the Effective Date setting in Schedule Configuration &gt; Time Attributes &gt; Effective Date for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>936923400000</para>
@@ -376,10 +372,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>Specifies whether to start the task immediately after it is published. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Start the task immediately after it is published.</description></item>
-        /// <item><description>false: Do not start the task immediately after it is published.</description></item>
+        /// <item><description>true: Starts the task immediately after it is published.</description></item>
+        /// <item><description>false: Does not start the task immediately after it is published.</description></item>
         /// </list>
-        /// <para>This parameter corresponds to the Startup Method parameter in the Configuration &gt; Time Attributes section in the right-side navigation pane of the edit page for EMR Spark Streaming and EMR Streaming SQL data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>This parameter corresponds to the Startup Method setting in Configuration &gt; Time Attributes &gt; Startup Method in the right-side navigation pane of the edit page for EMR Spark Streaming and EMR Streaming SQL data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -391,10 +387,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>Specifies whether to pause scheduling. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Pause scheduling.</description></item>
-        /// <item><description>false: Do not pause scheduling.</description></item>
+        /// <item><description>true: Pauses scheduling.</description></item>
+        /// <item><description>false: Does not pause scheduling.</description></item>
         /// </list>
-        /// <para>This parameter corresponds to the Pause Scheduling option in the Schedule &gt; Time Attributes &gt; Schedule Type section of the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
+        /// <para>This parameter corresponds to the Pause Scheduling option in Schedule Configuration &gt; Time Attributes &gt; Schedule Type for a data development task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

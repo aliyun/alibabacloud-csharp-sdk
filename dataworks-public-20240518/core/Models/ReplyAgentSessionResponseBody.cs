@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The JSON-RPC correlation ID for the current reply request.</para>
+            /// <para>The JSON-RPC correlation ID for this reply request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>reply-rpc-001</para>
@@ -86,14 +86,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Jsonrpc { get; set; }
 
             /// <summary>
-            /// <para>The reply processing result. It only indicates whether the current reply is accepted, and does not indicate that the original task execution is completed.</para>
+            /// <para>The reply processing result. It only indicates whether the current reply is accepted and does not indicate that the original task execution is completed.</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]
             public ReplyAgentSessionResponseBodyJsonRpcResponseResult Result { get; set; }
             public class ReplyAgentSessionResponseBodyJsonRpcResponseResult : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. The specific cause cannot be distinguished based on this value.</para>
+                /// <para>Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. You cannot determine the specific cause based on this value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID for the current call, which can be used for troubleshooting.</para>
+        /// <para>The request ID for this call, which can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-001</para>

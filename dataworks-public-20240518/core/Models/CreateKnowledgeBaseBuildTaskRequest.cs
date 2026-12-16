@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateKnowledgeBaseBuildTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token for the creation request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the creation request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>task-create-001</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies the input scope by selecting projects, entities, sources, or files based on the type.</para>
+        /// <para>The input scope, which includes projects, entities, sources, or files selected based on the task type.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Input")]
@@ -48,14 +48,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateKnowledgeBaseBuildTaskRequestInput Input { get; set; }
         public class CreateKnowledgeBaseBuildTaskRequestInput : TeaModel {
             /// <summary>
-            /// <para>The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.</para>
+            /// <para>The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped building. The list cannot be empty and must contain unique values.</para>
             /// </summary>
             [NameInMap("Entities")]
             [Validation(Required=false)]
             public List<CreateKnowledgeBaseBuildTaskRequestInputEntities> Entities { get; set; }
             public class CreateKnowledgeBaseBuildTaskRequestInputEntities : TeaModel {
                 /// <summary>
-                /// <para>The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.</para>
+                /// <para>The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
-                /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</para>
+                /// <para>The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this value by using the Data Map identity. The presence of an enumerated value does not guarantee that all engines support it.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TABLE</para>
@@ -77,14 +77,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.</para>
+            /// <para>The IDs of the knowledge objects. This parameter is required, cannot be empty, and must contain unique values when building from document objects in the current knowledge base. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.</para>
             /// </summary>
             [NameInMap("KnowledgeObjectIds")]
             [Validation(Required=false)]
             public List<string> KnowledgeObjectIds { get; set; }
 
             /// <summary>
-            /// <para>The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list cannot be empty and must contain unique values.</para>
+            /// <para>The IDs of the DataWorks workspaces selected for workspace-scoped building. The list cannot be empty and must contain unique values.</para>
             /// </summary>
             [NameInMap("ProjectIds")]
             [Validation(Required=false)]
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The ID of the knowledge base to which the task belongs.</para>
+        /// <para>The ID of the knowledge base that the task belongs to.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateKnowledgeBaseBuildTaskRequestRuntimeResource RuntimeResource { get; set; }
         public class CreateKnowledgeBaseBuildTaskRequestRuntimeResource : TeaModel {
             /// <summary>
-            /// <para>The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The actual valid value is returned in read operations.</para>
+            /// <para>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? Cu { get; set; }
 
             /// <summary>
-            /// <para>The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.</para>
+            /// <para>The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-001</para>
@@ -183,14 +183,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The manual or periodic trigger configuration.</para>
+        /// <para>The trigger configuration, which can be manual or periodic.</para>
         /// </summary>
         [NameInMap("Trigger")]
         [Validation(Required=false)]
         public CreateKnowledgeBaseBuildTaskRequestTrigger Trigger { get; set; }
         public class CreateKnowledgeBaseBuildTaskRequestTrigger : TeaModel {
             /// <summary>
-            /// <para>The DataWorks scheduling cron expression. This parameter is provided only when the mode is set to PERIODIC.</para>
+            /// <para>The cron expression for DataWorks scheduling. This parameter is only provided when the trigger mode is PERIODIC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 0 2 * * ?</para>
@@ -200,14 +200,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Cron { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable or disable automatic periodic triggering. This parameter is provided only when the mode is set to PERIODIC and does not indicate the instance status.</para>
+            /// <para>Specifies whether to enable or disable automatic periodic triggering. This parameter is only provided when the trigger mode is PERIODIC and does not indicate the instance status.</para>
             /// </summary>
             [NameInMap("Enabled")]
             [Validation(Required=false)]
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</para>
+            /// <para>The trigger mode. Valid values: <c>MANUAL</c> and <c>PERIODIC</c>. Manual tasks do not create instances automatically.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MANUAL</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The available build types.</para>
+        /// <para>The supported build types.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

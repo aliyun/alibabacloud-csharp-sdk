@@ -41,11 +41,6 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
         /// <summary>
         /// <para>The visibility levels used to filter results. You can specify multiple values.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
         /// </summary>
         [NameInMap("Visibility")]
         [Validation(Required=false)]

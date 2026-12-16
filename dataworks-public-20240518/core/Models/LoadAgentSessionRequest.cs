@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class LoadAgentSessionRequest : TeaModel {
         /// <summary>
-        /// <para>The ID passed by the requester. The value is returned as is.</para>
+        /// <para>The ID provided by the requester, which is echoed back as is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4as3dasf654a</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC version. The value is fixed to 2.0.</para>
+        /// <para>The JSON-RPC version. The value is always <c>2.0</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.0</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public LoadAgentSessionRequestParams Params { get; set; }
         public class LoadAgentSessionRequestParams : TeaModel {
             /// <summary>
-            /// <para>The ACP extension parameters of DataWorks.</para>
+            /// <para>The ACP extension parameters for DataWorks.</para>
             /// </summary>
             [NameInMap("Meta")]
             [Validation(Required=false)]
             public LoadAgentSessionRequestParamsMeta Meta { get; set; }
             public class LoadAgentSessionRequestParamsMeta : TeaModel {
                 /// <summary>
-                /// <para>Pulls the subsequent SSE output from the specified position in a resumable transfer scenario.</para>
+                /// <para>The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public long? BeginLogOffset { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether this is a resumable transfer scenario. In scenarios where the SSE stream is unstable, such as network instability that causes the SSE connection to drop midway, you can use this flag to pull the SSE response data again from the breakpoint.</para>
+                /// <para>Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>

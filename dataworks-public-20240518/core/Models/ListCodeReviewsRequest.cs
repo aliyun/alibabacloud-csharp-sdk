@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The account ID of the specified reviewer. Exact match is used.</para>
+        /// <para>The account ID of the specified reviewer for an exact match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>209000000000000001</para>

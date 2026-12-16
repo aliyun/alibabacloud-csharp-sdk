@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateKnowledgeObjectRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token for the creation request. Keep the original request unchanged when retrying.</para>
+        /// <para>The client token for idempotent creation. Send the same request when retrying.</para>
         /// 
         /// <b>Example:</b>
         /// <para>create-document-001</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public CreateKnowledgeObjectRequestContentDocument Document { get; set; }
             public class CreateKnowledgeObjectRequestContentDocument : TeaModel {
                 /// <summary>
-                /// <para>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</para>
+                /// <para>Required when Text is present. Valid values: MARKDOWN or TEXT.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MARKDOWN</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ContentFormat { get; set; }
 
                 /// <summary>
-                /// <para>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</para>
+                /// <para>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Updated full text</para>
+                /// <para>Updated full body</para>
                 /// </summary>
                 [NameInMap("Text")]
                 [Validation(Required=false)]
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>This operation does not accept this branch. Use a build task to import YAML for new semantic models.</para>
+            /// <para>This operation does not accept this branch. To import a new semantic model, use a build task to import the YAML file.</para>
             /// </summary>
             [NameInMap("SemanticModel")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<CreateKnowledgeObjectRequestContentSemanticModelDatasets> Datasets { get; set; }
                 public class CreateKnowledgeObjectRequestContentSemanticModelDatasets : TeaModel {
                     /// <summary>
-                    /// <para>The document description.</para>
+                    /// <para>The description of the document.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Sales metrics and policy document</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.</para>
+                    /// <para>The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>maxcompute-table:::project_name:schema_name:table_name</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public List<CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields> Fields { get; set; }
                     public class CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields : TeaModel {
                         /// <summary>
-                        /// <para>The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.</para>
+                        /// <para>The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>BIGINT</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string DataType { get; set; }
 
                         /// <summary>
-                        /// <para>The document description.</para>
+                        /// <para>The description of the document.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Sales metrics and policy document</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>The document name. Existing objects are not overwritten based on the name.</para>
+                        /// <para>The name of the document. Existing objects are not overwritten based on the name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Business description</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The document name. Existing objects are not overwritten based on the name.</para>
+                    /// <para>The name of the document. Existing objects are not overwritten based on the name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Business description</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.</para>
+                    /// <para>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.</para>
                     /// </summary>
                     [NameInMap("PrimaryKey")]
                     [Validation(Required=false)]
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<CreateKnowledgeObjectRequestContentSemanticModelMetrics> Metrics { get; set; }
                 public class CreateKnowledgeObjectRequestContentSemanticModelMetrics : TeaModel {
                     /// <summary>
-                    /// <para>The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.</para>
+                    /// <para>The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>orders</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string DatasetName { get; set; }
 
                     /// <summary>
-                    /// <para>The document description.</para>
+                    /// <para>The description of the document.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Sales metrics and policy document</para>
@@ -175,14 +175,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The executable expression. It must include at least one dialect version and is not auto-completed by the model.</para>
+                    /// <para>The executable expression. It must include at least one dialect version and is not auto-generated by the model.</para>
                     /// </summary>
                     [NameInMap("Expression")]
                     [Validation(Required=false)]
                     public CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression Expression { get; set; }
                     public class CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression : TeaModel {
                         /// <summary>
-                        /// <para>The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.</para>
+                        /// <para>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.</para>
                         /// </summary>
                         [NameInMap("Dialects")]
                         [Validation(Required=false)]
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The document name. Existing objects are not overwritten based on the name.</para>
+                    /// <para>The name of the document. Existing objects are not overwritten based on the name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Business description</para>
@@ -235,14 +235,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.</para>
+                /// <para>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.</para>
                 /// </summary>
                 [NameInMap("Relationships")]
                 [Validation(Required=false)]
                 public List<CreateKnowledgeObjectRequestContentSemanticModelRelationships> Relationships { get; set; }
                 public class CreateKnowledgeObjectRequestContentSemanticModelRelationships : TeaModel {
                     /// <summary>
-                    /// <para>The SemanticDataset.Name of the starting point.</para>
+                    /// <para>The name of the starting SemanticDataset.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>orders</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string FromField { get; set; }
 
                         /// <summary>
-                        /// <para>The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</para>
+                        /// <para>The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>id</para>
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The document name. Existing objects are not overwritten based on the name.</para>
+                    /// <para>The name of the document. Existing objects are not overwritten based on the name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Business description</para>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The SemanticDataset.Name of the ending point.</para>
+                    /// <para>The name of the destination SemanticDataset.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>customers</para>
@@ -307,7 +307,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The document description.</para>
+        /// <para>The description of the document.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Sales metrics and policy document</para>
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string KnowledgeBaseId { get; set; }
 
         /// <summary>
-        /// <para>The document name. Existing objects are not overwritten based on the name.</para>
+        /// <para>The name of the document. Existing objects are not overwritten based on the name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -350,7 +350,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.</para>
+        /// <para>The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345678-1234-4234-8234-123456789abd</para>

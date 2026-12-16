@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class DeleteKnowledgeObjectRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the knowledge base to which the object belongs.</para>
+        /// <para>The knowledge base to which the object belongs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

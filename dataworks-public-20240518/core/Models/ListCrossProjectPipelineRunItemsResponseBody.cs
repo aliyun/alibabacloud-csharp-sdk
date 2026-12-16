@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListCrossProjectPipelineRunItemsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business response.</para>
+        /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PageNumber&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:1,&quot;PipelineRunItems&quot;:[{&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;IsRoot&quot;:true,&quot;Status&quot;:&quot;Ready&quot;}]}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of items per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The list of deployment items for the root object and its child objects snapshotted in the cross-workspace deployment pipeline.</para>
+            /// <para>The list of deployment items recorded in the cross-workspace deployment pipeline for the root object and its child objects.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;IsRoot&quot;:true,&quot;Status&quot;:&quot;Ready&quot;}]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems> PipelineRunItems { get; set; }
             public class ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems : TeaModel {
                 /// <summary>
-                /// <para>The type of the change.</para>
+                /// <para>The change type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ADD</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the object is a root object.</para>
+                /// <para>Specifies whether the object is a root object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Specifies whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

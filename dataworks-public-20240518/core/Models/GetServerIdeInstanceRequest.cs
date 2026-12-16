@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetServerIdeInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.</para>
+        /// <para>The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

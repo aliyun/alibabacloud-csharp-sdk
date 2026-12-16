@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class UpdateAlertRuleShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the rule.</para>
+        /// <para>Specifies whether to enable the alert rule. This parameter is required. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +24,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The rule ID.</para>
+        /// <para>The ID of the alert rule to update. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules">ListAlertRules</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>105412</para>
@@ -30,7 +34,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The name of the rule.</para>
+        /// <para>The name of the alert rule. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>collection_name</para>
@@ -40,14 +44,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The configuration for the alert notification.</para>
+        /// <para>The alert notification configuration.</para>
         /// </summary>
         [NameInMap("Notification")]
         [Validation(Required=false)]
         public string NotificationShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account used by the owner of the rule.</para>
+        /// <para>The UID of the Alibaba Cloud account of the alert rule owner. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>193379****</para>
@@ -57,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The alert triggering condition.</para>
+        /// <para>The condition that triggers the alert. This parameter is required.</para>
         /// </summary>
         [NameInMap("TriggerCondition")]
         [Validation(Required=false)]

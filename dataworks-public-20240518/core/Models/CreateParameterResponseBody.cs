@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateParameterResponseBody : TeaModel {
         /// <summary>
-        /// <para>The parameter ID.</para>
+        /// <para>The ID of the created parameter. You can pass this ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetParameter">GetParameter</a> to query the parameter details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123</para>

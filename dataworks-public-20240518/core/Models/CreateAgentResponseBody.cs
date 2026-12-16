@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public CreateAgentResponseBodyAgent Agent { get; set; }
         public class CreateAgentResponseBodyAgent : TeaModel {
             /// <summary>
-            /// <para>The saved suite references. Official resources return the source and directory ID. The published artifact version is represented by PackageVersion.</para>
+            /// <para>The associated expert suites.</para>
             /// </summary>
             [NameInMap("ExpertSuites")]
             [Validation(Required=false)]
             public List<CreateAgentResponseBodyAgentExpertSuites> ExpertSuites { get; set; }
             public class CreateAgentResponseBodyAgentExpertSuites : TeaModel {
                 /// <summary>
-                /// <para>This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official suite artifact version.</para>
+                /// <para>The artifact version of the official suite.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.1.0.202610211408</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? Version { get; set; }
 
                 /// <summary>
-                /// <para>The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.</para>
+                /// <para>The version selection expression.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>^1.2.3</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The creation time, expressed as a timestamp in milliseconds.</para>
+            /// <para>The time when the agent was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1780555634000</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The last modification time, expressed as a timestamp in milliseconds.</para>
+            /// <para>The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1780555634000</para>
@@ -96,7 +96,46 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public long? GmtModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the agent.</para>
+            /// <para>The default configurations of the agent after this save operation. Sessions and single-turn prompts can overwrite the settings by field.</para>
+            /// </summary>
+            [NameInMap("InitialConfigOptions")]
+            [Validation(Required=false)]
+            public CreateAgentResponseBodyAgentInitialConfigOptions InitialConfigOptions { get; set; }
+            public class CreateAgentResponseBodyAgentInitialConfigOptions : TeaModel {
+                /// <summary>
+                /// <para>The default execution mode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>plan</para>
+                /// </summary>
+                [NameInMap("Mode")]
+                [Validation(Required=false)]
+                public string Mode { get; set; }
+
+                /// <summary>
+                /// <para>The default model identifier.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>qwen4-max</para>
+                /// </summary>
+                [NameInMap("Model")]
+                [Validation(Required=false)]
+                public string Model { get; set; }
+
+                /// <summary>
+                /// <para>The default reasoning effort.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>high</para>
+                /// </summary>
+                [NameInMap("ReasoningEffort")]
+                [Validation(Required=false)]
+                public string ReasoningEffort { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The agent name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-agent</para>
@@ -106,7 +145,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The saved skill references. Official skills return a fixed PackageVersion after the agent is published.</para>
+            /// <para>The associated skills.</para>
             /// </summary>
             [NameInMap("Skills")]
             [Validation(Required=false)]
@@ -123,7 +162,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official artifact version.</para>
+                /// <para>The artifact version of the official skill.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.6.0.202608201110</para>
@@ -153,7 +192,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The release version number of the custom skill.</para>
+                /// <para>The published version number of the custom skill.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -163,7 +202,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public int? Version { get; set; }
 
                 /// <summary>
-                /// <para>The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.</para>
+                /// <para>The version selection expression.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>^1.2.3</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class RetryKnowledgeBaseBuildTaskInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency key for the retry operation. Keep the original value when you resend the same request, and use a new token when you initiate another retry.</para>
+        /// <para>The idempotency token for this retry operation. To resend the same request, reuse the token. For a new retry, use a new token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>retry-001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the knowledge base.</para>
+        /// <para>The ID of the associated knowledge base.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

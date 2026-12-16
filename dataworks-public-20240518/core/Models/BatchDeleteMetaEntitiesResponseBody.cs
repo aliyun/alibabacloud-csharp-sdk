@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class BatchDeleteMetaEntitiesResponseBody : TeaModel {
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1FC02D76-4A94-5D97-B52C-00A031B95359</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of entity deletion results, which returns the success status and failure reason for each entity.</para>
+        /// <para>The list of entity deletion results. This parameter returns the success status and failure reason for each entity.</para>
         /// </summary>
         [NameInMap("Results")]
         [Validation(Required=false)]
         public List<MetaEntityWriteResult> Results { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. When some entities fail, this field still returns true. Check Results[].Success and Results[].ErrorMessage for individual results.</para>
+        /// <para>Indicates whether the request was successful. If some entities fail to be deleted, this parameter still returns true. For the result of each entity, see the Success and ErrorMessage parameters in the Results array.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[]</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

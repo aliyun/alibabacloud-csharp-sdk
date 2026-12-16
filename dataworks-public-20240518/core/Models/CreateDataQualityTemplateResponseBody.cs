@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateDataQualityTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the created rule template.</para>
+        /// <para>The ID of the created rule template. If <c>identity</c> is specified in <c>Spec</c>, this identifier is returned. The format of a system-generated template ID is <c>USER_DEFINED:&lt;number&gt;</c>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>USER-DEFINED:2001</para>
+        /// <para>USER_DEFINED:2001</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
