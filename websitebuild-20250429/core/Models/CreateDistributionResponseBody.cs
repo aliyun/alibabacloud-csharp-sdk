@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class CreateDistributionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed cause of access denial.</para>
+        /// <para>The detailed reason for access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string BatchId { get; set; }
 
             /// <summary>
-            /// <para>The creation time, in milliseconds.</para>
+            /// <para>The creation time. The value is a millisecond timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1767225600000</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string FailReason { get; set; }
 
                 /// <summary>
-                /// <para>The channel-specific publishing fields in JSON format.</para>
+                /// <para>The JSON string of channel-specific publishing fields.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string PublishConfig { get; set; }
 
                 /// <summary>
-                /// <para>The publish time, in milliseconds.</para>
+                /// <para>The publishing time. The value is a millisecond timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1767225600000</para>

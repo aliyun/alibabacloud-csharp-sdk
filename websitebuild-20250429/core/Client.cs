@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容聚合</para>
+        /// <para>Aggregates site content.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容聚合</para>
+        /// <para>Aggregates site content.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -399,7 +399,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容聚合</para>
+        /// <para>Aggregates site content.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -417,7 +417,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容聚合</para>
+        /// <para>Aggregates site content.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3335,7 +3335,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容创建</para>
+        /// <para>Creates a site content record.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -3395,7 +3395,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容创建</para>
+        /// <para>Creates a site content record.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -3455,7 +3455,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容创建</para>
+        /// <para>Creates a site content record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3473,7 +3473,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容创建</para>
+        /// <para>Creates a site content record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4651,7 +4651,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// <para>Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4705,7 +4705,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// <para>Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4759,7 +4759,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// <para>Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4777,7 +4777,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</para>
+        /// <para>Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4795,12 +4795,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4831,6 +4831,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Channels"] = request.ChannelsShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -4852,12 +4856,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4888,6 +4892,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Channels"] = request.ChannelsShrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WebsiteId))
+            {
+                query["WebsiteId"] = request.WebsiteId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -4909,12 +4917,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4932,12 +4940,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates and distributes channel drafts.</para>
+        /// <para>Generates channel drafts for distribution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5847,7 +5855,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容软删</para>
+        /// <para>Soft deletes a site content record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5905,7 +5913,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容软删</para>
+        /// <para>Soft deletes a site content record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5963,7 +5971,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容软删</para>
+        /// <para>Soft deletes a site content record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5981,7 +5989,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容软删</para>
+        /// <para>Soft deletes a site content record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8551,6 +8559,134 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ExportRbacConfigWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAppInstanceShareUrlForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAppInstanceShareUrlForPartnerResponse
+        /// </returns>
+        public GenerateAppInstanceShareUrlForPartnerResponse GenerateAppInstanceShareUrlForPartnerWithOptions(GenerateAppInstanceShareUrlForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PublishOrderId))
+            {
+                query["PublishOrderId"] = request.PublishOrderId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GenerateAppInstanceShareUrlForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GenerateAppInstanceShareUrlForPartnerResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAppInstanceShareUrlForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAppInstanceShareUrlForPartnerResponse
+        /// </returns>
+        public async Task<GenerateAppInstanceShareUrlForPartnerResponse> GenerateAppInstanceShareUrlForPartnerWithOptionsAsync(GenerateAppInstanceShareUrlForPartnerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PublishOrderId))
+            {
+                query["PublishOrderId"] = request.PublishOrderId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GenerateAppInstanceShareUrlForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GenerateAppInstanceShareUrlForPartnerResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAppInstanceShareUrlForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAppInstanceShareUrlForPartnerResponse
+        /// </returns>
+        public GenerateAppInstanceShareUrlForPartnerResponse GenerateAppInstanceShareUrlForPartner(GenerateAppInstanceShareUrlForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GenerateAppInstanceShareUrlForPartnerWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAppInstanceShareUrlForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAppInstanceShareUrlForPartnerResponse
+        /// </returns>
+        public async Task<GenerateAppInstanceShareUrlForPartnerResponse> GenerateAppInstanceShareUrlForPartnerAsync(GenerateAppInstanceShareUrlForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GenerateAppInstanceShareUrlForPartnerWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -11883,7 +12019,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11929,7 +12065,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11975,7 +12111,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11993,7 +12129,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</para>
+        /// <para>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12851,7 +12987,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the website requirement analysis details.</para>
+        /// <para>Queries the details of website requirement analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12893,7 +13029,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the website requirement analysis details.</para>
+        /// <para>Queries the details of website requirement analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12935,7 +13071,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the website requirement analysis details.</para>
+        /// <para>Queries the details of website requirement analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12953,7 +13089,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the website requirement analysis details.</para>
+        /// <para>Queries the details of website requirement analysis.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13511,12 +13647,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13558,12 +13694,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13605,12 +13741,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13628,12 +13764,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
+        /// <para>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
+        /// <para>This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22759,7 +22895,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容查询</para>
+        /// <para>Queries site content records.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -22871,7 +23007,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容查询</para>
+        /// <para>Queries site content records.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -22983,7 +23119,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容查询</para>
+        /// <para>Queries site content records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23001,7 +23137,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>站点内容查询</para>
+        /// <para>Queries site content records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27183,12 +27319,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27230,12 +27366,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27277,12 +27413,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27300,12 +27436,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retries a publish operation.</para>
+        /// <para>Retries publishing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29715,12 +29851,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
+        /// <para>Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
+        /// <para>This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29774,12 +29910,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
+        /// <para>Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
+        /// <para>This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29833,12 +29969,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
+        /// <para>Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
+        /// <para>This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29856,12 +29992,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</para>
+        /// <para>Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</para>
+        /// <para>This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.</para>
         /// </description>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class GetAppWebsiteRequirementAnalysisForPartnerRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the customer website instance. Design service authorization for the current site is required.</para>
+        /// <para>The customer website instance ID. Requires design service authorization for the current site.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

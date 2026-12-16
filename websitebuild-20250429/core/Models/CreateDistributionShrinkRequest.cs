@@ -28,6 +28,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [Validation(Required=false)]
         public string ChannelsShrink { get; set; }
 
+        /// <summary>
+        /// <para>The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>WS123456</para>
+        /// </summary>
+        [NameInMap("WebsiteId")]
+        [Validation(Required=false)]
+        public string WebsiteId { get; set; }
+
     }
 
 }

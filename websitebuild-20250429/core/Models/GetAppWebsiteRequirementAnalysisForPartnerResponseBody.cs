@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule Module { get; set; }
         public class GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The Markdown content of the website requirement analysis for the original customer website building conversation. This field is returned only when the status is READY.</para>
+            /// <para>The website requirement analysis Markdown for the original customer website building conversation. Returned only when the status is READY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Build a corporate website to showcase products and contact information</para>
@@ -29,10 +29,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             /// <summary>
             /// <para>The analysis status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>READY: The analysis is completed.</description></item>
-            /// <item><description>EMPTY: No customer history is available.</description></item>
-            /// <item><description>PENDING: The analysis is in progress. You can query the same instance later.</description></item>
-            /// <item><description>FAILED: The analysis failed.</description></item>
+            /// <item><description>READY: Completed.</description></item>
+            /// <item><description>EMPTY: No customer history.</description></item>
+            /// <item><description>PENDING: Analysis in progress. You can query the same instance later.</description></item>
+            /// <item><description>FAILED: Analysis failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string AnalysisStatus { get; set; }
 
             /// <summary>
-            /// <para>The customer input revision identifier. This field is returned only when the status is READY.</para>
+            /// <para>The customer input revision identifier. Returned only when the status is READY.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rev-1</para>

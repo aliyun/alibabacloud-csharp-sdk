@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class SaveChannelDraftShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The content of the channel (outside China only).</para>
+        /// <para>The channel content (outside China only).</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Introduces the main features and usage of the website</para>
+        /// <para>Describes the main features and usage of the website</para>
         /// </summary>
         [NameInMap("AdaptedContent")]
         [Validation(Required=false)]
         public string AdaptedContent { get; set; }
 
         /// <summary>
-        /// <para>The title of the channel.</para>
+        /// <para>The channel title.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Website features and user guide</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AdaptedTitle { get; set; }
 
         /// <summary>
-        /// <para>The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.</para>
+        /// <para>The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Sample publishing account</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ChannelAccountName { get; set; }
 
         /// <summary>
-        /// <para>The collection of cover images for the channel. This parameter overwrites all existing cover images.</para>
+        /// <para>The collection of channel cover images (full overwrite).</para>
         /// </summary>
         [NameInMap("CoverImages")]
         [Validation(Required=false)]

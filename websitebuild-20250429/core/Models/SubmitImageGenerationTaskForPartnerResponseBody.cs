@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class SubmitImageGenerationTaskForPartnerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.</para>
+        /// <para>The detailed cause of access denial. Returned only in scenarios such as RAM authentication failures.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error code returned by the platform to supplement the specific error.</para>
+        /// <para>The dynamic error code returned by the platform, which is used to supplement the specific error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ERROR-oo1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace parameter placeholders in the error message.</para>
+        /// <para>The dynamic error message, which is used to replace parameter placeholders in the error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SYSTEM_ERROR</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The list of error parameters returned to describe the parameters involved in the error.</para>
+        /// <para>The list of error parameters returned, which is used to describe the parameters involved in the error.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
         public List<object> ErrorArgs { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the request fails. This parameter is empty when the request is successful.</para>
+        /// <para>The error code returned when the request fails. Empty when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PartnerImage.InvalidRequest</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the request fails. This parameter is empty when the request is successful.</para>
+        /// <para>The error message returned when the request fails. Empty when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid image generation parameters. Metering requires a specified site and a maximum of 10 images per batch</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public SubmitImageGenerationTaskForPartnerResponseBodyModule Module { get; set; }
         public class SubmitImageGenerationTaskForPartnerResponseBodyModule : TeaModel {
             /// <summary>
-            /// <para>The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.</para>
+            /// <para>The status is PENDING upon initial acceptance. Idempotent replay returns the current execution status of the original task. Refer to the query API snapshot for image and partial failure details.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PENDING</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which is used to locate and troubleshoot call issues.</para>
+        /// <para>The unique identifier of the request, which is used to locate and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C6B99AC-39EC-5350-874C-204128C905E6</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The root cause error code used to troubleshoot downstream or internal service exceptions.</para>
+        /// <para>The root cause error code, which is used to troubleshoot downstream or internal service exceptions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SYSTEM.ERROR</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RootErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The root cause error message used to troubleshoot downstream or internal service exceptions.</para>
+        /// <para>The root cause error message, which is used to troubleshoot downstream or internal service exceptions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>System exception</para>
@@ -153,14 +153,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RootErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.</para>
+        /// <para>Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the images are generated.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.</para>
+        /// <para>The synchronous processing identifier compatible with the existing result structure. It does not indicate that the image generation task is synchronously completed.</para>
         /// </summary>
         [NameInMap("Synchro")]
         [Validation(Required=false)]

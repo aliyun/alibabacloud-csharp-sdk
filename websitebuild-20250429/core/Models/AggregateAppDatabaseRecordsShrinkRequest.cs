@@ -9,38 +9,83 @@ using Tea;
 namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class AggregateAppDatabaseRecordsShrinkRequest : TeaModel {
+        /// <summary>
+        /// <para>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>WS20261215090000000001</para>
+        /// </summary>
         [NameInMap("BizId")]
         [Validation(Required=false)]
         public string BizId { get; set; }
 
+        /// <summary>
+        /// <para>The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>status</para>
+        /// </summary>
         [NameInMap("DistinctField")]
         [Validation(Required=false)]
         public string DistinctField { get; set; }
 
+        /// <summary>
+        /// <para>The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.</para>
+        /// </summary>
         [NameInMap("Filters")]
         [Validation(Required=false)]
         public string FiltersShrink { get; set; }
 
+        /// <summary>
+        /// <para>The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.</para>
+        /// </summary>
         [NameInMap("GroupBy")]
         [Validation(Required=false)]
         public string GroupByShrink { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to include soft-deleted primary records. Default value: false.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
         [NameInMap("IncludeDeleted")]
         [Validation(Required=false)]
         public bool? IncludeDeleted { get; set; }
 
+        /// <summary>
+        /// <para>The maximum number of rows to return in the statistics result. The maximum value is 2000.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>100</para>
+        /// </summary>
         [NameInMap("Limit")]
         [Validation(Required=false)]
         public int? Limit { get; set; }
 
+        /// <summary>
+        /// <para>The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.</para>
+        /// </summary>
         [NameInMap("Metrics")]
         [Validation(Required=false)]
         public string MetricsShrink { get; set; }
 
+        /// <summary>
+        /// <para>The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>group_agg</para>
+        /// </summary>
         [NameInMap("Mode")]
         [Validation(Required=false)]
         public string Mode { get; set; }
 
+        /// <summary>
+        /// <para>The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>products</para>
+        /// </summary>
         [NameInMap("Table")]
         [Validation(Required=false)]
         public string Table { get; set; }
