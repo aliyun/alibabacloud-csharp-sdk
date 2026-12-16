@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class GetVideoCreativeGenerationJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format.</para>
+        /// <para>The job creation time in UTC (yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-02-06T18:53:34.001+08:00</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The error code. This field is returned only when the job status is Failed.</para>
+        /// <para>The error code, which is returned when the job status is Failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WorkflowTaskFailed</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was completed. The time is displayed in UTC.</para>
+        /// <para>The job completion time in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-02-06T18:53:34.001+08:00</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The task result. This field is valid only when the node status is Succeeded. Each element represents a single-language video output.</para>
+        /// <para>The task result, which is valid only when the node is in the Succeeded state. Each element represents a single-language produced video.</para>
         /// </summary>
         [NameInMap("JobResult")]
         [Validation(Required=false)]
         public List<GetVideoCreativeGenerationJobResponseBodyJobResult> JobResult { get; set; }
         public class GetVideoCreativeGenerationJobResponseBodyJobResult : TeaModel {
             /// <summary>
-            /// <para>The ID of the online editing project.</para>
+            /// <para>The online editing project ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>01a6adbbd181437eb5030d3d93e0182d</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string OutputLanguage { get; set; }
 
             /// <summary>
-            /// <para>The download URL of the produced video. The URL is signed and time-sensitive.</para>
+            /// <para>The download URL of the produced video. The URL is signed and time-limited.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://test.oss-cn-shanghai.aliyuncs.com/test.mp4">https://test.oss-cn-shanghai.aliyuncs.com/test.mp4</a></para>
@@ -99,7 +99,13 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         }
 
         /// <summary>
-        /// <para>The job status. Valid values: Running, Succeeded, and Failed.</para>
+        /// <para>The job status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Created: The job is created.</description></item>
+        /// <item><description>Executing: The job is running.</description></item>
+        /// <item><description>Finished: The job succeeded.</description></item>
+        /// <item><description>Failed: The job failed.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Succeeded</para>
@@ -119,7 +125,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The user-defined parameter. This value is returned as is.</para>
+        /// <para>The user-defined parameters, which are returned as-is.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12374214127312673137132</para>

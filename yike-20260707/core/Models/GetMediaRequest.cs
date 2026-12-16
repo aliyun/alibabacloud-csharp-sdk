@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class GetMediaRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the validity period, in seconds, of the file URL that requires authentication for access.</para>
+        /// <para>Specifies the validity period, in seconds, for accessing file URLs that require authentication.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600</para>
@@ -20,6 +20,8 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public long? AuthTimeout { get; set; }
 
         /// <summary>
+        /// <para>The business configuration. The value is a JSON string.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>{&quot;UrlType&quot;:&quot;raw&quot;}</para>
         /// </summary>
@@ -38,7 +40,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string InputURL { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media asset. If this parameter is specified, the query is performed based on this ID and the system verifies whether it is a valid media asset ID.</para>
+        /// <para>The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.</para>
         /// 
         /// <b>Example:</b>
         /// <para><b><b>20b48fb04483915d4f2cd8ac</b></b></para>

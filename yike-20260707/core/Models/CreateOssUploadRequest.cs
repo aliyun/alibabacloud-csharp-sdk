@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class CreateOssUploadRequest : TeaModel {
         /// <summary>
-        /// <para>The <b>business configuration JSON</b>, which includes ProductionId and FolderId.</para>
+        /// <para><b>The business configuration JSON</b>, which includes ProductionId and FolderId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ProductionId&quot;: &quot;pd_***&quot;, &quot;FolderId&quot;: &quot;fd_***&quot;}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string CredentialType { get; set; }
 
         /// <summary>
-        /// <para>The file name extension, such as mp4, wav, or png. Do not include the dot. If this parameter is missing, <c>MissingParameter</c> is returned.</para>
+        /// <para>The file name extension, such as mp4, wav, or png. Do not include a period. If this parameter is missing, the MissingParameter error is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string FileExt { get; set; }
 
         /// <summary>
-        /// <para>The file type. Valid values: <c>Media</c> (default), <c>StoryboardInput</c>, <c>ImageFusion</c>, <c>AIAppParams</c>, <c>Workflow</c>, and <c>CommonFile</c>. If an invalid value is specified, <c>InvalidParameter</c> is returned. This value is used as a path segment in the <c>ObjectKey</c> and is converted to lowercase.</para>
+        /// <para>The file type. Valid values: Media (default), StoryboardInput, ImageFusion, AIAppParams, Workflow, and CommonFile. If an invalid value is specified, the InvalidParameter error is returned. This value is used as a path segment in the ObjectKey and is converted to lowercase.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Media</para>

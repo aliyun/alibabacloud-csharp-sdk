@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string AvatarPortrait { get; set; }
 
         /// <summary>
-        /// <para>The duration.</para>
+        /// <para>The target duration in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string EnableAvatar { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to completely replace the existing shots. This is a Boolean value. Default value: false. If this parameter is set to false and the existing shots are not empty, the request is rejected. If this parameter is set to true, the generated script completely replaces the shots[] array.</para>
+        /// <para>Specifies whether to overwrite the existing shots. Default value: false. If this parameter is set to false and the existing shots are not empty, the request is rejected. If this parameter is set to true, the generated script overwrites the existing shots.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,10 +50,10 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public bool? OverwriteShots { get; set; }
 
         /// <summary>
-        /// <para>The script generation parameters in JSON string format. Fields for the default policy include theme, sellingPoints (an array of selling points), shotCount (the expected number of shots), and styleOverride. If not specified, the system uses the storyboard metadata by default. Fields for the broadcast policy include TextType (the system rejects a value of 1. Version 1 only supports the voiceover script semantics, which is 2), TextContent (voiceover script text or an HTTP/HTTPS URL, up to 10,000 characters), SubjectAnchor, VisualComposition, and ShotlistSpec (whitelist: financial and creator-talk).</para>
+        /// <para>The script generation parameters in JSON string format. For the default policy, the fields include theme, sellingPoints (array of selling points), shotCount (expected number of shots), and styleOverride. If not specified, the storyboard metadata is used by default. For the broadcast policy, the fields include TextType (a value of 1 is rejected; v1 only supports the voiceover script semantics, which is 2), TextContent (voiceover script text or HTTP/HTTPS URL, up to 10,000 characters), SubjectAnchor, VisualComposition, and ShotlistSpec (whitelist: financial and creator-talk).</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;TextContent&quot;:&quot;Welcome to today&quot;s financial news briefing. xxx, that concludes today&quot;s financial news briefing. Thank you for watching.&quot;}</para>
+        /// <para>{&quot;TextContent&quot;:&quot;Welcome to today&quot;s financial news briefing. xxx, that is all for today&quot;s financial news briefing. Thank you for watching.&quot;}</para>
         /// </summary>
         [NameInMap("ScriptParams")]
         [Validation(Required=false)]

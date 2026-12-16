@@ -942,16 +942,16 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
+        /// <para>Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</description></item>
-        /// <item><description>The <c>FileExt</c> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</description></item>
-        /// <item><description>The <c>FileType</c> parameter is optional. The default value is <c>Media</c>. This parameter affects the path segment in the returned <c>ObjectKey</c>.</description></item>
+        /// <item><description>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</description></item>
+        /// <item><description>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</description></item>
+        /// <item><description>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1010,16 +1010,16 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
+        /// <para>Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</description></item>
-        /// <item><description>The <c>FileExt</c> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</description></item>
-        /// <item><description>The <c>FileType</c> parameter is optional. The default value is <c>Media</c>. This parameter affects the path segment in the returned <c>ObjectKey</c>.</description></item>
+        /// <item><description>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</description></item>
+        /// <item><description>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</description></item>
+        /// <item><description>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1078,16 +1078,16 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
+        /// <para>Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</description></item>
-        /// <item><description>The <c>FileExt</c> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</description></item>
-        /// <item><description>The <c>FileType</c> parameter is optional. The default value is <c>Media</c>. This parameter affects the path segment in the returned <c>ObjectKey</c>.</description></item>
+        /// <item><description>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</description></item>
+        /// <item><description>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</description></item>
+        /// <item><description>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1106,16 +1106,16 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
+        /// <para>Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</description></item>
-        /// <item><description>The <c>FileExt</c> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</description></item>
-        /// <item><description>The <c>FileType</c> parameter is optional. The default value is <c>Media</c>. This parameter affects the path segment in the returned <c>ObjectKey</c>.</description></item>
+        /// <item><description>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</description></item>
+        /// <item><description>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</description></item>
+        /// <item><description>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1282,7 +1282,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1364,7 +1364,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1446,7 +1446,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1464,7 +1464,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</para>
+        /// <para>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2634,7 +2634,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an AI workflow task.</para>
+        /// <para>Retrieves an intelligent workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2680,7 +2680,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an AI workflow task.</para>
+        /// <para>Retrieves an intelligent workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2726,7 +2726,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an AI workflow task.</para>
+        /// <para>Retrieves an intelligent workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2744,7 +2744,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves an AI workflow task.</para>
+        /// <para>Retrieves an intelligent workflow task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3982,7 +3982,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries video creative generation jobs.</para>
+        /// <para>Queries a video creative generation job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4024,7 +4024,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries video creative generation jobs.</para>
+        /// <para>Queries a video creative generation job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4066,7 +4066,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries video creative generation jobs.</para>
+        /// <para>Queries a video creative generation job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4084,7 +4084,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries video creative generation jobs.</para>
+        /// <para>Queries a video creative generation job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4238,6 +4238,126 @@ namespace AlibabaCloud.SDK.Yike20260707
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetVideoDetextJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetVideoEnhanceJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoEnhanceJobResponse
+        /// </returns>
+        public GetVideoEnhanceJobResponse GetVideoEnhanceJobWithOptions(GetVideoEnhanceJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetVideoEnhanceJob",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetVideoEnhanceJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetVideoEnhanceJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoEnhanceJobResponse
+        /// </returns>
+        public async Task<GetVideoEnhanceJobResponse> GetVideoEnhanceJobWithOptionsAsync(GetVideoEnhanceJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetVideoEnhanceJob",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetVideoEnhanceJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetVideoEnhanceJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoEnhanceJobResponse
+        /// </returns>
+        public GetVideoEnhanceJobResponse GetVideoEnhanceJob(GetVideoEnhanceJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetVideoEnhanceJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetVideoEnhanceJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoEnhanceJobResponse
+        /// </returns>
+        public async Task<GetVideoEnhanceJobResponse> GetVideoEnhanceJobAsync(GetVideoEnhanceJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetVideoEnhanceJobWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4880,7 +5000,7 @@ namespace AlibabaCloud.SDK.Yike20260707
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API operation queries media content understanding jobs.</para>
+        /// <para>This API queries media content understanding jobs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4988,7 +5108,7 @@ namespace AlibabaCloud.SDK.Yike20260707
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API operation queries media content understanding jobs.</para>
+        /// <para>This API queries media content understanding jobs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5096,7 +5216,7 @@ namespace AlibabaCloud.SDK.Yike20260707
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API operation queries media content understanding jobs.</para>
+        /// <para>This API queries media content understanding jobs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5120,7 +5240,7 @@ namespace AlibabaCloud.SDK.Yike20260707
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API operation queries media content understanding jobs.</para>
+        /// <para>This API queries media content understanding jobs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5458,7 +5578,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of media folders in a specified project.</para>
+        /// <para>Queries the media folders in a specified project. Pagination is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5517,7 +5637,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of media folders in a specified project.</para>
+        /// <para>Queries the media folders in a specified project. Pagination is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5576,7 +5696,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of media folders in a specified project.</para>
+        /// <para>Queries the media folders in a specified project. Pagination is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -5603,7 +5723,7 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of media folders in a specified project.</para>
+        /// <para>Queries the media folders in a specified project. Pagination is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7654,6 +7774,190 @@ namespace AlibabaCloud.SDK.Yike20260707
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Submits a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoEnhanceJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoEnhanceJobResponse
+        /// </returns>
+        public SubmitVideoEnhanceJobResponse SubmitVideoEnhanceJobWithOptions(SubmitVideoEnhanceJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Height))
+            {
+                query["Height"] = request.Height;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Input))
+            {
+                query["Input"] = request.Input;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobParams))
+            {
+                query["JobParams"] = request.JobParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Output))
+            {
+                query["Output"] = request.Output;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetShortEdge))
+            {
+                query["TargetShortEdge"] = request.TargetShortEdge;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            {
+                query["UserData"] = request.UserData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Width))
+            {
+                query["Width"] = request.Width;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitVideoEnhanceJob",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitVideoEnhanceJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoEnhanceJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoEnhanceJobResponse
+        /// </returns>
+        public async Task<SubmitVideoEnhanceJobResponse> SubmitVideoEnhanceJobWithOptionsAsync(SubmitVideoEnhanceJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Height))
+            {
+                query["Height"] = request.Height;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Input))
+            {
+                query["Input"] = request.Input;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobParams))
+            {
+                query["JobParams"] = request.JobParams;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Output))
+            {
+                query["Output"] = request.Output;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetShortEdge))
+            {
+                query["TargetShortEdge"] = request.TargetShortEdge;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            {
+                query["UserData"] = request.UserData;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Width))
+            {
+                query["Width"] = request.Width;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitVideoEnhanceJob",
+                Version = "2026-07-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitVideoEnhanceJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoEnhanceJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoEnhanceJobResponse
+        /// </returns>
+        public SubmitVideoEnhanceJobResponse SubmitVideoEnhanceJob(SubmitVideoEnhanceJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitVideoEnhanceJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a video enhancement task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoEnhanceJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoEnhanceJobResponse
+        /// </returns>
+        public async Task<SubmitVideoEnhanceJobResponse> SubmitVideoEnhanceJobAsync(SubmitVideoEnhanceJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitVideoEnhanceJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Submits a video generation task.</para>
         /// </summary>
         /// 
@@ -7694,6 +7998,10 @@ namespace AlibabaCloud.SDK.Yike20260707
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobType))
             {
                 query["JobType"] = request.JobType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MediaProcessing))
+            {
+                query["MediaProcessing"] = request.MediaProcessing;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
             {
@@ -7780,6 +8088,10 @@ namespace AlibabaCloud.SDK.Yike20260707
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobType))
             {
                 query["JobType"] = request.JobType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MediaProcessing))
+            {
+                query["MediaProcessing"] = request.MediaProcessing;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
             {

@@ -10,8 +10,10 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class ImportMediaRequest : TeaModel {
         /// <summary>
+        /// <para>The archive location of the media asset, in JSON format. You can specify ProductionId (project ID) and FolderId (folder ID). If you do not specify this parameter, the media asset is archived in the default project and default folder.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>{&quot;UrlType&quot;:&quot;raw&quot;}</para>
+        /// <para>{&quot;ProductionId&quot;:&quot;pd_158518******8001&quot;}</para>
         /// </summary>
         [NameInMap("BizConfig")]
         [Validation(Required=false)]
@@ -68,7 +70,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string EntityId { get; set; }
 
         /// <summary>
-        /// <para>The media asset source. Set this parameter to url.</para>
+        /// <para>The source of the media asset. Set this parameter to url.</para>
         /// 
         /// <b>Example:</b>
         /// <para>url</para>
@@ -148,7 +150,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string Title { get; set; }
 
         /// <summary>
-        /// <para>The user data. Maximum size: 1024 bytes.</para>
+        /// <para>The user data. The maximum size is 1,024 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -157,6 +159,12 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         [Validation(Required=false)]
         public string UserData { get; set; }
 
+        /// <summary>
+        /// <para>The properties of the media asset, in JSON format. Required properties that are not specified are populated with default values.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;MainUserId&quot;:&quot;158518******8001&quot;,&quot;MediaAssetType&quot;:&quot;HistoricalUpload&quot;}</para>
+        /// </summary>
         [NameInMap("YikeAssetConfig")]
         [Validation(Required=false)]
         public string YikeAssetConfig { get; set; }

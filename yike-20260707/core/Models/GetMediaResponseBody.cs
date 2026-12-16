@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Channels { get; set; }
 
                     /// <summary>
-                    /// <para>The long name of the codec format.</para>
+                    /// <para>The long name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AAC (Advanced Audio Coding)</para>
@@ -320,7 +320,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the file was last modified.</para>
+                    /// <para>The time when the file was modified.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2020-12-26T04:11:10Z</para>
@@ -352,14 +352,14 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 }
 
                 /// <summary>
-                /// <para>The subtitle stream information. A media asset may contain multiple subtitle streams.</para>
+                /// <para>The subtitle stream information. A media asset may have multiple subtitle streams.</para>
                 /// </summary>
                 [NameInMap("SubtitleStreamInfoList")]
                 [Validation(Required=false)]
                 public List<GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList> SubtitleStreamInfoList { get; set; }
                 public class GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList : TeaModel {
                     /// <summary>
-                    /// <para>The long name of the codec format.</para>
+                    /// <para>The long name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>SubRip Text</para>
@@ -488,7 +488,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>The long name of the codec format.</para>
+                    /// <para>The long name of the codec.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</para>
@@ -588,7 +588,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>The index of the video stream.</para>
+                    /// <para>The video stream index.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -749,7 +749,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string CategoryName { get; set; }
 
                 /// <summary>
-                /// <para>The cover URL, which includes an authenticated access address.</para>
+                /// <para>The cover URL. This is a URL with an authenticated access address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg">https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg</a></para>
@@ -789,7 +789,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
-                /// <para>The publicly accessible HTTP URL. This corresponds to the request parameter value of the media asset registration API.</para>
+                /// <para>The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a></para>
@@ -829,7 +829,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                 public string MediaType { get; set; }
 
                 /// <summary>
-                /// <para>The time when the media asset was last modified.</para>
+                /// <para>The time when the media asset was modified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-26T04:11:08Z</para>
@@ -945,7 +945,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
                     public string EntityId { get; set; }
 
                     /// <summary>
-                    /// <para>The type. This field is currently unused.</para>
+                    /// <para>The type. This parameter is currently unavailable.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>

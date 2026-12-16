@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 20. Maximum value: 50. If the value exceeds 50, it is truncated to 50.</para>
+        /// <para>The number of entries per page. Default value: 20. Maximum value: 50. If the specified value exceeds 50, it is truncated to 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

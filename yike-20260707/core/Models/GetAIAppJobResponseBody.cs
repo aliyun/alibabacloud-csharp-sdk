@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Usage { get; set; }
 
             /// <summary>
-            /// <para>The custom data.</para>
+            /// <para>The custom information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;Key&quot;:&quot;Value&quot;}</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             /// <para>The application version.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxxx</para>
+            /// <para>6414082205852633601002</para>
             /// </summary>
             [NameInMap("Version")]
             [Validation(Required=false)]
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         }
 
         /// <summary>
-        /// <para>The output artifacts.</para>
+        /// <para>The output assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public List<GetAIAppJobResponseBodyArtifacts> Artifacts { get; set; }
         public class GetAIAppJobResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>The artifact ID, which is the media asset ID obtained after registration.</para>
+            /// <para>The asset ID, which is the media asset ID obtained after registration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxx77i16crgqtn96ip914bmixxxx</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>The name of the artifact.</para>
+            /// <para>The asset name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_00x</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The status of the artifact.</para>
+            /// <para>The asset status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>completed</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The URL of the artifact.</para>
+            /// <para>The asset URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg">https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg</a></para>

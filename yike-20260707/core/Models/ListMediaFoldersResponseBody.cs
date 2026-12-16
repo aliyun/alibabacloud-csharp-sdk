@@ -20,9 +20,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>2026-01-01T12:00:00</para>
             /// </summary>
             [NameInMap("CreateTime")]
             [Validation(Required=false)]
@@ -62,9 +60,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             /// <para>The modification time.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>2026-01-01T12:00:00</para>
             /// </summary>
             [NameInMap("ModifiedTime")]
             [Validation(Required=false)]

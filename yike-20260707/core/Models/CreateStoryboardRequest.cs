@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class CreateStoryboardRequest : TeaModel {
         /// <summary>
-        /// <para>The aspect ratio. Valid values: 16:9, 9:16, 4:3, and 3:4. Values outside the whitelist are rejected. Default value: 9:16.</para>
+        /// <para>The aspect ratio. Valid values: 16:9, 9:16, 4:3, and 3:4. Other values are rejected. Default value: 9:16.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9:16</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 
         /// <summary>
         /// <para>The language. Default value: zh.
-        /// Supported languages:</para>
+        /// Supported languages: ar, de, en, es, fr, hi, id, ja, ko, ms, pt, ru, th, vi, yue, zh, and zh-tw.</para>
         /// <list type="bullet">
         /// <item><description>ar: Arabic</description></item>
         /// <item><description>de: German</description></item>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The name of the storyboard. The name can be up to 64 characters in length. This parameter is optional and used for display purposes only.</para>
+        /// <para>The name of the storyboard. The name can be up to 64 characters in length. This parameter is optional and used only for display purposes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string Resolution { get; set; }
 
         /// <summary>
-        /// <para>The scenario type. This is a scenario semantic declaration at the same level as StoryboardType, which determines the engine type used for delivering shot natural language semantics. This parameter is required when StoryboardType is set to marketing. Valid values: briefing-voiceover (news voiceover broadcast) and creator-sales-oneshot (influencer one-shot sales). For other StoryboardType values, the default value is the StoryboardType itself. If explicitly specified, the value must match the StoryboardType. Otherwise, the request is rejected.</para>
+        /// <para>The scenario type. This is a scenario semantic declaration at the same level as StoryboardType, which determines the engine type used for delivering shot natural language semantics. This parameter is required when StoryboardType is set to marketing. Valid values: briefing-voiceover (news voiceover broadcasting) and creator-sales-oneshot (influencer sales one-shot). For other StoryboardType values, the default value is the StoryboardType itself. If explicitly specified, the value must match the StoryboardType. Otherwise, the request is rejected.</para>
         /// 
         /// <b>Example:</b>
         /// <para>briefing-voiceover</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string ScriptType { get; set; }
 
         /// <summary>
-        /// <para>The URL for downloading the script content.</para>
+        /// <para>The URL used to download the script content.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://aiacs.comm/verify">http://aiacs.comm/verify</a>***</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string ScriptUrl { get; set; }
 
         /// <summary>
-        /// <para>The storyboard type. Valid values: marketing (marketing scenarios), shortDrama (short drama scenarios), and general (general scenarios). Access to these values is controlled by a whitelist.</para>
+        /// <para>The storyboard type. Valid values: marketing (marketing scenarios), shortDrama (short drama scenarios), and general (general scenarios).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

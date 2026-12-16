@@ -10,17 +10,23 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
 {
     public class GetStoryboardTaskStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The output artifacts.</para>
+        /// <para>The output assets.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;Status&quot;: &quot;failed&quot;, &quot;Type&quot;: &quot;video&quot;, &quot;Name&quot;: &quot;shot_001&quot;}]</para>
+        /// <para>[
+        ///   {
+        ///     &quot;Status&quot;: &quot;failed&quot;,
+        ///     &quot;Type&quot;&quot;: &quot;video&quot;,
+        ///     &quot;Name&quot;: &quot;shot_001&quot;
+        ///   }
+        /// ]</para>
         /// </summary>
         [NameInMap("Artifacts")]
         [Validation(Required=false)]
         public List<GetStoryboardTaskStatusResponseBodyArtifacts> Artifacts { get; set; }
         public class GetStoryboardTaskStatusResponseBodyArtifacts : TeaModel {
             /// <summary>
-            /// <para>The artifact ID, which is the media asset ID obtained after registration.</para>
+            /// <para>The asset ID, which is the media asset ID obtained after registration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxx77i16crgqtn96ip914bmixxxx</para>
@@ -30,7 +36,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>The artifact name.</para>
+            /// <para>The asset name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_pre</para>
@@ -40,7 +46,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The artifact status.</para>
+            /// <para>The asset status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>generating</para>
@@ -82,10 +88,12 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of tasks.</para>
+        /// <para>The task list.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;SimpleTask&quot;: []}</para>
+        /// <para>[{
+        ///   &quot;SimpleTask&quot;: []
+        /// }]</para>
         /// </summary>
         [NameInMap("Tasks")]
         [Validation(Required=false)]
@@ -152,7 +160,7 @@ namespace AlibabaCloud.SDK.Yike20260707.Models
             public string Result { get; set; }
 
             /// <summary>
-            /// <para>The pre-check status. A value of Success indicates that the check passed. A value of Failed indicates that the check failed.</para>
+            /// <para>The pre-check status. Valid values: Success: The check passed. Failed: The check failed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>
