@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The statistics result of the site content records.</para>
+        /// <para>The aggregation results of the site content records.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class SaveAppProductAtomicShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The business ID of the target site. Use a site that the current account has permissions to manage and where the standard CMS is initialized.</para>
+        /// <para>The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WS20261215090000000001</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The list of category UUIDs to associate with the product.</para>
+        /// <para>The list of product category UUIDs to associate.</para>
         /// </summary>
         [NameInMap("CategoryIds")]
         [Validation(Required=false)]
         public string CategoryIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token used to identify the same creation request. Keep the token and request content unchanged during retries.</para>
+        /// <para>The idempotency token used to identify a specific creation request. Keep the token and request content unchanged during retries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>catalog-001-create-01</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? ExpectedRevision { get; set; }
 
         /// <summary>
-        /// <para>The synchronization identifier of the product in the external system, used for subsequent lookups by business key.</para>
+        /// <para>The synchronization identifier of the product in an external system. This identifier is used for subsequent lookups by business key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>catalog-001</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ExternalSyncKey { get; set; }
 
         /// <summary>
-        /// <para>The writable fields of the product primary record. When creating a product, provide at least the title and slug.</para>
+        /// <para>The writable fields of the product main record. Provide at least the title and slug when creating a product.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;}</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string SkusShrink { get; set; }
 
         /// <summary>
-        /// <para>The synchronization mode for child items. Use patch_children for partial updates and replace_children for full replacements. Provide all child items when performing a full replacement.</para>
+        /// <para>The child synchronization mode. Set to patch_children for partial updates or replace_children for full replacement. Provide all child items when performing a full replacement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>patch_children</para>

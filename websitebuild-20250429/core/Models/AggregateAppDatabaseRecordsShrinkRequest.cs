@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class AggregateAppDatabaseRecordsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.</para>
+        /// <para>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WS20261215090000000001</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DistinctField { get; set; }
 
         /// <summary>
-        /// <para>The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.</para>
+        /// <para>The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).</para>
         /// </summary>
         [NameInMap("Filters")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? IncludeDeleted { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of rows to return in the statistics result. The maximum value is 2000.</para>
+        /// <para>The maximum number of rows to return in the aggregation results. Maximum value: 2000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -71,7 +71,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string MetricsShrink { get; set; }
 
         /// <summary>
-        /// <para>The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.</para>
+        /// <para>The statistical method. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>group_agg: Performs grouping and aggregation by field.</description></item>
+        /// <item><description>distinct_values: Queries values to deduplicate.</description></item>
+        /// <item><description>jsonb_specs_summary: Summarizes product specifications.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>group_agg</para>
@@ -81,7 +86,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.</para>
+        /// <para>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</para>
         /// 
         /// <b>Example:</b>
         /// <para>products</para>

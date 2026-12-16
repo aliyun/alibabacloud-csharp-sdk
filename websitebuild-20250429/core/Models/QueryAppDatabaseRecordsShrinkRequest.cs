@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class QueryAppDatabaseRecordsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The business ID of the target site. Use a site that the current account has permissions to manage and that has initialized the standard CMS.</para>
+        /// <para>The business ID of the target site. Specify a site that the current account has permissions to manage and that has standard CMS initialized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WS20261215090000000001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The starting point for cursor-based pagination. Do not pass this parameter for the first query. For subsequent queries, pass the NextCursor value from the previous page as is, retaining six decimal places for the UTC time.</para>
+        /// <para>The starting point for cursor pagination. Do not specify this parameter for the first query. For subsequent queries, pass the NextCursor value returned from the previous page exactly as it is, retaining the six decimal places for the UTC time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;UpdatedAt&quot;:&quot;2026-12-15T08:30:20.123456Z&quot;,&quot;Id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;}</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string CursorShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).</para>
+        /// <para>The list of filter conditions. Each condition specifies a field, an operator, and a comparison value.</para>
         /// </summary>
         [NameInMap("Filters")]
         [Validation(Required=false)]
         public string FiltersShrink { get; set; }
 
         /// <summary>
-        /// <para>The associated data to return simultaneously. For products, you can expand product_skus and product_category_links.</para>
+        /// <para>The associated data to return together with the main records. For products, you can expand product_skus and product_category_links.</para>
         /// </summary>
         [NameInMap("Include")]
         [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? IncludeDeletedChildren { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to count the total number of records that meet the conditions. Standard pagination counts the total by default, while cursor-based pagination does not.</para>
+        /// <para>Specifies whether to calculate the total number of records that match the filter conditions. By default, this is calculated for offset pagination but not for cursor pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? NeedTotal { get; set; }
 
         /// <summary>
-        /// <para>The sorting rules for standard paging. The Direction parameter can be set to asc or desc. Cursor-based paging is fixed in ascending order by update time and primary key.</para>
+        /// <para>The sorting rules for offset paging. The Direction property can be set to asc or desc. Cursor paging always sorts records by update time and primary key in ascending order.</para>
         /// </summary>
         [NameInMap("OrderBy")]
         [Validation(Required=false)]
         public string OrderByShrink { get; set; }
 
         /// <summary>
-        /// <para>The page number for standard pagination. Pages start from 1.</para>
+        /// <para>The page number for offset pagination. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Default value: 20. Standard pagination supports up to 200 records per page, and cursor-based pagination supports up to 500 records per page.</para>
+        /// <para>The number of records per page. Default value: 20. The maximum value is 200 for offset pagination and 500 for cursor pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The pagination mode. offset queries by page number, and cursor queries by cursor. Default value: offset.</para>
+        /// <para>The pagination mode. Set the value to offset to query by page number, or cursor to query by cursor. Default value: offset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>offset</para>
@@ -111,14 +111,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string PaginationMode { get; set; }
 
         /// <summary>
-        /// <para>The list of field names to return. When synchronizing records with versions, we recommend including id, revision, and updated_at.</para>
+        /// <para>The list of field names to return. When synchronizing versioned records, include id, revision, and updated_at.</para>
         /// </summary>
         [NameInMap("Select")]
         [Validation(Required=false)]
         public string SelectShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents commodities.</para>
+        /// <para>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</para>
         /// 
         /// <b>Example:</b>
         /// <para>products</para>

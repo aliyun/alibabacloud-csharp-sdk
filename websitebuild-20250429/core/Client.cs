@@ -28215,7 +28215,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -28303,7 +28303,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -28391,7 +28391,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28409,7 +28409,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves site products, category associations, and SKUs.</para>
+        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
         /// </summary>
         /// 
         /// <param name="request">
