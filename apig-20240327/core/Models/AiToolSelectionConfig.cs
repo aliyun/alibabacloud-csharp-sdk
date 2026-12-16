@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class AiToolSelectionConfig : TeaModel {
         /// <summary>
-        /// <para>The enable condition configuration that controls when the overall feature is triggered.</para>
+        /// <para>The enable conditions configuration that controls when the overall feature is triggered.</para>
         /// </summary>
         [NameInMap("enableConditions")]
         [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The number of retained messages or characters.</para>
+                /// <para>The number of messages or characters to retain.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string FallbackStrategy { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of output tokens for the rewriting result.</para>
+            /// <para>The maximum number of output tokens for rewriting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public AiToolSelectionConfigQueryRewritingTriggerConditions TriggerConditions { get; set; }
             public class AiToolSelectionConfigQueryRewritingTriggerConditions : TeaModel {
                 /// <summary>
-                /// <para>The conversation turn threshold. Rewriting is triggered when the number of conversation turns exceeds this value.</para>
+                /// <para>The number of conversation turns after which query rewriting is triggered.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The tool reranking configuration that uses a model to sort and filter candidate tools.</para>
+        /// <para>The tool reranking configuration that uses a model to rank and filter candidate tools.</para>
         /// </summary>
         [NameInMap("toolReranking")]
         [Validation(Required=false)]

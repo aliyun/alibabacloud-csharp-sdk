@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListGatewayWebsocketEventsRequest : TeaModel {
         /// <summary>
-        /// <para>The connection identifier.</para>
+        /// <para>The connection ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>connection-example</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ConnectionId { get; set; }
 
         /// <summary>
-        /// <para>The end time. The value is a UNIX timestamp in seconds (since the UTC epoch), such as 1793919600.</para>
+        /// <para>The end time. The value is a UNIX timestamp in seconds since the UTC epoch, such as 1793919600.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The pagination token.</para>
+        /// <para>The token used to retrieve the next page of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opaque-token-from-previous-page</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The start time. The value is a UNIX timestamp in seconds (since the UTC epoch), such as 1793916000.</para>
+        /// <para>The start time. The value is a UNIX timestamp in seconds since the UTC epoch, such as 1793916000.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The turn identifier.</para>
+        /// <para>The turn ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>turn-example</para>

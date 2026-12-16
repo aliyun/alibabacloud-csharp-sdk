@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Basis { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether more pages are available.</para>
+            /// <para>Indicates whether there are more pages.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The next pagination token.</para>
+            /// <para>The token used to retrieve the next page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>opaque-token-from-previous-page</para>

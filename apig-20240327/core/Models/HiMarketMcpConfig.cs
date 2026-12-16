@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class HiMarketMcpConfig : TeaModel {
         /// <summary>
-        /// <para>The MCP server configuration.</para>
+        /// <para>The MCP Server configuration.</para>
         /// </summary>
         [NameInMap("mcpServerConfig")]
         [Validation(Required=false)]
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The MCP server name.</para>
+        /// <para>The MCP Server name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-mcp-server</para>

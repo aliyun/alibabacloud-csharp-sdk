@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group used to filter resources. This parameter is also used for Resource Access Management (RAM) authentication.</para>
+        /// <para>The ID of the resource group used for filtering and RAM authentication.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-xxxx</para>

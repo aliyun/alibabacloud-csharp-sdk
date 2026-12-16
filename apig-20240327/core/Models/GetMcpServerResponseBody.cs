@@ -80,12 +80,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public Backend Backend { get; set; }
 
             /// <summary>
-            /// <para>The creation source type.</para>
-            /// <para>ApiGatewayHttpToMCP: HTTP-to-MCP conversion hosted by the gateway.
-            /// ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway.
-            /// ApiGatewayAssembly: MCP assembly by the gateway.
-            /// NacosHttpToMCP: HTTP-to-MCP conversion synced from Nacos and hosted by the gateway.
-            /// NacosMcpHosting: Direct MCP proxy synced from Nacos and hosted by the gateway.</para>
+            /// <para>The creation source type. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.</description></item>
+            /// <item><description>ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.</description></item>
+            /// <item><description>ApiGatewayAssembly: Gateway MCP assembly.</description></item>
+            /// <item><description>NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.</description></item>
+            /// <item><description>NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>ApiGatewayHttpToMCP</para>
@@ -108,7 +110,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Dedicated MCP server for testing</para>
+            /// <para>MCP server dedicated for testing</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -181,7 +183,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ExposedUriPath { get; set; }
 
             /// <summary>
-            /// <para>The gateway instance ID.</para>
+            /// <para>The instance ID of the gateway.</para>
             /// 
             /// <b>Example:</b>
             /// <para>gw-cq2vundlhtg***</para>
@@ -191,14 +193,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GatewayId { get; set; }
 
             /// <summary>
-            /// <para>The canary route configuration.</para>
+            /// <para>The canary release route configurations.</para>
             /// </summary>
             [NameInMap("grayMcpServerConfigs")]
             [Validation(Required=false)]
             public List<GetMcpServerResponseBodyDataGrayMcpServerConfigs> GrayMcpServerConfigs { get; set; }
             public class GetMcpServerResponseBodyDataGrayMcpServerConfigs : TeaModel {
                 /// <summary>
-                /// <para>The backend configuration of the canary route.</para>
+                /// <para>The backend configuration of the canary release route.</para>
                 /// </summary>
                 [NameInMap("backendConfig")]
                 [Validation(Required=false)]
@@ -232,7 +234,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public int? Port { get; set; }
 
                         /// <summary>
-                        /// <para>The protocol.</para>
+                        /// <para>The service protocol.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>HTTP</para>
@@ -276,7 +278,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The match rule of the canary route.</para>
+                /// <para>The match rules of the canary release route.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;change_order_revision&quot;:&quot;3.686.0_fc-sz-futian.1662568293908382_faas-eerouter&quot;}</para>
@@ -286,7 +288,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public HttpRouteMatch Match { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the canary route.</para>
+                /// <para>The ID of the canary release route.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gray-route-xxx</para>
@@ -308,7 +310,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Instructions { get; set; }
 
             /// <summary>
-            /// <para>The match rule of the route.</para>
+            /// <para>The match rules for the route.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;product_code&quot;:&quot;apigw&quot;}</para>
@@ -328,7 +330,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string McpServerConfig { get; set; }
 
             /// <summary>
-            /// <para>The mount ID of the MCP server plugin configuration.</para>
+            /// <para>The attachment ID of the MCP server plug-in configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pa-adfaefwaef</para>
@@ -368,7 +370,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? McpStatisticsEnable { get; set; }
 
             /// <summary>
-            /// <para>The information about the MCP server synced and hosted by Nacos.</para>
+            /// <para>The information about the Nacos-synchronized managed MCP.</para>
             /// </summary>
             [NameInMap("nacosMcpSyncInfo")]
             [Validation(Required=false)]
@@ -385,7 +387,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ImportInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the synced MCP server.</para>
+                /// <para>The ID of the synchronized MCP server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test-mcp</para>
@@ -417,7 +419,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The protocol.</para>
+            /// <para>The service protocol.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTP</para>

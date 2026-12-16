@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <para>The response data.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;key&quot;: &quot;value&quot;}</para>
+        /// <para>{&quot;ruleId&quot;:&quot;qr-xxxxx&quot;,&quot;dryRun&quot;:false,&quot;accepted&quot;:true}</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public AddGatewayQuotaRuleResponseBodyData Data { get; set; }
         public class AddGatewayQuotaRuleResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the semantics of the write request are accepted by the system. When dryRun is set to true, a value of true indicates only that the dry run is accepted, not that the data is saved. If a formal write request returns false, it indicates that the data is not saved due to conflicts. In this case, check conflictPreview. A value of false typically occurs in retryable scenarios such as unconfirmed conflict overwrites.</para>
+            /// <para>Indicates whether the semantics of this write request can be accepted by the system. A value of false typically occurs in retryable scenarios, such as when a conflict is not confirmed for overwriting. When dryRun=true, a value of true only indicates that the dry run is accepted, not that the data is saved. When a formal write returns false, it indicates that the data is not saved due to a conflict, and you should check the conflictPreview.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     /// <term><b>Obsolete</b></term>
                     /// 
                     /// <summary>
-                    /// <para>The period type of the existing conflicting rule on the consumption subject. This is a legacy field. Use periodType in the actual response instead. This field is not guaranteed to be returned. A value of day, week, or month indicates that the period of the existing conflicting rule is day, week, or month.</para>
+                    /// <para>The period type of the existing conflicting rule on the consumption subject. This is a legacy field. Use periodType in the actual response instead. This field is not guaranteed to be returned. A value of day, week, or month indicates that the period of the existing conflicting rule on the consumption subject is day, week, or month, respectively.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>week</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ConflictPeriodType { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the existing conflicting rule on the consumption subject. A value of calendar indicates that the existing conflicting rule uses a natural period. A value of epoch indicates that the existing conflicting rule uses a custom period.</para>
+                    /// <para>The type of the existing conflicting rule on the consumption subject. A value of calendar indicates that the existing conflicting rule on the consumption subject is a natural period. A value of epoch indicates that the existing conflicting rule is a custom period.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>calendar</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ConsumerName { get; set; }
 
                     /// <summary>
-                    /// <para>The period type of the existing conflicting rule. Valid values: day, week, and month.</para>
+                    /// <para>The period type of the existing conflicting rule. Valid values: day, week, and month, which represent day, week, and month respectively.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>day</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string SubjectName { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the conflicting subject. Valid values: consumer, consumer_group.</para>
+                    /// <para>The type of the conflicting subject. Valid values: consumer and consumer_group.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>consumer</para>

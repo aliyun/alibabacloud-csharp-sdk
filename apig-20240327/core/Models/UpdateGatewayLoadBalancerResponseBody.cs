@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public UpdateGatewayLoadBalancerResponseBodyData Data { get; set; }
         public class UpdateGatewayLoadBalancerResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the load balancer being migrated can be edited.</para>
+            /// <para>Indicates whether the load balancer can be edited. This parameter serves as the edit switch for a load balancer that is being migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -37,7 +37,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? EditEnable { get; set; }
 
             /// <summary>
-            /// <para>The load balancer address.</para>
+            /// <para>The PVL connection information pass-through settings configured in this request.</para>
+            /// </summary>
+            [NameInMap("enablePvlConnectionInfo")]
+            [Validation(Required=false)]
+            public bool? EnablePvlConnectionInfo { get; set; }
+
+            /// <summary>
+            /// <para>The address of the load balancer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>47.x.x.x</para>
@@ -47,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string LoadBalancerAddress { get; set; }
 
             /// <summary>
-            /// <para>The load balancer instance ID.</para>
+            /// <para>The ID of the load balancer instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lb-bp1xxxx</para>
@@ -57,7 +64,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string LoadBalancerId { get; set; }
 
             /// <summary>
-            /// <para>The load balancer name.</para>
+            /// <para>The name of the load balancer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-clb</para>
@@ -67,7 +74,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string LoadBalancerName { get; set; }
 
             /// <summary>
-            /// <para>The load balancer type.</para>
+            /// <para>The type of the load balancer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CLB</para>
@@ -94,7 +101,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<int?> Ports { get; set; }
 
             /// <summary>
-            /// <para>The gateway service weight in traffic switching scenarios during migration. Valid values: 0 to 100.</para>
+            /// <para>The gateway service weight. Valid values: 0 to 100. This parameter is used in migration and traffic switching scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -131,7 +138,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Port { get; set; }
 
                 /// <summary>
-                /// <para>The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For CLB, the value is deserialized from the persisted vServerGroupMetaInfo.</para>
+                /// <para>The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For a CLB, the value is deserialized from the stored vServerGroupMetaInfo.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>http</para>
@@ -151,7 +158,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string VirtualServiceGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The group name. When an NLB is bound, an empty string is returned as a placeholder.</para>
+                /// <para>The name of the group. When an NLB is bound, an empty string is returned as a placeholder.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>80-tcp</para>

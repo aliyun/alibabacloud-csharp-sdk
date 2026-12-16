@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListAiModelProvidersRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AI target instance. The specified instance must exist, belong to the current account, and be an AI target instance.</para>
+        /// <para>The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -19,6 +19,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [NameInMap("gatewayId")]
         [Validation(Required=false)]
         public string GatewayId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to return the system model aliases available to the current customer and their supported protocol paths.</para>
+        /// </summary>
+        [NameInMap("includeTaskScenarioModels")]
+        [Validation(Required=false)]
+        public bool? IncludeTaskScenarioModels { get; set; }
 
         /// <summary>
         /// <para>The page number. Default value: 1. The value must be greater than or equal to 1.</para>

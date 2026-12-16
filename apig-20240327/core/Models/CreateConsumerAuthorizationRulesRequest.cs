@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ConsumerId { get; set; }
 
             /// <summary>
-            /// <para>The expiration mode. Only LongTerm is supported.</para>
+            /// <para>The expiration mode. Currently, only LongTerm is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>LongTerm</para>
@@ -67,12 +67,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string PrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The resource identifier, which is provided to non-standard code sources as a unique identifier for namespace reuse.</para>
+            /// <para>The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.</para>
             /// </summary>
             [NameInMap("resourceIdentifier")]
             [Validation(Required=false)]
             public CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier ResourceIdentifier { get; set; }
             public class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier : TeaModel {
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The ID of the environment.</para>
                 /// 
@@ -81,7 +83,18 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// </summary>
                 [NameInMap("environmentId")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string EnvironmentId { get; set; }
+
+                /// <summary>
+                /// <para>The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>gw-xxxxxxxx</para>
+                /// </summary>
+                [NameInMap("gatewayId")]
+                [Validation(Required=false)]
+                public string GatewayId { get; set; }
 
                 /// <summary>
                 /// <para>The ID of the parent resource.</para>

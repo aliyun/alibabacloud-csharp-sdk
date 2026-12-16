@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListAiModelProvidersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. If the request is successful, Ok is returned.</para>
+        /// <para>The response status code. Ok is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<ListAiModelProvidersResponseBodyDataItems> Items { get; set; }
             public class ListAiModelProvidersResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The list of summaries of AI services that are bound to the model provider.</para>
+                /// <para>The list of summaries of AI services currently bound to the model provider.</para>
                 /// </summary>
                 [NameInMap("boundServices")]
                 [Validation(Required=false)]
                 public List<ServiceInfo> BoundServices { get; set; }
 
                 /// <summary>
-                /// <para>The default AI service ID. This field is empty if it is not set.</para>
+                /// <para>The ID of the default AI service. This field is empty if no default AI service is configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>svc-d00000000000000000000</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string DefaultServiceId { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the model provider. The name is up to 128 characters in length.</para>
+                /// <para>The display name of the model provider. The value can be up to 128 characters in length.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Qwen Cloud / Alibaba Cloud Model Studio</para>
@@ -71,21 +71,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string GatewayId { get; set; }
 
                 /// <summary>
-                /// <para>The list of model cards that are associated with the model provider.</para>
+                /// <para>The list of model cards currently associated with the model provider.</para>
                 /// </summary>
                 [NameInMap("modelCards")]
                 [Validation(Required=false)]
                 public List<ListAiModelProvidersResponseBodyDataItemsModelCards> ModelCards { get; set; }
                 public class ListAiModelProvidersResponseBodyDataItemsModelCards : TeaModel {
                     /// <summary>
-                    /// <para>The list of call paths supported by the model. Each item includes a path and a type.</para>
+                    /// <para>The list of call paths supported by the model. Each item includes both path and type.</para>
                     /// </summary>
                     [NameInMap("availablePaths")]
                     [Validation(Required=false)]
                     public List<ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths> AvailablePaths { get; set; }
                     public class ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths : TeaModel {
                         /// <summary>
-                        /// <para>The model call path. The path is up to 2,048 characters in length.</para>
+                        /// <para>The model call path. The value can be up to 2,048 characters in length.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>/v1/chat/completions</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public string Path { get; set; }
 
                         /// <summary>
-                        /// <para>The protocol type corresponding to the path. The type is up to 64 characters in length.</para>
+                        /// <para>The protocol type corresponding to the path. The value can be up to 64 characters in length.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>OpenAICompatible</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     }
 
                     /// <summary>
-                    /// <para>The credit billing information of the model. The unit is credits per million tokens.</para>
+                    /// <para>The credit billing information of the model. The billing unit is credits per million tokens.</para>
                     /// </summary>
                     [NameInMap("credit")]
                     [Validation(Required=false)]
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public float? OutputCost { get; set; }
 
                         /// <summary>
-                        /// <para>The billing type. Currently, only fixed is supported.</para>
+                        /// <para>The billing type. Valid value: fixed.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>fixed</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     }
 
                     /// <summary>
-                    /// <para>The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean value.</para>
+                    /// <para>The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;functionCalling&quot;:true,&quot;toolChoice&quot;:true}</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ModelProvider { get; set; }
 
                     /// <summary>
-                    /// <para>The source of the model card. For instance-level model cards, the value is user.</para>
+                    /// <para>The source of the model card. The value is user for instance-level model cards.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>user</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string SourceURL { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the model card was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+                    /// <para>The last update time of the model card. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-07-14 18:30:00</para>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The number of model cards that are associated with the model provider.</para>
+                /// <para>The number of model cards currently associated with the model provider.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ModelProviderId { get; set; }
 
                 /// <summary>
-                /// <para>The stable identifier of the model provider. The identifier is up to 128 characters in length.</para>
+                /// <para>The stable identifier of the model provider. The value can be up to 128 characters in length.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen</para>
@@ -331,7 +331,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The time when the model provider was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
+                /// <para>The last update time of the model provider. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-07-14 18:30:00</para>
@@ -363,6 +363,74 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageSize { get; set; }
 
             /// <summary>
+            /// <para>The list of scenario routing system models available for the current gateway. This field is returned only when includeTaskScenarioModels is set to true in the request.</para>
+            /// </summary>
+            [NameInMap("taskScenarioModels")]
+            [Validation(Required=false)]
+            public List<ListAiModelProvidersResponseBodyDataTaskScenarioModels> TaskScenarioModels { get; set; }
+            public class ListAiModelProvidersResponseBodyDataTaskScenarioModels : TeaModel {
+                /// <summary>
+                /// <para>The list of model call paths and protocols supported by the system model.</para>
+                /// </summary>
+                [NameInMap("availablePaths")]
+                [Validation(Required=false)]
+                public List<ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths> AvailablePaths { get; set; }
+                public class ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths : TeaModel {
+                    /// <summary>
+                    /// <para>The request path of the model invocation API.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>/v1/chat/completions</para>
+                    /// </summary>
+                    [NameInMap("path")]
+                    [Validation(Required=false)]
+                    public string Path { get; set; }
+
+                    /// <summary>
+                    /// <para>The protocol type corresponding to the model call path.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>OpenAI/v1</para>
+                    /// </summary>
+                    [NameInMap("type")]
+                    [Validation(Required=false)]
+                    public string Type { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The actual model name of the current execution target for the system model. When configuring scenarios and fallback targets, use the alias in systemModelName.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>qwen3.8-flash</para>
+                /// </summary>
+                [NameInMap("modelName")]
+                [Validation(Required=false)]
+                public string ModelName { get; set; }
+
+                /// <summary>
+                /// <para>The provider identifier of the current execution target for the system model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>qwen</para>
+                /// </summary>
+                [NameInMap("provider")]
+                [Validation(Required=false)]
+                public string Provider { get; set; }
+
+                /// <summary>
+                /// <para>The alias of the system model. When creating scenarios and fallback targets, set modelName to this value and set provider to aigw-system-default.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>system/qwen-economy</para>
+                /// </summary>
+                [NameInMap("systemModelName")]
+                [Validation(Required=false)]
+                public string SystemModelName { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The total number of model providers that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
@@ -375,7 +443,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message. If the request is successful, success is returned.</para>
+        /// <para>The response message. The value is success if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

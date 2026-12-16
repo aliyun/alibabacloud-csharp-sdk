@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The request result message. If the request fails, this parameter contains the error message.</para>
+        /// <para>The request result description, which contains the fault message if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used for troubleshooting.</para>
+        /// <para>The request ID used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F7B8A1C2-1234-5678-90AB-CDEF12345678</para>

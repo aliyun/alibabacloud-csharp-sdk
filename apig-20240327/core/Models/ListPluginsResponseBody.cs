@@ -27,21 +27,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ListPluginsResponseBodyData Data { get; set; }
         public class ListPluginsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of plug-ins.</para>
+            /// <para>The plugin list.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
             public List<ListPluginsResponseBodyDataItems> Items { get; set; }
             public class ListPluginsResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The plug-in mounting information.</para>
+                /// <para>The plugin attachment information.</para>
                 /// </summary>
                 [NameInMap("attachmentInfo")]
                 [Validation(Required=false)]
                 public ListPluginsResponseBodyDataItemsAttachmentInfo AttachmentInfo { get; set; }
                 public class ListPluginsResponseBodyDataItemsAttachmentInfo : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether the plug-in is enabled.</para>
+                    /// <para>Indicates whether the plugin is enabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Enable { get; set; }
 
                     /// <summary>
-                    /// <para>The plug-in mounting ID.</para>
+                    /// <para>The plugin attachment ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>pa-ct2irn6m1hkreaen0t40</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The plug-in type information.</para>
+                /// <para>The plugin type information.</para>
                 /// </summary>
                 [NameInMap("pluginClassInfo")]
                 [Validation(Required=false)]
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ExecuteStage { get; set; }
 
                     /// <summary>
-                    /// <para>The plug-in name.</para>
+                    /// <para>The plugin name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>key-rate-limit</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The plug-in type ID.</para>
+                    /// <para>The plugin type ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>pls-cqebrgh46ppatmpri</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string PluginClassId { get; set; }
 
                     /// <summary>
-                    /// <para>The plug-in source.</para>
+                    /// <para>The plugin source.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>HigressOfficial</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The plug-in ID.</para>
+                /// <para>The plugin ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pl-cvu6r4um1hko3b3ti0a0</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

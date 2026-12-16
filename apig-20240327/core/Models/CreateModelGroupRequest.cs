@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateModelGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the model group. The description can be up to 1,024 UTF-16 code units in length and can be left empty.</para>
+        /// <para>The description of the model group. It can be empty and contain up to 1,024 UTF-16 code units.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Model group for service integration</para>
+        /// <para>Model group for business integration</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the actual or logical model cards within the same instance. The list can be empty and must not contain duplicate values. Model groups are not accepted as members.</para>
+        /// <para>The IDs of the actual or logical models within the same instance. The list can be empty, must not contain duplicate values, and cannot include model groups as members.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("modelCardIds")]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> ModelCardIds { get; set; }
 
         /// <summary>
-        /// <para>The unique name within the instance. The name must be 1 to 128 UTF-8 bytes in length after trimming.</para>
+        /// <para>The unique name within the instance. The name must be 1 to 128 bytes in length after trimming and encoded in UTF-8.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

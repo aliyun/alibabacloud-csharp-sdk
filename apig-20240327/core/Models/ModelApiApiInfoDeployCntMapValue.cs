@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ModelApiApiInfoDeployCntMapValue : TeaModel {
         /// <summary>
-        /// <para>The number of deployed APIs.</para>
+        /// <para>The number of published operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public long? DeployedCnt { get; set; }
 
         /// <summary>
-        /// <para>The total number of APIs.</para>
+        /// <para>The total number of operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Alias { get; set; }
 
         /// <summary>
-        /// <para>The description of the environment. You can specify information such as the purpose of the environment and the owner.</para>
+        /// <para>The description of the environment. You can specify information such as the purpose and owner of the environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is the test environment for the xx project of xx</para>

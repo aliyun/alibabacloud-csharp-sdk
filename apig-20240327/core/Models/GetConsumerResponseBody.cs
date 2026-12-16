@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public GetConsumerResponseBodyData Data { get; set; }
         public class GetConsumerResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The AccessKey pair identity authentication configuration.</para>
+            /// <para>The AK/SK identity authentication configurations.</para>
             /// </summary>
             [NameInMap("akSkIdentityConfigs")]
             [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<GetConsumerResponseBodyDataConsumerGroups> ConsumerGroups { get; set; }
             public class GetConsumerResponseBodyDataConsumerGroups : TeaModel {
                 /// <summary>
-                /// <para>The ID of the consumer group.</para>
+                /// <para>The consumer group ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>csg-8c13d2b4f8a1</para>
@@ -58,17 +58,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ConsumerGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The description of the consumer group.</para>
+                /// <para>The consumer group description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Used to group production API call invokers</para>
+                /// <para>Used to group consumers that invoke production APIs</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The time when the consumer joined the consumer group, as a Unix timestamp in milliseconds.</para>
+                /// <para>The time when the consumer joined the consumer group, in Unix milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1715769600000</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? JoinTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The name of the consumer group.</para>
+                /// <para>The consumer group name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>api-consumer-group</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The ID of the consumer.</para>
+            /// <para>The consumer ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cs-cvgbtk6m1hkji5sb8dr0</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Consumer dedicated for testing</para>
+            /// <para>Test consumer</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? Enable { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the consumer in UTC Unix seconds. A null value indicates permanent validity and does not affect the enable or disable semantics of the enable parameter.</para>
+            /// <para>The consumer expiration time in UTC Unix seconds. A null value indicates that the consumer is permanently valid and does not change the start or stop semantics of the enable parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1893456000</para>
@@ -150,7 +150,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? ExpireAt { get; set; }
 
             /// <summary>
-            /// <para>The validity status calculated based on the current time. Valid values: Permanent: permanently valid. InEffect: more than seven days remaining. AboutToExpire: more than zero and up to seven days remaining. Expired: the expiration time has been reached.</para>
+            /// <para>The validity status calculated based on the current time. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>Permanent: Permanently valid.</description></item>
+            /// <item><description>InEffect: More than seven days remaining.</description></item>
+            /// <item><description>AboutToExpire: More than zero but no more than seven days remaining.</description></item>
+            /// <item><description>Expired: The expiration time has been reached.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>InEffect</para>
@@ -160,6 +166,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ExpireStatus { get; set; }
 
             /// <summary>
+            /// <para>The saved consumer extension information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>partner-a</para>
+            /// </summary>
+            [NameInMap("extInfo")]
+            [Validation(Required=false)]
+            public string ExtInfo { get; set; }
+
+            /// <summary>
             /// <para>The JWT identity authentication configuration.</para>
             /// </summary>
             [NameInMap("jwtIdentityConfig")]
@@ -167,7 +183,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public JwtIdentityConfig JwtIdentityConfig { get; set; }
 
             /// <summary>
-            /// <para>The name of the consumer.</para>
+            /// <para>The consumer name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>consumer-1</para>

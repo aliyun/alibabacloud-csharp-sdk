@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? ConvenienceAliasEnabled { get; set; }
 
         /// <summary>
-        /// <para>The collection of explicitly selected built-in endpoint (route) names. This parameter is required and cannot be empty.</para>
+        /// <para>The explicitly selected collection of built-in endpoint (route) names. This field is required and cannot be empty.</para>
         /// </summary>
         [NameInMap("endpoints")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<ModelSelectionFallbackChains> FallbackChains { get; set; }
         public class ModelSelectionFallbackChains : TeaModel {
             /// <summary>
-            /// <para>The endpoint name to which the chain belongs. It must be one of the currently selected endpoints.</para>
+            /// <para>The endpoint name to which the chain belongs. It must be one of the endpoints selected in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>create-chat-completion</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The selected model group IDs within the instance. Group identity is retained, the union of current members and single-selected models is calculated, and empty groups can be saved as drafts.</para>
+        /// <para>The selected model group IDs within the instance. Group identity is retained, the union of current members and single-select models is applied, and drafts can be saved for empty groups.</para>
         /// </summary>
         [NameInMap("modelGroupIds")]
         [Validation(Required=false)]

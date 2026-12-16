@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The REST API deployment configuration. This parameter is required when you publish an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.</para>
+        /// <para>The REST API deployment configuration. This parameter is required when publishing an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.</para>
         /// </summary>
         [NameInMap("restApiConfig")]
         [Validation(Required=false)]
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored during historical version publishing, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.</para>
+            /// <para>Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored when publishing a historical version, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>The API publish scenario. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.</para>
+                /// <para>The API publish scenario. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SingleService</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>The existing service configurations. Only one entry can be configured in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based or content-based. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.</para>
+                /// <para>The existing service configurations. Only one entry is allowed in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based and content-based. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.</para>
                 /// 
                 /// <b>if can be null:</b>
                 /// <c>true</c>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public int? Port { get; set; }
 
                     /// <summary>
-                    /// <para>The service protocol:</para>
+                    /// <para>The protocol:</para>
                     /// <list type="bullet">
                     /// <item><description>HTTP.</description></item>
                     /// <item><description>HTTPS.</description></item>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GatewayId { get; set; }
 
             /// <summary>
-            /// <para>The operation-level publish control list. This list is valid only when enableRouteCompression is omitted or set to false. If enableRouteCompression is set to true, do not specify this field.</para>
+            /// <para>The operation-level deployment control list. This list is valid only when enableRouteCompression is omitted or set to false. Do not specify this field when enableRouteCompression is set to true.</para>
             /// </summary>
             [NameInMap("operationDeployments")]
             [Validation(Required=false)]
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<string> OperationIds { get; set; }
 
             /// <summary>
-            /// <para>The historical version number. If this field is specified, the publish information is subject to the historical version information.</para>
+            /// <para>The historical version number. If you specify this field, the publish information is subject to the historical version information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>apr-xxx</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The route ID. This parameter is required when you publish a route of an HTTP API. Before you deploy by using routeId, make sure that the target route is associated with a publishable domain name. If no domain name is configured when the route is created, you can call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.</para>
+        /// <para>The route ID. This parameter is required when publishing a route for an HTTP API. Before deploying with a routeId, ensure that the target route is associated with a publishable domain name. If it was not configured when the route was created, call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hr-cr82undlhtgrl***</para>

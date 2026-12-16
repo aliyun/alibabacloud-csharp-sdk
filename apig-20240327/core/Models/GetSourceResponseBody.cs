@@ -57,6 +57,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? CreateTimestamp { get; set; }
 
             /// <summary>
+            /// <para>Specifies whether a force delete preview is supported for the ACK source.</para>
+            /// </summary>
+            [NameInMap("forceDeleteSupported")]
+            [Validation(Required=false)]
+            public bool? ForceDeleteSupported { get; set; }
+
+            /// <summary>
             /// <para>The gateway ID.</para>
             /// 
             /// <b>Example:</b>
@@ -74,7 +81,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public GetSourceResponseBodyDataK8SSourceInfo K8SSourceInfo { get; set; }
             public class GetSourceResponseBodyDataK8SSourceInfo : TeaModel {
                 /// <summary>
-                /// <para>The Container Service cluster ID.</para>
+                /// <para>The container service cluster ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c2d290b2d8b5d4935864cace5f0173f31</para>

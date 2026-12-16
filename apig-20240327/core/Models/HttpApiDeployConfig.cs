@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class HttpApiDeployConfig : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable automatic deployment.</para>
+        /// <para>The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>TaskScenario</para>
+        /// </summary>
+        [NameInMap("aiAutoRouterSubtype")]
+        [Validation(Required=false)]
+        public string AiAutoRouterSubtype { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to automatically deploy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? AutoDeploy { get; set; }
 
         /// <summary>
-        /// <para>The publishing scenario.</para>
+        /// <para>The publish scenario.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SingleService</para>
@@ -37,21 +47,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> BuiltinRouteNames { get; set; }
 
         /// <summary>
-        /// <para>The list of custom domain name IDs.</para>
+        /// <para>The list of custom domain IDs.</para>
         /// </summary>
         [NameInMap("customDomainIds")]
         [Validation(Required=false)]
         public List<string> CustomDomainIds { get; set; }
 
         /// <summary>
-        /// <para>The list of custom domain name details.</para>
+        /// <para>The list of custom domain information.</para>
         /// </summary>
         [NameInMap("customDomainInfos")]
         [Validation(Required=false)]
         public List<HttpApiDeployConfigCustomDomainInfos> CustomDomainInfos { get; set; }
         public class HttpApiDeployConfigCustomDomainInfos : TeaModel {
             /// <summary>
-            /// <para>The domain name ID.</para>
+            /// <para>The domain ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-cshee6dlhtgk******</para>
@@ -102,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to enable gateway system models. This takes effect only when the publishing scenario is AiAutoRouter. The default value is false. This field is used for compatibility with legacy clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.</para>
+        /// <para>Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -112,7 +122,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? EnableSystemModels { get; set; }
 
         /// <summary>
-        /// <para>The list of environment domain name IDs. If not specified, all environment domain names are bound. An empty array indicates that no environment domain names are bound.</para>
+        /// <para>The list of environment domain IDs. If not provided, all environment domains are bound. An empty array indicates that no environment domains are bound.</para>
         /// </summary>
         [NameInMap("envDomainIds")]
         [Validation(Required=false)]
@@ -126,7 +136,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<HttpApiDeployConfigEnvDomainInfos> EnvDomainInfos { get; set; }
         public class HttpApiDeployConfigEnvDomainInfos : TeaModel {
             /// <summary>
-            /// <para>The domain name ID.</para>
+            /// <para>The domain ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-env-xxx</para>
@@ -157,6 +167,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 
         }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The environment ID.</para>
         /// 
@@ -165,6 +177,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// </summary>
         [NameInMap("environmentId")]
         [Validation(Required=false)]
+        [Obsolete]
         public string EnvironmentId { get; set; }
 
         /// <summary>
@@ -215,7 +228,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<HttpApiPolicyConfigs> PolicyConfigs { get; set; }
 
         /// <summary>
-        /// <para>The current online routing mode for REST APIs. ordinary indicates per-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.</para>
+        /// <para>The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ordinary</para>
@@ -242,7 +255,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<HttpApiDeployConfigServiceConfigs> ServiceConfigs { get; set; }
         public class HttpApiDeployConfigServiceConfigs : TeaModel {
             /// <summary>
-            /// <para>The capability tier for intelligent routing candidates. Fill in only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium.</para>
+            /// <para>The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.</para>
             /// 
             /// <b>Example:</b>
             /// <para>standard</para>
@@ -420,7 +433,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<HttpApiDeployConfigSubDomains> SubDomains { get; set; }
         public class HttpApiDeployConfigSubDomains : TeaModel {
             /// <summary>
-            /// <para>The domain name ID.</para>
+            /// <para>The domain ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-csmn42um******</para>
@@ -462,7 +475,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The set of explicitly enabled gateway system model capability tiers. This takes effect only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicit empty array indicates that no system models are enabled.</para>
+        /// <para>The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;economy&quot;,&quot;standard&quot;,&quot;premium&quot;]</para>
@@ -470,6 +483,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [NameInMap("systemModelTiers")]
         [Validation(Required=false)]
         public List<string> SystemModelTiers { get; set; }
+
+        /// <summary>
+        /// <para>The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.</para>
+        /// </summary>
+        [NameInMap("taskScenarioRouting")]
+        [Validation(Required=false)]
+        public TaskScenarioRouting TaskScenarioRouting { get; set; }
 
     }
 

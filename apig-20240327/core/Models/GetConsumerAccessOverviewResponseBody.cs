@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class GetConsumerAccessOverviewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. It returns Ok for a successful request or a specific business error code for a failed request.</para>
+        /// <para>The response status code. Ok indicates a successful request, and a specific business error code indicates a failed request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <para>The business result returned by the consumer operation.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;gateway&quot;:{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;name&quot;:&quot;team-ai-gateway&quot;},&quot;identityDescription&quot;:&quot;Consumer used by the conversation service&quot;,&quot;resources&quot;:[{&quot;resourceId&quot;:&quot;api-example01&quot;,&quot;name&quot;:&quot;team-chat&quot;,&quot;resourceType&quot;:&quot;ModelApi&quot;,&quot;models&quot;:[],&quot;modelGroups&quot;:[]}],&quot;quotas&quot;:[],&quot;impacts&quot;:[{&quot;gateway&quot;:{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;name&quot;:&quot;team-ai-gateway&quot;},&quot;resources&quot;:[&quot;team-chat&quot;],&quot;authorizationCounts&quot;:{&quot;modelApis&quot;:1,&quot;mcpServers&quot;:0,&quot;agentApis&quot;:0}}],&quot;modelTpmLimits&quot;:[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerTpm&quot;:300,&quot;globalTpm&quot;:1800}],&quot;complete&quot;:true}</para>
+        /// <para>{&quot;gateway&quot;:{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;name&quot;:&quot;team-ai-gateway&quot;},&quot;identityDescription&quot;:&quot;对话服务使用的消费者&quot;,&quot;resources&quot;:[{&quot;resourceId&quot;:&quot;api-example01&quot;,&quot;name&quot;:&quot;team-chat&quot;,&quot;resourceType&quot;:&quot;ModelApi&quot;,&quot;models&quot;:[],&quot;modelGroups&quot;:[]}],&quot;quotas&quot;:[],&quot;impacts&quot;:[{&quot;gateway&quot;:{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;name&quot;:&quot;team-ai-gateway&quot;},&quot;resources&quot;:[&quot;team-chat&quot;],&quot;authorizationCounts&quot;:{&quot;modelApis&quot;:1,&quot;mcpServers&quot;:0,&quot;agentApis&quot;:0}}],&quot;modelTpmLimits&quot;:[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerTpm&quot;:300,&quot;globalTpm&quot;:1800}],&quot;complete&quot;:true}</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? Complete { get; set; }
 
             /// <summary>
-            /// <para>The gateway identifier and name in the current context.</para>
+            /// <para>The identifier and name of the gateway in the current context.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;name&quot;:&quot;team-ai-gateway&quot;}</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<GetConsumerAccessOverviewResponseBodyDataImpacts> Impacts { get; set; }
             public class GetConsumerAccessOverviewResponseBodyDataImpacts : TeaModel {
                 /// <summary>
-                /// <para>The number of authorization configurations by resource type.</para>
+                /// <para>The number of authorization configurations grouped by resource type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;modelApis&quot;:1,&quot;mcpServers&quot;:0,&quot;agentApis&quot;:0}</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public int? AgentApis { get; set; }
 
                     /// <summary>
-                    /// <para>The number of MCP services with configured authorizations.</para>
+                    /// <para>The number of MCP servers with configured authorizations.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The gateway identifier and name in the current context.</para>
+                /// <para>The identifier and name of the gateway in the current context.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;name&quot;:&quot;team-ai-gateway&quot;}</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The collection of resources for which the consumer has been granted authorization.</para>
+                /// <para>The collection of resources for which the consumer is authorized.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;team-chat&quot;]</para>
@@ -178,37 +178,89 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The list of models with configured global or current consumer TPM limits in the target dedicated instance. Returned when includeModelTpm is set to true, and an empty array when no matching models exist.</para>
+            /// <para>The list of models in the target dedicated instance that have a configured global limit or current consumer limit. Returned when includeModelRpm is set to true. An empty array is returned if no matching models are found.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerTpm&quot;:300,&quot;globalTpm&quot;:1800}]</para>
+            /// <para>[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerRpm&quot;:300,&quot;globalRpm&quot;:1800}]</para>
             /// </summary>
-            [NameInMap("modelTpmLimits")]
+            [NameInMap("modelRpmLimits")]
             [Validation(Required=false)]
-            public List<GetConsumerAccessOverviewResponseBodyDataModelTpmLimits> ModelTpmLimits { get; set; }
-            public class GetConsumerAccessOverviewResponseBodyDataModelTpmLimits : TeaModel {
+            public List<GetConsumerAccessOverviewResponseBodyDataModelRpmLimits> ModelRpmLimits { get; set; }
+            public class GetConsumerAccessOverviewResponseBodyDataModelRpmLimits : TeaModel {
                 /// <summary>
-                /// <para>The maximum tokens per minute for the current consumer using this model. Returned only when a rule is configured for the consumer.</para>
+                /// <para>The groups to which the consumer currently belongs and that have configured limits for the model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;name&quot;:&quot;team-apps&quot;,&quot;rpm&quot;:300}]</para>
+                /// </summary>
+                [NameInMap("consumerGroups")]
+                [Validation(Required=false)]
+                public List<GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups> ConsumerGroups { get; set; }
+                public class GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups : TeaModel {
+                    /// <summary>
+                    /// <para>The stable consumer group ID corresponding to the inherited rule.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>csg-example01</para>
+                    /// </summary>
+                    [NameInMap("consumerGroupId")]
+                    [Validation(Required=false)]
+                    public string ConsumerGroupId { get; set; }
+
+                    /// <summary>
+                    /// <para>The current name of the consumer group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>team-apps</para>
+                    /// </summary>
+                    [NameInMap("name")]
+                    [Validation(Required=false)]
+                    public string Name { get; set; }
+
+                    /// <summary>
+                    /// <para>The maximum requests per minute for each member of the group on this model.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>300</para>
+                    /// </summary>
+                    [NameInMap("rpm")]
+                    [Validation(Required=false)]
+                    public long? Rpm { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The maximum requests per minute for the current consumer using this model. This field is returned only when a rule is configured for this consumer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300</para>
                 /// </summary>
-                [NameInMap("consumerTpm")]
+                [NameInMap("consumerRpm")]
                 [Validation(Required=false)]
-                public long? ConsumerTpm { get; set; }
+                public long? ConsumerRpm { get; set; }
 
                 /// <summary>
-                /// <para>The maximum tokens per minute shared by all consumers for this model within the instance. Returned only when a global limit is configured.</para>
+                /// <para>The lowest requests per minute limit among individual and effective group rules. The global model limit applies separately.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>300</para>
+                /// </summary>
+                [NameInMap("effectiveRpm")]
+                [Validation(Required=false)]
+                public long? EffectiveRpm { get; set; }
+
+                /// <summary>
+                /// <para>The maximum requests per minute shared by all consumers for this model within the instance. This field is returned only when a global model limit is configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1800</para>
                 /// </summary>
-                [NameInMap("globalTpm")]
+                [NameInMap("globalRpm")]
                 [Validation(Required=false)]
-                public long? GlobalTpm { get; set; }
+                public long? GlobalRpm { get; set; }
 
                 /// <summary>
-                /// <para>The actual model card ID starting with msc- or the logical model ID starting with vm-.</para>
+                /// <para>The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>msc-example01</para>
@@ -220,7 +272,101 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The quota rules and usage for the consumer and its associated consumer group.</para>
+            /// <para>The list of models with configured global or consumer-specific TPM limits in the target dedicated instance. Returned when includeModelTpm is set to true. An empty array is returned if no matching models exist.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerTpm&quot;:300,&quot;globalTpm&quot;:1800}]</para>
+            /// </summary>
+            [NameInMap("modelTpmLimits")]
+            [Validation(Required=false)]
+            public List<GetConsumerAccessOverviewResponseBodyDataModelTpmLimits> ModelTpmLimits { get; set; }
+            public class GetConsumerAccessOverviewResponseBodyDataModelTpmLimits : TeaModel {
+                /// <summary>
+                /// <para>The groups to which the consumer currently belongs and that have configured limits for the model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;name&quot;:&quot;team-apps&quot;,&quot;tpm&quot;:300}]</para>
+                /// </summary>
+                [NameInMap("consumerGroups")]
+                [Validation(Required=false)]
+                public List<GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGroups> ConsumerGroups { get; set; }
+                public class GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGroups : TeaModel {
+                    /// <summary>
+                    /// <para>The stable consumer group ID corresponding to the inherited rule.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>csg-example01</para>
+                    /// </summary>
+                    [NameInMap("consumerGroupId")]
+                    [Validation(Required=false)]
+                    public string ConsumerGroupId { get; set; }
+
+                    /// <summary>
+                    /// <para>The current name of the consumer group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>team-apps</para>
+                    /// </summary>
+                    [NameInMap("name")]
+                    [Validation(Required=false)]
+                    public string Name { get; set; }
+
+                    /// <summary>
+                    /// <para>The maximum number of tokens per minute for each member of the group on this model.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>300</para>
+                    /// </summary>
+                    [NameInMap("tpm")]
+                    [Validation(Required=false)]
+                    public long? Tpm { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The maximum number of tokens per minute that the current consumer can use for the model. Returned only when a rule is configured for the consumer.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>300</para>
+                /// </summary>
+                [NameInMap("consumerTpm")]
+                [Validation(Required=false)]
+                public long? ConsumerTpm { get; set; }
+
+                /// <summary>
+                /// <para>The lowest tokens per minute limit among individual and effective group rules. The global model limit applies separately.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>300</para>
+                /// </summary>
+                [NameInMap("effectiveTpm")]
+                [Validation(Required=false)]
+                public long? EffectiveTpm { get; set; }
+
+                /// <summary>
+                /// <para>The maximum number of tokens per minute shared by all consumers for the model within the instance. Returned only when a global limit is configured for the model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1800</para>
+                /// </summary>
+                [NameInMap("globalTpm")]
+                [Validation(Required=false)]
+                public long? GlobalTpm { get; set; }
+
+                /// <summary>
+                /// <para>The physical model card ID starting with msc- or the logical model ID starting with vm-.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>msc-example01</para>
+                /// </summary>
+                [NameInMap("modelId")]
+                [Validation(Required=false)]
+                public string ModelId { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The quota rules and usage for the consumer and its associated consumer groups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;ruleId&quot;:&quot;rule-example01&quot;,&quot;subjectId&quot;:&quot;cs-example01&quot;,&quot;subjectType&quot;:&quot;consumer&quot;,&quot;subjectName&quot;:&quot;team-app&quot;,&quot;name&quot;:&quot;daily-tokens&quot;,&quot;limit&quot;:100000,&quot;used&quot;:1250,&quot;unit&quot;:&quot;Token&quot;,&quot;periodType&quot;:&quot;day&quot;,&quot;windowAlignment&quot;:&quot;calendar&quot;}]</para>
@@ -230,7 +376,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<GetConsumerAccessOverviewResponseBodyDataQuotas> Quotas { get; set; }
             public class GetConsumerAccessOverviewResponseBodyDataQuotas : TeaModel {
                 /// <summary>
-                /// <para>The quota limit for the current rule, using the same unit of measurement as the unit field.</para>
+                /// <para>The quota limit for the current rule. The unit of measurement is the same as the unit field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000000</para>
@@ -320,7 +466,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Unit { get; set; }
 
                 /// <summary>
-                /// <para>The used quota within the period corresponding to the current rule, using the same unit of measurement as the unit field.</para>
+                /// <para>The used quota within the current period for the rule. The unit of measurement is the same as the unit field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -330,7 +476,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public double? Used { get; set; }
 
                 /// <summary>
-                /// <para>The alignment of the period window. Valid values: calendar for natural periods and epoch for custom base periods.</para>
+                /// <para>The alignment method for the period window. Valid values: calendar for natural periods and epoch for custom base periods.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>calendar</para>
@@ -342,7 +488,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The collection of resources for which the consumer has been granted authorization.</para>
+            /// <para>The collection of resources for which the consumer is authorized.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;resourceId&quot;:&quot;api-example01&quot;,&quot;name&quot;:&quot;team-chat&quot;,&quot;resourceType&quot;:&quot;ModelApi&quot;,&quot;models&quot;:[{&quot;modelCardId&quot;:&quot;msc-example01&quot;,&quot;name&quot;:&quot;text-chat&quot;,&quot;modelType&quot;:&quot;Model&quot;,&quot;modelSourceId&quot;:&quot;ms-example01&quot;,&quot;modelSourceName&quot;:&quot;team-model-source&quot;}],&quot;modelGroups&quot;:[]}]</para>
@@ -388,7 +534,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ConsumerGroupName { get; set; }
 
                 /// <summary>
-                /// <para>The existing desired and applied states of the model entitlement projection. Omitted when no state row exists.</para>
+                /// <para>The desired and applied states of the model entitlement projection. Omitted when no state row exists.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;desiredRevision&quot;:2,&quot;appliedRevision&quot;:1,&quot;status&quot;:&quot;Pending&quot;}</para>
@@ -428,7 +574,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>The status of the entitlement delivery. Valid values: Pending, Applying, Committed, and Failed.</para>
+                    /// <para>The entitlement delivery status. Valid values: Pending, Applying, Committed, and Failed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Committed</para>
@@ -440,7 +586,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The expiration time. The value is null for long-term authorizations, an RFC 3339 formatted string for short-term authorizations with lossless projection, and omitted when unknown.</para>
+                /// <para>Null for long-term authorizations. Formatted as RFC3339 for short-term authorizations that support lossless projection. Omitted when unknown.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-31T23:59:59Z</para>
@@ -473,7 +619,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ConsumerGroupName { get; set; }
 
                     /// <summary>
-                    /// <para>The model group ID. Use the modelGroupId returned by CreateModelGroup.</para>
+                    /// <para>The model group ID, which is the modelGroupId returned by CreateModelGroup.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mg-d00000000000000000000</para>
@@ -503,7 +649,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public string ConsumerGroupName { get; set; }
 
                         /// <summary>
-                        /// <para>The model identifier. A standard model uses the source model card ID, while a logical model endpoint uses a vm- prefix.</para>
+                        /// <para>The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>msc-d00000000000000000000</para>
@@ -513,7 +659,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public string ModelCardId { get; set; }
 
                         /// <summary>
-                        /// <para>The model source ID. Use the modelSourceId returned by CreateAiModelSource.</para>
+                        /// <para>The model source ID, which is the modelSourceId returned by CreateAiModelSource.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ms-d00000000000000000000</para>
@@ -587,7 +733,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ConsumerGroupName { get; set; }
 
                     /// <summary>
-                    /// <para>The model identifier. A standard model uses the source model card ID, while a logical model endpoint uses a vm- prefix.</para>
+                    /// <para>The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>msc-d00000000000000000000</para>
@@ -597,7 +743,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ModelCardId { get; set; }
 
                     /// <summary>
-                    /// <para>The model source ID. Use the modelSourceId returned by CreateAiModelSource.</para>
+                    /// <para>The model source ID, which is the modelSourceId returned by CreateAiModelSource.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ms-d00000000000000000000</para>
@@ -669,7 +815,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The list of MCP tool names that are allowed to be called within the resource scope.</para>
+                /// <para>The list of MCP tool names that can be called within the resource scope.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;search&quot;]</para>
@@ -693,7 +839,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request generated by the system to trace the call.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

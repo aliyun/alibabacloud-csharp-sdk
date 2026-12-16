@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class PluginClassInfo : TeaModel {
         /// <summary>
-        /// <para>The alias of the plugin class.</para>
+        /// <para>The plugin class alias.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AI Safety Guardrail</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ConfigExample { get; set; }
 
         /// <summary>
-        /// <para>The description of the plugin class.</para>
+        /// <para>The plugin class description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AI request content security detection plugin</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The name of the plugin class.</para>
+        /// <para>The plugin class name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ai-security-guard</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WasmLanguage { get; set; }
 
         /// <summary>
-        /// <para>The download URL of the Wasm file.</para>
+        /// <para>The Wasm file download URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>https://...</para>

@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<ListGatewayLoadBalancersResponseBodyDataItems> Items { get; set; }
             public class ListGatewayLoadBalancersResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the load balancer is the default ingress of the gateway.</para>
+                /// <para>Indicates whether the load balancer is the default ingress for the gateway.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public bool? DefaultGatewayIngress { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the load balancer can be edited. This parameter serves as an edit switch for load balancers during migration.</para>
+                /// <para>Indicates whether the load balancer can be edited. This serves as the edit switch for load balancers during migration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -52,6 +52,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 [NameInMap("editEnable")]
                 [Validation(Required=false)]
                 public bool? EditEnable { get; set; }
+
+                /// <summary>
+                /// <para>Indicates whether PrivateLink (PVL) connection information pass-through is enabled. This is returned only for configured custom NLB ingresses.</para>
+                /// </summary>
+                [NameInMap("enablePvlConnectionInfo")]
+                [Validation(Required=false)]
+                public bool? EnablePvlConnectionInfo { get; set; }
 
                 /// <summary>
                 /// <para>The gateway ID.</para>
@@ -134,7 +141,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string LoadBalancerName { get; set; }
 
                 /// <summary>
-                /// <para>The load balancer specification.</para>
+                /// <para>The load balancer specifications.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>slb.s2.small</para>
@@ -144,7 +151,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string LoadBalancerSpec { get; set; }
 
                 /// <summary>
-                /// <para>The association status.</para>
+                /// <para>The relationship status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Ready</para>
@@ -178,7 +185,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public List<ListGatewayLoadBalancersResponseBodyDataItemsLoadBalancerZoneMappingsLoadBalancerAddresses> LoadBalancerAddresses { get; set; }
                     public class ListGatewayLoadBalancersResponseBodyDataItemsLoadBalancerZoneMappingsLoadBalancerAddresses : TeaModel {
                         /// <summary>
-                        /// <para>The EIP allocation ID corresponding to the public IP address.</para>
+                        /// <para>The allocation ID of the elastic IP address (EIP), which corresponds to the public IP address.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>eip-bp1xxxx</para>
@@ -325,7 +332,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The gateway service weight, which ranges from 0 to 100 and is used in migration and traffic switching scenarios.</para>
+                /// <para>The gateway service weight. The value ranges from 0 to 100 and is used in migration and traffic switching scenarios.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -369,7 +376,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public int? Port { get; set; }
 
                         /// <summary>
-                        /// <para>The listener protocol. No backend enum verification is performed. The actual value is retrieved from the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.</para>
+                        /// <para>The listener protocol. No backend enum validation is performed. The actual value is returned by the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>https</para>
@@ -381,7 +388,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     }
 
                     /// <summary>
-                    /// <para>The ID of the virtual server group. For CLB, this is the VServerGroupId. For NLB, this is the ServerGroupId.</para>
+                    /// <para>The ID of the virtual server group. For Classic Load Balancer (CLB), this is the VServerGroupId. For Network Load Balancer (NLB), this is the ServerGroupId.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rsp-xxxx</para>
@@ -403,6 +410,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
             }
+
+            /// <summary>
+            /// <para>Indicates whether PrivateLink (PVL) connection information pass-through is supported for configured custom NLB ingresses.</para>
+            /// </summary>
+            [NameInMap("pvlConnectionInfoSupported")]
+            [Validation(Required=false)]
+            public bool? PvlConnectionInfoSupported { get; set; }
 
         }
 

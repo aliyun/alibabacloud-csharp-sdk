@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateAiModelSourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. Ok is returned for success, and a specific business error code is returned for failure.</para>
+        /// <para>The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,13 +20,15 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result returned for the model source operation.</para>
+        /// <para>The business result returned by the model source operation.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public CreateAiModelSourceResponseBodyData Data { get; set; }
         public class CreateAiModelSourceResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The valid invoke name prefix of the model source. You can specify this prefix during model creation. By default, the provider identity is used. The prefix cannot be modified after creation.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>qwen-prod</para>
             /// </summary>
@@ -85,7 +87,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Provider { get; set; }
 
             /// <summary>
-            /// <para>The ID of the AI service bound to the model source.</para>
+            /// <para>The ID of the actual AI service bound to the model source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>svc-d00000000000000000000</para>
@@ -105,7 +107,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The current version of the object, used for conditional checks during update or delete operations.</para>
+            /// <para>The current version of the object, which is used for conditional checks during updates or deletions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

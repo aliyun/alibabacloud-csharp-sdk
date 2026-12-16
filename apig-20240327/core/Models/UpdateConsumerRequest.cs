@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateConsumerRequest : TeaModel {
         /// <summary>
-        /// <para>The list of AK/SK identity authentication configurations.</para>
+        /// <para>The list of AccessKey pair identity authentication configurations.</para>
         /// </summary>
         [NameInMap("akSkIdentityConfigs")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the consumer.</para>
+        /// <para>Specifies whether the consumer is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled state and does not implicitly enable a manually disabled consumer.</para>
+        /// <para>Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled status and does not implicitly enable a manually disabled consumer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? EnableAfterRenewal { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the consumer, in UTC UNIX seconds. It must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must be later than the original unexpired expiration time. If the configuration is saved but fails to be delivered, a retry with the original expiration time is allowed, but shortening the expiration time is still prohibited.</para>
+        /// <para>The expiration time of the consumer, in UTC UNIX seconds. The value must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must also be later than the original expiration time that has not expired. If the configuration is saved but fails to be delivered, retries with the original expiration time are allowed, but shortening the expiration time is still prohibited.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1893456000</para>
@@ -74,6 +74,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public long? ExpireAt { get; set; }
 
         /// <summary>
+        /// <para>The extended information of the consumer. The value is saved as a raw string and can be up to 65,535 UTF-8 bytes in length. If this parameter is omitted or set to null, the original value is retained. An empty string clears the value.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>partner-a</para>
+        /// </summary>
+        [NameInMap("extInfo")]
+        [Validation(Required=false)]
+        public string ExtInfo { get; set; }
+
+        /// <summary>
         /// <para>The JWT identity authentication configuration.</para>
         /// </summary>
         [NameInMap("jwtIdentityConfig")]
@@ -81,7 +91,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public JwtIdentityConfig JwtIdentityConfig { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and you cannot specify identity configurations or description. The default value is false, which retains the original consumer update semantics.</para>
+        /// <para>Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and cannot include identity configurations or description. The default value is false, which retains the original consumer update semantics.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public ParentResourceInfo ParentResourceInfo { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the plugin mount.</para>
+                /// <para>The plugin mount ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pa-d0j9t5em1hkncrlo51mg</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string PluginAttachmentId { get; set; }
 
                 /// <summary>
-                /// <para>The plugin class information.</para>
+                /// <para>The plugin type information.</para>
                 /// </summary>
                 [NameInMap("pluginClassInfo")]
                 [Validation(Required=false)]
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string PluginId { get; set; }
 
                 /// <summary>
-                /// <para>The mounted resource information.</para>
+                /// <para>The mount resource information.</para>
                 /// </summary>
                 [NameInMap("resourceInfos")]
                 [Validation(Required=false)]

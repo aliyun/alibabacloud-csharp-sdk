@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The list of portal domain name configurations. The list element is named domainConfig.</para>
+            /// <para>The portal domain name configuration list. The list element is named domainConfig.</para>
             /// </summary>
             [NameInMap("portalDomainConfig")]
             [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string PortalId { get; set; }
 
             /// <summary>
-            /// <para>The portal configuration information, which includes whether account and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.</para>
+            /// <para>The portal configuration, which specifies whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.</para>
             /// </summary>
             [NameInMap("portalSettingConfig")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListGatewayLoadBalancersRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return all instances in the optional list mode. This parameter affects the pagination and filtering policies.</para>
+        /// <para>Specifies whether to return all instances in the optional list mode. This parameter affects the pagination and filtering strategies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The exact load balancer instance ID used to query details by ID in the optional list mode.</para>
+        /// <para>The exact ID of the load balancer instance. In the optional list mode, this parameter is used to query details by ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lb-xxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string LoadBalancerId { get; set; }
 
         /// <summary>
-        /// <para>The network type filter.</para>
+        /// <para>The filter for the network type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Internet</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Network { get; set; }
 
         /// <summary>
-        /// <para>Specifies the mode switch. If set to true, the API returns the list of load balancers associated with the gateway by reading database relationships. If set to false or left empty, the API uses the optional list mode and calls the SLB or NLB POP API to filter bindable instances. We recommend that you set this parameter to true to retrieve the associated load balancers. In the default mode where related is set to false, the API calls the SLB or NLB POP API to filter bindable instances, which may return a 500 error in common scenarios due to backend data issues.</para>
+        /// <para>The mode switch. If set to true, the API returns the list of load balancers associated with the gateway by reading database relationships. If set to false or left empty, the API uses the optional list mode and calls the SLB or NLB POP API to filter bindable instances. Set this parameter to true to retrieve the associated load balancers. In the default mode where related is false, calling the SLB or NLB POP API to filter bindable instances may return a 500 error due to backend data issues in common scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? Related { get; set; }
 
         /// <summary>
-        /// <para>The load balancer type filter.</para>
+        /// <para>The filter for the load balancer type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NLB</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The VPC filter used to filter instances within the specified VPC in the optional list mode. This parameter is required when type is set to NLB and related is not set to true. Otherwise, the API returns a 500 error.</para>
+        /// <para>The filter for the VPC. In the optional list mode, this parameter filters instances within the specified VPC. If type is set to NLB and related is not set to true, this parameter is required. Otherwise, the API returns a 500 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-xxxx</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListAiModelSourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. The value is Ok for successful requests, or a specific business error code for failed requests.</para>
+        /// <para>The response status code. A value of Ok indicates success. A specific business error code indicates failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -34,6 +34,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<ListAiModelSourcesResponseBodyDataItems> Items { get; set; }
             public class ListAiModelSourcesResponseBodyDataItems : TeaModel {
                 /// <summary>
+                /// <para>The valid invoke name prefix for the model source. You can specify this prefix during model creation. By default, the provider identity is used. This prefix cannot be modified after creation.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>qwen-prod</para>
                 /// </summary>
@@ -72,7 +74,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? ModelCount { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.</para>
+                /// <para>The model source ID. Use the modelSourceId returned by CreateAiModelSource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ms-d00000000000000000000</para>
@@ -112,7 +114,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string UpdateTime { get; set; }
 
                 /// <summary>
-                /// <para>The current version of the object, which is used for conditional checks during updates or deletions.</para>
+                /// <para>The current version of the object, which is used for conditional validation during updates or deletions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -134,7 +136,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The pagination token returned from the previous page. Do not specify this parameter when you query the first page.</para>
+            /// <para>The pagination token returned from the previous page. Do not pass this parameter when querying the first page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ==</para>

@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<ListBatchImportTasksResponseBodyDataItems> Items { get; set; }
             public class ListBatchImportTasksResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The time when the task was created.</para>
+                /// <para>The time when the task was created. The time is in UTC and follows the RFC 3339 standard.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-05-26T10:00:00Z</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the gateway instance associated with the task.</para>
+                /// <para>The gateway instance ID associated with the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gw-xxx</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records returned in the current response.</para>
+        /// <para>The maximum number of records returned in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The starting token for the next query. This parameter is empty when no more results are available.</para>
+        /// <para>The starting token for the next query. This parameter is empty if no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>token-xxx</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CE534E1D-FCE4-5930-B784-E055EC1AEE6F</para>

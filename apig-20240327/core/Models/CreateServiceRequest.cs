@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateServiceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the gateway.</para>
+        /// <para>The gateway ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cq7l5s5lhtg***</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-xxx</para>
@@ -44,14 +44,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<string> Addresses { get; set; }
 
             /// <summary>
-            /// <para>The agent service configuration. This parameter is required when the source type is AGENT.</para>
+            /// <para>The Agent service configuration. This parameter is required when sourceType is set to AGENT.</para>
             /// </summary>
             [NameInMap("agentServiceConfig")]
             [Validation(Required=false)]
             public AgentServiceConfig AgentServiceConfig { get; set; }
 
             /// <summary>
-            /// <para>The AI service configuration. This parameter is required when the source type is AI.</para>
+            /// <para>The AI service configuration. This parameter is required when sourceType is set to AI.</para>
             /// </summary>
             [NameInMap("aiServiceConfig")]
             [Validation(Required=false)]
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ExpressType { get; set; }
 
             /// <summary>
-            /// <para>The name of the service group. This parameter is required when the source type is MSE_NACOS.</para>
+            /// <para>The service group name. This parameter is required when sourceType is set to MSE_NACOS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DEFAULT_GROUP</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the model provider. This parameter is applicable only to AI services.</para>
+            /// <para>The model provider ID. This parameter is applicable only to AI services.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mp-xxx****</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelProviderId { get; set; }
 
             /// <summary>
-            /// <para>The name of the service. This parameter is required when the source type is FC3.</para>
+            /// <para>The service name. This parameter is required for FC3.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user-service</para>
@@ -105,12 +105,12 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The namespace of the service:</para>
+            /// <para>The namespace of the service.</para>
             /// <list type="bullet">
-            /// <item><description>If the source type is K8S, this parameter specifies the namespace where the Kubernetes service resides.</description></item>
-            /// <item><description>If the source type is MSE_NACOS, this parameter specifies the namespace in Nacos.</description></item>
+            /// <item><description>If sourceType is set to K8S, this parameter specifies the namespace where the Kubernetes service resides.</description></item>
+            /// <item><description>If sourceType is set to MSE_NACOS, this parameter specifies the namespace in Nacos.
+            /// This parameter is required when sourceType is set to K8S or MSE_NACOS.</description></item>
             /// </list>
-            /// <para>This parameter is required when the source type is K8S or MSE_NACOS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PUBLIC</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Qualifier { get; set; }
 
             /// <summary>
-            /// <para>The ID of the service source. This parameter is required in scenarios with multiple Nacos instances.</para>
+            /// <para>The service source ID. This parameter is required in scenarios with multiple Nacos instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nacos-instance-001</para>
@@ -138,6 +138,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             [NameInMap("sourceId")]
             [Validation(Required=false)]
             public string SourceId { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to access backend services through a VPC. If not specified, the default value is determined by the service type.</para>
+            /// </summary>
+            [NameInMap("useSocks5Proxy")]
+            [Validation(Required=false)]
+            public bool? UseSocks5Proxy { get; set; }
 
             /// <summary>
             /// <para>The validation options, which include configuration options related to service validation.</para>
@@ -158,16 +165,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The source of the service. Valid values:</para>
+        /// <para>The service source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>MSE_NACOS: Services in MSE Nacos.</description></item>
-        /// <item><description>K8S: Services in Kubernetes clusters of Container Service.</description></item>
-        /// <item><description>VIP: Fixed-address services.</description></item>
-        /// <item><description>DNS: DNS domain name services.</description></item>
-        /// <item><description>FC3: Services in Function Compute.</description></item>
-        /// <item><description>SAE_K8S_SERVICE: SAE Kubernetes services.</description></item>
-        /// <item><description>AI: AI services.</description></item>
-        /// <item><description>AGENT: Agent services.</description></item>
+        /// <item><description>MSE_NACOS: Services in MSE Nacos</description></item>
+        /// <item><description>K8S: Services in a Container Service for Kubernetes cluster</description></item>
+        /// <item><description>VIP: Fixed address services</description></item>
+        /// <item><description>DNS: DNS domain name services</description></item>
+        /// <item><description>FC3: Services in Function Compute</description></item>
+        /// <item><description>SAE_K8S_SERVICE: SAE Kubernetes services</description></item>
+        /// <item><description>AI: AI services</description></item>
+        /// <item><description>AGENT: Agent services</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -178,7 +185,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The client token.</para>
+        /// <para>The client token. You can generate a globally unique value (a UUID is recommended) with a maximum length of 64 characters to ensure idempotency. If the first request succeeds, repeated requests with the same ClientToken and identical parameters within approximately 24 hours directly return the serviceIds created in the first request without creating services again. If a repeated request has the same ClientToken but different parameters, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is consistent with the existing version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>create-service-client-token-001</para>

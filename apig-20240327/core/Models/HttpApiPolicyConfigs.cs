@@ -10,6 +10,19 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class HttpApiPolicyConfigs : TeaModel {
         /// <summary>
+        /// <para>The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;responseEnabled&quot;:true}</para>
+        /// 
+        /// <b>if can be null:</b>
+        /// <c>true</c>
+        /// </summary>
+        [NameInMap("aiBasicGuardrailConfig")]
+        [Validation(Required=false)]
+        public AiBasicGuardrailConfig AiBasicGuardrailConfig { get; set; }
+
+        /// <summary>
         /// <para>The AI cache configuration.</para>
         /// 
         /// <b>if can be null:</b>
@@ -40,7 +53,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public AiNetworkSearchConfig AiNetworkSearchConfig { get; set; }
 
         /// <summary>
-        /// <para>The AI security protection configuration.</para>
+        /// <para>The AI security Protection Settings.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>false</c>
@@ -62,7 +75,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The AI token rate limiting configuration.</para>
+        /// <para>The AI token rate limit configuration.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>false</c>
@@ -83,7 +96,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public AiToolSelectionConfig AiToolSelectionConfig { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the feature is enabled.</para>
+        /// <para>Specifies whether the policy is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -93,7 +106,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The read-only compatible reference. GetHttpApi returns the policyId and policyAttachmentId for ModelAPI AiTokenRateLimit. This field must be stripped before write-path persistence and is not used as a bind or unbind instruction.</para>
+        /// <para>The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -113,7 +126,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public HttpApiPolicyConfigsSemanticRouterConfig SemanticRouterConfig { get; set; }
         public class HttpApiPolicyConfigsSemanticRouterConfig : TeaModel {
             /// <summary>
-            /// <para>The timeout period, in milliseconds.</para>
+            /// <para>The timeout period in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000</para>
@@ -125,7 +138,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The policy template type.</para>
+        /// <para>The policy templatetype.</para>
         /// 
         /// <b>Example:</b>
         /// <para>K8S</para>

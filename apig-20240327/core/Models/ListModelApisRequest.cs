@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return legacy model APIs created by scenario. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned on the same page, excluding common HTTP, MCP, or Agent APIs.</para>
+        /// <para>Specifies whether to return legacy model APIs created by scenario at the same time. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned in the same page, excluding common HTTP, MCP, or Agent APIs.</para>
         /// </summary>
         [NameInMap("includeLegacy")]
         [Validation(Required=false)]
         public bool? IncludeLegacy { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. Supports fuzzy search by API name or exact search by API ID.</para>
+        /// <para>The search keyword. Fuzzy search by API name or exact search by API ID is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>beta</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The API name for exact search.</para>
+        /// <para>The name for exact search.</para>
         /// 
         /// <b>Example:</b>
         /// <para>beta-model-api</para>

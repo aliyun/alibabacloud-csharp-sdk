@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListConsumersRequest : TeaModel {
         /// <summary>
-        /// <para>The validity status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included and intersected with the name and display status filters.</para>
+        /// <para>The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Expired,AboutToExpire</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ExpireStatus { get; set; }
 
         /// <summary>
-        /// <para>The gateway type used for filtering. Currently, <b>AI</b> and <b>API</b> gateway types are supported.</para>
+        /// <para>The gateway type filter. Currently, <b>AI</b> and <b>API</b> gateway types are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AI</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the full expiration reminder count. Default value: false. The statistical scope is limited only by the current account and gatewayType.</para>
+        /// <para>Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? IncludeExpirationSummary { get; set; }
 
         /// <summary>
-        /// <para>The keyword used for fuzzy search by API name.</para>
+        /// <para>The keyword used to perform a fuzzy search by API name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UI-test</para>
@@ -70,7 +70,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The display status filter. Valid values: Enabled (enabled and not expired), Disabled (disabled regardless of expiration), and Expired (enabled and expired). If this parameter is not specified, all statuses are included and intersected with other filter conditions.</para>
+        /// <para>The display status filter. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Enabled: Enabled and not expired.</description></item>
+        /// <item><description>Disabled: Disabled, regardless of whether it has expired.</description></item>
+        /// <item><description>Expired: Enabled and expired.
+        /// If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Enabled</para>

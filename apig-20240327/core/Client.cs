@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para> Recommended call logic:</para>
         /// <list type="bullet">
         /// <item><description><ol>
-        /// <item><description>First, perform a dry run to check for rule conflicts.</description></item>
+        /// <item><description>Perform a dry run to check for rule conflicts.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
@@ -64,15 +64,15 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// </list>
         /// </description></item>
         /// <item><description><ol start="2">
-        /// <item><description>After confirmation, formally submit the request.</description></item>
+        /// <item><description>Formally submit the request after confirmation.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>No conflicts: Set dryRun=false and overwrite=false.</description></item>
+        /// <item><description>If no conflicts exist: Set dryRun=false and overwrite=false.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
+        /// <item><description>If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para> Recommended call logic:</para>
         /// <list type="bullet">
         /// <item><description><ol>
-        /// <item><description>First, perform a dry run to check for rule conflicts.</description></item>
+        /// <item><description>Perform a dry run to check for rule conflicts.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
@@ -192,15 +192,15 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// </list>
         /// </description></item>
         /// <item><description><ol start="2">
-        /// <item><description>After confirmation, formally submit the request.</description></item>
+        /// <item><description>Formally submit the request after confirmation.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>No conflicts: Set dryRun=false and overwrite=false.</description></item>
+        /// <item><description>If no conflicts exist: Set dryRun=false and overwrite=false.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
+        /// <item><description>If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para> Recommended call logic:</para>
         /// <list type="bullet">
         /// <item><description><ol>
-        /// <item><description>First, perform a dry run to check for rule conflicts.</description></item>
+        /// <item><description>Perform a dry run to check for rule conflicts.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
@@ -320,15 +320,15 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// </list>
         /// </description></item>
         /// <item><description><ol start="2">
-        /// <item><description>After confirmation, formally submit the request.</description></item>
+        /// <item><description>Formally submit the request after confirmation.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>No conflicts: Set dryRun=false and overwrite=false.</description></item>
+        /// <item><description>If no conflicts exist: Set dryRun=false and overwrite=false.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
+        /// <item><description>If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para> Recommended call logic:</para>
         /// <list type="bullet">
         /// <item><description><ol>
-        /// <item><description>First, perform a dry run to check for rule conflicts.</description></item>
+        /// <item><description>Perform a dry run to check for rule conflicts.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
@@ -373,15 +373,15 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// </list>
         /// </description></item>
         /// <item><description><ol start="2">
-        /// <item><description>After confirmation, formally submit the request.</description></item>
+        /// <item><description>Formally submit the request after confirmation.</description></item>
         /// </ol>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>No conflicts: Set dryRun=false and overwrite=false.</description></item>
+        /// <item><description>If no conflicts exist: Set dryRun=false and overwrite=false.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><list type="bullet">
-        /// <item><description>Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
+        /// <item><description>If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -964,8 +964,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量删除HttpApi的路由</para>
+        /// <para>Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (<c>NotDeployed</c>), failed to publish (<c>DeployFailed</c>), or failed to go offline (<c>UndeployFailed</c>). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchDeleteHttpApiRoutesRequest
@@ -1014,8 +1019,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量删除HttpApi的路由</para>
+        /// <para>Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (<c>NotDeployed</c>), failed to publish (<c>DeployFailed</c>), or failed to go offline (<c>UndeployFailed</c>). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchDeleteHttpApiRoutesRequest
@@ -1064,8 +1074,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量删除HttpApi的路由</para>
+        /// <para>Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (<c>NotDeployed</c>), failed to publish (<c>DeployFailed</c>), or failed to go offline (<c>UndeployFailed</c>). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchDeleteHttpApiRoutesRequest
@@ -1083,8 +1098,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量删除HttpApi的路由</para>
+        /// <para>Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (<c>NotDeployed</c>), failed to publish (<c>DeployFailed</c>), or failed to go offline (<c>UndeployFailed</c>). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchDeleteHttpApiRoutesRequest
@@ -1102,12 +1122,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes specified routes or all visible routes under the same HTTP API in a batch.</para>
+        /// <para>Publishes the specified routes or all visible routes under the same HTTP API in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.</para>
+        /// <para>Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1161,12 +1181,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes specified routes or all visible routes under the same HTTP API in a batch.</para>
+        /// <para>Publishes the specified routes or all visible routes under the same HTTP API in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.</para>
+        /// <para>Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1220,12 +1240,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes specified routes or all visible routes under the same HTTP API in a batch.</para>
+        /// <para>Publishes the specified routes or all visible routes under the same HTTP API in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.</para>
+        /// <para>Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1244,12 +1264,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes specified routes or all visible routes under the same HTTP API in a batch.</para>
+        /// <para>Publishes the specified routes or all visible routes under the same HTTP API in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.</para>
+        /// <para>Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1762,8 +1782,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量下线HttpApi的路由</para>
+        /// <para>Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Routes that are already in the unpublished state (<c>NotDeployed</c>) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return <c>Pending</c>, you can call <c>GetHttpApiRoute</c> to check the subsequent deployment status. To obtain the final results in the current response, set <c>async=false</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchUndeployHttpApiRoutesRequest
@@ -1816,8 +1841,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量下线HttpApi的路由</para>
+        /// <para>Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Routes that are already in the unpublished state (<c>NotDeployed</c>) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return <c>Pending</c>, you can call <c>GetHttpApiRoute</c> to check the subsequent deployment status. To obtain the final results in the current response, set <c>async=false</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchUndeployHttpApiRoutesRequest
@@ -1870,8 +1900,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量下线HttpApi的路由</para>
+        /// <para>Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Routes that are already in the unpublished state (<c>NotDeployed</c>) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return <c>Pending</c>, you can call <c>GetHttpApiRoute</c> to check the subsequent deployment status. To obtain the final results in the current response, set <c>async=false</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchUndeployHttpApiRoutesRequest
@@ -1889,8 +1924,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量下线HttpApi的路由</para>
+        /// <para>Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Routes that are already in the unpublished state (<c>NotDeployed</c>) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return <c>Pending</c>, you can call <c>GetHttpApiRoute</c> to check the subsequent deployment status. To obtain the final results in the current response, set <c>async=false</c>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// BatchUndeployHttpApiRoutesRequest
@@ -2050,6 +2090,156 @@ namespace AlibabaCloud.SDK.APIG20240327
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await BatchUpdateHttpApiOperationWithOptionsAsync(httpApiId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the specifications of a gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChangeGatewaySpecRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChangeGatewaySpecResponse
+        /// </returns>
+        public ChangeGatewaySpecResponse ChangeGatewaySpecWithOptions(string gatewayId, ChangeGatewaySpecRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Spec))
+            {
+                body["spec"] = request.Spec;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ChangeGatewaySpec",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/spec-orders",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ChangeGatewaySpecResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the specifications of a gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChangeGatewaySpecRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChangeGatewaySpecResponse
+        /// </returns>
+        public async Task<ChangeGatewaySpecResponse> ChangeGatewaySpecWithOptionsAsync(string gatewayId, ChangeGatewaySpecRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Spec))
+            {
+                body["spec"] = request.Spec;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ChangeGatewaySpec",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/spec-orders",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ChangeGatewaySpecResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the specifications of a gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChangeGatewaySpecRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChangeGatewaySpecResponse
+        /// </returns>
+        public ChangeGatewaySpecResponse ChangeGatewaySpec(string gatewayId, ChangeGatewaySpecRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ChangeGatewaySpecWithOptions(gatewayId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the specifications of a gateway.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChangeGatewaySpecRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChangeGatewaySpecResponse
+        /// </returns>
+        public async Task<ChangeGatewaySpecResponse> ChangeGatewaySpecAsync(string gatewayId, ChangeGatewaySpecRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ChangeGatewaySpecWithOptionsAsync(gatewayId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2872,7 +3062,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a model source.</para>
+        /// <para>Creates an AI model in a source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2944,7 +3134,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a model source.</para>
+        /// <para>Creates an AI model in a source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3016,7 +3206,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a model source.</para>
+        /// <para>Creates an AI model in a source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3035,7 +3225,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AI model in a model source.</para>
+        /// <para>Creates an AI model in a source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3435,6 +3625,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             {
                 body["expireAt"] = request.ExpireAt;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtInfo))
+            {
+                body["extInfo"] = request.ExtInfo;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayType))
             {
                 body["gatewayType"] = request.GatewayType;
@@ -3518,6 +3712,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireAt))
             {
                 body["expireAt"] = request.ExpireAt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtInfo))
+            {
+                body["extInfo"] = request.ExtInfo;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayType))
             {
@@ -3783,12 +3981,12 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+        /// <para>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
         /// Gateway instance (CreateGateway → gatewayId, gw- prefix)
-        /// Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+        /// Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
         /// HTTP API (CreateHttpApi → httpApiId, api- prefix)
-        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)</para>
+        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3839,12 +4037,12 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+        /// <para>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
         /// Gateway instance (CreateGateway → gatewayId, gw- prefix)
-        /// Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+        /// Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
         /// HTTP API (CreateHttpApi → httpApiId, api- prefix)
-        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)</para>
+        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3895,12 +4093,12 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+        /// <para>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
         /// Gateway instance (CreateGateway → gatewayId, gw- prefix)
-        /// Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+        /// Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
         /// HTTP API (CreateHttpApi → httpApiId, api- prefix)
-        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)</para>
+        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3924,12 +4122,12 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+        /// <para>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
         /// Gateway instance (CreateGateway → gatewayId, gw- prefix)
-        /// Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+        /// Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
         /// HTTP API (CreateHttpApi → httpApiId, api- prefix)
-        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)</para>
+        /// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+        /// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6562,7 +6760,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an API for model creation.</para>
+        /// <para>Creates a model creation API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6658,7 +6856,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an API for model creation.</para>
+        /// <para>Creates a model creation API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6754,7 +6952,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an API for model creation.</para>
+        /// <para>Creates a model creation API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6773,7 +6971,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an API for model creation.</para>
+        /// <para>Creates a model creation API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6792,7 +6990,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model group.</para>
+        /// <para>Creates a model group for model creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6850,7 +7048,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model group.</para>
+        /// <para>Creates a model group for model creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6908,7 +7106,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model group.</para>
+        /// <para>Creates a model group for model creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6927,7 +7125,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model group.</para>
+        /// <para>Creates a model group for model creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8780,7 +8978,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service.</para>
+        /// <para>Creates one or more services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8849,7 +9047,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service.</para>
+        /// <para>Creates one or more services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8918,7 +9116,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service.</para>
+        /// <para>Creates one or more services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8942,7 +9140,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service.</para>
+        /// <para>Creates one or more services.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -9891,6 +10089,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para>Deletes a consumer authorization rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.</para>
+        /// </description>
+        /// 
         /// <param name="headers">
         /// map
         /// </param>
@@ -9932,6 +10135,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <summary>
         /// <para>Deletes a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -9975,6 +10183,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para>Deletes a consumer authorization rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.</para>
+        /// </description>
+        /// 
         /// <returns>
         /// DeleteConsumerAuthorizationRuleResponse
         /// </returns>
@@ -9995,6 +10208,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <summary>
         /// <para>Deletes a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.</para>
+        /// </description>
         /// 
         /// <returns>
         /// DeleteConsumerAuthorizationRuleResponse
@@ -11068,7 +11286,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified logical model.</para>
+        /// <para>Deletes a specified logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11114,7 +11332,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified logical model.</para>
+        /// <para>Deletes a specified logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11160,7 +11378,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified logical model.</para>
+        /// <para>Deletes a specified logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11179,7 +11397,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified logical model.</para>
+        /// <para>Deletes a specified logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13050,12 +13268,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes an HTTP API, including routes in REST APIs and HTTP APIs.</para>
+        /// <para>Publishes an HTTP API, including routes for REST APIs and HTTP APIs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
+        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13109,12 +13327,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes an HTTP API, including routes in REST APIs and HTTP APIs.</para>
+        /// <para>Publishes an HTTP API, including routes for REST APIs and HTTP APIs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
+        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13168,12 +13386,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes an HTTP API, including routes in REST APIs and HTTP APIs.</para>
+        /// <para>Publishes an HTTP API, including routes for REST APIs and HTTP APIs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
+        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13192,12 +13410,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes an HTTP API, including routes in REST APIs and HTTP APIs.</para>
+        /// <para>Publishes an HTTP API, including routes for REST APIs and HTTP APIs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
+        /// <para>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13598,8 +13816,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检测HttpApi间的路由冲突</para>
+        /// <para>Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DetectHttpApiConflictsRequest
@@ -13648,8 +13871,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检测HttpApi间的路由冲突</para>
+        /// <para>Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DetectHttpApiConflictsRequest
@@ -13698,8 +13926,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检测HttpApi间的路由冲突</para>
+        /// <para>Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DetectHttpApiConflictsRequest
@@ -13717,8 +13950,13 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检测HttpApi间的路由冲突</para>
+        /// <para>Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DetectHttpApiConflictsRequest
@@ -13878,6 +14116,164 @@ namespace AlibabaCloud.SDK.APIG20240327
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ExportHttpApiWithOptionsAsync(httpApiId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForceDeleteSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForceDeleteSourceResponse
+        /// </returns>
+        public ForceDeleteSourceResponse ForceDeleteSourceWithOptions(string sourceId, ForceDeleteSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfirmationToken))
+            {
+                body["confirmationToken"] = request.ConfirmationToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                body["dryRun"] = request.DryRun;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ForceDeleteSource",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(sourceId) + "/force-delete",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ForceDeleteSourceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForceDeleteSourceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForceDeleteSourceResponse
+        /// </returns>
+        public async Task<ForceDeleteSourceResponse> ForceDeleteSourceWithOptionsAsync(string sourceId, ForceDeleteSourceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfirmationToken))
+            {
+                body["confirmationToken"] = request.ConfirmationToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                body["dryRun"] = request.DryRun;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ForceDeleteSource",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/sources/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(sourceId) + "/force-delete",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ForceDeleteSourceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForceDeleteSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForceDeleteSourceResponse
+        /// </returns>
+        public ForceDeleteSourceResponse ForceDeleteSource(string sourceId, ForceDeleteSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ForceDeleteSourceWithOptions(sourceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ForceDeleteSourceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ForceDeleteSourceResponse
+        /// </returns>
+        public async Task<ForceDeleteSourceResponse> ForceDeleteSourceAsync(string sourceId, ForceDeleteSourceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ForceDeleteSourceWithOptionsAsync(sourceId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -14354,7 +14750,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI models in a source.</para>
+        /// <para>Queries an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14394,7 +14790,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI models in a source.</para>
+        /// <para>Queries an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14434,7 +14830,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI models in a source.</para>
+        /// <para>Queries an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14453,7 +14849,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries AI models in a source.</para>
+        /// <para>Queries an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15102,6 +15498,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             {
                 query["gatewayId"] = request.GatewayId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelRpm))
+            {
+                query["includeModelRpm"] = request.IncludeModelRpm;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelTpm))
             {
                 query["includeModelTpm"] = request.IncludeModelTpm;
@@ -15151,6 +15551,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
             {
                 query["gatewayId"] = request.GatewayId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelRpm))
+            {
+                query["includeModelRpm"] = request.IncludeModelRpm;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelTpm))
             {
@@ -15220,7 +15624,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -15262,7 +15666,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -15304,7 +15708,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -15325,7 +15729,7 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -16360,12 +16764,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic forwarding ExtProc service bound to a gateway.</para>
+        /// <para>Retrieves the dynamic forwarding ExtProc service bound to the gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.</para>
+        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16405,12 +16809,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic forwarding ExtProc service bound to a gateway.</para>
+        /// <para>Retrieves the dynamic forwarding ExtProc service bound to the gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.</para>
+        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16450,12 +16854,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic forwarding ExtProc service bound to a gateway.</para>
+        /// <para>Retrieves the dynamic forwarding ExtProc service bound to the gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.</para>
+        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16474,12 +16878,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic forwarding ExtProc service bound to a gateway.</para>
+        /// <para>Retrieves the dynamic forwarding ExtProc service bound to the gateway.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.</para>
+        /// <para>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17300,12 +17704,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
+        /// <para>Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
+        /// <para>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17345,12 +17749,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
+        /// <para>Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
+        /// <para>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17390,12 +17794,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
+        /// <para>Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
+        /// <para>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17414,12 +17818,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
+        /// <para>Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
+        /// <para>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17556,7 +17960,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
+        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17596,7 +18000,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
+        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17636,7 +18040,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
+        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17655,7 +18059,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
+        /// <para>Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17674,7 +18078,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17720,7 +18124,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17766,7 +18170,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17785,7 +18189,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the HTTP API information.</para>
+        /// <para>Retrieves HTTP API information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17804,7 +18208,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -17840,7 +18244,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -17876,7 +18280,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -17891,7 +18295,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the API operation information.</para>
+        /// <para>Retrieves API operation information.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -18602,12 +19006,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a model API.</para>
+        /// <para>Query Model API Details</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.</para>
+        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18647,12 +19051,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a model API.</para>
+        /// <para>Query Model API Details</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.</para>
+        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18692,12 +19096,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a model API.</para>
+        /// <para>Query Model API Details</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.</para>
+        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18716,12 +19120,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a model API.</para>
+        /// <para>Query Model API Details</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.</para>
+        /// <para>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18854,6 +19258,124 @@ namespace AlibabaCloud.SDK.APIG20240327
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetModelGroupWithOptionsAsync(modelGroupId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelRequestRateLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelRequestRateLimitResponse
+        /// </returns>
+        public GetModelRequestRateLimitResponse GetModelRequestRateLimitWithOptions(string gatewayId, string modelId, GetModelRequestRateLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetModelRequestRateLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-rpm/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetModelRequestRateLimitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelRequestRateLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelRequestRateLimitResponse
+        /// </returns>
+        public async Task<GetModelRequestRateLimitResponse> GetModelRequestRateLimitWithOptionsAsync(string gatewayId, string modelId, GetModelRequestRateLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetModelRequestRateLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-rpm/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetModelRequestRateLimitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelRequestRateLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelRequestRateLimitResponse
+        /// </returns>
+        public GetModelRequestRateLimitResponse GetModelRequestRateLimit(string gatewayId, string modelId, GetModelRequestRateLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetModelRequestRateLimitWithOptions(gatewayId, modelId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelRequestRateLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelRequestRateLimitResponse
+        /// </returns>
+        public async Task<GetModelRequestRateLimitResponse> GetModelRequestRateLimitAsync(string gatewayId, string modelId, GetModelRequestRateLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetModelRequestRateLimitWithOptionsAsync(gatewayId, modelId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -19518,7 +20040,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.</para>
+        /// <para>Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19558,7 +20080,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.</para>
+        /// <para>Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19598,7 +20120,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.</para>
+        /// <para>Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19617,7 +20139,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.</para>
+        /// <para>Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19990,7 +20512,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the resource overview information.</para>
+        /// <para>Retrieves resource overview information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20036,7 +20558,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the resource overview information.</para>
+        /// <para>Retrieves resource overview information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20082,7 +20604,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the resource overview information.</para>
+        /// <para>Retrieves resource overview information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20101,7 +20623,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the resource overview information.</para>
+        /// <para>Retrieves resource overview information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21784,7 +22306,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AI model providers.</para>
+        /// <para>Queries AI model providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21807,6 +22329,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
             {
                 query["gatewayId"] = request.GatewayId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeTaskScenarioModels))
+            {
+                query["includeTaskScenarioModels"] = request.IncludeTaskScenarioModels;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
@@ -21842,7 +22368,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AI model providers.</para>
+        /// <para>Queries AI model providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21865,6 +22391,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
             {
                 query["gatewayId"] = request.GatewayId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeTaskScenarioModels))
+            {
+                query["includeTaskScenarioModels"] = request.IncludeTaskScenarioModels;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
@@ -21900,7 +22430,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AI model providers.</para>
+        /// <para>Queries AI model providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21919,7 +22449,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of AI model providers.</para>
+        /// <para>Queries AI model providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22100,7 +22630,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of standalone AI model sources.</para>
+        /// <para>Queries a list of independent AI model sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22162,7 +22692,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of standalone AI model sources.</para>
+        /// <para>Queries a list of independent AI model sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22224,7 +22754,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of standalone AI model sources.</para>
+        /// <para>Queries a list of independent AI model sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22243,7 +22773,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of standalone AI model sources.</para>
+        /// <para>Queries a list of independent AI model sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22586,7 +23116,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch import tasks.</para>
+        /// <para>Queries a list of batch import tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22660,7 +23190,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch import tasks.</para>
+        /// <para>Queries a list of batch import tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22734,7 +23264,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch import tasks.</para>
+        /// <para>Queries a list of batch import tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22753,7 +23283,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch import tasks.</para>
+        /// <para>Queries a list of batch import tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25518,7 +26048,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway load balancers.</para>
+        /// <para>Retrieves the list of gateway load balancers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25584,7 +26114,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway load balancers.</para>
+        /// <para>Retrieves the list of gateway load balancers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25650,7 +26180,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway load balancers.</para>
+        /// <para>Retrieves the list of gateway load balancers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25669,7 +26199,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of gateway load balancers.</para>
+        /// <para>Retrieves the list of gateway load balancers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25886,12 +26416,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
+        /// <para>Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\&quot;s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
+        /// <para>Retrieves historical events delivered by the current user\&quot;s dedicated Professional AI gateway to the user\&quot;s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25969,12 +26499,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
+        /// <para>Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\&quot;s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
+        /// <para>Retrieves historical events delivered by the current user\&quot;s dedicated Professional AI gateway to the user\&quot;s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26052,12 +26582,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
+        /// <para>Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\&quot;s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
+        /// <para>Retrieves historical events delivered by the current user\&quot;s dedicated Professional AI gateway to the user\&quot;s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26076,12 +26606,12 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
+        /// <para>Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\&quot;s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
+        /// <para>Retrieves historical events delivered by the current user\&quot;s dedicated Professional AI gateway to the user\&quot;s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26872,7 +27402,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of API operations.</para>
+        /// <para>Retrieves a list of APIs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26966,7 +27496,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of API operations.</para>
+        /// <para>Retrieves a list of APIs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27060,7 +27590,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of API operations.</para>
+        /// <para>Retrieves a list of APIs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27079,7 +27609,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of API operations.</para>
+        /// <para>Retrieves a list of APIs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29734,7 +30264,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of plug-ins.</para>
+        /// <para>Retrieves a list of plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29816,7 +30346,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of plug-ins.</para>
+        /// <para>Retrieves a list of plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29898,7 +30428,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of plug-ins.</para>
+        /// <para>Retrieves a list of plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29917,7 +30447,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of plug-ins.</para>
+        /// <para>Retrieves a list of plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30446,7 +30976,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.</para>
+        /// <para>Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30508,7 +31038,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.</para>
+        /// <para>Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30570,7 +31100,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.</para>
+        /// <para>Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30589,7 +31119,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.</para>
+        /// <para>Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31220,7 +31750,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.</para>
+        /// <para>Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31298,7 +31828,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.</para>
+        /// <para>Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31376,7 +31906,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.</para>
+        /// <para>Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31395,7 +31925,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.</para>
+        /// <para>Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33246,7 +33776,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates the impact of logical model modifications.</para>
+        /// <para>Previews the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33316,7 +33846,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates the impact of logical model modifications.</para>
+        /// <para>Previews the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33386,7 +33916,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates the impact of logical model modifications.</para>
+        /// <para>Previews the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33405,7 +33935,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Simulates the impact of logical model modifications.</para>
+        /// <para>Previews the impact of modifying a logical model.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33554,7 +34084,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the list of consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33597,6 +34127,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnvironmentId))
             {
                 query["environmentId"] = request.EnvironmentId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
+            {
+                query["gatewayId"] = request.GatewayId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByApi))
             {
@@ -33652,7 +34186,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the list of consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33695,6 +34229,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnvironmentId))
             {
                 query["environmentId"] = request.EnvironmentId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
+            {
+                query["gatewayId"] = request.GatewayId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByApi))
             {
@@ -33750,7 +34288,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the list of consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33769,7 +34307,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries consumer authorization rules.</para>
+        /// <para>Queries the list of consumer authorization rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34720,7 +35258,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the model card entitlements for a consumer.</para>
+        /// <para>Revokes model card permissions for a consumer.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34778,7 +35316,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the model card entitlements for a consumer.</para>
+        /// <para>Revokes model card permissions for a consumer.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34836,7 +35374,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the model card entitlements for a consumer.</para>
+        /// <para>Revokes model card permissions for a consumer.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34855,7 +35393,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the model card entitlements for a consumer.</para>
+        /// <para>Revokes model card permissions for a consumer.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36590,7 +37128,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an AI model in a source.</para>
+        /// <para>Updates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36656,7 +37194,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an AI model in a source.</para>
+        /// <para>Updates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36722,7 +37260,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an AI model in a source.</para>
+        /// <para>Updates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36741,7 +37279,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an AI model in a source.</para>
+        /// <para>Updates an AI model in a model source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37254,6 +37792,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             {
                 body["expireAt"] = request.ExpireAt;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtInfo))
+            {
+                body["extInfo"] = request.ExtInfo;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JwtIdentityConfig))
             {
                 body["jwtIdentityConfig"] = request.JwtIdentityConfig;
@@ -37331,6 +37873,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireAt))
             {
                 body["expireAt"] = request.ExpireAt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtInfo))
+            {
+                body["extInfo"] = request.ExtInfo;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JwtIdentityConfig))
             {
@@ -41004,6 +41550,160 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelRequestRateLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelRequestRateLimitResponse
+        /// </returns>
+        public UpdateModelRequestRateLimitResponse UpdateModelRequestRateLimitWithOptions(string gatewayId, string modelId, UpdateModelRequestRateLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConsumerGroups))
+            {
+                body["consumerGroups"] = request.ConsumerGroups;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Consumers))
+            {
+                body["consumers"] = request.Consumers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["expectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GlobalRpm))
+            {
+                body["globalRpm"] = request.GlobalRpm;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateModelRequestRateLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-rpm/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateModelRequestRateLimitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelRequestRateLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelRequestRateLimitResponse
+        /// </returns>
+        public async Task<UpdateModelRequestRateLimitResponse> UpdateModelRequestRateLimitWithOptionsAsync(string gatewayId, string modelId, UpdateModelRequestRateLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConsumerGroups))
+            {
+                body["consumerGroups"] = request.ConsumerGroups;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Consumers))
+            {
+                body["consumers"] = request.Consumers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["expectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GlobalRpm))
+            {
+                body["globalRpm"] = request.GlobalRpm;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateModelRequestRateLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-rpm/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateModelRequestRateLimitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelRequestRateLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelRequestRateLimitResponse
+        /// </returns>
+        public UpdateModelRequestRateLimitResponse UpdateModelRequestRateLimit(string gatewayId, string modelId, UpdateModelRequestRateLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateModelRequestRateLimitWithOptions(gatewayId, modelId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelRequestRateLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelRequestRateLimitResponse
+        /// </returns>
+        public async Task<UpdateModelRequestRateLimitResponse> UpdateModelRequestRateLimitAsync(string gatewayId, string modelId, UpdateModelRequestRateLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateModelRequestRateLimitWithOptionsAsync(gatewayId, modelId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Modifies the token throttling rules for a model.</para>
         /// </summary>
         /// 
@@ -41024,6 +41724,10 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConsumerGroups))
+            {
+                body["consumerGroups"] = request.ConsumerGroups;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Consumers))
             {
                 body["consumers"] = request.Consumers;
@@ -41078,6 +41782,10 @@ namespace AlibabaCloud.SDK.APIG20240327
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConsumerGroups))
+            {
+                body["consumerGroups"] = request.ConsumerGroups;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Consumers))
             {
                 body["consumers"] = request.Consumers;
@@ -42438,6 +43146,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             {
                 body["protocol"] = request.Protocol;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseSocks5Proxy))
+            {
+                body["useSocks5Proxy"] = request.UseSocks5Proxy;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -42535,6 +43247,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Protocol))
             {
                 body["protocol"] = request.Protocol;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseSocks5Proxy))
+            {
+                body["useSocks5Proxy"] = request.UseSocks5Proxy;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

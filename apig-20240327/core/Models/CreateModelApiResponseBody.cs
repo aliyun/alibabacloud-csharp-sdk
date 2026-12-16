@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateModelApiResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. The system returns Ok for a successful request and a specific business error code for a failed request.</para>
+        /// <para>The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>

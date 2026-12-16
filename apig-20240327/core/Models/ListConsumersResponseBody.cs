@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ListConsumersResponseBodyData Data { get; set; }
         public class ListConsumersResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The expiration reminder count for all consumers under the same account and gateway type. This count is not affected by name filters, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.</para>
+            /// <para>The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.</para>
             /// </summary>
             [NameInMap("expirationSummary")]
             [Validation(Required=false)]
             public ListConsumersResponseBodyDataExpirationSummary ExpirationSummary { get; set; }
             public class ListConsumersResponseBodyDataExpirationSummary : TeaModel {
                 /// <summary>
-                /// <para>The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.</para>
+                /// <para>The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? ExpireAt { get; set; }
 
                 /// <summary>
-                /// <para>The validity status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining time of exactly seven days is classified as AboutToExpire, and an exact expiration time is classified as Expired.</para>
+                /// <para>The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>InEffect</para>
@@ -131,6 +131,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 [NameInMap("expireStatus")]
                 [Validation(Required=false)]
                 public string ExpireStatus { get; set; }
+
+                /// <summary>
+                /// <para>The saved extended information of the consumer.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>partner-a</para>
+                /// </summary>
+                [NameInMap("extInfo")]
+                [Validation(Required=false)]
+                public string ExtInfo { get; set; }
 
                 /// <summary>
                 /// <para>The consumer name.</para>

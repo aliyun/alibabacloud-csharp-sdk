@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class HiMarketProductPublicationDetail : TeaModel {
         /// <summary>
-        /// <para>Portal ID</para>
+        /// <para>The portal ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>portal-xxx</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The product publication ID.</para>
+        /// <para>The product publish ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pub-xxx</para>

@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <para>The certificate identifier, which is the certificate ID under the APIG cloud account.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cert-1（1716***@cn-hangzhou 形态）</para>
+        /// <para>cert-1 (in the 1716***@cn-hangzhou format)</para>
         /// </summary>
         [NameInMap("certIdentifier")]
         [Validation(Required=false)]

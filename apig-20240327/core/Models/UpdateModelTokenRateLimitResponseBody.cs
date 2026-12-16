@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The saved limits, version, and rule IDs for the current model.</para>
+        /// <para>The saved limits, version, and rule IDs of the current model.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;revision&quot;:1,&quot;appliedRevision&quot;:1,&quot;globalTpm&quot;:1800,&quot;consumers&quot;:[{&quot;consumerId&quot;:&quot;cs-example01&quot;,&quot;tpm&quot;:300}],&quot;globalRuleId&quot;:&quot;model-tpm/gw-example01/msc-example01/global&quot;,&quot;consumerRuleIds&quot;:{&quot;cs-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer/cs-example01&quot;}}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public UpdateModelTokenRateLimitResponseBodyData Data { get; set; }
         public class UpdateModelTokenRateLimitResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The configuration version that was last successfully delivered to the control plane.</para>
+            /// <para>The configuration version most recently delivered to the control plane.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -40,7 +40,49 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? AppliedRevision { get; set; }
 
             /// <summary>
-            /// <para>The mapping of consumer IDs to model throttling rule IDs.</para>
+            /// <para>The mapping of API consumer group IDs to model throttling rule IDs.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;csg-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer-group/csg-example01&quot;}</para>
+            /// </summary>
+            [NameInMap("consumerGroupRuleIds")]
+            [Validation(Required=false)]
+            public Dictionary<string, string> ConsumerGroupRuleIds { get; set; }
+
+            /// <summary>
+            /// <para>The list of per-member limits for API consumer groups. Members of the same group are counted independently.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;tpm&quot;:300}]</para>
+            /// </summary>
+            [NameInMap("consumerGroups")]
+            [Validation(Required=false)]
+            public List<UpdateModelTokenRateLimitResponseBodyDataConsumerGroups> ConsumerGroups { get; set; }
+            public class UpdateModelTokenRateLimitResponseBodyDataConsumerGroups : TeaModel {
+                /// <summary>
+                /// <para>The ID of the API consumer group. This parameter is required when submitting rules for this group.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>csg-example01</para>
+                /// </summary>
+                [NameInMap("consumerGroupId")]
+                [Validation(Required=false)]
+                public string ConsumerGroupId { get; set; }
+
+                /// <summary>
+                /// <para>The tokens per minute (TPM) limit for each member of the group using this model. This parameter is required when submitting rules for this group.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>300</para>
+                /// </summary>
+                [NameInMap("tpm")]
+                [Validation(Required=false)]
+                public long? Tpm { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The mapping of API consumer IDs to model throttling rule IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;cs-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer/cs-example01&quot;}</para>
@@ -50,7 +92,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public Dictionary<string, string> ConsumerRuleIds { get; set; }
 
             /// <summary>
-            /// <para>The list of configured consumer limits for the model.</para>
+            /// <para>The list of configured API consumer limits for this model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;consumerId&quot;:&quot;cs-example01&quot;,&quot;tpm&quot;:300}]</para>
@@ -60,7 +102,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<UpdateModelTokenRateLimitResponseBodyDataConsumers> Consumers { get; set; }
             public class UpdateModelTokenRateLimitResponseBodyDataConsumers : TeaModel {
                 /// <summary>
-                /// <para>The ID of the consumer.</para>
+                /// <para>The ID of the API consumer.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -71,7 +113,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ConsumerId { get; set; }
 
                 /// <summary>
-                /// <para>The tokens per minute (TPM) limit for the consumer using this model.</para>
+                /// <para>The tokens per minute (TPM) limit for the API consumer using this model.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -94,7 +136,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GatewayId { get; set; }
 
             /// <summary>
-            /// <para>The rule ID for the global model limit, which can be matched with the rule hits in the gateway throttling logs. This parameter is returned only when the global limit is configured.</para>
+            /// <para>The rule ID of the global model limit, which can be matched with the rule hits in the gateway throttling logs. This parameter is returned only when the global limit is configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>model-tpm/gw-example01/msc-example01/global</para>
@@ -104,7 +146,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GlobalRuleId { get; set; }
 
             /// <summary>
-            /// <para>The global tokens per minute (TPM) limit shared by all consumers for the model within the instance.</para>
+            /// <para>The global tokens per minute (TPM) limit shared by all API consumers for this model within the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1800</para>
@@ -114,7 +156,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? GlobalTpm { get; set; }
 
             /// <summary>
-            /// <para>The actual model card ID that starts with msc- or the logical model ID that starts with vm-.</para>
+            /// <para>The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).</para>
             /// 
             /// <b>Example:</b>
             /// <para>msc-example01</para>
@@ -124,7 +166,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelId { get; set; }
 
             /// <summary>
-            /// <para>The saved version of the model throttling configuration. Pass this value as expectedRevision for subsequent modifications.</para>
+            /// <para>The saved version of the model throttling configuration. Pass this value as expectedRevision in subsequent modifications.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -136,7 +178,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The cause of the error. This parameter is omitted if the request is successful.</para>
+        /// <para>The cause of the error. This parameter can be omitted if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified gateway does not exist.</para>

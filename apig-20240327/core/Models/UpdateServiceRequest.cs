@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public AiServiceConfig AiServiceConfig { get; set; }
 
         /// <summary>
-        /// <para>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision, maintain the order of the remaining keys, and retain at least one key.</para>
+        /// <para>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> DnsServers { get; set; }
 
         /// <summary>
-        /// <para>The expected configuration revision for conditional updates of the AI service. If this parameter is not specified, the call is compatible with legacy versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</para>
+        /// <para>The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7e4f52a9b0c34d16a268e913f5c2087b</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? Enable { get; set; }
 
             /// <summary>
-            /// <para>The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.</para>
+            /// <para>The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.</para>
             /// </summary>
             [NameInMap("expectedStatuses")]
             [Validation(Required=false)]
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? Interval { get; set; }
 
             /// <summary>
-            /// <para>The protocol used for health checks.</para>
+            /// <para>The protocol for health checks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTP</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public UpdateServiceRequestOutlierDetectionConfig OutlierDetectionConfig { get; set; }
         public class UpdateServiceRequestOutlierDetectionConfig : TeaModel {
             /// <summary>
-            /// <para>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where the initial value of k is 1. The isolation time increases with each ejection by incrementing k by 1, and gradually decreases when consecutive health checks succeed by decrementing k by 1.</para>
+            /// <para>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? FailurePercentageMinimumHosts { get; set; }
 
             /// <summary>
-            /// <para>The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</para>
+            /// <para>The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -302,6 +302,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [NameInMap("protocol")]
         [Validation(Required=false)]
         public string Protocol { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.</para>
+        /// </summary>
+        [NameInMap("useSocks5Proxy")]
+        [Validation(Required=false)]
+        public bool? UseSocks5Proxy { get; set; }
 
     }
 

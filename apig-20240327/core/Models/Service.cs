@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class Service : TeaModel {
         /// <summary>
-        /// <para>The address information, such as IP addresses or domain names.</para>
+        /// <para>The address information, such as an IP address or domain name list.</para>
         /// </summary>
         [NameInMap("addresses")]
         [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> DnsServers { get; set; }
 
         /// <summary>
-        /// <para>The execution method of CloudFlow.</para>
+        /// <para>The CloudFlow execution method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>StartExecution</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The name of the service group.</para>
+        /// <para>The service group name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>publich</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ServiceHealthCheck HealthCheck { get; set; }
 
         /// <summary>
-        /// <para>The monitoring check status.</para>
+        /// <para>The health check status. Valid values: Healthy and Unhealthy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Healthy</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<LabelDetail> LabelDetails { get; set; }
 
         /// <summary>
-        /// <para>The resource ID of the model provider.</para>
+        /// <para>The model provider resource ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mp-xxxx</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ModelProviderId { get; set; }
 
         /// <summary>
-        /// <para>The name of the service.</para>
+        /// <para>The service name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-service</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The outlier detection configuration.</para>
+        /// <para>The outlier instance ejection configuration.</para>
         /// </summary>
         [NameInMap("outlierDetection")]
         [Validation(Required=false)]
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? Enable { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of hosts. Valid values: 0 or greater.</para>
+            /// <para>The minimum number of hosts. The value must be greater than or equal to 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<ServicePorts> Ports { get; set; }
         public class ServicePorts : TeaModel {
             /// <summary>
-            /// <para>The name of the port.</para>
+            /// <para>The port name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user-service</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? Port { get; set; }
 
             /// <summary>
-            /// <para>The protocol.</para>
+            /// <para>The protocol. Valid values: TCP and UDP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TCP</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The service protocol.</para>
+        /// <para>The Terms of Service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HTTP</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Protocol { get; set; }
 
         /// <summary>
-        /// <para>The qualifier of the function.</para>
+        /// <para>The function qualifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LATEST</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Qualifier { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-xxx</para>
@@ -297,7 +297,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string RuntimeDetailStatus { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the service.</para>
+        /// <para>The fully qualified domain name (FQDN) of the service.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>order-service.default.svc.cluster.local</para>
+        /// </summary>
+        [NameInMap("serviceFQDN")]
+        [Validation(Required=false)]
+        public string ServiceFQDN { get; set; }
+
+        /// <summary>
+        /// <para>The unique service ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>svc-cr6pk4tlhtgm***</para>
@@ -307,21 +317,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ServiceId { get; set; }
 
         /// <summary>
-        /// <para>The ExtProc reference status in the service list. This field is not returned if the relationship read fails.</para>
+        /// <para>The ExtProc reference status in the service list. This parameter is not returned if the relationship read fails.</para>
         /// </summary>
         [NameInMap("serviceMetaData")]
         [Validation(Required=false)]
         public ServiceServiceMetaData ServiceMetaData { get; set; }
         public class ServiceServiceMetaData : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the current service is referenced by an explicit DFP ExtProc binding of the gateway.</para>
+            /// <para>Specifies whether the current service is referenced by the explicit DFP ExtProc binding of the gateway.</para>
             /// </summary>
             [NameInMap("dfpReferenced")]
             [Validation(Required=false)]
             public bool? DfpReferenced { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the current service is referenced by an ExtProc configuration of the same user and gateway.</para>
+            /// <para>Specifies whether the current service is referenced by the ExtProc configuration of the same user and gateway.</para>
             /// </summary>
             [NameInMap("extProc")]
             [Validation(Required=false)]
@@ -330,7 +340,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The source type of the service.</para>
+        /// <para>The service source type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MSE_NACOS</para>
@@ -355,6 +365,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [NameInMap("updateTimestamp")]
         [Validation(Required=false)]
         public long? UpdateTimestamp { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to access backend services through a VPC. If this parameter is not returned, the historical egress rules are used.</para>
+        /// </summary>
+        [NameInMap("useSocks5Proxy")]
+        [Validation(Required=false)]
+        public bool? UseSocks5Proxy { get; set; }
 
         /// <summary>
         /// <para>The list of service versions.</para>

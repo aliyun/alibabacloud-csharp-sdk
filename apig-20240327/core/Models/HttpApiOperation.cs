@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public AuthConfig AuthConfig { get; set; }
 
         /// <summary>
-        /// <para>The deployment configuration.</para>
+        /// <para>The deployment configurations.</para>
         /// </summary>
         [NameInMap("deployConfigs")]
         [Validation(Required=false)]
         public List<HttpApiDeployConfig> DeployConfigs { get; set; }
 
         /// <summary>
-        /// <para>The operation description.</para>
+        /// <para>The API description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Retrieve user information</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether authentication is enabled.</para>
+        /// <para>Specifies whether authentication is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -55,14 +55,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The mock configuration of the operation. This configuration takes effect only when the API is published in Mock mode.</para>
+        /// <para>The API mock configuration. This configuration takes effect only when the API publishing scenario is Mock.</para>
         /// </summary>
         [NameInMap("mock")]
         [Validation(Required=false)]
         public HttpApiMockContract Mock { get; set; }
 
         /// <summary>
-        /// <para>The operation name.</para>
+        /// <para>The API name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The operation path.</para>
+        /// <para>The API path.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -84,18 +84,25 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Path { get; set; }
 
         /// <summary>
-        /// <para>The request parameter definition of the operation.</para>
+        /// <para>The request parameter definition.</para>
         /// </summary>
         [NameInMap("request")]
         [Validation(Required=false)]
         public HttpApiRequestContract Request { get; set; }
 
         /// <summary>
-        /// <para>The response parameter definition of the operation.</para>
+        /// <para>The response parameter definition.</para>
         /// </summary>
         [NameInMap("response")]
         [Validation(Required=false)]
         public HttpApiResponseContract Response { get; set; }
+
+        /// <summary>
+        /// <para>The system parameter configuration. This is supported only for operations of standard REST APIs. If you omit this parameter or set it to null during creation, no configuration is applied. If you omit this parameter or set it to null during an update, the original configuration is retained. To clear the configuration, explicitly pass an object without mappings, such as {}. Saving only modifies the draft, and the changes take effect after publishing.</para>
+        /// </summary>
+        [NameInMap("systemParameters")]
+        [Validation(Required=false)]
+        public HttpApiSystemParameters SystemParameters { get; set; }
 
     }
 

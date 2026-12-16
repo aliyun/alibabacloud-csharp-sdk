@@ -19,10 +19,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <summary>
             /// <para>The backend service scenario. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SingleService: single service.</description></item>
-            /// <item><description>MultiServiceByRatio: canary release for multiple services by ratio.</description></item>
-            /// <item><description>Mock: mock service.</description></item>
-            /// <item><description>Redirect: redirect service.</description></item>
+            /// <item><description>SingleService: Single service.</description></item>
+            /// <item><description>MultiServiceByRatio: Canary release of multiple services by ratio.</description></item>
+            /// <item><description>Mock: Mock service.</description></item>
+            /// <item><description>Redirect: Redirect service.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<CreateHttpApiRouteRequestBackendConfigServices> Services { get; set; }
             public class CreateHttpApiRouteRequestBackendConfigServices : TeaModel {
                 /// <summary>
-                /// <para>The group of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.</para>
+                /// <para>The service group. This parameter is used in HTTP-to-Dubbo conversion scenarios.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DEFAULT_GROUP</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>The namespace of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.</para>
+                /// <para>The service namespace. This parameter is used in HTTP-to-Dubbo conversion scenarios.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>public</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Namespace { get; set; }
 
                 /// <summary>
-                /// <para>The service port. Do not pass this parameter for dynamic ports.</para>
+                /// <para>The service port. Do not specify this parameter for dynamic ports.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8080</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Protocol { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the service.</para>
+                /// <para>The service ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>svc-crbgq0dlhtgr***</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The ID of the environment.</para>
+        /// <para>The environment ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-cpqnr6tlhtgubcv***</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The match rules of the route.</para>
+        /// <para>The match rule of the route.</para>
         /// </summary>
         [NameInMap("match")]
         [Validation(Required=false)]
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The policy types.</para>
+        /// <para>The policy type.</para>
         /// </summary>
         [NameInMap("policyConfigs")]
         [Validation(Required=false)]

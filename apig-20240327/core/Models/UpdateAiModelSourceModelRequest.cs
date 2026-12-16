@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? CacheCost { get; set; }
 
             /// <summary>
-            /// <para>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that input is free of charge.</para>
+            /// <para>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public float? InputCost { get; set; }
 
             /// <summary>
-            /// <para>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that output is free of charge.</para>
+            /// <para>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>

@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string BackendType { get; set; }
 
         /// <summary>
-        /// <para>The cloud product configuration.</para>
+        /// <para>The cloud service configuration.</para>
         /// </summary>
         [NameInMap("cloudProductConfig")]
         [Validation(Required=false)]
         public HttpApiPublishRevisionInfoCloudProductConfig CloudProductConfig { get; set; }
         public class HttpApiPublishRevisionInfoCloudProductConfig : TeaModel {
             /// <summary>
-            /// <para>The cloud product type.</para>
+            /// <para>The cloud service type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FC</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string CloudProductType { get; set; }
 
             /// <summary>
-            /// <para>The container service configuration.</para>
+            /// <para>The container service configurations.</para>
             /// </summary>
             [NameInMap("containerServiceConfigs")]
             [Validation(Required=false)]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public int? Port { get; set; }
 
                 /// <summary>
-                /// <para>The terms of service.</para>
+                /// <para>The protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HTTP</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The FC configuration.</para>
+            /// <para>The Function Compute configurations.</para>
             /// </summary>
             [NameInMap("functionConfigs")]
             [Validation(Required=false)]
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The MSE Nacos configuration.</para>
+            /// <para>The MSE Nacos configurations.</para>
             /// </summary>
             [NameInMap("mseNacosConfigs")]
             [Validation(Required=false)]
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The publish timestamp.</para>
+        /// <para>The release timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1718807057927</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<HttpApiDomainInfo> CustomDomains { get; set; }
 
         /// <summary>
-        /// <para>The DNS domain name configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.</para>
+        /// <para>The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</para>
         /// </summary>
         [NameInMap("dnsConfigs")]
         [Validation(Required=false)]
@@ -278,14 +278,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<string> DnsList { get; set; }
 
             /// <summary>
-            /// <para>The match condition. This parameter takes effect only in the by content scenario.</para>
+            /// <para>The match condition. This parameter takes effect only in the content-based scenario.</para>
             /// </summary>
             [NameInMap("match")]
             [Validation(Required=false)]
             public HttpApiBackendMatchConditions Match { get; set; }
 
             /// <summary>
-            /// <para>The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.</para>
+            /// <para>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <para>The environment context.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>env-xxx</para>
+        /// <para>{&quot;environmentId&quot;:&quot;env-xxx&quot;,&quot;name&quot;:&quot;test&quot;,&quot;alias&quot;:&quot;Test&quot;,&quot;gatewayInfo&quot;:{&quot;gatewayId&quot;:&quot;gw-xxx&quot;,&quot;name&quot;:&quot;Instance 1&quot;}}</para>
         /// </summary>
         [NameInMap("environmentInfo")]
         [Validation(Required=false)]
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? IsCurrentVersion { get; set; }
 
         /// <summary>
-        /// <para>The API operation list.</para>
+        /// <para>The API operations.</para>
         /// </summary>
         [NameInMap("operations")]
         [Validation(Required=false)]
@@ -395,7 +395,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string RevisionId { get; set; }
 
         /// <summary>
-        /// <para>The existing service configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio, by content, and by tag scenarios.</para>
+        /// <para>The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.</para>
         /// </summary>
         [NameInMap("serviceConfigs")]
         [Validation(Required=false)]
@@ -464,14 +464,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <para>The list of default domain names for the environment.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>env-xxx.com</para>
+        /// <para>[{&quot;domainId&quot;:&quot;d-xxx&quot;,&quot;name&quot;:&quot;<a href="http://www.example.com%22,%22protocol%22:%22HTTP%22%7D%5D">www.example.com&quot;,&quot;protocol&quot;:&quot;HTTP&quot;}]</a></para>
         /// </summary>
         [NameInMap("subDomains")]
         [Validation(Required=false)]
         public List<HttpApiDomainInfo> SubDomains { get; set; }
 
         /// <summary>
-        /// <para>The fixed address configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.</para>
+        /// <para>The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</para>
         /// </summary>
         [NameInMap("vipConfigs")]
         [Validation(Required=false)]
@@ -485,14 +485,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<string> Endpoints { get; set; }
 
             /// <summary>
-            /// <para>The match condition. This parameter takes effect only in the by content scenario.</para>
+            /// <para>The match condition. This parameter takes effect only in the content-based scenario.</para>
             /// </summary>
             [NameInMap("match")]
             [Validation(Required=false)]
             public HttpApiBackendMatchConditions Match { get; set; }
 
             /// <summary>
-            /// <para>The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.</para>
+            /// <para>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

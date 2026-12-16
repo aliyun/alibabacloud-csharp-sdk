@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string BasePath { get; set; }
 
         /// <summary>
-        /// <para>The read-only correlation identifier for creation requests. It is returned only when the association with the same instance is unique within approximately 24 hours after the first persistence following normal authentication. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.</para>
+        /// <para>The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string CreationClientToken { get; set; }
 
         /// <summary>
-        /// <para>The deletion status of the new version model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical undeployment. The absence of this field does not indicate that the deletion is complete.</para>
+        /// <para>The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Deleting</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string DeleteStatus { get; set; }
 
         /// <summary>
-        /// <para>The publish status of the API operation.</para>
+        /// <para>The publication status of the API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;example-scope&quot;:{&quot;deployedCnt&quot;:1,&quot;cnt&quot;:1}}</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public Dictionary<string, ModelApiApiInfoDeployCntMapValue> DeployCntMap { get; set; }
 
         /// <summary>
-        /// <para>The reason for the deployment or deletion failure. This field is read-only.</para>
+        /// <para>The reason for the publishing or deletion failure. This field is read-only.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The model configuration is unavailable</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> DomainIds { get; set; }
 
         /// <summary>
-        /// <para>The read-only domain name details and the default domain name flag.</para>
+        /// <para>The read-only details and default domain flag of the domain.</para>
         /// </summary>
         [NameInMap("domainInfos")]
         [Validation(Required=false)]
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The ingress class.</para>
+            /// <para>The listened ingress class.</para>
             /// 
             /// <b>Example:</b>
             /// <para>apig</para>
@@ -225,14 +225,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The model API public selection information.</para>
+        /// <para>The public selection information of the model API.</para>
         /// </summary>
         [NameInMap("modelApiInfo")]
         [Validation(Required=false)]
         public ModelApiApiInfoModelApiInfo ModelApiInfo { get; set; }
         public class ModelApiApiInfoModelApiInfo : TeaModel {
             /// <summary>
-            /// <para>The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publishing or activation.</para>
+            /// <para>The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? DirectSupplyFallbackEnabled { get; set; }
 
             /// <summary>
-            /// <para>The model exposure mode. Only SELECTED is supported in Phase 1.</para>
+            /// <para>The model exposure mode. Only SELECTED is supported in the first phase.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECTED</para>
@@ -259,14 +259,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public ModelSelection ModelSelection { get; set; }
 
             /// <summary>
-            /// <para>The read-only collection of publicly exposed models for the current configuration. It retains the modelSelection edit source, but the successful online collection is still subject to publishedEndpoints.</para>
+            /// <para>The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.</para>
             /// </summary>
             [NameInMap("resolvedModelSelection")]
             [Validation(Required=false)]
             public ModelApiApiInfoModelApiInfoResolvedModelSelection ResolvedModelSelection { get; set; }
             public class ModelApiApiInfoModelApiInfoResolvedModelSelection : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the expanded collection of the current configuration is fully read. A fully empty group returns true and an empty array. Missing, invalid groups, or read failures return false. This does not reflect the online publishing or consumer permission status.</para>
+                /// <para>Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public bool? Complete { get; set; }
 
                 /// <summary>
-                /// <para>The identities of the models selected for public exposure in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. If complete is false, this is an empty array and must not be interpreted as zero models.</para>
+                /// <para>The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.</para>
                 /// </summary>
                 [NameInMap("modelCardIds")]
                 [Validation(Required=false)]
@@ -285,7 +285,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The routing mode. Only Direct is supported in Phase 1.</para>
+            /// <para>The routing mode. Only Direct is supported in the first phase.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Direct</para>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The read-only runtime diagnostic information for model cards, derived from the original markers of the deployment configuration. It is used only for the readability and diagnostics of abnormal drafts.</para>
+        /// <para>The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.</para>
         /// </summary>
         [NameInMap("modelCardRuntimeDiagnostics")]
         [Validation(Required=false)]
@@ -324,7 +324,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string GatewayId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the marker of the deployment configuration is invalid.</para>
+            /// <para>Specifies whether the marker of the deployment configuration is an invalid configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? InvalidConfiguration { get; set; }
 
             /// <summary>
-            /// <para>The list of reasons for invalidity.</para>
+            /// <para>The list of invalidity reasons.</para>
             /// </summary>
             [NameInMap("reasons")]
             [Validation(Required=false)]
@@ -363,7 +363,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The inline configurations for AI request logs and AI security protection.</para>
+        /// <para>The inline configuration for AI request logs and AI security protection.</para>
         /// </summary>
         [NameInMap("policyConfigs")]
         [Validation(Required=false)]
@@ -377,7 +377,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> Protocols { get; set; }
 
         /// <summary>
-        /// <para>The collection of successfully published per-path executable models. This field is read-only. It is empty when a snapshot is missing, which does not represent consumer permission.</para>
+        /// <para>The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.</para>
         /// </summary>
         [NameInMap("publishedEndpoints")]
         [Validation(Required=false)]
@@ -394,11 +394,215 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Endpoint { get; set; }
 
             /// <summary>
-            /// <para>The collection of executable ModelCard IDs successfully published for this path.</para>
+            /// <para>The collection of successfully published executable ModelCard IDs for the path.</para>
             /// </summary>
             [NameInMap("modelCardIds")]
             [Validation(Required=false)]
             public List<string> ModelCardIds { get; set; }
+
+        }
+
+        /// <summary>
+        /// <para>The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.</para>
+        /// </summary>
+        [NameInMap("publishedExecution")]
+        [Validation(Required=false)]
+        public ModelApiApiInfoPublishedExecution PublishedExecution { get; set; }
+        public class ModelApiApiInfoPublishedExecution : TeaModel {
+            /// <summary>
+            /// <para>The published endpoints.</para>
+            /// </summary>
+            [NameInMap("endpoints")]
+            [Validation(Required=false)]
+            public List<ModelApiApiInfoPublishedExecutionEndpoints> Endpoints { get; set; }
+            public class ModelApiApiInfoPublishedExecutionEndpoints : TeaModel {
+                /// <summary>
+                /// <para>The endpoint type. Valid values: standard and passthrough.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>standard</para>
+                /// </summary>
+                [NameInMap("deliveryMode")]
+                [Validation(Required=false)]
+                public string DeliveryMode { get; set; }
+
+                /// <summary>
+                /// <para>The built-in endpoint name.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>create-chat-completion</para>
+                /// </summary>
+                [NameInMap("endpoint")]
+                [Validation(Required=false)]
+                public string Endpoint { get; set; }
+
+                /// <summary>
+                /// <para>The entry models and exclusions under the endpoint.</para>
+                /// </summary>
+                [NameInMap("entries")]
+                [Validation(Required=false)]
+                public List<ModelApiApiInfoPublishedExecutionEndpointsEntries> Entries { get; set; }
+                public class ModelApiApiInfoPublishedExecutionEndpointsEntries : TeaModel {
+                    /// <summary>
+                    /// <para>The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Appended</para>
+                    /// </summary>
+                    [NameInMap("directSupply")]
+                    [Validation(Required=false)]
+                    public string DirectSupply { get; set; }
+
+                    /// <summary>
+                    /// <para>The public platform tier selected during the last successful publication.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>aigw/pro</para>
+                    /// </summary>
+                    [NameInMap("directSupplyModel")]
+                    [Validation(Required=false)]
+                    public string DirectSupplyModel { get; set; }
+
+                    /// <summary>
+                    /// <para>The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.</para>
+                    /// </summary>
+                    [NameInMap("fallbacks")]
+                    [Validation(Required=false)]
+                    public List<ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks> Fallbacks { get; set; }
+                    public class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks : TeaModel {
+                        /// <summary>
+                        /// <para>The display name of the target.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>qwen-plus</para>
+                        /// </summary>
+                        [NameInMap("name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        /// <summary>
+                        /// <para>The source. Valid values: Explicit, Logical, and Platform.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>Explicit</para>
+                        /// </summary>
+                        [NameInMap("source")]
+                        [Validation(Required=false)]
+                        public string Source { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The selected entry model ID. You cannot infer consumer permissions based on this ID.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>msc-d00000000000000000000</para>
+                    /// </summary>
+                    [NameInMap("modelCardId")]
+                    [Validation(Required=false)]
+                    public string ModelCardId { get; set; }
+
+                    /// <summary>
+                    /// <para>The display name of the entry model.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>my-model</para>
+                    /// </summary>
+                    [NameInMap("name")]
+                    [Validation(Required=false)]
+                    public string Name { get; set; }
+
+                    /// <summary>
+                    /// <para>The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Direct</para>
+                    /// </summary>
+                    [NameInMap("policy")]
+                    [Validation(Required=false)]
+                    public string Policy { get; set; }
+
+                    /// <summary>
+                    /// <para>The primary targets or policy candidates, which do not represent the actual hit result of a specific request.</para>
+                    /// </summary>
+                    [NameInMap("primaryTargets")]
+                    [Validation(Required=false)]
+                    public List<ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets> PrimaryTargets { get; set; }
+                    public class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets : TeaModel {
+                        /// <summary>
+                        /// <para>The display name of the target.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>qwen-plus</para>
+                        /// </summary>
+                        [NameInMap("name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                        /// <summary>
+                        /// <para>The Auto slot.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>standard</para>
+                        /// </summary>
+                        [NameInMap("slot")]
+                        [Validation(Required=false)]
+                        public string Slot { get; set; }
+
+                        /// <summary>
+                        /// <para>The weight of the positive-weight target.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>80</para>
+                        /// </summary>
+                        [NameInMap("weight")]
+                        [Validation(Required=false)]
+                        public int? Weight { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>The reasons for being inactive or unconfigured.</para>
+                    /// </summary>
+                    [NameInMap("reasons")]
+                    [Validation(Required=false)]
+                    public List<ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons> Reasons { get; set; }
+                    public class ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons : TeaModel {
+                        /// <summary>
+                        /// <para>The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>BackupFiltered</para>
+                        /// </summary>
+                        [NameInMap("code")]
+                        [Validation(Required=false)]
+                        public string Code { get; set; }
+
+                        /// <summary>
+                        /// <para>The display name of the filtered fallback.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>qwen-plus</para>
+                        /// </summary>
+                        [NameInMap("name")]
+                        [Validation(Required=false)]
+                        public string Name { get; set; }
+
+                    }
+
+                }
+
+            }
+
+            /// <summary>
+            /// <para>The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Available</para>
+            /// </summary>
+            [NameInMap("state")]
+            [Validation(Required=false)]
+            public string State { get; set; }
 
         }
 
@@ -413,7 +617,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The publishing status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when a deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.</para>
+        /// <para>The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Deployed</para>

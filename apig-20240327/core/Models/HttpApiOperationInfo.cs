@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class HttpApiOperationInfo : TeaModel {
         /// <summary>
-        /// <para>The authentication configuration.</para>
+        /// <para>The permission authentication configuration.</para>
         /// </summary>
         [NameInMap("authConfig")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The backend service deployment information for the operation.</para>
+        /// <para>The API operation backend service deployment information.</para>
         /// </summary>
         [NameInMap("deployConfigs")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? EnableAuth { get; set; }
 
         /// <summary>
-        /// <para>The operation method.</para>
+        /// <para>The API operation method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GET</para>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The operation mock parameter settings.</para>
+        /// <para>The API operation mock parameter settings.</para>
         /// </summary>
         [NameInMap("mock")]
         [Validation(Required=false)]
         public HttpApiMockContract Mock { get; set; }
 
         /// <summary>
-        /// <para>The operation name.</para>
+        /// <para>The API operation name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GetUserInfo</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The operation ID.</para>
+        /// <para>The API operation ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>op-xxx</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string OperationId { get; set; }
 
         /// <summary>
-        /// <para>The operation path.</para>
+        /// <para>The API operation path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/user/123</para>
@@ -101,21 +101,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Path { get; set; }
 
         /// <summary>
-        /// <para>The operation request parameter definition.</para>
+        /// <para>The API operation request parameter definition.</para>
         /// </summary>
         [NameInMap("request")]
         [Validation(Required=false)]
         public HttpApiRequestContract Request { get; set; }
 
         /// <summary>
-        /// <para>The operation response parameter definition.</para>
+        /// <para>The API operation response parameter definition.</para>
         /// </summary>
         [NameInMap("response")]
         [Validation(Required=false)]
         public HttpApiResponseContract Response { get; set; }
 
         /// <summary>
-        /// <para>The publish status of the operation on the gateway.</para>
+        /// <para>The publish status of the API operation on the gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Deployed</para>
@@ -123,6 +123,13 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [NameInMap("status")]
         [Validation(Required=false)]
         public string Status { get; set; }
+
+        /// <summary>
+        /// <para>Maps the system parameters of the current API operation to backend request headers or query parameters. Each source can be configured only once across the two locations.</para>
+        /// </summary>
+        [NameInMap("systemParameters")]
+        [Validation(Required=false)]
+        public HttpApiSystemParameters SystemParameters { get; set; }
 
     }
 

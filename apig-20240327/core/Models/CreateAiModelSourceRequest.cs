@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateAiModelSourceRequest : TeaModel {
         /// <summary>
+        /// <para>The prefix used when calling the model. You can set this prefix starting from the first model source. If this parameter is omitted or contains only whitespace, the provider identifier is used. A custom prefix must be 1 to 32 characters in length, start with a lowercase letter or a digit, and can contain lowercase letters, digits, hyphens (-), underscores (_), and periods (.). The value aigw is reserved. If the prefix is already in use when you create a model source within the same instance, the Conflict.AiModelSourceCallNamePrefixInUse error is returned. The prefix cannot be modified after creation.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>qwen-prod</para>
         /// </summary>
@@ -51,7 +53,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Provider { get; set; }
 
         /// <summary>
-        /// <para>The ID of the AI service bound to the model source.</para>
+        /// <para>The ID of the actual AI service bound to the model source.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

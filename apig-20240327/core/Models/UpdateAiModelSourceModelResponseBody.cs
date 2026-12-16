@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateAiModelSourceModelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code. A value of Ok indicates success. If the request fails, a specific business error code is returned.</para>
+        /// <para>The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The business result returned by the operation on the AI model in the source.</para>
+        /// <para>The business result returned by the operation on the model in the source.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -56,6 +56,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
+            /// <para>The full name used to call this model, in the format of valid call name prefix of the model source/model name. When the model source uses the default prefix, the prefix is the provider identifier.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>qwen-prod/qwen-plus</para>
             /// </summary>
@@ -81,7 +83,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? CacheCost { get; set; }
 
                 /// <summary>
-                /// <para>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that input is free of charge.</para>
+                /// <para>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -91,7 +93,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public float? InputCost { get; set; }
 
                 /// <summary>
-                /// <para>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that output is free of charge.</para>
+                /// <para>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -186,7 +188,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- identifier.</para>
+            /// <para>The model identifier. Use the source model card ID for standard models and the vm- identifier for logical model entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>msc-d00000000000000000000</para>
@@ -246,7 +248,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? ModelSourceVersion { get; set; }
 
             /// <summary>
-            /// <para>The synchronization status of the model pricing configuration. Valid values: Pending (the current version is not synchronized) and Ready (the current version is synchronized).</para>
+            /// <para>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version has not been synchronized, and a value of Ready indicates that the current version has been synchronized.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ready</para>
@@ -266,7 +268,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ServiceId { get; set; }
 
             /// <summary>
-            /// <para>The source of the model asset. Valid values: user (user model) and builtin (system built-in model).</para>
+            /// <para>The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>
@@ -276,7 +278,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The most recent business update time in RFC 3339 format and UTC time zone.</para>
+            /// <para>The time of the most recent business update, in RFC 3339 format and the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-12T00:00:00Z</para>
@@ -308,7 +310,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is generated by the system and used to locate this call.</para>
+        /// <para>The request ID. It is generated by the system to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

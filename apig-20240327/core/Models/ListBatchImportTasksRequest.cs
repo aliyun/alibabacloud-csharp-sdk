@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListBatchImportTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the creation time range in RFC 3339 format.</para>
+        /// <para>The end time for creation. The time is in RFC 3339 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-05-26T11:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The gateway instance ID. If specified, only tasks under this gateway are returned.</para>
+        /// <para>The gateway instance ID. If you specify this parameter, only tasks under this gateway are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-xxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of tasks to return in a single request.</para>
+        /// <para>The maximum number of tasks to return in a single query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time of the creation time range in RFC 3339 format.</para>
+        /// <para>The start time for creation. The time is in RFC 3339 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-05-26T10:00:00Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The list of task statuses. Separate multiple statuses with commas (,).</para>
+        /// <para>The list of task statuses. Separate multiple statuses with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Pending,Running</para>

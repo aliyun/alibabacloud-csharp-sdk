@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ApiNameLike { get; set; }
 
         /// <summary>
-        /// <para>The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.</para>
+        /// <para>The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>csg-8c13d2b4f8a1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ConsumerGroupId { get; set; }
 
         /// <summary>
-        /// <para>The keyword for fuzzy match of the consumer group name.</para>
+        /// <para>The consumer group name for fuzzy match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>team</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ConsumerGroupNameLike { get; set; }
 
         /// <summary>
-        /// <para>The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.</para>
+        /// <para>The consumer ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-ct21c16m1hkp64hk6qmg</para>
@@ -59,6 +59,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [Validation(Required=false)]
         public string ConsumerNameLike { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The environment ID.</para>
         /// 
@@ -67,10 +69,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// </summary>
         [NameInMap("environmentId")]
         [Validation(Required=false)]
+        [Obsolete]
         public string EnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to group by API.</para>
+        /// <para>The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>gw-xxxxxxxx</para>
+        /// </summary>
+        [NameInMap("gatewayId")]
+        [Validation(Required=false)]
+        public string GatewayId { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to group the results by API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -100,7 +113,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.</para>
+        /// <para>The parent resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ha-cn-li942gy8p01</para>
@@ -110,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ParentResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the authorized principal. Valid values: Consumer and ConsumerGroup.</para>
+        /// <para>The principal type. Valid values: Consumer and ConsumerGroup.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ConsumerGroup</para>
@@ -120,7 +133,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string PrincipalType { get; set; }
 
         /// <summary>
-        /// <para>The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.</para>
+        /// <para>The resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ha-cn-li942gy8p03</para>
@@ -140,7 +153,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The service source types.</para>
+        /// <para>The service source type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>K8S</para>

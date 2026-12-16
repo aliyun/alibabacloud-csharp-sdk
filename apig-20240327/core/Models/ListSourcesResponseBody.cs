@@ -64,14 +64,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? CreateTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The container service source information.</para>
+                /// <para>Specifies whether a force delete preview is supported for the ACK source.</para>
+                /// </summary>
+                [NameInMap("forceDeleteSupported")]
+                [Validation(Required=false)]
+                public bool? ForceDeleteSupported { get; set; }
+
+                /// <summary>
+                /// <para>The Container Service source information.</para>
                 /// </summary>
                 [NameInMap("k8sSourceInfo")]
                 [Validation(Required=false)]
                 public ListSourcesResponseBodyDataItemsK8sSourceInfo K8sSourceInfo { get; set; }
                 public class ListSourcesResponseBodyDataItemsK8sSourceInfo : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the container service cluster.</para>
+                    /// <para>The ID of the Container Service cluster.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>c09212180612a42adbed6a940d01d***</para>
@@ -122,7 +129,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The source name. If the source type is container service, the name is the name of the container service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.</para>
+                /// <para>The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>itemcenter-dev-cluster</para>

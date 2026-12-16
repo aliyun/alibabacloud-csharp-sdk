@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListHttpApiOperationsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters API operations by a specific consumer authorization rule ID. The response includes only authorized API operations.</para>
+        /// <para>Filters the API list by a specific consumer authorization rule ID. The API list in the response includes only authorized APIs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cas-xxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? ForDeploy { get; set; }
 
         /// <summary>
-        /// <para>The ID of the gateway used to filter API operations.</para>
+        /// <para>The gateway ID filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>Filters API operations by HTTP method.</para>
+        /// <para>Filters APIs by HTTP method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GET</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>Searches for API operations by exact name.</para>
+        /// <para>Searches for APIs by exact name match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>getUserInfo</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Searches for API operations by name prefix.</para>
+        /// <para>Searches for APIs by API name prefix.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GetUser</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Searches for API operations by path prefix.</para>
+        /// <para>Searches for APIs by matching the path prefix.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/v1</para>
@@ -109,18 +109,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [Validation(Required=false)]
         public string PathLike { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
-        /// <para>The ID of the environment. The response includes the list of authorization rules for the specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.</para>
+        /// <para>The environment ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInfoById field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-xxx</para>
         /// </summary>
         [NameInMap("withConsumerInEnvironmentId")]
         [Validation(Required=false)]
+        [Obsolete]
         public string WithConsumerInEnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the consumer. The response includes the list of authorization rules for this consumer in the specified environment for each API operation. You must also specify the withConsumerInEnvironmentId parameter.</para>
+        /// <para>The consumer ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInEnvironmentId field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-xxx</para>
@@ -130,7 +133,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInfoById { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plugin. Retrieves the plugin release information based on this plugin ID.</para>
+        /// <para>The ID of the plug-in. Retrieves the plug-in publishing information based on the plug-in ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-xxx</para>

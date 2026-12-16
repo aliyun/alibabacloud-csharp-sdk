@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> AiProtocols { get; set; }
 
         /// <summary>
-        /// <para>The authentication configuration.</para>
+        /// <para>The permission authentication configuration.</para>
         /// </summary>
         [NameInMap("authConfig")]
         [Validation(Required=false)]
@@ -51,14 +51,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <para>The description of the API.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Updated API description</para>
+        /// <para>Update API description</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable authentication.</para>
+        /// <para>Specifies whether to enable permission authentication.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? EnableAuth { get; set; }
 
         /// <summary>
-        /// <para>The first byte timeout period, in seconds.</para>
+        /// <para>The time-to-first-byte timeout, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -84,6 +84,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         [Validation(Required=false)]
         public UpdateHttpApiRequestIngressConfig IngressConfig { get; set; }
         public class UpdateHttpApiRequestIngressConfig : TeaModel {
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The environment ID.</para>
             /// 
@@ -92,10 +94,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// </summary>
             [NameInMap("environmentId")]
             [Validation(Required=false)]
+            [Obsolete]
             public string EnvironmentId { get; set; }
 
             /// <summary>
-            /// <para>The Ingress class to listen to.</para>
+            /// <para>The gateway instance ID. You must provide at least one of this parameter and environmentId. If you provide only this parameter, the server parses the unique default environment of the gateway.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>gw-xx</para>
+            /// </summary>
+            [NameInMap("gatewayId")]
+            [Validation(Required=false)]
+            public string GatewayId { get; set; }
+
+            /// <summary>
+            /// <para>The Ingress class to listen on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mse</para>
@@ -105,7 +118,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string IngressClass { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to update the address in the Ingress status.</para>
+            /// <para>Specifies whether to update the IP address in the Ingress status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -137,7 +150,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to modify only the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.</para>
+        /// <para>Specifies whether to only modify the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -164,14 +177,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? RemoveBasePathOnForward { get; set; }
 
         /// <summary>
-        /// <para>The versioning configuration of the API.</para>
+        /// <para>The API versioning configuration.</para>
         /// </summary>
         [NameInMap("versionConfig")]
         [Validation(Required=false)]
         public HttpApiVersionConfig VersionConfig { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token. If the same HTTP API is repeatedly called with the same client token and request parameters, the first successful result is returned.</para>
+        /// <para>The idempotent request token. If you call the same HTTP API with the same clientToken and request parameters, the system returns the result of the first successful call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>update-http-api-client-token-001</para>
@@ -181,7 +194,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. A value of true indicates that all synchronization checks identical to a real update are executed without updating any configurations or causing side effects. If omitted or set to false, the behavior remains consistent with the current version.</para>
+        /// <para>Specifies whether to perform a dry run. If you set this parameter to true, the system performs all synchronous checks consistent with a real update but does not update any configurations or produce side effects. If this parameter is left empty or set to false, the behavior is consistent with the existing version.</para>
         /// </summary>
         [NameInMap("dryRun")]
         [Validation(Required=false)]
