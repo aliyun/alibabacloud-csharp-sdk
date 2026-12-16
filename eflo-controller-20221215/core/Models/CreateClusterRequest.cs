@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
 {
     public class CreateClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the cluster.</para>
+        /// <para>The cluster description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Standard cluster test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ClusterDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the cluster.</para>
+        /// <para>The cluster name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Standard_Cluster</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The type of the cluster.</para>
+        /// <para>The cluster type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Lite</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ClusterType { get; set; }
 
         /// <summary>
-        /// <para>The components (software instances).</para>
+        /// <para>The components, which are software instances.</para>
         /// </summary>
         [NameInMap("Components")]
         [Validation(Required=false)]
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>The source cluster subnet for IP addresses.</para>
+                        /// <para>The cluster subnet from which IP addresses are allocated.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>172.16.0.0/24</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>The source cluster subnet for IP addresses.</para>
+                        /// <para>The cluster subnet from which IP addresses are allocated.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>192.168.1.0/24</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>The source cluster subnet for IP addresses.</para>
+                        /// <para>The cluster subnet from which IP addresses are allocated.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>10.0.0.0/24</para>
@@ -441,7 +441,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string VSwitchZoneId { get; set; }
 
             /// <summary>
-            /// <para>The virtual private cloud (VPC) ID.</para>
+            /// <para>The VPC ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-0jl36lqzmc06qogy0t5ll</para>
@@ -458,7 +458,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public CreateClusterRequestNetworksVpdInfo VpdInfo { get; set; }
             public class CreateClusterRequestNetworksVpdInfo : TeaModel {
                 /// <summary>
-                /// <para>The virtual private cloud (VPC) ID.</para>
+                /// <para>The VPC ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpd-vfuz6ejv</para>
@@ -517,7 +517,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public List<CreateClusterRequestNodeGroupsHyperNodesDataDisk> DataDisk { get; set; }
                 public class CreateClusterRequestNodeGroupsHyperNodesDataDisk : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to enable the burst (performance burst) feature.</para>
+                    /// <para>Specifies whether to enable I/O performance burst.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -527,7 +527,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public bool? BurstingEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The cloud disk category. Valid values:</para>
+                    /// <para>The cloud disk type. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>cloud_essd: ESSD.</description></item>
                     /// </list>
@@ -553,11 +553,11 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     /// <para>The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:</para>
                     /// <list type="bullet">
                     /// <item><description>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.</description></item>
-                    /// <item><description>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</description></item>
-                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</description></item>
-                    /// <item><description>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</description></item>
-                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the Size of the user-specified data cloud disk is smaller than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: &quot;Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;&quot;.</description></item>
-                    /// <item><description>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Paralleled File System (CPFS) is enabled.</description></item>
+                    /// <item><description>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</description></item>
+                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</description></item>
+                    /// <item><description>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</description></item>
+                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</description></item>
+                    /// <item><description>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -570,12 +570,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     /// <summary>
                     /// <para>Specifies whether to encrypt the data cloud disk. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>true: Encrypts the data cloud disk.</description></item>
-                    /// <item><description>false: Does not encrypt the data cloud disk.</description></item>
+                    /// <item><description>true: The data cloud disk is encrypted.</description></item>
+                    /// <item><description>false: The data cloud disk is not encrypted.</description></item>
                     /// </list>
                     /// <para>Default value: false.</para>
                     /// <remarks>
-                    /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</para>
+                    /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -586,10 +586,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public bool? Encrypted { get; set; }
 
                     /// <summary>
-                    /// <para>The KMS key ID of the data cloud disk.</para>
-                    /// <para>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
+                    /// <para>The KMS key ID corresponding to the data cloud disk.</para>
+                    /// <para>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
                     /// <list type="bullet">
-                    /// <item><description>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</description></item>
+                    /// <item><description>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</description></item>
                     /// <item><description>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</description></item>
                     /// <item><description>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</description></item>
                     /// <item><description>In other cases, the service key is used by default.</description></item>
@@ -603,12 +603,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public string KMSKeyId { get; set; }
 
                     /// <summary>
-                    /// <para>The performance level of the ESSD used as the data cloud disk. Valid values:</para>
+                    /// <para>The performance level settings of the ESSD used as the data cloud disk. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>PL0: A single disk delivers up to 10,000 random read/write IOPS.</description></item>
-                    /// <item><description>PL1: A single disk delivers up to 50,000 random read/write IOPS.</description></item>
-                    /// <item><description>PL2: A single disk delivers up to 100,000 random read/write IOPS.</description></item>
-                    /// <item><description>PL3: A single disk delivers up to 1,000,000 random read/write IOPS.</description></item>
+                    /// <item><description>PL0: The ESSD delivers up to 10,000 random read/write IOPS.</description></item>
+                    /// <item><description>PL1: The ESSD delivers up to 50,000 random read/write IOPS.</description></item>
+                    /// <item><description>PL2: The ESSD delivers up to 100,000 random read/write IOPS.</description></item>
+                    /// <item><description>PL3: The ESSD delivers up to 1,000,000 random read/write IOPS.</description></item>
                     /// </list>
                     /// <para>Default value: PL1.</para>
                     /// 
@@ -620,7 +620,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public string PerformanceLevel { get; set; }
 
                     /// <summary>
-                    /// <para>The read/write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.</para>
+                    /// <para>The read and write IOPS of the provisioned performance for the ESSD AutoPL cloud disk.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10000</para>
@@ -630,7 +630,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public long? ProvisionedIops { get; set; }
 
                     /// <summary>
-                    /// <para>The disk size. Unit: GiB.</para>
+                    /// <para>The size of the cloud disk. Unit: GiB.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>180</para>
@@ -672,7 +672,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public string LoginPassword { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch ID in the VPC.</para>
+                /// <para>The vSwitch ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-bp1xn9iq3s3p8218c4qu4</para>
@@ -682,7 +682,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public string VSwitchId { get; set; }
 
                 /// <summary>
-                /// <para>The virtual private cloud (VPC) ID.</para>
+                /// <para>The VPC ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-uf689skpx56nk7yfw0jhy</para>
@@ -734,6 +734,45 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string MachineType { get; set; }
 
             /// <summary>
+            /// <para>The network interface parameters.</para>
+            /// </summary>
+            [NameInMap("NetworkInterface")]
+            [Validation(Required=false)]
+            public List<CreateClusterRequestNodeGroupsNetworkInterface> NetworkInterface { get; set; }
+            public class CreateClusterRequestNodeGroupsNetworkInterface : TeaModel {
+                /// <summary>
+                /// <para>The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Standard</para>
+                /// </summary>
+                [NameInMap("NetworkInterfaceTrafficMode")]
+                [Validation(Required=false)]
+                public string NetworkInterfaceTrafficMode { get; set; }
+
+                /// <summary>
+                /// <para>The type of elastic network interfaces (ENIs). Valid values: Primary: primary network interface controller (NIC).</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Primary</para>
+                /// </summary>
+                [NameInMap("NetworkInterfaceType")]
+                [Validation(Required=false)]
+                public string NetworkInterfaceType { get; set; }
+
+                /// <summary>
+                /// <para>The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>120</para>
+                /// </summary>
+                [NameInMap("QueuePairNumber")]
+                [Validation(Required=false)]
+                public int? QueuePairNumber { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The description of the node group.</para>
             /// 
             /// <b>Example:</b>
@@ -768,7 +807,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public List<CreateClusterRequestNodeGroupsNodesDataDisk> DataDisk { get; set; }
                 public class CreateClusterRequestNodeGroupsNodesDataDisk : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to enable the burst (performance burst) feature.</para>
+                    /// <para>Specifies whether to enable I/O performance burst.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -778,7 +817,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public bool? BurstingEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The disk category.</para>
+                    /// <para>The cloud disk type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cloud_essd</para>
@@ -801,11 +840,11 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     /// <para>The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:</para>
                     /// <list type="bullet">
                     /// <item><description>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.</description></item>
-                    /// <item><description>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</description></item>
-                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</description></item>
-                    /// <item><description>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</description></item>
-                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the Size of the user-specified data cloud disk is smaller than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: &quot;Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;&quot;.</description></item>
-                    /// <item><description>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Paralleled File System (CPFS) is enabled.</description></item>
+                    /// <item><description>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</description></item>
+                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</description></item>
+                    /// <item><description>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</description></item>
+                    /// <item><description>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</description></item>
+                    /// <item><description>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -818,12 +857,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     /// <summary>
                     /// <para>Specifies whether to encrypt the data cloud disk. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>true: Encrypts the data cloud disk.</description></item>
-                    /// <item><description>false: Does not encrypt the data cloud disk.</description></item>
+                    /// <item><description>true: The data cloud disk is encrypted.</description></item>
+                    /// <item><description>false: The data cloud disk is not encrypted.</description></item>
                     /// </list>
                     /// <para>Default value: false.</para>
                     /// <remarks>
-                    /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</para>
+                    /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -834,10 +873,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public bool? Encrypted { get; set; }
 
                     /// <summary>
-                    /// <para>The KMS key ID of the data cloud disk.</para>
-                    /// <para>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
+                    /// <para>The KMS key ID corresponding to the data cloud disk.</para>
+                    /// <para>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
                     /// <list type="bullet">
-                    /// <item><description>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</description></item>
+                    /// <item><description>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</description></item>
                     /// <item><description>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</description></item>
                     /// <item><description>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</description></item>
                     /// <item><description>In other cases, the service key is used by default.</description></item>
@@ -871,7 +910,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                     public long? ProvisionedIops { get; set; }
 
                     /// <summary>
-                    /// <para>The disk size.</para>
+                    /// <para>The size of the cloud disk.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -923,7 +962,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public string VSwitchId { get; set; }
 
                 /// <summary>
-                /// <para>The virtual private cloud (VPC) ID.</para>
+                /// <para>The VPC ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-0jlasms92fdxqd3wlf8ny</para>
@@ -935,7 +974,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             }
 
             /// <summary>
-            /// <para>The name of the Resource Access Management (RAM) role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun Intelligent Computing.
+            /// <para>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service.
             /// Note: You cannot clear an existing role.</para>
             /// 
             /// <b>Example:</b>
@@ -953,7 +992,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public CreateClusterRequestNodeGroupsSystemDisk SystemDisk { get; set; }
             public class CreateClusterRequestNodeGroupsSystemDisk : TeaModel {
                 /// <summary>
-                /// <para>The cloud disk category. Valid values:</para>
+                /// <para>The cloud disk type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>cloud_essd: ESSD.</description></item>
                 /// </list>
@@ -968,12 +1007,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 /// <summary>
                 /// <para>Specifies whether to encrypt the system cloud disk. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Encrypts the system cloud disk.</description></item>
-                /// <item><description>false: Does not encrypt the system cloud disk.</description></item>
+                /// <item><description>true: The system cloud disk is encrypted.</description></item>
+                /// <item><description>false: The system cloud disk is not encrypted.</description></item>
                 /// </list>
                 /// <para>Default value: false.</para>
                 /// <remarks>
-                /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</para>
+                /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></para>
                 /// </remarks>
                 /// <remarks>
                 /// <para>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</para>
@@ -987,10 +1026,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public bool? Encrypted { get; set; }
 
                 /// <summary>
-                /// <para>The KMS key ID of the system cloud disk.</para>
-                /// <para>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
+                /// <para>The KMS key ID corresponding to the system cloud disk.</para>
+                /// <para>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
                 /// <list type="bullet">
-                /// <item><description>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</description></item>
+                /// <item><description>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</description></item>
                 /// <item><description>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</description></item>
                 /// <item><description>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</description></item>
                 /// <item><description>In other cases, the service key is used by default.</description></item>
@@ -1004,10 +1043,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public string KMSKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The performance level of the ESSD used as the system cloud disk. Valid values:</para>
+                /// <para>The performance level settings of the ESSD used as the system cloud disk. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PL0: A single disk delivers up to 10,000 random read/write IOPS.</description></item>
-                /// <item><description>PL1: A single disk delivers up to 50,000 random read/write IOPS.</description></item>
+                /// <item><description>PL0: The ESSD delivers up to 10,000 random read/write IOPS.</description></item>
+                /// <item><description>PL1: The ESSD delivers up to 50,000 random read/write IOPS.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1018,7 +1057,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public string PerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The size of the system cloud disk. Unit: GB.</para>
+                /// <para>The size of the cloud disk. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9999</para>
@@ -1030,7 +1069,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             }
 
             /// <summary>
-            /// <para>The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.</para>
+            /// <para>The custom executable shell script. The script must be encoded in Base64. The maximum size of the raw data is 16 KB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ZWNobyBoZWxsbyBlY3Mh</para>
@@ -1040,7 +1079,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string UserData { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable GPU virtualization splitting.</para>
+            /// <para>Specifies whether to enable GPU virtualization and splitting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

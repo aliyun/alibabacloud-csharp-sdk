@@ -92,6 +92,45 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string MachineType { get; set; }
 
             /// <summary>
+            /// <para>The parameters related to the network interface.</para>
+            /// </summary>
+            [NameInMap("NetworkInterface")]
+            [Validation(Required=false)]
+            public List<CreateNodeGroupRequestNodeGroupNetworkInterface> NetworkInterface { get; set; }
+            public class CreateNodeGroupRequestNodeGroupNetworkInterface : TeaModel {
+                /// <summary>
+                /// <para>The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Standard</para>
+                /// </summary>
+                [NameInMap("NetworkInterfaceTrafficMode")]
+                [Validation(Required=false)]
+                public string NetworkInterfaceTrafficMode { get; set; }
+
+                /// <summary>
+                /// <para>The type of elastic network interfaces (ENIs). Valid value: Primary: primary network interface controller (NIC).</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Primary</para>
+                /// </summary>
+                [NameInMap("NetworkInterfaceType")]
+                [Validation(Required=false)]
+                public string NetworkInterfaceType { get; set; }
+
+                /// <summary>
+                /// <para>The number of queue pairs for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Make sure that the total number of queue pairs for all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>80</para>
+                /// </summary>
+                [NameInMap("QueuePairNumber")]
+                [Validation(Required=false)]
+                public int? QueuePairNumber { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The description of the node group.</para>
             /// 
             /// <b>Example:</b>
@@ -113,7 +152,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string NodeGroupName { get; set; }
 
             /// <summary>
-            /// <para>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service. Note: You cannot clear an existing role.</para>
+            /// <para>The name of the RAM role for the node. You can call the ListRoles API operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun Intelligent Computing. Note: You cannot clear an existing role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xianwen-test-ram-role</para>
@@ -123,16 +162,16 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string RamRoleName { get; set; }
 
             /// <summary>
-            /// <para>The system cloud disk configuration of the node.</para>
+            /// <para>The configuration details of the system cloud disk for the node.</para>
             /// </summary>
             [NameInMap("SystemDisk")]
             [Validation(Required=false)]
             public CreateNodeGroupRequestNodeGroupSystemDisk SystemDisk { get; set; }
             public class CreateNodeGroupRequestNodeGroupSystemDisk : TeaModel {
                 /// <summary>
-                /// <para>The cloud disk type. Valid values:</para>
+                /// <para>The category of the cloud disk. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>cloud_essd: ESSD.</description></item>
+                /// <item><description>cloud_essd: ESSD cloud disk (not standard SSD).</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -153,7 +192,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the key of the account that receives the shared image.</para>
                 /// </remarks>
                 /// <remarks>
-                /// <para>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</para>
+                /// <para>System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -164,12 +203,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public bool? Encrypted { get; set; }
 
                 /// <summary>
-                /// <para>The KMS key ID corresponding to the system cloud disk.</para>
-                /// <para>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
+                /// <para>The KMS key ID for the system cloud disk.</para>
+                /// <para>If the Encrypted Settings is true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
                 /// <list type="bullet">
                 /// <item><description>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</description></item>
                 /// <item><description>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</description></item>
-                /// <item><description>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</description></item>
+                /// <item><description>If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.</description></item>
                 /// <item><description>In other cases, the service key is used by default.</description></item>
                 /// </list>
                 /// 
@@ -181,10 +220,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public string KMSKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The performance level of the ESSD when used as the system cloud disk. Valid values:</para>
+                /// <para>The performance level Settings of the ESSD cloud disk used as the system cloud disk. Note that this applies to ESSD rather than standard SSD. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>PL0: Up to 10,000 random read/write IOPS per disk.</description></item>
-                /// <item><description>PL1: Up to 50,000 random read/write IOPS per disk.</description></item>
+                /// <item><description>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</description></item>
+                /// <item><description>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -195,7 +234,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
                 public string PerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The size of the system cloud disk. Unit: GB.</para>
+                /// <para>The size of the cloud disk. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>
@@ -217,7 +256,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string UserData { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable vGPU splitting.</para>
+            /// <para>Specifies whether to enable GPU virtualization splitting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

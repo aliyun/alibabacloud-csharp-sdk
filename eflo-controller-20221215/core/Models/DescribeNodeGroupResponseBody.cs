@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string Az { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i111987311754895199538</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the cluster.</para>
+        /// <para>The cluster name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliyun-basic-cluster</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The creation time in ISO 8601 format.</para>
+        /// <para>The creation time. The time is in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-07-07T17:19:42.980000</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public bool? FileSystemMountEnabled { get; set; }
 
         /// <summary>
-        /// <para>The ID of the image.</para>
+        /// <para>The image ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i190720111752146430748</para>
@@ -116,6 +116,45 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string MachineType { get; set; }
 
         /// <summary>
+        /// <para>The network interface parameters.</para>
+        /// </summary>
+        [NameInMap("NetworkInterface")]
+        [Validation(Required=false)]
+        public List<DescribeNodeGroupResponseBodyNetworkInterface> NetworkInterface { get; set; }
+        public class DescribeNodeGroupResponseBodyNetworkInterface : TeaModel {
+            /// <summary>
+            /// <para>The communication mode of the elastic network interface (ENI). Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Standard</para>
+            /// </summary>
+            [NameInMap("NetworkInterfaceTrafficMode")]
+            [Validation(Required=false)]
+            public string NetworkInterfaceTrafficMode { get; set; }
+
+            /// <summary>
+            /// <para>The type of elastic network interfaces (ENIs). Currently, only Primary is supported, which indicates the primary network interface controller (NIC).</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Primary</para>
+            /// </summary>
+            [NameInMap("NetworkInterfaceType")]
+            [Validation(Required=false)]
+            public string NetworkInterfaceType { get; set; }
+
+            /// <summary>
+            /// <para>The number of queues for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Make sure that the total QueuePairNumber of all network interfaces does not exceed the maximum value allowed by the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>120</para>
+            /// </summary>
+            [NameInMap("QueuePairNumber")]
+            [Validation(Required=false)]
+            public int? QueuePairNumber { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The number of nodes.</para>
         /// 
         /// <b>Example:</b>
@@ -126,7 +165,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string NodeCount { get; set; }
 
         /// <summary>
-        /// <para>The description of the node group.</para>
+        /// <para>The node group description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lingjun alinux node group</para>
@@ -136,7 +175,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string NodeGroupDescription { get; set; }
 
         /// <summary>
-        /// <para>The ID of the node group.</para>
+        /// <para>The node group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i120982301752461697971</para>
@@ -146,7 +185,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the node group.</para>
+        /// <para>The node group name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-ack</para>
@@ -156,7 +195,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string NodeGroupName { get; set; }
 
         /// <summary>
-        /// <para>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created.</para>
+        /// <para>The name of the RAM role for the node. You can call the ListRoles operation of the RAM API to query the RAM roles that you have created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xianwen-test-ram-role</para>
@@ -183,7 +222,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public DescribeNodeGroupResponseBodySystemDisk SystemDisk { get; set; }
         public class DescribeNodeGroupResponseBodySystemDisk : TeaModel {
             /// <summary>
-            /// <para>The category of the cloud disk.</para>
+            /// <para>The cloud disk category.</para>
             /// 
             /// <b>Example:</b>
             /// <para>system</para>
@@ -195,15 +234,15 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             /// <summary>
             /// <para>Specifies whether the system cloud disk is encrypted. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: The system cloud disk is encrypted.</description></item>
-            /// <item><description>false: The system cloud disk is not encrypted.</description></item>
+            /// <item><description>true: The disk is encrypted.</description></item>
+            /// <item><description>false: The disk is not encrypted.</description></item>
             /// </list>
             /// <para>Default value: false.</para>
             /// <remarks>
-            /// <para>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the account that the image is shared with.</notice></para>
+            /// <para>Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the account that receives the shared image.</para>
             /// </remarks>
             /// <remarks>
-            /// <para>You cannot encrypt the system cloud disk when you create an instance in Hong Kong (China) Zone D or Singapore Zone A.</para>
+            /// <para>System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -214,12 +253,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public bool? Encrypted { get; set; }
 
             /// <summary>
-            /// <para>The KMS key ID for the system cloud disk.</para>
-            /// <para>If the Encrypted parameter is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
+            /// <para>The KMS key ID corresponding to the system cloud disk.</para>
+            /// <para>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
             /// <list type="bullet">
-            /// <item><description>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</description></item>
+            /// <item><description>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</description></item>
             /// <item><description>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</description></item>
-            /// <item><description>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</description></item>
+            /// <item><description>If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.</description></item>
             /// <item><description>In other cases, the service key is used by default.</description></item>
             /// </list>
             /// 
@@ -255,10 +294,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             /// <item><description>PL3: 1261 to 2048.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>ESSD AutoPL cloud disk: 1 to 2048.</description></item>
+            /// <item><description>ESSD AutoPL: 1 to 2048.</description></item>
             /// <item><description>Other cloud disk types: 20 to 2048.</description></item>
             /// </list>
-            /// <para>Default value: max{20, the size of the image specified by the ImageId parameter}.</para>
+            /// <para>Default value: the larger value between 20 and the size of the image specified by the ImageId parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1024</para>
@@ -270,7 +309,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         }
 
         /// <summary>
-        /// <para>The update time in ISO 8601 format.</para>
+        /// <para>The update time. The time is in ISO 8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-08-20T11:18:11.164000</para>
@@ -292,7 +331,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string UserData { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether GPU virtualization and partitioning are supported.</para>
+        /// <para>Specifies whether GPU virtualization splitting is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>
