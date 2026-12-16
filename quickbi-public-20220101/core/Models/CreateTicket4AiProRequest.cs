@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
 {
     public class CreateTicket4AiProRequest : TeaModel {
         /// <summary>
-        /// <para>The account of the access user to bind. Use this parameter together with AccountType when QuickBIUserId is not specified.</para>
+        /// <para>The account of the bound access user. This parameter is used in combination with AccountType when QuickBIUserId is not specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -22,11 +22,11 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <summary>
         /// <para>The account type of the user. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: Alibaba Cloud account.</description></item>
-        /// <item><description>3: Quick BI custom account.</description></item>
-        /// <item><description>4: DingTalk.</description></item>
-        /// <item><description>5: RAM user.</description></item>
-        /// <item><description>9: WeCom.</description></item>
+        /// <item><description>1: Alibaba Cloud account</description></item>
+        /// <item><description>3: Quick BI custom account</description></item>
+        /// <item><description>4: DingTalk</description></item>
+        /// <item><description>5: RAM user</description></item>
+        /// <item><description>9: WeCom</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public string AiProId { get; set; }
 
         /// <summary>
-        /// <para>The custom pass-through parameter. If specified, it must be a valid JSON string.</para>
+        /// <para>The custom pass-through parameter. If specified, the value must be a valid JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public int? ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The QuickBI user ID of the access user to bind. Specify either this parameter or the combination of AccountName and AccountType.</para>
+        /// <para>The Quick BI user ID of the bound access user. You must specify either this parameter or the combination of AccountName and AccountType. <notice>If neither is specified, the creator of the configuration is bound by default.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

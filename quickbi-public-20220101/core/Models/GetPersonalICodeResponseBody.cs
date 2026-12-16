@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The AccessKey model.</para>
+        /// <para>The AK model.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public string IcodeKey { get; set; }
 
             /// <summary>
-            /// <para>The AccessKey type. Currently, only the value 1 is supported, which indicates a personal AccessKey.</para>
+            /// <para>The AK type. Currently, only the value 1 is supported, which indicates a personal AK.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

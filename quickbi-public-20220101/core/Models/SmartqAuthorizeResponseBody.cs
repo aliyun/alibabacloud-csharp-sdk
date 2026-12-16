@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public string DetailMessage { get; set; }
 
             /// <summary>
-            /// <para>The Q\&amp;A resource ID.</para>
+            /// <para>The Q&amp;A resource ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>617277C****************ABA47E31</para>

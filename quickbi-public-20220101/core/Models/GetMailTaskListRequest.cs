@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
 {
     public class GetMailTaskListRequest : TeaModel {
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The current page number.</para>
         /// <list type="bullet">
-        /// <item><description><para>Starts from: 1</para>
-        /// </description></item>
-        /// <item><description><para>Default value: 1</para>
-        /// </description></item>
+        /// <item><description>Starting value: 1</description></item>
+        /// <item><description>Default value: 1</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// <list type="bullet">
         /// <item><description>Default value: 25</description></item>
         /// </list>
@@ -39,7 +37,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the tracking task is paused.</para>
+        /// <para>Specifies whether the subscription task is paused.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -49,7 +47,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public bool? Paused { get; set; }
 
         /// <summary>
-        /// <para>The nickname of the user who owns the tracking task. If this parameter is not specified, all tasks are returned.</para>
+        /// <para>The nickname of the subscription owner. If this parameter is not specified, all subscription tasks are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

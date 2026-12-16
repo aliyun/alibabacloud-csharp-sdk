@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <para>The tag name. Format requirements:</para>
         /// <list type="bullet">
         /// <item><description>The maximum length is 50 characters.</description></item>
-        /// <item><description>Only Chinese characters, English letters, digits, and the /\|<a href=""></a> symbols are allowed.</description></item>
+        /// <item><description>Only Chinese characters, English letters, digits, and the /|<a href=""></a> symbols are allowed.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

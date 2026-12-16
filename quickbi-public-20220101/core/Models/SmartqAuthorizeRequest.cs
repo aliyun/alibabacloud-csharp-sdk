@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <summary>
         /// <para>An array of dataset IDs. Separate multiple IDs with commas.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is converted to the corresponding Q\&amp;A resource ID for authorization. If a \<c>cubeId\\</c> does not correspond to an existing Q\&amp;A resource, an error is reported that the Q\&amp;A resource does not exist. Ensure that the \<c>cubeId\\</c> is correct.</para>
+        /// <para>Notice: This parameter is converted to the corresponding Q&amp;A resource ID for authorization. If a `cubeId` does not correspond to an existing Q&amp;A resource, an error is reported that the Q&amp;A resource does not exist. Ensure that the `cubeId` is correct.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public string LlmCubeThemes { get; set; }
 
         /// <summary>
-        /// <para>An array of Q\&amp;A resource IDs. Separate multiple IDs with commas.</para>
+        /// <para>An array of Q&amp;A resource IDs. Separate multiple IDs with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wasdasd<em><b><b><b>1235235sd,ASDAS</b></b></b></em>**ASDAW123</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <summary>
         /// <para>An array of user IDs. Separate multiple IDs with commas.</para>
         /// <remarks>
-        /// <para>Notice: The number of user IDs × (the number of Q\&amp;A resources + the number of analysis subjects) in a single request cannot exceed 100.</para>
+        /// <para>Notice: The number of user IDs × (the number of Q&amp;A resources + the number of analysis subjects) in a single request cannot exceed 100.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

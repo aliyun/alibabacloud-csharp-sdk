@@ -10,12 +10,12 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
 {
     public class UpdateWorkspaceUsersRoleRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the preset workspace role. Existing roles are overwritten. Valid values:</para>
+        /// <para>The ID of the preset workspace role. This operation will overwrite existing roles. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>25: workspace administrator</description></item>
-        /// <item><description>26: workspace developer</description></item>
-        /// <item><description>27: workspace analyst</description></item>
-        /// <item><description>30: workspace viewer</description></item>
+        /// <item><description>25: Storage management administrator</description></item>
+        /// <item><description>26: Workspace developer</description></item>
+        /// <item><description>27: Storage analysis analyst</description></item>
+        /// <item><description>30: Workspace viewer</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -27,9 +27,9 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public long? RoleId { get; set; }
 
         /// <summary>
-        /// <para>The user IDs. The IDs are Quick BI user IDs, not Alibaba Cloud UIDs.</para>
+        /// <para>The user IDs. These are Quick BI user IDs, not Alibaba Cloud UIDs.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple user IDs separated by commas (,).</description></item>
+        /// <item><description>You can specify multiple user IDs. Separate multiple user IDs with commas (,).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

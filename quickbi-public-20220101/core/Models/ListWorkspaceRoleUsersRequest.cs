@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
 {
     public class ListWorkspaceRoleUsersRequest : TeaModel {
         /// <summary>
-        /// <para>Keyword for the user\&quot;s nickname.</para>
+        /// <para>Keyword for the user&quot;s nickname.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

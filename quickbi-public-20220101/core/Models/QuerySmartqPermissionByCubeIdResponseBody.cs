@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public string CubeName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current user has permissions for Smart Q\&amp;A.</para>
+            /// <para>Indicates whether the current user has permissions for Smart Q&amp;A.</para>
             /// </summary>
             [NameInMap("HasPerssion")]
             [Validation(Required=false)]

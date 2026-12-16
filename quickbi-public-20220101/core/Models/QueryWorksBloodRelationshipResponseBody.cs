@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 /// <para>The expression of the calculated field.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>BI_DATEADD([Time], 100, \&quot;day\&quot;)</para>
+                /// <para>BI_DATEADD([Time], 100, &quot;day&quot;)</para>
                 /// </summary>
                 [NameInMap("Expression")]
                 [Validation(Required=false)]

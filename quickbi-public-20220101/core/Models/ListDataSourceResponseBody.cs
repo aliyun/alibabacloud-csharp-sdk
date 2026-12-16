@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public string CreatorId { get; set; }
 
             /// <summary>
-            /// <para>Owner\&quot;s nickname.</para>
+            /// <para>Owner&quot;s nickname.</para>
             /// 
             /// <b>Example:</b>
             /// <para>system</para>

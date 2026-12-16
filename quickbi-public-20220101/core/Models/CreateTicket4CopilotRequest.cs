@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <summary>
         /// <para>The name of the user account.</para>
         /// <remarks>
-        /// <para>Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\&quot;s identity.</para>
+        /// <para>Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller&quot;s identity.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <item><description><para>Maximum: 99,999.</para>
         /// </description></item>
         /// </list>
-        /// <para>Each access decrements the ticket\&quot;s usage count by one.</para>
+        /// <para>Each access decrements the ticket&quot;s usage count by one.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <remarks>
         /// <para>Notice: </para>
         /// </remarks>
-        /// <para>Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\&quot;s identity.</para>
+        /// <para>Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller&quot;s identity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9c-asdawf-casxcasd-asdasd</para>

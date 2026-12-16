@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             /// <para>The name of the user group or the nickname of the user group member.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Xiao Liu\&quot;s test user group</para>
+            /// <para>Xiao Liu&quot;s test user group</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]

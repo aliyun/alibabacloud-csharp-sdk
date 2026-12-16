@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         ///                 &quot;264b7a970b&quot;
         ///             ]
         ///         },
-        ///         &quot;ruleContentJson&quot;: &quot;{\&quot;pathId\&quot;:[\&quot;264b7a970b\&quot;]}&quot;,
+        ///         &quot;ruleContentJson&quot;: &quot;{&quot;pathId&quot;:[&quot;264b7a970b&quot;]}&quot;,
         ///         &quot;ruleContentType&quot;: &quot;COLUMN_FORBID&quot;
         ///     },
         ///     &quot;ruleId&quot;: &quot;3971fa8e-f7e0-</b></b>-b6e3-5b3167dd7247&quot;,

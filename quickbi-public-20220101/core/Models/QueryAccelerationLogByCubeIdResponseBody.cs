@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The execution result of the operation. Valid values:</para>
+        /// <para>Indicates whether the operation is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The execution succeeded.</description></item>
-        /// <item><description>false: The execution failed.</description></item>
+        /// <item><description>true: The operation is successful.</description></item>
+        /// <item><description>false: The operation fails.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Result")]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public List<QueryAccelerationLogByCubeIdResponseBodyResultData> Data { get; set; }
             public class QueryAccelerationLogByCubeIdResponseBodyResultData : TeaModel {
                 /// <summary>
-                /// <para>The duration. Unit: seconds.</para>
+                /// <para>The duration, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 /// <list type="bullet">
                 /// <item><description>0: pending</description></item>
                 /// <item><description>1: running</description></item>
-                /// <item><description>2: succeeded</description></item>
+                /// <item><description>2: completed</description></item>
                 /// <item><description>3: failed</description></item>
                 /// <item><description>4: canceled</description></item>
                 /// <item><description>5: warning</description></item>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public string JobStatus { get; set; }
 
                 /// <summary>
-                /// <para>The task start time. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.</para>
+                /// <para>The start time of the task. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025/09/10 13:59:19</para>
@@ -108,10 +108,10 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             }
 
             /// <summary>
-            /// <para>The next page. A value of NULL or 0 indicates that no next page exists.</para>
+            /// <para>The next page. A value of NULL or 0 indicates that there is no next page.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>null</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("Next")]
             [Validation(Required=false)]
@@ -138,10 +138,10 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The previous page. A value of NULL or 0 indicates that no previous page exists.</para>
+            /// <para>The previous page. A value of NULL or 0 indicates that there is no previous page.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>null</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("Pre")]
             [Validation(Required=false)]
@@ -172,8 +172,8 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <summary>
         /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request succeeded.</description></item>
-        /// <item><description>false: The request failed.</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

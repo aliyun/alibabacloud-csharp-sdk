@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
 {
     public class ListAccelerationOfWorkspaceRequest : TeaModel {
         /// <summary>
-        /// <para>The user ID in Quick BI, not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.</para>
+        /// <para>The user ID in Quick BI, which is not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1***************139</para>
@@ -40,8 +40,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page for a paged query.</para>
-        /// <para>Default value: 10.</para>
+        /// <para>The number of entries per page for paging in a paged query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

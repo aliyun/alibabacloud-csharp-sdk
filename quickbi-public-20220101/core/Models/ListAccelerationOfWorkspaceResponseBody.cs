@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public string CubeName { get; set; }
 
                 /// <summary>
-                /// <para>The time when acceleration was enabled, in the format of YYYYMMDD HH:mm:ss.</para>
+                /// <para>The time when acceleration was enabled in the YYYYMMDD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20250911 00:00:00</para>
@@ -94,11 +94,11 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public string JobId { get; set; }
 
                 /// <summary>
-                /// <para>The status. Valid values:</para>
+                /// <para>The task status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>0: pending</description></item>
                 /// <item><description>1: running</description></item>
-                /// <item><description>2: completed</description></item>
+                /// <item><description>2: succeeded</description></item>
                 /// <item><description>3: failed</description></item>
                 /// <item><description>4: canceled</description></item>
                 /// <item><description>5: warning</description></item>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public int? JobStatus { get; set; }
 
                 /// <summary>
-                /// <para>The last modification time, in the format of YYYYMMDD HH:mm:ss.</para>
+                /// <para>The last update time in the YYYYMMDD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20250911 00:00:00</para>
@@ -134,10 +134,10 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             }
 
             /// <summary>
-            /// <para>The next page number. A value of NULL or 0 indicates that there is no next page.</para>
+            /// <para>The next page number. A value of NULL or 0 indicates that no next page exists.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>null</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("Next")]
             [Validation(Required=false)]
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public int? PageNum { get; set; }
 
             /// <summary>
-            /// <para>The number of rows per page specified in the request.</para>
+            /// <para>The number of entries per page specified in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -164,17 +164,17 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The previous page number. A value of NULL or 0 indicates that there is no previous page.</para>
+            /// <para>The previous page number. A value of NULL or 0 indicates that no previous page exists.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>0</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("Pre")]
             [Validation(Required=false)]
             public int? Pre { get; set; }
 
             /// <summary>
-            /// <para>The total number of rows.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>18</para>
@@ -196,9 +196,9 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request was successful.</description></item>
+        /// <item><description>true: The request succeeded.</description></item>
         /// <item><description>false: The request failed.</description></item>
         /// </list>
         /// 

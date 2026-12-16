@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
 {
     public class QueryDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a4d1a221d-41za1-****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>true</para>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -43,16 +43,16 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 /// <summary>
                 /// <para>The aggregation operator. This field is available only for measure fields, such as SUM, AVG, and MAX. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>SUM: Sum.</description></item>
-                /// <item><description>MAX: Maximum value.</description></item>
-                /// <item><description>MIN: Minimum value.</description></item>
-                /// <item><description>AVG: Average value.</description></item>
-                /// <item><description>COUNT: Count.</description></item>
-                /// <item><description>COUNTD: Deduplicate count.</description></item>
-                /// <item><description>STDDEV_POP: Population standard deviation.</description></item>
-                /// <item><description>STDDEV_SAMP: Sample standard deviation.</description></item>
-                /// <item><description>VAR_POP: Population variance.</description></item>
-                /// <item><description>VAR_SAMP: Sample variance.</description></item>
+                /// <item><description>SUM: sum</description></item>
+                /// <item><description>MAX: maximum value</description></item>
+                /// <item><description>MIN: minimum value</description></item>
+                /// <item><description>AVG: average value</description></item>
+                /// <item><description>COUNT: count</description></item>
+                /// <item><description>COUNTD: deduplicate count</description></item>
+                /// <item><description>STDDEV_POP: population standard deviation</description></item>
+                /// <item><description>STDDEV_SAMP: sample standard deviation</description></item>
+                /// <item><description>VAR_POP: population variance</description></item>
+                /// <item><description>VAR_SAMP: sample variance</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public string Aggregator { get; set; }
 
                 /// <summary>
-                /// <para>The name of the field, which corresponds to the field name in the physical table.</para>
+                /// <para>The field name, which corresponds to the field name in the physical table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -75,11 +75,11 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 /// <summary>
                 /// <para>The data type of the field. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>number: Numeric.</description></item>
-                /// <item><description>string: String.</description></item>
-                /// <item><description>date: Date.</description></item>
-                /// <item><description>time: Time.</description></item>
-                /// <item><description>datetime: Date and time.</description></item>
+                /// <item><description>number: numeric</description></item>
+                /// <item><description>string: string</description></item>
+                /// <item><description>date: date</description></item>
+                /// <item><description>time: time</description></item>
+                /// <item><description>datetime: date and time</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -90,11 +90,11 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public string DataType { get; set; }
 
                 /// <summary>
-                /// <para>The granularity of the dimension field. This field is returned only when the requested field is a date dimension or a geographic dimension. Valid values:</para>
+                /// <para>The granularity of the dimension field. This field is returned only when the requested field is a date dimension or geographic dimension field. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><para>Date granularity: yearRegion (year), monthRegion (month), weekRegion (week), dayRegion (day), hourRegion (hour), minRegion (minute), and secRegion (second).</para>
                 /// </description></item>
-                /// <item><description><para>Geographic granularity: COUNTRY (country), PROVINCE (province), CITY (city), XIAN (district/county), and REGION (region).</para>
+                /// <item><description><para>Geographic granularity: COUNTRY (country level), PROVINCE (province level), CITY (city level), XIAN (district/county level), and REGION (region level).</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public string Granularity { get; set; }
 
                 /// <summary>
-                /// <para>The alias of the field, which is the key of the map data row in the values result parameter.</para>
+                /// <para>The alias of the field. It is used as the key of the map data row in the Values parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>area</para>
@@ -129,10 +129,10 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                 public string OriginalColumn { get; set; }
 
                 /// <summary>
-                /// <para>The type of the field, which is used to distinguish whether the field is a dimension or a measure. Valid values:</para>
+                /// <para>The field type, which is used to distinguish whether the field is a dimension or a measure. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Dimension: Dimension.</description></item>
-                /// <item><description>Measure: Measure.</description></item>
+                /// <item><description>Dimension: dimension</description></item>
+                /// <item><description>Measure: measure</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -147,11 +147,11 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             /// <summary>
             /// <para>The SQL statement of the query.</para>
             /// <remarks>
-            /// <para>In addition to the parameter conditions of the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.</para>
+            /// <para>In addition to the parameter conditions passed in the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>SELECT COMPANY_T_1_.<c>area</c> AS D_AREA_2_, COMPANY_T_1_.<c>city</c> AS D_CITY_3_, SUM(COMPANY_T_1_.<c>profit_amt</c>) AS D_PROFIT_4_ FROM <c>quickbi_test</c>.<c>company_sales_record_copy</c> AS COMPANY_T_1_ WHERE COMPANY_T_1_.<c>area</c> LIKE \&quot;%test%\&quot; GROUP BY COMPANY_T_1_.<c>area</c>, COMPANY_T_1_.<c>city</c> HAVING SUM(COMPANY_T_1_.<c>order_amt</c>) &gt; 1 LIMIT 0, 10</para>
+            /// <para>SELECT COMPANY_T_1_.<c>area</c> AS D_AREA_2_, COMPANY_T_1_.<c>city</c> AS D_CITY_3_, SUM(COMPANY_T_1_.<c>profit_amt</c>) AS D_PROFIT_4_ FROM <c>quickbi_test</c>.<c>company_sales_record_copy</c> AS COMPANY_T_1_ WHERE COMPANY_T_1_.<c>area</c> LIKE &quot;%test%&quot; GROUP BY COMPANY_T_1_.<c>area</c>, COMPANY_T_1_.<c>city</c> HAVING SUM(COMPANY_T_1_.<c>order_amt</c>) &gt; 1 LIMIT 0, 10</para>
             /// </summary>
             [NameInMap("Sql")]
             [Validation(Required=false)]
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
                     public string R { get; set; }
 
                     /// <summary>
-                    /// <para>The display value.</para>
+                    /// <para>The displayed value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>

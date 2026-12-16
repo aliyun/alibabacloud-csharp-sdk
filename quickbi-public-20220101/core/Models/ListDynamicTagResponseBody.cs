@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
             /// <para>The table name of the associated data source.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>testTable02\&quot;\&quot;</para>
+            /// <para>testTable02&quot;&quot;</para>
             /// </summary>
             [NameInMap("TableName")]
             [Validation(Required=false)]

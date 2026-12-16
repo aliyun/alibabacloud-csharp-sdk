@@ -3650,7 +3650,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an AIPro Super Box embedding ticket.</para>
+        /// <para>Generates an embedding ticket for the AIPro Super Box.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3720,7 +3720,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an AIPro Super Box embedding ticket.</para>
+        /// <para>Generates an embedding ticket for the AIPro Super Box.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3790,7 +3790,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an AIPro Super Box embedding ticket.</para>
+        /// <para>Generates an embedding ticket for the AIPro Super Box.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3808,7 +3808,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an AIPro Super Box embedding ticket.</para>
+        /// <para>Generates an embedding ticket for the AIPro Super Box.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6274,7 +6274,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tracking tasks. Note: If the caller\&quot;s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.</para>
+        /// <para>Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6328,7 +6328,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tracking tasks. Note: If the caller\&quot;s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.</para>
+        /// <para>Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6382,7 +6382,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tracking tasks. Note: If the caller\&quot;s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.</para>
+        /// <para>Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6400,7 +6400,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of tracking tasks. Note: If the caller\&quot;s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.</para>
+        /// <para>Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7066,7 +7066,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves acceleration engine task information from the management page of a workspace.</para>
+        /// <para>Retrieves task information from the acceleration engine management page in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7124,7 +7124,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves acceleration engine task information from the management page of a workspace.</para>
+        /// <para>Retrieves task information from the acceleration engine management page in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7182,7 +7182,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves acceleration engine task information from the management page of a workspace.</para>
+        /// <para>Retrieves task information from the acceleration engine management page in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7200,7 +7200,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves acceleration engine task information from the management page of a workspace.</para>
+        /// <para>Retrieves task information from the acceleration engine management page in a workspace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11890,18 +11890,18 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls an API created in Data Service.</para>
+        /// <para>Calls an API that is created in Data Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>You must first create an API in the Data Service of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
+        /// <para>You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>The Data Service feature is available only to Professional Edition users.</description></item>
-        /// <item><description>For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.</description></item>
-        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.</description></item>
+        /// <item><description>For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.</description></item>
+        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11956,18 +11956,18 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls an API created in Data Service.</para>
+        /// <para>Calls an API that is created in Data Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>You must first create an API in the Data Service of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
+        /// <para>You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>The Data Service feature is available only to Professional Edition users.</description></item>
-        /// <item><description>For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.</description></item>
-        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.</description></item>
+        /// <item><description>For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.</description></item>
+        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12022,18 +12022,18 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls an API created in Data Service.</para>
+        /// <para>Calls an API that is created in Data Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>You must first create an API in the Data Service of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
+        /// <para>You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>The Data Service feature is available only to Professional Edition users.</description></item>
-        /// <item><description>For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.</description></item>
-        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.</description></item>
+        /// <item><description>For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.</description></item>
+        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -12052,18 +12052,18 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls an API created in Data Service.</para>
+        /// <para>Calls an API that is created in Data Service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Before you begin</h3>
-        /// <para>You must first create an API in the Data Service of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
+        /// <para>You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</para>
         /// <h3>Limits</h3>
         /// <list type="bullet">
         /// <item><description>The Data Service feature is available only to Professional Edition users.</description></item>
-        /// <item><description>For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.</description></item>
-        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.</description></item>
+        /// <item><description>For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.</description></item>
+        /// <item><description>If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15026,6 +15026,150 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the credit usage of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryUserCreditUsageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryUserCreditUsageResponse
+        /// </returns>
+        public QueryUserCreditUsageResponse QueryUserCreditUsageWithOptions(QueryUserCreditUsageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserGroupIds))
+            {
+                query["UserGroupIds"] = request.UserGroupIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIds))
+            {
+                query["UserIds"] = request.UserIds;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryUserCreditUsage",
+                Version = "2022-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryUserCreditUsageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the credit usage of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryUserCreditUsageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryUserCreditUsageResponse
+        /// </returns>
+        public async Task<QueryUserCreditUsageResponse> QueryUserCreditUsageWithOptionsAsync(QueryUserCreditUsageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserGroupIds))
+            {
+                query["UserGroupIds"] = request.UserGroupIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIds))
+            {
+                query["UserIds"] = request.UserIds;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryUserCreditUsage",
+                Version = "2022-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryUserCreditUsageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the credit usage of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryUserCreditUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryUserCreditUsageResponse
+        /// </returns>
+        public QueryUserCreditUsageResponse QueryUserCreditUsage(QueryUserCreditUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return QueryUserCreditUsageWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the credit usage of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryUserCreditUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryUserCreditUsageResponse
+        /// </returns>
+        public async Task<QueryUserCreditUsageResponse> QueryUserCreditUsageAsync(QueryUserCreditUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await QueryUserCreditUsageWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>You can this operation to obtain information about child user groups under a specified parent user group.</para>
         /// </summary>
         /// 
@@ -17502,6 +17646,142 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Sets the credit limit for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetUserCreditLimitRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetUserCreditLimitResponse
+        /// </returns>
+        public SetUserCreditLimitResponse SetUserCreditLimitWithOptions(SetUserCreditLimitRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreditLimit))
+            {
+                query["CreditLimit"] = request.CreditLimit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserGroupIds))
+            {
+                query["UserGroupIds"] = request.UserGroupIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIds))
+            {
+                query["UserIds"] = request.UserIds;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetUserCreditLimit",
+                Version = "2022-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetUserCreditLimitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the credit limit for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetUserCreditLimitRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetUserCreditLimitResponse
+        /// </returns>
+        public async Task<SetUserCreditLimitResponse> SetUserCreditLimitWithOptionsAsync(SetUserCreditLimitRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreditLimit))
+            {
+                query["CreditLimit"] = request.CreditLimit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserGroupIds))
+            {
+                query["UserGroupIds"] = request.UserGroupIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserIds))
+            {
+                query["UserIds"] = request.UserIds;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetUserCreditLimit",
+                Version = "2022-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetUserCreditLimitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the credit limit for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetUserCreditLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetUserCreditLimitResponse
+        /// </returns>
+        public SetUserCreditLimitResponse SetUserCreditLimit(SetUserCreditLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SetUserCreditLimitWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the credit limit for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetUserCreditLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetUserCreditLimitResponse
+        /// </returns>
+        public async Task<SetUserCreditLimitResponse> SetUserCreditLimitAsync(SetUserCreditLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SetUserCreditLimitWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Synchronize the question count permissions of a specified user to other users</para>
         /// </summary>
         /// 
@@ -18102,7 +18382,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the permission attributes of resource collaborative authorization.</para>
+        /// <para>Modifies the permission attributes of collaborative resource authorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18156,7 +18436,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the permission attributes of resource collaborative authorization.</para>
+        /// <para>Modifies the permission attributes of collaborative resource authorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18210,7 +18490,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the permission attributes of resource collaborative authorization.</para>
+        /// <para>Modifies the permission attributes of collaborative resource authorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18228,7 +18508,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the permission attributes of resource collaborative authorization.</para>
+        /// <para>Modifies the permission attributes of collaborative resource authorization.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <item><description>If the user is a Resource Access Management (RAM) users account <b>zhangsan</b>@aliyun.cn**, the format is <b>[primary account:RAM user]</b>, for example, <b>wangwu:zhangsan</b>.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Specify either UserId or AccountName. If neither is specified, the report owner is attached by default, and the report is accessed under that user\&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</para>
+        /// <para>Specify either UserId or AccountName. If neither is specified, the report owner is attached by default, and the report is accessed under that user&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         /// <para>The Quick BI user ID, not your Alibaba Cloud account ID.
         /// You can call the <a href="https://next.api.aliyun.com/api/quickbi-public/2022-01-01/QueryUserInfoByAccount?spm=a2c4g.11186623.0.0.15615d7aWVvWAl&params=%7B%7D&tab=DOC&sdkStyle=old">QueryUserInfoByAccount</a> operation to obtain the user ID. Example: fe67f61a35a94b7da1a34ba174a7****.</para>
         /// <remarks>
-        /// <para>Specify either UserId or AccountName. If neither is specified, the report owner is used by default, and the report is accessed under that user\&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</para>
+        /// <para>Specify either UserId or AccountName. If neither is specified, the report owner is used by default, and the report is accessed under that user&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

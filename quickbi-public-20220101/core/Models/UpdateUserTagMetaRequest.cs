@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public string TagId { get; set; }
 
         /// <summary>
-        /// <para>The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \, |, [, ], (, and ) symbols are allowed.</para>
+        /// <para>The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, , |, [, ], (, and ) symbols are allowed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

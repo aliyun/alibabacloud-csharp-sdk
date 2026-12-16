@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Quickbi_public20220101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the added user group is returned. An empty string \&quot;\&quot; is returned if the add fails.</para>
+        /// <para>The ID of the added user group is returned. An empty string &quot;&quot; is returned if the add fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f5eeb52e-d9c2-4a8b-80e3-47ab55c2****</para>
