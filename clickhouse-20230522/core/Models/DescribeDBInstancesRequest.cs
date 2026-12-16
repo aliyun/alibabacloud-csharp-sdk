@@ -87,9 +87,6 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
 
         /// <summary>
         /// <para>The tag information.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>DescribeDBInstances</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

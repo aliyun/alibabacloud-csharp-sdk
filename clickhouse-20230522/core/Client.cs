@@ -1315,6 +1315,150 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateLangfuseInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLangfuseInstanceResponse
+        /// </returns>
+        public CreateLangfuseInstanceResponse CreateLangfuseInstanceWithOptions(CreateLangfuseInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClickHouseInstanceId))
+            {
+                query["ClickHouseInstanceId"] = request.ClickHouseInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClickHouseInstanceType))
+            {
+                query["ClickHouseInstanceType"] = request.ClickHouseInstanceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLangfuseInstance",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLangfuseInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateLangfuseInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLangfuseInstanceResponse
+        /// </returns>
+        public async Task<CreateLangfuseInstanceResponse> CreateLangfuseInstanceWithOptionsAsync(CreateLangfuseInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClickHouseInstanceId))
+            {
+                query["ClickHouseInstanceId"] = request.ClickHouseInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClickHouseInstanceType))
+            {
+                query["ClickHouseInstanceType"] = request.ClickHouseInstanceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateLangfuseInstance",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateLangfuseInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateLangfuseInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLangfuseInstanceResponse
+        /// </returns>
+        public CreateLangfuseInstanceResponse CreateLangfuseInstance(CreateLangfuseInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateLangfuseInstanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateLangfuseInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateLangfuseInstanceResponse
+        /// </returns>
+        public async Task<CreateLangfuseInstanceResponse> CreateLangfuseInstanceAsync(CreateLangfuseInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateLangfuseInstanceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a Langfuse organization.</para>
         /// </summary>
         /// 
@@ -4671,7 +4815,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of clusters.</para>
+        /// <para>Queries the list of clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4745,7 +4889,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of clusters.</para>
+        /// <para>Queries the list of clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4819,7 +4963,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of clusters.</para>
+        /// <para>Queries the list of clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4837,7 +4981,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of clusters.</para>
+        /// <para>Queries the list of clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5115,6 +5259,134 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeLangfuseEndpointsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseInstanceAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseInstanceAttributeResponse
+        /// </returns>
+        public DescribeLangfuseInstanceAttributeResponse DescribeLangfuseInstanceAttributeWithOptions(DescribeLangfuseInstanceAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeLangfuseInstanceAttribute",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeLangfuseInstanceAttributeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseInstanceAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseInstanceAttributeResponse
+        /// </returns>
+        public async Task<DescribeLangfuseInstanceAttributeResponse> DescribeLangfuseInstanceAttributeWithOptionsAsync(DescribeLangfuseInstanceAttributeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeLangfuseInstanceAttribute",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeLangfuseInstanceAttributeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseInstanceAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseInstanceAttributeResponse
+        /// </returns>
+        public DescribeLangfuseInstanceAttributeResponse DescribeLangfuseInstanceAttribute(DescribeLangfuseInstanceAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeLangfuseInstanceAttributeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseInstanceAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseInstanceAttributeResponse
+        /// </returns>
+        public async Task<DescribeLangfuseInstanceAttributeResponse> DescribeLangfuseInstanceAttributeAsync(DescribeLangfuseInstanceAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeLangfuseInstanceAttributeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5707,6 +5979,134 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeLangfuseProjectsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseSSOSettingsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseSSOSettingsResponse
+        /// </returns>
+        public DescribeLangfuseSSOSettingsResponse DescribeLangfuseSSOSettingsWithOptions(DescribeLangfuseSSOSettingsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeLangfuseSSOSettings",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeLangfuseSSOSettingsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseSSOSettingsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseSSOSettingsResponse
+        /// </returns>
+        public async Task<DescribeLangfuseSSOSettingsResponse> DescribeLangfuseSSOSettingsWithOptionsAsync(DescribeLangfuseSSOSettingsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeLangfuseSSOSettings",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeLangfuseSSOSettingsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseSSOSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseSSOSettingsResponse
+        /// </returns>
+        public DescribeLangfuseSSOSettingsResponse DescribeLangfuseSSOSettings(DescribeLangfuseSSOSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeLangfuseSSOSettingsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SSO logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLangfuseSSOSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeLangfuseSSOSettingsResponse
+        /// </returns>
+        public async Task<DescribeLangfuseSSOSettingsResponse> DescribeLangfuseSSOSettingsAsync(DescribeLangfuseSSOSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeLangfuseSSOSettingsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -8907,6 +9307,158 @@ namespace AlibabaCloud.SDK.Clickhouse20230522
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ModifyDBInstanceConnectionStringWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyLangfuseLoginSettingsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyLangfuseLoginSettingsResponse
+        /// </returns>
+        public ModifyLangfuseLoginSettingsResponse ModifyLangfuseLoginSettingsWithOptions(ModifyLangfuseLoginSettingsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisableSignup))
+            {
+                query["DisableSignup"] = request.DisableSignup;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisableUsernamePassword))
+            {
+                query["DisableUsernamePassword"] = request.DisableUsernamePassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginEndpointType))
+            {
+                query["LoginEndpointType"] = request.LoginEndpointType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyLangfuseLoginSettings",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyLangfuseLoginSettingsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyLangfuseLoginSettingsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyLangfuseLoginSettingsResponse
+        /// </returns>
+        public async Task<ModifyLangfuseLoginSettingsResponse> ModifyLangfuseLoginSettingsWithOptionsAsync(ModifyLangfuseLoginSettingsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
+            {
+                query["DBInstanceId"] = request.DBInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisableSignup))
+            {
+                query["DisableSignup"] = request.DisableSignup;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisableUsernamePassword))
+            {
+                query["DisableUsernamePassword"] = request.DisableUsernamePassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginEndpointType))
+            {
+                query["LoginEndpointType"] = request.LoginEndpointType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyLangfuseLoginSettings",
+                Version = "2023-05-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyLangfuseLoginSettingsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyLangfuseLoginSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyLangfuseLoginSettingsResponse
+        /// </returns>
+        public ModifyLangfuseLoginSettingsResponse ModifyLangfuseLoginSettings(ModifyLangfuseLoginSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifyLangfuseLoginSettingsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the logon configuration of a Langfuse instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyLangfuseLoginSettingsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyLangfuseLoginSettingsResponse
+        /// </returns>
+        public async Task<ModifyLangfuseLoginSettingsResponse> ModifyLangfuseLoginSettingsAsync(ModifyLangfuseLoginSettingsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifyLangfuseLoginSettingsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

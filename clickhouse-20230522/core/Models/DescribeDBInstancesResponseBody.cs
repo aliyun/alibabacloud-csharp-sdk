@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
 {
     public class DescribeDBInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The returned results.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string ChargeType { get; set; }
 
                 /// <summary>
-                /// <para>The creation time.</para>
+                /// <para>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-12-04 21:16:15</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string DBInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether deletion protection is enabled.</para>
+                /// <para>Indicates whether release protection is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>False</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string DeletionProtection { get; set; }
 
                 /// <summary>
-                /// <para>The parameter description.</para>
+                /// <para>The description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test_desc</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string Engine { get; set; }
 
                 /// <summary>
-                /// <para>The DPI engine version.</para>
+                /// <para>The database engine version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>22.8</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string EngineVersion { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time.</para>
+                /// <para>The expiration time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-02-16 11:51:06</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string LockReason { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the maintenance window.</para>
+                /// <para>The end time of the maintenance window. The time is in the HH:mm:ssZ format, where Z indicates UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>04:00:00Z</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string MaintainEndTime { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the maintenance window.</para>
+                /// <para>The start time of the maintenance window. The time is in the HH:mmZ format, where Z indicates UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>00:00Z</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 public string VSwitchId { get; set; }
 
                 /// <summary>
-                /// <para>VPC ID。</para>
+                /// <para>The VPC ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-uf6kg****</para>

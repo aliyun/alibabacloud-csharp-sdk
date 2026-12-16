@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
 {
     public class DescribeDBInstanceAttributeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -50,8 +50,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The billing method. 
-            /// Enterprise Edition clusters only support the pay-as-you-go billing method.</para>
+            /// <para>The billing method. Enterprise Edition clusters only support the pay-as-you-go billing method.</para>
             /// 
             /// <b>Example:</b>
             /// <para>POSTPAY</para>
@@ -94,19 +93,19 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             /// <para>Indicates whether release protection is enabled.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>0/1</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("DeletionProtection")]
             [Validation(Required=false)]
             public bool? DeletionProtection { get; set; }
 
             /// <summary>
-            /// <para>The zone deployment status of the cluster. Valid values:</para>
+            /// <para>The zone deployment mode of the cluster. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>single_az: Servers are deployed in the primary zone specified by ZoneId.</description></item>
             /// <item><description>multi_az: Servers are deployed in multiple zones specified by MultiZones.</description></item>
             /// </list>
-            /// <para>Keeper nodes are always deployed in multiple zones specified by MultiZones.</para>
+            /// <para>Keepers are always deployed in multiple zones specified by MultiZones.</para>
             /// 
             /// <b>Example:</b>
             /// <para>single_az</para>
@@ -168,7 +167,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             /// <summary>
             /// <para>The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// <remarks>
-            /// <para>Pay-as-you-go clusters do not have an expiration time. An empty value is returned.</para>
+            /// <para>This parameter is empty for pay-as-you-go clusters because they do not expire.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -179,7 +178,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The Langfuse instance IDs.</para>
+            /// <para>The list of Langfuse instance IDs.</para>
             /// </summary>
             [NameInMap("LangfuseInstanceIds")]
             [Validation(Required=false)]
@@ -216,7 +215,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string LockReason { get; set; }
 
             /// <summary>
-            /// <para>The end time of the maintenance window.</para>
+            /// <para>The end time of the maintenance window. Format: HH:mmZ. Z represents UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12:00Z</para>
@@ -226,7 +225,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string MaintainEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the maintenance window.</para>
+            /// <para>The start time of the maintenance window. Format: HH:mmZ. Z represents UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11:00Z</para>
@@ -351,7 +350,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The maximum value for serverless elastic scaling.</para>
+            /// <para>The maximum elastic scaling value for the serverless cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32</para>
@@ -361,7 +360,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public int? ScaleMax { get; set; }
 
             /// <summary>
-            /// <para>The minimum value for serverless elastic scaling.</para>
+            /// <para>The minimum elastic scaling value for the serverless cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -381,7 +380,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The purchased storage quota, in GB.</para>
+            /// <para>The storage quota in GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -460,6 +459,8 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
             public string VpcId { get; set; }
 
             /// <summary>
+            /// <para>The public network Source Network Address Translation (SNAT) status of the WebUI service.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>active</para>
             /// </summary>

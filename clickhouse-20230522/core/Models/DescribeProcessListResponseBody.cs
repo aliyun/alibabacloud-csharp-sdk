@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Clickhouse20230522.Models
                 /// <para>The query ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>\&quot;79f7e40b-87e2-4ef4-b6df-21889a3a030e\&quot;</para>
+                /// <para>&quot;79f7e40b-87e2-4ef4-b6df-21889a3a030e&quot;</para>
                 /// </summary>
                 [NameInMap("InitialQueryId")]
                 [Validation(Required=false)]
