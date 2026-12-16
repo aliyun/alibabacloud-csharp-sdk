@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The name of the customer company that accesses the Express Connect circuit.</para>
+        /// <para>The name of the company that connects to the Express Connect circuit.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -100,8 +100,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<SecondApplyPhysicalConnectionLOARequestPMInfo> PMInfo { get; set; }
         public class SecondApplyPhysicalConnectionLOARequestPMInfo : TeaModel {
             /// <summary>
-            /// <para>The ID number of the construction engineer. You can enter an ID card number or an international passport number.</para>
-            /// <para>You can configure the information of up to 16 construction engineers.</para>
+            /// <para>The ID number of the construction engineer. You can enter an ID card number or a passport number.</para>
+            /// <para>You can configure information for up to 16 construction engineers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5****************9</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <para>The type of the ID document of the construction engineer. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>IDCard</b>: ID card.</description></item>
-            /// <item><description><b>Passport</b>: international passport.</description></item>
+            /// <item><description><b>Passport</b>: passport.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The geographic location where the Express Connect circuit is deployed.</para>
+        /// <para>The geographical location where the Express Connect circuit is deployed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Hangzhou</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string PeerLocation { get; set; }
 
         /// <summary>
-        /// <para>The region where the Express Connect circuit is deployed. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region where the Express Connect circuit is deployed. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

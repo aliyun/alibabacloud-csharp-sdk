@@ -30,8 +30,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string EipAddress { get; set; }
 
         /// <summary>
-        /// <para>The order ID. &lt;props=&quot;china&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2.aliyun.com/order/list">User Center</a> to complete the payment.
-        /// &lt;props=&quot;intl&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2-intl.aliyun.com/order/list">User Center</a> to complete the payment.</para>
+        /// <para>The order ID. &lt;props=&quot;china&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2.aliyun.com/order/list">Orders page</a> to complete the payment.
+        /// &lt;props=&quot;intl&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2-intl.aliyun.com/order/list">Orders page</a> to complete the payment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

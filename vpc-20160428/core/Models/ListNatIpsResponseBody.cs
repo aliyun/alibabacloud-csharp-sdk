@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<ListNatIpsResponseBodyNatIps> NatIps { get; set; }
         public class ListNatIpsResponseBodyNatIps : TeaModel {
             /// <summary>
-            /// <para>The CIDR block of the IP prefix to which the NAT IP address belongs.</para>
+            /// <para>The IP prefix CIDR block to which the NAT IP address belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.0.0/28</para>
@@ -105,12 +105,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The status of the NAT IP address. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Available</b>: Available.</description></item>
-            /// <item><description><b>Deleted</b>: Deleted.</description></item>
-            /// <item><description><b>Deleting</b>: Deleting.</description></item>
-            /// <item><description><b>Creating</b>: Creating.</description></item>
-            /// <item><description><b>Associated</b>: Associated with an SNAT or DNAT entry.</description></item>
-            /// <item><description><b>Associating</b>: Being associated with an SNAT or DNAT entry.</description></item>
+            /// <item><description><b>Available</b>: The NAT IP address is available.</description></item>
+            /// <item><description><b>Deleted</b>: The NAT IP address is deleted.</description></item>
+            /// <item><description><b>Deleting</b>: The NAT IP address is being deleted.</description></item>
+            /// <item><description><b>Creating</b>: The NAT IP address is being created.</description></item>
+            /// <item><description><b>Associated</b>: The NAT IP address is associated with an SNAT or DNAT entry.</description></item>
+            /// <item><description><b>Associating</b>: The NAT IP address is being associated with an SNAT or DNAT entry.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -123,10 +123,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The token that is used to start the next query. Valid values:</para>
+        /// <para>The token that is used for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
-        /// <item><description>If <b>NextToken</b> has a return value, the value indicates the token used to start the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is to be sent.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value indicates the token for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

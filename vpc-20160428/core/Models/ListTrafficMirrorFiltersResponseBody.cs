@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListTrafficMirrorFiltersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries returned for the current query.</para>
+        /// <para>The number of entries returned in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that indicates whether a next query is available. Valid values:</para>
+        /// <para>The token used to query the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is available.</description></item>
-        /// <item><description>If <b>NextToken</b> returns a value, the value indicates the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is required.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value indicates the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The details of the traffic mirror filters.</para>
+        /// <para>The list of traffic mirror filter details.</para>
         /// </summary>
         [NameInMap("TrafficMirrorFilters")]
         [Validation(Required=false)]
         public List<ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters> TrafficMirrorFilters { get; set; }
         public class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters : TeaModel {
             /// <summary>
-            /// <para>The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.</para>
+            /// <para>The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and formatted as YYYY-MM-DDThh:mmZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-09-05T15:26Z</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The details of the outbound rules.</para>
+            /// <para>The list of outbound rule details.</para>
             /// </summary>
             [NameInMap("EgressRules")]
             [Validation(Required=false)]
@@ -144,10 +144,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <summary>
                 /// <para>The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ALL</b>: all protocols</description></item>
-                /// <item><description><b>ICMP</b>: Internet Control Message Protocol</description></item>
-                /// <item><description><b>TCP</b>: Transmission Control Protocol</description></item>
-                /// <item><description><b>UDP</b>: User Datagram Protocol</description></item>
+                /// <item><description><b>ALL</b>: All protocols.</description></item>
+                /// <item><description><b>ICMP</b>: Internet Control Message Protocol.</description></item>
+                /// <item><description><b>TCP</b>: Transmission Control Protocol.</description></item>
+                /// <item><description><b>UDP</b>: User Datagram Protocol.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -180,9 +180,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <summary>
                 /// <para>The direction of the network traffic. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>egress</b>: outbound</para>
+                /// <item><description><para><b>egress</b>: Outbound.</para>
                 /// </description></item>
-                /// <item><description><para><b>ingress</b>: inbound</para>
+                /// <item><description><para><b>ingress</b>: Inbound.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -216,13 +216,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <summary>
                 /// <para>The status of the outbound rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Creating</b>: creating</para>
+                /// <item><description><para><b>Creating</b>: The rule is being created.</para>
                 /// </description></item>
-                /// <item><description><para><b>Created</b>: created</para>
+                /// <item><description><para><b>Created</b>: The rule is created.</para>
                 /// </description></item>
-                /// <item><description><para><b>Modifying</b>: modifying</para>
+                /// <item><description><para><b>Modifying</b>: The rule is being modified.</para>
                 /// </description></item>
-                /// <item><description><para><b>Deleting</b>: deleting</para>
+                /// <item><description><para><b>Deleting</b>: The rule is being deleted.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             }
 
             /// <summary>
-            /// <para>The details of the inbound rules.</para>
+            /// <para>The list of inbound rule details.</para>
             /// </summary>
             [NameInMap("IngressRules")]
             [Validation(Required=false)]
@@ -299,10 +299,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <summary>
                 /// <para>The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ALL</b>: all protocols</description></item>
-                /// <item><description><b>ICMP</b>: Internet Control Message Protocol</description></item>
-                /// <item><description><b>TCP</b>: Transmission Control Protocol</description></item>
-                /// <item><description><b>UDP</b>: User Datagram Protocol</description></item>
+                /// <item><description><b>ALL</b>: All protocols.</description></item>
+                /// <item><description><b>ICMP</b>: Internet Control Message Protocol.</description></item>
+                /// <item><description><b>TCP</b>: Transmission Control Protocol.</description></item>
+                /// <item><description><b>UDP</b>: User Datagram Protocol.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -335,9 +335,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <summary>
                 /// <para>The direction of the network traffic. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>egress</b>: outbound</para>
+                /// <item><description><para><b>egress</b>: Outbound.</para>
                 /// </description></item>
-                /// <item><description><para><b>ingress</b>: inbound</para>
+                /// <item><description><para><b>ingress</b>: Inbound.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -371,13 +371,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <summary>
                 /// <para>The status of the inbound rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Creating</b>: creating</para>
+                /// <item><description><para><b>Creating</b>: The rule is being created.</para>
                 /// </description></item>
-                /// <item><description><para><b>Created</b>: created</para>
+                /// <item><description><para><b>Created</b>: The rule is created.</para>
                 /// </description></item>
-                /// <item><description><para><b>Modifying</b>: modifying</para>
+                /// <item><description><para><b>Modifying</b>: The rule is being modified.</para>
                 /// </description></item>
-                /// <item><description><para><b>Deleting</b>: deleting</para>
+                /// <item><description><para><b>Deleting</b>: The rule is being deleted.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -462,13 +462,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The status of the traffic mirror filter. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Creating</b>: creating</para>
+            /// <item><description><para><b>Creating</b>: The filter is being created.</para>
             /// </description></item>
-            /// <item><description><para><b>Created</b>: created</para>
+            /// <item><description><para><b>Created</b>: The filter is created.</para>
             /// </description></item>
-            /// <item><description><para><b>Modifying</b>: modifying</para>
+            /// <item><description><para><b>Modifying</b>: The filter is being modified.</para>
             /// </description></item>
-            /// <item><description><para><b>Deleting</b>: deleting</para>
+            /// <item><description><para><b>Deleting</b>: The filter is being deleted.</para>
             /// </description></item>
             /// </list>
             /// 

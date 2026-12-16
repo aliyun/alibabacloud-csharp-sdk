@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <item><description><b>BGP</b> (default): BGP (multi-ISP) line. BGP (multi-ISP) lines are supported in all regions.</description></item>
         /// <item><description><b>BGP_PRO</b>: BGP (multi-ISP) Pro line. BGP (multi-ISP) Pro Internet Shared Bandwidth is supported only in the Hong Kong (China), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.</description></item>
         /// </list>
-        /// <para>If your account is added to the whitelist for single-ISP bandwidth, you can also select the following values:</para>
+        /// <para>If you are a single-ISP bandwidth whitelist user, you can also select the following types:</para>
         /// <list type="bullet">
         /// <item><description><b>ChinaTelecom</b>: China Telecom</description></item>
         /// <item><description><b>ChinaUnicom</b>: China Unicom</description></item>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <item><description><b>ChinaUnicom_L2</b>: China Unicom L2</description></item>
         /// <item><description><b>ChinaMobile_L2</b>: China Mobile L2</description></item>
         /// </list>
-        /// <para>If you use Alibaba Finance Cloud in the China (Hangzhou) region, this parameter is required. Set the value to <b>BGP_FinanceCloud</b>.</para>
+        /// <para>If you are an Alibaba Finance Cloud user in the China (Hangzhou) region, this parameter is required. Set the value to <b>BGP_FinanceCloud</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BGP</para>
@@ -115,9 +115,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The minimum bandwidth percentage of the Internet Shared Bandwidth instance. Set the value to <b>20</b>.</para>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>This parameter is required when <b>InternetChargeType</b> is set to <b>PayBy95</b>.</ph></para>
+        /// <para> &lt;props=&quot;china&quot;&gt;<ph>This parameter is required when <b>InternetChargeType</b> is set to <b>PayBy95</b>.</ph></para>
         /// <remarks>
-        /// <para>This parameter is supported only on the Alibaba Cloud China site.</para>
+        /// <para>This parameter is supported only on the China site.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>&lt;props=&quot;china&quot;&gt;<ph>You can configure this parameter when <b>InternetChargeType</b> is set to <b>PayBy95</b>.</ph></para>
         /// <para>You can add up to 10 security protection levels.</para>
         /// <remarks>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
+        /// <para>This parameter is deprecated.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> SecurityProtectionTypes { get; set; }
 
         /// <summary>
-        /// <para>The list of tags of the Internet Shared Bandwidth instance.</para>
+        /// <para>The tags of the Internet Shared Bandwidth instance.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public class CreateCommonBandwidthPackageRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</para>
-            /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag key can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</para>
-            /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The zone of the Internet Shared Bandwidth instance.
-        /// This parameter is required when you create an Internet Shared Bandwidth instance for a CloudBox.</para>
+        /// This parameter is required when you create a CloudBox Internet Shared Bandwidth instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ap-southeast-1-lzdvn-cb</para>

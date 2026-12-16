@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class CreateSnatEntryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2315DEB7-5E92-423A-91F7-4C1EC9AD****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the SNAT entry.</para>
+        /// <para>The SNAT entry ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>snat-kmd6nv8fy****</para>

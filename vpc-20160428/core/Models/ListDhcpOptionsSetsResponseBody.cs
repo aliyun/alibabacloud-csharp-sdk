@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// </description></item>
             /// <item><description><para><b>InUse</b>: In use.</para>
             /// </description></item>
-            /// <item><description><para><b>Pending</b>: Being configured.</para>
+            /// <item><description><para><b>Pending</b>: Pending.</para>
             /// </description></item>
             /// <item><description><para><b>Deleted</b>: Deleted.</para>
             /// </description></item>
@@ -201,8 +201,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is required.</description></item>
-        /// <item><description>If <b>NextToken</b> returns a value, the value is the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value indicates the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

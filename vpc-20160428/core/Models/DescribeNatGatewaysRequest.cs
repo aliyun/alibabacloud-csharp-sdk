@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string AvailabilityMode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only perform a dry run for this request. Valid values:</para>
+        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: performs a dry run for the request without querying the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</para>
+        /// <item><description><para><b>true</b>: performs a dry run on the request without querying the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.</para>
+        /// <item><description><para><b>false</b> (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
         /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
-        /// <item><description><b>PrePaid</b>: subscription. The subscription billing method is no longer available for new purchases.</description></item>
+        /// <item><description><b>PrePaid</b>: subscription for existing instances. The subscription billing method is no longer available for new purchases.</description></item>
         /// </list>
         /// <para>&lt;props=&quot;intl&quot;&gt;The billing method of the NAT gateway. Valid value: <b>PostPaid</b> (pay-as-you-go).</para>
         /// 
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries per page in a paging query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>&lt;props=&quot;china&quot;&gt;The specification of the Internet NAT gateway. You can create NAT gateways with defined specifications only when <b>InstanceChargeType</b> is set to <b>PrePaid</b> (existing subscription Internet NAT gateways). Valid values:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;The specification of the Internet NAT gateway. You can create NAT gateways with defined specifications only when <b>InstanceChargeType</b> is set to <b>PrePaid</b> (for existing subscription Internet NAT gateways). Valid values:</para>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
         /// <item><description><b>Small</b> (default): small.</description></item>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>&lt;props=&quot;intl&quot;&gt;The specification of the NAT gateway. Leave this parameter empty.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value for the China site: Small. Example value for the international site: leave empty</para>
+        /// <para>Example value for the China site: Small. Example value for the international site: None</para>
         /// </summary>
         [NameInMap("Spec")]
         [Validation(Required=false)]
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <list type="bullet">
         /// <item><description><para><b>Creating</b>: The NAT gateway is being created. Creating a NAT gateway is an asynchronous operation. The NAT gateway remains in the <b>Creating</b> state until it is created.</para>
         /// </description></item>
-        /// <item><description><para><b>Available</b>: The NAT gateway is created and running. This is a stable state.</para>
+        /// <item><description><para><b>Available</b>: The NAT gateway is created and running stably.</para>
         /// </description></item>
         /// <item><description><para><b>Modifying</b>: The NAT gateway is being modified. Modifying a NAT gateway is an asynchronous operation. The NAT gateway remains in the <b>Modifying</b> state until it is modified.</para>
         /// </description></item>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The ID of the VPC to which the NAT gateway belongs.</para>
+        /// <para>The ID of the virtual private cloud (VPC) to which the NAT gateway belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-bp15zckdt37pq72z****</para>

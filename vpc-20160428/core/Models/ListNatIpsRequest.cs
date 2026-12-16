@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class ListNatIpsRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among multiple requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The system prechecks the request without querying the NAT IP addresses. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.</description></item>
+        /// <item><description><b>true</b>: Sends a precheck request without querying the NAT IP addresses. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error code is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): Sends a regular request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,13 +38,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The origin of the NAT IP addresses to query. Valid values:</para>
+        /// <para>The origin of the NAT IP addresses. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>prefix: NAT IP addresses that belong to an IP prefix.</para>
+        /// <item><description><para>prefix: NAT IP addresses that belong to an IP prefix</para>
         /// </description></item>
-        /// <item><description><para>cidr: Standalone NAT IP addresses that do not belong to any IP prefix.</para>
+        /// <item><description><para>cidr: standalone NAT IP addresses that do not belong to any IP prefix</para>
         /// </description></item>
-        /// <item><description><para>Empty: All NAT IP addresses.</para>
+        /// <item><description><para>Empty: all NAT IP addresses</para>
         /// </description></item>
         /// </list>
         /// 
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string IpOrigin { get; set; }
 
         /// <summary>
-        /// <para>The CIDR block of the IP prefix to query.</para>
+        /// <para>The IP prefix CIDR block.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.0.0/28</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NatIpCidr { get; set; }
 
         /// <summary>
-        /// <para>The instance IDs of the NAT IP addresses to query. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
+        /// <para>The instance IDs of the NAT IP addresses. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpcnatip-gw8a863sut1zijxh0****</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> NatIpIds { get; set; }
 
         /// <summary>
-        /// <para>The name of the NAT IP address to query. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
+        /// <para>The name of the NAT IP address. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -117,11 +117,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> NatIpName { get; set; }
 
         /// <summary>
-        /// <para>The status of the NAT IP addresses to query. Valid values:</para>
+        /// <para>The status of the NAT IP addresses. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Available</b>: Available.</description></item>
-        /// <item><description><b>Deleting</b>: Deleting.</description></item>
-        /// <item><description><b>Creating</b>: Creating.</description></item>
+        /// <item><description><b>Available</b>: The NAT IP address is available.</description></item>
+        /// <item><description><b>Deleting</b>: The NAT IP address is being deleted.</description></item>
+        /// <item><description><b>Creating</b>: The NAT IP address is being created.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -132,10 +132,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NatIpStatus { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to start the next query. Valid values:</para>
+        /// <para>The token that is used for the next query. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>If this is the first query or no next query is to be sent, ignore this parameter.</description></item>
-        /// <item><description>If a next query is to be sent, set the value to the NextToken value returned in the last API call.</description></item>
+        /// <item><description>If a next query is to be sent, set the value to the NextToken value returned from the last call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

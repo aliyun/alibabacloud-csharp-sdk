@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListNatIpCidrsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of NAT CIDR blocks.</para>
+        /// <para>The NAT CIDR blocks.</para>
         /// </summary>
         [NameInMap("NatIpCidrs")]
         [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string NatIpCidrName { get; set; }
 
             /// <summary>
-            /// <para>The status of the NAT CIDR block. Valid values: <b>Available</b>, which indicates that the NAT CIDR block is active.</para>
+            /// <para>The status of the NAT CIDR block. Valid value: <b>Available</b>, which indicates that the NAT CIDR block is active.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Available</para>
@@ -103,10 +103,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The token for the next query. Valid values:</para>
+        /// <para>The token that is used to query the next page.</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
-        /// <item><description>If <b>NextToken</b> returns a value, the value indicates the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is to be sent.</description></item>
+        /// <item><description>If <b>NextToken</b> is returned, the value indicates the token that is used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

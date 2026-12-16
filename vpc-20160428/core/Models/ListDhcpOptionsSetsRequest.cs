@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListDhcpOptionsSetsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the DHCP options set. You can specify up to 20 DHCP options set IDs.</para>
+        /// <para>The ID of the DHCP options set. You can enter up to 20 DHCP options set IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dopt-o6w0df4epg9zo8isy****</para>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The name of the DHCP options set.</para>
-        /// <para>The name must be 1 to 128 characters in length, and must start with an English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).</para>
+        /// <para>The name must be 1 to 128 characters in length, and must start with an uppercase or lowercase English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The hostname suffix, such as example.com.</para>
-        /// <para>After you associate VPC with a DHCP options set, the system performs synchronization of the hostname suffix to the ECS instances in the VPC.</para>
+        /// <para>After you associate VPC with the DHCP options set, the system performs automatic synchronization of the hostname suffix to the ECS instances in the VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -54,8 +54,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>For the first query or when no subsequent query is required, leave this parameter empty.</description></item>
-        /// <item><description>For a subsequent query, set this parameter to the <b>NextToken</b> value returned by the previous API call.</description></item>
+        /// <item><description>If this is the first query or no subsequent query is to be sent, leave this parameter empty.</description></item>
+        /// <item><description>If a subsequent query is to be sent, set the value to the <b>NextToken</b> value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -74,8 +74,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the DHCP options sets reside.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>The region ID of the DHCP options sets to query.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<ListDhcpOptionsSetsRequestTags> Tags { get; set; }
         public class ListDhcpOptionsSetsRequestTags : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</para>
+            /// <para>The tag key of the resource. You can enter up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</para>
             /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</para>
+            /// <para>The tag value of the resource. You can enter up to 20 tag values. If you specify this parameter, you can enter an empty string.</para>
             /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>

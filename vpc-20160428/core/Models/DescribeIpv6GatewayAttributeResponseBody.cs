@@ -14,9 +14,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <list type="bullet">
         /// <item><description><para><b>Normal</b>: Normal.</para>
         /// </description></item>
-        /// <item><description><para><b>FinancialLocked</b>: financial lock.</para>
+        /// <item><description><para><b>FinancialLocked</b>: Locked due to overdue payments.</para>
         /// </description></item>
-        /// <item><description><para><b>SecurityLocked</b>: security lock.</para>
+        /// <item><description><para><b>SecurityLocked</b>: Locked due to security reasons.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string BusinessStatus { get; set; }
 
         /// <summary>
-        /// <para>The time when the IPv6 gateway was created.</para>
+        /// <para>The time when the IPv6 gateway was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-12-05T09:21:35Z</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the IPv6 gateway.</para>
+        /// <para>The expiration time of the IPv6 gateway. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-1-05T09:21:35Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The ID of the gateway route table associated with the IPv6 gateway.</para>
         /// <remarks>
-        /// <para>This parameter is displayed only for IPv6 gateways that are associated with a gateway route table.</para>
+        /// <para>This parameter is returned only when the IPv6 gateway is associated with a gateway route table.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -101,9 +101,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the IPv6 gateway owner.</para>
+        /// <para>The Alibaba Cloud account ID to which the IPv6 gateway belongs.</para>
         /// <remarks>
-        /// <para>Notice: This value is of the Long type. Precision loss may occur in certain programming languages. Use this value with caution.</para>
+        /// <para>Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmxazb4ph6aiy****</para>
@@ -146,9 +146,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The status of the IPv6 gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Pending</b>: being configured.</para>
+        /// <item><description><para><b>Pending</b>: The IPv6 gateway is being configured.</para>
         /// </description></item>
-        /// <item><description><para><b>Available</b>: active.</para>
+        /// <item><description><para><b>Available</b>: The IPv6 gateway is available.</para>
         /// </description></item>
         /// </list>
         /// 

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>The CIDR block of the VPC.</para>
         /// <list type="bullet">
         /// <item><description>We recommend that you use the private IPv4 addresses specified in RFC 1918 as the primary IPv4 CIDR block of the VPC. The subnet mask must be 16 to 28 bits in length. Examples: 10.0.0.0/16, 172.16.0.0/16, and 192.168.0.0/16.</description></item>
-        /// <item><description>You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of a virtual private cloud (VPC).</description></item>
+        /// <item><description>You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, or their subnets as the primary IPv4 CIDR block of the virtual private cloud (VPC).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,9 +25,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is unique.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Valid values:</para>
+        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: performs a dry run and does not create a VPC. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</description></item>
-        /// <item><description><b>false</b> (default): sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and directly creates a VPC.</description></item>
+        /// <item><description><b>true</b>: performs only a dry run and does not create the VPC. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the system proceeds to create a VPC.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,8 +65,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to enable the DNS hostname feature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b> (default): disables the DNS hostname feature.</description></item>
-        /// <item><description><b>true</b>: enables the DNS hostname feature.</description></item>
+        /// <item><description><b>false</b> (default): disables the feature.</description></item>
+        /// <item><description><b>true</b>: enables the feature.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -91,9 +91,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? EnableIpv6 { get; set; }
 
         /// <summary>
-        /// <para>The subnet mask of the IPv4 CIDR block to be allocated from the IPAM pool.</para>
+        /// <para>The subnet mask length of the IPv4 CIDR block to be allocated from the IPAM pool.</para>
         /// <remarks>
-        /// <para>When you create a VPC by specifying an IPAM pool, you must specify at least one of the CidrBlock and Ipv4CidrMask parameters.</para>
+        /// <para>When you specify an IPAM pool to create a VPC, you must specify at least one of the CidrBlock and Ipv4CidrMask parameters.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv4IpamPoolId { get; set; }
 
         /// <summary>
-        /// <para>The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you must first call the <a href="https://help.aliyun.com/document_detail/448916.html">AllocateVpcIpv6Cidr</a> operation to reserve the specified IPv6 CIDR block and pass it in.</para>
+        /// <para>The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you must first invoke the <a href="https://help.aliyun.com/document_detail/448916.html">AllocateVpcIpv6Cidr</a> operation to reserve the specified IPv6 CIDR block and pass it in.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2408:XXXX:0:6a::/56</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv6CidrBlock { get; set; }
 
         /// <summary>
-        /// <para>The subnet mask of the IPv6 CIDR block to be added to the VPC from the IPAM pool.</para>
+        /// <para>The subnet mask length of the IPv6 CIDR block to be allocated from the IPAM pool for the VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>56</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv6IpamPoolId { get; set; }
 
         /// <summary>
-        /// <para>The ISP of the IPv6 CIDR block of the VPC. Valid values:</para>
+        /// <para>The ISP type of the IPv6 CIDR block of the VPC. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>BGP</b> (default): Alibaba Cloud BGP IPv6.</description></item>
         /// <item><description><b>ChinaMobile</b>: China Mobile (single line).</description></item>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <item><description><b>ChinaTelecom</b>: China Telecom (single line).</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you are granted permissions to use single-line bandwidth, you can set this parameter to <b>ChinaTelecom</b>, <b>ChinaUnicom</b>, or <b>ChinaMobile</b>.</para>
+        /// <para>If you are added to the whitelist for single-line bandwidth, you can set this parameter to <b>ChinaTelecom</b>, <b>ChinaUnicom</b>, or <b>ChinaMobile</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<CreateVpcRequestTag> Tag { get; set; }
         public class CreateVpcRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</para>
+            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</para>
             /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</para>
+            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</para>
             /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c> and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The user CIDR block. Separate multiple CIDR blocks with commas (,). You can specify up to three CIDR blocks.</para>
-        /// <para>For more information about user CIDR blocks, see the &quot;What is a user CIDR block?&quot; section in <a href="https://help.aliyun.com/document_detail/185311.html">Virtual Private Cloud (VPC) FAQ</a>.</para>
+        /// <para>For more information about user CIDR blocks, see <c>What is a user CIDR block?</c> in the virtual private cloud (VPC) FAQ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.0.0/12</para>

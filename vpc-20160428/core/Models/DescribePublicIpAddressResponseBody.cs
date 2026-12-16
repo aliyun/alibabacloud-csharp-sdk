@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query.</para>
+        /// <para>The number of entries per page for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> PublicIpAddress { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the public IP address.</para>
+        /// <para>The ID of the region to which the public IP address belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

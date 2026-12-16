@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The type of the IPv6 address. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>IPv6Address (default): queries an IPv6 instance that has a single IPv6 address.</description></item>
-        /// <item><description>IPv6Prefix: queries an IPv6 instance that has an IPv6 prefix.</description></item>
+        /// <item><description>IPv6Address (default): queries IPv6 instances with a single IPv6 address.</description></item>
+        /// <item><description>IPv6Prefix: queries IPv6 instances with an IPv6 prefix.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string AddressType { get; set; }
 
         /// <summary>
-        /// <para>The instance ID associated with the IPv6 address to query.</para>
+        /// <para>The instance ID associated with the IPv6 address to be queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eni-2ze72wuqj4y3jl4f****</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string AssociatedInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the instance associated with the IPv6 address to query. Valid values:</para>
+        /// <para>The type of the instance associated with the IPv6 address to be queried. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>EcsInstance</b>: an ECS instance in a VPC.</description></item>
         /// <item><description><b>NetworkInterface</b>: elastic network interface controller (NIC).</description></item>
@@ -49,11 +49,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string AssociatedInstanceType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include inactive order data. Valid values:</para>
+        /// <para>Specifies whether to include reservation data that has not taken effect. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): does not include inactive order data.</para>
+        /// <item><description><para><b>false</b> (default): does not include reservation data that has not taken effect.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: includes inactive order data.</para>
+        /// <item><description><para><b>true</b>: includes reservation data that has not taken effect.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? IncludeReservationData { get; set; }
 
         /// <summary>
-        /// <para>The IPv6 address to query.</para>
+        /// <para>The IPv6 address to be queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2408:XXXX:153:3921:851c:c435:7b12:1c5f</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv6Address { get; set; }
 
         /// <summary>
-        /// <para>The ID of the IPv6 address to query. You can enter up to 20 IPv6 address IDs in each call. Separate multiple IDs with commas (,).</para>
+        /// <para>The ID of the IPv6 address to be queried. You can enter up to 20 IPv6 address IDs in each call. Separate multiple IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>ipv6-2zen5j4axcp5l5qyy****</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv6AddressId { get; set; }
 
         /// <summary>
-        /// <para>The Internet bandwidth instance ID corresponding to the IPv6 address to query after Internet bandwidth is enabled.</para>
+        /// <para>The instance ID of the IPv6 Internet bandwidth associated with the IPv6 address to be queried after Internet bandwidth is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ipv6bw-uf6hcyzu65v98v3du****</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv6InternetBandwidthId { get; set; }
 
         /// <summary>
-        /// <para>The name of the IPv6 address to query.</para>
+        /// <para>The name of the IPv6 address to be queried.</para>
         /// <para>The name must be 0 to 128 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The network type of the IPv6 address to query. Valid values:</para>
+        /// <para>The network type of the IPv6 address to be queried. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>Private</b>: internal network.</para>
         /// </description></item>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the IPv6 addresses to query. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</para>
+        /// <para>The region ID of the IPv6 addresses to be queried. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<DescribeIpv6AddressesRequestTag> Tag { get; set; }
         public class DescribeIpv6AddressesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</para>
+            /// <para>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</para>
             /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</para>
+            /// <para>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</para>
             /// <para>A tag value can be up to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The ID of the vSwitch to which the IPv6 address to query belongs.</para>
+        /// <para>The ID of the vSwitch to which the IPv6 address to be queried belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-25navfgbue4g****</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC to which the IPv6 address to query belongs.</para>
+        /// <para>The ID of the VPC to which the IPv6 address to be queried belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-bp15zckdt37pq72zv****</para>

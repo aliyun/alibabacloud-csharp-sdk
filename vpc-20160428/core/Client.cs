@@ -1168,7 +1168,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an elastic IP address (EIP) to a specified shared bandwidth instance.</para>
+        /// <para>Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1234,7 +1234,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an elastic IP address (EIP) to a specified shared bandwidth instance.</para>
+        /// <para>Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1300,7 +1300,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an elastic IP address (EIP) to a specified shared bandwidth instance.</para>
+        /// <para>Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1318,7 +1318,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an elastic IP address (EIP) to a specified shared bandwidth instance.</para>
+        /// <para>Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2025,7 +2025,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
         /// After you call this operation, an EIP in the <b>Available</b> state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.</para>
         /// </description>
         /// 
@@ -2165,7 +2165,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
         /// After you call this operation, an EIP in the <b>Available</b> state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.</para>
         /// </description>
         /// 
@@ -2305,7 +2305,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
         /// After you call this operation, an EIP in the <b>Available</b> state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.</para>
         /// </description>
         /// 
@@ -2329,7 +2329,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
         /// After you call this operation, an EIP in the <b>Available</b> state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.</para>
         /// </description>
         /// 
@@ -4188,19 +4188,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.</para>
+        /// <para>Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AssociateEipAddressBatch</b> is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
-        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being attached. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is attached.</description></item>
+        /// <item><description><b>AssociateEipAddressBatch</b> associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
+        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being associated. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent attachment of the same EIP to cloud service instances.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent association of the same EIP with cloud service instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4279,19 +4279,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.</para>
+        /// <para>Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AssociateEipAddressBatch</b> is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
-        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being attached. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is attached.</description></item>
+        /// <item><description><b>AssociateEipAddressBatch</b> associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
+        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being associated. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent attachment of the same EIP to cloud service instances.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent association of the same EIP with cloud service instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4370,19 +4370,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.</para>
+        /// <para>Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AssociateEipAddressBatch</b> is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
-        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being attached. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is attached.</description></item>
+        /// <item><description><b>AssociateEipAddressBatch</b> associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
+        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being associated. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent attachment of the same EIP to cloud service instances.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent association of the same EIP with cloud service instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4401,19 +4401,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.</para>
+        /// <para>Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>AssociateEipAddressBatch</b> is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
-        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being attached. In this state, you can only execute query operations.</description></item>
-        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is attached.</description></item>
+        /// <item><description><b>AssociateEipAddressBatch</b> associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<list type="bullet">
+        /// <item><description>If an EIP is in the <b>Associating</b> state, the EIP is being associated. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If an EIP is in the <b>InUse</b> state, the EIP is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent attachment of the same EIP to cloud service instances.</description></item>
+        /// <item><description>The <b>AssociateEipAddressBatch</b> operation does not support concurrent association of the same EIP with cloud service instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5804,25 +5804,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates route tables with a gateway endpoint.</para>
+        /// <para>Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to associate route tables with a gateway endpoint, note the following items:</para>
+        /// <para>When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables that you want to associate cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables and the gateway endpoint must belong to the same VPC.</description></item>
-        /// <item><description>The route tables to be associated cannot be shared.</description></item>
-        /// <item><description>You cannot associate VBR route tables.</description></item>
-        /// <item><description>You can associate up to 20 route tables at a time.</description></item>
-        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status between the route tables and the gateway endpoint:<list type="bullet">
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Associating</b> state, the route tables are being associated with the gateway endpoint.</description></item>
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Created</b> state, the route tables are successfully associated with the gateway endpoint.</description></item>
+        /// <item><description>The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables that you want to associate cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables and the gateway endpoint must belong to the same VPC.</description></item>
+        /// <item><description>The routing tables to be associated cannot be shared.</description></item>
+        /// <item><description>Associating VBR routing tables is not supported.</description></item>
+        /// <item><description>You can associate up to 20 routing tables at a time.</description></item>
+        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status of the routing tables and the gateway endpoint:<list type="bullet">
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Associating</b> state, the routing tables are being associated with the gateway endpoint.</description></item>
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Created</b> state, the routing tables are associated with the gateway endpoint.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same route table with a gateway endpoint.</description></item>
+        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same routing table with a gateway endpoint.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5897,25 +5897,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates route tables with a gateway endpoint.</para>
+        /// <para>Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to associate route tables with a gateway endpoint, note the following items:</para>
+        /// <para>When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables that you want to associate cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables and the gateway endpoint must belong to the same VPC.</description></item>
-        /// <item><description>The route tables to be associated cannot be shared.</description></item>
-        /// <item><description>You cannot associate VBR route tables.</description></item>
-        /// <item><description>You can associate up to 20 route tables at a time.</description></item>
-        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status between the route tables and the gateway endpoint:<list type="bullet">
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Associating</b> state, the route tables are being associated with the gateway endpoint.</description></item>
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Created</b> state, the route tables are successfully associated with the gateway endpoint.</description></item>
+        /// <item><description>The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables that you want to associate cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables and the gateway endpoint must belong to the same VPC.</description></item>
+        /// <item><description>The routing tables to be associated cannot be shared.</description></item>
+        /// <item><description>Associating VBR routing tables is not supported.</description></item>
+        /// <item><description>You can associate up to 20 routing tables at a time.</description></item>
+        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status of the routing tables and the gateway endpoint:<list type="bullet">
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Associating</b> state, the routing tables are being associated with the gateway endpoint.</description></item>
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Created</b> state, the routing tables are associated with the gateway endpoint.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same route table with a gateway endpoint.</description></item>
+        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same routing table with a gateway endpoint.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5990,25 +5990,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates route tables with a gateway endpoint.</para>
+        /// <para>Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to associate route tables with a gateway endpoint, note the following items:</para>
+        /// <para>When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables that you want to associate cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables and the gateway endpoint must belong to the same VPC.</description></item>
-        /// <item><description>The route tables to be associated cannot be shared.</description></item>
-        /// <item><description>You cannot associate VBR route tables.</description></item>
-        /// <item><description>You can associate up to 20 route tables at a time.</description></item>
-        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status between the route tables and the gateway endpoint:<list type="bullet">
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Associating</b> state, the route tables are being associated with the gateway endpoint.</description></item>
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Created</b> state, the route tables are successfully associated with the gateway endpoint.</description></item>
+        /// <item><description>The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables that you want to associate cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables and the gateway endpoint must belong to the same VPC.</description></item>
+        /// <item><description>The routing tables to be associated cannot be shared.</description></item>
+        /// <item><description>Associating VBR routing tables is not supported.</description></item>
+        /// <item><description>You can associate up to 20 routing tables at a time.</description></item>
+        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status of the routing tables and the gateway endpoint:<list type="bullet">
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Associating</b> state, the routing tables are being associated with the gateway endpoint.</description></item>
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Created</b> state, the routing tables are associated with the gateway endpoint.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same route table with a gateway endpoint.</description></item>
+        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same routing table with a gateway endpoint.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6027,25 +6027,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates route tables with a gateway endpoint.</para>
+        /// <para>Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to associate route tables with a gateway endpoint, note the following items:</para>
+        /// <para>When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables that you want to associate cannot be in an intermediate state such as <b>Creating</b>, <b>Modifying</b>, <b>Associating</b>, <b>Dissociating</b>, or <b>Deleting</b>.</description></item>
-        /// <item><description>The route tables and the gateway endpoint must belong to the same VPC.</description></item>
-        /// <item><description>The route tables to be associated cannot be shared.</description></item>
-        /// <item><description>You cannot associate VBR route tables.</description></item>
-        /// <item><description>You can associate up to 20 route tables at a time.</description></item>
-        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status between the route tables and the gateway endpoint:<list type="bullet">
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Associating</b> state, the route tables are being associated with the gateway endpoint.</description></item>
-        /// <item><description>If the route tables and the gateway endpoint are in the <b>Created</b> state, the route tables are successfully associated with the gateway endpoint.</description></item>
+        /// <item><description>The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables that you want to associate cannot be in an intermediate state such as <b>Creating</b> (creating), <b>Modifying</b> (modifying), <b>Associating</b> (associating), <b>Dissociating</b> (dissociating), or <b>Deleting</b> (delete).</description></item>
+        /// <item><description>The routing tables and the gateway endpoint must belong to the same VPC.</description></item>
+        /// <item><description>The routing tables to be associated cannot be shared.</description></item>
+        /// <item><description>Associating VBR routing tables is not supported.</description></item>
+        /// <item><description>You can associate up to 20 routing tables at a time.</description></item>
+        /// <item><description><b>AssociateRouteTablesWithVpcGatewayEndpoint</b> is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status of the routing tables and the gateway endpoint:<list type="bullet">
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Associating</b> state, the routing tables are being associated with the gateway endpoint.</description></item>
+        /// <item><description>If the routing tables and the gateway endpoint are in the <b>Created</b> state, the routing tables are associated with the gateway endpoint.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same route table with a gateway endpoint.</description></item>
+        /// <item><description>The <b>AssociateRouteTablesWithVpcGatewayEndpoint</b> operation does not support concurrent requests to associate the same routing table with a gateway endpoint.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6341,22 +6341,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you associate a VPN gateway with an SSL certificate, take note of the following information:</para>
+        /// <para>Before associating a VPN gateway with an SSL certificate, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
-        /// <item><description>The SSL certificates must use ShangMi (SM) algorithms.</description></item>
+        /// <item><description>Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
+        /// <item><description>The SSL certificates must use SM algorithms.</description></item>
         /// <item><description>You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
-        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
+        /// <item><description>When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
+        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
         /// <item><description>If the VPN gateway is in the <b>updating</b> state, the SSL certificate is being associated.</description></item>
         /// <item><description>If the VPN gateway is in the <b>active</b> state, the SSL certificate is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot use the <b>AssociateVpnGatewayWithCertificate</b> operation to concurrently associate SSL certificates with the same VPN gateway.</description></item>
+        /// <item><description>You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the <b>AssociateVpnGatewayWithCertificate</b> operation.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
+        /// <para>Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6423,22 +6423,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you associate a VPN gateway with an SSL certificate, take note of the following information:</para>
+        /// <para>Before associating a VPN gateway with an SSL certificate, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
-        /// <item><description>The SSL certificates must use ShangMi (SM) algorithms.</description></item>
+        /// <item><description>Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
+        /// <item><description>The SSL certificates must use SM algorithms.</description></item>
         /// <item><description>You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
-        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
+        /// <item><description>When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
+        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
         /// <item><description>If the VPN gateway is in the <b>updating</b> state, the SSL certificate is being associated.</description></item>
         /// <item><description>If the VPN gateway is in the <b>active</b> state, the SSL certificate is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot use the <b>AssociateVpnGatewayWithCertificate</b> operation to concurrently associate SSL certificates with the same VPN gateway.</description></item>
+        /// <item><description>You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the <b>AssociateVpnGatewayWithCertificate</b> operation.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
+        /// <para>Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6505,22 +6505,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you associate a VPN gateway with an SSL certificate, take note of the following information:</para>
+        /// <para>Before associating a VPN gateway with an SSL certificate, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
-        /// <item><description>The SSL certificates must use ShangMi (SM) algorithms.</description></item>
+        /// <item><description>Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
+        /// <item><description>The SSL certificates must use SM algorithms.</description></item>
         /// <item><description>You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
-        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
+        /// <item><description>When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
+        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
         /// <item><description>If the VPN gateway is in the <b>updating</b> state, the SSL certificate is being associated.</description></item>
         /// <item><description>If the VPN gateway is in the <b>active</b> state, the SSL certificate is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot use the <b>AssociateVpnGatewayWithCertificate</b> operation to concurrently associate SSL certificates with the same VPN gateway.</description></item>
+        /// <item><description>You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the <b>AssociateVpnGatewayWithCertificate</b> operation.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
+        /// <para>Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6543,22 +6543,22 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you associate a VPN gateway with an SSL certificate, take note of the following information:</para>
+        /// <para>Before associating a VPN gateway with an SSL certificate, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
-        /// <item><description>The SSL certificates must use ShangMi (SM) algorithms.</description></item>
+        /// <item><description>Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</description></item>
+        /// <item><description>The SSL certificates must use SM algorithms.</description></item>
         /// <item><description>You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
-        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
+        /// <item><description>When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</description></item>
+        /// <item><description>The <b>AssociateVpnGatewayWithCertificate</b> operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<list type="bullet">
         /// <item><description>If the VPN gateway is in the <b>updating</b> state, the SSL certificate is being associated.</description></item>
         /// <item><description>If the VPN gateway is in the <b>active</b> state, the SSL certificate is associated.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>You cannot use the <b>AssociateVpnGatewayWithCertificate</b> operation to concurrently associate SSL certificates with the same VPN gateway.</description></item>
+        /// <item><description>You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the <b>AssociateVpnGatewayWithCertificate</b> operation.</description></item>
         /// </list>
         /// <h3>Before you begin</h3>
-        /// <para>Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
+        /// <para>Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12921,10 +12921,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the creation status of the FULLNAT entry:</para>
+        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the status of the FULLNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the entry is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the entry is created.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the FULLNAT entry is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the FULLNAT entry is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13036,10 +13036,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the creation status of the FULLNAT entry:</para>
+        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the status of the FULLNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the entry is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the entry is created.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the FULLNAT entry is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the FULLNAT entry is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13151,10 +13151,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the creation status of the FULLNAT entry:</para>
+        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the status of the FULLNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the entry is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the entry is created.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the FULLNAT entry is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the FULLNAT entry is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13178,10 +13178,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the creation status of the FULLNAT entry:</para>
+        /// <para>The <b>CreateFullNatEntry</b> operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the status of the FULLNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the entry is being created. In this state, you can only perform query operations.</description></item>
-        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the entry is created.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Creating</b> state, the FULLNAT entry is being created. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the FULLNAT entry is in the <b>Available</b> state, the FULLNAT entry is created.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15188,18 +15188,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.</para>
+        /// <para>Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateIpv6EgressOnlyRule</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> does not support concurrent creation of egress-only rules for the same IPv6 address.</description></item>
+        /// <item><description>You cannot call the <b>CreateIpv6EgressOnlyRule</b> operation to create IPv6 egress-only rules for the same IPv6 address concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15290,18 +15290,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.</para>
+        /// <para>Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateIpv6EgressOnlyRule</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> does not support concurrent creation of egress-only rules for the same IPv6 address.</description></item>
+        /// <item><description>You cannot call the <b>CreateIpv6EgressOnlyRule</b> operation to create IPv6 egress-only rules for the same IPv6 address concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15392,18 +15392,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.</para>
+        /// <para>Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateIpv6EgressOnlyRule</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> does not support concurrent creation of egress-only rules for the same IPv6 address.</description></item>
+        /// <item><description>You cannot call the <b>CreateIpv6EgressOnlyRule</b> operation to create IPv6 egress-only rules for the same IPv6 address concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15422,18 +15422,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.</para>
+        /// <para>Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>When the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateIpv6EgressOnlyRule</b> operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<list type="bullet">
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Creating</b> state, the rule is being created.</description></item>
+        /// <item><description>If the IPv6 egress-only rule is in the <b>Created</b> state, the rule is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>CreateIpv6EgressOnlyRule</b> does not support concurrent creation of egress-only rules for the same IPv6 address.</description></item>
+        /// <item><description>You cannot call the <b>CreateIpv6EgressOnlyRule</b> operation to create IPv6 egress-only rules for the same IPv6 address concurrently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17861,7 +17861,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IP address pool feature is not enabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</para>
+        /// <para>The IP address pool feature is disabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas in Quota Center</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17964,7 +17964,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IP address pool feature is not enabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</para>
+        /// <para>The IP address pool feature is disabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas in Quota Center</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18067,7 +18067,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IP address pool feature is not enabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</para>
+        /// <para>The IP address pool feature is disabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas in Quota Center</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18090,7 +18090,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IP address pool feature is not enabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</para>
+        /// <para>The IP address pool feature is disabled by default. To use this feature, apply for the <b>IP address pool feature</b> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas in Quota Center</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19750,19 +19750,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term <b>NAT gateway</b> in this document refers to both types unless otherwise specified.
-        /// When you call this operation to create an SNAT entry, note the following items:</para>
+        /// When you call this operation to add an SNAT entry, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.</para>
+        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.</para>
         /// </description></item>
         /// <item><description><para>Each vSwitch and ECS instance can belong to only one SNAT entry.</para>
         /// </description></item>
-        /// <item><description><para>If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.</para>
+        /// <item><description><para>You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -19868,19 +19868,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term <b>NAT gateway</b> in this document refers to both types unless otherwise specified.
-        /// When you call this operation to create an SNAT entry, note the following items:</para>
+        /// When you call this operation to add an SNAT entry, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.</para>
+        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.</para>
         /// </description></item>
         /// <item><description><para>Each vSwitch and ECS instance can belong to only one SNAT entry.</para>
         /// </description></item>
-        /// <item><description><para>If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.</para>
+        /// <item><description><para>You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -19986,19 +19986,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term <b>NAT gateway</b> in this document refers to both types unless otherwise specified.
-        /// When you call this operation to create an SNAT entry, note the following items:</para>
+        /// When you call this operation to add an SNAT entry, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.</para>
+        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.</para>
         /// </description></item>
         /// <item><description><para>Each vSwitch and ECS instance can belong to only one SNAT entry.</para>
         /// </description></item>
-        /// <item><description><para>If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.</para>
+        /// <item><description><para>You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -20024,19 +20024,19 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term <b>NAT gateway</b> in this document refers to both types unless otherwise specified.
-        /// When you call this operation to create an SNAT entry, note the following items:</para>
+        /// When you call this operation to add an SNAT entry, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <item><description><para>The <b>CreateSnatEntry</b> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.</para>
+        /// <item><description><para>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.</para>
         /// </description></item>
         /// <item><description><para>Each vSwitch and ECS instance can belong to only one SNAT entry.</para>
         /// </description></item>
-        /// <item><description><para>If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.</para>
+        /// <item><description><para>You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -20844,18 +20844,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.</para>
+        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the creation status of the inbound or outbound rules for traffic mirroring:<list type="bullet">
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> to query the creation status of the traffic mirror filter rules:<list type="bullet">
+        /// <item><description>If the traffic mirror filter rules are in the <b>Creating</b> state, the rules are being created.</description></item>
+        /// <item><description>If the traffic mirror filter rules are in the <b>Created</b> state, the rules are created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -20934,18 +20934,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.</para>
+        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the creation status of the inbound or outbound rules for traffic mirroring:<list type="bullet">
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> to query the creation status of the traffic mirror filter rules:<list type="bullet">
+        /// <item><description>If the traffic mirror filter rules are in the <b>Creating</b> state, the rules are being created.</description></item>
+        /// <item><description>If the traffic mirror filter rules are in the <b>Created</b> state, the rules are created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21024,18 +21024,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.</para>
+        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the creation status of the inbound or outbound rules for traffic mirroring:<list type="bullet">
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> to query the creation status of the traffic mirror filter rules:<list type="bullet">
+        /// <item><description>If the traffic mirror filter rules are in the <b>Creating</b> state, the rules are being created.</description></item>
+        /// <item><description>If the traffic mirror filter rules are in the <b>Created</b> state, the rules are created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21054,18 +21054,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.</para>
+        /// <para>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the creation status of the inbound or outbound rules for traffic mirroring:<list type="bullet">
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Creating</b> state, the rule is being created.</description></item>
-        /// <item><description>If the inbound or outbound rule for traffic mirroring is in the <b>Created</b> state, the rule is created.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> to query the creation status of the traffic mirror filter rules:<list type="bullet">
+        /// <item><description>If the traffic mirror filter rules are in the <b>Creating</b> state, the rules are being created.</description></item>
+        /// <item><description>If the traffic mirror filter rules are in the <b>Created</b> state, the rules are created.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.</description></item>
+        /// <item><description>The <b>CreateTrafficMirrorFilterRules</b> operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22805,21 +22805,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuits</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
+        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuit connections</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
         /// Before you call this operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
-        /// <item><description>CreatePhysicalConnection: Creates an Express Connect circuit.</description></item>
-        /// <item><description>LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.</description></item>
-        /// <item><description>ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.</description></item>
-        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.</description></item>
+        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
+        /// <item><description>CreatePhysicalConnection: Create an Express Connect circuit.</description></item>
+        /// <item><description>Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.</description></item>
+        /// <item><description>ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.</description></item>
+        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
-        /// <item><description>The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.</description></item>
-        /// <item><description>The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
+        /// <item><description>The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
+        /// <item><description>The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.</description></item>
+        /// <item><description>VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
         /// <item><description>The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.</description></item>
-        /// <item><description>The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
+        /// <item><description>The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -22911,21 +22911,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuits</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
+        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuit connections</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
         /// Before you call this operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
-        /// <item><description>CreatePhysicalConnection: Creates an Express Connect circuit.</description></item>
-        /// <item><description>LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.</description></item>
-        /// <item><description>ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.</description></item>
-        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.</description></item>
+        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
+        /// <item><description>CreatePhysicalConnection: Create an Express Connect circuit.</description></item>
+        /// <item><description>Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.</description></item>
+        /// <item><description>ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.</description></item>
+        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
-        /// <item><description>The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.</description></item>
-        /// <item><description>The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
+        /// <item><description>The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
+        /// <item><description>The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.</description></item>
+        /// <item><description>VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
         /// <item><description>The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.</description></item>
-        /// <item><description>The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
+        /// <item><description>The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23017,21 +23017,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuits</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
+        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuit connections</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
         /// Before you call this operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
-        /// <item><description>CreatePhysicalConnection: Creates an Express Connect circuit.</description></item>
-        /// <item><description>LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.</description></item>
-        /// <item><description>ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.</description></item>
-        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.</description></item>
+        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
+        /// <item><description>CreatePhysicalConnection: Create an Express Connect circuit.</description></item>
+        /// <item><description>Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.</description></item>
+        /// <item><description>ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.</description></item>
+        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
-        /// <item><description>The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.</description></item>
-        /// <item><description>The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
+        /// <item><description>The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
+        /// <item><description>The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.</description></item>
+        /// <item><description>VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
         /// <item><description>The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.</description></item>
-        /// <item><description>The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
+        /// <item><description>The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23055,21 +23055,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuits</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
+        /// <para>Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuit connections</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
         /// Before you call this operation, make sure that the following conditions are met:</para>
         /// <list type="bullet">
-        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
-        /// <item><description>CreatePhysicalConnection: Creates an Express Connect circuit.</description></item>
-        /// <item><description>LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.</description></item>
-        /// <item><description>ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.</description></item>
-        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.</description></item>
+        /// <item><description>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<list type="bullet">
+        /// <item><description>CreatePhysicalConnection: Create an Express Connect circuit.</description></item>
+        /// <item><description>Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.</description></item>
+        /// <item><description>ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.</description></item>
+        /// <item><description>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
-        /// <item><description>The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.</description></item>
-        /// <item><description>The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
+        /// <item><description>The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</description></item>
+        /// <item><description>The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.</description></item>
+        /// <item><description>VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</description></item>
         /// <item><description>The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.</description></item>
-        /// <item><description>The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
+        /// <item><description>The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23093,17 +23093,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, note the following items:</para>
+        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
         /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.</para>
         /// <list type="bullet">
-        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
+        /// <item><description><para>After a VPC is created, the system automatically creates a vRouter and a route table.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
@@ -23241,17 +23241,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, note the following items:</para>
+        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
         /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.</para>
         /// <list type="bullet">
-        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
+        /// <item><description><para>After a VPC is created, the system automatically creates a vRouter and a route table.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
@@ -23389,17 +23389,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, note the following items:</para>
+        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
         /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.</para>
         /// <list type="bullet">
-        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
+        /// <item><description><para>After a VPC is created, the system automatically creates a vRouter and a route table.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
@@ -23433,17 +23433,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation to create a VPC, note the following items:</para>
+        /// <para>When you call this operation to create a VPC, take note of the following items:</para>
         /// <list type="bullet">
         /// <item><description><para>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</para>
         /// </description></item>
         /// <item><description><para>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</para>
+        /// <item><description><para>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.</para>
         /// <list type="bullet">
-        /// <item><description><para>After a VPC is created, a vRouter and a route table are automatically created.</para>
+        /// <item><description><para>After a VPC is created, the system automatically creates a vRouter and a route table.</para>
         /// </description></item>
-        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
+        /// <item><description><para>Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
@@ -28769,7 +28769,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteForwardEntry</em>* is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <para>The <b>DeleteForwardEntry</b> operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Deleting</b> state, the DNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry cannot be queried, the DNAT entry is deleted.<remarks>
@@ -28851,7 +28851,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteForwardEntry</em>* is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <para>The <b>DeleteForwardEntry</b> operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Deleting</b> state, the DNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry cannot be queried, the DNAT entry is deleted.<remarks>
@@ -28933,7 +28933,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteForwardEntry</em>* is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <para>The <b>DeleteForwardEntry</b> operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Deleting</b> state, the DNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry cannot be queried, the DNAT entry is deleted.<remarks>
@@ -28963,7 +28963,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>DeleteForwardEntry</em>* is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <para>The <b>DeleteForwardEntry</b> operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Deleting</b> state, the DNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry cannot be queried, the DNAT entry is deleted.<remarks>
@@ -34137,11 +34137,11 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DeleteSnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <para><em>DeleteSnatEntry</em>* is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-        /// If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
+        /// <item><description>When the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the returned SNAT entry list is empty, the SNAT entry is deleted.
+        /// If an SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34217,11 +34217,11 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DeleteSnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <para><em>DeleteSnatEntry</em>* is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-        /// If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
+        /// <item><description>When the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the returned SNAT entry list is empty, the SNAT entry is deleted.
+        /// If an SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34297,11 +34297,11 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DeleteSnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <para><em>DeleteSnatEntry</em>* is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-        /// If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
+        /// <item><description>When the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the returned SNAT entry list is empty, the SNAT entry is deleted.
+        /// If an SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34325,11 +34325,11 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>DeleteSnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
+        /// <para><em>DeleteSnatEntry</em>* is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
-        /// <item><description>If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-        /// If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
+        /// <item><description>When the SNAT entry is in the <b>Deleting</b> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</description></item>
+        /// <item><description>When the returned SNAT entry list is empty, the SNAT entry is deleted.
+        /// If an SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot delete SNAT entries in the SNAT table.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -35034,7 +35034,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
+        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
         /// <item><description>If the inbound or outbound rules of the traffic mirror filter are in the <b>Deleting</b> state, the rules are being deleted.</description></item>
         /// <item><description>If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.</description></item>
         /// </list>
@@ -35120,7 +35120,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
+        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
         /// <item><description>If the inbound or outbound rules of the traffic mirror filter are in the <b>Deleting</b> state, the rules are being deleted.</description></item>
         /// <item><description>If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.</description></item>
         /// </list>
@@ -35206,7 +35206,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
+        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
         /// <item><description>If the inbound or outbound rules of the traffic mirror filter are in the <b>Deleting</b> state, the rules are being deleted.</description></item>
         /// <item><description>If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.</description></item>
         /// </list>
@@ -35236,7 +35236,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
+        /// <item><description>The <b>DeleteTrafficMirrorFilterRules</b> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<list type="bullet">
         /// <item><description>If the inbound or outbound rules of the traffic mirror filter are in the <b>Deleting</b> state, the rules are being deleted.</description></item>
         /// <item><description>If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.</description></item>
         /// </list>
@@ -37194,8 +37194,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://help.aliyun.com/document_detail/468251.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>If the IPsec-VPN connection is not bindded to any resource, you can call the <c>DeleteVpnAttachment</c> operation to directly delete the IPsec-VPN connection.</description></item>
+        /// <item><description>If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>If the IPsec-VPN connection is not associated with any resources, you can call the <c>DeleteVpnAttachment</c> operation to delete the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -37264,8 +37264,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://help.aliyun.com/document_detail/468251.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>If the IPsec-VPN connection is not bindded to any resource, you can call the <c>DeleteVpnAttachment</c> operation to directly delete the IPsec-VPN connection.</description></item>
+        /// <item><description>If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>If the IPsec-VPN connection is not associated with any resources, you can call the <c>DeleteVpnAttachment</c> operation to delete the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -37334,8 +37334,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://help.aliyun.com/document_detail/468251.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>If the IPsec-VPN connection is not bindded to any resource, you can call the <c>DeleteVpnAttachment</c> operation to directly delete the IPsec-VPN connection.</description></item>
+        /// <item><description>If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>If the IPsec-VPN connection is not associated with any resources, you can call the <c>DeleteVpnAttachment</c> operation to delete the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -37360,8 +37360,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://help.aliyun.com/document_detail/468251.html">DeleteTransitRouterVpnAttachment</a>.</description></item>
-        /// <item><description>If the IPsec-VPN connection is not bindded to any resource, you can call the <c>DeleteVpnAttachment</c> operation to directly delete the IPsec-VPN connection.</description></item>
+        /// <item><description>If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</description></item>
+        /// <item><description>If the IPsec-VPN connection is not associated with any resources, you can call the <c>DeleteVpnAttachment</c> operation to delete the IPsec-VPN connection.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -41072,7 +41072,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.</para>
+        /// <para>Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41158,7 +41158,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.</para>
+        /// <para>Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41244,7 +41244,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.</para>
+        /// <para>Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41262,7 +41262,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.</para>
+        /// <para>Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42764,7 +42764,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).</para>
+        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42846,7 +42846,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).</para>
+        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42928,7 +42928,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).</para>
+        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42946,7 +42946,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).</para>
+        /// <para>Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43124,7 +43124,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries high-availability virtual IP addresses (HaVips) in a specified region.</para>
+        /// <para>Queries high-availability virtual IP addresses (HAVIPs) in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43202,7 +43202,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries high-availability virtual IP addresses (HaVips) in a specified region.</para>
+        /// <para>Queries high-availability virtual IP addresses (HAVIPs) in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43280,7 +43280,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries high-availability virtual IP addresses (HaVips) in a specified region.</para>
+        /// <para>Queries high-availability virtual IP addresses (HAVIPs) in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43298,7 +43298,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries high-availability virtual IP addresses (HaVips) in a specified region.</para>
+        /// <para>Queries high-availability virtual IP addresses (HAVIPs) in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44916,7 +44916,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.</para>
+        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44982,7 +44982,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.</para>
+        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45048,7 +45048,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.</para>
+        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45066,7 +45066,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.</para>
+        /// <para>Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45628,12 +45628,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of NAT gateways that meet specified conditions in a specified region.</para>
+        /// <para>Queries the details of NAT gateways in a specified region based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.</para>
+        /// <para>This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term &quot;NAT gateway&quot; in this document refers to both types unless otherwise specified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45751,12 +45751,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of NAT gateways that meet specified conditions in a specified region.</para>
+        /// <para>Queries the details of NAT gateways in a specified region based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.</para>
+        /// <para>This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term &quot;NAT gateway&quot; in this document refers to both types unless otherwise specified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45874,12 +45874,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of NAT gateways that meet specified conditions in a specified region.</para>
+        /// <para>Queries the details of NAT gateways in a specified region based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.</para>
+        /// <para>This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term &quot;NAT gateway&quot; in this document refers to both types unless otherwise specified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -45897,12 +45897,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of NAT gateways that meet specified conditions in a specified region.</para>
+        /// <para>Queries the details of NAT gateways in a specified region based on specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.</para>
+        /// <para>This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term &quot;NAT gateway&quot; in this document refers to both types unless otherwise specified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46496,12 +46496,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Express Connect circuits in a specified region.</para>
+        /// <para>Queries the information about Express Connect circuits in a specified region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of <b>Key</b> in the <b>request parameters</b> section of this topic.</para>
+        /// <para>By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of <b>Key</b> in the <b>Request parameters</b> section of this topic.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46587,12 +46587,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Express Connect circuits in a specified region.</para>
+        /// <para>Queries the information about Express Connect circuits in a specified region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of <b>Key</b> in the <b>request parameters</b> section of this topic.</para>
+        /// <para>By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of <b>Key</b> in the <b>Request parameters</b> section of this topic.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46678,12 +46678,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Express Connect circuits in a specified region.</para>
+        /// <para>Queries the information about Express Connect circuits in a specified region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of <b>Key</b> in the <b>request parameters</b> section of this topic.</para>
+        /// <para>By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of <b>Key</b> in the <b>Request parameters</b> section of this topic.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -46701,12 +46701,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about Express Connect circuits in a specified region.</para>
+        /// <para>Queries the information about Express Connect circuits in a specified region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of <b>Key</b> in the <b>request parameters</b> section of this topic.</para>
+        /// <para>By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the <b>DescribePhysicalConnections</b> operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of <b>Key</b> in the <b>Request parameters</b> section of this topic.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50336,7 +50336,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -50455,7 +50455,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -50574,7 +50574,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -50597,7 +50597,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about available networks. Internal networks are organized by vSwitch.</para>
+        /// <para>Queries networkable information. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -50988,7 +50988,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created Virtual Border Router (VBR) instances.</para>
+        /// <para>Queries Virtual Border Router (VBR) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51066,7 +51066,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created Virtual Border Router (VBR) instances.</para>
+        /// <para>Queries Virtual Border Router (VBR) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51144,7 +51144,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created Virtual Border Router (VBR) instances.</para>
+        /// <para>Queries Virtual Border Router (VBR) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51162,7 +51162,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries created Virtual Border Router (VBR) instances.</para>
+        /// <para>Queries Virtual Border Router (VBR) instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51180,7 +51180,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.</para>
+        /// <para>Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51250,7 +51250,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.</para>
+        /// <para>Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51320,7 +51320,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.</para>
+        /// <para>Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51338,7 +51338,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.</para>
+        /// <para>Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52952,7 +52952,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
+        /// <para>Queries the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53018,7 +53018,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
+        /// <para>Queries the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53084,7 +53084,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
+        /// <para>Queries the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53102,7 +53102,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
+        /// <para>Queries the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53232,7 +53232,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region.</para>
+        /// <para>Queries VPN gateways in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53330,7 +53330,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region.</para>
+        /// <para>Queries VPN gateways in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53428,7 +53428,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region.</para>
+        /// <para>Queries VPN gateways in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53446,7 +53446,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region.</para>
+        /// <para>Queries VPN gateways in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54820,12 +54820,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down ClassicLink.</para>
+        /// <para>Calls DisableVpcClassicLink to shutdown ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -54897,12 +54897,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down ClassicLink.</para>
+        /// <para>Calls DisableVpcClassicLink to shutdown ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -54974,12 +54974,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down ClassicLink.</para>
+        /// <para>Calls DisableVpcClassicLink to shutdown ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -55003,12 +55003,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down ClassicLink.</para>
+        /// <para>Calls DisableVpcClassicLink to shutdown ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -56176,12 +56176,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables ClassicLink.</para>
+        /// <para>Invokes EnableVpcClassicLink to enable ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -56253,12 +56253,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables ClassicLink.</para>
+        /// <para>Invokes EnableVpcClassicLink to enable ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -56330,12 +56330,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables ClassicLink.</para>
+        /// <para>Invokes EnableVpcClassicLink to enable ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -56359,12 +56359,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables ClassicLink.</para>
+        /// <para>Invokes EnableVpcClassicLink to enable ClassicLink.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>目前该接口已标记为弃用。</para>
+        /// <para>This operation is deprecated.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -61044,7 +61044,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IPsec servers that have been created.</para>
+        /// <para>Queries the created IPsec servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61110,7 +61110,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IPsec servers that have been created.</para>
+        /// <para>Queries the created IPsec servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61176,7 +61176,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IPsec servers that have been created.</para>
+        /// <para>Queries the created IPsec servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61194,7 +61194,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IPsec servers that have been created.</para>
+        /// <para>Queries the created IPsec servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61428,7 +61428,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.</para>
+        /// <para>Queries NAT CIDR blocks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61526,7 +61526,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.</para>
+        /// <para>Queries NAT CIDR blocks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61624,7 +61624,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.</para>
+        /// <para>Queries NAT CIDR blocks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -61642,7 +61642,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.</para>
+        /// <para>Queries NAT CIDR blocks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63096,16 +63096,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are bound to cloud resources.</para>
+        /// <para>Queries the tags bound to cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the query object.</description></item>
-        /// <item><description><b>Tag.N</b> is a tag of the resource, which consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
-        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.</description></item>
+        /// <item><description>Specify at least one of the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) parameters in the request to determine the search object.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, the <b>ResourceId.N</b> parameter must match all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63184,16 +63184,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are bound to cloud resources.</para>
+        /// <para>Queries the tags bound to cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the query object.</description></item>
-        /// <item><description><b>Tag.N</b> is a tag of the resource, which consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
-        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.</description></item>
+        /// <item><description>Specify at least one of the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) parameters in the request to determine the search object.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, the <b>ResourceId.N</b> parameter must match all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63272,16 +63272,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are bound to cloud resources.</para>
+        /// <para>Queries the tags bound to cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the query object.</description></item>
-        /// <item><description><b>Tag.N</b> is a tag of the resource, which consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
-        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.</description></item>
+        /// <item><description>Specify at least one of the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) parameters in the request to determine the search object.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, the <b>ResourceId.N</b> parameter must match all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63300,16 +63300,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are bound to cloud resources.</para>
+        /// <para>Queries the tags bound to cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) in the request to determine the query object.</description></item>
-        /// <item><description><b>Tag.N</b> is a tag of the resource, which consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is returned.</description></item>
-        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, <b>ResourceId.N</b> must match all specified tag key-value pairs.</description></item>
-        /// <item><description>If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.</description></item>
+        /// <item><description>Specify at least one of the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) parameters in the request to determine the search object.</description></item>
+        /// <item><description><b>Tag.N</b> is a tag of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all tag values associated with the tag key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter tags, the <b>ResourceId.N</b> parameter must match all the specified tag key-value pairs.</description></item>
+        /// <item><description>If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63328,16 +63328,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to Express Connect resources.</para>
+        /// <para>Queries the tags attached to Express Connect resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To confirm the object to retrieve, you must specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
-        /// <item><description><b>Tag.N</b> specifies the labels of the resource, which consist of key-value pairs. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>To confirm the objects to retrieve, specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
+        /// <item><description><b>Tag.N</b> is a label of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
         /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter labels, the resources specified by <b>ResourceId.N</b> must match all the specified label key-value pairs.</description></item>
-        /// <item><description>If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.</description></item>
+        /// <item><description>If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63416,16 +63416,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to Express Connect resources.</para>
+        /// <para>Queries the tags attached to Express Connect resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To confirm the object to retrieve, you must specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
-        /// <item><description><b>Tag.N</b> specifies the labels of the resource, which consist of key-value pairs. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>To confirm the objects to retrieve, specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
+        /// <item><description><b>Tag.N</b> is a label of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
         /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter labels, the resources specified by <b>ResourceId.N</b> must match all the specified label key-value pairs.</description></item>
-        /// <item><description>If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.</description></item>
+        /// <item><description>If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63504,16 +63504,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to Express Connect resources.</para>
+        /// <para>Queries the tags attached to Express Connect resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To confirm the object to retrieve, you must specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
-        /// <item><description><b>Tag.N</b> specifies the labels of the resource, which consist of key-value pairs. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>To confirm the objects to retrieve, specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
+        /// <item><description><b>Tag.N</b> is a label of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
         /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter labels, the resources specified by <b>ResourceId.N</b> must match all the specified label key-value pairs.</description></item>
-        /// <item><description>If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.</description></item>
+        /// <item><description>If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63532,16 +63532,16 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to Express Connect resources.</para>
+        /// <para>Queries the tags attached to Express Connect resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To confirm the object to retrieve, you must specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
-        /// <item><description><b>Tag.N</b> specifies the labels of the resource, which consist of key-value pairs. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
+        /// <item><description>To confirm the objects to retrieve, specify the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) request parameter.</description></item>
+        /// <item><description><b>Tag.N</b> is a label of the resource and consists of a key-value pair. If you specify only <b>Tag.N.Key</b>, all label values associated with the label key are returned. If you specify only <b>Tag.N.Value</b>, an error is reported.</description></item>
         /// <item><description>If you specify both <b>Tag.N</b> and <b>ResourceId.N</b> to filter labels, the resources specified by <b>ResourceId.N</b> must match all the specified label key-value pairs.</description></item>
-        /// <item><description>If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.</description></item>
+        /// <item><description>If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -63560,7 +63560,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the traffic mirror filters.</para>
+        /// <para>Queries traffic mirror filters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63642,7 +63642,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the traffic mirror filters.</para>
+        /// <para>Queries traffic mirror filters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63724,7 +63724,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the traffic mirror filters.</para>
+        /// <para>Queries traffic mirror filters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63742,7 +63742,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the traffic mirror filters.</para>
+        /// <para>Queries traffic mirror filters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64216,7 +64216,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about shared Express Connect circuits.</para>
+        /// <para>Queries the information about shared Express Connect circuits.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64302,7 +64302,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about shared Express Connect circuits.</para>
+        /// <para>Queries the information about shared Express Connect circuits.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64388,7 +64388,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about shared Express Connect circuits.</para>
+        /// <para>Queries the information about shared Express Connect circuits.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64406,7 +64406,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about shared Express Connect circuits.</para>
+        /// <para>Queries the information about shared Express Connect circuits.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -65031,10 +65031,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call <b>ListVpnCertificateAssociations</b>:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only the <b>RegionId</b> parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.</description></item>
+        /// <item><description>If you specify only the <b>RegionId</b> parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -65104,10 +65104,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call <b>ListVpnCertificateAssociations</b>:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only the <b>RegionId</b> parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.</description></item>
+        /// <item><description>If you specify only the <b>RegionId</b> parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -65177,10 +65177,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call <b>ListVpnCertificateAssociations</b>:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only the <b>RegionId</b> parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.</description></item>
+        /// <item><description>If you specify only the <b>RegionId</b> parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -65206,10 +65206,10 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call <b>ListVpnCertificateAssociations</b>:</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only the <b>RegionId</b> parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.</description></item>
-        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.</description></item>
+        /// <item><description>If you specify only the <b>RegionId</b> parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateType</b> parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>VpnGatewayId</b> parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.</description></item>
+        /// <item><description>If you specify the <b>RegionId</b> and <b>CertificateId</b> parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -73965,12 +73965,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ModifySnatEntry</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
+        /// <para>The <b>ModifySnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is modified.<remarks>
-        /// <para>If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot modify SNAT entries in the SNAT table.
-        /// <b>ModifySnatEntry</b> does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.</para>
+        /// <para>If a SNAT entry in a SNAT table is in the <b>Pending</b> state, you cannot modify the SNAT entries in the SNAT table.
+        /// The <b>ModifySnatEntry</b> operation does not support concurrent modifications to the same SNAT entry.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -74068,12 +74068,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ModifySnatEntry</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
+        /// <para>The <b>ModifySnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is modified.<remarks>
-        /// <para>If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot modify SNAT entries in the SNAT table.
-        /// <b>ModifySnatEntry</b> does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.</para>
+        /// <para>If a SNAT entry in a SNAT table is in the <b>Pending</b> state, you cannot modify the SNAT entries in the SNAT table.
+        /// The <b>ModifySnatEntry</b> operation does not support concurrent modifications to the same SNAT entry.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -74171,12 +74171,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ModifySnatEntry</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
+        /// <para>The <b>ModifySnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is modified.<remarks>
-        /// <para>If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot modify SNAT entries in the SNAT table.
-        /// <b>ModifySnatEntry</b> does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.</para>
+        /// <para>If a SNAT entry in a SNAT table is in the <b>Pending</b> state, you cannot modify the SNAT entries in the SNAT table.
+        /// The <b>ModifySnatEntry</b> operation does not support concurrent modifications to the same SNAT entry.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -74202,12 +74202,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>ModifySnatEntry</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</para>
+        /// <para>The <b>ModifySnatEntry</b> operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</para>
         /// <list type="bullet">
-        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
+        /// <item><description>If the SNAT entry is in the <b>Pending</b> state, the SNAT entry is being modified. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the SNAT entry is in the <b>Available</b> state, the SNAT entry is modified.<remarks>
-        /// <para>If a SNAT entry in the SNAT table is in the <b>Pending</b> state, you cannot modify SNAT entries in the SNAT table.
-        /// <b>ModifySnatEntry</b> does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.</para>
+        /// <para>If a SNAT entry in a SNAT table is in the <b>Pending</b> state, you cannot modify the SNAT entries in the SNAT table.
+        /// The <b>ModifySnatEntry</b> operation does not support concurrent modifications to the same SNAT entry.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -74404,20 +74404,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an SSL server.</para>
+        /// <para>Modifies the configurations of an SSL-VPN server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">SSL-VPN two-factor authentication supports IDaaS EIAM 2.0</a>.</description></item>
-        /// <item><description>This operation is synchronous if you modify only the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
-        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway associated with the SSL server and check the modification status:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the configurations of the SSL server are being modified.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the configurations of the SSL server are modified.</description></item>
+        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0</a>.</description></item>
+        /// <item><description>This operation is synchronous if you only modify the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
+        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:<list type="bullet">
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the configurations of the SSL-VPN server are being modified.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the configurations of the SSL-VPN server are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL server configurations under the same VPN gateway.</description></item>
+        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -74536,20 +74536,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an SSL server.</para>
+        /// <para>Modifies the configurations of an SSL-VPN server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">SSL-VPN two-factor authentication supports IDaaS EIAM 2.0</a>.</description></item>
-        /// <item><description>This operation is synchronous if you modify only the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
-        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway associated with the SSL server and check the modification status:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the configurations of the SSL server are being modified.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the configurations of the SSL server are modified.</description></item>
+        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0</a>.</description></item>
+        /// <item><description>This operation is synchronous if you only modify the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
+        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:<list type="bullet">
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the configurations of the SSL-VPN server are being modified.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the configurations of the SSL-VPN server are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL server configurations under the same VPN gateway.</description></item>
+        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -74668,20 +74668,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an SSL server.</para>
+        /// <para>Modifies the configurations of an SSL-VPN server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">SSL-VPN two-factor authentication supports IDaaS EIAM 2.0</a>.</description></item>
-        /// <item><description>This operation is synchronous if you modify only the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
-        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway associated with the SSL server and check the modification status:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the configurations of the SSL server are being modified.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the configurations of the SSL server are modified.</description></item>
+        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0</a>.</description></item>
+        /// <item><description>This operation is synchronous if you only modify the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
+        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:<list type="bullet">
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the configurations of the SSL-VPN server are being modified.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the configurations of the SSL-VPN server are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL server configurations under the same VPN gateway.</description></item>
+        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -74700,20 +74700,20 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configurations of an SSL server.</para>
+        /// <para>Modifies the configurations of an SSL-VPN server.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">SSL-VPN two-factor authentication supports IDaaS EIAM 2.0</a>.</description></item>
-        /// <item><description>This operation is synchronous if you modify only the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
-        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway associated with the SSL server and check the modification status:<list type="bullet">
-        /// <item><description>If the VPN gateway is in the <b>updating</b> state, the configurations of the SSL server are being modified.</description></item>
-        /// <item><description>If the VPN gateway is in the <b>active</b> state, the configurations of the SSL server are modified.</description></item>
+        /// <item><description>To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0</a>.</description></item>
+        /// <item><description>This operation is synchronous if you only modify the <b>Name</b> parameter. If you modify configurations other than <b>Name</b>, this operation is asynchronous.</description></item>
+        /// <item><description>When the <b>ModifySslVpnServer</b> operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:<list type="bullet">
+        /// <item><description>If the VPN gateway instance is in the <b>updating</b> state, the configurations of the SSL-VPN server are being modified.</description></item>
+        /// <item><description>If the VPN gateway instance is in the <b>active</b> state, the configurations of the SSL-VPN server are modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL server configurations under the same VPN gateway.</description></item>
+        /// <item><description>The <b>ModifySslVpnServer</b> operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -81708,6 +81708,194 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.</description></item>
+        /// <item><description>All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.</description></item>
+        /// <item><description>This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveCommonBandwidthPackageIpsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveCommonBandwidthPackageIpsResponse
+        /// </returns>
+        public RemoveCommonBandwidthPackageIpsResponse RemoveCommonBandwidthPackageIpsWithOptions(RemoveCommonBandwidthPackageIpsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BandwidthPackageId))
+            {
+                query["BandwidthPackageId"] = request.BandwidthPackageId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpInstanceIds))
+            {
+                query["IpInstanceIds"] = request.IpInstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpType))
+            {
+                query["IpType"] = request.IpType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveCommonBandwidthPackageIps",
+                Version = "2016-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveCommonBandwidthPackageIpsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.</description></item>
+        /// <item><description>All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.</description></item>
+        /// <item><description>This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveCommonBandwidthPackageIpsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveCommonBandwidthPackageIpsResponse
+        /// </returns>
+        public async Task<RemoveCommonBandwidthPackageIpsResponse> RemoveCommonBandwidthPackageIpsWithOptionsAsync(RemoveCommonBandwidthPackageIpsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BandwidthPackageId))
+            {
+                query["BandwidthPackageId"] = request.BandwidthPackageId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpInstanceIds))
+            {
+                query["IpInstanceIds"] = request.IpInstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpType))
+            {
+                query["IpType"] = request.IpType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveCommonBandwidthPackageIps",
+                Version = "2016-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveCommonBandwidthPackageIpsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.</description></item>
+        /// <item><description>All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.</description></item>
+        /// <item><description>This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveCommonBandwidthPackageIpsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveCommonBandwidthPackageIpsResponse
+        /// </returns>
+        public RemoveCommonBandwidthPackageIpsResponse RemoveCommonBandwidthPackageIps(RemoveCommonBandwidthPackageIpsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RemoveCommonBandwidthPackageIpsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.</description></item>
+        /// <item><description>All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.</description></item>
+        /// <item><description>This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveCommonBandwidthPackageIpsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveCommonBandwidthPackageIpsResponse
+        /// </returns>
+        public async Task<RemoveCommonBandwidthPackageIpsResponse> RemoveCommonBandwidthPackageIpsAsync(RemoveCommonBandwidthPackageIpsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RemoveCommonBandwidthPackageIpsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Removes an elastic IP address (EIP) from an Internet Shared Bandwidth instance.</para>
         /// </summary>
         /// 
@@ -84181,14 +84369,14 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: </para>
+        /// <para>Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: </para>
         /// <list type="bullet">
         /// <item><description>The key of each label on an instance must be unique.</description></item>
         /// <item><description>Labels must be attached to instances. Unattached labels are not supported.</description></item>
         /// <item><description>Label information is not shared across regions. 
         ///   For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.</description></item>
-        /// <item><description>Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-        ///   For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
+        /// <item><description>Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+        ///   For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
         /// <item><description>You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.</description></item>
         /// </list>
         /// </description>
@@ -84265,14 +84453,14 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: </para>
+        /// <para>Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: </para>
         /// <list type="bullet">
         /// <item><description>The key of each label on an instance must be unique.</description></item>
         /// <item><description>Labels must be attached to instances. Unattached labels are not supported.</description></item>
         /// <item><description>Label information is not shared across regions. 
         ///   For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.</description></item>
-        /// <item><description>Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-        ///   For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
+        /// <item><description>Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+        ///   For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
         /// <item><description>You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.</description></item>
         /// </list>
         /// </description>
@@ -84349,14 +84537,14 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: </para>
+        /// <para>Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: </para>
         /// <list type="bullet">
         /// <item><description>The key of each label on an instance must be unique.</description></item>
         /// <item><description>Labels must be attached to instances. Unattached labels are not supported.</description></item>
         /// <item><description>Label information is not shared across regions. 
         ///   For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.</description></item>
-        /// <item><description>Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-        ///   For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
+        /// <item><description>Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+        ///   For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
         /// <item><description>You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.</description></item>
         /// </list>
         /// </description>
@@ -84381,14 +84569,14 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: </para>
+        /// <para>Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: </para>
         /// <list type="bullet">
         /// <item><description>The key of each label on an instance must be unique.</description></item>
         /// <item><description>Labels must be attached to instances. Unattached labels are not supported.</description></item>
         /// <item><description>Label information is not shared across regions. 
         ///   For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.</description></item>
-        /// <item><description>Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-        ///   For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
+        /// <item><description>Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+        ///   For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</description></item>
         /// <item><description>You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.</description></item>
         /// </list>
         /// </description>
@@ -85200,7 +85388,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a list of specified resources.</para>
+        /// <para>Removes tags from a specified list of resources in bulk.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -85274,7 +85462,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a list of specified resources.</para>
+        /// <para>Removes tags from a specified list of resources in bulk.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -85348,7 +85536,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a list of specified resources.</para>
+        /// <para>Removes tags from a specified list of resources in bulk.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -85366,7 +85554,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from a list of specified resources.</para>
+        /// <para>Removes tags from a specified list of resources in bulk.</para>
         /// </summary>
         /// 
         /// <param name="request">

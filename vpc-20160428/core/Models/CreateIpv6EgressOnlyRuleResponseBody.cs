@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class CreateIpv6EgressOnlyRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the egress-only rule.</para>
+        /// <para>The ID of the IPv6 egress-only rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ipv6py-hp3w98rmlbqp01245****</para>

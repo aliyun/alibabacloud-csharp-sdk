@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class CreateTrafficMirrorFilterRulesRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can generate the value from your client and make sure that the value is unique across different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
@@ -26,9 +26,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The system prechecks the request but does not create the inbound or outbound rules. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the DryRunOperation error code.</para>
+        /// <item><description><para><b>true</b>: The system prechecks the request without creating the inbound or outbound rules. The system checks whether the required parameters are specified, and validates the request format and limits. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the <c>DryRunOperation</c> error code.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): The system sends a normal request. After the request passes the precheck, the system creates the inbound or outbound rules.</para>
+        /// <item><description><para><b>false</b> (default): The system sends a normal request. If the request passes the precheck, the system creates the inbound or outbound rules.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string IpVersion { get; set; }
 
             /// <summary>
-            /// <para>The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of <b>N</b> is <b>10</b>, which indicates that you can configure up to 10 outbound rules for a traffic mirror filter.</para>
+            /// <para>The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of <b>N</b> is <b>10</b>, which means that you can configure up to 10 outbound rules for a traffic mirror filter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -108,13 +108,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public int? Priority { get; set; }
 
             /// <summary>
-            /// <para>The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:</para>
+            /// <para>The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ALL</b>: All protocols.</description></item>
             /// <item><description><b>ICMP</b>: Internet Control Message Protocol (ICMP).</description></item>
             /// <item><description><b>TCP</b>: Transmission Control Protocol (TCP).</description></item>
             /// <item><description><b>UDP</b>: User Datagram Protocol (UDP).</description></item>
             /// </list>
+            /// <para>You can also use <a href="https://www.iana.org/assignments/protocol-numbers">IANA protocol numbers</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TCP</para>
@@ -207,7 +208,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string IpVersion { get; set; }
 
             /// <summary>
-            /// <para>The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of <b>N</b> is <b>10</b>, which indicates that you can configure up to 10 inbound rules for a traffic mirror filter.</para>
+            /// <para>The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of <b>N</b> is <b>10</b>, which means that you can configure up to 10 inbound rules for a traffic mirror filter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -224,6 +225,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <item><description><b>TCP</b>: Transmission Control Protocol (TCP).</description></item>
             /// <item><description><b>UDP</b>: User Datagram Protocol (UDP).</description></item>
             /// </list>
+            /// <para>You can also use <a href="https://www.iana.org/assignments/protocol-numbers">IANA protocol numbers</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TCP</para>
@@ -266,7 +268,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the traffic mirror filter.</para>
+        /// <para>The region ID of the traffic mirror.</para>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs. For more information about the regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</para>
         /// <para>This parameter is required.</para>
         /// 

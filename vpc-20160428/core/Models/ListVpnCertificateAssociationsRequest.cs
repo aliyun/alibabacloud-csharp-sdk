@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListVpnCertificateAssociationsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of certificate IDs.</para>
+        /// <para>The IDs of the certificates.</para>
         /// <para>You can query the associations between up to 20 SSL certificates and VPN gateway instances at a time.</para>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string CertificateType { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: <b>1</b> to <b>20</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries to return on each page. Valid values: <b>1</b> to <b>20</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -47,11 +47,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If this is the first query or no subsequent query exists, leave this parameter empty.</para>
+        /// <item><description><para>If this is your first query or no subsequent query is required, you do not need to specify this parameter.</para>
         /// </description></item>
-        /// <item><description><para>If a subsequent query exists, set this parameter to the <b>NextToken</b> value returned by the previous API call.</para>
+        /// <item><description><para>If a subsequent query is required, set this parameter to the <b>NextToken</b> value returned by the previous API call.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the VPN gateway.</para>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> to query the region ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -75,8 +75,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The list of VPN gateway instance IDs.</para>
-        /// <para>You can query the associations between up to 20 VPN gateway instances and SSL certificates at a time.</para>
+        /// <para>The VPN gateway instance IDs.</para>
+        /// <para>You can query the attachments between up to 20 VPN gateway instances and SSL certificates at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpn-bp1q8bgx4xnkm****</para>

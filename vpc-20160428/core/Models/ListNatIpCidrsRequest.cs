@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListNatIpCidrsRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
+        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
@@ -23,11 +24,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
+        /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: performs a dry run without querying the NAT CIDR blocks. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</para>
+        /// <item><description><para><b>true</b>: Performs a dry run without querying the NAT CIDR blocks. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: sends a normal request. This is the default value. If the request passes the check, an HTTP 2xx status code is returned and the NAT CIDR blocks are queried.</para>
+        /// <item><description><para><b>false</b> (default): Sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the NAT CIDR blocks are queried.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -70,7 +71,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NatIpCidr { get; set; }
 
         /// <summary>
-        /// <para>The name of the NAT CIDR block that you want to query. <b>N</b> ranges from <b>1</b> to <b>20</b>.</para>
+        /// <para>The name of the NAT CIDR block that you want to query. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -80,7 +81,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> NatIpCidrName { get; set; }
 
         /// <summary>
-        /// <para>The status of the NAT CIDR block that you want to query. Valid values: <b>Available</b>, which indicates that the NAT CIDR block is active.</para>
+        /// <para>The status of the NAT CIDR block that you want to query. Valid value: <b>Available</b>, which indicates that the NAT CIDR block is active.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Available</para>
@@ -90,7 +91,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NatIpCidrStatus { get; set; }
 
         /// <summary>
-        /// <para>The NAT CIDR block that you want to query. <b>N</b> ranges from <b>1</b> to <b>20</b>.</para>
+        /// <para>The NAT CIDR block that you want to query. Valid values of <b>N</b>: <b>1</b> to <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>172.16.0.0/24</para>
@@ -100,10 +101,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> NatIpCidrs { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. Valid values:</para>
+        /// <para>The token that is used to query the next page.</para>
         /// <list type="bullet">
-        /// <item><description>If this is your first query or no next query is to be sent, ignore this parameter.</description></item>
-        /// <item><description>If a next query is to be sent, set the value to the NextToken value that is returned from the last API call.</description></item>
+        /// <item><description>Leave this parameter empty if this is the first query or no next query is to be sent.</description></item>
+        /// <item><description>Set the value to the NextToken value returned from the previous call if a next query is to be sent.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -122,7 +123,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the VPC NAT gateway to which the NAT CIDR blocks belong. You can invoke the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</para>
+        /// <para>The region ID of the VPC NAT gateway to which the NAT CIDR blocks belong.</para>
+        /// <para>You can invoke the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

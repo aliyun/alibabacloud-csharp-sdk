@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<ListIpsecServersResponseBodyIpsecServers> IpsecServers { get; set; }
         public class ListIpsecServersResponseBodyIpsecServers : TeaModel {
             /// <summary>
-            /// <para>The client CIDR block, which is the CIDR block from which IP addresses are assigned to the virtual network interface controllers (NICs) of clients.</para>
+            /// <para>The client CIDR block, which is the IP address range allocated to the virtual NIC of the client.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.0.0.0/24</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The time when the IPsec server was created.</para>
-            /// <para>T is the delimiter and Z indicates UTC (Coordinated Universal Time).</para>
+            /// <para>T is the delimiter, and Z indicates Coordinated Universal Time (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-12-03T10:11:55Z</para>
@@ -38,11 +38,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.</para>
+            /// <para>Specifies whether to delete the negotiated IPsec tunnel and initiate a new negotiation.</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Negotiations are reinitiated after the configuration is complete.</para>
+            /// <item><description><para><b>true</b>: Negotiation is initiated immediately after the configuration is completed.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: Negotiations are reinitiated when traffic is detected.</para>
+            /// <item><description><para><b>false</b>: Negotiation is initiated when inbound traffic is detected.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public bool? EffectImmediately { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of IDaaS.</para>
+            /// <para>The IDaaS instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>idaas-cn-hangzhou-****</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string IDaaSInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The configurations of Phase 1 negotiations.</para>
+            /// <para>The configuration for Phase 1 negotiation.</para>
             /// </summary>
             [NameInMap("IkeConfig")]
             [Validation(Required=false)]
@@ -101,8 +101,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public long? IkeLifetime { get; set; }
 
                 /// <summary>
-                /// <para>The IKE version negotiation mode. Valid values:</para>
-                /// <para><b>main</b>: main mode. Negotiations are highly secure.</para>
+                /// <para>The IKE negotiation mode. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>main</b>: main mode. This mode provides high security during the negotiation process.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>main</para>
@@ -132,7 +134,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string IkeVersion { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the IPsec server. The value can be in the FQDN or IP address format. The default value is the public IP address of the selected VPN gateway.</para>
+                /// <para>The IPsec server identifier. FQDN and IP address formats are supported. Default value: the public IP address of the selected VPN gateway.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>116.64.XX.XX</para>
@@ -142,7 +144,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string LocalId { get; set; }
 
                 /// <summary>
-                /// <para>The identifier of the peer. The value can be in the FQDN or IP address format. The default value is empty.</para>
+                /// <para>The peer identifier. FQDN and IP address formats are supported. Default value: empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>139.67.XX.XX</para>
@@ -164,7 +166,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string InternetIp { get; set; }
 
             /// <summary>
-            /// <para>The configurations of Phase 2 negotiations.</para>
+            /// <para>The configuration for Phase 2 negotiation.</para>
             /// </summary>
             [NameInMap("IpsecConfig")]
             [Validation(Required=false)]
@@ -233,7 +235,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string IpsecServerName { get; set; }
 
             /// <summary>
-            /// <para>The local CIDR block, which is the VPC-side CIDR block that needs to communicate with the client CIDR block.</para>
+            /// <para>The local CIDR block, which refers to the CIDR block on the VPC side that communicates with the client CIDR block.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.0.0/16,172.17.0.0/16</para>
@@ -245,7 +247,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The maximum number of SSL-VPN connections supported by the VPN gateway.</para>
             /// <remarks>
-            /// <para>SSL-VPN and the IPsec server share the SSL-VPN connections. For example, if the maximum number of SSL-VPN connections is 5 and three SSL clients are already connected to SSL-VPN, only two more clients can connect to the IPsec server.</para>
+            /// <para>SSL-VPN and IPsec servers share the SSL-VPN connection quota. For example, if the SSL-VPN connection quota is 5 and 3 SSL clients are connected to the SSL-VPN, you can connect 2 more clients to the IPsec server.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -256,11 +258,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public int? MaxConnections { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether two-factor authentication is enabled.</para>
+            /// <para>Specifies whether two-factor authentication is enabled.</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: Two-factor authentication is enabled.</para>
+            /// <item><description><para><b>true</b>: Enabled.</para>
             /// </description></item>
-            /// <item><description><para><b>false</b>: Two-factor authentication is disabled.</para>
+            /// <item><description><para><b>false</b>: Disabled.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -272,7 +274,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public bool? MultiFactorAuthEnabled { get; set; }
 
             /// <summary>
-            /// <para>The number of clients that are connected to the IPsec server.</para>
+            /// <para>The number of clients connected to the IPsec server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -292,7 +294,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Psk { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether pre-shared key authentication is enabled. The value is <b>true</b>, which indicates that pre-shared key authentication is enabled.</para>
+            /// <para>Specifies whether pre-shared key authentication is enabled. A value of <b>true</b> indicates that pre-shared key authentication is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -312,7 +314,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID of the IPsec server.</para>
+            /// <para>The ID of the resource group to which the IPsec server belongs.</para>
             /// <para>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</para>
             /// 
             /// <b>Example:</b>
@@ -345,11 +347,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Valid values:</para>
+        /// <para>The pagination token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If <b>NextToken</b> is empty, no subsequent query exists.</para>
+        /// <item><description><para>If <b>NextToken</b> is empty, no subsequent query is required.</para>
         /// </description></item>
-        /// <item><description><para>If <b>NextToken</b> is returned, the value indicates the token for the next query.</para>
+        /// <item><description><para>If <b>NextToken</b> returns a value, the value is the token used to start the next query.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -371,7 +373,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

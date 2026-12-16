@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class CreateTrafficMirrorFilterRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can generate a parameter value on your client to ensure that the value is unique across different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is different.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is unique.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only perform a dry run for the request. Valid values:</para>
+        /// <para>Specifies whether to only perform a dry run for this request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: performs a dry run for the request without creating the traffic mirror filter. The system checks whether required parameters are specified, the request format, and service limits. If the dry run fails, the corresponding error is returned. If the dry run succeeds, the <c>DryRunOperation</c> error code is returned.</para>
+        /// <item><description><para><b>true</b>: performs a dry run without creating the traffic mirror filter. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the filter is created.</para>
+        /// <item><description><para><b>false</b> (default): sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the traffic mirror filter is created.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string DestinationCidrBlock { get; set; }
 
             /// <summary>
-            /// <para>The destination port range of the network traffic for the outbound rule. Valid values are <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>. You cannot set this parameter only to <b>-1/-1</b>, which indicates that all ports are allowed.</para>
+            /// <para>The destination port range of the network traffic for the outbound rule. Valid values: <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>. You cannot set this parameter only to <b>-1/-1</b>, which indicates that all ports are allowed.</para>
             /// <remarks>
             /// <para>If <b>EgressRules.N.Protocol</b> is set to <b>ALL</b> or <b>ICMP</b>, you do not need to specify this parameter, which indicates that all ports are allowed.</para>
             /// </remarks>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The priority of the outbound rule. A smaller value indicates a higher priority.
-            /// The maximum value of <b>N</b> is <b>10</b>, which indicates that you can configure up to 10 outbound rules for a filter.</para>
+            /// The maximum value of <b>N</b> is <b>10</b>, which means that you can configure up to 10 outbound rules for a filter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -112,10 +112,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <para>The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ALL</b>: all protocols.</description></item>
-            /// <item><description><b>ICMP</b>: Internet Control Message Protocol (ICMP).</description></item>
-            /// <item><description><b>TCP</b>: Transmission Control Protocol (TCP).</description></item>
-            /// <item><description><b>UDP</b>: User Datagram Protocol (UDP).</description></item>
+            /// <item><description><b>ICMP</b>: Internet Control Message Protocol.</description></item>
+            /// <item><description><b>TCP</b>: Transmission Control Protocol.</description></item>
+            /// <item><description><b>UDP</b>: User Datagram Protocol.</description></item>
             /// </list>
+            /// <para>You can also use <a href="https://www.iana.org/assignments/protocol-numbers">IANA protocol numbers</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TCP</para>
@@ -135,7 +136,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string SourceCidrBlock { get; set; }
 
             /// <summary>
-            /// <para>The source port range of the network traffic for the outbound rule. Valid values are <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>. You cannot set this parameter only to <b>-1/-1</b>, which indicates that all ports are allowed.</para>
+            /// <para>The source port range of the network traffic for the outbound rule. Valid values: <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>. You cannot set this parameter only to <b>-1/-1</b>, which indicates that all ports are allowed.</para>
             /// <remarks>
             /// <para>If <b>EgressRules.N.Protocol</b> is set to <b>ALL</b> or <b>ICMP</b>, you do not need to specify this parameter, which indicates that all ports are allowed.</para>
             /// </remarks>
@@ -181,7 +182,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string DestinationCidrBlock { get; set; }
 
             /// <summary>
-            /// <para>The destination port range of the network traffic for the inbound rule. Valid values are <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>.</para>
+            /// <para>The destination port range of the network traffic for the inbound rule. Valid values: <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>.</para>
             /// <remarks>
             /// <para>If <b>IngressRules.N.Protocol</b> is set to <b>ALL</b> or <b>ICMP</b>, you do not need to specify this parameter, which indicates that all ports are allowed.</para>
             /// </remarks>
@@ -209,7 +210,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The priority of the inbound rule. A smaller value indicates a higher priority.
-            /// The maximum value of <b>N</b> is <b>10</b>, which indicates that you can configure up to 10 inbound rules for a filter.</para>
+            /// The maximum value of <b>N</b> is <b>10</b>, which means that you can configure up to 10 inbound rules for a filter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -222,10 +223,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <para>The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ALL</b>: all protocols.</description></item>
-            /// <item><description><b>ICMP</b>: Internet Control Message Protocol (ICMP).</description></item>
-            /// <item><description><b>TCP</b>: Transmission Control Protocol (TCP).</description></item>
-            /// <item><description><b>UDP</b>: User Datagram Protocol (UDP).</description></item>
+            /// <item><description><b>ICMP</b>: Internet Control Message Protocol.</description></item>
+            /// <item><description><b>TCP</b>: Transmission Control Protocol.</description></item>
+            /// <item><description><b>UDP</b>: User Datagram Protocol.</description></item>
             /// </list>
+            /// <para>You can also use <a href="https://www.iana.org/assignments/protocol-numbers">IANA protocol numbers</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TCP</para>
@@ -245,7 +247,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string SourceCidrBlock { get; set; }
 
             /// <summary>
-            /// <para>The source port range of the network traffic for the inbound rule. Valid values are <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>.</para>
+            /// <para>The source port range of the network traffic for the inbound rule. Valid values: <b>1</b> to <b>65535</b>. Separate the start port and the end port with a forward slash (/). Examples: <b>1/200</b> and <b>80/80</b>.</para>
             /// <remarks>
             /// <para>If <b>IngressRules.N.Protocol</b> is set to <b>ALL</b> or <b>ICMP</b>, you do not need to specify this parameter, which indicates that all ports are allowed.</para>
             /// </remarks>
@@ -280,7 +282,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the traffic mirroring belongs.</para>
+        /// <para>The ID of the resource group to which the traffic mirror filter belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-bp67acfmxazb4ph****</para>
@@ -306,7 +308,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public class CreateTrafficMirrorFilterRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</para>
-            /// <para>A tag key can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>
@@ -317,7 +319,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</para>
-            /// <para>A tag value can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class AddGlobalAccelerationInstanceIpRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID of the Internet Shared Bandwidth instance.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string GlobalAccelerationInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the EIP. You can call the <a href="https://help.aliyun.com/document_detail/36018.html">DescribeEipAddresses</a> operation to query the EIP ID. </para>
+        /// <para>The ID of the EIP. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeEipAddresses">DescribeEipAddresses</a> operation to query the ID of the EIP. </para>
         /// <remarks>
-        /// <para>Make sure that the billing method of the EIP is pay-as-you-go and that the EIP and the shared bandwidth instance are in the same region.</para>
+        /// <para>Make sure that the billing method of the EIP is pay-as-you-go and the EIP is in the same region as the Internet Shared Bandwidth instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the Internet Shared Bandwidth instance. </para>
-        /// <para>You can call the <b>DescribeRegions</b> operation to query region IDs.</para>
+        /// <para>The region where the Internet Shared Bandwidth instance is deployed. </para>
+        /// <para>You can call the <b>DescribeRegions</b> operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

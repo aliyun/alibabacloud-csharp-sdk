@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public Describe95TrafficResponseBodyTraffic95Summary Traffic95Summary { get; set; }
         public class Describe95TrafficResponseBodyTraffic95Summary : TeaModel {
             /// <summary>
-            /// <para>The peak bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.</para>
+            /// <para>The peak bandwidth of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20000.0</para>
@@ -58,11 +58,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The billable methods of the Internet Shared Bandwidth instance on the queried date. Valid values:</para>
+            /// <para>The billable methods of the Internet Shared Bandwidth instance on the queried day. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PayBy95</b>: enhanced 95th percentile billing.</description></item>
-            /// <item><description><b>PayByBandwidth</b>: pay-by-bandwidth.</description></item>
-            /// <item><description><b>PayByDominantTraffic</b>: pay-by-dominant-traffic.</description></item>
+            /// <item><description><b>PayBy95</b>: enhanced 95th percentile billing method</description></item>
+            /// <item><description><b>PayByBandwidth</b>: pay-by-bandwidth</description></item>
+            /// <item><description><b>PayByDominantTraffic</b>: pay-by-dominant-traffic</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string InternetChargeType { get; set; }
 
             /// <summary>
-            /// <para>The minimum guaranteed bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.</para>
+            /// <para>The minimum bandwidth commitment of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.0</para>

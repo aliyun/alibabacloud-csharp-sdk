@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListVpnCertificateAssociationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>If <b>NextToken</b> is empty, no subsequent query exists.</para>
+        /// <item><description><para>If <b>NextToken</b> is empty, no subsequent query is required.</para>
         /// </description></item>
-        /// <item><description><para>If <b>NextToken</b> is returned, the value indicates the token for the next query.</para>
+        /// <item><description><para>If <b>NextToken</b> returns a value, the value indicates the token used to start the next query.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public class ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations : TeaModel {
             /// <summary>
             /// <para>The time when the association was created.</para>
-            /// <para>The time is displayed in UTC in the YYYY-MM-DDThh:mm:ssZ format.</para>
+            /// <para>The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-29T09:30:29Z</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string AssociationTime { get; set; }
 
             /// <summary>
-            /// <para>The certificate ID.</para>
+            /// <para>The ID of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6bfe4218-ea1d****</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string CertificateId { get; set; }
 
             /// <summary>
-            /// <para>The certificate type.</para>
+            /// <para>The certificate type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>Encryption</b>: encryption certificate.</para>
             /// </description></item>

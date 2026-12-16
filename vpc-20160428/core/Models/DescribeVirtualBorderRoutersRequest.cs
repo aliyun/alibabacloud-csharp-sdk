@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<DescribeVirtualBorderRoutersRequestFilter> Filter { get; set; }
         public class DescribeVirtualBorderRoutersRequestFilter : TeaModel {
             /// <summary>
-            /// <para>The filter key. You can specify up to five filter keys. Valid values:</para>
+            /// <para>The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:</para>
             /// <list type="bullet">
             /// <item><description><para><b>PhysicalConnectionId</b>: instance ID of the Express Connect circuit.</para>
             /// </description></item>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The filter value corresponding to the filter key. You can specify multiple filter values for a single filter key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.</para>
+            /// <para>The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values are evaluated by using the OR operator. If a resource matches one of the filter values, it matches the filter condition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>
@@ -55,11 +55,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to include VBRs that belong to other Alibaba Cloud accounts. Valid values:</para>
+        /// <para>Specifies whether to include cross-account VBRs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: includes VBRs that belong to other accounts.</para>
+        /// <item><description><para><b>true</b>: Include.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): does not include VBRs that belong to other accounts.</para>
+        /// <item><description><para><b>false</b> (default): Do not include.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page in a paging query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries per page in a paging query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -106,7 +106,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group. For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94475.html">What is a resource group?</a>.</para>
+        /// <para>The ID of the resource group.</para>
+        /// <para>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94475.html">What is a resource group?</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmxazb4ph6aiy****</para>
@@ -131,7 +132,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<DescribeVirtualBorderRoutersRequestTags> Tags { get; set; }
         public class DescribeVirtualBorderRoutersRequestTags : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string. A tag key can be up to 128 characters in length, cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string.</para>
+            /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceDept</para>
@@ -141,7 +143,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string. A tag value can be up to 128 characters in length, cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</para>
+            /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>

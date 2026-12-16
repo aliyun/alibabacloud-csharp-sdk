@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class CreateSnatEntryRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The ClientToken parameter can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The <c>ClientToken</c> parameter supports only ASCII characters.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
@@ -24,11 +24,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only perform a dry run on the request. Valid values:</para>
+        /// <para>Specifies whether to only perform a dry run for the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The system performs a dry run on the request without creating the SNAT entry. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</para>
+        /// <item><description><para><b>true</b>: performs a dry run for the request without creating the SNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b> (default): The system sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the SNAT entry is created.</para>
+        /// <item><description><para><b>false</b> (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the SNAT entry is created.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -42,13 +42,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to enable EIP affinity. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b> (default): EIP affinity is disabled.</para>
+        /// <item><description><para><b>0</b> (default): disables EIP affinity.</para>
         /// </description></item>
-        /// <item><description><para><b>1</b>: EIP affinity is enabled.</para>
+        /// <item><description><para><b>1</b>: enables EIP affinity.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>After you enable EIP affinity, if the SNAT entry is associated with multiple EIPs or NAT IP addresses, the same client uses the same EIP or NAT IP address to access the same destination IP address. Otherwise, the client randomly selects an EIP or NAT IP address from the associated EIPs or NAT IP addresses.</para>
+        /// <para>After you enable EIP affinity, if the SNAT entry is associated with multiple EIPs or NAT IP addresses, the same client uses the same EIP or NAT IP address to access the same destination IP address. Otherwise, the client randomly selects an EIP or NAT IP address from the associated EIPs or NAT IP addresses for access.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -61,8 +61,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The source matching type of the SNAT entry. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CIDR: matches the source CIDR block. This is the default value.</description></item>
-        /// <item><description>TUNNEL: matches the tunnel. When this value is specified, both SourceVSwitchId and SourceCIDR can be left empty.</description></item>
+        /// <item><description>CIDR: Matches the source CIDR block. This is the default value.</description></item>
+        /// <item><description>TUNNEL: Matches the tunnel. When this value is specified, both SourceVSwitchId and SourceCIDR can be left empty.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,9 +73,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string MatchType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the elastic network interface (ENI).</para>
+        /// <para>The ID of the elastic network interface controller (NIC).</para>
         /// <remarks>
-        /// <para>The IPv4 addresses of the elastic network interface (ENI) are used as the SNAT IP addresses.</para>
+        /// <para>The IPv4 addresses of the elastic network interface controller (NIC) are used as the SNAT addresses.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the NAT gateway. </para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string SnatEntryName { get; set; }
 
         /// <summary>
-        /// <para>When you create an SNAT entry for an Internet NAT gateway:</para>
+        /// <para>When you add an SNAT entry to an Internet NAT gateway:</para>
         /// <list type="bullet">
         /// <item><description><para>The SnatIp parameter is required.</para>
         /// </description></item>
@@ -137,13 +137,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you specify multiple EIPs to configure an SNAT IPAM pool, service connections are allocated to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be unbalanced. We recommend that you add all EIPs to the same Internet Shared Bandwidth to prevent service interruptions caused by the bandwidth limit of a single EIP.</para>
+        /// <para>If you specify multiple EIPs to configure an SNAT IP address pool, service connections are distributed to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be uneven. We recommend that you add all EIPs to the same Internet Shared Bandwidth instance to prevent service interruptions caused by the bandwidth limit of a single EIP.</para>
         /// </remarks>
-        /// <para>When you create an SNAT entry for a VPC NAT gateway:</para>
+        /// <para>When you add an SNAT entry to a VPC NAT gateway:</para>
         /// <list type="bullet">
         /// <item><description><para>This parameter specifies the NAT IP addresses in the SNAT entry. Separate multiple NAT IP addresses with commas (,).</para>
         /// </description></item>
-        /// <item><description><para>You must specify either the SnatIp parameter or the NetworkInterfaceId parameter.</para>
+        /// <item><description><para>You must specify either SnatIp or NetworkInterfaceId.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -166,20 +166,20 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string SnatTableId { get; set; }
 
         /// <summary>
-        /// <para>The CIDR block of a VPC, vSwitch, or ECS instance. You can also specify any custom CIDR block.</para>
+        /// <para>The CIDR block of the VPC, vSwitch, or ECS instance. You can also specify a custom CIDR block.</para>
         /// <para>SNAT entries support the following granularities: </para>
         /// <list type="bullet">
-        /// <item><description><para>VPC granularity: The CIDR block of the VPC where the NAT gateway is deployed. All ECS instances in the VPC can access the Internet or external networks through SNAT rules.</para>
+        /// <item><description><para>VPC granularity: the CIDR block of the VPC where the NAT gateway is deployed. All ECS instances in the VPC can access the Internet or external networks through the SNAT rule.</para>
         /// </description></item>
-        /// <item><description><para>vSwitch granularity: The CIDR block of a specified vSwitch (such as 192.168.1.0/24). All ECS instances in the vSwitch can access the Internet or external networks through SNAT rules.</para>
+        /// <item><description><para>flow log for a vSwitch: the CIDR block of a specified vSwitch, such as 192.168.1.0/24. All ECS instances in the vSwitch can access the Internet or external networks through the SNAT rule.</para>
         /// </description></item>
-        /// <item><description><para>ECS instance granularity: The IP address of a specified ECS instance (such as 192.168.1.1/32). The ECS instance can access the Internet or external networks through SNAT rules.</para>
+        /// <item><description><para>ECS instance granularity: the IP address of a specified ECS instance, such as 192.168.1.1/32. The ECS instance can access the Internet or external networks through the SNAT rule.</para>
         /// </description></item>
-        /// <item><description><para>Custom CIDR block: Any specified CIDR block. All ECS instances within the CIDR block can access the Internet or external networks through the SNAT feature.</para>
+        /// <item><description><para>Custom CIDR block: all ECS instances within the specified CIDR block can access the Internet or external networks through the SNAT service.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>You must specify either the <b>SourceCIDR</b> parameter or the <b>SourceVSwtichId</b> parameter, but not both.</para>
+        /// <para>You must specify either the <b>SourceCIDR</b> parameter or the <b>SourceVSwitchId</b> parameter, but you cannot specify both.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -192,13 +192,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The ID of the vSwitch.</para>
         /// <list type="bullet">
-        /// <item><description><para>When you create an SNAT entry for an Internet NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access the Internet through the SNAT rule. If you specify multiple EIPs to configure an SNAT IPAM pool, service connections are allocated to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be unbalanced. We recommend that you add all EIPs to the same Internet Shared Bandwidth to prevent service interruptions caused by the bandwidth limit of a single EIP.</para>
+        /// <item><description><para>When you add an SNAT entry to an Internet NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access the Internet through the SNAT rule. If you specify multiple EIPs to configure an SNAT IP address pool, service connections are distributed to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be uneven. We recommend that you add all EIPs to the same Internet Shared Bandwidth instance to prevent service interruptions caused by the bandwidth limit of a single EIP.</para>
         /// </description></item>
-        /// <item><description><para>When you create an SNAT entry for a VPC NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access external networks through the SNAT rule.</para>
+        /// <item><description><para>When you add an SNAT entry to a VPC NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access external networks through the SNAT rule.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>You must specify either the <b>SourceCIDR</b> parameter or the <b>SourceVSwitchId</b> parameter.</para>
+        /// <para>You must specify either <b>SourceCIDR</b> or <b>SourceVSwitchId</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

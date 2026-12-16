@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListTrafficMirrorFiltersRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return for the current request. Valid values: <b>1</b> to <b>100</b>. Default value: <b>10</b>.</para>
+        /// <para>The maximum number of entries to return for the current query. Valid values: <b>1</b> to <b>100</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that indicates whether a next query is available. Valid values:</para>
+        /// <para>The token used to query the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>For the first query or when no subsequent query is required, leave this parameter empty.</description></item>
-        /// <item><description>If a subsequent query is required, set the value to the NextToken value returned by the previous API call.</description></item>
+        /// <item><description>If this is the first query or no subsequent query is required, you do not need to specify this parameter.</description></item>
+        /// <item><description>If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<ListTrafficMirrorFiltersRequestTags> Tags { get; set; }
         public class ListTrafficMirrorFiltersRequestTags : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</para>
+            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</para>
             /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</para>
+            /// <para>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</para>
             /// <para>A tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The instance IDs of the traffic mirror filters. The maximum value of <b>N</b> is <b>100</b>, which means that you can query up to 100 filters at a time.</para>
+        /// <para>The instance IDs of the traffic mirror filters. The maximum value of <b>N</b> is <b>100</b>, which means you can query up to 100 traffic mirror filters at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tmf-j6cmls82xnc86vtpe****</para>

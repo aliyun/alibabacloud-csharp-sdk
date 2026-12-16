@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class DescribeExpressConnectTrafficQosResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries on the current page.</para>
+        /// <para>The total number of entries returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Count { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries per page. Valid values: <b>1 to 100</b>. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,12 +30,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. Valid values:</para>
+        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results.</para>
         /// <list type="bullet">
-        /// <item><description><para>Leave empty for the first query or when no next query is required.</para>
-        /// </description></item>
-        /// <item><description><para>If a next query is required, set the value to the <b>NextToken</b> value returned by the previous API call.</para>
-        /// </description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next page exists.</description></item>
+        /// <item><description>If a value is returned for <b>NextToken</b>, the value can be used in the next request to retrieve a new page of results.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,31 +44,31 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The list of QoS policies.</para>
+        /// <para>The information about QoS policies.</para>
         /// </summary>
         [NameInMap("QosList")]
         [Validation(Required=false)]
         public List<DescribeExpressConnectTrafficQosResponseBodyQosList> QosList { get; set; }
         public class DescribeExpressConnectTrafficQosResponseBodyQosList : TeaModel {
             /// <summary>
-            /// <para>The list of associated instances.</para>
+            /// <para>The information about the instances to which the QoS policy is associated.</para>
             /// </summary>
             [NameInMap("AssociatedInstanceList")]
             [Validation(Required=false)]
             public List<DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList> AssociatedInstanceList { get; set; }
             public class DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList : TeaModel {
                 /// <summary>
-                /// <para>The ID of the associated instance.</para>
+                /// <para>The ID of the instance to which the QoS policy is associated.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>pc-bp159zj8zujwy3p07****</para>
+                /// <para>pc-bp159zj8zujwy3p07j83e</para>
                 /// </summary>
                 [NameInMap("InstanceId")]
                 [Validation(Required=false)]
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The configuration progress of the associated instance. Valid values: <b>0</b> to <b>100</b>.</para>
+                /// <para>The configuration progress of the instance to which the QoS policy is associated. Valid values: <b>0</b> to <b>100</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -80,14 +78,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public int? InstanceProgressing { get; set; }
 
                 /// <summary>
-                /// <para>The status of the associated instance. Valid values:</para>
+                /// <para>The state of the instance to which the QoS policy is associated. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Normal</b>: The instance is available.</para>
-                /// </description></item>
-                /// <item><description><para><b>Configuring</b>: The instance is being configured.</para>
-                /// </description></item>
-                /// <item><description><para><b>Deleting</b>: The instance is being deleted.</para>
-                /// </description></item>
+                /// <item><description><b>Normal</b>: The instance is available.</description></item>
+                /// <item><description><b>Configuring</b>: The instance is being configured.</description></item>
+                /// <item><description><b>Deleting</b>: The instance is being deleted.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -98,7 +93,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string InstanceStatus { get; set; }
 
                 /// <summary>
-                /// <para>The type of the associated instance. Valid value: <b>PHYSICALCONNECTION</b> (Express Connect circuit).</para>
+                /// <para>The type of the instance to which the QoS policy is associated. Only <b>PHYSICALCONNECTION</b> is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PHYSICALCONNECTION</para>
@@ -110,7 +105,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             }
 
             /// <summary>
-            /// <para>The overall configuration progress of the QoS policy. Valid values: <b>0</b> to <b>100</b>.</para>
+            /// <para>The configuration progress of the QoS policy. Valid values: <b>0</b> to <b>100</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -120,8 +115,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public int? Progressing { get; set; }
 
             /// <summary>
-            /// <para>The description of the QoS policy. </para>
-            /// <para>The description must be <b>0</b> to <b>256</b> characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The description of the QoS policy.</para>
+            /// <para>The description can be up to 256 characters in length. It cannot start with <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qos-test</para>
@@ -141,8 +136,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string QosId { get; set; }
 
             /// <summary>
-            /// <para>The name of the QoS policy. </para>
-            /// <para>The name must be <b>0</b> to <b>128</b> characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The name of the QoS policy.</para>
+            /// <para>The name can be up to 128 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qos-test</para>
@@ -152,19 +147,17 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string QosName { get; set; }
 
             /// <summary>
-            /// <para>The list of QoS queues.</para>
+            /// <para>The information about the QoS queues.</para>
             /// </summary>
             [NameInMap("QueueList")]
             [Validation(Required=false)]
             public List<DescribeExpressConnectTrafficQosResponseBodyQosListQueueList> QueueList { get; set; }
             public class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList : TeaModel {
                 /// <summary>
-                /// <para>The bandwidth percentage of the QoS queue.</para>
+                /// <para>The percentage of bandwidth allocated to a QoS queue.</para>
                 /// <list type="bullet">
-                /// <item><description><para>When the QoS queue type is <b>Medium</b>, this parameter is required. Valid values: <b>1</b> to <b>100</b>.</para>
-                /// </description></item>
-                /// <item><description><para>When the QoS queue type is <b>Default</b>, the value of this parameter is &quot;-&quot;.</para>
-                /// </description></item>
+                /// <item><description>If QueueType is set to <b>Medium</b>, this parameter is required. Valid values: <b>1</b> to <b>100</b>.</description></item>
+                /// <item><description>If QueueType is set to <b>Default</b>, a value of - is returned.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -178,7 +171,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <para>The ID of the QoS policy.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>qos-pksbqfmotl5hzq****</para>
+                /// <para>qos-pksbqfmotl5hzqmhf8</para>
                 /// </summary>
                 [NameInMap("QosId")]
                 [Validation(Required=false)]
@@ -186,7 +179,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
                 /// <summary>
                 /// <para>The description of the QoS queue.</para>
-                /// <para>The description must be <b>0</b> to <b>256</b> characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+                /// <para>The description can be up to <b>256</b> characters in length. It cannot start with <c>http://</c> or <c>https://</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qos-queue-test</para>
@@ -199,7 +192,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <para>The ID of the QoS queue.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>qos-queue-9nyx2u7n71s2rc****</para>
+                /// <para>qos-queue-9nyx2u7n71s2rcy4n5</para>
                 /// </summary>
                 [NameInMap("QueueId")]
                 [Validation(Required=false)]
@@ -207,7 +200,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
                 /// <summary>
                 /// <para>The name of the QoS queue.</para>
-                /// <para>The name must be <b>0</b> to <b>128</b> characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+                /// <para>The name can be up to <b>128</b> characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qos-queue-test</para>
@@ -219,15 +212,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 /// <summary>
                 /// <para>The type of the QoS queue. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>High</b>: High-priority queue.</para>
-                /// </description></item>
-                /// <item><description><para><b>Medium</b>: Medium-priority queue.</para>
-                /// </description></item>
-                /// <item><description><para><b>Default</b>: Default-priority queue.</para>
-                /// </description></item>
+                /// <item><description><b>High</b>: high-priority queue.</description></item>
+                /// <item><description><b>Medium</b>: standard queue.</description></item>
+                /// <item><description><b>Default</b>: default queue.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>You cannot create a default-priority queue.</para>
+                /// <para>You cannot create a default queue.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -238,14 +228,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string QueueType { get; set; }
 
                 /// <summary>
-                /// <para>The status of the QoS queue. Valid values:</para>
+                /// <para>The state of the QoS queue. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>Normal</b>: The queue is available.</para>
-                /// </description></item>
-                /// <item><description><para><b>Configuring</b>: The queue is being configured.</para>
-                /// </description></item>
-                /// <item><description><para><b>Deleting</b>: The queue is being deleted.</para>
-                /// </description></item>
+                /// <item><description><b>Normal</b>: The QoS queue is available.</description></item>
+                /// <item><description><b>Configuring</b>: The QoS queue is being configured.</description></item>
+                /// <item><description><b>Deleting</b>: The QoS queue is being deleted.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -268,15 +255,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The status of the QoS policy. Valid values:</para>
+            /// <para>The state of the QoS policy. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Normal</b>: The QoS policy is available.</para>
-            /// </description></item>
-            /// <item><description><para><b>Configuring</b>: The QoS policy is being configured.</para>
-            /// </description></item>
+            /// <item><description><b>Normal</b>: The QoS policy is available.</description></item>
+            /// <item><description><b>Configuring</b>: The QoS policy is being configured.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>When a QoS policy is in the Configuring state, most creation, update, and deletion operations for QoS policies, QoS queues, and QoS rules are restricted.</para>
+            /// <para>If a QoS policy is in the Configuring state, you cannot perform most of the operations to create, update, or delete QoS policies, QoS queues, or QoS rules.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -287,14 +272,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The tags of the resource.</para>
+            /// <para>The tag list.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
             public List<DescribeExpressConnectTrafficQosResponseBodyQosListTags> Tags { get; set; }
             public class DescribeExpressConnectTrafficQosResponseBodyQosListTags : TeaModel {
                 /// <summary>
-                /// <para>The tag key of the resource.</para>
+                /// <para>The tag key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FinanceDept</para>
@@ -304,7 +289,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The tag value of the resource.</para>
+                /// <para>The tag value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FinanceJoshua</para>
@@ -328,7 +313,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The number of returned entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

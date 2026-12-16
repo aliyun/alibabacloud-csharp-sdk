@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether a next query token exists. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query exists.</description></item>
-        /// <item><description>If <b>NextToken</b> has a return value, the value is the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no next query is to be sent.</description></item>
+        /// <item><description>If <b>NextToken</b> has a return value, the value indicates the token for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <para>The physical location of the access device for the Express Connect circuit.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Yuhang Economic Development Zone, XX Intersection, Yuhang XX Data Center, Room E***</para>
+            /// <para>Intersection of XXX, Yuhang Economic Development Zone, Yuhang XX Data Center, Room E***</para>
             /// </summary>
             [NameInMap("AdLocation")]
             [Validation(Required=false)]
             public string AdLocation { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account ID of the shared Express Connect circuits owner.</para>
+            /// <para>The Alibaba Cloud account ID of the owner of shared Express Connect circuits.</para>
             /// 
             /// <b>Example:</b>
             /// <para>15346073170691****</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string AliUid { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth of the Express Connect circuit. Unit: Mbit/s.</para>
+            /// <para>The bandwidth of the Express Connect circuit. Unit: Mbps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -104,8 +104,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <para>The business status of the Express Connect circuit. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Normal</b>: Enabled.</description></item>
-            /// <item><description><b>FinancialLocked</b>: Locked due to overdue payment.</description></item>
-            /// <item><description><b>SecurityLocked</b>: Locked for security reasons.</description></item>
+            /// <item><description><b>FinancialLocked</b>: Locked due to overdue payments.</description></item>
+            /// <item><description><b>SecurityLocked</b>: Locked due to security reasons.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The billing method of the Express Connect circuit.</para>
-            /// <para>Valid values: <b>Prepaid</b>, which indicates subscription.</para>
+            /// <para>Valid value: <b>Prepaid</b>, which indicates subscription.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Prepaid</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string CircuitCode { get; set; }
 
             /// <summary>
-            /// <para>The time when the Express Connect circuit was created. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the Express Connect circuit was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-08T12:20:55Z</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The time when the Express Connect circuit was enabled. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the Express Connect circuit was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-10-08T10:44:00Z</para>
@@ -167,8 +167,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string EnabledTime { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the shared Express Connect circuits.</para>
-            /// <para>The time is displayed in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The expiration time of shared Express Connect circuits.</para>
+            /// <para>The time is displayed in the YYYY-MM-DDThh:mm:ssZ format in UTC based on the ISO 8601 standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-11-08T16:00:00Z</para>
@@ -178,8 +178,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The expected bandwidth value of the shared Express Connect circuits. The expected bandwidth value takes effect only after payment is completed.</para>
-            /// <para>Unit: <b>M</b> indicates Mbit/s, and <b>G</b> indicates Gbit/s.</para>
+            /// <para>The expected bandwidth of shared Express Connect circuits. The expected bandwidth takes effect only after the payment is completed.</para>
+            /// <para>Unit: <b>M</b> indicates Mbps, and <b>G</b> indicates Gbps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50M</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string ExpectSpec { get; set; }
 
             /// <summary>
-            /// <para>The carrier that provides the physical line for access. Valid values:</para>
+            /// <para>The carrier that provides the physical connection. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>CT</b>: China Telecom.</description></item>
             /// <item><description><b>CU</b>: China Unicom.</description></item>
@@ -209,13 +209,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The status of the Letter of Authorization (LOA). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Applying</b>: The LOA application is being processed.</description></item>
-            /// <item><description><b>Accept</b>: The LOA application is approved.</description></item>
-            /// <item><description><b>Available</b>: The LOA is available.</description></item>
-            /// <item><description><b>Rejected</b>: The LOA application is rejected.</description></item>
-            /// <item><description><b>Completing</b>: The Express Connect circuit is under construction.</description></item>
-            /// <item><description><b>Complete</b>: The Express Connect circuit construction is complete.</description></item>
-            /// <item><description><b>Deleted</b>: The LOA is deleted.</description></item>
+            /// <item><description><b>Applying</b>: Applying for the LOA.</description></item>
+            /// <item><description><b>Accept</b>: LOA application approved.</description></item>
+            /// <item><description><b>Available</b>: LOA available.</description></item>
+            /// <item><description><b>Rejected</b>: LOA application rejected.</description></item>
+            /// <item><description><b>Completing</b>: Under construction for the Express Connect circuit.</description></item>
+            /// <item><description><b>Complete</b>: Construction for the Express Connect circuit completed.</description></item>
+            /// <item><description><b>Deleted</b>: LOA deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -236,10 +236,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The payer of the shared Express Connect circuits. Valid values:</para>
+            /// <para>The payer of the shared Express Connect circuit. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PayByPhysicalConnectionOwner</b>: The owner of the Express Connect circuit associated with the shared Express Connect circuits is the payer.</description></item>
-            /// <item><description><b>PayByVirtualPhysicalConnectionOwner</b>: The owner of the shared Express Connect circuits is the payer.</description></item>
+            /// <item><description><b>PayByPhysicalConnectionOwner</b>: The owner of the Express Connect circuit associated with the shared Express Connect circuit is the payer.</description></item>
+            /// <item><description><b>PayByVirtualPhysicalConnectionOwner</b>: The owner of the shared Express Connect circuit is the payer.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string OrderMode { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account ID that owns the Express Connect circuit.</para>
+            /// <para>The Alibaba Cloud account ID of the Express Connect circuit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>18311773240248****</para>
@@ -270,17 +270,17 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string ParentPhysicalConnectionId { get; set; }
 
             /// <summary>
-            /// <para>The geographic location of the on-premises data center.</para>
+            /// <para>The geographical location of the on-premises data center.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>No. XX, XX Street, XX District, Hangzhou, Zhejiang Province</para>
+            /// <para>No. XX, XX Street, XX District, Hangzhou, Zhejiang</para>
             /// </summary>
             [NameInMap("PeerLocation")]
             [Validation(Required=false)]
             public string PeerLocation { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the shared Express Connect circuits.</para>
+            /// <para>The instance ID of shared Express Connect circuits.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pc-bp1mrgfbtmc9brre7****</para>
@@ -300,12 +300,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string PortNumber { get; set; }
 
             /// <summary>
-            /// <para>The port type of the access device for the Express Connect circuit. Valid values:</para>
+            /// <para>The type of the access port for the Express Connect circuit. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>100Base-T</b>: 100M Ethernet port.</description></item>
-            /// <item><description><b>1000Base-T</b>: GE electrical port.</description></item>
+            /// <item><description><b>1000Base-T</b>: 1 GE port.</description></item>
             /// <item><description><b>1000Base-LX</b>: GE single-mode optical port (10 km).</description></item>
-            /// <item><description><b>10GBase-T</b>: 10 GE electrical port.</description></item>
+            /// <item><description><b>10GBase-T</b>: 10 GE port.</description></item>
             /// <item><description><b>10GBase-LR</b>: 10 GE single-mode optical port (10 km).</description></item>
             /// <item><description><b>40GBase-LR</b>: 40 GE single-mode optical port.</description></item>
             /// <item><description><b>100GBase-LR</b>: 100 GE single-mode optical port.</description></item>
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string RedundantPhysicalConnectionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group to which the shared Express Connect circuits belong.</para>
+            /// <para>The ID of the resource group to which shared Express Connect circuits belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfm3wmsyui****</para>
@@ -353,8 +353,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth value of the shared Express Connect circuits.</para>
-            /// <para>Unit: <b>M</b> indicates Mbit/s, and <b>G</b> indicates Gbit/s.</para>
+            /// <para>The bandwidth of shared Express Connect circuits.</para>
+            /// <para>Unit: <b>M</b> indicates Mbps, and <b>G</b> indicates Gbps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50M</para>
@@ -366,13 +366,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The status of the Express Connect circuit. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Initial</b>: The application is under review.</description></item>
-            /// <item><description><b>Approved</b>: The application is approved.</description></item>
-            /// <item><description><b>Allocating</b>: Resources are being allocated.</description></item>
-            /// <item><description><b>Allocated</b>: Under construction.</description></item>
-            /// <item><description><b>Confirmed</b>: Waiting for user confirmation.</description></item>
+            /// <item><description><b>Initial</b>: Applying.</description></item>
+            /// <item><description><b>Approved</b>: Approved.</description></item>
+            /// <item><description><b>Allocating</b>: Allocating resources.</description></item>
+            /// <item><description><b>Allocated</b>: Under construction for connection.</description></item>
+            /// <item><description><b>Confirmed</b>: Pending user confirmation.</description></item>
             /// <item><description><b>Enabled</b>: Enabled.</description></item>
-            /// <item><description><b>Rejected</b>: The application is rejected.</description></item>
+            /// <item><description><b>Rejected</b>: Rejected.</description></item>
             /// <item><description><b>Canceled</b>: Canceled.</description></item>
             /// <item><description><b>Allocation Failed</b>: Resource allocation failed.</description></item>
             /// <item><description><b>Terminated</b>: Terminated.</description></item>
@@ -386,7 +386,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The tag list.</para>
+            /// <para>The list of tags.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
@@ -394,7 +394,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public class ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnectionsTags : TeaModel {
                 /// <summary>
                 /// <para>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</para>
-                /// <para>The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+                /// <para>The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FinanceDept</para>
@@ -405,7 +405,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
                 /// <summary>
                 /// <para>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</para>
-                /// <para>The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+                /// <para>The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FinanceJoshua</para>
@@ -427,10 +427,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The business status of the shared Express Connect circuits. Valid values:</para>
+            /// <para>The business status of shared Express Connect circuits. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Confirmed</b>: The shared Express Connect circuits have been accepted.</description></item>
-            /// <item><description><b>UnConfirmed</b>: The shared Express Connect circuits have not been accepted.</description></item>
+            /// <item><description><b>Confirmed</b>: The shared Express Connect circuits have been confirmed and accepted.</description></item>
+            /// <item><description><b>UnConfirmed</b>: The shared Express Connect circuits have not been confirmed and accepted.</description></item>
             /// <item><description><b>Deleted</b>: The shared Express Connect circuits have been deleted.</description></item>
             /// </list>
             /// 
@@ -442,7 +442,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string VirtualPhysicalConnectionStatus { get; set; }
 
             /// <summary>
-            /// <para>The VLAN ID of the shared Express Connect circuits.</para>
+            /// <para>The VLAN ID of shared Express Connect circuits.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

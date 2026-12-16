@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. Valid values:</para>
+        /// <para>The token used to retrieve the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is required.</description></item>
-        /// <item><description>If <b>NextToken</b> is returned, the value indicates the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent pages are available.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value is the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,21 +34,21 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The details of the prefix lists.</para>
+        /// <para>The information about the prefix lists returned.</para>
         /// </summary>
         [NameInMap("PrefixLists")]
         [Validation(Required=false)]
         public List<ListPrefixListsResponseBodyPrefixLists> PrefixLists { get; set; }
         public class ListPrefixListsResponseBodyPrefixLists : TeaModel {
             /// <summary>
-            /// <para>The Classless Inter-Domain Routing information of the prefix list.</para>
+            /// <para>The Classless Inter-Domain Routing block information of the prefix list.</para>
             /// </summary>
             [NameInMap("CidrBlocks")]
             [Validation(Required=false)]
             public List<string> CidrBlocks { get; set; }
 
             /// <summary>
-            /// <para>The time when the prefix list was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+            /// <para>The time when the prefix list was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-07-12T14:22:32Z</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string IpVersion { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries of Classless Inter-Domain Routing in the prefix list.</para>
+            /// <para>The maximum number of entries for Classless Inter-Domain Routing blocks in the prefix list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string PrefixListType { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the prefix list.</para>
+            /// <para>The ID of the region where the prefix list resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -172,8 +172,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The sharing type of the prefix list. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Shared</b>: The prefix list is shared.</description></item>
-            /// <item><description>Empty: The prefix list is not shared.</description></item>
+            /// <item><description><b>Shared</b>: The prefix list is a shared prefix list.</description></item>
+            /// <item><description>Empty: The prefix list is not a shared prefix list.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The list of tags.</para>
+            /// <para>The tags.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]

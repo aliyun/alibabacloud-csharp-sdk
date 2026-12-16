@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class AllocateEipAddressRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the special activity. You do not need to specify this parameter.</para>
+        /// <para>The ID of the special activity. You do not need to configure this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -22,12 +22,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic payment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): disables automatic payment. After an order is generated, you must go to the User Center to complete the payment.</para>
+        /// <item><description><para><b>false</b> (default): disables automatic payment. After an order is generated, you must go to the Billing Management console to complete the payment.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: enables automatic payment. The order is automatically paid.</para>
+        /// <item><description><para><b>true</b>: enables automatic payment. The system automatically pays for the order.</para>
         /// </description></item>
         /// </list>
-        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>. If <b>InstanceChargeType</b> is set to <b>PostPaid</b>, you do not need to specify this parameter.</para>
+        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>. You do not need to specify this parameter if <b>InstanceChargeType</b> is set to <b>PostPaid</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// </list>
         /// <para>For more information about BGP (Multi-ISP) and BGP (Multi-ISP) Pro lines, see <a href="https://help.aliyun.com/document_detail/32321.html">EIP line types</a>.</para>
         /// <list type="bullet">
-        /// <item><description>If you are a whitelisted user of single-ISP bandwidth, you can also select the following types:<list type="bullet">
+        /// <item><description>If you are a single-ISP bandwidth whitelist user, you can also shift to the following types:<list type="bullet">
         /// <item><description><b>ChinaTelecom</b>: China Telecom</description></item>
         /// <item><description><b>ChinaUnicom</b>: China Unicom</description></item>
         /// <item><description><b>ChinaMobile</b>: China Mobile</description></item>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>The subscription duration.</para>
         /// <para>If <b>PricingCycle</b> is set to <b>Month</b>, valid values for <b>Period</b> are <b>1</b> to <b>9</b>.</para>
         /// <para>If <b>PricingCycle</b> is set to <b>Year</b>, valid values for <b>Period</b> are <b>1</b> to <b>5</b>.</para>
-        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>. If <b>InstanceChargeType</b> is set to <b>PostPaid</b>, you do not need to specify this parameter.</para>
+        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>. You do not need to specify this parameter if <b>InstanceChargeType</b> is set to <b>PostPaid</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -215,10 +215,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The billing cycle of the subscription. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Month</b> (default): monthly subscription.</description></item>
-        /// <item><description><b>Year</b>: yearly subscription.</description></item>
+        /// <item><description><b>Month</b> (default): monthly billing.</description></item>
+        /// <item><description><b>Year</b>: yearly billing.</description></item>
         /// </list>
-        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>. If <b>InstanceChargeType</b> is set to <b>PostPaid</b>, you do not need to specify this parameter.</para>
+        /// <para>This parameter is required if <b>InstanceChargeType</b> is set to <b>PrePaid</b>. You do not need to specify this parameter if <b>InstanceChargeType</b> is set to <b>PostPaid</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -228,9 +228,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string PricingCycle { get; set; }
 
         /// <summary>
-        /// <para>The ID of the IP address pool.</para>
-        /// <para>The EIP is allocated from the IP address pool.</para>
-        /// <para>By default, the IP address pool feature is disabled. To use this feature, apply for the IP address pool quota privilege quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas privilege quota Center</a>.</para>
+        /// <para>The ID of the IPAM pool.</para>
+        /// <para>The EIP is allocated from this IPAM pool.</para>
+        /// <para>By default, the IPAM pool feature is not available. To use this feature, apply for the IPAM pool privilege quota in Quota Center to upgrade your quota. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pippool-2vc0kxcedhquybdsz****</para>
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the EIP.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -274,13 +274,13 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <list type="bullet">
         /// <item><description><para>If this parameter is left empty, Anti-DDoS Basic is used by default.</para>
         /// </description></item>
-        /// <item><description><para>If this parameter is set to <b>AntiDDoS_Enhanced</b>, Anti-DDoS Pro/Premium is used.</para>
+        /// <item><description><para>If this parameter is set to <b>AntiDDoS_Enhanced</b>, Anti-DDoS (Enhanced) is used.</para>
         /// </description></item>
         /// </list>
         /// <para>You can specify only one security protection level.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>AntiDDoS_Enhanced</para>
+        /// <para>[&quot;AntiDDoS_Enhanced&quot;]</para>
         /// </summary>
         [NameInMap("SecurityProtectionTypes")]
         [Validation(Required=false)]
@@ -294,8 +294,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<AllocateEipAddressRequestTag> Tag { get; set; }
         public class AllocateEipAddressRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</para>
-            /// <para>A tag key can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</para>
+            /// <para>A tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -305,7 +305,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. If you specify this parameter, you cannot specify an empty string. A tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <para>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. If you specify this parameter, you cannot enter an empty string. A tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FinanceJoshua</para>

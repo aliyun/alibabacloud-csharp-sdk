@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class DescribeVSwitchesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run on the request. Valid values:</para>
+        /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: performs only a dry run. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</description></item>
+        /// <item><description><b>true</b>: The system prechecks the request without creating resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,9 +26,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to query the vSwitches that have IPv6 CIDR blocks enabled in the specified region. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</para>
+        /// <item><description><para><b>true</b>: Queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</para>
+        /// <item><description><para><b>false</b>: Does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</para>
         /// </description></item>
         /// </list>
         /// <para>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? EnableIpv6 { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query the IPv6-only vSwitches in the specified region. Valid values:</para>
+        /// <para>Specifies whether to query the IPv6 single-stack vSwitches in the specified region. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: queries the IPv6-only vSwitches in the specified region.</description></item>
-        /// <item><description><b>false</b>: queries the non-IPv6-only vSwitches in the specified region.</description></item>
+        /// <item><description><b>true</b>: Queries the IPv6 single-stack vSwitches in the specified region.</description></item>
+        /// <item><description><b>false</b>: Queries the vSwitches that are not IPv6 single-stack in the specified region.</description></item>
         /// </list>
         /// <para>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</para>
         /// 
@@ -64,9 +64,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>Specifies whether to query the default vSwitch in the specified region. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: queries the default vSwitch in the specified region.  </para>
+        /// <item><description><para><b>true</b>: Queries the default vSwitch in the specified region.  </para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: does not query the default vSwitch in the specified region.</para>
+        /// <item><description><para><b>false</b>: Does not query the default vSwitch in the specified region.</para>
         /// </description></item>
         /// </list>
         /// <para>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region to which the vSwitch belongs. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>The region ID of the vSwitch. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <remarks>
         /// <para>You must specify at least one of the <b>RegionId</b> and <b>VpcId</b> parameters.</para>
         /// </remarks>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The ID of the vSwitch that you want to query.</para>
+        /// <para>The ID of the vSwitch.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsw-23dscddcffvf3****</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string VSwitchName { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID for resource ownership.</para>
+        /// <para>The Alibaba Cloud account ID of the resource ownership.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2546073170691****</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? VSwitchOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC to which the vSwitch you want to query belongs. </para>
+        /// <para>The ID of the VPC to which the vSwitch to be queried belongs. </para>
         /// <remarks>
         /// <para>You must specify at least one of the <b>RegionId</b> and <b>VpcId</b> parameters.</para>
         /// </remarks>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the zone to which the vSwitch belongs. You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query zone IDs.</para>
+        /// <para>The zone ID of the vSwitch. You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query zone IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-d</para>

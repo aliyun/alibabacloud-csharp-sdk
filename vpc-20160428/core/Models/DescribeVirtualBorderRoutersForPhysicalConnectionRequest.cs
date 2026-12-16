@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<DescribeVirtualBorderRoutersForPhysicalConnectionRequestFilter> Filter { get; set; }
         public class DescribeVirtualBorderRoutersForPhysicalConnectionRequestFilter : TeaModel {
             /// <summary>
-            /// <para>The filter condition. You can specify up to five filter conditions. Supported filter conditions:</para>
+            /// <para>The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:</para>
             /// <list type="bullet">
             /// <item><description><para><b>PhysicalConnectionId</b>: instance ID of the Express Connect circuit.</para>
             /// </description></item>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The filter value corresponding to the filter condition. You can specify multiple filter values for a single filter condition. The filter values are evaluated by using the OR logical operator. If a resource matches one of the filter values, it matches the filter condition.</para>
+            /// <para>The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page during paging in a paged query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries per page for a paging query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string PhysicalConnectionId { get; set; }
 
         /// <summary>
-        /// <para>The region where the Express Connect circuit is located. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>The region where the Express Connect circuit is located. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

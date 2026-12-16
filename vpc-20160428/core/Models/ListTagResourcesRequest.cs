@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Valid values:</para>
+        /// <para>The token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Leave this parameter empty for the first request or if no subsequent query exists.</para>
+        /// <item><description><para>If this is the first query or no next query is required, leave this parameter empty.</para>
         /// </description></item>
-        /// <item><description><para>If a subsequent query exists, set this parameter to the <b>NextToken</b> value returned by the previous API call.</para>
+        /// <item><description><para>If a next query is required, set this parameter to the <b>NextToken</b> value returned from the previous API call.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the resource.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,25 +76,25 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>VPC</b>: virtual private cloud (VPC) instance.</description></item>
-        /// <item><description><b>VSWITCH</b>: virtual switch instance.</description></item>
-        /// <item><description><b>ROUTETABLE</b>: route table instance.</description></item>
-        /// <item><description><b>EIP</b>: elastic IP address (EIP) instance.</description></item>
-        /// <item><description><b>VPNGATEWAY</b>: VPN gateway instance.</description></item>
-        /// <item><description><b>NATGATEWAY</b>: NAT gateway instance.</description></item>
-        /// <item><description><b>COMMONBANDWIDTHPACKAGE</b>: Internet Shared Bandwidth instance.</description></item>
-        /// <item><description><b>PREFIXLIST</b>: prefix list instance.</description></item>
-        /// <item><description><b>PUBLICIPADDRESSPOOL</b>: IP IPAM pool instance.</description></item>
-        /// <item><description><b>IPV4GATEWAY</b>: IPv4 gateway instance.</description></item>
-        /// <item><description><b>IPV6GATEWAY</b>: IPv6 gateway instance.</description></item>
-        /// <item><description><b>NETWORKACL</b>: network ACL instance.</description></item>
-        /// <item><description><b>TRAFFICMIRRORFILTER</b>: traffic mirror filter instance.</description></item>
-        /// <item><description><b>TRAFFICMIRRORSESSION</b>: traffic mirror session instance.</description></item>
-        /// <item><description><b>FLOWLOG</b>: flow log instance.</description></item>
-        /// <item><description><b>HAVIP</b>: high-availability virtual IP address (HAVIP) instance.</description></item>
-        /// <item><description><b>DHCPOPTIONSSET</b>: DHCP options set instance.</description></item>
-        /// <item><description><b>GATEWAYENDPOINT</b>: gateway endpoint instance.</description></item>
-        /// <item><description><b>IPV6ADDRESS</b>: IPv6 address instance.</description></item>
+        /// <item><description><b>VPC</b>: virtual private cloud (VPC) instance</description></item>
+        /// <item><description><b>VSWITCH</b>: vSwitch instance</description></item>
+        /// <item><description><b>ROUTETABLE</b>: route table instance</description></item>
+        /// <item><description><b>EIP</b>: EIP instance</description></item>
+        /// <item><description><b>VPNGATEWAY</b>: VPN gateway instance</description></item>
+        /// <item><description><b>NATGATEWAY</b>: NAT gateway instance</description></item>
+        /// <item><description><b>COMMONBANDWIDTHPACKAGE</b>: Internet Shared Bandwidth instance</description></item>
+        /// <item><description><b>PREFIXLIST</b>: prefix list instance</description></item>
+        /// <item><description><b>PUBLICIPADDRESSPOOL</b>: IPAM pool instance</description></item>
+        /// <item><description><b>IPV4GATEWAY</b>: IPv4 gateway instance</description></item>
+        /// <item><description><b>IPV6GATEWAY</b>: IPv6 gateway instance</description></item>
+        /// <item><description><b>NETWORKACL</b>: network ACL instance</description></item>
+        /// <item><description><b>TRAFFICMIRRORFILTER</b>: traffic mirror filter instance</description></item>
+        /// <item><description><b>TRAFFICMIRRORSESSION</b>: traffic mirror session instance</description></item>
+        /// <item><description><b>FLOWLOG</b>: flow log instance</description></item>
+        /// <item><description><b>HAVIP</b>: high-availability virtual IP address instance</description></item>
+        /// <item><description><b>DHCPOPTIONSSET</b>: DHCP options set instance</description></item>
+        /// <item><description><b>GATEWAYENDPOINT</b>: gateway endpoint instance</description></item>
+        /// <item><description><b>IPV6ADDRESS</b>: IPv6 address instance</description></item>
         /// </list>
         /// <remarks>
         /// <para>The resource type value is case-insensitive.</para>
@@ -120,9 +120,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public class ListTagResourcesRequestTag : TeaModel {
             /// <summary>
             /// <para>The tag key of the resource. You can specify up to 20 tag keys.</para>
-            /// <para>A tag key can be up to 128 characters in length. It cannot be an empty string or start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag key can be up to 128 characters in length. It cannot be an empty string and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// <remarks>
-            /// <para>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>).</para>
+            /// <para>Specify at least one of the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) parameters.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -134,9 +134,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
             /// <summary>
             /// <para>The tag value of the resource. You can specify up to 20 tag values.</para>
-            /// <para>The tag value can be up to 128 characters in length and can be an empty string. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>A tag value can be up to 128 characters in length. It can be an empty string but cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// <remarks>
-            /// <para>Specify at least <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>).</para>
+            /// <para>Specify at least one of the <b>ResourceId.N</b> or <b>Tag.N</b> (<b>Tag.N.Key</b> and <b>Tag.N.Value</b>) parameters.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

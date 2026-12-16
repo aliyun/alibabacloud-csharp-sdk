@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. Valid values:</para>
+        /// <para>The token used to retrieve the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>For the first query or if no subsequent query is required, leave this parameter empty.</description></item>
-        /// <item><description>If a subsequent query is required, set the value to the NextToken value returned from the previous API call.</description></item>
+        /// <item><description>If this is the first request or no subsequent requests are to be sent, leave this parameter empty.</description></item>
+        /// <item><description>If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the prefix lists. Valid values of <b>N</b>: <b>1</b> to <b>100</b>, which means you can query up to 100 prefix lists at a time.</para>
+        /// <para>The IDs of the prefix lists to query. Valid values of <b>N</b>: <b>1</b> to <b>100</b>. You can specify up to 100 prefix list IDs at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-m5estsqsdqwg88hjf****</para>
@@ -52,8 +52,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<string> PrefixListIds { get; set; }
 
         /// <summary>
-        /// <para>The name of the prefix list.</para>
-        /// <para>The name must be 1 to 128 characters in length, and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The name of the prefix list to query.</para>
+        /// <para>The name must be 1 to 128 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name</para>
@@ -63,8 +63,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string PrefixListName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the prefix list.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The ID of the region where you want to query prefix lists.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags.</para>
+        /// <para>The tags.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

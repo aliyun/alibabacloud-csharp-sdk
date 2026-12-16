@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class GetIpv4GatewayAttributeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The creation time.</para>
+        /// <para>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-24T09:02:36Z</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The description of the IPv4 gateway.</para>
+        /// <para>The description of the IPv4 gateway instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>new</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv4GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The name of the IPv4 gateway.</para>
+        /// <para>The name of the IPv4 gateway instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>name</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Ipv4GatewayName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the route table associated with the IPv4 gateway.</para>
+        /// <para>The ID of the route table associated with the IPv4 gateway instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vtb-5ts0ohchwkp3dydt2****</para>
@@ -96,19 +96,19 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The status of the IPv4 gateway. Valid values:</para>
+        /// <para>The status of the IPv4 gateway instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Creating</b>: The IPv4 gateway is being created.</para>
+        /// <item><description><para><b>Creating</b>: The instance is being created.</para>
         /// </description></item>
-        /// <item><description><para><b>Created</b>: The IPv4 gateway is created and available.</para>
+        /// <item><description><para><b>Created</b>: The instance is created and available.</para>
         /// </description></item>
-        /// <item><description><para><b>Modifying</b>: The IPv4 gateway is being modified.</para>
+        /// <item><description><para><b>Modifying</b>: The instance is being modified.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleting</b>: The IPv4 gateway is being deleted.</para>
+        /// <item><description><para><b>Deleting</b>: The instance is being deleted.</para>
         /// </description></item>
-        /// <item><description><para><b>Deleted</b>: The IPv4 gateway is deleted.</para>
+        /// <item><description><para><b>Deleted</b>: The instance is deleted.</para>
         /// </description></item>
-        /// <item><description><para><b>Activating</b>: The IPv4 gateway is being activated.</para>
+        /// <item><description><para><b>Activating</b>: The instance is being activated.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         }
 
         /// <summary>
-        /// <para>The ID of the VPC associated with the IPv4 gateway.</para>
+        /// <para>The ID of the VPC associated with the IPv4 gateway instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-5tsrxlw7dv074gci4****</para>

@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The billing status of the VPN gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Normal</b>: normal.</para>
+        /// <item><description><para><b>Normal</b>: Normal.</para>
         /// </description></item>
-        /// <item><description><para><b>FinancialLocked</b>: locked due to overdue payment.</para>
+        /// <item><description><para><b>FinancialLocked</b>: financial lock due to overdue payment.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -28,8 +28,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The type of the VPN gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Traditional: traditional VPN gateway that covers IPsec and SSL features.</description></item>
-        /// <item><description>Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.</description></item>
+        /// <item><description><b>Traditional</b>: traditional VPN gateway, which supports both IPsec-VPN and SSL-VPN.</description></item>
+        /// <item><description><b>Enhanced.SiteToSite</b>: enhanced site-to-cloud VPN gateway, which supports only IPsec-VPN.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,11 +40,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string GatewayType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include pending order data. Valid values:</para>
+        /// <para>Specifies whether to include unactivated order data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): does not include pending order data.</para>
+        /// <item><description><para><b>false</b> (default): does not include unactivated order data.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: includes pending order data.</para>
+        /// <item><description><para><b>true</b>: includes unactivated order data.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the list. Default value: <b>1</b>.</para>
+        /// <para>The page number. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging queries. Valid values: <b>1</b> to <b>50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries per page in a paging query. Valid values: <b>1</b> to <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The ID of the resource group to which the VPN gateway belongs.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query the resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzs372yg****</para>
@@ -117,15 +117,15 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The status of the VPN gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>init</b>: initializing.</para>
+        /// <item><description><para><b>init</b>: The VPN gateway is being initialized.</para>
         /// </description></item>
-        /// <item><description><para><b>provisioning</b>: preparing.</para>
+        /// <item><description><para><b>provisioning</b>: The VPN gateway is being provisioned.</para>
         /// </description></item>
-        /// <item><description><para><b>active</b>: Normal.</para>
+        /// <item><description><para><b>active</b>: The VPN gateway is active.</para>
         /// </description></item>
-        /// <item><description><para><b>updating</b>: updating.</para>
+        /// <item><description><para><b>updating</b>: The VPN gateway is being updated.</para>
         /// </description></item>
-        /// <item><description><para><b>deleting</b>: deleting.</para>
+        /// <item><description><para><b>deleting</b>: The VPN gateway is being deleted.</para>
         /// </description></item>
         /// </list>
         /// 

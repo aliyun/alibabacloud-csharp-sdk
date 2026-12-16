@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class ListTrafficMirrorSessionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token for the next query. Valid values:</para>
+        /// <para>The token used to retrieve the next page of results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent page exists.</description></item>
         /// <item><description>If <b>NextToken</b> returns a value, the value is the token used to start the next query.</description></item>
         /// </list>
         /// 
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions> TrafficMirrorSessions { get; set; }
         public class ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions : TeaModel {
             /// <summary>
-            /// <para>The creation time of the traffic mirror session. The time is specified in the ISO 8601 standard in UTC. The example is accurate to the minute in the YYYY-MM-DDThh:mmZ format.</para>
+            /// <para>The time when the traffic mirror session was created. The time is displayed in ISO 8601 standard in the UTC+0 time zone. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-09-05T15:26Z</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the traffic mirror session is enabled. Valid values:</para>
+            /// <para>Indicates whether the traffic mirror session is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>false</b> (default): The traffic mirror session is disabled.</para>
             /// </description></item>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>The length of the original mirrored packet, excluding the length of the VXLAN packet. Default value: <b>1500</b>. Valid values: <b>64</b> to <b>8500</b>. Unit: bytes.</para>
+            /// <para>The length of the original mirrored packet, excluding the VXLAN packet length. Default value: <b>1500</b>. Valid values: <b>64</b> to <b>8500</b>. Unit: bytes.</para>
             /// <list type="bullet">
             /// <item><description><para>The value of this parameter affects the length of the packet received by the traffic mirror destination. For more information, see the &quot;Mirrored packet length and MTU limits&quot; section in <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</para>
             /// </description></item>
@@ -155,9 +155,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The business status of the traffic mirror session. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Normal</b>: The traffic mirror session is working as expected.</para>
+            /// <item><description><para><b>Normal</b>: Normal.</para>
             /// </description></item>
-            /// <item><description><para><b>FinancialLocked</b>: locked due to overdue payment.</para>
+            /// <item><description><para><b>FinancialLocked</b>: financial lock due to overdue payment.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -201,10 +201,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The status of the traffic mirror session. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Creating</b>: The traffic mirror session is being created.</description></item>
-            /// <item><description><b>Created</b>: The traffic mirror session is created.</description></item>
-            /// <item><description><b>Modifying</b>: The traffic mirror session is being modified.</description></item>
-            /// <item><description><b>Deleting</b>: The traffic mirror session is being deleted.</description></item>
+            /// <item><description><b>Creating</b>: The session is being created.</description></item>
+            /// <item><description><b>Created</b>: The session has been created.</description></item>
+            /// <item><description><b>Modifying</b>: The session is being modified.</description></item>
+            /// <item><description><b>Deleting</b>: The session is being deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -234,9 +234,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             /// <summary>
             /// <para>The type of the traffic mirror destination. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>NetworkInterface</b>: an elastic network interface (ENI).</para>
+            /// <item><description><para><b>NetworkInterface</b>: elastic network interface controller (NIC).</para>
             /// </description></item>
-            /// <item><description><para><b>SLB</b>: an internal-facing SLB instance.</para>
+            /// <item><description><para><b>SLB</b>: internal-facing SLB instance.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string TrafficMirrorTargetType { get; set; }
 
             /// <summary>
-            /// <para>The VNI that is used to distinguish different mirrored traffic.</para>
+            /// <para>The VNI used to distinguish different mirrored traffic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

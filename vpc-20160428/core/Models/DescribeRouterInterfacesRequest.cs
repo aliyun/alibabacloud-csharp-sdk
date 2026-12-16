@@ -17,31 +17,31 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public List<DescribeRouterInterfacesRequestFilter> Filter { get; set; }
         public class DescribeRouterInterfacesRequestFilter : TeaModel {
             /// <summary>
-            /// <para>The filter key. You can specify up to five filter keys. The following filter keys are supported:</para>
+            /// <para>The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>RouterInterfaceId</b>: The ID of the router interface.</para>
+            /// <item><description><para><b>RouterInterfaceId</b>: the ID of the router interface.</para>
             /// </description></item>
-            /// <item><description><para><b>RouterId</b>: The ID of the router.</para>
+            /// <item><description><para><b>RouterId</b>: the ID of the router.</para>
             /// </description></item>
-            /// <item><description><para><b>RouterType</b>: The type of the router. Valid values: <b>VRouter</b> and <b>VBR</b>.</para>
+            /// <item><description><para><b>RouterType</b>: the type of the router. Valid values: <b>VRouter</b> and <b>VBR</b>.</para>
             /// </description></item>
-            /// <item><description><para><b>RouterInterfaceOwnerId</b>: The ID of the Alibaba Cloud account to which the router interface belongs.</para>
+            /// <item><description><para><b>RouterInterfaceOwnerId</b>: the ID of the Alibaba Cloud account to which the router interface belongs.</para>
             /// </description></item>
-            /// <item><description><para><b>OppositeInterfaceId</b>: The ID of the peer router interface.</para>
+            /// <item><description><para><b>OppositeInterfaceId</b>: the ID of the peer router interface.</para>
             /// </description></item>
-            /// <item><description><para><b>OppositeRouterType</b>: The type of the peer router. Valid values: <b>VRouter</b> and <b>VBR</b>.</para>
+            /// <item><description><para><b>OppositeRouterType</b>: the type of the peer router interface. Valid values: <b>VRouter</b> and <b>VBR</b>.</para>
             /// </description></item>
-            /// <item><description><para><b>OppositeRouterId</b>: The ID of the peer router.</para>
+            /// <item><description><para><b>OppositeRouterId</b>: the ID of the peer router.</para>
             /// </description></item>
-            /// <item><description><para><b>OppositeInterfaceOwnerId</b>: The ID of the Alibaba Cloud account to which the peer router interface belongs.</para>
+            /// <item><description><para><b>OppositeInterfaceOwnerId</b>: the ID of the Alibaba Cloud account to which the peer router interface belongs.</para>
             /// </description></item>
-            /// <item><description><para><b>Status</b>: The status of the router interface.</para>
+            /// <item><description><para><b>Status</b>: the status of the router interface.</para>
             /// </description></item>
-            /// <item><description><para><b>Name</b>: The name of the router interface.</para>
+            /// <item><description><para><b>Name</b>: the name of the router interface.</para>
             /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>Multiple values for a filter key are evaluated by using the OR operator. A resource matches the filter condition if it matches one of the values. Multiple filter keys are evaluated by using the AND operator. A resource is returned in the query result only if it matches all the specified filter conditions.</para>
+            /// <para>If you specify multiple values for a filter condition, the values are associated by using the OR operator. A router interface matches the filter condition if it matches one of the values. If you specify multiple filter conditions, the filter conditions are associated by using the AND operator. A router interface is returned only if it matches all the filter conditions.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The filter value specified for the filter key. You can specify multiple filter values for a filter key. Multiple filter values are evaluated by using the OR operator. A resource matches the filter condition if it matches one of the filter values.</para>
+            /// <para>The filter value corresponding to the filter condition. You can specify multiple values for a filter condition. The values are associated by using the OR operator. A router interface matches the filter condition if it matches one of the values.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Filter.1.Active 1</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Default value: <b>1</b>.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paging query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
+        /// <para>The number of entries to return per page for paging in a paged query. Maximum value: <b>50</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

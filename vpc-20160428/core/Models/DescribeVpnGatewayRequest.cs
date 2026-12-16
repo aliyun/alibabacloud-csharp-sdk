@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class DescribeVpnGatewayRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to include pending order data. Valid values:</para>
+        /// <para>Specifies whether to include data of orders that have not taken effect. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b> (default): Does not include pending order data.</para>
+        /// <item><description><para><b>false</b> (default): does not include data of orders that have not taken effect.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b>: Includes pending order data.</para>
+        /// <item><description><para><b>true</b>: includes data of orders that have not taken effect.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -34,8 +34,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the VPN gateway.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> API to obtain the region ID.</para>
+        /// <para>The region ID of the VPN gateway. </para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPN gateway instance.</para>
+        /// <para>The instance ID of the VPN gateway.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
