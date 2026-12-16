@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>rc-u65p1qjg249t3a30738</para>
+        /// <para>vn-u65p1qjg249t3a3****</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
