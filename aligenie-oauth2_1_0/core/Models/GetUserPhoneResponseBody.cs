@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
 {
     public class GetUserPhoneResponseBody : TeaModel {
         /// <summary>
+        /// <para>Phone number attached to the Tmall Genie user</para>
+        /// 
         /// <b>Example:</b>
         /// <para>18612345678</para>
         /// </summary>

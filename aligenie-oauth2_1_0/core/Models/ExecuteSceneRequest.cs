@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
 {
     public class ExecuteSceneRequest : TeaModel {
         /// <summary>
+        /// <para>Scenario ID</para>
+        /// 
         /// <b>Example:</b>
         /// <para>a84a55aa410e460a9ac753570c76fecc</para>
         /// </summary>

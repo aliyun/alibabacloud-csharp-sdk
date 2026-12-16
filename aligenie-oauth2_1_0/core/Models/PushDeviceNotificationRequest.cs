@@ -9,11 +9,16 @@ using Tea;
 namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
 {
     public class PushDeviceNotificationRequest : TeaModel {
+        /// <summary>
+        /// <para>Identity information.</para>
+        /// </summary>
         [NameInMap("TenantInfo")]
         [Validation(Required=false)]
         public PushDeviceNotificationRequestTenantInfo TenantInfo { get; set; }
         public class PushDeviceNotificationRequestTenantInfo : TeaModel {
             /// <summary>
+            /// <para>Cat Spirit application ID obtained after creating an application in [Developer Platform - Skill Applications].</para>
+            /// 
             /// <b>Example:</b>
             /// <para>12797******304102</para>
             /// </summary>
@@ -23,11 +28,15 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
 
         }
 
+        /// <summary>
+        /// <para>Input parameter object for message push.</para>
+        /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
         public PushDeviceNotificationRequestBody Body { get; set; }
         public class PushDeviceNotificationRequestBody : TeaModel {
             /// <summary>
+            /// <para>Entity key</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -38,6 +47,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string EncodeKey { get; set; }
 
             /// <summary>
+            /// <para>Entity type</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -48,6 +58,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string EncodeType { get; set; }
 
             /// <summary>
+            /// <para>Debug flag</para>
+            /// 
             /// <b>Example:</b>
             /// <para>false</para>
             /// </summary>
@@ -56,6 +68,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public bool? IsDebug { get; set; }
 
             /// <summary>
+            /// <para>Message template ID obtained when applying for a message template on the Tmall Genie application platform.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -66,6 +79,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string MessageTemplateId { get; set; }
 
             /// <summary>
+            /// <para>Organization identifier. This parameter is required only when the push type is XX_UNION_XX. If you obtain MAOJING device or user identifiers through multiple channels and need interoperability among them, you must request an organization from the platform. After approval, the platform will assign an organization identifier.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>29837******2938</para>
             /// </summary>
@@ -73,11 +88,15 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             [Validation(Required=false)]
             public string OrganizationId { get; set; }
 
+            /// <summary>
+            /// <para>Placeholder information. For example, if the template is [Hello, {nick}!], this can be: {&quot;nick&quot;:&quot;Sweetie&quot;}.</para>
+            /// </summary>
             [NameInMap("PlaceHolder")]
             [Validation(Required=false)]
             public Dictionary<string, string> PlaceHolder { get; set; }
 
             /// <summary>
+            /// <para>Target information for message push.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("SendTarget")]
@@ -85,6 +104,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public PushDeviceNotificationRequestBodySendTarget SendTarget { get; set; }
             public class PushDeviceNotificationRequestBodySendTarget : TeaModel {
                 /// <summary>
+                /// <para>The identity value corresponding to the push target type.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>2VpiDQ6aMjxz******Eo7r6e08oIVZ3fKrm5TyEfY=</para>
                 /// </summary>
@@ -93,6 +114,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
                 public string TargetIdentity { get; set; }
 
                 /// <summary>
+                /// <para>The target type for push, used to obtain the corresponding device type.<br>DEVICE_UNION_ID: Device unionId<br>DEVICE_OPEN_ID: Device openId</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>DEVICE_OPEN_ID</para>
                 /// </summary>

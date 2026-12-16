@@ -18,7 +18,10 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
-            this._endpointRule = "";
+            this._productId = "AliGenie";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
+            this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("aligenie", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建播放列表</para>
+        /// <para>Create a playlist</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -101,7 +104,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建播放列表</para>
+        /// <para>Create a playlist</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -163,7 +166,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建播放列表</para>
+        /// <para>Create a playlist</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -182,7 +185,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建播放列表</para>
+        /// <para>Create a playlist</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -201,7 +204,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景</para>
+        /// <para>Execute scenario</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -247,7 +250,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景</para>
+        /// <para>Execute scenario</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -293,7 +296,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景</para>
+        /// <para>Execute scenario</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -312,7 +315,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景</para>
+        /// <para>Execute scenario</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -331,7 +334,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景（全屋）</para>
+        /// <para>Execute a scenario configured by the User in the Whole House App that includes third-party devices.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -381,7 +384,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景（全屋）</para>
+        /// <para>Execute a scenario configured by the User in the Whole House App that includes third-party devices.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -431,7 +434,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景（全屋）</para>
+        /// <para>Execute a scenario configured by the User in the Whole House App that includes third-party devices.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -450,7 +453,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>执行场景（全屋）</para>
+        /// <para>Execute a scenario configured by the User in the Whole House App that includes third-party devices.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -469,9 +472,12 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表</para>
+        /// <para>Retrieve the scenario list</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSceneListRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -482,8 +488,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetSceneListResponse
         /// </returns>
-        public GetSceneListResponse GetSceneListWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSceneListResponse GetSceneListWithOptions(GetSceneListRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -505,9 +512,12 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表</para>
+        /// <para>Retrieve the scenario list</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSceneListRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -518,8 +528,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetSceneListResponse
         /// </returns>
-        public async Task<GetSceneListResponse> GetSceneListWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSceneListResponse> GetSceneListWithOptionsAsync(GetSceneListRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -541,39 +552,50 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表</para>
+        /// <para>Retrieve the scenario list</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSceneListRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetSceneListResponse
         /// </returns>
-        public GetSceneListResponse GetSceneList()
+        public GetSceneListResponse GetSceneList(GetSceneListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetSceneListWithOptions(headers, runtime);
+            return GetSceneListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表</para>
+        /// <para>Retrieve the scenario list</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSceneListRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetSceneListResponse
         /// </returns>
-        public async Task<GetSceneListResponse> GetSceneListAsync()
+        public async Task<GetSceneListResponse> GetSceneListAsync(GetSceneListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetSceneListWithOptionsAsync(headers, runtime);
+            return await GetSceneListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表（全屋）</para>
+        /// <para>Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSmartHomeSceneListRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -584,8 +606,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetSmartHomeSceneListResponse
         /// </returns>
-        public GetSmartHomeSceneListResponse GetSmartHomeSceneListWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetSmartHomeSceneListResponse GetSmartHomeSceneListWithOptions(GetSmartHomeSceneListRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -607,9 +630,12 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表（全屋）</para>
+        /// <para>Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetSmartHomeSceneListRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -620,8 +646,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetSmartHomeSceneListResponse
         /// </returns>
-        public async Task<GetSmartHomeSceneListResponse> GetSmartHomeSceneListWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetSmartHomeSceneListResponse> GetSmartHomeSceneListWithOptionsAsync(GetSmartHomeSceneListRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -643,39 +670,50 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表（全屋）</para>
+        /// <para>Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSmartHomeSceneListRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetSmartHomeSceneListResponse
         /// </returns>
-        public GetSmartHomeSceneListResponse GetSmartHomeSceneList()
+        public GetSmartHomeSceneListResponse GetSmartHomeSceneList(GetSmartHomeSceneListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetSmartHomeSceneListWithOptions(headers, runtime);
+            return GetSmartHomeSceneListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取场景列表（全屋）</para>
+        /// <para>Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSmartHomeSceneListRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetSmartHomeSceneListResponse
         /// </returns>
-        public async Task<GetSmartHomeSceneListResponse> GetSmartHomeSceneListAsync()
+        public async Task<GetSmartHomeSceneListResponse> GetSmartHomeSceneListAsync(GetSmartHomeSceneListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetSmartHomeSceneListWithOptionsAsync(headers, runtime);
+            return await GetSmartHomeSceneListWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取</para>
+        /// <para>Obtain basic user information</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserBasicInfoRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -686,8 +724,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetUserBasicInfoResponse
         /// </returns>
-        public GetUserBasicInfoResponse GetUserBasicInfoWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetUserBasicInfoResponse GetUserBasicInfoWithOptions(GetUserBasicInfoRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -709,9 +748,12 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取</para>
+        /// <para>Obtain basic user information</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserBasicInfoRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -722,8 +764,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetUserBasicInfoResponse
         /// </returns>
-        public async Task<GetUserBasicInfoResponse> GetUserBasicInfoWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetUserBasicInfoResponse> GetUserBasicInfoWithOptionsAsync(GetUserBasicInfoRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -745,39 +788,50 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取</para>
+        /// <para>Obtain basic user information</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserBasicInfoRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetUserBasicInfoResponse
         /// </returns>
-        public GetUserBasicInfoResponse GetUserBasicInfo()
+        public GetUserBasicInfoResponse GetUserBasicInfo(GetUserBasicInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetUserBasicInfoWithOptions(headers, runtime);
+            return GetUserBasicInfoWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取</para>
+        /// <para>Obtain basic user information</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserBasicInfoRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetUserBasicInfoResponse
         /// </returns>
-        public async Task<GetUserBasicInfoResponse> GetUserBasicInfoAsync()
+        public async Task<GetUserBasicInfoResponse> GetUserBasicInfoAsync(GetUserBasicInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetUserBasicInfoWithOptionsAsync(headers, runtime);
+            return await GetUserBasicInfoWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取天猫精灵用户绑定的手机号</para>
+        /// <para>Retrieve the phone number attached to a Tmall Genie user</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserPhoneRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -788,8 +842,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetUserPhoneResponse
         /// </returns>
-        public GetUserPhoneResponse GetUserPhoneWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetUserPhoneResponse GetUserPhoneWithOptions(GetUserPhoneRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -811,9 +866,12 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取天猫精灵用户绑定的手机号</para>
+        /// <para>Retrieve the phone number attached to a Tmall Genie user</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserPhoneRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -824,8 +882,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// GetUserPhoneResponse
         /// </returns>
-        public async Task<GetUserPhoneResponse> GetUserPhoneWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetUserPhoneResponse> GetUserPhoneWithOptionsAsync(GetUserPhoneRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -847,37 +906,45 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取天猫精灵用户绑定的手机号</para>
+        /// <para>Retrieve the phone number attached to a Tmall Genie user</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserPhoneRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetUserPhoneResponse
         /// </returns>
-        public GetUserPhoneResponse GetUserPhone()
+        public GetUserPhoneResponse GetUserPhone(GetUserPhoneRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return GetUserPhoneWithOptions(headers, runtime);
+            return GetUserPhoneWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取天猫精灵用户绑定的手机号</para>
+        /// <para>Retrieve the phone number attached to a Tmall Genie user</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserPhoneRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetUserPhoneResponse
         /// </returns>
-        public async Task<GetUserPhoneResponse> GetUserPhoneAsync()
+        public async Task<GetUserPhoneResponse> GetUserPhoneAsync(GetUserPhoneRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await GetUserPhoneWithOptionsAsync(headers, runtime);
+            return await GetUserPhoneWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌撤销端点</para>
+        /// <para>OAuth 2.0 token revocation endpoint</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -940,7 +1007,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌撤销端点</para>
+        /// <para>OAuth 2.0 token revocation endpoint</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1003,7 +1070,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌撤销端点</para>
+        /// <para>OAuth 2.0 token revocation endpoint</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1022,7 +1089,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌撤销端点</para>
+        /// <para>OAuth 2.0 token revocation endpoint</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1041,7 +1108,11 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌端点</para>
+        /// <para>The OAuth2 token endpoint currently supports the following two operations:  </para>
+        /// <ol>
+        /// <item><description>Obtain an access_token by using an authorization code.  </description></item>
+        /// <item><description>Refresh an access_token by using a refresh token.</description></item>
+        /// </ol>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1112,7 +1183,11 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌端点</para>
+        /// <para>The OAuth2 token endpoint currently supports the following two operations:  </para>
+        /// <ol>
+        /// <item><description>Obtain an access_token by using an authorization code.  </description></item>
+        /// <item><description>Refresh an access_token by using a refresh token.</description></item>
+        /// </ol>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1183,7 +1258,11 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌端点</para>
+        /// <para>The OAuth2 token endpoint currently supports the following two operations:  </para>
+        /// <ol>
+        /// <item><description>Obtain an access_token by using an authorization code.  </description></item>
+        /// <item><description>Refresh an access_token by using a refresh token.</description></item>
+        /// </ol>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1202,7 +1281,11 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>OAuth2令牌端点</para>
+        /// <para>The OAuth2 token endpoint currently supports the following two operations:  </para>
+        /// <ol>
+        /// <item><description>Obtain an access_token by using an authorization code.  </description></item>
+        /// <item><description>Refresh an access_token by using a refresh token.</description></item>
+        /// </ol>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1221,7 +1304,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>推送设备通知</para>
+        /// <para>Push device notifications</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1281,7 +1364,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>推送设备通知</para>
+        /// <para>Push device notifications</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1341,7 +1424,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>推送设备通知</para>
+        /// <para>Push device notifications</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1360,7 +1443,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>推送设备通知</para>
+        /// <para>Push device notifications</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1379,9 +1462,12 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询设备列表</para>
+        /// <para>Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceListRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1392,8 +1478,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// QueryDeviceListResponse
         /// </returns>
-        public QueryDeviceListResponse QueryDeviceListWithOptions(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryDeviceListResponse QueryDeviceListWithOptions(QueryDeviceListRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1415,9 +1502,12 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询设备列表</para>
+        /// <para>Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryDeviceListRequest
+        /// </param>
         /// <param name="headers">
         /// map
         /// </param>
@@ -1428,8 +1518,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
         /// <returns>
         /// QueryDeviceListResponse
         /// </returns>
-        public async Task<QueryDeviceListResponse> QueryDeviceListWithOptionsAsync(Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryDeviceListResponse> QueryDeviceListWithOptionsAsync(QueryDeviceListRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1451,32 +1542,40 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询设备列表</para>
+        /// <para>Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDeviceListRequest
+        /// </param>
         /// 
         /// <returns>
         /// QueryDeviceListResponse
         /// </returns>
-        public QueryDeviceListResponse QueryDeviceList()
+        public QueryDeviceListResponse QueryDeviceList(QueryDeviceListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return QueryDeviceListWithOptions(headers, runtime);
+            return QueryDeviceListWithOptions(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询设备列表</para>
+        /// <para>Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDeviceListRequest
+        /// </param>
         /// 
         /// <returns>
         /// QueryDeviceListResponse
         /// </returns>
-        public async Task<QueryDeviceListResponse> QueryDeviceListAsync()
+        public async Task<QueryDeviceListResponse> QueryDeviceListAsync(QueryDeviceListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await QueryDeviceListWithOptionsAsync(headers, runtime);
+            return await QueryDeviceListWithOptionsAsync(request, headers, runtime);
         }
 
     }

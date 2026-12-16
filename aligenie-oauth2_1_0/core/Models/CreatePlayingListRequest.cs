@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
 {
     public class CreatePlayingListRequest : TeaModel {
         /// <summary>
+        /// <para>Device identification information</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("DeviceInfo")]
@@ -17,6 +18,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
         public CreatePlayingListRequestDeviceInfo DeviceInfo { get; set; }
         public class CreatePlayingListRequestDeviceInfo : TeaModel {
             /// <summary>
+            /// <para>The value corresponding to the encoding type. Enter the Project ID of the product&quot;s project here. You can view it in the Tmall Genie AI Platform console.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -27,6 +29,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string EncodeKey { get; set; }
 
             /// <summary>
+            /// <para>Encoding type. Enter UC_CLIENT_ID here.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -37,6 +40,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string EncodeType { get; set; }
 
             /// <summary>
+            /// <para>Device ID. Enter the value of deviceOpenId or deviceUnionId.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -47,6 +51,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string Id { get; set; }
 
             /// <summary>
+            /// <para>Type of device ID: OPEN_ID: The default device ID identity. UNION_ID: Device ID identity at the organization dimension. You must request an organization in advance on the Open Platform.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -57,6 +62,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string IdType { get; set; }
 
             /// <summary>
+            /// <para>Organization ID. This parameter is required if IdType is UNION_ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
@@ -67,6 +74,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
         }
 
         /// <summary>
+        /// <para>Business parameters</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("OpenCreatePlayingListRequest")]
@@ -74,6 +82,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
         public CreatePlayingListRequestOpenCreatePlayingListRequest OpenCreatePlayingListRequest { get; set; }
         public class CreatePlayingListRequestOpenCreatePlayingListRequest : TeaModel {
             /// <summary>
+            /// <para>List of playback content.</para>
+            /// <para>If the content type is &quot;content&quot;, multiple items are supported. If the content type is &quot;album&quot;, only the first item takes effect.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("ContentList")]
@@ -81,6 +91,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public List<CreatePlayingListRequestOpenCreatePlayingListRequestContentList> ContentList { get; set; }
             public class CreatePlayingListRequestOpenCreatePlayingListRequestContentList : TeaModel {
                 /// <summary>
+                /// <para>Third-party ID.</para>
+                /// <para>If the item is content, this is the content ID. If the item is an album, this is the album ID.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -91,6 +103,7 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
                 public string RawId { get; set; }
 
                 /// <summary>
+                /// <para>Source</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -103,6 +116,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             }
 
             /// <summary>
+            /// <para>Content type for playback.</para>
+            /// <para>Values: &quot;content&quot; for content, &quot;album&quot; for album, &quot;collect&quot; for playlist.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -113,6 +128,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string ContentType { get; set; }
 
             /// <summary>
+            /// <para>Extension information</para>
+            /// 
             /// <b>Example:</b>
             /// <para>{}</para>
             /// </summary>
@@ -121,6 +138,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public Dictionary<string, object> ExtendInfo { get; set; }
 
             /// <summary>
+            /// <para>Playback index</para>
+            /// <para>Can be empty. Default value is 0, indicating playback starts from the beginning.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
@@ -129,6 +149,8 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public int? Index { get; set; }
 
             /// <summary>
+            /// <para>Indicates whether album playback should continue from the last position. For example, if the last session stopped at episode 5, playback resumes from episode 5. Default value is true.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>true</para>
             /// </summary>
@@ -137,6 +159,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public bool? NeedAlbumContinued { get; set; }
 
             /// <summary>
+            /// <para>Source of playback, the UUID for configuring playback control capabilities.</para>
+            /// <para>Can be empty. Default value is &quot;default&quot;.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>default</para>
             /// </summary>
@@ -145,6 +170,9 @@ namespace AlibabaCloud.SDK.AliGenieoauth2_1_0.Models
             public string PlayFrom { get; set; }
 
             /// <summary>
+            /// <para>Playback pattern</para>
+            /// <para>List loop: Repeat; Shuffle: Shuffle; Single track loop: RepeatOne; Sequential playback: Normal.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
             /// </summary>
