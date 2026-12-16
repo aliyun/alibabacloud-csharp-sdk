@@ -4762,6 +4762,142 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyP2pDesktopEgressModeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyP2pDesktopEgressModeResponse
+        /// </returns>
+        public ModifyP2pDesktopEgressModeResponse ModifyP2pDesktopEgressModeWithOptions(ModifyP2pDesktopEgressModeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopId))
+            {
+                body["DesktopId"] = request.DesktopId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EgressMode))
+            {
+                body["EgressMode"] = request.EgressMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyP2pDesktopEgressMode",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyP2pDesktopEgressModeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyP2pDesktopEgressModeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyP2pDesktopEgressModeResponse
+        /// </returns>
+        public async Task<ModifyP2pDesktopEgressModeResponse> ModifyP2pDesktopEgressModeWithOptionsAsync(ModifyP2pDesktopEgressModeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopId))
+            {
+                body["DesktopId"] = request.DesktopId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EgressMode))
+            {
+                body["EgressMode"] = request.EgressMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifyP2pDesktopEgressMode",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifyP2pDesktopEgressModeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyP2pDesktopEgressModeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyP2pDesktopEgressModeResponse
+        /// </returns>
+        public ModifyP2pDesktopEgressModeResponse ModifyP2pDesktopEgressMode(ModifyP2pDesktopEgressModeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifyP2pDesktopEgressModeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifyP2pDesktopEgressModeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifyP2pDesktopEgressModeResponse
+        /// </returns>
+        public async Task<ModifyP2pDesktopEgressModeResponse> ModifyP2pDesktopEgressModeAsync(ModifyP2pDesktopEgressModeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifyP2pDesktopEgressModeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Modifies the name of a virtual private line in a specified workspace.</para>
         /// </summary>
         /// 
