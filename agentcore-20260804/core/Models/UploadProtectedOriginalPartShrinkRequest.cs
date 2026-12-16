@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UploadProtectedOriginalPartShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>每片 4 MiB，末片可小于 4 MiB。同一资产 ID 和文件校验值可以乱序上传和重试。</para>
+        /// <para>Each part is 4 MiB in size, except for the last part, which can be smaller than 4 MiB. Parts with the same asset ID and file checksum can be uploaded out of order and retried.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

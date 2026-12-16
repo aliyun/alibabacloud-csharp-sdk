@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group. If you specify this parameter, only workspaces that belong to the resource group are returned.</para>
+        /// <para>If specified, only workspaces that belong to the resource group are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm1234567890</para>

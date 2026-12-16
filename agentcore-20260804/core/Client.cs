@@ -1574,12 +1574,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交受保护的知识库原件分片</para>
+        /// <para>Submits the chunks of a protected original document in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。</para>
+        /// <para>Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1631,12 +1631,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交受保护的知识库原件分片</para>
+        /// <para>Submits the chunks of a protected original document in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。</para>
+        /// <para>Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1688,12 +1688,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交受保护的知识库原件分片</para>
+        /// <para>Submits the chunks of a protected original document in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。</para>
+        /// <para>Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1712,12 +1712,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交受保护的知识库原件分片</para>
+        /// <para>Submits the chunks of a protected original document in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。</para>
+        /// <para>Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3346,14 +3346,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</para>
         /// <h3>Preparations</h3>
-        /// <para>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.</para>
+        /// <para>Prepare a writable workspace and submit <c>name</c>, <c>roleArn</c>, <c>artifact</c>, and <c>runtime</c>. In <c>runtime</c>, specify both <c>compute</c> and <c>sessionPolicy</c>. <c>roleArn</c> is the RAM role used by the agent to access user cloud resources.</para>
         /// <h3>Select a deployment method</h3>
         /// <table>
         /// <thead>
@@ -3364,29 +3364,29 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container.</td>
+        /// <td><c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
+        /// <td><c>artifact.port</c>, <c>artifact.container.type=custom</c>, and the complete <c>customImage</c>. The <c>clientToken</c> query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
+        /// <td><c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.</td>
+        /// <td><c>artifact.code</c> and <c>artifact.container</c> are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using <c>artifact.container.entrypoint</c>. If omitted, the default startup method of the image is used.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code package</h3>
         /// <list type="bullet">
-        /// <item><description>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
-        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.</description></item>
-        /// <item><description>sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
+        /// <item><description>Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active <c>languageRuntime</c> values.</description></item>
+        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit <c>sourceUri</c>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
         /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
-        /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+        /// <item><description><c>entrypoint</c> is the startup command executed in the <c>/code</c> folder, such as <c>python main.py</c>. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
         /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
@@ -3411,7 +3411,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in <c>customImage.image</c>. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in <c>customImage.pullNetwork</c>:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -3420,24 +3420,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Public network</td>
-        /// <td>type=public. Do not specify VPC fields.</td>
+        /// <td>Internet</td>
+        /// <td><c>type=public</c>. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
         /// <td>VPC</td>
-        /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
+        /// <td><c>type=vpc</c>. Specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both <c>customImage.username</c> and <c>customImage.password</c>. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.</td>
+        /// <td><c>useImageCache=true</c> applies only to ACR images. For custom images and code packages, set this field to <c>false</c> or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Runtime configuration</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -3447,64 +3447,64 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
-        /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
+        /// <td>The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide a valid HTTP request header name in <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.</td>
+        /// <td>If <c>network</c> is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding <c>enabled</c> field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.</td>
+        /// <td>The total number of items in <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> must use an absolute path within the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete the access point authorization first.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete access point authorization first.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix within a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, it defaults to <c>false</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring <c>healthCheck</c>, you must provide <c>port</c>. Omitting the health check means no configuration is applied. When configuring <c>logging.sls</c>, provide both non-empty <c>project</c> and <c>logstore</c> values.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request has been accepted. Save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check <c>latestVersionStatus</c>, <c>latestExecutionError</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status.
+        /// The <c>clientToken</c> query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3562,14 +3562,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</para>
         /// <h3>Preparations</h3>
-        /// <para>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.</para>
+        /// <para>Prepare a writable workspace and submit <c>name</c>, <c>roleArn</c>, <c>artifact</c>, and <c>runtime</c>. In <c>runtime</c>, specify both <c>compute</c> and <c>sessionPolicy</c>. <c>roleArn</c> is the RAM role used by the agent to access user cloud resources.</para>
         /// <h3>Select a deployment method</h3>
         /// <table>
         /// <thead>
@@ -3580,29 +3580,29 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container.</td>
+        /// <td><c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
+        /// <td><c>artifact.port</c>, <c>artifact.container.type=custom</c>, and the complete <c>customImage</c>. The <c>clientToken</c> query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
+        /// <td><c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.</td>
+        /// <td><c>artifact.code</c> and <c>artifact.container</c> are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using <c>artifact.container.entrypoint</c>. If omitted, the default startup method of the image is used.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code package</h3>
         /// <list type="bullet">
-        /// <item><description>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
-        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.</description></item>
-        /// <item><description>sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
+        /// <item><description>Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active <c>languageRuntime</c> values.</description></item>
+        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit <c>sourceUri</c>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
         /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
-        /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+        /// <item><description><c>entrypoint</c> is the startup command executed in the <c>/code</c> folder, such as <c>python main.py</c>. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
         /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
@@ -3627,7 +3627,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in <c>customImage.image</c>. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in <c>customImage.pullNetwork</c>:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -3636,24 +3636,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Public network</td>
-        /// <td>type=public. Do not specify VPC fields.</td>
+        /// <td>Internet</td>
+        /// <td><c>type=public</c>. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
         /// <td>VPC</td>
-        /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
+        /// <td><c>type=vpc</c>. Specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both <c>customImage.username</c> and <c>customImage.password</c>. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.</td>
+        /// <td><c>useImageCache=true</c> applies only to ACR images. For custom images and code packages, set this field to <c>false</c> or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Runtime configuration</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -3663,64 +3663,64 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
-        /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
+        /// <td>The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide a valid HTTP request header name in <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.</td>
+        /// <td>If <c>network</c> is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding <c>enabled</c> field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.</td>
+        /// <td>The total number of items in <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> must use an absolute path within the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete the access point authorization first.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete access point authorization first.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix within a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, it defaults to <c>false</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring <c>healthCheck</c>, you must provide <c>port</c>. Omitting the health check means no configuration is applied. When configuring <c>logging.sls</c>, provide both non-empty <c>project</c> and <c>logstore</c> values.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request has been accepted. Save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check <c>latestVersionStatus</c>, <c>latestExecutionError</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status.
+        /// The <c>clientToken</c> query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -3778,14 +3778,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</para>
         /// <h3>Preparations</h3>
-        /// <para>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.</para>
+        /// <para>Prepare a writable workspace and submit <c>name</c>, <c>roleArn</c>, <c>artifact</c>, and <c>runtime</c>. In <c>runtime</c>, specify both <c>compute</c> and <c>sessionPolicy</c>. <c>roleArn</c> is the RAM role used by the agent to access user cloud resources.</para>
         /// <h3>Select a deployment method</h3>
         /// <table>
         /// <thead>
@@ -3796,29 +3796,29 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container.</td>
+        /// <td><c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
+        /// <td><c>artifact.port</c>, <c>artifact.container.type=custom</c>, and the complete <c>customImage</c>. The <c>clientToken</c> query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
+        /// <td><c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.</td>
+        /// <td><c>artifact.code</c> and <c>artifact.container</c> are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using <c>artifact.container.entrypoint</c>. If omitted, the default startup method of the image is used.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code package</h3>
         /// <list type="bullet">
-        /// <item><description>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
-        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.</description></item>
-        /// <item><description>sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
+        /// <item><description>Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active <c>languageRuntime</c> values.</description></item>
+        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit <c>sourceUri</c>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
         /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
-        /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+        /// <item><description><c>entrypoint</c> is the startup command executed in the <c>/code</c> folder, such as <c>python main.py</c>. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
         /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
@@ -3843,7 +3843,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in <c>customImage.image</c>. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in <c>customImage.pullNetwork</c>:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -3852,24 +3852,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Public network</td>
-        /// <td>type=public. Do not specify VPC fields.</td>
+        /// <td>Internet</td>
+        /// <td><c>type=public</c>. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
         /// <td>VPC</td>
-        /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
+        /// <td><c>type=vpc</c>. Specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both <c>customImage.username</c> and <c>customImage.password</c>. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.</td>
+        /// <td><c>useImageCache=true</c> applies only to ACR images. For custom images and code packages, set this field to <c>false</c> or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Runtime configuration</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -3879,64 +3879,64 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
-        /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
+        /// <td>The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide a valid HTTP request header name in <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.</td>
+        /// <td>If <c>network</c> is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding <c>enabled</c> field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.</td>
+        /// <td>The total number of items in <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> must use an absolute path within the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete the access point authorization first.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete access point authorization first.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix within a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, it defaults to <c>false</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring <c>healthCheck</c>, you must provide <c>port</c>. Omitting the health check means no configuration is applied. When configuring <c>logging.sls</c>, provide both non-empty <c>project</c> and <c>logstore</c> values.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request has been accepted. Save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check <c>latestVersionStatus</c>, <c>latestExecutionError</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status.
+        /// The <c>clientToken</c> query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3955,14 +3955,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
+        /// <para>Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</para>
         /// <h3>Preparations</h3>
-        /// <para>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.</para>
+        /// <para>Prepare a writable workspace and submit <c>name</c>, <c>roleArn</c>, <c>artifact</c>, and <c>runtime</c>. In <c>runtime</c>, specify both <c>compute</c> and <c>sessionPolicy</c>. <c>roleArn</c> is the RAM role used by the agent to access user cloud resources.</para>
         /// <h3>Select a deployment method</h3>
         /// <table>
         /// <thead>
@@ -3973,29 +3973,29 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container.</td>
+        /// <td><c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
+        /// <td><c>artifact.port</c>, <c>artifact.container.type=custom</c>, and the complete <c>customImage</c>. The <c>clientToken</c> query parameter is required.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
+        /// <td><c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.</td>
+        /// <td><c>artifact.code</c> and <c>artifact.container</c> are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using <c>artifact.container.entrypoint</c>. If omitted, the default startup method of the image is used.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Code package</h3>
         /// <list type="bullet">
-        /// <item><description>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</description></item>
-        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.</description></item>
-        /// <item><description>sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
+        /// <item><description>Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</description></item>
+        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active <c>languageRuntime</c> values.</description></item>
+        /// <item><description>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit <c>sourceUri</c>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</description></item>
         /// <item><description>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</description></item>
-        /// <item><description>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+        /// <item><description><c>entrypoint</c> is the startup command executed in the <c>/code</c> folder, such as <c>python main.py</c>. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
         /// Sample request body for a code package (the runtime environment is subject to the query result):</description></item>
         /// </list>
         /// <pre><code class="language-json">{
@@ -4020,7 +4020,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>Custom image</h3>
-        /// <para>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</para>
+        /// <para>Specify the complete image address in <c>customImage.image</c>. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in <c>customImage.pullNetwork</c>:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -4029,24 +4029,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Public network</td>
-        /// <td>type=public. Do not specify VPC fields.</td>
+        /// <td>Internet</td>
+        /// <td><c>type=public</c>. Do not specify VPC fields.</td>
         /// </tr>
         /// <tr>
         /// <td>VPC</td>
-        /// <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
+        /// <td><c>type=vpc</c>. Specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>.</td>
         /// </tr>
         /// <tr>
-        /// <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+        /// <td>If repository authentication is required, provide both <c>customImage.username</c> and <c>customImage.password</c>. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.</td>
+        /// <td><c>useImageCache=true</c> applies only to ACR images. For custom images and code packages, set this field to <c>false</c> or omit it.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Runtime configuration</h3>
-        /// <para>Omitted fields in runtime.hpa use the following default values:</para>
+        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -4056,64 +4056,64 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>enabled</td>
-        /// <td>false</td>
+        /// <td><c>enabled</c></td>
+        /// <td><c>false</c></td>
         /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
-        /// <td>minSandboxCount</td>
-        /// <td>1</td>
+        /// <td><c>minSandboxCount</c></td>
+        /// <td><c>1</c></td>
         /// <td>The minimum number of instances. Valid values: 0 to 100.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxSandboxCount</td>
-        /// <td>10</td>
-        /// <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
+        /// <td><c>maxSandboxCount</c></td>
+        /// <td><c>10</c></td>
+        /// <td>The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value.</td>
         /// </tr>
         /// <tr>
-        /// <td>maxConcurrentSessionsPerSandbox</td>
-        /// <td>20</td>
+        /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
+        /// <td><c>20</c></td>
         /// <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
         /// </tr>
         /// <tr>
-        /// <td>sessionTtlSeconds</td>
-        /// <td>600</td>
+        /// <td><c>sessionTtlSeconds</c></td>
+        /// <td><c>600</c></td>
         /// <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide a valid HTTP request header name in <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.</td>
+        /// <td>If <c>network</c> is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding <c>enabled</c> field.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.</td>
+        /// <td>The total number of items in <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> must use an absolute path within the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete the access point authorization first.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete access point authorization first.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+        /// <td>The <c>path</c> for an OSS mount must be a non-empty directory prefix within a bucket. The <c>server</c> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <c>path</c> must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If <c>readOnly</c> is omitted, it defaults to <c>false</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.</td>
+        /// <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring <c>healthCheck</c>, you must provide <c>port</c>. Omitting the health check means no configuration is applied. When configuring <c>logging.sls</c>, provide both non-empty <c>project</c> and <c>logstore</c> values.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Query results and retries</h3>
-        /// <para>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-        /// The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.</para>
+        /// <para>A successful response indicates that the request has been accepted. Save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check <c>latestVersionStatus</c>, <c>latestExecutionError</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status.
+        /// The <c>clientToken</c> query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5990,15 +5990,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
+        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.</para>
-        /// <h3>Harness and model</h3>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <h3>Harness and models</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6008,14 +6008,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>qwenpaw</c></td>
-        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td><c>qodercli</c></td>
         /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6024,11 +6024,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files included in the package are used, and no version selector is provided.
         /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
         /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Fields omitted in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6060,10 +6060,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>sessionTtlSeconds</c></td>
         /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must specify <c>headerName</c>. Do not specify this parameter for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6073,12 +6073,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6094,7 +6094,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and does not provide idempotence guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6152,15 +6152,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
+        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.</para>
-        /// <h3>Harness and model</h3>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <h3>Harness and models</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6170,14 +6170,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>qwenpaw</c></td>
-        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td><c>qodercli</c></td>
         /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6186,11 +6186,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files included in the package are used, and no version selector is provided.
         /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
         /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Fields omitted in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6222,10 +6222,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>sessionTtlSeconds</c></td>
         /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must specify <c>headerName</c>. Do not specify this parameter for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6235,12 +6235,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6256,7 +6256,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and does not provide idempotence guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6314,15 +6314,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
+        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.</para>
-        /// <h3>Harness and model</h3>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <h3>Harness and models</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6332,14 +6332,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>qwenpaw</c></td>
-        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td><c>qodercli</c></td>
         /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6348,11 +6348,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files included in the package are used, and no version selector is provided.
         /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
         /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Fields omitted in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6384,10 +6384,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>sessionTtlSeconds</c></td>
         /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must specify <c>headerName</c>. Do not specify this parameter for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6397,12 +6397,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6418,7 +6418,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and does not provide idempotence guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6437,15 +6437,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</para>
+        /// <para>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</para>
+        /// <para>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</para>
         /// <h3>Required configurations</h3>
-        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.</para>
-        /// <h3>Harness and model</h3>
+        /// <para>Submit <c>name</c>, <c>model</c>, and <c>runtime</c>. The <c>runtime</c> parameter must include both <c>compute</c> and <c>sessionPolicy</c>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</para>
+        /// <h3>Harness and models</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6455,14 +6455,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>qwenpaw</c></td>
-        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of the model created under this connection.</td>
+        /// <td>This type is used by default if <c>harness</c> is omitted during creation. Set <c>model.modelConnectionId</c> to the workspace model connection ID, and set <c>model.modelName</c> to the name of a model created under this connection.</td>
         /// </tr>
         /// <tr>
         /// <td><c>qodercli</c></td>
         /// <td>The qodercli connector must be enabled in the workspace. Set <c>model.modelConnectionId</c> to the model identifier returned by <c>ListConnectorModels</c>. <c>model.modelName</c> can be omitted.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+        /// <td><c>harness</c> is an object, such as <c>{&quot;type&quot;:&quot;qwenpaw&quot;}</c>. For qodercli, set <c>harness.configuration.connectorServiceAccountKey</c> to the account key record ID returned by <c>ListConnectors</c>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <c>connectorServiceAccountName</c> is the account name. Do not specify these two binding fields for qwenpaw.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -6471,11 +6471,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Instructions, templates, and skills</h3>
-        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files bundled with the package are used, and no version selector is provided.
+        /// <para><c>skills</c> uses the skill names in the workspace AI Registry. If <c>sourceType=REFERENCE</c>, versions are referenced by <c>versionSelector</c>: use <c>LABEL</c> with a tag name, or <c>VERSION</c> with a specific version number. If the selector is omitted, <c>LABEL/latest</c> is used. If <c>sourceType=STATIC</c>, static files included in the package are used, and no version selector is provided.
         /// For <c>template.aiRegistry</c>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <c>instruction</c>, <c>promptVariables</c>, and <c>subAgents</c> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <c>configuredSkills</c> and <c>skills</c>.
         /// If no template is used, you can set instructions by using <c>instruction</c>, declare variables by using <c>promptVariables</c>, and configure up to 20 sub-agents by using <c>subAgents</c>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <c>tools[].type=MCP</c>.</para>
         /// <h3>Runtime configurations and mounts</h3>
-        /// <para>Omitted fields in <c>runtime.hpa</c> use the following default values:</para>
+        /// <para>Fields omitted in <c>runtime.hpa</c> use the following default values:</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -6507,10 +6507,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>sessionTtlSeconds</c></td>
         /// <td><c>600</c></td>
-        /// <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
+        /// <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
         /// </tr>
         /// <tr>
-        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must specify <c>headerName</c>. Do not specify this parameter for other policies.</td>
+        /// <td>If <c>sessionPolicy.type=ISOLATED_HEADER_FIELD</c>, you must provide <c>headerName</c>. Do not specify this field for other policies.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6520,12 +6520,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+        /// <td>The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. The mount target <c>mountPath</c> uses an absolute path in the container, such as <c>/data/train</c>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
+        /// <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <c>GetWorkspaceAgenticFsMountRamAuthorizeUrl</c>.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
@@ -6541,7 +6541,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Query deployment results</h3>
-        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and does not provide idempotence guarantees.</para>
+        /// <para>A successful response indicates that the request is accepted. Save the <c>agentId</c> and use <c>GetManagedAgent</c> to query <c>latestVersionStatus</c>, <c>status</c>, and <c>sandboxPhaseCounts</c> to confirm the configuration processing and instance status. <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7609,7 +7609,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
+        /// <para>Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7672,7 +7672,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
+        /// <para>Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7735,7 +7735,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
+        /// <para>Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7759,7 +7759,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
+        /// <para>Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8288,13 +8288,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8360,13 +8360,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8432,13 +8432,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8457,13 +8457,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-        /// After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+        /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13652,12 +13652,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>下载受保护的知识库原件</para>
+        /// <para>Downloads the protected original file of a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。</para>
+        /// <para>Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13697,12 +13697,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>下载受保护的知识库原件</para>
+        /// <para>Downloads the protected original file of a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。</para>
+        /// <para>Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13742,12 +13742,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>下载受保护的知识库原件</para>
+        /// <para>Downloads the protected original file of a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。</para>
+        /// <para>Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13766,12 +13766,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>下载受保护的知识库原件</para>
+        /// <para>Downloads the protected original file of a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。</para>
+        /// <para>Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13790,12 +13790,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads a part of a protected original file from a knowledge base.</para>
+        /// <para>Downloads a part of a protected original file in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.</para>
+        /// <para>Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13835,12 +13835,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads a part of a protected original file from a knowledge base.</para>
+        /// <para>Downloads a part of a protected original file in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.</para>
+        /// <para>Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13880,12 +13880,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads a part of a protected original file from a knowledge base.</para>
+        /// <para>Downloads a part of a protected original file in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.</para>
+        /// <para>Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13904,12 +13904,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads a part of a protected original file from a knowledge base.</para>
+        /// <para>Downloads a part of a protected original file in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.</para>
+        /// <para>Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21976,7 +21976,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22022,7 +22022,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22068,7 +22068,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22093,7 +22093,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</para>
+        /// A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23098,13 +23098,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.</para>
+        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-        /// The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.</para>
+        /// The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23144,13 +23144,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.</para>
+        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-        /// The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.</para>
+        /// The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23190,13 +23190,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.</para>
+        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-        /// The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.</para>
+        /// The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23215,13 +23215,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.</para>
+        /// <para>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-        /// The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.</para>
+        /// The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30450,12 +30450,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30495,12 +30495,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30540,12 +30540,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30564,12 +30564,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</para>
+        /// <para>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30588,12 +30588,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the protected knowledge base assets.</para>
+        /// <para>Lists protected knowledge base assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.</para>
+        /// <para>Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30643,12 +30643,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the protected knowledge base assets.</para>
+        /// <para>Lists protected knowledge base assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.</para>
+        /// <para>Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30698,12 +30698,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the protected knowledge base assets.</para>
+        /// <para>Lists protected knowledge base assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.</para>
+        /// <para>Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30722,12 +30722,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the protected knowledge base assets.</para>
+        /// <para>Lists protected knowledge base assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.</para>
+        /// <para>Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31142,16 +31142,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.</para>
+        /// <para>Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.</para>
+        /// <para>Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>targetType</c>, <c>agentId</c>, <c>agentVersion</c>, <c>resourceBindingId</c>, <c>collaborationComponent</c>, and <c>status</c> to filter results.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of items per page. If omitted, the default value is 20.</description></item>
-        /// <item><description>Use the returned <c>nextToken</c> to continue paging and query the next page.</description></item>
+        /// <item><description>Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.</description></item>
+        /// <item><description>Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.</description></item>
+        /// <item><description>Use the returned nextToken to query the next page.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -31226,16 +31226,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.</para>
+        /// <para>Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.</para>
+        /// <para>Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>targetType</c>, <c>agentId</c>, <c>agentVersion</c>, <c>resourceBindingId</c>, <c>collaborationComponent</c>, and <c>status</c> to filter results.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of items per page. If omitted, the default value is 20.</description></item>
-        /// <item><description>Use the returned <c>nextToken</c> to continue paging and query the next page.</description></item>
+        /// <item><description>Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.</description></item>
+        /// <item><description>Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.</description></item>
+        /// <item><description>Use the returned nextToken to query the next page.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -31310,16 +31310,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.</para>
+        /// <para>Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.</para>
+        /// <para>Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>targetType</c>, <c>agentId</c>, <c>agentVersion</c>, <c>resourceBindingId</c>, <c>collaborationComponent</c>, and <c>status</c> to filter results.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of items per page. If omitted, the default value is 20.</description></item>
-        /// <item><description>Use the returned <c>nextToken</c> to continue paging and query the next page.</description></item>
+        /// <item><description>Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.</description></item>
+        /// <item><description>Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.</description></item>
+        /// <item><description>Use the returned nextToken to query the next page.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -31339,16 +31339,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.</para>
+        /// <para>Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.</para>
+        /// <para>Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>targetType</c>, <c>agentId</c>, <c>agentVersion</c>, <c>resourceBindingId</c>, <c>collaborationComponent</c>, and <c>status</c> to filter results.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of items per page. If omitted, the default value is 20.</description></item>
-        /// <item><description>Use the returned <c>nextToken</c> to continue paging and query the next page.</description></item>
+        /// <item><description>Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.</description></item>
+        /// <item><description>Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.</description></item>
+        /// <item><description>Use the returned nextToken to query the next page.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32444,17 +32444,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.</para>
+        /// <para>Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page in the paging sequence, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is sorted by creation order. By default, deleted (<c>Deleted</c>) workspaces are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted in the order of creation. By default, deleted workspaces (with the <c>Deleted</c> status) are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32513,17 +32513,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.</para>
+        /// <para>Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page in the paging sequence, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is sorted by creation order. By default, deleted (<c>Deleted</c>) workspaces are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted in the order of creation. By default, deleted workspaces (with the <c>Deleted</c> status) are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32582,17 +32582,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.</para>
+        /// <para>Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page in the paging sequence, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is sorted by creation order. By default, deleted (<c>Deleted</c>) workspaces are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted in the order of creation. By default, deleted workspaces (with the <c>Deleted</c> status) are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32612,17 +32612,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.</para>
+        /// <para>Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
-        /// <item><description>Use <c>maxResults</c> to specify the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page in the paging sequence, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is sorted by creation order. By default, deleted (<c>Deleted</c>) workspaces are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted in the order of creation. By default, deleted workspaces (with the <c>Deleted</c> status) are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33548,12 +33548,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>加工受保护的知识库原件</para>
+        /// <para>Processes protected original documents in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。</para>
+        /// <para>Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33593,12 +33593,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>加工受保护的知识库原件</para>
+        /// <para>Processes protected original documents in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。</para>
+        /// <para>Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33638,12 +33638,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>加工受保护的知识库原件</para>
+        /// <para>Processes protected original documents in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。</para>
+        /// <para>Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33662,12 +33662,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>加工受保护的知识库原件</para>
+        /// <para>Processes protected original documents in a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。</para>
+        /// <para>Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37196,61 +37196,61 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update rules and precautions</th>
+        /// <th>Update method and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
+        /// <td>Omit to retain the original name. It cannot be <c>null</c> or a blank string.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
+        /// <td>Omit to retain the original description. Pass <c>null</c> to clear the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
+        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
+        /// <td>The environment variable list is replaced as a whole. It must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
+        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
+        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
-        /// <para>Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
+        /// <para>Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37260,37 +37260,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image tag, provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
+        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
-        /// <td><b>Custom images</b></td>
+        /// <td><b>Custom image</b></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
-        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
-        /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
+        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
+        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <b>Code package</b></description></item>
+        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.</description></item>
+        /// <item><description>Query the available <c>languageRuntime</c> values by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and auto-scaling</h3>
-        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
+        /// <h3>Runtime configuration and elasticity</h3>
+        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37302,7 +37302,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable auto-scaling.</td>
+        /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -37312,7 +37312,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
+        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -37336,21 +37336,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
+        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-        /// The following methods clear the user-configured environment variables:</para>
+        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+        /// The following methods all clear the environment variables configured by the user:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Passing <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37379,7 +37379,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -37406,7 +37406,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -37414,10 +37414,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>sandboxPhaseCounts</c></td>
-        /// <td>A snapshot of the number of instances counted by phase.</td>
+        /// <td>The snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -37486,61 +37486,61 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update rules and precautions</th>
+        /// <th>Update method and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
+        /// <td>Omit to retain the original name. It cannot be <c>null</c> or a blank string.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
+        /// <td>Omit to retain the original description. Pass <c>null</c> to clear the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
+        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
+        /// <td>The environment variable list is replaced as a whole. It must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
+        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
+        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
-        /// <para>Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
+        /// <para>Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37550,37 +37550,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image tag, provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
+        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
-        /// <td><b>Custom images</b></td>
+        /// <td><b>Custom image</b></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
-        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
-        /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
+        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
+        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <b>Code package</b></description></item>
+        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.</description></item>
+        /// <item><description>Query the available <c>languageRuntime</c> values by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and auto-scaling</h3>
-        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
+        /// <h3>Runtime configuration and elasticity</h3>
+        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37592,7 +37592,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable auto-scaling.</td>
+        /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -37602,7 +37602,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
+        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -37626,21 +37626,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
+        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-        /// The following methods clear the user-configured environment variables:</para>
+        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+        /// The following methods all clear the environment variables configured by the user:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Passing <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37669,7 +37669,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -37696,7 +37696,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -37704,10 +37704,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>sandboxPhaseCounts</c></td>
-        /// <td>A snapshot of the number of instances counted by phase.</td>
+        /// <td>The snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -37776,61 +37776,61 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update rules and precautions</th>
+        /// <th>Update method and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
+        /// <td>Omit to retain the original name. It cannot be <c>null</c> or a blank string.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
+        /// <td>Omit to retain the original description. Pass <c>null</c> to clear the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
+        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
+        /// <td>The environment variable list is replaced as a whole. It must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
+        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
+        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
-        /// <para>Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
+        /// <para>Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37840,37 +37840,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image tag, provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
+        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
-        /// <td><b>Custom images</b></td>
+        /// <td><b>Custom image</b></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
-        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
-        /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
+        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
+        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <b>Code package</b></description></item>
+        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.</description></item>
+        /// <item><description>Query the available <c>languageRuntime</c> values by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and auto-scaling</h3>
-        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
+        /// <h3>Runtime configuration and elasticity</h3>
+        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37882,7 +37882,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable auto-scaling.</td>
+        /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -37892,7 +37892,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
+        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -37916,21 +37916,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
+        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-        /// The following methods clear the user-configured environment variables:</para>
+        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+        /// The following methods all clear the environment variables configured by the user:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Passing <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -37959,7 +37959,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -37986,7 +37986,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -37994,10 +37994,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>sandboxPhaseCounts</c></td>
-        /// <td>A snapshot of the number of instances counted by phase.</td>
+        /// <td>The snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -38027,61 +38027,61 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
+        /// <para>Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</para>
         /// <h3>Update rules</h3>
-        /// <para>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+        /// <para>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
         /// The update rules for each configuration are as follows.</para>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Configuration</th>
-        /// <th>Update rules and precautions</th>
+        /// <th>Update method and precautions</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>name</c></td>
-        /// <td>If omitted, the original name is retained. It cannot be <c>null</c> or a string of whitespace characters.</td>
+        /// <td>Omit to retain the original name. It cannot be <c>null</c> or a blank string.</td>
         /// </tr>
         /// <tr>
         /// <td><c>description</c></td>
-        /// <td>If omitted, the original description is retained. Set to <c>null</c> to purge the description.</td>
+        /// <td>Omit to retain the original description. Pass <c>null</c> to clear the description.</td>
         /// </tr>
         /// <tr>
         /// <td><c>artifact</c></td>
-        /// <td>When committing, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
+        /// <td>When submitting, specify <c>port</c> and the required fields for the selected source. To retain a custom startup command, also specify <c>entrypoint</c>. <c>code</c> and <c>container</c> are mutually exclusive.</td>
         /// </tr>
         /// <tr>
         /// <td><c>runtime</c></td>
-        /// <td>When committing, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, commit the complete <c>hpa</c> object.</td>
+        /// <td>When submitting, specify both <c>compute</c> and <c>sessionPolicy</c>. To retain the elastic policy, submit the complete <c>hpa</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>environment</c></td>
-        /// <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
+        /// <td>The environment variable list is replaced as a whole. It must include all variables that you want to retain.</td>
         /// </tr>
         /// <tr>
         /// <td><c>network</c></td>
-        /// <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
+        /// <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <c>accessInternet</c> and <c>accessVpc</c>.</td>
         /// </tr>
         /// <tr>
         /// <td><c>healthCheck</c></td>
-        /// <td>When committing, you must specify <c>port</c>. Unspecified fields use default values. Set to <c>null</c> to remove the health check.</td>
+        /// <td>When submitting, you must specify <c>port</c>. Other unspecified configurations use default values. Pass <c>null</c> to remove the health check.</td>
         /// </tr>
         /// <tr>
         /// <td><c>logging</c></td>
-        /// <td>When committing <c>logging.sls</c>, you must specify both <c>project</c> and <c>logstore</c> with non-empty values.</td>
+        /// <td>When submitting <c>logging.sls</c>, specify non-empty <c>project</c> and <c>logstore</c> at the same time.</td>
         /// </tr>
         /// <tr>
         /// <td><c>protocol</c>, <c>ossMounts</c>, <c>agenticFsMounts</c></td>
-        /// <td>When committing, the corresponding list is replaced in its entirety. Pass <c>[]</c> to clear the list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
+        /// <td>When submitting, the corresponding list is replaced as a whole. Pass <c>[]</c> to clear the corresponding list. <c>agenticFsMounts</c> does not accept <c>null</c>.</td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Deployment artifacts</h3>
-        /// <para>Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
+        /// <para>Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -38091,37 +38091,37 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>ACR image</td>
-        /// <td>When updating the image label, also provide <c>artifact.port</c>, and <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
+        /// <td>When updating the image tag, provide <c>artifact.port</c>, as well as <c>type=acr</c>, <c>instanceId</c>, <c>namespace</c>, <c>repo</c>, and <c>tag</c> in <c>artifact.container</c>. To retain a custom startup command, also provide <c>entrypoint</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Custom image</td>
-        /// <td>Settings: <c>artifact.container.type=custom</c>. Provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and label fields in <c>container</c>.</td>
+        /// <td>Set <c>artifact.container.type=custom</c>, provide the complete <c>customImage</c>, and provide <c>clientToken</c> in the query parameters. When switching to this method, also specify <c>artifact.port</c>. Do not include ACR instance, namespace, repository, and tag fields in <c>container</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>Code package</td>
-        /// <td>Provide <c>artifact.port</c>, and <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not commit <c>container</c> at the same time.</td>
+        /// <td>Provide <c>artifact.port</c>, as well as <c>sourceUri</c>, <c>languageRuntime</c>, and <c>entrypoint</c> in <c>artifact.code</c>. Do not submit <c>container</c> at the same time.</td>
         /// </tr>
         /// <tr>
-        /// <td><b>Custom images</b></td>
+        /// <td><b>Custom image</b></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <list type="bullet">
-        /// <item><description><c>customImage</c> must include the full image address <c>image</c> and the dedicated pull network <c>pullNetwork</c>. The image address must not contain a protocol or user information, and can include a label or summary.</description></item>
-        /// <item><description>To pull over the Internet, set <c>pullNetwork.type=public</c> and do not include VPC fields. To pull over a VPC, set <c>type=vpc</c> and specify <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c>. The image pull network and the agent runtime network are configured separately.</description></item>
-        /// <item><description>If repository authentication is required, specify both <c>username</c> and <c>password</c> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</description></item>
-        /// <item><description>Omitting the entire <c>customImage</c> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</description></item>
-        /// <item><description>Custom images and code packages do not support <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. If omitted for custom images, it defaults to <c>false</c>. When switching to a code package, if the original value is <c>true</c>, you must explicitly set it to <c>false</c>. For other sources, omitting this field retains the original value.
-        /// <b>Code packages</b></description></item>
-        /// <item><description>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <c>500000000</c> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</description></item>
-        /// <item><description>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <c>languageRuntime</c> values.</description></item>
-        /// <item><description><c>sourceUri</c> supports <c>oss://</c> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</description></item>
-        /// <item><description>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <c>sourceUri</c>.</description></item>
-        /// <item><description>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</description></item>
+        /// <item><description><c>customImage</c> must include the complete image address <c>image</c> and the independent pull network <c>pullNetwork</c>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</description></item>
+        /// <item><description>For public network pulling, set <c>pullNetwork.type=public</c> and do not include VPC fields. For VPC pulling, set <c>type=vpc</c> and provide <c>vpcId</c>, <c>vSwitchId</c>, and <c>securityGroupId</c> at the same time. The image pull network and the agent runtime network are configured separately.</description></item>
+        /// <item><description>When repository authentication is required, provide non-empty <c>username</c> and <c>password</c> at the same time. For anonymous access, omit both. The response does not return the password.</description></item>
+        /// <item><description>Omitting the entire <c>customImage</c> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</description></item>
+        /// <item><description>Custom images and code packages do not support enabling <c>useImageCache</c>. The value of this field in the final configuration must be <c>false</c>. When this field is omitted for a custom image, it is treated as <c>false</c>. When switching to a code package, if the original configuration is <c>true</c>, you must explicitly change it to <c>false</c>. When updating other sources, omitting this field retains the original value.
+        /// <b>Code package</b></description></item>
+        /// <item><description>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <c>500000000</c> bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.</description></item>
+        /// <item><description>Query the available <c>languageRuntime</c> values by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</description></item>
+        /// <item><description><c>sourceUri</c> supports <c>oss://</c> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</description></item>
+        /// <item><description>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <c>sourceUri</c>.</description></item>
+        /// <item><description>The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</description></item>
         /// </list>
-        /// <h3>Runtime configuration and auto-scaling</h3>
-        /// <para>Omitting the entire <c>runtime</c> object retains the original runtime configuration. When committing <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
-        /// If you commit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, commit the complete <c>hpa</c> object.</b></para>
+        /// <h3>Runtime configuration and elasticity</h3>
+        /// <para>Omitting the entire <c>runtime</c> retains the original runtime configuration. When submitting <c>runtime</c>, you must specify both <c>compute</c> and <c>sessionPolicy</c>.
+        /// If you submit <c>runtime</c> but omit <c>hpa</c>, or omit some fields in <c>hpa</c>, the unspecified items use the following default values. <b>To retain the existing elastic policy, submit the complete <c>hpa</c>.</b></para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -38133,7 +38133,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tbody><tr>
         /// <td><c>enabled</c></td>
         /// <td><c>false</c></td>
-        /// <td>Specifies whether to enable auto-scaling.</td>
+        /// <td>Specifies whether to enable elastic scaling.</td>
         /// </tr>
         /// <tr>
         /// <td><c>minSandboxCount</c></td>
@@ -38143,7 +38143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <tr>
         /// <td><c>maxSandboxCount</c></td>
         /// <td><c>10</c></td>
-        /// <td>The maximum number of instances, which must not be less than the minimum.</td>
+        /// <td>The maximum number of instances, which cannot be less than the minimum number.</td>
         /// </tr>
         /// <tr>
         /// <td><c>maxConcurrentSessionsPerSandbox</c></td>
@@ -38167,21 +38167,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </tbody></table>
         /// <h3>Network and mounts</h3>
-        /// <para>Omitting the entire <c>network</c> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c>. Do not submit only one of them.
-        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts, but you cannot use <c>null</c> to clear them.
-        /// In this operation, ACR images, custom images, and code packages use the same user mount target rules: <c>mountPath</c> is an absolute path in the container, such as <c>/data/train</c>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</para>
+        /// <para>Omitting the entire <c>network</c> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+        /// To retain the original restrictions, submit both <c>accessInternet.enabled</c> and <c>accessVpc.enabled</c> at the same time. Do not submit only one of them.
+        /// The total number of <c>ossMounts</c> and <c>agenticFsMounts</c> cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set <c>agenticFsMounts=[]</c> to clear AgenticFS mounts. You cannot use <c>null</c> to clear them.
+        /// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <c>mountPath</c> is the absolute path in the container, such as <c>/data/train</c>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</para>
         /// <h3>Environment variables</h3>
-        /// <para>Omitting the entire <c>environment</c> object retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-        /// The following methods clear the user-configured environment variables:</para>
+        /// <para>Omitting the entire <c>environment</c> retains the original configuration. When submitting <c>environment.variables</c>, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+        /// The following methods all clear the environment variables configured by the user:</para>
         /// <list type="bullet">
         /// <item><description><c>environment.variables=[]</c>.</description></item>
         /// <item><description><c>environment=null</c>.</description></item>
-        /// <item><description>Submitting <c>environment</c> but omitting <c>variables</c>, such as <c>environment={}</c>.
+        /// <item><description>Submit <c>environment</c> but omit <c>variables</c>, such as <c>environment={}</c>.
         /// Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</description></item>
         /// </list>
         /// <h3>Health checks and logging</h3>
-        /// <para>Omitting the entire <c>healthCheck</c> object retains the original configuration. Setting it to <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Unspecified items use the following default values.</para>
+        /// <para>Omitting the entire <c>healthCheck</c> retains the original configuration. Passing <c>null</c> removes the health check. When submitting this object, you must specify <c>port</c>. Other unspecified items use the following default values.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -38210,7 +38210,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be specified at the same time and cannot be empty.</td>
+        /// <td>When configuring log delivery, <c>logging.sls.project</c> and <c>logging.sls.logstore</c> must be provided at the same time and cannot be empty.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -38237,7 +38237,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>latestExecutionError</c></td>
-        /// <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
+        /// <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
@@ -38245,10 +38245,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>sandboxPhaseCounts</c></td>
-        /// <td>A snapshot of the number of instances counted by phase.</td>
+        /// <td>The snapshot of the number of instances counted by phase.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can query again later. <c>succeeded</c> indicates that the configuration is processed successfully. If <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
+        /// <td>When <c>latestVersionStatus</c> is <c>pending</c>, <c>processing</c>, or <c>waiting_retry</c>, you can continue to query later. <c>succeeded</c> indicates that the configuration is processed successfully. When the value is <c>failed</c>, troubleshoot the configuration based on <c>latestExecutionError</c>.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
@@ -41159,7 +41159,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.</para>
+        /// <para>Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -41222,7 +41222,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.</para>
+        /// <para>Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -41285,7 +41285,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.</para>
+        /// <para>Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -41309,7 +41309,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.</para>
+        /// <para>Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42162,12 +42162,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// <para>Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
         /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c>, and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
@@ -42230,12 +42230,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// <para>Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
         /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c>, and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
@@ -42298,12 +42298,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// <para>Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
         /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c>, and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
@@ -42323,12 +42323,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// <para>Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
         /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c>, and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
@@ -42672,12 +42672,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件</para>
+        /// <para>Uploads a protected original document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。</para>
+        /// <para>Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -42729,12 +42729,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件</para>
+        /// <para>Uploads a protected original document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。</para>
+        /// <para>Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -42786,12 +42786,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件</para>
+        /// <para>Uploads a protected original document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。</para>
+        /// <para>Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42810,12 +42810,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件</para>
+        /// <para>Uploads a protected original document to a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。</para>
+        /// <para>Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42834,12 +42834,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件分片</para>
+        /// <para>Uploads a part of a protected original file for a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。</para>
+        /// <para>Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -42891,12 +42891,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件分片</para>
+        /// <para>Uploads a part of a protected original file for a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。</para>
+        /// <para>Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -42948,12 +42948,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件分片</para>
+        /// <para>Uploads a part of a protected original file for a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。</para>
+        /// <para>Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42972,12 +42972,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>上传受保护的知识库原件分片</para>
+        /// <para>Uploads a part of a protected original file for a knowledge base.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。</para>
+        /// <para>Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.</para>
         /// </description>
         /// 
         /// <param name="request">

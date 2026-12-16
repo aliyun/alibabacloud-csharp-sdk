@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UploadProtectedOriginalRequest : TeaModel {
         /// <summary>
-        /// <para>传输使用 Base64，解码后的原始文件为 1 字节至 50 MiB。</para>
+        /// <para>The content is transmitted in Base64 encoding. The decoded original file size ranges from 1 byte to 8 MiB.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public UploadProtectedOriginalRequestBody Body { get; set; }
         public class UploadProtectedOriginalRequestBody : TeaModel {
             /// <summary>
-            /// <para>文件原始字节的标准 Base64 编码。</para>
+            /// <para>The standard Base64 encoding of the original bytes of the file.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ContentBase64 { get; set; }
 
             /// <summary>
-            /// <para>原件名称及受支持的扩展名。</para>
+            /// <para>The name and supported extension of the original document.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ProcessProtectedOriginalResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求成功时返回 SUCCESS，失败时返回对应的错误码。</para>
+        /// <para>Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>返回当前资产和处理状态。</para>
+        /// <para>The current asset and its processing status.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ProcessProtectedOriginalResponseBodyData Data { get; set; }
         public class ProcessProtectedOriginalResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>资产的稳定 ID。新建时可指定；未指定 assetId 但提供 clientToken 时由平台按资源范围和 clientToken 稳定派生，两者均未提供时每次请求创建新资产。overwrite=true 可以为同一资产登记新的上传会话，新结果发布前继续使用旧发布版本。</para>
+            /// <para>The stable ID of the asset. You can specify this ID when you create an asset. If you do not specify assetId but provide clientToken, the platform derives a stable ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite=true, you can register a new upload session for the same asset, and the old published version continues to be used before the new result is published.</para>
             /// 
             /// <b>Example:</b>
             /// <para>asset-001</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AssetId { get; set; }
 
             /// <summary>
-            /// <para>本次资产处理使用的有效分块配置。上传显式配置优先于知识库默认值；后续知识库配置修改不改变该快照。</para>
+            /// <para>The effective chunk configuration used for the current asset processing. The explicit configuration uploaded takes precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</para>
             /// </summary>
             [NameInMap("chunkConfiguration")]
             [Validation(Required=false)]
             public ProcessProtectedOriginalResponseBodyDataChunkConfiguration ChunkConfiguration { get; set; }
             public class ProcessProtectedOriginalResponseBodyDataChunkConfiguration : TeaModel {
                 /// <summary>
-                /// <para>BY_HEADING 下必填且范围为 1 至 6。小于等于此级数的标题均作为边界；更深标题保留在正文，超长节按段落或句子回退，无标题文档退化为智能切分。其他策略忽略，由后端按策略校验。</para>
+                /// <para>The heading level for splitting. This field is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This field is ignored for other strategies and is verified by the backend based on the strategy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? HeadingLevel { get; set; }
 
                 /// <summary>
-                /// <para>1 至 6000 字符，沿用 EB 的字符长度口径，不是 Token 数；省略使用服务端默认值。</para>
+                /// <para>The maximum chunk size, which ranges from 1 to 6,000 characters. This follows the character length metric of EB and is not the number of tokens. If this field is omitted, the server-side default value is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>512</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? MaxChunkSize { get; set; }
 
                 /// <summary>
-                /// <para>仅 BY_LENGTH 生效，单位为字符，缺省为 0；有效值须大于等于 0 且小于有效 maxChunkSize，重叠后仍不超过最大分块长度。其他策略忽略，由后端按策略校验。</para>
+                /// <para>The overlap size in characters. This field takes effect only when the strategy is BY_LENGTH. The default value is 0. The valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The size after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is verified by the backend based on the strategy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? OverlapSize { get; set; }
 
                 /// <summary>
-                /// <para>切分前的文本预处理规则。</para>
+                /// <para>The text preprocessing rules applied before splitting.</para>
                 /// </summary>
                 [NameInMap("preprocessRules")]
                 [Validation(Required=false)]
                 public ProcessProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules PreprocessRules { get; set; }
                 public class ProcessProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules : TeaModel {
                     /// <summary>
-                    /// <para>是否在解析时删除 URL 和邮箱地址。</para>
+                    /// <para>Specifies whether to remove URLs and email addresses during parsing.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? RemoveUrlsAndEmails { get; set; }
 
                     /// <summary>
-                    /// <para>是否将连续空格、换行、制表符替换为单个空格。</para>
+                    /// <para>Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>BY_SEPARATOR 下必填且非空，按字面字符串整体匹配，不使用正则；其他策略忽略。</para>
+                /// <para>The separator. This field is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This field is ignored for other strategies.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>\n\n</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Separator { get; set; }
 
                 /// <summary>
-                /// <para>返回已保存的分块策略。AUTO 为自动分块，BY_SEPARATOR 为分隔符分块；BY_LENGTH 和 BY_HEADING 仅为历史配置兼容返回，新建或更新配置时一期仅接受 AUTO 和 BY_SEPARATOR。</para>
+                /// <para>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>当前已发布结果的 Chunk 总数，首次发布前为 0；重新分块或编辑处理中仍统计已发布结果。</para>
+            /// <para>The total number of chunks in the currently published result. The value is 0 before the first publication. During re-chunking or editing, the published result is still counted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? ChunkCount { get; set; }
 
             /// <summary>
-            /// <para>该资产上传原件的 MIME 类型。</para>
+            /// <para>The MIME type of the uploaded original file for the asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>application/pdf</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ContentType { get; set; }
 
             /// <summary>
-            /// <para>ISO 8601 UTC 时间。</para>
+            /// <para>The creation time in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-27T02:00:00Z</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>禁用后不参与普通查看、检索和下载；管理接口仍受管理权限控制。</para>
+            /// <para>Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? Enabled { get; set; }
 
             /// <summary>
-            /// <para>当前上传原件的文件名；修改显示名称不改变此值。</para>
+            /// <para>The file name of the currently uploaded original file. Modifying the display name does not change this value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>guide.pdf</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>资产所属知识库。</para>
+            /// <para>The knowledge base to which the asset belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>kb-001</para>
@@ -186,14 +186,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string KnowledgeBaseId { get; set; }
 
             /// <summary>
-            /// <para>当前上传或处理的脱敏错误；不含内部凭据、路径和运行标识。</para>
+            /// <para>The masked error of the current upload or processing. It does not contain internal credentials, paths, or run identifiers.</para>
             /// </summary>
             [NameInMap("lastError")]
             [Validation(Required=false)]
             public ProcessProtectedOriginalResponseBodyDataLastError LastError { get; set; }
             public class ProcessProtectedOriginalResponseBodyDataLastError : TeaModel {
                 /// <summary>
-                /// <para>稳定的产品错误码；不返回内部任务标识、堆栈或存储地址。</para>
+                /// <para>The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ProcessingFailed</para>
@@ -203,10 +203,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>可向用户展示的脱敏错误摘要。</para>
+                /// <para>The masked error summary that can be displayed to users.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>文件解析失败。</para>
+                /// <para>File parsing failed</para>
                 /// </summary>
                 [NameInMap("message")]
                 [Validation(Required=false)]
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>已生效的完整元数据键值列表，含常量和系统变量结果；涉及检索投影的补丁在新结果发布前不覆盖旧生效值。</para>
+            /// <para>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projection do not overwrite old effective values before new results are published.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;key&quot;:&quot;department&quot;,&quot;value&quot;:&quot;engineering&quot;}]</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<ProcessProtectedOriginalResponseBodyDataMetadata> Metadata { get; set; }
             public class ProcessProtectedOriginalResponseBodyDataMetadata : TeaModel {
                 /// <summary>
-                /// <para>metadataSchema 中声明的字段名；同一请求中不得重复。固定值及系统变量字段由服务端生成，不接受客户覆盖。</para>
+                /// <para>The field name declared in metadataSchema. It must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>按 schema 类型解析的字符串。上传时省略或空值表示未赋值，由 schema 填充；UpdateAsset 中省略、null 或空串表示删除该 key，未提交的 key 保持不变。DATETIME 接受 ISO 8601 含时区、yyyy-MM-dd HH:mm:ss 或 yyyy-MM-dd。</para>
+                /// <para>The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the schema fills it. In UpdateAsset, omitting, null, or an empty string indicates that the key is deleted, and unsubmitted keys remain unchanged. For DATETIME, the value accepts ISO 8601 format with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>engineering</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>默认采用上传文件名，可通过 UpdateAsset 修改显示名称。</para>
+            /// <para>The name of the asset. By default, the uploaded file name is used. You can call UpdateAsset to modify the display name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>guide.pdf</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>已发布版本存在且资产未禁用、未删除时为 true；重新分块或编辑失败时可能仍为 true，首次处理失败时为 false。</para>
+            /// <para>Indicates whether the published result is available. The value is true if a published version exists and the asset is neither disabled nor deleted. The value may still be true if re-chunking or editing fails, and is false if the first processing fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public bool? PublishedResultAvailable { get; set; }
 
             /// <summary>
-            /// <para>当前原件字节数；上传确认前不返回，确认后返回经 OSS HEAD 校验的实际大小。</para>
+            /// <para>The size of the current original file in bytes. This field is not returned before the upload is confirmed. After confirmation, the actual size verified by an OSS HEAD request is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>102400</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? SizeBytes { get; set; }
 
             /// <summary>
-            /// <para>源文件最后修改时间，UTC epoch 毫秒；未提供时不返回。</para>
+            /// <para>The last modification time of the source file in UTC epoch milliseconds. This field is not returned if the time is not provided.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1793066400000</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? SourceModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>资产导入渠道，如 UPLOAD、OSS；由平台根据可信接入路径记录，不用于授予访问权限。</para>
+            /// <para>The import channel of the asset, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UPLOAD</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>原件来源的 URI，仅用于溯源，不是下载授权，也不触发服务端抓取。</para>
+            /// <para>The URI of the original file source. This is used only for tracing. It does not authorize downloads or trigger server-side fetching.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://source-bucket/path/guide.pdf</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SourceUri { get; set; }
 
             /// <summary>
-            /// <para>文档当前上传或处理状态。上传、重建和 Chunk 正文编辑均通过 GetAsset 轮询；PENDING 为等待处理，PROCESSING 为正在处理，完成发布后为 COMPLETED，最终失败为 FAILED 并返回 lastError。不表示某次历史请求的结果。首次处理失败没有可读结果；覆盖上传、重建或编辑期间以及失败后，已发布结果在启用和删除状态允许时仍可读。</para>
+            /// <para>The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled by using GetAsset. PENDING indicates that the task is waiting to be processed, PROCESSING indicates that the task is being processed, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. This field does not indicate the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROCESSING</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>ISO 8601 UTC 时间。</para>
+            /// <para>The creation time in ISO 8601 UTC format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-27T02:05:00Z</para>
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string UpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>资产所属工作空间。</para>
+            /// <para>The workspace to which the asset belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ws-001</para>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>本次请求返回的 HTTP 状态码。</para>
+        /// <para>The HTTP status code returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -350,7 +350,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>请求的处理结果。请求失败时，可结合 code 查看原因。</para>
+        /// <para>The processing result of the request. If the request fails, check the cause based on the code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -360,7 +360,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>本次请求的唯一标识。排查问题时，请提供此 ID。</para>
+        /// <para>The unique identifier of the request. Provide this ID when you troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A4B61D85-7B55-4CE2-A1AC-117D60F34026</para>
@@ -370,7 +370,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>返回 true 表示已受理加工任务。请查询资产的 publishedResultAvailable 字段，确认加工结果是否已发布。</para>
+        /// <para>Indicates whether the request is successful. A value of true indicates that the processing task is accepted. Query the publishedResultAvailable field of the asset to check whether the processing result is published.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

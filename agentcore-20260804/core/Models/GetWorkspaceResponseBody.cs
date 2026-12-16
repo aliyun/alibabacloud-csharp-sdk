@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public GetWorkspaceResponseBodyDataNetworkConfiguration NetworkConfiguration { get; set; }
             public class GetWorkspaceResponseBodyDataNetworkConfiguration : TeaModel {
                 /// <summary>
-                /// <para>The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.</para>
+                /// <para>The private ingress access switch for the workspace. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This switch is independent of the enabled field in the user VPC network configuration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PrivateIngressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</para>
+                /// <para>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string PublicEgressIp { get; set; }
 
                 /// <summary>
-                /// <para>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.</para>
+                /// <para>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When this feature is disabled, the public endpoints of all agent endpoints in the workspace are disabled. When this feature is re-enabled, the original public endpoints are restored. INNER_DIRECT and user VPC endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this feature.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -121,6 +121,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public GetWorkspaceResponseBodyDataNetworkConfigurationVpc Vpc { get; set; }
                 public class GetWorkspaceResponseBodyDataNetworkConfigurationVpc : TeaModel {
                     /// <summary>
+                    /// <para>The ID of the VPC egress security group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sg-bp1234567890</para>
+                    /// </summary>
+                    [NameInMap("egressSecurityGroupId")]
+                    [Validation(Required=false)]
+                    public string EgressSecurityGroupId { get; set; }
+
+                    /// <summary>
                     /// <para>Specifies whether the VPC network is enabled.</para>
                     /// 
                     /// <b>Example:</b>
@@ -129,6 +139,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
                     public bool? Enabled { get; set; }
+
+                    /// <summary>
+                    /// <para>The ID of the VPC ingress security group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sg-bp1234567890</para>
+                    /// </summary>
+                    [NameInMap("ingressSecurityGroupId")]
+                    [Validation(Required=false)]
+                    public string IngressSecurityGroupId { get; set; }
 
                     /// <summary>
                     /// <para>The vSwitch IDs.</para>
@@ -152,7 +172,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The region ID of the workspace.</para>
+            /// <para>The ID of the region where the workspace is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -202,7 +222,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string StorageType { get; set; }
 
             /// <summary>
-            /// <para>The tenant ID.</para>
+            /// <para>The ID of the tenant to which the workspace belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tenant-123456</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CompleteProtectedOriginalUploadShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>使用上传分片时相同的资产 ID、文件大小和校验值。</para>
+        /// <para>The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

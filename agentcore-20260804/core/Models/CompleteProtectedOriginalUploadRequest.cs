@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CompleteProtectedOriginalUploadRequest : TeaModel {
         /// <summary>
-        /// <para>使用上传分片时相同的资产 ID、文件大小和校验值。</para>
+        /// <para>The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public CompleteProtectedOriginalUploadRequestBody Body { get; set; }
         public class CompleteProtectedOriginalUploadRequestBody : TeaModel {
             /// <summary>
-            /// <para>原件名称及受支持的扩展名。</para>
+            /// <para>The name and supported extension of the original document.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>完整文件原始字节的 SHA-256，64 位小写十六进制。</para>
+            /// <para>The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FileSha256 { get; set; }
 
             /// <summary>
-            /// <para>解码后的总字节数，范围为 1 至 52428800。</para>
+            /// <para>The total number of bytes after decoding. Valid values: 1 to 52428800.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

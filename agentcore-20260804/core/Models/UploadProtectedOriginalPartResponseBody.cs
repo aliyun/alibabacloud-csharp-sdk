@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UploadProtectedOriginalPartResponseBody : TeaModel {
         /// <summary>
-        /// <para>请求成功时返回 SUCCESS，失败时返回对应的错误码。</para>
+        /// <para>The business status code. Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>只确认本片已保存。全部分片上传后再提交原件。</para>
+        /// <para>Confirms only that the current part is saved. Submit the original file after all parts are uploaded.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public UploadProtectedOriginalPartResponseBodyData Data { get; set; }
         public class UploadProtectedOriginalPartResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>完整文件原始字节的 SHA-256，64 位小写十六进制。</para>
+            /// <para>The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string FileSha256 { get; set; }
 
             /// <summary>
-            /// <para>解码后的总字节数，范围为 1 至 52428800。</para>
+            /// <para>The total number of bytes after decoding. Valid values: 1 to 52428800.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? FileSize { get; set; }
 
             /// <summary>
-            /// <para>按 4 MiB 计算，末片可以更小。</para>
+            /// <para>The total number of parts calculated based on a size of 4 MiB per part. The last part can be smaller.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? PartCount { get; set; }
 
             /// <summary>
-            /// <para>从 1 开始，最多 13 片。</para>
+            /// <para>The sequence number of the part, starting from 1. A maximum of 13 parts are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? PartNumber { get; set; }
 
             /// <summary>
-            /// <para>本片原始字节的 SHA-256，64 位小写十六进制。</para>
+            /// <para>The SHA-256 hash of the raw bytes of the current part, represented as a 64-character lowercase hexadecimal string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>本次请求返回的 HTTP 状态码。</para>
+        /// <para>The HTTP status code returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>请求的处理结果。请求失败时，可结合 code 查看原因。</para>
+        /// <para>The processing result of the request. If the request fails, you can check the cause based on the code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>本次请求的唯一标识。排查问题时，请提供此 ID。</para>
+        /// <para>The unique identifier of the request. Provide this ID when you troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A4B61D85-7B55-4CE2-A1AC-117D60F34026</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>返回 true 表示当前分片已保存。全部分片上传成功后，请调用 CompleteProtectedOriginalUpload 合并原件。</para>
+        /// <para>Indicates whether the request is successful. A value of true indicates that the current part is saved. After all parts are uploaded, call CompleteProtectedOriginalUpload to merge the original file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

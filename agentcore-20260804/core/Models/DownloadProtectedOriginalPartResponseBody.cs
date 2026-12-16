@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class DownloadProtectedOriginalPartResponseBody : TeaModel {
         /// <summary>
-        /// <para>Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.</para>
+        /// <para>Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The bytes unsealed after the current authentication. Do not cache responses for original files.</para>
+        /// <para>The bytes unsealed after the current authentication. Responses containing the original file must not be cached.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ContentBase64 { get; set; }
 
             /// <summary>
-            /// <para>The file name used by the caller when saving the file.</para>
+            /// <para>The name used to save the original file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>guide.txt</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? FileSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of parts calculated based on 4 MiB per part. The last part can be smaller.</para>
+            /// <para>Calculated based on a part size of 4 MiB. The last part can be smaller.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? PartCount { get; set; }
 
             /// <summary>
-            /// <para>The sequence number of the part. Valid values: 1 to 13.</para>
+            /// <para>The part number, starting from 1. A maximum of 13 parts are supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The processing result of the request. If the request fails, you can check the cause based on the code.</para>
+        /// <para>The result of the request. If the request fails, refer to the code for the cause.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. Provide this ID when you troubleshoot issues.</para>
+        /// <para>The unique identifier of the request. Provide this ID when troubleshooting issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A4B61D85-7B55-4CE2-A1AC-117D60F34026</para>

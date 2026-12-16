@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateWorkspaceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the region where the workspace resides.</para>
+        /// <para>The region ID of the workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string BodyShrink { get; set; }
 
         /// <summary>
-        /// <para>The client token used to ensure idempotence.</para>
+        /// <para>The client idempotency token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>workspace-update-20260805-001</para>

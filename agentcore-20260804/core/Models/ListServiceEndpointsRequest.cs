@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListServiceEndpointsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters by the target agent ID.</para>
+        /// <para>Filters the results by target agent ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agent-123456</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>Filters by the target agent version.</para>
+        /// <para>Filters the results by target agent version number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string AgentVersion { get; set; }
 
         /// <summary>
-        /// <para>Filters by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.</para>
+        /// <para>Filters the results by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ELEMENT_WEB</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The cursor used to query the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.</para>
+        /// <para>The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>djE6YWdlbnRjb3JlLnNlcnZpY2UtZW5kcG9pbnQubGlzdDoyMA</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Filters by the workspace resource binding ID of the target collaboration component.</para>
+        /// <para>Filters the results by the workspace resource binding ID of the target collaboration component.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wrb-123456</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string ResourceBindingId { get; set; }
 
         /// <summary>
-        /// <para>Filters by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.</para>
+        /// <para>Filters the results by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.</para>
         /// 
         /// <b>Example:</b>
         /// <para>READY</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Filters by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.</para>
+        /// <para>Filters the results by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AGENT_VERSION</para>

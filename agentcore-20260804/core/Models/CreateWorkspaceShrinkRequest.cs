@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID where the workspace is located.</para>
+        /// <para>The ID of the region where the workspace is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.</para>
+        /// <para>Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm1234567890</para>

@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The list of workspaces.</para>
+        /// <para>The workspace list.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<ListWorkspacesResponseBodyItems> Items { get; set; }
         public class ListWorkspacesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-06T03:56:56Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the workspace.</para>
+            /// <para>The workspace name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>production-agents</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public ListWorkspacesResponseBodyItemsNetworkConfiguration NetworkConfiguration { get; set; }
             public class ListWorkspacesResponseBodyItemsNetworkConfiguration : TeaModel {
                 /// <summary>
-                /// <para>The configuration value of the private ingress switch.</para>
+                /// <para>The configuration value of the private network ingress switch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PrivateIngressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The returned value is the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the change failed in the current round. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</para>
+                /// <para>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PublicEgressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The returned value is the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. If disabled, the public ingress of all agent endpoints in the workspace is closed. If re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.</para>
+                /// <para>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public network ingress for all agent endpoints in the workspace is disabled. After it is re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingresses are not affected. Collaboration and Element Web ingresses are not controlled by this parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -94,12 +94,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PublicIngressEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The VPC network configuration of the user.</para>
+                /// <para>The network configuration of the user VPC.</para>
                 /// </summary>
                 [NameInMap("vpc")]
                 [Validation(Required=false)]
                 public ListWorkspacesResponseBodyItemsNetworkConfigurationVpc Vpc { get; set; }
                 public class ListWorkspacesResponseBodyItemsNetworkConfigurationVpc : TeaModel {
+                    /// <summary>
+                    /// <para>The ID of the VPC egress security group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sg-bp1234567890</para>
+                    /// </summary>
+                    [NameInMap("egressSecurityGroupId")]
+                    [Validation(Required=false)]
+                    public string EgressSecurityGroupId { get; set; }
+
                     /// <summary>
                     /// <para>Indicates whether the VPC network is enabled.</para>
                     /// 
@@ -109,6 +119,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     [NameInMap("enabled")]
                     [Validation(Required=false)]
                     public bool? Enabled { get; set; }
+
+                    /// <summary>
+                    /// <para>The ID of the VPC ingress security group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>sg-bp1234567890</para>
+                    /// </summary>
+                    [NameInMap("ingressSecurityGroupId")]
+                    [Validation(Required=false)]
+                    public string IngressSecurityGroupId { get; set; }
 
                     /// <summary>
                     /// <para>The list of vSwitch IDs.</para>
@@ -132,7 +152,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The ID of the region where the workspace resides.</para>
+            /// <para>The ID of the region where the workspace is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -152,7 +172,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.</para>
+            /// <para>The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Initialized</para>
@@ -172,7 +192,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TenantId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the workspace.</para>
+            /// <para>The workspace ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ws-123456</para>
@@ -184,7 +204,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records per page used in this request.</para>
+        /// <para>The maximum number of records per page used in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -214,7 +234,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-123456</para>
@@ -234,7 +254,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of workspaces that meet the query conditions.</para>
+        /// <para>The total number of workspaces that match the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42</para>

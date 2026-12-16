@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListPredefinedModelProvidersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. The value is SUCCESS if the request is successful.</para>
+        /// <para>The business status code. The value is SUCCESS for a successful request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListPredefinedModelProvidersResponseBodyData> Data { get; set; }
         public class ListPredefinedModelProvidersResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The default model service endpoint of the provider.</para>
+            /// <para>The default model service endpoint for the provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string DefaultEndpoint { get; set; }
 
             /// <summary>
-            /// <para>The default model invocation protocol of the provider.</para>
+            /// <para>The default model invocation protocol for the provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenAI/v1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The model provider type.</para>
+            /// <para>The type of the model provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is 200 if the request is successful.</para>
+        /// <para>The HTTP status code. The value is 200 for a successful request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request processing result message.</para>
+        /// <para>The request result message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

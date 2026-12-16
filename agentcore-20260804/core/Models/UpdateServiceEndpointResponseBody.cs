@@ -34,7 +34,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<UpdateServiceEndpointResponseBodyDataAccessUrls> AccessUrls { get; set; }
             public class UpdateServiceEndpointResponseBodyDataAccessUrls : TeaModel {
                 /// <summary>
-                /// <para>The access URL type. Valid values: INTERNET and VPC.</para>
+                /// <para>The type of the access URL. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>INTERNET</description></item>
+                /// <item><description>VPC</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>INTERNET</para>
@@ -44,7 +48,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AccessType { get; set; }
 
                 /// <summary>
-                /// <para>The access URL status. Valid values: CREATING, READY, and DEGRADED.</para>
+                /// <para>The status of the access URL. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>CREATING</description></item>
+                /// <item><description>READY</description></item>
+                /// <item><description>DEGRADED</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>READY</para>
@@ -86,7 +95,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <para>The authentication method. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>NONE: No authentication is required.</description></item>
-                /// <item><description>API_KEY: Authentication is performed by passing an API key in the x-api-key request header.</description></item>
+                /// <item><description>API_KEY: Authentication is performed by passing the API key in the x-api-key request header.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -109,7 +118,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The read-only current number of instances. The Get operation queries RM sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. The Create and Update operations return null. The value is a non-negative integer. If the statistics are unavailable, null is returned. The value is not replaced by the base upper and lower limits, target quantity, or READY status. Unavailable statistics do not block submission.</para>
+            /// <para>Read-only. For Get operations, queries the RM sandboxPhaseCounts.RUNNING value by endpoint runtimeKey. For Create and Update operations, returns null. A non-negative integer. Returns null when statistics are unavailable. The value is not replaced by baseline limits, target counts, or the READY status. Unavailable statistics do not block submission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -122,14 +131,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public int? CurrentInstances { get; set; }
 
             /// <summary>
-            /// <para>The effective public access setting derived from combining publicAccessEnabled with the workspace-level public access limit. Returns true only when both settings allow public access. This field only indicates the policy target and does not indicate that the public endpoint has been fully provisioned. For the actual status, refer to accessUrls and status.</para>
+            /// <para>The result of combining publicAccessEnabled with the workspace public inbound access limit. Returns true when both allow public inbound access. This field only indicates the policy target and does not mean that the public endpoint has been published. For the actual status, refer to accessUrls and status.</para>
             /// </summary>
             [NameInMap("effectivePublicAccessEnabled")]
             [Validation(Required=false)]
             public bool? EffectivePublicAccessEnabled { get; set; }
 
             /// <summary>
-            /// <para>The configuration used for edit backfill, which is not the currently effective upper and lower limits or the actual number of instances. The Get operation preferentially returns the saved configuration. If no configuration is saved, an endpoint that supports elasticity backfills the base values from the expected runtime frozen configuration or the bound version configuration when the runtime is not yet established. Successful publication is not required. The value is null when the source is temporarily unavailable or no applicable configuration exists, but the status and statusReason are still returned. The Create and Update operations return only the saved configuration, and the value is null if no configuration is saved. The historical base capacity can exceed 100 and is not truncated when read.</para>
+            /// <para>The configuration is used for edit backfill and does not represent the currently effective upper and lower limits or the actual number of instances. The Get operation preferentially returns the saved configuration. If no configuration is saved, an endpoint that supports elasticity backfills the base values from the frozen configuration of the expected runtime or the binding version configuration when the runtime is not yet established, without requiring a successful publication. If the source is temporarily unavailable or no applicable configuration exists, the value is null, but the status and statusReason are still returned. The Create and Update operations return only the saved configuration, and the value is null if no configuration is saved. The historical base capacity may exceed 100 and is not truncated when read.</para>
             /// 
             /// <b>if can be null:</b>
             /// <c>true</c>
@@ -139,14 +148,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateServiceEndpointResponseBodyDataElasticityPolicy ElasticityPolicy { get; set; }
             public class UpdateServiceEndpointResponseBodyDataElasticityPolicy : TeaModel {
                 /// <summary>
-                /// <para>The saved dynamic configuration. If the base configuration before the feature release lacks dynamicPolicy, it is supplemented with enabled=false and policies=[].</para>
+                /// <para>The saved dynamic configuration. If the base configuration before the requirement goes online lacks the dynamicPolicy parameter, it is supplemented with enabled=false and policies=[].</para>
                 /// </summary>
                 [NameInMap("dynamicPolicy")]
                 [Validation(Required=false)]
                 public UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy DynamicPolicy { get; set; }
                 public class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicy : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies cannot be empty.</para>
+                    /// <para>Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When it is finally enabled, policies must not be empty.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -156,14 +165,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? Enabled { get; set; }
 
                     /// <summary>
-                    /// <para>The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not serve as priority.</para>
+                    /// <para>The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is set to false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not serve as priority.</para>
                     /// </summary>
                     [NameInMap("policies")]
                     [Validation(Required=false)]
                     public List<UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies> Policies { get; set; }
                     public class UpdateServiceEndpointResponseBodyDataElasticityPolicyDynamicPolicyPolicies : TeaModel {
                         /// <summary>
-                        /// <para>The validity end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. If validity is set to forever, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.</para>
+                        /// <para>The validity period end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. Start and end times must be omitted for forever. Valid dates and cross-field constraints are verified by the console.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2026-12-01T00:00:00</para>
@@ -183,12 +192,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Id { get; set; }
 
                         /// <summary>
-                        /// <para>The policy priority. This field is required. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>5: Normal.</description></item>
-                        /// <item><description>10: High.
-                        /// The default selection for a new policy is Normal. You must explicitly carry this value during submission, and no API default value is set. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies cannot overlap. End-to-end connection is allowed, and long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. priority must be explicitly provided.</description></item>
-                        /// </list>
+                        /// <para>The policy priority. This field is required. Valid values: 5 for regular priority and 10 for high priority. The default selection for a new policy is regular. You must explicitly carry it during submission, and no API default value is set. When the final dynamicPolicy.enabled is set to true, the validity periods of high-priority policies must not overlap. End-to-end connection is allowed, and long-term high priority can overlap with other high priorities. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. priority must be explicitly provided.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>5</para>
@@ -198,13 +202,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public int? Priority { get; set; }
 
                         /// <summary>
-                        /// <para>The repeat cycle. This field is required. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>daily: Every day.</description></item>
-                        /// <item><description>weekly: Every week.</description></item>
-                        /// <item><description>monthly: Every month.
-                        /// Only submit the fields corresponding to the specified cycle.</description></item>
-                        /// </list>
+                        /// <para>The repeat cycle. This field is required. Valid values: daily, weekly, and monthly. Submit only the fields corresponding to the specified cycle.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>weekly</para>
@@ -214,7 +212,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string Repeat { get; set; }
 
                         /// <summary>
-                        /// <para>The validity start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.</para>
+                        /// <para>The validity period start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2026-11-01T00:00:00</para>
@@ -224,7 +222,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string StartTime { get; set; }
 
                         /// <summary>
-                        /// <para>The periodic trigger time points. This field is required and cannot be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, identical time values for daily conflict. For weekly and monthly, conflicts occur only when the time values are identical and the date sets intersect. This is validated by the console.</para>
+                        /// <para>The cycle trigger time points. This field is required and must not be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily conflicts occur when the time is the same. weekly and monthly conflicts occur only when the time is the same and the date sets intersect. This is verified by the console.</para>
                         /// </summary>
                         [NameInMap("timePoints")]
                         [Validation(Required=false)]
@@ -241,7 +239,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public int? MaxInstances { get; set; }
 
                             /// <summary>
-                            /// <para>The target minimum number of instances. This field is required. Valid values: 0 to 100. The value cannot be greater than maxInstances in the same item.</para>
+                            /// <para>The target minimum number of instances. This field is required. Valid values: 0 to 100. The value must not be greater than maxInstances in the same item.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -251,7 +249,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public int? MinInstances { get; set; }
 
                             /// <summary>
-                            /// <para>The list of days of the month. This field is required only for each trigger point of monthly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. This field must be omitted for other cycles.</para>
+                            /// <para>The list of days of the month. This field is required only for each trigger point of monthly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. Dates that do not exist in the month do not trigger and are not postponed to the end of the month. This field must be omitted for other cycles.</para>
                             /// </summary>
                             [NameInMap("monthDays")]
                             [Validation(Required=false)]
@@ -268,7 +266,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                             public string Time { get; set; }
 
                             /// <summary>
-                            /// <para>The list of days of the week. This field is required only for each trigger point of weekly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.</para>
+                            /// <para>The list of days of the week. This field is required only for each trigger point of weekly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.</para>
                             /// </summary>
                             [NameInMap("weekdays")]
                             [Validation(Required=false)]
@@ -287,12 +285,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                         public string TimeZone { get; set; }
 
                         /// <summary>
-                        /// <para>The policy validity period type. This field is required. Valid values:</para>
-                        /// <list type="bullet">
-                        /// <item><description>forever: Long-term validity.</description></item>
-                        /// <item><description>range: Short-term validity.
-                        /// After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored. The saved configuration is not automatically deleted.</description></item>
-                        /// </list>
+                        /// <para>The policy validity period type. This field is required. Valid values: forever for long-term validity and range for short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored, and the saved configurations are not automatically deleted.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>range</para>
@@ -306,7 +299,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 }
 
                 /// <summary>
-                /// <para>Specifies whether to enable the entire automatic elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.</para>
+                /// <para>Specifies whether to enable the overall auto-elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -316,7 +309,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Enabled { get; set; }
 
                 /// <summary>
-                /// <para>The saved or backfilled base maximum number of instances. The value cannot be less than minSandboxCount. Historical values can exceed 100 and are not truncated when read. The base value is used when dynamic scaling is disabled or no candidates are available.</para>
+                /// <para>The saved or backfilled base maximum number of instances. The value cannot be less than minSandboxCount. The historical value may exceed 100 and is not truncated when read. The base value is used when dynamic scaling is disabled or no candidate is available.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -326,7 +319,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public int? MaxSandboxCount { get; set; }
 
                 /// <summary>
-                /// <para>The saved or backfilled base minimum number of instances. The value must be a non-negative integer and cannot be greater than maxSandboxCount. Historical values can exceed 100 and are not truncated when read. A newly written complete configuration must still meet the 0 to 100 range.</para>
+                /// <para>The saved target value. The historical default value is backfilled as 0, and the original value is retained when switching to scheduled scaling.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
+                [NameInMap("minIdleSessions")]
+                [Validation(Required=false)]
+                public int? MinIdleSessions { get; set; }
+
+                /// <summary>
+                /// <para>The saved or backfilled base minimum number of instances. The value must be a non-negative integer and cannot be greater than maxSandboxCount. The historical value may exceed 100 and is not truncated when read. A newly written complete configuration must still meet the requirement of 0 to 100.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -335,13 +338,28 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 [Validation(Required=false)]
                 public int? MinSandboxCount { get; set; }
 
+                /// <summary>
+                /// <para>The scaling mode. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>SESSION_WATERLINE: scales based on the number of idle sessions.</description></item>
+                /// <item><description>SCHEDULED: schedules based on timed rules.
+                /// For legacy requests, the value is derived based on the dynamicPolicy switch and non-empty rules.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>SESSION_WATERLINE</para>
+                /// </summary>
+                [NameInMap("scalingMode")]
+                [Validation(Required=false)]
+                public string ScalingMode { get; set; }
+
             }
 
             /// <summary>
-            /// <para>The service endpoint type. Valid values:</para>
+            /// <para>The type of the service endpoint. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>DEFAULT: The default endpoint created and maintained by the platform.</description></item>
-            /// <item><description>NAMED: The named endpoint explicitly created by the user.</description></item>
+            /// <item><description>DEFAULT: the default endpoint created and maintained by the platform.</description></item>
+            /// <item><description>NAMED: the named endpoint explicitly created by the user.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -352,7 +370,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string EndpointType { get; set; }
 
             /// <summary>
-            /// <para>The service endpoint name. The name must be unique within the workspace and 1 to 128 characters in length.</para>
+            /// <para>The name of the service endpoint. The name must be unique within the workspace and be 1 to 128 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-agent-endpoint</para>
@@ -362,7 +380,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The expected public access setting configured by the user on the service endpoint. Returns true for legacy service endpoints that have not been configured. This field only indicates the configuration expectation. For the actual availability of the public endpoint, refer to accessUrls and status.</para>
+            /// <para>The expected public inbound access setting configured by the user on the service endpoint. Returns true for legacy service endpoints where this setting was not configured. This field only indicates the configuration expectation. For the actual availability of the public endpoint, refer to accessUrls and status.</para>
             /// </summary>
             [NameInMap("publicAccessEnabled")]
             [Validation(Required=false)]
@@ -379,7 +397,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The service endpoint ID.</para>
+            /// <para>The ID of the service endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>se-123456</para>
@@ -389,7 +407,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ServiceEndpointId { get; set; }
 
             /// <summary>
-            /// <para>The service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.</para>
+            /// <para>The status of the service endpoint. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>CREATING</description></item>
+            /// <item><description>READY</description></item>
+            /// <item><description>UPDATING</description></item>
+            /// <item><description>DEGRADED</description></item>
+            /// <item><description>DISABLED</description></item>
+            /// <item><description>DELETING</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>READY</para>
@@ -416,7 +442,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateServiceEndpointResponseBodyDataTarget Target { get; set; }
             public class UpdateServiceEndpointResponseBodyDataTarget : TeaModel {
                 /// <summary>
-                /// <para>The target agent ID. This parameter is returned when the target type is AGENT_VERSION.</para>
+                /// <para>The ID of the target agent. This parameter is returned when the target type is AGENT_VERSION.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>agent-123456</para>
@@ -426,7 +452,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AgentId { get; set; }
 
                 /// <summary>
-                /// <para>The target agent version. This parameter is returned when the target type is AGENT_VERSION.</para>
+                /// <para>The version number of the target agent. This parameter is returned when the target type is AGENT_VERSION.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v1</para>
@@ -436,7 +462,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AgentVersion { get; set; }
 
                 /// <summary>
-                /// <para>The collaboration component type. This parameter is returned when the target type is TEAM_COLLABORATION.</para>
+                /// <para>The type of the collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ELEMENT_WEB</para>
@@ -446,7 +472,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string CollaborationComponent { get; set; }
 
                 /// <summary>
-                /// <para>The workspace resource binding ID associated with the target collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.</para>
+                /// <para>The ID of the workspace resource binding associated with the target collaboration component. This parameter is returned when the target type is TEAM_COLLABORATION.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>wrb-123456</para>
@@ -456,7 +482,11 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ResourceBindingId { get; set; }
 
                 /// <summary>
-                /// <para>The target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.</para>
+                /// <para>The target type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>AGENT_VERSION</description></item>
+                /// <item><description>TEAM_COLLABORATION</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AGENT_VERSION</para>
@@ -478,7 +508,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string UpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>The workspace ID.</para>
+            /// <para>The ID of the workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ws-123456</para>

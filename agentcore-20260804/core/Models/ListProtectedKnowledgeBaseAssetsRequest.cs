@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListProtectedKnowledgeBaseAssetsRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results to return per page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.</para>
+        /// <para>The maximum number of entries to return on a single page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
