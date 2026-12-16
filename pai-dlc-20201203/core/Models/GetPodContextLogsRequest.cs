@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetPodContextLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The number of log entries to retrieve before the specified log entry. Default value: 25. The value must be in the range of [0, 100).</para>
+        /// <para>The number of preceding log entries to retrieve. Default value: 25. The value must be in the range of [0, 100).</para>
         /// 
         /// <b>Example:</b>
         /// <para>25</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? BackLines { get; set; }
 
         /// <summary>
-        /// <para>The number of log entries to retrieve after the specified log entry. Default value: 100. The value must be in the range of [0, 100).</para>
+        /// <para>The number of subsequent log entries to retrieve. Default value: 100. The value must be in the range of [0, 100).</para>
         /// 
         /// <b>Example:</b>
         /// <para>25</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? ForwardLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the log.</para>
+        /// <para>The ID of the log entry.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4|xxxxxx|x|x%xxxxxx-x</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.</para>
+        /// <para>The parameter used to determine whether to truncate logs. If IgnoreTruncate is set to false, single log entries longer than a certain threshold in the returned logs are truncated. If IgnoreTruncate is set to true, none of the returned logs are truncated, but the logs may be returned early.</para>
         /// </summary>
         [NameInMap("IgnoreTruncate")]
         [Validation(Required=false)]

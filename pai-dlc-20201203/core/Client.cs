@@ -1786,12 +1786,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dashboard URL of a DLC job if it exists.</para>
+        /// <para>Retrieves the dashboard URL of a DLC job, if it exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API operation, ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1841,12 +1841,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dashboard URL of a DLC job if it exists.</para>
+        /// <para>Retrieves the dashboard URL of a DLC job, if it exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API operation, ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1896,12 +1896,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dashboard URL of a DLC job if it exists.</para>
+        /// <para>Retrieves the dashboard URL of a DLC job, if it exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API operation, ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1920,12 +1920,12 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dashboard URL of a DLC job if it exists.</para>
+        /// <para>Retrieves the dashboard URL of a DLC job, if it exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API operation, ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
+        /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2579,7 +2579,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2673,7 +2673,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2767,7 +2767,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2794,7 +2794,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
         /// <description>
         /// <para>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4170,7 +4170,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated segment of logs for a specified pod.</para>
+        /// <para>Retrieves paginated logs for a specified pod.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4256,7 +4256,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated segment of logs for a specified pod.</para>
+        /// <para>Retrieves paginated logs for a specified pod.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4342,7 +4342,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated segment of logs for a specified pod.</para>
+        /// <para>Retrieves paginated logs for a specified pod.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4361,7 +4361,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated segment of logs for a specified pod.</para>
+        /// <para>Retrieves paginated logs for a specified pod.</para>
         /// </summary>
         /// 
         /// <param name="request">

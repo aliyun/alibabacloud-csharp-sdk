@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class UpdateJobTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated separately.</para>
+        /// <para>The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated independently.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;JobSpecs[0].Image&quot;:&quot;locked&quot;,&quot;UserCommand&quot;:&quot;locked&quot;,&quot;JobType&quot;:&quot;locked&quot;}</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The user-defined key-value metadata.</para>
+        /// <para>The user-defined key-value pair metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

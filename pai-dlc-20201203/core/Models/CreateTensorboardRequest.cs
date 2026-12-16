@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The maximum running duration in minutes.</para>
+        /// <para>The maximum running duration. Unit: minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>240</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? MaxRunningTimeMinutes { get; set; }
 
         /// <summary>
-        /// <para>The memory size in GB.</para>
+        /// <para>The memory size. Unit: GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Memory { get; set; }
 
         /// <summary>
-        /// <para>The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.</para>
+        /// <para>The extended fields of custom dataset in JSON format. MountPath is supported to specify a custom mount path for custom dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;mountpath&quot;:&quot;/root/data/&quot;}</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Options { get; set; }
 
         /// <summary>
-        /// <para>The priority of the job. Valid values: 1 to 9. Default value: 1.</para>
+        /// <para>The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.</para>
         /// <list type="bullet">
         /// <item><description>1: the lowest priority.</description></item>
         /// <item><description>9: the highest priority.</description></item>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The Summary directory.</para>
+        /// <para>The summary directory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/root/data/</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SummaryPath { get; set; }
 
         /// <summary>
-        /// <para>The relative path of the Summary directory.</para>
+        /// <para>The relative path of the summary directory.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/summary/</para>

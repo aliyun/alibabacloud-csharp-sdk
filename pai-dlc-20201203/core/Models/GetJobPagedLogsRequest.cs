@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no logs are truncated, but the logs may be returned early.</para>
+        /// <para>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated. If this parameter is set to true, no logs are truncated, but the logs may be returned early.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IgnoreTruncate { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty. If this parameter is left empty, all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View task logs of the node</a>.</para>
+        /// <para>The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. The default value is empty, and all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View job logs</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Error</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Offset { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the pods to be aggregated. Multiple pod IDs are concatenated into a string separated by commas (,). Default value: empty. If this parameter is left empty, the aggregated logs of all nodes are returned.</para>
+        /// <para>The IDs of the pods to be aggregated. Separate multiple pod IDs with commas (,). If this parameter is left empty, the aggregated logs of all nodes are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxxx-master-0,dlcxxxxxxx-worker-0</para>
@@ -92,9 +92,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <summary>
         /// <para>The log source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>stdout: standard output </description></item>
-        /// <item><description>stderr: standard error</description></item>
-        /// <item><description>empty: all sources</description></item>
+        /// <item><description>stdout: Standard output. </description></item>
+        /// <item><description>stderr: Standard error.</description></item>
+        /// <item><description>Empty: All logs.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

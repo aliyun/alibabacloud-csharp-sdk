@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<LogInfo> Logs { get; set; }
 
         /// <summary>
-        /// <para>The ID of the node to which the log to be queried belongs.</para>
+        /// <para>The ID of the task node to which the log to be queried belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxx-master-0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The ID of the request, which is used for diagnostics and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

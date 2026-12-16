@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The visibility of the task. Valid values:</para>
+        /// <para>The visibility of the job. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PUBLIC: Visible to all users in this workspace.</description></item>
-        /// <item><description>PRIVATE: Visible only to you and administrators in this workspace. This is the default value.</description></item>
+        /// <item><description>PRIVATE (default): Visible only to you and administrators in this workspace.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string DataSourceId { get; set; }
 
             /// <summary>
-            /// <para>The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).</para>
+            /// <para>The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/mnt/data/</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string MountPath { get; set; }
 
             /// <summary>
-            /// <para>The URI of the data source.</para>
+            /// <para>The path of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The description of the task.</para>
+        /// <para>The description of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is a training job</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The duration of the job, in seconds.</para>
+        /// <para>The duration of the task, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3602</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Duration { get; set; }
 
         /// <summary>
-        /// <para>The parameters for the elastic job.</para>
+        /// <para>The elastic job parameters.</para>
         /// </summary>
         [NameInMap("ElasticSpec")]
         [Validation(Required=false)]
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job failed (UTC).</para>
+        /// <para>The time when the task failed (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-12T15:36:08Z</para>
@@ -245,7 +245,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtFailedTime { get; set; }
 
         /// <summary>
-        /// <para>The job end time in UTC.</para>
+        /// <para>The job end time (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-12T15:36:08Z</para>
@@ -285,7 +285,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtSubmittedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job ended normally (UTC).</para>
+        /// <para>The time when the job completed successfully (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-12T15:36:08Z</para>
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<JobSpec> JobSpecs { get; set; }
 
         /// <summary>
-        /// <para>The job type. It is specified by the JobType parameter in the <a href="https://help.aliyun.com/document_detail/459672.html">CreateJob</a> API.</para>
+        /// <para>The job type. This is specified by the JobType parameter in the <a href="https://help.aliyun.com/document_detail/459672.html">CreateJob</a> API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TFJob</para>
@@ -356,7 +356,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string GmtCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the pod finished running (UTC).</para>
+            /// <para>The time when the pod finished (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-01-12T15:36:05Z</para>
@@ -403,7 +403,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 public string GmtCreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the pod finished running (UTC).</para>
+                /// <para>The time when the pod finished (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-12T14:36:01Z</para>
@@ -490,7 +490,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The sub-status of the pod, such as the preemption status. Valid values:</para>
+                /// <para>The pod substatus, such as the preemption status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Normal</description></item>
                 /// <item><description>Evicted</description></item>
@@ -513,6 +513,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 [Validation(Required=false)]
                 public string Type { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para>The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</para>
                 /// 
@@ -521,6 +523,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 /// </summary>
                 [NameInMap("supportedProfilingTypes")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string SupportedProfilingTypes { get; set; }
 
             }
@@ -600,7 +603,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The sub-status of the pod, such as the preemption status. Valid values:</para>
+            /// <para>The pod substatus, such as the preemption status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Normal</description></item>
             /// <item><description>Evicted</description></item>
@@ -623,6 +626,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             [Validation(Required=false)]
             public string Type { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para>The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</para>
             /// 
@@ -631,12 +636,13 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             /// </summary>
             [NameInMap("supportedProfilingTypes")]
             [Validation(Required=false)]
+            [Obsolete]
             public string SupportedProfilingTypes { get; set; }
 
         }
 
         /// <summary>
-        /// <para>The priority of the job. Valid values: 1 to 9.</para>
+        /// <para>The priority of the task. Valid values: 1 to 9.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -646,7 +652,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The reason code, which classifies the sub-status under the current status.</para>
+        /// <para>The reason code, which categorizes the sub-status under the current status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>JobStoppedByUser</para>
@@ -656,7 +662,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ReasonCode { get; set; }
 
         /// <summary>
-        /// <para>The detailed description of the reason message.</para>
+        /// <para>The detailed description of the status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Job is stopped by user.</para>
@@ -743,7 +749,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<GetJobResponseBodyRestartRecord> RestartRecord { get; set; }
         public class GetJobResponseBodyRestartRecord : TeaModel {
             /// <summary>
-            /// <para>The fault information list.</para>
+            /// <para>The error message list.</para>
             /// </summary>
             [NameInMap("DetailErrorInfoList")]
             [Validation(Required=false)]
@@ -784,7 +790,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The fault information.</para>
+                /// <para>The error message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Training process exited unexpectedly.</para>
@@ -843,7 +849,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public long? JobRestartCount { get; set; }
 
             /// <summary>
-            /// <para>The occurrence phase.</para>
+            /// <para>The phase in which the event occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Running</para>
@@ -893,7 +899,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string RestartFailReason { get; set; }
 
             /// <summary>
-            /// <para>The restart level, which can be a pod-level restart or a job-level restart.</para>
+            /// <para>The restart level (Pod-level restart or job-level restart).</para>
             /// 
             /// <b>Example:</b>
             /// <para>JobLevel</para>
@@ -901,6 +907,26 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             [NameInMap("RestartLevelType")]
             [Validation(Required=false)]
             public string RestartLevelType { get; set; }
+
+            /// <summary>
+            /// <para>The list of instance names that are individually rebuilt by Pod in the same recovery batch.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[&quot;dlc1234567890abc-rollout-0&quot;]</para>
+            /// </summary>
+            [NameInMap("RestartPods")]
+            [Validation(Required=false)]
+            public List<string> RestartPods { get; set; }
+
+            /// <summary>
+            /// <para>The list of role names that are rebuilt as a whole group by role in the current recovery batch.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[&quot;trainer&quot;]</para>
+            /// </summary>
+            [NameInMap("RestartRoles")]
+            [Validation(Required=false)]
+            public List<string> RestartRoles { get; set; }
 
             /// <summary>
             /// <para>The restart status.</para>
@@ -935,7 +961,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RestartTimes { get; set; }
 
         /// <summary>
-        /// <para>The system environment variables grouped by task role.</para>
+        /// <para>The system environment variables grouped by job role.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Worker&quot;:{&quot;OMP_NUM_THREADS&quot;:&quot;4&quot;}}</para>
@@ -962,7 +988,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public JobSettings Settings { get; set; }
 
         /// <summary>
-        /// <para>The job status. Valid values:</para>
+        /// <para>The running status of the job. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Creating</description></item>
         /// <item><description>Queuing</description></item>
@@ -994,7 +1020,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<StatusTransitionItem> StatusHistory { get; set; }
 
         /// <summary>
-        /// <para>The sub-status of the job, such as the preemption retry status.</para>
+        /// <para>The job substatus, such as the preemption retry status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Restarting</para>
@@ -1024,7 +1050,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The directory where the third-party library (requirements.txt) file is located.</para>
+        /// <para>The directory where the third-party library file (requirements.txt) is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/root/code/</para>
@@ -1075,9 +1101,9 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public GetJobResponseBodyUserVpc UserVpc { get; set; }
         public class GetJobResponseBodyUserVpc : TeaModel {
             /// <summary>
-            /// <para>The default route. This parameter is valid only for general compute resources. Valid values:</para>
-            /// <para>eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
-            /// eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</para>
+            /// <para>The default routing. This parameter is valid only for general compute resources. Valid values:</para>
+            /// <para>eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
+            /// eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eth0</para>
@@ -1087,7 +1113,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             public string DefaultRoute { get; set; }
 
             /// <summary>
-            /// <para>The extended CIDR blocks. Example: 192.168.0.1/24.</para>
+            /// <para>The extended CIDR block. Example: 192.168.0.1/24.</para>
             /// </summary>
             [NameInMap("ExtendedCidrs")]
             [Validation(Required=false)]
@@ -1145,6 +1171,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         [Validation(Required=false)]
         public string WorkspaceName { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</para>
         /// 
@@ -1153,6 +1181,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// </summary>
         [NameInMap("supportedProfilingTypes")]
         [Validation(Required=false)]
+        [Obsolete]
         public string SupportedProfilingTypes { get; set; }
 
     }

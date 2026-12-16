@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the pod was completed (UTC).</para>
+        /// <para>The time when the pod finished (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-01-12T15:36:05Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodIp { get; set; }
 
         /// <summary>
-        /// <para>The IP addresses of the pod. For Lingjun AI Computing Service: user VPC net0, management VPC net, and pod-to-pod communication ethx. For general-purpose computing: user VPC eth1 with dedicated gateway default route, management VPC eth0 with public gateway default route, and pod-to-pod communication net eRDMA.</para>
+        /// <para>The IP addresses for Lingjun AI Computing: user VPC net0, management and control VPC net, and inter-pod communication ethx. And for general-purpose computing: user VPC eth1 with dedicated gateway default route, management and control VPC eth0 with public gateway default route, and inter-pod communication net eRDMA.</para>
         /// </summary>
         [NameInMap("PodIps")]
         [Validation(Required=false)]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodUid { get; set; }
 
         /// <summary>
-        /// <para>The status of the pod.</para>
+        /// <para>The pod status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Stopped</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string SubStatus { get; set; }
 
         /// <summary>
-        /// <para>The type of the pod.</para>
+        /// <para>The pod type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Worker</para>
@@ -133,14 +133,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         [Validation(Required=false)]
         public string Type { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
-        /// <para>The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</para>
+        /// <para>The supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sysom</para>
         /// </summary>
         [NameInMap("supportedProfilingTypes")]
         [Validation(Required=false)]
+        [Obsolete]
         public string SupportedProfilingTypes { get; set; }
 
     }

@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The display name of the job.</para>
+        /// <para>The job name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tf-mnist-test</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, string> Envs { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was created, in UTC format.</para>
+        /// <para>The time when the job was created, in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:25:34Z</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtModifiedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job started to run, in UTC format.</para>
+        /// <para>The time when the job started to run, in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:26:41Z</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtStoppedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was submitted, in UTC format.</para>
+        /// <para>The time when the job was submitted, in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:26:14Z</para>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtSubmittedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was successfully completed, in UTC format.</para>
+        /// <para>The time when the job was successfully completed, in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-04-16T07:28:20Z</para>
@@ -435,7 +435,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ResourceName { get; set; }
 
         /// <summary>
-        /// <para>The resource quota name.</para>
+        /// <para>The name of the resource quota.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -475,7 +475,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? RetryCount { get; set; }
 
         /// <summary>
-        /// <para>The job scheduling strategy.</para>
+        /// <para>The scheduling strategy for the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Auto</para>
@@ -506,14 +506,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The job status transition information.</para>
+        /// <para>The status history of the job.</para>
         /// </summary>
         [NameInMap("StatusHistory")]
         [Validation(Required=false)]
         public List<StatusTransitionItem> StatusHistory { get; set; }
 
         /// <summary>
-        /// <para>The job substatus, such as the preemption retry status.</para>
+        /// <para>The sub-status of the job, such as the preemption retry status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Restarting</para>
@@ -573,7 +573,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The directory where the requirements.txt file for third-party libraries is located.</para>
+        /// <para>The directory where the requirements.txt file is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/root/code/</para>
@@ -590,7 +590,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> ThirdpartyLibs { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the job uses idle resources.</para>
+        /// <para>Specifies whether the job uses oversold resources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -600,7 +600,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? UseOversoldResource { get; set; }
 
         /// <summary>
-        /// <para>The startup command run by each node of the job.</para>
+        /// <para>The startup command run on each node of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>python /root/code/mnist.py</para>
@@ -642,8 +642,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
             /// <summary>
             /// <para>The default routing. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.</description></item>
-            /// <item><description>eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</description></item>
+            /// <item><description>eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.</description></item>
+            /// <item><description>eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -693,7 +693,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         }
 
         /// <summary>
-        /// <para>The username of the user who submitted the job.</para>
+        /// <para>The username of the job submitter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pai-dlc-role</para>
@@ -732,6 +732,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         [Validation(Required=false)]
         public string WorkspaceName { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</para>
         /// 
@@ -740,6 +742,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// </summary>
         [NameInMap("supportedProfilingTypes")]
         [Validation(Required=false)]
+        [Obsolete]
         public string SupportedProfilingTypes { get; set; }
 
     }

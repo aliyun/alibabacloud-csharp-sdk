@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class JobSpec : TeaModel {
         /// <summary>
-        /// <para>The specified node scheduling configuration.</para>
+        /// <para>The designated node scheduling configuration.</para>
         /// </summary>
         [NameInMap("AssignNodeSpec")]
         [Validation(Required=false)]
         public AssignNodeSpec AssignNodeSpec { get; set; }
 
         /// <summary>
-        /// <para>The auto scaling configuration.</para>
+        /// <para>The automatic scaling configuration.</para>
         /// </summary>
         [NameInMap("AutoScalingSpec")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Driver { get; set; }
 
         /// <summary>
-        /// <para>The hardware specifications of the worker. For a detailed list of specifications, see <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing overview</a>.&gt;Notice: Prices vary by specification.</para>
+        /// <para>The hardware specifications of the worker. For a detailed list of specifications, refer to <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing</a>.&gt;Notice: Prices vary by specification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c6.large</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EcsSpec { get; set; }
 
         /// <summary>
-        /// <para>The list of candidate instance types for this role to participate in elastic spot bidding.</para>
+        /// <para>The list of candidate instance specifications for elastic spot bidding for this role.</para>
         /// </summary>
         [NameInMap("ElasticSpotSpecs")]
         [Validation(Required=false)]
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public HyperNodeSchedulingConfig HyperNodeSchedulingConfig { get; set; }
 
         /// <summary>
-        /// <para>The runtime image URL for this type of worker. You can call <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a> to obtain images provided by the PAI platform. You can also specify a public third-party image.</para>
+        /// <para>The runtime image URL for this type of worker. You can call <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a> to obtain images provided by the PAI platform. You can also specify a third-party public image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>registry-vpc.cn-hangzhou.aliyuncs.com/cloud-dsw/tensorflow:1.12PAI-gpu-py36-cu101-ubuntu18.04</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This field is misspelled and deprecated.</para>
+        /// <para><b>[Deprecated]</b> This field is deprecated due to a spelling error.</para>
         /// </summary>
         [NameInMap("IsCheif")]
         [Validation(Required=false)]
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IsCheif { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether this role is the chief role. Only one chief role is allowed.</para>
+        /// <para>Specifies whether this role is the Chief role. Only one Chief role is allowed.</para>
         /// </summary>
         [NameInMap("IsChief")]
         [Validation(Required=false)]
@@ -160,6 +160,22 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RestartPolicy { get; set; }
 
         /// <summary>
+        /// <para>Applies only to asynchronous CustomJobs. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Pod: Rebuilds only the failed pod.</description></item>
+        /// <item><description>Role: Rebuilds all pods of the failed role.</description></item>
+        /// <item><description>Job: Rebuilds the entire job.
+        /// If you do not specify this parameter, the job-level recovery behavior is used.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Role</para>
+        /// </summary>
+        [NameInMap("RestartScope")]
+        [Validation(Required=false)]
+        public string RestartScope { get; set; }
+
+        /// <summary>
         /// <para>The service configuration.</para>
         /// </summary>
         [NameInMap("ServiceSpec")]
@@ -188,7 +204,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public SystemDisk SystemDisk { get; set; }
 
         /// <summary>
-        /// <para>The type is closely related to the job type. Different job types support different worker types.</para>
+        /// <para>The type. The type is closely related to the job type. Different job types support different worker types.</para>
         /// <list type="bullet">
         /// <item><description><para><b>TFJob</b>: Supports Chief, PS, Worker, Evaluator, and GraphLearn.</para>
         /// </description></item>
@@ -203,7 +219,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <item><description><para><b>RayJob</b>: Supports Head, Worker, and Worker[-xxx].</para>
         /// </description></item>
         /// </list>
-        /// <para>The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If not specified, the system automatically assigns the first worker node as the master.</para>
+        /// <para>The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If it is not specified, the system automatically assigns the first Worker node as the Master.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Worker</para>
