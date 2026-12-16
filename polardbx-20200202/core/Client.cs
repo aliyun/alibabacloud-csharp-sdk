@@ -30778,15 +30778,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
+        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
+        /// <para>Specify the target instance and <c>Key</c>. The API operation executes the corresponding read-only SHOW query based on the <c>Key</c>. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
+        /// For Enterprise Edition, compute nodes are queried. For Standard Edition, the primary storage node is queried. Available query types, <c>Full</c> parameter support, and returned columns vary based on the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
+        /// Each pagination request triggers a new query. Real-time data such as sessions, locks, and transactions may change between calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the default SQL statements executed. <c>{db}</c> and <c>{table}</c> are derived from <c>DatabaseName</c> and <c>TableName</c>, respectively. Queries that require a database name but do not specify it in the SQL statement are executed in the specified database. If <c>Full=true</c> is specified, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -30840,7 +30840,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// <tr>
         /// <td><c>TABLE_INFO</c></td>
-        /// <td>Detailed table information</td>
+        /// <td>Detailed information of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
@@ -30901,8 +30901,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// <tr>
         /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name can be passed</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. If <c>VariableName</c> is specified, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
         /// <td><c>STATS</c></td>
@@ -31014,15 +31014,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
+        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
+        /// <para>Specify the target instance and <c>Key</c>. The API operation executes the corresponding read-only SHOW query based on the <c>Key</c>. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
+        /// For Enterprise Edition, compute nodes are queried. For Standard Edition, the primary storage node is queried. Available query types, <c>Full</c> parameter support, and returned columns vary based on the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
+        /// Each pagination request triggers a new query. Real-time data such as sessions, locks, and transactions may change between calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the default SQL statements executed. <c>{db}</c> and <c>{table}</c> are derived from <c>DatabaseName</c> and <c>TableName</c>, respectively. Queries that require a database name but do not specify it in the SQL statement are executed in the specified database. If <c>Full=true</c> is specified, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -31076,7 +31076,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// <tr>
         /// <td><c>TABLE_INFO</c></td>
-        /// <td>Detailed table information</td>
+        /// <td>Detailed information of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
@@ -31137,8 +31137,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// <tr>
         /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name can be passed</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. If <c>VariableName</c> is specified, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
         /// <td><c>STATS</c></td>
@@ -31250,15 +31250,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
+        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
+        /// <para>Specify the target instance and <c>Key</c>. The API operation executes the corresponding read-only SHOW query based on the <c>Key</c>. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
+        /// For Enterprise Edition, compute nodes are queried. For Standard Edition, the primary storage node is queried. Available query types, <c>Full</c> parameter support, and returned columns vary based on the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
+        /// Each pagination request triggers a new query. Real-time data such as sessions, locks, and transactions may change between calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the default SQL statements executed. <c>{db}</c> and <c>{table}</c> are derived from <c>DatabaseName</c> and <c>TableName</c>, respectively. Queries that require a database name but do not specify it in the SQL statement are executed in the specified database. If <c>Full=true</c> is specified, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -31312,7 +31312,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// <tr>
         /// <td><c>TABLE_INFO</c></td>
-        /// <td>Detailed table information</td>
+        /// <td>Detailed information of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
@@ -31373,8 +31373,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// <tr>
         /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name can be passed</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. If <c>VariableName</c> is specified, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
         /// <td><c>STATS</c></td>
@@ -31430,15 +31430,15 @@ namespace AlibabaCloud.SDK.Polardbx20200202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</para>
+        /// <para>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Pass the target instance and <c>Key</c>. The API executes the corresponding read-only SHOW query based on the <c>Key</c>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <c>polardbx:QueryShow</c> permission on the target instance is required.
-        /// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <c>Full</c> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <c>UnsupportedCapability</c>.
-        /// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
-        /// The following table lists the SQL statements executed by default. <c>{db}</c> and <c>{table}</c> are taken from <c>DatabaseName</c> and <c>TableName</c> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <c>Full=true</c> is passed, the API uses <c>SHOW FULL</c>, and the target kernel determines whether it is supported. <c>?</c> represents the bound variable name.</para>
+        /// <para>Specify the target instance and <c>Key</c>. The API operation executes the corresponding read-only SHOW query based on the <c>Key</c>. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <c>polardbx:QueryShow</c> permission on the target instance.
+        /// For Enterprise Edition, compute nodes are queried. For Standard Edition, the primary storage node is queried. Available query types, <c>Full</c> parameter support, and returned columns vary based on the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <c>UnsupportedCapability</c>.
+        /// Each pagination request triggers a new query. Real-time data such as sessions, locks, and transactions may change between calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <c>MetaQueryResultExceeded</c> is returned. If a single page is too large, reduce <c>PageSize</c>.
+        /// The following table lists the default SQL statements executed. <c>{db}</c> and <c>{table}</c> are derived from <c>DatabaseName</c> and <c>TableName</c>, respectively. Queries that require a database name but do not specify it in the SQL statement are executed in the specified database. If <c>Full=true</c> is specified, the API operation uses <c>SHOW FULL</c>, and support is determined by the target kernel. <c>?</c> represents the bound variable name.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -31492,7 +31492,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// </tr>
         /// <tr>
         /// <td><c>TABLE_INFO</c></td>
-        /// <td>Detailed table information</td>
+        /// <td>Detailed information of the table</td>
         /// <td>Database name, table name</td>
         /// <td><c>SHOW TABLE INFO `{db}`.`{table}`</c></td>
         /// </tr>
@@ -31553,8 +31553,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202
         /// <tr>
         /// <td><c>VARIABLES</c></td>
         /// <td>Global variables</td>
-        /// <td>Variable name can be passed</td>
-        /// <td><c>SHOW GLOBAL VARIABLES</c>. When <c>VariableName</c> is passed, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
+        /// <td>Variable name</td>
+        /// <td><c>SHOW GLOBAL VARIABLES</c>. If <c>VariableName</c> is specified, <c>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</c> is executed.</td>
         /// </tr>
         /// <tr>
         /// <td><c>STATS</c></td>
@@ -36251,6 +36251,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             {
                 query["DestCrossRegion"] = request.DestCrossRegion;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableImmutableBackup))
+            {
+                query["EnableImmutableBackup"] = request.EnableImmutableBackup;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForceCleanOnHighSpaceUsage))
             {
                 query["ForceCleanOnHighSpaceUsage"] = request.ForceCleanOnHighSpaceUsage;
@@ -36372,6 +36376,10 @@ namespace AlibabaCloud.SDK.Polardbx20200202
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DestCrossRegion))
             {
                 query["DestCrossRegion"] = request.DestCrossRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableImmutableBackup))
+            {
+                query["EnableImmutableBackup"] = request.EnableImmutableBackup;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ForceCleanOnHighSpaceUsage))
             {

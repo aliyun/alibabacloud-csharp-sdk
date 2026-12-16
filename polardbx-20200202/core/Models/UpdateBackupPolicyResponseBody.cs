@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public UpdateBackupPolicyResponseBodyData Data { get; set; }
         public class UpdateBackupPolicyResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The backup cycle. Specify at least two days. The value is a 7-digit string, where each digit from left to right represents whether backups are enabled for Monday through Sunday. A value of 0 indicates that backups are disabled, and a value of 1 indicates that backups are enabled:</para>
+            /// <para>The backup cycle. You must specify at least two days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:</para>
             /// <list type="bullet">
             /// <item><description>First digit: Monday</description></item>
             /// <item><description>Second digit: Tuesday</description></item>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string BackupPeriod { get; set; }
 
             /// <summary>
-            /// <para>The time when the daily backup starts, in UTC.</para>
+            /// <para>The daily backup start time in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>03:00Z</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string BackupPlanBegin { get; set; }
 
             /// <summary>
-            /// <para>The retention period of the backup set, in days.</para>
+            /// <para>The retention period of backup sets, in days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? BackupSetRetention { get; set; }
 
             /// <summary>
-            /// <para>The backup type. A value of 0 indicates a quick backup.</para>
+            /// <para>The backup type. A value of 0 indicates quick backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string BackupWay { get; set; }
 
             /// <summary>
-            /// <para>The interval at which cold data is backed up, in days. Valid values: 1 to 59.</para>
+            /// <para>The interval for cold data backups, in days. Valid values: 1 to 59.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? CrossRegionDataBackupRetention { get; set; }
 
             /// <summary>
-            /// <para>The number of days selected for cross-region backups.</para>
+            /// <para>The number of days selected for cross-region backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3,7,1,5,6,2,4</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DBInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The destination region for cross-region backups.</para>
+            /// <para>The destination region for cross-region backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
@@ -150,7 +150,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DestCrossRegion { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to forcibly clear binary logs when the storage usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</para>
+            /// <para>Indicates whether immutable backup is enabled. A value of true indicates that immutable backup is enabled, and a value of false indicates that immutable backup is disabled. After it is enabled, it cannot be disabled.</para>
+            /// </summary>
+            [NameInMap("EnableImmutableBackup")]
+            [Validation(Required=false)]
+            public bool? EnableImmutableBackup { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether to forcibly clear binary logs when the space usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -160,21 +167,21 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? ForceCleanOnHighSpaceUsage { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable cross-region data backups. Default value: false.</para>
+            /// <para>Specifies whether to enable cross-region data backup. Default value: false.</para>
             /// </summary>
             [NameInMap("IsCrossRegionDataBackupEnabled")]
             [Validation(Required=false)]
             public bool? IsCrossRegionDataBackupEnabled { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable cross-region log backups. Default value: false.</para>
+            /// <para>Specifies whether to enable cross-region log backup. Default value: false.</para>
             /// </summary>
             [NameInMap("IsCrossRegionLogBackupEnabled")]
             [Validation(Required=false)]
             public bool? IsCrossRegionLogBackupEnabled { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable backups. The fixed value is 1, which indicates that backups are enabled.</para>
+            /// <para>Specifies whether to enable backup. The value is fixed to 1, which indicates that backup is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -184,7 +191,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? IsEnabled { get; set; }
 
             /// <summary>
-            /// <para>The local retention period of log backups, in hours. Valid values: 0 to 168. A value of 0 indicates that log backups are not retained. Default value: 7.</para>
+            /// <para>The local retention period of log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -204,7 +211,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? LocalLogRetentionNumber { get; set; }
 
             /// <summary>
-            /// <para>The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.</para>
+            /// <para>The maximum space usage of local binary logs. The parameter size is 0 to 50. This is a loop space. Default value: 30.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>

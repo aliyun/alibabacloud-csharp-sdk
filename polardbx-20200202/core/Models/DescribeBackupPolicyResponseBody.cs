@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public DescribeBackupPolicyResponseBodyData Data { get; set; }
         public class DescribeBackupPolicyResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The backup cycle. You must specify at least 2 days. The value is a 7-digit string. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:</para>
+            /// <para>The backup cycle. You must specify at least 2 days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:</para>
             /// <list type="bullet">
             /// <item><description>First digit: Monday</description></item>
             /// <item><description>Second digit: Tuesday</description></item>
@@ -150,7 +150,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DestCrossRegion { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether binary logs are forcibly cleared when the space usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</para>
+            /// <para>Indicates whether immutable backup is enabled. A value of true indicates that immutable backup is enabled, and a value of false indicates that immutable backup is disabled. After immutable backup is enabled, it cannot be disabled.</para>
+            /// </summary>
+            [NameInMap("EnableImmutableBackup")]
+            [Validation(Required=false)]
+            public bool? EnableImmutableBackup { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether binary logs are forcibly cleared when the instance space usage is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -174,7 +181,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public bool? IsCrossRegionLogBackupEnabled { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether backup is enabled. The value is fixed as 1, which indicates that backup is enabled.</para>
+            /// <para>Indicates whether backup is enabled. The value is fixed to 1, which indicates that backup is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -184,7 +191,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? IsEnabled { get; set; }
 
             /// <summary>
-            /// <para>The retention period of local log backups, in hours. Valid values: 0 to 7 × 24. A value of 0 indicates that local log backups are not retained. Default value: 7.</para>
+            /// <para>The retention period of local log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -204,7 +211,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? LocalLogRetentionNumber { get; set; }
 
             /// <summary>
-            /// <para>The maximum space usage of binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.</para>
+            /// <para>The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -226,7 +233,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>The message returned. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.</para>
+        /// <para>The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
