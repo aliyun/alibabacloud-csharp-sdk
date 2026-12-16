@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetConsumerProgressResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A value of 200 indicates that the request is successful.</para>
+        /// <para>The status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,13 +27,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public GetConsumerProgressResponseBodyConsumerProgress ConsumerProgress { get; set; }
         public class GetConsumerProgressResponseBodyConsumerProgress : TeaModel {
             /// <summary>
-            /// <para>The latest time when a message was stored. This time is calculated based on the consumer offsets of all topics in the consumer group.</para>
+            /// <para>The maximum storage time of the message data corresponding to all consumer offsets of the group.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description><para>This parameter is not supported for topics on Serverless instances or topics that use local storage on provisioned instances. In these cases, -1 is returned.</para>
-            /// </description></item>
-            /// <item><description><para>For topics that use cloud storage on provisioned instances, this parameter returns the message creation timestamp. This happens only after you submit the consumer offset for a consumer group that was created in the console or by an API call. If the message has no creation timestamp, -1 is returned.</para>
-            /// </description></item>
+            /// <item><description>This parameter is not supported for all topic types in serverless instances or for topics of the local storage type in reserved instances. The value is uniformly returned as -1.</description></item>
+            /// <item><description>For topics of the cloud storage type in reserved instances, the creation timestamp of the corresponding message is returned only after a group created through the console or API operations submits a consumer offset. If the corresponding message does not have a creation timestamp, -1 is returned.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -149,7 +147,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             }
 
             /// <summary>
-            /// <para>The total number of unconsumed messages in all topics. This value is the message accumulation.</para>
+            /// <para>The total number of unconsumed messages across all topics, which is the message accumulation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -159,20 +157,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public long? TotalDiff { get; set; }
 
             /// <summary>
-            /// <para>The status of the consumer group:</para>
+            /// <para>The consumption status of the consumer group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>UNKNOWN</para>
-            /// </description></item>
-            /// <item><description><para>PREPARING_REBALANCE</para>
-            /// </description></item>
-            /// <item><description><para>COMPLETING_REBALANCE</para>
-            /// </description></item>
-            /// <item><description><para>STABLE</para>
-            /// </description></item>
-            /// <item><description><para>DEAD</para>
-            /// </description></item>
-            /// <item><description><para>EMPTY</para>
-            /// </description></item>
+            /// <item><description>UNKNOWN</description></item>
+            /// <item><description>PREPARING_REBALANCE</description></item>
+            /// <item><description>COMPLETING_REBALANCE</description></item>
+            /// <item><description>STABLE</description></item>
+            /// <item><description>DEAD</description></item>
+            /// <item><description>EMPTY</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -205,7 +197,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful.</para>
+        /// <para>Indicates whether the call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

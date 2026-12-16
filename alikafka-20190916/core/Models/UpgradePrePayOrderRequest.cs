@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class UpgradePrePayOrderRequest : TeaModel {
         /// <summary>
-        /// <para>Configurations for the Confluent components.</para>
+        /// <para>The configurations of Confluent components.</para>
         /// </summary>
         [NameInMap("ConfluentConfig")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ControlCenterReplica { get; set; }
 
             /// <summary>
-            /// <para>The disk capacity of the Control Center component, in GB.</para>
+            /// <para>The disk capacity of the Control Center component. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ControlCenterStorage { get; set; }
 
             /// <summary>
-            /// <para>The number of CPU cores for the Kafka broker.</para>
+            /// <para>The number of CPU cores for Kafka brokers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KafkaCU { get; set; }
 
             /// <summary>
-            /// <para>The number of replicas for the Kafka broker.</para>
+            /// <para>The number of replicas for Kafka brokers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KafkaRestProxyReplica { get; set; }
 
             /// <summary>
-            /// <para>The disk capacity of the Kafka broker, in GB.</para>
+            /// <para>The disk capacity of Kafka brokers. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>800</para>
@@ -116,14 +116,32 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             [Validation(Required=false)]
             public int? KafkaStorage { get; set; }
 
+            /// <summary>
+            /// <para>The target number of CPU cores for each KRaft controller node in an existing KRaft mode instance. The value cannot be less than the current configuration and can be up to 20. When you change the specifications, you must retain the current metadata component mode of the instance.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
             [NameInMap("KraftControllerCU")]
             [Validation(Required=false)]
             public int? KraftControllerCU { get; set; }
 
+            /// <summary>
+            /// <para>The number of replicas for the KRaft controller component.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>3</para>
+            /// </summary>
             [NameInMap("KraftControllerReplica")]
             [Validation(Required=false)]
             public int? KraftControllerReplica { get; set; }
 
+            /// <summary>
+            /// <para>The disk capacity of the KRaft controller component. Unit: GB.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>100</para>
+            /// </summary>
             [NameInMap("KraftControllerStorage")]
             [Validation(Required=false)]
             public int? KraftControllerStorage { get; set; }
@@ -138,26 +156,62 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             [Validation(Required=false)]
             public int? KsqlCU { get; set; }
 
+            /// <summary>
+            /// <para>The resource configuration list for the ksqlDB component.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;Cu&quot;:2,&quot;InternalId&quot;:&quot;0&quot;,&quot;Replica&quot;:2,&quot;Storage&quot;:20,&quot;Type&quot;:&quot;byTopic&quot;}]</para>
+            /// </summary>
             [NameInMap("KsqlList")]
             [Validation(Required=false)]
             public List<UpgradePrePayOrderRequestConfluentConfigKsqlList> KsqlList { get; set; }
             public class UpgradePrePayOrderRequestConfluentConfigKsqlList : TeaModel {
+                /// <summary>
+                /// <para>The number of CPU cores for the ksqlDB component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
                 [NameInMap("Cu")]
                 [Validation(Required=false)]
                 public int? Cu { get; set; }
 
+                /// <summary>
+                /// <para>The internal ID of the ksqlDB component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
                 [NameInMap("InternalId")]
                 [Validation(Required=false)]
                 public string InternalId { get; set; }
 
+                /// <summary>
+                /// <para>The number of replicas for the ksqlDB component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2</para>
+                /// </summary>
                 [NameInMap("Replica")]
                 [Validation(Required=false)]
                 public int? Replica { get; set; }
 
+                /// <summary>
+                /// <para>The disk capacity of the ksqlDB component. Unit: GB.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>20</para>
+                /// </summary>
                 [NameInMap("Storage")]
                 [Validation(Required=false)]
                 public int? Storage { get; set; }
 
+                /// <summary>
+                /// <para>The type of the ksqlDB component.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>byTopic</para>
+                /// </summary>
                 [NameInMap("Type")]
                 [Validation(Required=false)]
                 public string Type { get; set; }
@@ -175,7 +229,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KsqlReplica { get; set; }
 
             /// <summary>
-            /// <para>The disk capacity of the ksqlDB component, in GB.</para>
+            /// <para>The disk capacity of the ksqlDB component. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -225,7 +279,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ZooKeeperReplica { get; set; }
 
             /// <summary>
-            /// <para>The disk capacity of the ZooKeeper component, in GB.</para>
+            /// <para>The disk capacity of the ZooKeeper component. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -245,7 +299,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required for subscription instances but not for Confluent-series instances.</para>
+        /// <para>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -256,19 +310,17 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? DiskSize { get; set; }
 
         /// <summary>
-        /// <para>The maximum Internet traffic bandwidth.</para>
+        /// <para>The Internet traffic.</para>
         /// <list type="bullet">
-        /// <item><description><para>The specified Internet traffic bandwidth must be greater than or equal to the current Internet traffic bandwidth of the instance.</para>
+        /// <item><description><para>The specified Internet traffic must be greater than or equal to the current Internet traffic of the instance.</para>
         /// </description></item>
         /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>If <b>EipModel</b> is set to <b>true</b>, <b>EipMax</b> must be greater than 0.</para>
-        /// </description></item>
-        /// <item><description><para>If <b>EipModel</b> is set to <b>false</b>, <b>EipMax</b> must be set to <b>0</b>.</para>
-        /// </description></item>
+        /// <item><description>If <b>EipModel</b> is set to <b>true</b>, <b>EipMax</b> must be greater than 0.</description></item>
+        /// <item><description>If <b>EipModel</b> is set to <b>false</b>, <b>EipMax</b> must be set to <b>0</b>.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -282,13 +334,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>Specifies whether to enable Internet access. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>true</c>: enables Internet access.</para>
+        /// <item><description><para>true: Enable Internet access.</para>
         /// </description></item>
-        /// <item><description><para><c>false</c>: disables Internet access.</para>
+        /// <item><description><para>false: Disable Internet access.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required for subscription instances but not for Confluent-series instances.</para>
+        /// <para>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -299,7 +351,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public bool? EipModel { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -310,11 +362,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The traffic peak (not recommended).</para>
+        /// <para>The peak traffic (not recommended).</para>
         /// <list type="bullet">
-        /// <item><description><para>The specified traffic peak must be greater than or equal to the current traffic peak of the instance.</para>
+        /// <item><description><para>The specified peak traffic must be greater than or equal to the current peak traffic of the instance.</para>
         /// </description></item>
-        /// <item><description><para>You must specify either this parameter or <c>IoMaxSpec</c>. If you specify both, <c>IoMaxSpec</c> takes precedence. We recommend that you specify only <c>IoMaxSpec</c>.</para>
+        /// <item><description><para>You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</para>
         /// </description></item>
         /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description></item>
@@ -332,13 +384,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <list type="bullet">
         /// <item><description><para>The specified traffic specification must be greater than or equal to the current traffic specification of the instance.</para>
         /// </description></item>
-        /// <item><description><para>You must specify either this parameter or <c>IoMax</c>. If you specify both, this parameter takes precedence. We recommend that you specify only this parameter.</para>
+        /// <item><description><para>You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</para>
         /// </description></item>
         /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required for subscription instances but not for Confluent-series instances.</para>
+        /// <para>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -351,9 +403,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: subscription</para>
+        /// <item><description><para><b>0</b>: Subscription</para>
         /// </description></item>
-        /// <item><description><para><b>4</b>: subscription for Confluent instances</para>
+        /// <item><description><para><b>4</b>: Subscription for Confluent series</para>
         /// </description></item>
         /// </list>
         /// 
@@ -367,15 +419,15 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The number of partitions (recommended).</para>
         /// <list type="bullet">
-        /// <item><description><para>You must specify either this parameter or <c>TopicQuota</c>. We recommend that you specify only this parameter.</para>
+        /// <item><description><para>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</para>
         /// </description></item>
-        /// <item><description><para>If you specify both <c>PartitionNum</c> and <c>TopicQuota</c>, the system checks if their values are equivalent under the previous topic pricing model. A mismatch causes the request to fail. If they match, the system uses <c>PartitionNum</c> to process the purchase.</para>
+        /// <item><description><para>If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.</para>
         /// </description></item>
         /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is required for subscription instances but not for Confluent-series instances.</para>
+        /// <para>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -386,7 +438,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? PartitionNum { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the instance is located.</para>
+        /// <para>The region ID of the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -397,14 +449,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The specification type.</para>
+        /// <para>The edition type.</para>
         /// <para>Valid values for ApsaraMQ for Kafka instances:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>normal</b>: Standard Edition (high write)</para>
+        /// <item><description><para><b>normal</b>: Standard Edition (High Write)</para>
         /// </description></item>
-        /// <item><description><para><b>professional</b>: Professional Edition (high write)</para>
+        /// <item><description><para><b>professional</b>: Professional Edition (High Write)</para>
         /// </description></item>
-        /// <item><description><para><b>professionalForHighRead</b>: Professional Edition (high read)</para>
+        /// <item><description><para><b>professionalForHighRead</b>: Professional Edition (High Read)</para>
         /// </description></item>
         /// </list>
         /// <para>Valid values for Confluent instances:</para>
@@ -414,7 +466,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <item><description><para><b>enterprise</b>: Enterprise Edition</para>
         /// </description></item>
         /// </list>
-        /// <para>You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about these specification types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about the preceding edition types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>professional</para>
@@ -426,11 +478,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The number of topics (not recommended).</para>
         /// <list type="bullet">
-        /// <item><description><para>You must specify either this parameter or <c>PartitionNum</c>. We recommend that you specify only <c>PartitionNum</c>.</para>
+        /// <item><description><para>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</para>
         /// </description></item>
-        /// <item><description><para>If you specify both <c>TopicQuota</c> and <c>PartitionNum</c>, the system checks if their values are equivalent under the previous topic pricing model. A mismatch causes the request to fail. If they match, the system uses <c>PartitionNum</c> to process the purchase.</para>
+        /// <item><description><para>If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.</para>
         /// </description></item>
-        /// <item><description><para>The default value of this parameter varies based on the traffic specification. You are charged additional fees if the specified value exceeds the default value.</para>
+        /// <item><description><para>The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.</para>
         /// </description></item>
         /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description></item>

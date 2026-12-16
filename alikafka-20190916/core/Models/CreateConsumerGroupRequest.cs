@@ -10,12 +10,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class CreateConsumerGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The consumer group name.</para>
+        /// <para>The name of the consumer group.</para>
         /// <list type="bullet">
         /// <item><description>Reserved instances:
-        /// Can contain letters, digits, underscores (_), hyphens (-), and periods (.). The value must be 3 to 64 characters in length.</description></item>
+        /// The name can contain uppercase and lowercase letters, digits, underscores (_), hyphens (-), and periods (.). It must be 3 to 64 characters in length.</description></item>
         /// <item><description>Serverless instances:
-        /// Can contain only letters, digits, and special characters &quot;@._*$#^!&amp;-&quot;. The value must be 1 to 249 characters in length.</description></item>
+        /// The name can contain only letters, digits, and the special characters @._*$#^!&amp;-. It must be 1 to 249 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The description.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// </description></item>
             /// <item><description><para>The tag key cannot be empty.</para>
             /// </description></item>
-            /// <item><description><para>The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <item><description><para>The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// </description></item>
             /// <item><description><para>The tag value can be empty.</para>
             /// </description></item>
-            /// <item><description><para>The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <item><description><para>The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// </description></item>
             /// </list>
             /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class CreateTopicRequest : TeaModel {
         /// <summary>
-        /// <para>The cleanup policy configured when the storage engine of the topic is set to local storage. Valid values:</para>
+        /// <para>The cleanup policy that is configured when the storage engine of the topic is set to local storage. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>false: delete cleanup policy.</description></item>
         /// <item><description>true: compact cleanup policy.</description></item>
@@ -26,22 +26,22 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The supplementary configuration.</para>
         /// <list type="bullet">
-        /// <item><description><para>Must be in JSON format.</para>
+        /// <item><description><para>The value must be in JSON format.</para>
         /// </description></item>
         /// <item><description><para>This parameter takes effect only when <b>LocalTopic</b> is set to <b>true</b>.</para>
         /// </description></item>
         /// <item><description><para>Supported configurations for reserved instances:</para>
         /// <list type="bullet">
-        /// <item><description><b>retention.ms</b> (message retention period): ranges from 3600000 to 31536000000 milliseconds.</description></item>
-        /// <item><description><b>max.message.bytes</b> (maximum message size): ranges from 1048576 to 10485760 bytes. </description></item>
-        /// <item><description><b>message.timestamp.type</b>: specifies the type of message timestamp. CreateTime indicates the timestamp specified by the producer when sending a message. If not specified, it is the message creation time on the client. LogAppendTime indicates the time when the message is written to disk on the server. Valid values: CreateTime or LogAppendTime. Default value: CreateTime. We recommend LogAppendTime.</description></item>
+        /// <item><description><b>retention.ms</b>: the message retention period. Valid values: 3600000 to 31536000000. Unit: milliseconds.</description></item>
+        /// <item><description><b>max.message.bytes</b>: the maximum message size. Valid values: 1048576 to 10485760. Unit: bytes.</description></item>
+        /// <item><description><b>message.timestamp.type</b>: the type of the message timestamp. CreateTime indicates the timestamp specified by the producer when sending a message. If not specified, the value is the creation time of the message on the client. LogAppendTime indicates the time when the message is written to disk on the server. Valid values: CreateTime or LogAppendTime. Default value: Createtime. We recommend that you use ApendTime.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><para>Supported configurations for Serverless instances:</para>
         /// <list type="bullet">
-        /// <item><description><b>retention.hours</b> (message retention period): value type is String. Valid values: 24 to 8760.</description></item>
-        /// <item><description><b>max.message.bytes</b> (maximum message size): value type is String. Valid values: 1048576 to 10485760.</description></item>
-        /// <item><description><b>message.timestamp.type</b> (type of message timestamp): CreateTime indicates the timestamp specified by the producer when sending a message. If not specified, it is the message creation time on the client. LogAppendTime indicates the time when the message is written to disk on the server. Valid values: CreateTime or LogAppendTime. Default value: CreateTime. We recommend LogAppendTime.</description></item>
+        /// <item><description><b>retention.hours</b>: the message retention period. The value type is String. Valid values: 24 to 8760.</description></item>
+        /// <item><description><b>max.message.bytes</b>: the maximum message size. The value type is String. Valid values: 1048576 to 10485760.</description></item>
+        /// <item><description><b>message.timestamp.type</b>: the type of the message timestamp. CreateTime indicates the timestamp specified by the producer when sending a message. If not specified, the value is the creation time of the message on the client. LogAppendTime indicates the time when the message is written to disk on the server. Valid values: CreateTime or LogAppendTime. Default value: Createtime. We recommend that you use ApendTime.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// </description></item>
         /// <item><description><para>The value must be less than the number of topic replicas.</para>
         /// </description></item>
-        /// <item><description><para>The number of in-sync replicas ranges from 1 to 3.</para>
+        /// <item><description><para>Valid values: 1 to 3.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -105,9 +105,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The number of partitions for the topic.</para>
         /// <list type="bullet">
-        /// <item><description><para>The number of partitions ranges from 1 to 360.</para>
+        /// <item><description><para>Valid values: 1 to 360.</para>
         /// </description></item>
-        /// <item><description><para>The console provides different configuration suggestions based on the instance edition. Configure the number of partitions based on the console suggestions to reduce the risk of data skew.</para>
+        /// <item><description><para>The console provides different configuration suggestions based on the instance edition. Configure the number of partitions based on the console suggestions to reduce data skew risks.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value:</para>
@@ -139,9 +139,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The description of the topic.</para>
         /// <list type="bullet">
-        /// <item><description><para>Can contain only letters, digits, underscores (_), and hyphens (-).</para>
+        /// <item><description><para>The description can contain only letters, digits, underscores (_), and hyphens (-).</para>
         /// </description></item>
-        /// <item><description><para>Must be 3 to 64 characters in length.</para>
+        /// <item><description><para>The description must be 3 to 64 characters in length.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -158,11 +158,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <list type="bullet">
         /// <item><description><para>This parameter takes effect only when <b>LocalTopic</b> is set to <b>true</b>.</para>
         /// </description></item>
-        /// <item><description><para>The number of replicas ranges from 1 to 3.</para>
+        /// <item><description><para>Valid values: 1 to 3.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If the number of replicas is set to <b>1</b>, data loss may occur. Set this parameter with caution.</para>
+        /// <para>If the number of replicas is set to <b>1</b>, data loss may occur. Proceed with caution.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// </description></item>
             /// <item><description><para>If this parameter is left empty, all tag keys are matched.</para>
             /// </description></item>
-            /// <item><description><para>The tag key can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</para>
+            /// <item><description><para>The tag key can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// </description></item>
             /// <item><description><para>This parameter can be left empty.</para>
             /// </description></item>
-            /// <item><description><para>The tag value can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.</para>
+            /// <item><description><para>The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -224,10 +224,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The name of the topic.</para>
         /// <list type="bullet">
-        /// <item><description>Reserved instances:
-        /// Supports uppercase and lowercase letters, digits, underscores (_), hyphens (-), and periods (.). The name must be 3 to 64 characters in length.</description></item>
-        /// <item><description>Serverless instances:
-        /// Supports uppercase and lowercase letters, digits, underscores (_), hyphens (-), and periods (.). The name must be 1 to 249 characters in length.</description></item>
+        /// <item><description>Reserved instances: The name can contain letters, digits, underscores (_), hyphens (-), and periods (.). The name must be 3 to 64 characters in length.</description></item>
+        /// <item><description>Serverless instances: The name can contain letters, digits, underscores (_), hyphens (-), and periods (.). The name must be 1 to 249 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

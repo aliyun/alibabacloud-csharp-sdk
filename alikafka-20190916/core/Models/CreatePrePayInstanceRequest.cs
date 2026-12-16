@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class CreatePrePayInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The Confluent component configurations.</para>
+        /// <para>The configurations of Confluent components.</para>
         /// <remarks>
         /// <para>This parameter is required when you create a Confluent instance.</para>
         /// </remarks>
@@ -19,6 +19,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         [Validation(Required=false)]
         public CreatePrePayInstanceRequestConfluentConfig ConfluentConfig { get; set; }
         public class CreatePrePayInstanceRequestConfluentConfig : TeaModel {
+            /// <summary>
+            /// <para>The platform version of the Confluent instance. Valid values: 7.8.2 and 8.2.1. If you select 7.8.2, you must configure ZooKeeper. If you select 8.2.1, you must configure KRaft Controller. You can configure only one of the two metadata components in a single request.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>7.8.2</para>
+            /// </summary>
             [NameInMap("ConfluentVersion")]
             [Validation(Required=false)]
             public string ConfluentVersion { get; set; }
@@ -34,7 +40,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ConnectCU { get; set; }
 
             /// <summary>
-            /// <para>The number of Connect component replicas.</para>
+            /// <para>The number of replicas for the Connect component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -44,7 +50,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ConnectReplica { get; set; }
 
             /// <summary>
-            /// <para>The number of CPU cores for the ControlCenter component.</para>
+            /// <para>The number of CPU cores for the Control Center component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -54,7 +60,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ControlCenterCU { get; set; }
 
             /// <summary>
-            /// <para>The number of ControlCenter component replicas.</para>
+            /// <para>The number of replicas for the Control Center component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -64,7 +70,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ControlCenterReplica { get; set; }
 
             /// <summary>
-            /// <para>The disk capacity of the ControlCenter component. Unit: GB.</para>
+            /// <para>The disk capacity of the Control Center component. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>300</para>
@@ -74,7 +80,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ControlCenterStorage { get; set; }
 
             /// <summary>
-            /// <para>The number of CPU cores for Kafka Broker.</para>
+            /// <para>The number of CPU cores for Kafka brokers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -84,7 +90,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KafkaCU { get; set; }
 
             /// <summary>
-            /// <para>The number of Kafka Broker replicas.</para>
+            /// <para>The number of replicas for Kafka brokers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -94,7 +100,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KafkaReplica { get; set; }
 
             /// <summary>
-            /// <para>The number of CPU cores for the KafkaRestProxy component.</para>
+            /// <para>The number of CPU cores for the Kafka REST Proxy component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -104,7 +110,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KafkaRestProxyCU { get; set; }
 
             /// <summary>
-            /// <para>The number of KafkaRestProxy component replicas.</para>
+            /// <para>The number of replicas for the Kafka REST Proxy component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -114,7 +120,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KafkaRestProxyReplica { get; set; }
 
             /// <summary>
-            /// <para>The disk capacity of Kafka Broker. Unit: GB.</para>
+            /// <para>The disk capacity of Kafka brokers. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>800</para>
@@ -123,20 +129,38 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             [Validation(Required=false)]
             public int? KafkaStorage { get; set; }
 
+            /// <summary>
+            /// <para>The number of CPU cores per node in the KRaft controller. Valid values: 2 to 20. When you create an instance in KRaft mode, you must configure this parameter together with KraftControllerStorage.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
             [NameInMap("KraftControllerCU")]
             [Validation(Required=false)]
             public int? KraftControllerCU { get; set; }
 
+            /// <summary>
+            /// <para>The number of nodes in the KRaft controller. The value is fixed to 3. If you configure the KRaft controller but do not specify this parameter, the default value 3 is used.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>3</para>
+            /// </summary>
             [NameInMap("KraftControllerReplica")]
             [Validation(Required=false)]
             public int? KraftControllerReplica { get; set; }
 
+            /// <summary>
+            /// <para>The disk capacity per node in the KRaft controller. Unit: GB. Valid values: 100 to 30000. The value must be a multiple of 100. When you create an instance in KRaft mode, you must configure this parameter together with KraftControllerCU.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>100</para>
+            /// </summary>
             [NameInMap("KraftControllerStorage")]
             [Validation(Required=false)]
             public int? KraftControllerStorage { get; set; }
 
             /// <summary>
-            /// <para>The number of CPU cores for the KsqlDB component.</para>
+            /// <para>The number of CPU cores for the ksqlDB component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -145,26 +169,61 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             [Validation(Required=false)]
             public int? KsqlCU { get; set; }
 
+            /// <summary>
+            /// <para>The list of additional ksqlDB instance configurations, excluding the default ksqlDB instance. Each element configures an independent ksqlDB instance. When you use this parameter, you must also configure KsqlCU, KsqlStorage, and KsqlReplica for the default instance. Each instance in the list is configured with node resources and the number of nodes separately.</para>
+            /// <para>Example (list content):
+            /// ```json</para>
+            /// </summary>
             [NameInMap("KsqlList")]
             [Validation(Required=false)]
             public List<CreatePrePayInstanceRequestConfluentConfigKsqlList> KsqlList { get; set; }
             public class CreatePrePayInstanceRequestConfluentConfigKsqlList : TeaModel {
+                /// <summary>
+                /// <para>The identifier of the additional ksqlDB instance. It is used to distinguish multiple ksqlDB instances under the same Confluent instance and generate the corresponding service name. Each instance must use a different non-empty identifier, and the original identifier must be retained for subsequent specification changes. Example: 0.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
                 [NameInMap("InternalId")]
                 [Validation(Required=false)]
                 public string InternalId { get; set; }
 
+                /// <summary>
+                /// <para>The number of CPU cores per node in the ksqlDB instance. Valid values: 1 to 20.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
                 [NameInMap("cu")]
                 [Validation(Required=false)]
                 public int? Cu { get; set; }
 
+                /// <summary>
+                /// <para>The number of nodes in the ksqlDB instance. Valid values: 1 to 20.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
                 [NameInMap("replica")]
                 [Validation(Required=false)]
                 public int? Replica { get; set; }
 
+                /// <summary>
+                /// <para>The disk capacity per node in the ksqlDB instance. Unit: GB. Valid values: 100 to 30000. The value must be a multiple of 100.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>100</para>
+                /// </summary>
                 [NameInMap("storage")]
                 [Validation(Required=false)]
                 public int? Storage { get; set; }
 
+                /// <summary>
+                /// <para>The component type. Set the value to KSQLDB. Example: KSQLDB.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>KSQLDB</para>
+                /// </summary>
                 [NameInMap("type")]
                 [Validation(Required=false)]
                 public string Type { get; set; }
@@ -172,7 +231,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             }
 
             /// <summary>
-            /// <para>The number of KsqlDB component replicas.</para>
+            /// <para>The number of replicas for the ksqlDB component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -182,7 +241,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KsqlReplica { get; set; }
 
             /// <summary>
-            /// <para>The disk capacity of the KsqlDB component. Unit: GB.</para>
+            /// <para>The disk capacity of the ksqlDB component. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -192,7 +251,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? KsqlStorage { get; set; }
 
             /// <summary>
-            /// <para>The number of CPU cores for the SchemaRegistry component.</para>
+            /// <para>The number of CPU cores for the Schema Registry component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -202,7 +261,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? SchemaRegistryCU { get; set; }
 
             /// <summary>
-            /// <para>The number of SchemaRegistry component replicas.</para>
+            /// <para>The number of replicas for the Schema Registry component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -222,7 +281,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? ZooKeeperCU { get; set; }
 
             /// <summary>
-            /// <para>The number of ZooKeeper component replicas.</para>
+            /// <para>The number of replicas for the ZooKeeper component.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -252,7 +311,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>When you create a Confluent instance, you cannot select the deployment type. Only the value 5 is allowed. After the purchase, you can configure whether to enable public access for each component.</para>
+        /// <para>If you create a Confluent instance, you cannot select the deployment type. You can only set this parameter to 5. After the purchase, you can configure whether to expose each component to the Internet.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -264,9 +323,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The disk capacity. Unit: GB.</para>
-        /// <para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// <remarks>
-        /// <para>This parameter is not required when you create a Confluent instance.</para>
+        /// <para>If you create a Confluent instance, you do not need to specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -279,13 +338,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The disk type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: ultra cloud disk</para>
+        /// <item><description><para><b>0</b>: Ultra disk</para>
         /// </description></item>
         /// <item><description><para><b>1</b>: SSD</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is not required when you create a Confluent instance.</para>
+        /// <para>If you create a Confluent instance, you do not need to specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -310,15 +369,15 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? Duration { get; set; }
 
         /// <summary>
-        /// <para>The Internet traffic.</para>
+        /// <para>The Internet traffic bandwidth.</para>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is required if <b>DeployType</b> is set to <b>4</b>.</para>
+        /// <item><description><para>If <b>DeployType</b> is set to <b>4</b>, this parameter is required.</para>
         /// </description></item>
-        /// <item><description><para>For the value range, see <a href="https://help.aliyun.com/document_detail/72142.html">Pay-as-you-go billing method</a>.</para>
+        /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/72142.html">pay-as-you-go billing method</a>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is not required when you create a Confluent instance.</para>
+        /// <para>If you create a Confluent instance, you do not need to specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -331,8 +390,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The traffic specification.</para>
         /// <list type="bullet">
-        /// <item><description>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.<remarks>
-        /// <para>This parameter is not required when you create a Confluent instance.</para>
+        /// <item><description>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.<remarks>
+        /// <para>If you create a Confluent instance, you do not need to specify this parameter.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -345,11 +404,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string IoMaxSpec { get; set; }
 
         /// <summary>
-        /// <para>The billing type. Valid values:</para>
+        /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: subscription</para>
+        /// <item><description><para><b>0</b>: Subscription</para>
         /// </description></item>
-        /// <item><description><para><b>4</b>: Confluent subscription</para>
+        /// <item><description><para><b>4</b>: Subscription for Confluent instances</para>
         /// </description></item>
         /// </list>
         /// 
@@ -363,8 +422,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The number of partitions to purchase.</para>
         /// <list type="bullet">
-        /// <item><description>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.<remarks>
-        /// <para>This parameter is not required when you create a Confluent instance.</para>
+        /// <item><description>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.<remarks>
+        /// <para>If the instance is a Confluent instance, you do not need to specify this parameter.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -389,7 +448,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The resource group ID.</para>
-        /// <para>If you do not specify this parameter, the instance is placed in the default resource group. You can view the resource group ID in the Resource Management console.</para>
+        /// <para>If you do not specify this parameter, the instance is added to the default resource group. You can view the resource group ID in the Resource Management console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-ac***********7q</para>
@@ -399,14 +458,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The edition type.</para>
+        /// <para>The edition.</para>
         /// <para>Valid values for ApsaraMQ for Kafka instances:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>normal</b>: Standard Edition (shared throughput for writes)</para>
+        /// <item><description><para><b>normal</b>: Standard Edition (High Write)</para>
         /// </description></item>
-        /// <item><description><para><b>professional</b>: Professional Edition (shared throughput for writes)</para>
+        /// <item><description><para><b>professional</b>: Professional Edition (High Write)</para>
         /// </description></item>
-        /// <item><description><para><b>professionalForHighRead</b>: Professional Edition (shared throughput for reads)</para>
+        /// <item><description><para><b>professionalForHighRead</b>: Professional Edition (High Read)</para>
         /// </description></item>
         /// </list>
         /// <para>Valid values for Confluent instances:</para>
@@ -426,7 +485,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string SpecType { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -439,7 +498,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// </description></item>
             /// <item><description><para>If this parameter is left empty, all tag keys are matched.</para>
             /// </description></item>
-            /// <item><description><para>The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <item><description><para>The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// </description></item>
             /// </list>
             /// <para>This parameter is required.</para>
@@ -456,9 +515,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// <list type="bullet">
             /// <item><description><para>N ranges from 1 to 20.</para>
             /// </description></item>
-            /// <item><description><para>This parameter can be left empty.</para>
+            /// <item><description><para>The tag value can be empty.</para>
             /// </description></item>
-            /// <item><description><para>The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</para>
+            /// <item><description><para>The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</para>
             /// </description></item>
             /// </list>
             /// 

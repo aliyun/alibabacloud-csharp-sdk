@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class QueryMessageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned code. A value of 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The query results of messages.</para>
+        /// <para>The queried messages.</para>
         /// </summary>
         [NameInMap("MessageList")]
         [Validation(Required=false)]
         public List<QueryMessageResponseBodyMessageList> MessageList { get; set; }
         public class QueryMessageResponseBodyMessageList : TeaModel {
             /// <summary>
-            /// <para>The checksum value.</para>
+            /// <para>The checksum.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? SerializedValueSize { get; set; }
 
             /// <summary>
-            /// <para>The message creation time. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The creation time of the message. The value is a UNIX timestamp. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1705482172640</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public long? Timestamp { get; set; }
 
             /// <summary>
-            /// <para>The timestamp type.</para>
+            /// <para>The type of the message timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CreateTime</para>
@@ -137,10 +137,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public string Topic { get; set; }
 
             /// <summary>
-            /// <para>The size of the truncated key message. Unit: bytes.</para>
+            /// <para>The size of the truncated key. Unit: bytes.</para>
             /// <remarks>
-            /// <para>Each queried message displays a maximum of 1 KB of content. Content that exceeds 1 KB is automatically truncated.
-            /// <a href="https://help.aliyun.com/document_detail/113172.html">For more information, refer to the documentation</a>.</para>
+            /// <para>A maximum of 1 KB of content is displayed for each queried message. Content that exceeds 1 KB is automatically truncated.
+            /// <a href="https://help.aliyun.com/document_detail/113172.html">For more information, see the documentation</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -151,10 +151,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? TruncatedKeySize { get; set; }
 
             /// <summary>
-            /// <para>The size of the truncated value message. Unit: bytes.</para>
+            /// <para>The size of the truncated value. Unit: bytes.</para>
             /// <remarks>
-            /// <para>Each queried message displays a maximum of 1 KB of content. Content that exceeds 1 KB is automatically truncated.
-            /// <a href="https://help.aliyun.com/document_detail/113172.html">For more information, refer to the documentation</a>.</para>
+            /// <para>A maximum of 1 KB of content is displayed for each queried message. Content that exceeds 1 KB is automatically truncated.
+            /// <a href="https://help.aliyun.com/document_detail/113172.html">For more information, see the documentation</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

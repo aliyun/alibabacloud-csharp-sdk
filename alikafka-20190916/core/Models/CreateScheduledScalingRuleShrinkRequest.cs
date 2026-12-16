@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class CreateScheduledScalingRuleShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The duration (unit: minutes) of a single scheduled elastic scaling task.</para>
+        /// <para>The duration of a scheduled elastic scaling task. Unit: minutes.</para>
         /// <remarks>
-        /// <para>The value must be at least 15 minutes.</para>
+        /// <para>The value must be at least 15.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? DurationMinutes { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable or disable the scheduled policy. Valid values:</para>
+        /// <para>Specifies whether to enable or disable the scheduled task policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enabled.</description></item>
-        /// <item><description><b>false</b>: Disabled.</description></item>
+        /// <item><description><b>true</b>: enables the policy.</description></item>
+        /// <item><description><b>false</b>: disables the policy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,10 +38,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The time when the scheduled policy starts to take effect.</para>
-        /// <para>If the schedule type is single execution, the start time must be at least 30 minutes later than the current time.</para>
+        /// <para>The start time of the scheduled policy.</para>
+        /// <para>If the schedule type is set to one-time execution, the start time must be at least 30 minutes later than the current time.</para>
         /// <remarks>
-        /// <para>Notice: To prevent the server from continuously performing scale-up and scale-down tasks, the interval between different scheduled tasks must be at least 60 minutes.</para>
+        /// <para>Notice: To prevent the server from continuously executing scale-up and scale-down tasks, the interval between different scheduled tasks must be at least 60 minutes.</notice></para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -76,8 +76,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The repeat type. This parameter is required when ScheduleType is set to repeat. Valid values:
-        ///       <item><description> Daily: timed scheduling every day.
-        ///       <item><description> Weekly: timed scheduling every week.</para>
+        ///       <item><description> Daily: Daily timed scheduling.
+        ///       <item><description> Weekly: Weekly timed scheduling.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Weekly</para>
@@ -87,9 +87,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RepeatType { get; set; }
 
         /// <summary>
-        /// <para>The reserved production specification for scheduled elastic scaling (unit: MB/s).</para>
+        /// <para>The reserved production specification for scheduled elastic scaling. Unit: MB/s.</para>
         /// <remarks>
-        /// <para>At least one of ReservedPubFlow and ReservedSubFlow must be higher than the current specification.</para>
+        /// <para>At least one of the ReservedPubFlow and ReservedSubFlow parameters must be greater than the current specification.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -101,9 +101,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? ReservedPubFlow { get; set; }
 
         /// <summary>
-        /// <para>The reserved consumption specification for scheduled elastic scaling (unit: MB/s).</para>
+        /// <para>The reserved consumption specification for scheduled elastic scaling. Unit: MB/s.</para>
         /// <remarks>
-        /// <para>At least one of ReservedSubFlow and ReservedPubFlow must be higher than the current specification.</para>
+        /// <para>At least one of the ReservedSubFlow and ReservedPubFlow parameters must be greater than the current specification.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -131,9 +131,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The schedule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>at: scheduled once only.</para>
+        /// <item><description><para>at: The policy is executed only once.</para>
         /// </description></item>
-        /// <item><description><para>repeat: scheduled repeatedly.</para>
+        /// <item><description><para>repeat: The policy is executed repeatedly.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string ScheduleType { get; set; }
 
         /// <summary>
-        /// <para>The time zone (Coordinated Universal Time).</para>
+        /// <para>The time zone in Coordinated Universal Time (UTC).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string TimeZone { get; set; }
 
         /// <summary>
-        /// <para>The days of the week. Multiple days are supported for repeated execution.</para>
+        /// <para>The days of the week. Multiple days can be selected for repeated execution.</para>
         /// </summary>
         [NameInMap("WeeklyTypes")]
         [Validation(Required=false)]

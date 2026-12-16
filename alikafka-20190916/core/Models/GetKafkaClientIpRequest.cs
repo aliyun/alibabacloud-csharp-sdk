@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetKafkaClientIpRequest : TeaModel {
         /// <summary>
-        /// <para>End time.</para>
+        /// <para>The end time of the query range. The value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>Consumer group ID.</para>
+        /// <para>The consumer group ID.</para>
         /// <remarks>
-        /// <para>This parameter is required when Type is set to byGroup.</para>
+        /// <para>This parameter is required if Type is set to byGroup.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Group { get; set; }
 
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Start time.</para>
+        /// <para>The start time of the query range. The value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>Topic name.</para>
+        /// <para>The topic name.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is required when Type is set to byTopic.</description></item>
+        /// <item><description>This parameter is required if Type is set to byTopic.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -82,14 +82,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Topic { get; set; }
 
         /// <summary>
-        /// <para>The type of client IP query. You can choose from three methods.</para>
+        /// <para>The type of client IP address to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>byInstance: Query client IPs for the instance within the specified time range.</para>
-        /// </description></item>
-        /// <item><description><para>byTopic: Query client IPs for the topic within the specified time range.</para>
-        /// </description></item>
-        /// <item><description><para>byGroup: Query client IPs for the group within the specified time range.</para>
-        /// </description></item>
+        /// <item><description>byInstance: Queries the client IP addresses within a specified time range for the instance. </description></item>
+        /// <item><description>byTopic: Queries the client IP addresses within a specified time range for the topic.</description></item>
+        /// <item><description>byGroup: Queries the client IP addresses within a specified time range for the group.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

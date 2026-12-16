@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetKafkaClientIpResponseBody : TeaModel {
         /// <summary>
-        /// <para>Return code. A value of 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,9 +27,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public GetKafkaClientIpResponseBodyData Data { get; set; }
         public class GetKafkaClientIpResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>If this value is true, it indicates that the minor version is not the latest version.</para>
+            /// <para>Indicates whether the minor version is not the latest version. A value of true indicates that the minor version is not the latest.</para>
             /// <remarks>
-            /// <para>If your server minor version is not the latest version, the sampling logs may not be accurate enough, resulting in less precise IP information statistics. Therefore, it is recommended that you upgrade the server minor version as soon as possible.</para>
+            /// <para>If the minor version of your server is not the latest, the sampled logs may not be accurate enough, which ultimately leads to inaccurate collected IP information. Therefore, upgrade the minor version of your server as soon as possible.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             }
 
             /// <summary>
-            /// <para>End time</para>
+            /// <para>The end time of the query result. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1716343502000</para>
@@ -86,9 +86,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public long? EndDate { get; set; }
 
             /// <summary>
-            /// <para>The time range for querying client IPs.</para>
+            /// <para>The time range for querying client IP addresses.</para>
             /// <remarks>
-            /// <para>This range is 1 hour. If the start time and end time you enter exceed 1 hour, only data within 1 hour will be queried.</para>
+            /// <para>The time range is 1 hour. If the specified start time and end time span more than 1 hour, only the data within 1 hour is queried.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? SearchTimeRange { get; set; }
 
             /// <summary>
-            /// <para>Start time.</para>
+            /// <para>The start time of the query result. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1716343501000</para>
@@ -109,10 +109,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public long? StartDate { get; set; }
 
             /// <summary>
-            /// <para>The date range for querying client IPs.</para>
-            /// <remarks>
-            /// <para>This range is 7 days. If the start time and end time you enter exceed 7 days, only data within 7 days will be queried.</para>
-            /// </remarks>
+            /// <para>The maximum time range for querying client IP addresses, in days. The current limit is 7 days. If the interval between the start time and the end time exceeds 7 days, only the data within 7 days is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -124,7 +121,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         }
 
         /// <summary>
-        /// <para>The prompt message for the result.</para>
+        /// <para>The message returned in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>operation success.</para>
@@ -134,7 +131,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E57A8862-DF68-4055-8E55-B80CB4****</para>
@@ -144,7 +141,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

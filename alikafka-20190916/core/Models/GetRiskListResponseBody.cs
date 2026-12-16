@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetRiskListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. A value of 200 indicates that the call is successful.</para>
+        /// <para>The response code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public long? Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetRiskListResponseBodyData Data { get; set; }
         public class GetRiskListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of threat items for the instance.</para>
+            /// <para>The list of instance risk items.</para>
             /// </summary>
             [NameInMap("RiskList")]
             [Validation(Required=false)]
             public List<GetRiskListResponseBodyDataRiskList> RiskList { get; set; }
             public class GetRiskListResponseBodyDataRiskList : TeaModel {
                 /// <summary>
-                /// <para>The timestamp when the threat was created. Unit: milliseconds.</para>
+                /// <para>The creation timestamp. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1702545932000</para>
@@ -46,12 +46,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 /// <summary>
                 /// <para>The metric rating. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>A: Healthy.</para>
-                /// </description></item>
-                /// <item><description><para>B: Suboptimal.</para>
-                /// </description></item>
-                /// <item><description><para>F: Poor.</para>
-                /// </description></item>
+                /// <item><description>A: Healthy.</description></item>
+                /// <item><description>B: Sub-healthy.</description></item>
+                /// <item><description>F: Poor.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -62,13 +59,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public string GradeType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the instance is healthy.
-                /// This is a Boolean parameter. Valid values:</para>
+                /// <para>Indicates whether the instance is healthy. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>true: The instance is healthy.</para>
-                /// </description></item>
-                /// <item><description><para>false: The instance is unhealthy.</para>
-                /// </description></item>
+                /// <item><description>true: Healthy.</description></item>
+                /// <item><description>false: Unhealthy.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -79,7 +73,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public bool? Health { get; set; }
 
                 /// <summary>
-                /// <para>The list of instance IDs.</para>
+                /// <para>The instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>alikafka_pre-cn-m7r1tzxxxxx</para>
@@ -101,12 +95,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 /// <summary>
                 /// <para>The risk level. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>0: Urgent.</para>
-                /// </description></item>
-                /// <item><description><para>1: Important.</para>
-                /// </description></item>
-                /// <item><description><para>2: Normal.</para>
-                /// </description></item>
+                /// <item><description>0: Critical.</description></item>
+                /// <item><description>1: Important.</description></item>
+                /// <item><description>2: Normal.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -117,7 +108,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public long? LevelType { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the threat was last modified. Unit: milliseconds.</para>
+                /// <para>The modification timestamp. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1637719920000</para>
@@ -127,11 +118,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public long? ModifiedTime { get; set; }
 
                 /// <summary>
-                /// <para>The name of the threat item.</para>
+                /// <para>The name of the risk item.</para>
                 /// <remarks>
                 /// <para>There are 24 types of names.</para>
                 /// <list type="bullet">
-                /// <item><description>For more information, see the supplementary notes at the end of this document.</description></item>
+                /// <item><description>Detailed descriptions are provided in the following sections.</description></item>
                 /// </list>
                 /// </remarks>
                 /// 
@@ -143,7 +134,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the owner.</para>
+                /// <para>The ID of the user who owns the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0123123123xxx</para>
@@ -153,35 +144,30 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public string Owner { get; set; }
 
                 /// <summary>
-                /// <para>A cascading structure. The system determines whether to nest another layer of report data based on the values of outer fields.</para>
+                /// <para>The infinitely nested structure. The system determines whether to nest another layer of report data based on the outer-layer fields.</para>
                 /// </summary>
                 [NameInMap("RelationList")]
                 [Validation(Required=false)]
                 public List<string> RelationList { get; set; }
 
                 /// <summary>
-                /// <para>The recommended fix.</para>
+                /// <para>The remediation suggestion.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>相关问题里的Topic存在碎片化发送问题，请参考文档进行优化</para>
+                /// <para>The topics in the related issues have fragmented sending problems. Refer to References for optimization</para>
                 /// </summary>
                 [NameInMap("ReportTips")]
                 [Validation(Required=false)]
                 public string ReportTips { get; set; }
 
                 /// <summary>
-                /// <para>The report type of the threat item. Valid values:</para>
+                /// <para>The report type of the risk item. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>topic: Optimization is required for a specific topic.</para>
-                /// </description></item>
-                /// <item><description><para>group: Optimization is required for a specific group.</para>
-                /// </description></item>
-                /// <item><description><para>doc: Optimization must be performed based on a document.</para>
-                /// </description></item>
-                /// <item><description><para>commonBuy: An upgrade or a similar operation is required for the returned threat item.</para>
-                /// </description></item>
-                /// <item><description><para>mdsKey: You only need to fix the threat based on the suggestions in ReportTips.</para>
-                /// </description></item>
+                /// <item><description>topic: a specific topic that requires optimization.</description></item>
+                /// <item><description>group: a specific group that requires optimization.</description></item>
+                /// <item><description>doc: optimization is required based on the documentation.</description></item>
+                /// <item><description>commonBuy: the returned risk item requires operations such as specification upgrade.</description></item>
+                /// <item><description>mdsKey: follow the suggestions in ReportTips to fix the issue.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -195,16 +181,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 /// <para>The value of the report.</para>
                 /// <remarks>
                 /// <list type="bullet">
-                /// <item><description><para>If ReportType is doc, ReportValue returns the document ID. You can construct the URL to the document by replacing the ${reportValue} variable in the following URL with the returned value: &lt;props=&quot;china&quot;&gt;https\://help.aliyun.com/document_detail/${reportValue}.html&lt;props=&quot;intl&quot;&gt;https\://www\.alibabacloud.com/help/document_detail/${reportValue}.html</para>
-                /// </description></item>
-                /// <item><description><para>If ReportType is commonBuy, an upgrade or a similar operation is required.</para>
-                /// </description></item>
-                /// <item><description><para>If ReportType is topic, the value of ReportValue is the name of the topic that needs to be fixed.</para>
-                /// </description></item>
-                /// <item><description><para>If ReportType is group, the value of ReportValue is the name of the group that needs to be fixed.</para>
-                /// </description></item>
-                /// <item><description><para>If ReportType is mdsKey, you only need to fix the threat based on the suggestions in ReportTips.</para>
-                /// </description></item>
+                /// <item><description>If ReportType is set to doc, ReportValue returns a document address. You can construct the link by replacing the returned ReportValue in the following URL: &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/$%7BreportValue%7D.html">https://help.aliyun.com/document_detail/${reportValue}.html</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/document_detail/$%7BreportValue%7D.html">https://www.alibabacloud.com/help/document_detail/${reportValue}.html</a></description></item>
+                /// <item><description>If ReportType is set to commonBuy, operations such as specification upgrade are required.</description></item>
+                /// <item><description>If ReportType is set to topic, check the value of reportValue. The reportValue is the topic that has issues and requires fixing.</description></item>
+                /// <item><description>If ReportType is set to group, check the value of reportValue. The reportValue is the group that has issues and requires fixing.</description></item>
+                /// <item><description>If ReportType is set to mdsKey, follow the suggestions in ReportTips to fix the issue.</description></item>
                 /// </list>
                 /// </remarks>
                 /// 
@@ -216,14 +197,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public string ReportValue { get; set; }
 
                 /// <summary>
-                /// <para>The status of the threat item. This parameter indicates whether the threat has been fixed. Valid values:</para>
+                /// <para>The status of the risk item, which indicates whether the risk item has been fixed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>0: To be fixed.</para>
-                /// </description></item>
-                /// <item><description><para>-1: Ignored.</para>
-                /// </description></item>
-                /// <item><description><para>1: Fixed.</para>
-                /// </description></item>
+                /// <item><description>0: Pending fix.</description></item>
+                /// <item><description>-1: Ignored.</description></item>
+                /// <item><description>1: Fixed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -234,11 +212,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public long? Status { get; set; }
 
                 /// <summary>
-                /// <para>The type of the threat item.</para>
+                /// <para>The type of the risk item.</para>
                 /// <remarks>
-                /// <para>There are 24 types of threats.</para>
+                /// <para>There are 24 types of risk items.</para>
                 /// <list type="bullet">
-                /// <item><description>For more information, see the supplementary notes at the end of this document.</description></item>
+                /// <item><description>Detailed descriptions are provided in the following sections.</description></item>
                 /// </list>
                 /// </remarks>
                 /// 
@@ -252,14 +230,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 /// <summary>
                 /// <para>The value calculated by the system.</para>
                 /// <remarks>
-                /// <para>If ReportType is doc, check the relationList and value fields. The value field returns a number that indicates the number of topics or groups in the <c>relationList</c> field that require optimization.</para>
+                /// <para>If ReportType is set to doc, check both the relationList field and the value field. The value field returns a number that indicates how many topics or groups in the relationList field require optimization.</para>
                 /// <list type="bullet">
-                /// <item><description><para>When ReportType is commonBuy, check the value of Value. The value is a percentage.</para>
-                /// </description></item>
-                /// <item><description><para>When ReportType is topic, check the value of Value. The value identifies the Topic that needs to be fixed.</para>
-                /// </description></item>
-                /// <item><description><para>When ReportType is group, check the value of Value. The value identifies the Group that needs to be fixed.</para>
-                /// </description></item>
+                /// <item><description>If ReportType is set to commonBuy, compare the Value. The Value returns a percentage.</description></item>
+                /// <item><description>If ReportType is set to topic, check the Value. The value is the topic that has issues and requires fixing.</description></item>
+                /// <item><description>If ReportType is set to group, check the Value. The value is the group that has issues and requires fixing.</description></item>
                 /// </list>
                 /// </remarks>
                 /// 

@@ -21,13 +21,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string ConsumerId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to hide the \<c>LastTimestamp\\</c> parameter. The default value is false. Set this parameter to true for better performance.</para>
+        /// <para>Specifies whether to hide LastTimestamp. Default value: false. Set this parameter to true.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>If you set this parameter to true, -1 is returned for the \<c>LastTimestamp\\</c> parameter. Otherwise, a specific value is returned. This parameter is supported only for topics of cloud storage on provisioned instances.</para>
-        /// </description></item>
-        /// <item><description><para>This operation processes a large amount of data and consumes a high degree of performance. Set this parameter to true to reduce the processing time.</para>
-        /// </description></item>
+        /// <item><description>If this parameter is set to true, the LastTimestamp parameter in the response is returned as -1. Otherwise, the actual value is returned. This parameter is supported only for topics of the cloud storage type in reserved instances.</description></item>
+        /// <item><description>This operation processes a large amount of data and consumes significant resources. Set this parameter to true to accelerate processing.</description></item>
         /// </list>
         /// </remarks>
         /// 

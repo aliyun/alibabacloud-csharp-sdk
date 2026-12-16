@@ -10,15 +10,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class ModifyScheduledScalingRuleRequest : TeaModel {
         /// <summary>
-        /// <para>Enable or disable the scheduled task policy. Valid values:</para>
+        /// <para>Specifies whether to enable or disable the scheduled task policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Enable.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Disable.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: enables the policy.</description></item>
+        /// <item><description><b>false</b>: disables the policy.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>For a one-time scheduling policy type, the start execution time must be more than 30 minutes later than the current time for the policy to be enabled.</para>
+        /// <para>For a one-time scheduled policy, the start time must be at least 30 minutes later than the current time to enable the policy.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

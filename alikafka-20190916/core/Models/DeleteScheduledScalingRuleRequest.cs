@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The policy name.</para>
         /// <remarks>
-        /// <para>Only policies that are disabled or one-time policies that have been executed can be deleted.</para>
+        /// <para>Only disabled policies or completed one-time policies can be deleted.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

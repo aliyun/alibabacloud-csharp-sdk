@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class EnableAutoGroupCreationRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the free use of groups. Valid values:</para>
+        /// <para>Specifies whether to enable automatic group creation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enable.</description></item>
-        /// <item><description><b>false</b>: Disable.</description></item>
+        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>false</b>: Disabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The instance ID.</para>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/437663.html">GetInstanceList</a> to obtain the instance ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/437663.html">GetInstanceList</a> operation to query the instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

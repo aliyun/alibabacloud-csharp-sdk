@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetTopicStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>Status code. A value of 200 indicates success.</para>
+        /// <para>The status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>Response message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>operation success.</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E475C7E2-8C35-46EF-BE7D-5D2A9F5D****</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>Topic status.</para>
+        /// <para>The topic status.</para>
         /// </summary>
         [NameInMap("TopicStatus")]
         [Validation(Required=false)]
         public GetTopicStatusResponseBodyTopicStatus TopicStatus { get; set; }
         public class GetTopicStatusResponseBodyTopicStatus : TeaModel {
             /// <summary>
-            /// <para>Generation time of the last consumed message. Unit: ms.</para>
+            /// <para>The time when the last consumed message was generated. Unit: ms.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1566470063575</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             }
 
             /// <summary>
-            /// <para>Total number of messages.</para>
+            /// <para>The total number of messages.</para>
             /// 
             /// <b>Example:</b>
             /// <para>423</para>

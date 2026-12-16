@@ -18,44 +18,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "alikafka";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"us-west-1", "alikafka.us-west-1.aliyuncs.com"},
-                {"us-southeast-1", "alikafka.us-southeast-1.aliyuncs.com"},
-                {"us-east-1", "alikafka.us-east-1.aliyuncs.com"},
-                {"na-south-1", "alikafka.na-south-1.aliyuncs.com"},
-                {"me-east-1", "alikafka.me-east-1.aliyuncs.com"},
-                {"me-central-1", "alikafka.me-central-1.aliyuncs.com"},
-                {"eu-west-1", "alikafka.eu-west-1.aliyuncs.com"},
-                {"eu-central-1", "alikafka.eu-central-1.aliyuncs.com"},
-                {"cn-zhengzhou-jva", "alikafka.cn-zhengzhou-jva.aliyuncs.com"},
-                {"cn-zhangjiakou", "alikafka.cn-zhangjiakou.aliyuncs.com"},
-                {"cn-wulanchabu-gic-1", "alikafka.cn-wulanchabu-gic-1.aliyuncs.com"},
-                {"cn-wulanchabu", "alikafka.cn-wulanchabu.aliyuncs.com"},
-                {"cn-shenzhen-finance-1", "alikafka.cn-shenzhen-finance-1.aliyuncs.com"},
-                {"cn-shenzhen", "alikafka.cn-shenzhen.aliyuncs.com"},
-                {"cn-shanghai-finance-1", "alikafka.cn-shanghai-finance-1.aliyuncs.com"},
-                {"cn-shanghai", "alikafka.cn-shanghai.aliyuncs.com"},
-                {"cn-qingdao", "alikafka.cn-qingdao.aliyuncs.com"},
-                {"cn-huhehaote", "alikafka.cn-huhehaote.aliyuncs.com"},
-                {"cn-hongkong", "alikafka.cn-hongkong.aliyuncs.com"},
-                {"cn-heyuan", "alikafka.cn-heyuan.aliyuncs.com"},
-                {"cn-hangzhou-finance", "alikafka.cn-hangzhou-finance.aliyuncs.com"},
-                {"cn-hangzhou", "alikafka.cn-hangzhou.aliyuncs.com"},
-                {"cn-guangzhou", "alikafka.cn-guangzhou.aliyuncs.com"},
-                {"cn-fuzhou", "alikafka.cn-fuzhou.aliyuncs.com"},
-                {"cn-chengdu", "alikafka.cn-chengdu.aliyuncs.com"},
-                {"cn-beijing-finance-1", "alikafka.cn-beijing-finance-1.aliyuncs.com"},
-                {"cn-beijing", "alikafka.cn-beijing.aliyuncs.com"},
-                {"ap-southeast-7", "alikafka.ap-southeast-7.aliyuncs.com"},
-                {"ap-southeast-6", "alikafka.ap-southeast-6.aliyuncs.com"},
-                {"ap-southeast-5", "alikafka.ap-southeast-5.aliyuncs.com"},
-                {"ap-southeast-3", "alikafka.ap-southeast-3.aliyuncs.com"},
-                {"ap-southeast-1", "alikafka.ap-southeast-1.aliyuncs.com"},
-                {"ap-northeast-2", "alikafka.ap-northeast-2.aliyuncs.com"},
-                {"ap-northeast-1", "alikafka.ap-northeast-1.aliyuncs.com"},
-            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("alikafka", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -652,7 +618,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access control list (ACL).</para>
+        /// <para>Creates an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -730,7 +696,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access control list (ACL).</para>
+        /// <para>Creates an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -808,7 +774,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access control list (ACL).</para>
+        /// <para>Creates an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -826,7 +792,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an access control list (ACL).</para>
+        /// <para>Creates an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -844,7 +810,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CreateConsumerGroup to create a consumer group.</para>
+        /// <para>Creates a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -902,7 +868,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CreateConsumerGroup to create a consumer group.</para>
+        /// <para>Creates a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -960,7 +926,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CreateConsumerGroup to create a consumer group.</para>
+        /// <para>Creates a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -978,7 +944,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls CreateConsumerGroup to create a consumer group.</para>
+        /// <para>Creates a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1216,12 +1182,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pay-as-you-go instances are billed based on the actual usage of purchased resource specifications. You use resources first and then pay for them. This billing method is suitable for testing or short-term scenarios with unpredictable traffic peaks. This topic describes how to call CreatePostPayOrder to create a pay-as-you-go instance.</para>
+        /// <para>Creates a pay-as-you-go instance. Pay-as-you-go instances are billed based on the actual usage of the purchased resource specifications. You use the resources first and then pay for them. This billing method is mainly applicable to short-term scenarios such as testing or scenarios with uncertain peak traffic. This topic describes how to call the CreatePostPayOrder operation to create a pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1321,12 +1287,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pay-as-you-go instances are billed based on the actual usage of purchased resource specifications. You use resources first and then pay for them. This billing method is suitable for testing or short-term scenarios with unpredictable traffic peaks. This topic describes how to call CreatePostPayOrder to create a pay-as-you-go instance.</para>
+        /// <para>Creates a pay-as-you-go instance. Pay-as-you-go instances are billed based on the actual usage of the purchased resource specifications. You use the resources first and then pay for them. This billing method is mainly applicable to short-term scenarios such as testing or scenarios with uncertain peak traffic. This topic describes how to call the CreatePostPayOrder operation to create a pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -1426,12 +1392,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pay-as-you-go instances are billed based on the actual usage of purchased resource specifications. You use resources first and then pay for them. This billing method is suitable for testing or short-term scenarios with unpredictable traffic peaks. This topic describes how to call CreatePostPayOrder to create a pay-as-you-go instance.</para>
+        /// <para>Creates a pay-as-you-go instance. Pay-as-you-go instances are billed based on the actual usage of the purchased resource specifications. You use the resources first and then pay for them. This billing method is mainly applicable to short-term scenarios such as testing or scenarios with uncertain peak traffic. This topic describes how to call the CreatePostPayOrder operation to create a pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1449,12 +1415,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pay-as-you-go instances are billed based on the actual usage of purchased resource specifications. You use resources first and then pay for them. This billing method is suitable for testing or short-term scenarios with unpredictable traffic peaks. This topic describes how to call CreatePostPayOrder to create a pay-as-you-go instance.</para>
+        /// <para>Creates a pay-as-you-go instance. Pay-as-you-go instances are billed based on the actual usage of the purchased resource specifications. You use the resources first and then pay for them. This billing method is mainly applicable to short-term scenarios such as testing or scenarios with uncertain peak traffic. This topic describes how to call the CreatePostPayOrder operation to create a pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1478,8 +1444,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Make sure that you fully understand the billing methods and pricing of subscription instances before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the upfront instance is purchased for one epoch of one month by default. Auto-renewal is enabled by default, and the Unified Auto Renewal Cycle is one month. If you want to modify the Unified Auto Renewal Cycle or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal</a> page in the Alibaba Cloud Management Console.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Settings for auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1582,8 +1548,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Make sure that you fully understand the billing methods and pricing of subscription instances before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the upfront instance is purchased for one epoch of one month by default. Auto-renewal is enabled by default, and the Unified Auto Renewal Cycle is one month. If you want to modify the Unified Auto Renewal Cycle or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal</a> page in the Alibaba Cloud Management Console.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Settings for auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1686,8 +1652,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Make sure that you fully understand the billing methods and pricing of subscription instances before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the upfront instance is purchased for one epoch of one month by default. Auto-renewal is enabled by default, and the Unified Auto Renewal Cycle is one month. If you want to modify the Unified Auto Renewal Cycle or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal</a> page in the Alibaba Cloud Management Console.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Settings for auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1712,8 +1678,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Make sure that you fully understand the billing methods and pricing of subscription instances before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the upfront instance is purchased for one epoch of one month by default. Auto-renewal is enabled by default, and the Unified Auto Renewal Cycle is one month. If you want to modify the Unified Auto Renewal Cycle or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal</a> page in the Alibaba Cloud Management Console.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Settings for auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1732,14 +1698,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subscription instance. Subscription instances require upfront payment before you can use resources. This billing method is suitable for long-term stable business scenarios.</para>
+        /// <para>Creates a subscription instance. Subscription instances require upfront payment and are suitable for long-term, stable workloads.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that you fully understand the billing method and pricing of upfront instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the subscription instance is purchased for one epoch by default, and auto-renewal is enabled by default with a Unified Auto Renewal Cycle of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console Settings.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Auto-renewal settings</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1844,14 +1810,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subscription instance. Subscription instances require upfront payment before you can use resources. This billing method is suitable for long-term stable business scenarios.</para>
+        /// <para>Creates a subscription instance. Subscription instances require upfront payment and are suitable for long-term, stable workloads.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that you fully understand the billing method and pricing of upfront instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the subscription instance is purchased for one epoch by default, and auto-renewal is enabled by default with a Unified Auto Renewal Cycle of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console Settings.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Auto-renewal settings</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1956,14 +1922,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subscription instance. Subscription instances require upfront payment before you can use resources. This billing method is suitable for long-term stable business scenarios.</para>
+        /// <para>Creates a subscription instance. Subscription instances require upfront payment and are suitable for long-term, stable workloads.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that you fully understand the billing method and pricing of upfront instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the subscription instance is purchased for one epoch by default, and auto-renewal is enabled by default with a Unified Auto Renewal Cycle of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console Settings.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Auto-renewal settings</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1982,14 +1948,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a subscription instance. Subscription instances require upfront payment before you can use resources. This billing method is suitable for long-term stable business scenarios.</para>
+        /// <para>Creates a subscription instance. Subscription instances require upfront payment and are suitable for long-term, stable workloads.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Before calling this operation, make sure that you fully understand the billing method and pricing of upfront instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
-        /// <item><description>After you call this operation, the subscription instance is purchased for one epoch by default, and auto-renewal is enabled by default with a Unified Auto Renewal Cycle of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console Settings.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Configure auto-renewal</a>.</description></item>
+        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</description></item>
+        /// <item><description>After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the <a href="https://renew.console.aliyun.com/#/ecs">Renewal Management</a> page in the Alibaba Cloud Management Console. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/37128.html">Auto-renewal settings</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2008,7 +1974,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Simple Authentication and Security Layer (SASL) user by calling CreateSaslUser.</para>
+        /// <para>Creates a SASL user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2070,7 +2036,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Simple Authentication and Security Layer (SASL) user by calling CreateSaslUser.</para>
+        /// <para>Creates a SASL user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2132,7 +2098,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Simple Authentication and Security Layer (SASL) user by calling CreateSaslUser.</para>
+        /// <para>Creates a SASL user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2150,7 +2116,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Simple Authentication and Security Layer (SASL) user by calling CreateSaslUser.</para>
+        /// <para>Creates a SASL user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2168,7 +2134,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled elastic scaling policy for a serverless instance after deployment.</para>
+        /// <para>Creates an elastic scheduled scaling policy for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2265,7 +2231,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled elastic scaling policy for a serverless instance after deployment.</para>
+        /// <para>Creates an elastic scheduled scaling policy for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2362,7 +2328,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled elastic scaling policy for a serverless instance after deployment.</para>
+        /// <para>Creates an elastic scheduled scaling policy for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2385,7 +2351,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled elastic scaling policy for a serverless instance after deployment.</para>
+        /// <para>Creates an elastic scheduled scaling policy for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2640,7 +2606,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an access control list (ACL).</para>
+        /// <para>Deletes an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2718,7 +2684,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an access control list (ACL).</para>
+        /// <para>Deletes an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2796,7 +2762,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an access control list (ACL).</para>
+        /// <para>Deletes an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2814,7 +2780,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an access control list (ACL).</para>
+        /// <para>Deletes an ACL.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2968,7 +2934,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an instance after a subscription or pay-as-you-go instance is released. This topic describes how to call the DeleteInstance operation to delete an instance.</para>
+        /// <para>Deletes a released subscription or pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3014,7 +2980,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an instance after a subscription or pay-as-you-go instance is released. This topic describes how to call the DeleteInstance operation to delete an instance.</para>
+        /// <para>Deletes a released subscription or pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3060,7 +3026,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an instance after a subscription or pay-as-you-go instance is released. This topic describes how to call the DeleteInstance operation to delete an instance.</para>
+        /// <para>Deletes a released subscription or pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3078,7 +3044,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an instance after a subscription or pay-as-you-go instance is released. This topic describes how to call the DeleteInstance operation to delete an instance.</para>
+        /// <para>Deletes a released subscription or pay-as-you-go instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3096,7 +3062,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteSaslUser operation to delete a Simple Authentication and Security Layer (SASL) user.</para>
+        /// <para>Deletes a Simple Authentication and Security Layer (SASL) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3154,7 +3120,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteSaslUser operation to delete a Simple Authentication and Security Layer (SASL) user.</para>
+        /// <para>Deletes a Simple Authentication and Security Layer (SASL) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3212,7 +3178,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteSaslUser operation to delete a Simple Authentication and Security Layer (SASL) user.</para>
+        /// <para>Deletes a Simple Authentication and Security Layer (SASL) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3230,7 +3196,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteSaslUser operation to delete a Simple Authentication and Security Layer (SASL) user.</para>
+        /// <para>Deletes a Simple Authentication and Security Layer (SASL) user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3248,12 +3214,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to delete its scheduled scaling policy configuration.</para>
+        /// <para>Deletes the elastic scheduled policy configuration for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -3303,12 +3269,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to delete its scheduled scaling policy configuration.</para>
+        /// <para>Deletes the elastic scheduled policy configuration for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -3358,12 +3324,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to delete its scheduled scaling policy configuration.</para>
+        /// <para>Deletes the elastic scheduled policy configuration for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -3381,12 +3347,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to delete its scheduled scaling policy configuration.</para>
+        /// <para>Deletes the elastic scheduled policy configuration for a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -3688,7 +3654,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL resource names.</para>
+        /// <para>Queries the ACL resource names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3742,7 +3708,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL resource names.</para>
+        /// <para>Queries the ACL resource names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3796,7 +3762,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL resource names.</para>
+        /// <para>Queries the ACL resource names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3814,7 +3780,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL resource names.</para>
+        /// <para>Queries the ACL resource names.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4016,7 +3982,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeSaslUsers to query SASL users.</para>
+        /// <para>Queries SASL users.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4062,7 +4028,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeSaslUsers to query SASL users.</para>
+        /// <para>Queries SASL users.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4108,7 +4074,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeSaslUsers to query SASL users.</para>
+        /// <para>Queries SASL users.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4126,7 +4092,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeSaslUsers to query SASL users.</para>
+        /// <para>Queries SASL users.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4576,12 +4542,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the free use of groups by calling EnableAutoGroupCreation.</para>
+        /// <para>Enables or disables automatic group creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only reserved instances support this API operation.
+        /// <para>Currently, only reserved instances support this API operation.
         /// Serverless instances are not supported.</para>
         /// </description>
         /// 
@@ -4632,12 +4598,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the free use of groups by calling EnableAutoGroupCreation.</para>
+        /// <para>Enables or disables automatic group creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only reserved instances support this API operation.
+        /// <para>Currently, only reserved instances support this API operation.
         /// Serverless instances are not supported.</para>
         /// </description>
         /// 
@@ -4688,12 +4654,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the free use of groups by calling EnableAutoGroupCreation.</para>
+        /// <para>Enables or disables automatic group creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only reserved instances support this API operation.
+        /// <para>Currently, only reserved instances support this API operation.
         /// Serverless instances are not supported.</para>
         /// </description>
         /// 
@@ -4712,12 +4678,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the free use of groups by calling EnableAutoGroupCreation.</para>
+        /// <para>Enables or disables automatic group creation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only reserved instances support this API operation.
+        /// <para>Currently, only reserved instances support this API operation.
         /// Serverless instances are not supported.</para>
         /// </description>
         /// 
@@ -4736,7 +4702,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes how to call the EnableAutoTopicCreation operation to enable or disable automatic topic creation and modify the default number of partitions for automatically created topics.</para>
+        /// <para>This topic describes how to call EnableAutoTopicCreation to enable or shut down automatic topic creation and modify the default number of partitions for automatically created topics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4794,7 +4760,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes how to call the EnableAutoTopicCreation operation to enable or disable automatic topic creation and modify the default number of partitions for automatically created topics.</para>
+        /// <para>This topic describes how to call EnableAutoTopicCreation to enable or shut down automatic topic creation and modify the default number of partitions for automatically created topics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4852,7 +4818,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes how to call the EnableAutoTopicCreation operation to enable or disable automatic topic creation and modify the default number of partitions for automatically created topics.</para>
+        /// <para>This topic describes how to call EnableAutoTopicCreation to enable or shut down automatic topic creation and modify the default number of partitions for automatically created topics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4870,7 +4836,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes how to call the EnableAutoTopicCreation operation to enable or disable automatic topic creation and modify the default number of partitions for automatically created topics.</para>
+        /// <para>This topic describes how to call EnableAutoTopicCreation to enable or shut down automatic topic creation and modify the default number of partitions for automatically created topics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5064,7 +5030,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all instances in the current account.</para>
+        /// <para>Queries the instance IDs of all instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5106,7 +5072,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all instances in the current account.</para>
+        /// <para>Queries the instance IDs of all instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5148,7 +5114,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all instances in the current account.</para>
+        /// <para>Queries the instance IDs of all instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5166,7 +5132,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IDs of all instances in the current account.</para>
+        /// <para>Queries the instance IDs of all instances under the current account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5184,7 +5150,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The GetAllowedIpList operation retrieves the IP address allowlist.</para>
+        /// <para>Retrieves the IP whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5230,7 +5196,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The GetAllowedIpList operation retrieves the IP address allowlist.</para>
+        /// <para>Retrieves the IP whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5276,7 +5242,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The GetAllowedIpList operation retrieves the IP address allowlist.</para>
+        /// <para>Retrieves the IP whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5294,7 +5260,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The GetAllowedIpList operation retrieves the IP address allowlist.</para>
+        /// <para>Retrieves the IP whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5312,12 +5278,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to query the auto scaling configuration of the instance.</para>
+        /// <para>Queries the scheduled elastic scaling policy configurations of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6><b>This operation applies only to Serverless instances.</b></h6>
+        /// <h6><b>Only serverless instances are supported.</b></h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -5363,12 +5329,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to query the auto scaling configuration of the instance.</para>
+        /// <para>Queries the scheduled elastic scaling policy configurations of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6><b>This operation applies only to Serverless instances.</b></h6>
+        /// <h6><b>Only serverless instances are supported.</b></h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -5414,12 +5380,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to query the auto scaling configuration of the instance.</para>
+        /// <para>Queries the scheduled elastic scaling policy configurations of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6><b>This operation applies only to Serverless instances.</b></h6>
+        /// <h6><b>Only serverless instances are supported.</b></h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -5437,12 +5403,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After a Serverless instance is deployed, you can call this API operation to query the auto scaling configuration of the instance.</para>
+        /// <para>Queries the scheduled elastic scaling policy configurations of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6><b>This operation applies only to Serverless instances.</b></h6>
+        /// <h6><b>Only serverless instances are supported.</b></h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -5460,7 +5426,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of consumer groups.</para>
+        /// <para>Retrieves consumer group information by calling GetConsumerList.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5518,7 +5484,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of consumer groups.</para>
+        /// <para>Retrieves consumer group information by calling GetConsumerList.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5576,7 +5542,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of consumer groups.</para>
+        /// <para>Retrieves consumer group information by calling GetConsumerList.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5594,7 +5560,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of consumer groups.</para>
+        /// <para>Retrieves consumer group information by calling GetConsumerList.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5756,7 +5722,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about instances in a specified region.</para>
+        /// <para>Queries the details of instances in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5818,7 +5784,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about instances in a specified region.</para>
+        /// <para>Queries the details of instances in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5880,7 +5846,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about instances in a specified region.</para>
+        /// <para>Queries the details of instances in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5898,7 +5864,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about instances in a specified region.</para>
+        /// <para>Queries the details of instances in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5922,9 +5888,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The IP information is retrieved from the sampling logs of client requests to the server through the Kafka API.</description></item>
-        /// <item><description>The count indicates the number of connections from a single IP address using different ports that the server detected within the specified time range.</description></item>
-        /// <item><description>If your server is not running the latest minor version, the sampling logs may be inaccurate and provide less precise IP information. We recommend that you upgrade the server to the latest minor version.</description></item>
+        /// <item><description>The collected IP information is obtained from the sampled logs of API requests sent from clients to the server through Kafka.</description></item>
+        /// <item><description>The count indicates the number of connections from the same IP address to different ports recorded by the server within the specified time range.</description></item>
+        /// <item><description>If the minor version of your server is not the latest, the sampled logs may not be accurate enough, which ultimately leads to inaccurate collected IP information. Therefore, upgrade the minor version of your server as soon as possible.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5997,9 +5963,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The IP information is retrieved from the sampling logs of client requests to the server through the Kafka API.</description></item>
-        /// <item><description>The count indicates the number of connections from a single IP address using different ports that the server detected within the specified time range.</description></item>
-        /// <item><description>If your server is not running the latest minor version, the sampling logs may be inaccurate and provide less precise IP information. We recommend that you upgrade the server to the latest minor version.</description></item>
+        /// <item><description>The collected IP information is obtained from the sampled logs of API requests sent from clients to the server through Kafka.</description></item>
+        /// <item><description>The count indicates the number of connections from the same IP address to different ports recorded by the server within the specified time range.</description></item>
+        /// <item><description>If the minor version of your server is not the latest, the sampled logs may not be accurate enough, which ultimately leads to inaccurate collected IP information. Therefore, upgrade the minor version of your server as soon as possible.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6072,9 +6038,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The IP information is retrieved from the sampling logs of client requests to the server through the Kafka API.</description></item>
-        /// <item><description>The count indicates the number of connections from a single IP address using different ports that the server detected within the specified time range.</description></item>
-        /// <item><description>If your server is not running the latest minor version, the sampling logs may be inaccurate and provide less precise IP information. We recommend that you upgrade the server to the latest minor version.</description></item>
+        /// <item><description>The collected IP information is obtained from the sampled logs of API requests sent from clients to the server through Kafka.</description></item>
+        /// <item><description>The count indicates the number of connections from the same IP address to different ports recorded by the server within the specified time range.</description></item>
+        /// <item><description>If the minor version of your server is not the latest, the sampled logs may not be accurate enough, which ultimately leads to inaccurate collected IP information. Therefore, upgrade the minor version of your server as soon as possible.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6099,9 +6065,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The IP information is retrieved from the sampling logs of client requests to the server through the Kafka API.</description></item>
-        /// <item><description>The count indicates the number of connections from a single IP address using different ports that the server detected within the specified time range.</description></item>
-        /// <item><description>If your server is not running the latest minor version, the sampling logs may be inaccurate and provide less precise IP information. We recommend that you upgrade the server to the latest minor version.</description></item>
+        /// <item><description>The collected IP information is obtained from the sampled logs of API requests sent from clients to the server through Kafka.</description></item>
+        /// <item><description>The count indicates the number of connections from the same IP address to different ports recorded by the server within the specified time range.</description></item>
+        /// <item><description>If the minor version of your server is not the latest, the sampled logs may not be accurate enough, which ultimately leads to inaccurate collected IP information. Therefore, upgrade the minor version of your server as soon as possible.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6248,7 +6214,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of threats on an instance.</para>
+        /// <para>Queries the risk list of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6302,7 +6268,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of threats on an instance.</para>
+        /// <para>Queries the risk list of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6356,7 +6322,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of threats on an instance.</para>
+        /// <para>Queries the risk list of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6374,7 +6340,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of threats on an instance.</para>
+        /// <para>Queries the risk list of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6816,7 +6782,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of rebalancing tasks.</para>
+        /// <para>Retrieves the details of a rebalance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6866,7 +6832,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of rebalancing tasks.</para>
+        /// <para>Retrieves the details of a rebalance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6916,7 +6882,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of rebalancing tasks.</para>
+        /// <para>Retrieves the details of a rebalance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6934,7 +6900,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of rebalancing tasks.</para>
+        /// <para>Retrieves the details of a rebalance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6952,7 +6918,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags that are attached to resources.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7010,7 +6976,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags that are attached to resources.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7068,7 +7034,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags that are attached to resources.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7086,7 +7052,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags that are attached to resources.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7240,7 +7206,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation modifies the number of partitions in a topic.</para>
+        /// <para>Modifies the number of partitions for a topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7294,7 +7260,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation modifies the number of partitions in a topic.</para>
+        /// <para>Modifies the number of partitions for a topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7348,7 +7314,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation modifies the number of partitions in a topic.</para>
+        /// <para>Modifies the number of partitions for a topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7366,7 +7332,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This operation modifies the number of partitions in a topic.</para>
+        /// <para>Modifies the number of partitions for a topic.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7384,12 +7350,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you deploy Serverless instances, you can call this API operation to modify their scheduled scaling policy.</para>
+        /// <para>Modifies the scheduled auto scaling policy of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -7443,12 +7409,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you deploy Serverless instances, you can call this API operation to modify their scheduled scaling policy.</para>
+        /// <para>Modifies the scheduled auto scaling policy of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -7502,12 +7468,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you deploy Serverless instances, you can call this API operation to modify their scheduled scaling policy.</para>
+        /// <para>Modifies the scheduled auto scaling policy of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -7525,12 +7491,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After you deploy Serverless instances, you can call this API operation to modify their scheduled scaling policy.</para>
+        /// <para>Modifies the scheduled auto scaling policy of a serverless instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h6>This operation applies only to Serverless instances.</h6>
+        /// <h6>Only serverless instances are supported.</h6>
         /// </description>
         /// 
         /// <param name="request">
@@ -8108,7 +8074,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an instance.</para>
+        /// <para>Enables an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8159,7 +8125,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an instance.</para>
+        /// <para>Enables an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8210,7 +8176,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an instance.</para>
+        /// <para>Enables an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8233,7 +8199,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an instance.</para>
+        /// <para>Enables an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8256,13 +8222,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.</para>
+        /// <para>To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The request frequency is limited to 2 queries per second (QPS) for each user.</para>
+        /// <para>The rate limit per user is 2 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8385,13 +8351,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.</para>
+        /// <para>To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The request frequency is limited to 2 queries per second (QPS) for each user.</para>
+        /// <para>The rate limit per user is 2 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8514,13 +8480,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.</para>
+        /// <para>To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The request frequency is limited to 2 queries per second (QPS) for each user.</para>
+        /// <para>The rate limit per user is 2 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8539,13 +8505,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.</para>
+        /// <para>To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The request frequency is limited to 2 queries per second (QPS) for each user.</para>
+        /// <para>The rate limit per user is 2 QPS.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9404,13 +9370,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.</para>
+        /// <para>Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><b>Permission information</b></h2>
-        /// <para>RAM users must obtain authorization before they can call the <b>UpdateInstanceConfig</b> operation. For more information, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policies</a>.</para>
+        /// <h2><b>Authorization</b></h2>
+        /// <para>Resource Access Management (RAM) users must be authorized before they can invoke the <b>UpdateInstanceConfig</b> operation. For more information about authorization, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policy</a>.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -9474,13 +9440,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.</para>
+        /// <para>Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><b>Permission information</b></h2>
-        /// <para>RAM users must obtain authorization before they can call the <b>UpdateInstanceConfig</b> operation. For more information, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policies</a>.</para>
+        /// <h2><b>Authorization</b></h2>
+        /// <para>Resource Access Management (RAM) users must be authorized before they can invoke the <b>UpdateInstanceConfig</b> operation. For more information about authorization, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policy</a>.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -9544,13 +9510,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.</para>
+        /// <para>Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><b>Permission information</b></h2>
-        /// <para>RAM users must obtain authorization before they can call the <b>UpdateInstanceConfig</b> operation. For more information, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policies</a>.</para>
+        /// <h2><b>Authorization</b></h2>
+        /// <para>Resource Access Management (RAM) users must be authorized before they can invoke the <b>UpdateInstanceConfig</b> operation. For more information about authorization, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policy</a>.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -9582,13 +9548,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.</para>
+        /// <para>Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><b>Permission information</b></h2>
-        /// <para>RAM users must obtain authorization before they can call the <b>UpdateInstanceConfig</b> operation. For more information, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policies</a>.</para>
+        /// <h2><b>Authorization</b></h2>
+        /// <para>Resource Access Management (RAM) users must be authorized before they can invoke the <b>UpdateInstanceConfig</b> operation. For more information about authorization, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policy</a>.</para>
         /// <table>
         /// <thead>
         /// <tr>
@@ -10233,7 +10199,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the billing method and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -10330,7 +10296,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the billing method and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -10427,7 +10393,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the billing method and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10450,7 +10416,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the billing method and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">

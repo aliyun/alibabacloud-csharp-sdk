@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// <list type="bullet">
             /// <item><description><para>The tag value can be an empty string.</para>
             /// </description></item>
-            /// <item><description><para>The tag value can be up to 128 characters long. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.</para>
+            /// <item><description><para>The tag value can be up to 128 characters long. It cannot start with aliyun or acs: and cannot contain http:// or https://.</para>
             /// </description></item>
             /// </list>
             /// 

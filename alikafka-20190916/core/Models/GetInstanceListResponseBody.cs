@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetInstanceListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A value of 200 indicates that the request is successful.</para>
+        /// <para>The response code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -349,6 +349,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                     [Validation(Required=false)]
                     public string Current2OpenSourceVersion { get; set; }
 
+                    [NameInMap("MinorVersion")]
+                    [Validation(Required=false)]
+                    public string MinorVersion { get; set; }
+
                 }
 
                 [NameInMap("UsedGroupCount")]
@@ -422,7 +426,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates if the request was successful.</para>
+        /// <para>Indicates whether the call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

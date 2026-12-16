@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetAllowedIpListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The allowlist.</para>
+        /// <para>The whitelist.</para>
         /// </summary>
         [NameInMap("AllowedList")]
         [Validation(Required=false)]
@@ -19,13 +19,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// <summary>
             /// <para>The deployment type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>4</b>: Internet/VPC</para>
+            /// <item><description><para><b>4</b>: Internet- and VPC-connected instance</para>
             /// </description></item>
-            /// <item><description><para><b>5</b>: VPC</para>
+            /// <item><description><para><b>5</b>: VPC-connected instance</para>
             /// </description></item>
             /// </list>
             /// <remarks>
-            /// <para>This field is not relevant for regular users and is intended for integration partners.</para>
+            /// <para>Regular users do not need to be concerned with this field. Integrator customers can refer to it for reference.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -36,35 +36,35 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public int? DeployType { get; set; }
 
             /// <summary>
-            /// <para>The Internet allowlists.</para>
+            /// <para>The Internet whitelist.</para>
             /// </summary>
             [NameInMap("InternetList")]
             [Validation(Required=false)]
             public List<GetAllowedIpListResponseBodyAllowedListInternetList> InternetList { get; set; }
             public class GetAllowedIpListResponseBodyAllowedListInternetList : TeaModel {
                 /// <summary>
-                /// <para>The Internet IP address allowlist group.</para>
+                /// <para>The Internet IP address whitelist group.</para>
                 /// </summary>
                 [NameInMap("AllowedIpGroup")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> AllowedIpGroup { get; set; }
 
                 /// <summary>
-                /// <para>The Internet IP address allowlists.</para>
+                /// <para>The Internet IP address whitelist.</para>
                 /// </summary>
                 [NameInMap("AllowedIpList")]
                 [Validation(Required=false)]
                 public List<string> AllowedIpList { get; set; }
 
                 /// <summary>
-                /// <para>The Internet IP address blocklists.</para>
+                /// <para>The Internet IP blacklist.</para>
                 /// </summary>
                 [NameInMap("BlackIPList")]
                 [Validation(Required=false)]
                 public List<string> BlackIPList { get; set; }
 
                 /// <summary>
-                /// <para>The Internet IP address blocklist group.</para>
+                /// <para>The Internet IP blacklist group.</para>
                 /// </summary>
                 [NameInMap("BlackIPMap")]
                 [Validation(Required=false)]
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether it is a shared security group.</para>
+                /// <para>Indicates whether the security group is a shared security group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -104,35 +104,35 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             }
 
             /// <summary>
-            /// <para>The VPC allowlists.</para>
+            /// <para>The VPC whitelist.</para>
             /// </summary>
             [NameInMap("VpcList")]
             [Validation(Required=false)]
             public List<GetAllowedIpListResponseBodyAllowedListVpcList> VpcList { get; set; }
             public class GetAllowedIpListResponseBodyAllowedListVpcList : TeaModel {
                 /// <summary>
-                /// <para>The IP address allowlist group.</para>
+                /// <para>The IP address whitelist group.</para>
                 /// </summary>
                 [NameInMap("AllowedIpGroup")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> AllowedIpGroup { get; set; }
 
                 /// <summary>
-                /// <para>The IP address allowlists.</para>
+                /// <para>The IP address whitelist.</para>
                 /// </summary>
                 [NameInMap("AllowedIpList")]
                 [Validation(Required=false)]
                 public List<string> AllowedIpList { get; set; }
 
                 /// <summary>
-                /// <para>The IP address blocklists.</para>
+                /// <para>The IP blacklist.</para>
                 /// </summary>
                 [NameInMap("BlackIPList")]
                 [Validation(Required=false)]
                 public List<string> BlackIPList { get; set; }
 
                 /// <summary>
-                /// <para>The IP address blocklist group.</para>
+                /// <para>The IP blacklist group.</para>
                 /// </summary>
                 [NameInMap("BlackIPMap")]
                 [Validation(Required=false)]
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether it is a shared security group.</para>
+                /// <para>Indicates whether the security group is a shared security group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         }
 
         /// <summary>
-        /// <para>The return code. A value of 200 indicates that the request is successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

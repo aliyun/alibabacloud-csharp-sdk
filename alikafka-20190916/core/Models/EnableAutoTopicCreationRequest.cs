@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class EnableAutoTopicCreationRequest : TeaModel {
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,14 +21,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Currently only these three request parameters are supported:</para>
+        /// <para>Only the following three values are supported:</para>
         /// <list type="bullet">
-        /// <item><description><para>enable: Enable automatic topic creation.</para>
-        /// </description></item>
-        /// <item><description><para>disable: Disable automatic topic creation.</para>
-        /// </description></item>
-        /// <item><description><para>updatePartition: Modify the number of partitions for automatic creation.</para>
-        /// </description></item>
+        /// <item><description>enable: Enables automatic automatic creation.</description></item>
+        /// <item><description>disable: Disables automatic automatic creation.</description></item>
+        /// <item><description>updatePartition: Modifies the number of automatically created partitions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,9 +36,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Operate { get; set; }
 
         /// <summary>
-        /// <para>Adjust the default number of partitions for automatically created topics.</para>
+        /// <para>The default number of partitions for automatically created topics.</para>
         /// <remarks>
-        /// <para>This value is passed only when the Operate value is updatePartition, or when UpdatePartition is true.</para>
+        /// <para> Specify this parameter only when Operate is set to updatePartition or UpdatePartition is set to true.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -52,7 +49,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public long? PartitionNum { get; set; }
 
         /// <summary>
-        /// <para>Region ID.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,9 +60,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Modify the number of partitions for automatic creation.</para>
+        /// <para>Specifies whether to modify the number of partitions for automatic creation.</para>
         /// <remarks>
-        /// <para>If this parameter is set to true, the Operate parameter must be updatePartition or left empty.</para>
+        /// <para> If this parameter is set to true, the Operate parameter must be set to updatePartition or left empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

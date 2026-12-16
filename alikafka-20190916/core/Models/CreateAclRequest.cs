@@ -12,17 +12,17 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Write</b>: write.</para>
+        /// <item><description><para><b>Write</b>: write</para>
         /// </description></item>
-        /// <item><description><para><b>Read</b>: read.</para>
+        /// <item><description><para><b>Read</b>: read</para>
         /// </description></item>
-        /// <item><description><para><b>Describe</b>: read TransactionalId.</para>
+        /// <item><description><para><b>Describe</b>: read a transactional ID</para>
         /// </description></item>
-        /// <item><description><para><b>IdempotentWrite</b>: idempotent write to Cluster.</para>
+        /// <item><description><para><b>IdempotentWrite</b>: perform an idempotent write to a cluster</para>
         /// </description></item>
-        /// <item><description><para><b>IDEMPOTENT_WRITE</b>: idempotent write to Cluster. This value is available only for serverless instances.</para>
+        /// <item><description><para><b>IDEMPOTENT_WRITE</b>: perform an idempotent write to a cluster. Available only for serverless instances.</para>
         /// </description></item>
-        /// <item><description><para><b>DESCRIBE_CONFIGS</b>: query configurations. This value is available only for serverless instances.</para>
+        /// <item><description><para><b>DESCRIBE_CONFIGS</b>: query configurations. Available only for serverless instances.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -35,24 +35,23 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string AclOperationType { get; set; }
 
         /// <summary>
-        /// <para>The operation types for batch authorization. Separate multiple operations with commas (,).</para>
-        /// <para>Valid values:</para>
+        /// <para>The operation types for batch authorization. Separate multiple operations with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Write</b>: write.</para>
+        /// <item><description><para><b>Write</b>: write</para>
         /// </description></item>
-        /// <item><description><para><b>Read</b>: read.</para>
+        /// <item><description><para><b>Read</b>: read</para>
         /// </description></item>
-        /// <item><description><para><b>Describe</b>: read TransactionalId.</para>
+        /// <item><description><para><b>Describe</b>: read a transactional ID</para>
         /// </description></item>
-        /// <item><description><para><b>IdempotentWrite</b>: idempotent write to Cluster.</para>
+        /// <item><description><para><b>IdempotentWrite</b>: perform an idempotent write to a cluster</para>
         /// </description></item>
-        /// <item><description><para><b>IDEMPOTENT_WRITE</b>: idempotent write to Cluster. This value is available only for serverless instances.</para>
+        /// <item><description><para><b>IDEMPOTENT_WRITE</b>: perform an idempotent write to a cluster. Available only for serverless instances.</para>
         /// </description></item>
-        /// <item><description><para><b>DESCRIBE_CONFIGS</b>: query configurations. This value is available only for serverless instances.</para>
+        /// <item><description><para><b>DESCRIBE_CONFIGS</b>: query configurations. Available only for serverless instances.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is available only for serverless instances.</para>
+        /// <para>This parameter is supported only for serverless instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -65,13 +64,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The authorization method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>DENY</b>: Denied.</para>
+        /// <item><description><para><b>DENY</b>: deny.</para>
         /// </description></item>
-        /// <item><description><para><b>ALLOW</b>: Allowed.</para>
+        /// <item><description><para><b>ALLOW</b>: allow.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is available only for serverless instances.</para>
+        /// <para>This parameter is supported only for serverless instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -84,14 +83,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The resource name.</para>
         /// <list type="bullet">
-        /// <item><description><para>The name of the resource, which can be a topic name, group ID, cluster name, or transaction ID.</para>
+        /// <item><description><para>The name of the resource. It can be a topic name, a group ID, a cluster name, or a transactional ID.</para>
         /// </description></item>
-        /// <item><description><para>You can use an asterisk (\*) to represent all resources of this type.</para>
+        /// <item><description><para>You can use an asterisk (*) to specify all resources of this type.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The asterisk (\*) returns results only after permissions are granted to all resources.</description></item>
+        /// <item><description>You can query the authorized resources by using an asterisk (*) only after you grant permissions to all resources.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
@@ -106,9 +105,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The matching mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>LITERAL</b>: exact match.</para>
+        /// <item><description><para><b>LITERAL</b>: exact match</para>
         /// </description></item>
-        /// <item><description><para><b>PREFIXED</b>: prefix match.</para>
+        /// <item><description><para><b>PREFIXED</b>: prefix match</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -123,13 +122,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Topic</b>: message topic.</para>
+        /// <item><description><para><b>Topic</b>: topic</para>
         /// </description></item>
-        /// <item><description><para><b>Group</b>: consumer group.</para>
+        /// <item><description><para><b>Group</b>: consumer group</para>
         /// </description></item>
-        /// <item><description><para><b>Cluster</b>: instance.</para>
+        /// <item><description><para><b>Cluster</b>: instance</para>
         /// </description></item>
-        /// <item><description><para><b>TransactionalId</b>: transaction ID.</para>
+        /// <item><description><para><b>TransactionalId</b>: transactional ID</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -145,8 +144,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <para>The source IP address.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Only specific IP addresses or an asterisk (\*) to allow all IP addresses are supported. IP CIDR blocks are not supported.</description></item>
-        /// <item><description>This parameter is available only for serverless instances.</description></item>
+        /// <item><description>Only specific IP addresses or an asterisk (*) (which allows all IP addresses) are supported. CIDR blocks are not supported.</description></item>
+        /// <item><description>This parameter is supported only for serverless instances.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -184,12 +183,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The username.</para>
         /// <list type="bullet">
-        /// <item><description>You can use an asterisk (\*) to represent all usernames.</description></item>
+        /// <item><description>Before calling this API, you must create a SASL user by calling CreateSaslUser. You can query existing users by calling DescribeSaslUsers.</description></item>
+        /// <item><description>You can use an asterisk (*) to specify all usernames.</description></item>
         /// </list>
         /// <remarks>
-        /// <list type="bullet">
-        /// <item><description>The asterisk (\*) returns results only after permissions are granted to all users.</description></item>
-        /// </list>
+        /// <para>You can query the authorized users by using an asterisk (*) only after you grant permissions to all users.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

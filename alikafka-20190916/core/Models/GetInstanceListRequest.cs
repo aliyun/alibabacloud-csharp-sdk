@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetInstanceListRequest : TeaModel {
         /// <summary>
-        /// <para>A list of instance IDs.</para>
+        /// <para>The list of instance IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alikafka_post-cn-mp91gnw0p***</para>
@@ -20,11 +20,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public List<string> InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The order ID. You can find the order ID on the &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list?pageIndex=1%5C&pageSize=20">Orders</a> page in the Billing Management console.
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list?pageIndex=1%5C&pageSize=20%5C&spm=5176.12818093.top-nav.ditem-ord.36f016d0OQFmJa">Orders</a> page in the Billing Management console.</para>
-        /// <remarks>
-        /// <para>Notice: You cannot use an order ID to query Serverless instances.</para>
-        /// </remarks>
+        /// <para>The order ID. You can obtain the order ID from &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list?pageIndex=1&pageSize=20">Orders</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list?pageIndex=1&pageSize=20&spm=5176.12818093.top-nav.ditem-ord.36f016d0OQFmJa">Order Management</a> in Alibaba Cloud Expenses and Costs.&gt;Notice: Serverless instances do not support querying by order ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6072673****</para>
@@ -34,7 +30,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string OrderId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the instance is located.</para>
+        /// <para>The region ID of the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -45,7 +41,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group. You can view the resource group ID in the Resource Group console.</para>
+        /// <para>The resource group ID. You can query the ID in the Resource Management console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-ac***********7q</para>
@@ -55,14 +51,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The instance series. You can use this parameter to filter instances. Valid values:</para>
+        /// <para>The instance edition identity. You can filter instances of different editions based on the edition number. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>v2</para>
-        /// </description></item>
-        /// <item><description><para>v3</para>
-        /// </description></item>
-        /// <item><description><para>confluent</para>
-        /// </description></item>
+        /// <item><description>v2</description></item>
+        /// <item><description>v3</description></item>
+        /// <item><description>confluent</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,18 +66,18 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Series { get; set; }
 
         /// <summary>
-        /// <para>A list of tags.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<GetInstanceListRequestTag> Tag { get; set; }
         public class GetInstanceListRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key.</para>
+            /// <para>The tag key of the resource.</para>
             /// <list type="bullet">
-            /// <item><description><para>If you do not specify this parameter, all tag keys are matched.</para>
+            /// <item><description><para>If this parameter is left empty, all tag keys are matched.</para>
             /// </description></item>
-            /// <item><description><para>The tag key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <item><description><para>The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -96,11 +89,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value.</para>
+            /// <para>The tag value of the resource.</para>
             /// <list type="bullet">
-            /// <item><description><para>If you do not specify the <c>Key</c> parameter, you do not need to specify this parameter. If you leave this parameter empty, all tag values are matched.</para>
+            /// <item><description><para>If the tag key is empty, this parameter must be empty. If this parameter is left empty, all tag values are matched.</para>
             /// </description></item>
-            /// <item><description><para>The tag value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <item><description><para>The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// </description></item>
             /// </list>
             /// 

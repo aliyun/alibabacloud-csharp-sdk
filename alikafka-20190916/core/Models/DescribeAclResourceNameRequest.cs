@@ -10,7 +10,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class DescribeAclResourceNameRequest : TeaModel {
         /// <summary>
-        /// <para>The matching mode. Valid values:</para>
+        /// <para>The matching pattern. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>LITERAL: Exact match.</para>
+        /// </description></item>
+        /// <item><description><para>PREFIXED: Prefix match.</para>
+        /// </description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +27,17 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string AclResourcePatternType { get; set; }
 
         /// <summary>
-        /// <para>The resource type.</para>
+        /// <para>The resource type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><b>Topic</b>: Message topic.</para>
+        /// </description></item>
+        /// <item><description><para><b>Group</b>: Consumer group.</para>
+        /// </description></item>
+        /// <item><description><para><b>Cluster</b>: Instance.</para>
+        /// </description></item>
+        /// <item><description><para><b>TransactionalId</b>: Transaction ID.</para>
+        /// </description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

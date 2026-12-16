@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class DeleteSaslUserRequest : TeaModel {
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Encryption method. Valid values:</para>
+        /// <para>The encryption mechanism. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>SCRAM-SHA-512 (selected by default)</para>
         /// </description></item>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is only supported for Serverless instances.</para>
+        /// <para>This parameter is supported only for Serverless instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Mechanism { get; set; }
 
         /// <summary>
-        /// <para>Region ID.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,13 +51,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Type. Valid values:</para>
+        /// <para>The type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>plain</b>: A simple username and password verification mechanism. MSMQ optimizes the PLAIN mechanism to support adding SASL users dynamically without restarting the instance.</para>
+        /// <item><description><para><b>plain</b>: a simple username and password verification mechanism. ApsaraMQ for Kafka has an optimization for the PLAIN mechanism to allow you to dynamically increase SASL users without restarting the instance.</para>
         /// </description></item>
-        /// <item><description><para><b>scram</b>: A username and password verification mechanism with higher security than PLAIN. MSMQ uses SCRAM-SHA-256.</para>
+        /// <item><description><para><b>scram</b>: a username and password verification mechanism that provides higher security than PLAIN. ApsaraMQ for Kafka uses SCRAM-SHA-256.</para>
         /// </description></item>
-        /// <item><description><para><b>LDAP</b>: Only applicable for deleting Confluent instance users.</para>
+        /// <item><description><para><b>LDAP</b>: applicable only to the delete operation for Confluent instance users.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: <b>plain</b>.</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>Username.</para>
+        /// <para>The username.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

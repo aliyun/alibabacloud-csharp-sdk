@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? DeployType { get; set; }
 
         /// <summary>
-        /// <para>The disk capacity.</para>
-        /// <para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>The cloud disk capacity.</para>
+        /// <para>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
         /// <remarks>
-        /// <para>This parameter is not required if you create a serverless instance.</para>
+        /// <para>This parameter is not required when you create a Serverless instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -41,13 +41,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? DiskSize { get; set; }
 
         /// <summary>
-        /// <para>The disk type. Valid values:</para>
+        /// <para>The cloud disk type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: ultra disk</para>
+        /// <item><description><para><b>0</b>: premium performance disk</para>
         /// </description></item>
         /// <item><description><para><b>1</b>: SSD</para>
         /// <remarks>
-        /// <para>This parameter is not required if you create a serverless instance.</para>
+        /// <para>This parameter is not required when you create a Serverless instance.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -62,13 +62,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The Internet traffic.</para>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is required if <b>DeployType</b> is set to <b>4</b>.</para>
+        /// <item><description><para>Required if <b>DeployType</b> is set to <b>4</b>.</para>
         /// </description></item>
-        /// <item><description><para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <item><description><para>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is not required if you create a serverless instance.</para>
+        /// <para>This parameter is not required when you create a Serverless instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The traffic specification.</para>
         /// <list type="bullet">
-        /// <item><description>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
+        /// <item><description>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is not required if you create a serverless instance.</para>
+        /// <para>This parameter is not required when you create a Serverless instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -95,10 +95,10 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string IoMaxSpec { get; set; }
 
         /// <summary>
-        /// <para>The billing type. Valid values:</para>
+        /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>1 (default): pay-as-you-go for reserved instances.</description></item>
-        /// <item><description>3: pay-as-you-go for serverless reserved specifications + pay-as-you-go for serverless elastic scaling.</description></item>
+        /// <item><description>3: pay-as-you-go for reserved capacity of Serverless instances plus pay-as-you-go for Serverless elastic scaling.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -111,8 +111,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The number of partitions to purchase.</para>
         /// <list type="bullet">
-        /// <item><description>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.<remarks>
-        /// <para>This parameter is not required if the instance is a serverless instance.</para>
+        /// <item><description>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.<remarks>
+        /// <para>This parameter is not required for Serverless instances.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The resource group ID.</para>
-        /// <para>If this parameter is not specified, the instance is placed in the default resource group. You can view the resource group ID in the Resource Management console.</para>
+        /// <para>If not specified, the instance is added to the default resource group. You can view resource group IDs in the Resource Group console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-ac***********7q</para>
@@ -147,16 +147,16 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The settings for the serverless instance. This parameter is required when you create a serverless instance.</para>
+        /// <para>The settings for the Serverless instance. Required when creating a Serverless instance.</para>
         /// </summary>
         [NameInMap("ServerlessConfig")]
         [Validation(Required=false)]
         public CreatePostPayInstanceRequestServerlessConfig ServerlessConfig { get; set; }
         public class CreatePostPayInstanceRequestServerlessConfig : TeaModel {
             /// <summary>
-            /// <para>The reserved publish traffic specification value. Only integers are supported. The minimum value is 60. This parameter is required for serverless instances.</para>
+            /// <para>The reserved publish throughput specification. Only integers are supported. The minimum value is 60. Required for Serverless instances.</para>
             /// <remarks>
-            /// <para>The actual upper limit is subject to the inventory in the current region. Refer to the purchase page for the available range.</para>
+            /// <para>The actual upper limit is subject to available inventory in the current region. Refer to the available options on the purchase page.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -167,9 +167,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public long? ReservedPublishCapacity { get; set; }
 
             /// <summary>
-            /// <para>The reserved subscribe traffic specification value. Only integers are supported. The minimum value is 20. This parameter is required for serverless instances.</para>
+            /// <para>The reserved subscribe throughput specification. Only integers are supported. The minimum value is 20. Required for Serverless instances.</para>
             /// <remarks>
-            /// <para>The actual upper limit is subject to the inventory in the current region. Refer to the purchase page for the available range.</para>
+            /// <para>The actual upper limit is subject to available inventory in the current region. Refer to the available options on the purchase page.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -182,20 +182,20 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         }
 
         /// <summary>
-        /// <para>The specification type.</para>
-        /// <para>Valid values when PaidType is set to 1 (pay-as-you-go for reserved instances):</para>
+        /// <para>The instance type.</para>
+        /// <para>When PaidType is set to 1 (pay-as-you-go for reserved instances), valid values are:</para>
         /// <list type="bullet">
-        /// <item><description>normal: Standard Edition (shared throughput)</description></item>
-        /// <item><description>professional: Professional Edition (shared throughput)</description></item>
-        /// <item><description>professionalForHighRead: Professional Edition (shared throughput for high read)</description></item>
+        /// <item><description>normal: Standard Edition (high-write)</description></item>
+        /// <item><description>professional: Professional Edition (high-write)</description></item>
+        /// <item><description>professionalForHighRead: Professional Edition (high-read)</description></item>
         /// </list>
-        /// <para>Valid values when PaidType is set to 3 (pay-as-you-go for serverless reserved specifications + pay-as-you-go for serverless elastic scaling):</para>
+        /// <para>When PaidType is set to 3 (pay-as-you-go for reserved capacity of Serverless instances plus pay-as-you-go for Serverless elastic scaling), valid values are:</para>
         /// <list type="bullet">
         /// <item><description>basic: Serverless Basic Edition</description></item>
         /// <item><description>normal: Serverless Standard Edition</description></item>
         /// <item><description>professional: Serverless Professional Edition</description></item>
         /// </list>
-        /// <para>For more information about the specification types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <para>For descriptions of the above instance types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing overview</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>professional</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string SpecType { get; set; }
 
         /// <summary>
-        /// <para>The tag list.</para>
+        /// <para>The list of tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -215,8 +215,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// <para>The tag key of the resource.</para>
             /// <list type="bullet">
             /// <item><description>N ranges from 1 to 20.</description></item>
-            /// <item><description>If this parameter is left empty, all tag keys are matched.</description></item>
-            /// <item><description>The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</description></item>
+            /// <item><description>If left empty, all tag keys are matched.</description></item>
+            /// <item><description>The value can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -231,8 +231,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             /// <para>The tag value of the resource.</para>
             /// <list type="bullet">
             /// <item><description>N ranges from 1 to 20.</description></item>
-            /// <item><description>If the tag key is left empty, this parameter must also be left empty. If this parameter is left empty, all tag values are matched.</description></item>
-            /// <item><description>The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</description></item>
+            /// <item><description>If the tag key is empty, this parameter must also be empty. If empty, all tag values are matched.</description></item>
+            /// <item><description>The value can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

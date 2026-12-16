@@ -39,11 +39,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The billing type. Valid values:</para>
+        /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: subscription.</para>
+        /// <item><description><para><b>0</b>: subscription</para>
         /// </description></item>
-        /// <item><description><para><b>4</b>: Confluent series subscription.</para>
+        /// <item><description><para><b>4</b>: subscription for Confluent Edition</para>
         /// </description></item>
         /// </list>
         /// 

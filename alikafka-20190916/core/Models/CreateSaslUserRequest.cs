@@ -21,15 +21,15 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The encryption mechanism. Valid values:</para>
+        /// <para>The encryption method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>SCRAM-SHA-512 (selected by default)</para>
+        /// <item><description><para>SCRAM-SHA-512 (default)</para>
         /// </description></item>
         /// <item><description><para>SCRAM-SHA-256</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is supported only for Serverless instances.</para>
+        /// <para>This parameter is supported only for serverless instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>plain: a simple username and password verification mechanism. ApsaraMQ for Kafka has optimized the PLAIN mechanism to support dynamically adding SASL users without restarting the instance.</para>
+        /// <item><description><para>plain: A simple username and password authentication mechanism. MSMQ for Apache Kafka optimizes the PLAIN mechanism and supports the dynamic increase of SASL users without restarting the instance.</para>
         /// </description></item>
-        /// <item><description><para>scram: a username and password verification mechanism that provides higher security than PLAIN. ApsaraMQ for Kafka uses SCRAM-SHA-256.</para>
+        /// <item><description><para>scram: A username and password authentication mechanism that provides higher security than PLAIN. MSMQ for Apache Kafka uses SCRAM-SHA-256.</para>
         /// </description></item>
-        /// <item><description><para>LDAP: applicable only to adding users for Confluent instances.</para>
+        /// <item><description><para>LDAP: Applicable only to new users of Confluent instances.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: plain.</para>

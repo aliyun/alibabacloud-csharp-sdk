@@ -12,13 +12,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The disk capacity. Unit: GB.</para>
         /// <list type="bullet">
-        /// <item><description><para>The disk capacity that you specify must be greater than or equal to the current disk capacity of the instance.</para>
+        /// <item><description><para>The specified disk capacity must be greater than or equal to the current disk capacity of the instance.</para>
         /// </description></item>
-        /// <item><description><para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If the instance is a serverless instance, you do not need to specify this parameter. This parameter is required for pay-as-you-go instances.</para>
+        /// <para>If the instance is a serverless instance, you do not need to specify this parameter. You must specify this parameter for a pay-as-you-go instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -29,15 +29,15 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? DiskSize { get; set; }
 
         /// <summary>
-        /// <para>The public network traffic.</para>
+        /// <para>The Internet traffic.</para>
         /// <list type="bullet">
-        /// <item><description>The public network traffic that you specify must be greater than or equal to the current public network traffic of the instance.</description></item>
-        /// <item><description>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
+        /// <item><description>The specified Internet traffic must be greater than or equal to the current Internet traffic of the instance.</description></item>
+        /// <item><description>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If <b>EipModel</b> is set to <b>true</b>, the value of <b>EipMax</b> must be greater than 0.</description></item>
-        /// <item><description>If <b>EipModel</b> is set to <b>false</b>, the value of <b>EipMax</b> must be <b>0</b>.</description></item>
+        /// <item><description>If <b>EipModel</b> is set to <b>true</b>, <b>EipMax</b> must be greater than 0.</description></item>
+        /// <item><description>If <b>EipModel</b> is set to <b>false</b>, <b>EipMax</b> must be set to <b>0</b>.</description></item>
         /// <item><description>If the instance is a serverless instance, you do not need to specify this parameter.</description></item>
         /// </list>
         /// </remarks>
@@ -50,13 +50,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? EipMax { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the instance requires Internet access. Valid values:</para>
+        /// <para>Specifies whether to enable Internet access. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Internet access is required.</para>
+        /// <item><description><para>true: enables Internet access.</para>
         /// </description></item>
-        /// <item><description><para>false: Internet access is not required.</para>
+        /// <item><description><para>false: disables Internet access.</para>
         /// <remarks>
-        /// <para>This parameter is optional for pay-as-you-go instances. This parameter is required for serverless instances.</para>
+        /// <para>You can specify this parameter for a pay-as-you-go instance. You must specify this parameter for a serverless instance.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -80,13 +80,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The peak traffic (not recommended).</para>
+        /// <para>The peak traffic. We do not recommend that you specify this parameter.</para>
         /// <list type="bullet">
-        /// <item><description><para>The peak traffic that you specify must be greater than or equal to the current peak traffic of the instance.</para>
+        /// <item><description><para>The specified peak traffic must be greater than or equal to the current peak traffic of the instance.</para>
         /// </description></item>
-        /// <item><description><para>You must specify either the traffic specification or the peak traffic. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.</para>
+        /// <item><description><para>You must specify either the peak traffic or the traffic specification. If both are specified, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</para>
         /// </description></item>
-        /// <item><description><para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// <remarks>
         /// <para>If the instance is a serverless instance, you do not need to specify this parameter.</para>
         /// </remarks>
@@ -101,15 +101,15 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? IoMax { get; set; }
 
         /// <summary>
-        /// <para>The traffic specification (recommended).</para>
+        /// <para>The traffic specification. We recommend that you specify this parameter.</para>
         /// <list type="bullet">
-        /// <item><description><para>The traffic specification that you specify must be greater than or equal to the current traffic specification of the instance.</para>
+        /// <item><description><para>The specified traffic specification must be greater than or equal to the current traffic specification of the instance.</para>
         /// </description></item>
-        /// <item><description><para>You must specify either the traffic specification or the peak traffic. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.</para>
+        /// <item><description><para>You must specify either the peak traffic or the traffic specification. If both are specified, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</para>
         /// </description></item>
-        /// <item><description><para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// <remarks>
-        /// <para>If the instance is a serverless instance, you do not need to specify this parameter. This parameter is required for pay-as-you-go instances.</para>
+        /// <para>If the instance is a serverless instance, you do not need to specify this parameter. You must specify this parameter for a pay-as-you-go instance.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -122,15 +122,15 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string IoMaxSpec { get; set; }
 
         /// <summary>
-        /// <para>The number of partitions (recommended).</para>
+        /// <para>The number of partitions. We recommend that you specify this parameter.</para>
         /// <list type="bullet">
-        /// <item><description><para>You must specify either the number of partitions or the topic specification. Specify only the number of partitions.</para>
+        /// <item><description><para>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</para>
         /// </description></item>
-        /// <item><description><para>If you specify both the number of partitions and the topic specification, the system verifies whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</para>
+        /// <item><description><para>If both the number of partitions and the topic specification are specified, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</para>
         /// </description></item>
-        /// <item><description><para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// <remarks>
-        /// <para>If the instance is a serverless instance, you do not need to specify this parameter. This parameter is required for pay-as-you-go instances.</para>
+        /// <para>If the instance is a serverless instance, you do not need to specify this parameter. You must specify this parameter for a pay-as-you-go instance.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -154,16 +154,16 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The settings of the serverless instance. This parameter is required when you upgrade a serverless instance.</para>
+        /// <para>The settings for the serverless instance. This parameter is required when you change the specifications of a serverless instance.</para>
         /// </summary>
         [NameInMap("ServerlessConfig")]
         [Validation(Required=false)]
         public UpgradePostPayOrderRequestServerlessConfig ServerlessConfig { get; set; }
         public class UpgradePostPayOrderRequestServerlessConfig : TeaModel {
             /// <summary>
-            /// <para>The reserved publish capacity. Only integers are supported. The minimum value is 60. This parameter is required for serverless instances.</para>
+            /// <para>The reserved traffic specification for message publishing. Only integers are supported, and the minimum value is 60. This parameter is required for a serverless instance.</para>
             /// <remarks>
-            /// <para>The actual upper limit is subject to the available inventory in the current region. Refer to the purchase page for the available range.</para>
+            /// <para>The actual upper limit is subject to the inventory in the current region. Refer to the available range on the buy page.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -174,9 +174,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
             public long? ReservedPublishCapacity { get; set; }
 
             /// <summary>
-            /// <para>The reserved subscribe capacity. Only integers are supported. The minimum value is 20. This parameter is required for serverless instances.</para>
+            /// <para>The reserved traffic specification for message consumption. Only integers are supported, and the minimum value is 20. This parameter is required for a serverless instance.</para>
             /// <remarks>
-            /// <para>The actual upper limit is subject to the available inventory in the current region. Refer to the purchase page for the available range.</para>
+            /// <para>The actual upper limit is subject to the inventory in the current region. Refer to the available range on the buy page.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -190,13 +190,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The specification type.</para>
-        /// <para>If the PaidType of the instance is 1 (pay-as-you-go), valid values:</para>
+        /// <para>Valid values when the PaidType parameter of the instance is set to 1 (pay-as-you-go):</para>
         /// <list type="bullet">
-        /// <item><description>normal: Standard Edition (shared throughput)</description></item>
-        /// <item><description>professional: Professional Edition (shared throughput)</description></item>
-        /// <item><description>professionalForHighRead: Professional Edition (shared throughput for high read)</description></item>
+        /// <item><description>normal: Standard Edition (High Write)</description></item>
+        /// <item><description>professional: Professional Edition (High Write)</description></item>
+        /// <item><description>professionalForHighRead: Professional Edition (High Read)</description></item>
         /// </list>
-        /// <para>If the PaidType of the instance is 3 (reserved specification pay-as-you-go + serverless elastic scaling pay-as-you-go), valid values:</para>
+        /// <para>Valid values when the PaidType parameter of the instance is set to 3 (pay-as-you-go for reserved specifications + pay-as-you-go for serverless elastic scaling):</para>
         /// <list type="bullet">
         /// <item><description>normal: Serverless Standard Edition</description></item>
         /// </list>
@@ -210,15 +210,15 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string SpecType { get; set; }
 
         /// <summary>
-        /// <para>The number of topics (not recommended).</para>
+        /// <para>The number of topics. We do not recommend that you specify this parameter.</para>
         /// <list type="bullet">
-        /// <item><description><para>You must specify either the number of partitions or the topic specification. Specify only the number of partitions.</para>
+        /// <item><description><para>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</para>
         /// </description></item>
-        /// <item><description><para>If you specify both the number of partitions and the topic specification, the system verifies whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</para>
+        /// <item><description><para>If both the number of partitions and the topic specification are specified, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</para>
         /// </description></item>
-        /// <item><description><para>The default value varies based on the traffic specification. Additional fees are charged if the value exceeds the default value.</para>
+        /// <item><description><para>The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.</para>
         /// </description></item>
-        /// <item><description><para>For the value range, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
+        /// <item><description><para>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</para>
         /// <remarks>
         /// <para>If the instance is a serverless instance, you do not need to specify this parameter.</para>
         /// </remarks>

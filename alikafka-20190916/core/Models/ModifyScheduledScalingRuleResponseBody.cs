@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class ModifyScheduledScalingRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code.</para>
-        /// <para>A value of <b>200</b> indicates success.</para>
+        /// <para>The return code. A value of <b>200</b> indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -21,7 +20,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public long? Code { get; set; }
 
         /// <summary>
-        /// <para>The prompt message of the return result.</para>
+        /// <para>The message returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>operation success.</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class QueryMessageRequest : TeaModel {
         /// <summary>
-        /// <para>The beginning of the time range to query. Unit: milliseconds.</para>
+        /// <para>The start timestamp of the query range. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1672410180000</para>
@@ -53,10 +53,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The query type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>byOffset: queries messages by offset. If you select this type, you must specify the Partition and Offset parameters.</para>
-        /// </description></item>
-        /// <item><description><para>byTimestamp: queries messages by time. If you select this type, you must specify the BeginTime parameter.</para>
-        /// </description></item>
+        /// <item><description>byOffset: Queries messages by offset. If you select this value, you must specify the partition ID and partition offset.</description></item>
+        /// <item><description>byTimestamp: Queries messages by timestamp. If you select this value, you must specify the BeginTime parameter.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

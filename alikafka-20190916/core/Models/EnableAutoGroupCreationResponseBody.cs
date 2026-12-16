@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class EnableAutoGroupCreationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
-        /// <para>A value of <b>200</b> indicates success.</para>
+        /// <para>The return code.</para>
+        /// <para>A value of <b>200</b> indicates that the call is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

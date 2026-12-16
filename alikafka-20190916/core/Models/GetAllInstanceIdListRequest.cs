@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class GetAllInstanceIdListRequest : TeaModel {
         /// <summary>
-        /// <para>The region ID of the instance. This parameter is reserved.</para>
+        /// <para>The region ID of the instance. This is a reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

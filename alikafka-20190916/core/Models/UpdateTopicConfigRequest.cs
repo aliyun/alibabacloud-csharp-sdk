@@ -16,9 +16,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// </description></item>
         /// <item><description><para>You can modify the configurations of topics for Serverless instances.</para>
         /// </description></item>
-        /// <item><description><para>For <c>local topics</c> on reserved instances, the supported keys are \<c>retention.ms\\</c>, \<c>max.message.bytes\\</c>, \<c>message.timestamp.type\\</c>, and \<c>message.timestamp.difference.max.ms\\</c>.</para>
+        /// <item><description><para>For <c>local topics</c> on reserved instances, the supported keys are `retention.ms`, `max.message.bytes`, `message.timestamp.type`, and `message.timestamp.difference.max.ms`.</para>
         /// </description></item>
-        /// <item><description><para>For Serverless instances, the supported keys are \<c>retention.hours\\</c>, \<c>max.message.bytes\\</c>, \<c>message.timestamp.type\\</c>, and \<c>message.timestamp.difference.max.ms\\</c>.</para>
+        /// <item><description><para>For Serverless instances, the supported keys are `retention.hours`, `max.message.bytes`, `message.timestamp.type`, and `message.timestamp.difference.max.ms`.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -72,9 +72,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// </description></item>
         /// <item><description><para><c>max.message.bytes</c> specifies the maximum message size. The value must be a string. The value must be in the range of 1,048,576 to 10,485,760.</para>
         /// </description></item>
-        /// <item><description><para><c>message.timestamp.type</c> specifies the message timestamp type. \<c>CreateTime\\</c> indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \<c>LogAppendTime\\</c> indicates the time when the message is stored on the server. Valid values: \<c>CreateTime\\</c> and \<c>LogAppendTime\\</c>.</para>
+        /// <item><description><para><c>message.timestamp.type</c> specifies the message timestamp type. `CreateTime` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. `LogAppendTime` indicates the time when the message is stored on the server. Valid values: `CreateTime` and `LogAppendTime`.</para>
         /// </description></item>
-        /// <item><description><para><c>message.timestamp.difference.max.ms</c> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \<c>message.timestamp.type\\</c> is set to \<c>CreateTime\\</c> and the time difference exceeds this threshold, <b>the message is rejected</b>. This configuration does not take effect if \<c>message.timestamp.type\\</c> is set to \<c>LogAppendTime\\</c>.</para>
+        /// <item><description><para><c>message.timestamp.difference.max.ms</c> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If `message.timestamp.type` is set to `CreateTime` and the time difference exceeds this threshold, <b>the message is rejected</b>. This configuration does not take effect if `message.timestamp.type` is set to `LogAppendTime`.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
@@ -84,9 +84,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// </description></item>
         /// <item><description><para><c>max.message.bytes</c> specifies the maximum message size. The value must be a string. The value must be in the range of 1,048,576 to 10,485,760.</para>
         /// </description></item>
-        /// <item><description><para><c>message.timestamp.type</c> specifies the message timestamp type. \<c>CreateTime\\</c> indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \<c>LogAppendTime\\</c> indicates the time when the message is stored on the server. Valid values: \<c>CreateTime\\</c> and \<c>LogAppendTime\\</c>.</para>
+        /// <item><description><para><c>message.timestamp.type</c> specifies the message timestamp type. `CreateTime` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. `LogAppendTime` indicates the time when the message is stored on the server. Valid values: `CreateTime` and `LogAppendTime`.</para>
         /// </description></item>
-        /// <item><description><para><c>message.timestamp.difference.max.ms</c> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \<c>message.timestamp.type\\</c> is set to \<c>CreateTime\\</c> and the time difference exceeds this threshold, <b>the message is rejected</b>. This configuration does not take effect if \<c>message.timestamp.type\\</c> is set to \<c>LogAppendTime\\</c>.</para>
+        /// <item><description><para><c>message.timestamp.difference.max.ms</c> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If `message.timestamp.type` is set to `CreateTime` and the time difference exceeds this threshold, <b>the message is rejected</b>. This configuration does not take effect if `message.timestamp.type` is set to `LogAppendTime`.</para>
         /// </description></item>
         /// </list>
         /// </description></item>

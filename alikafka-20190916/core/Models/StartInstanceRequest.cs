@@ -10,47 +10,33 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class StartInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The initial configurations of the ApsaraMQ for Kafka instance. The value must be a valid JSON string. If you do not specify this parameter, the default value is empty.</para>
+        /// <para>The initial configuration of the ApsaraMQ for Kafka MSMQ instance for the deployment. The configuration information must be a valid JSON character string. If you do not specify this parameter, it is left empty by default.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><para>You cannot specify the Config parameter when you deploy a Confluent instance.</para>
-        /// </description></item>
-        /// <item><description><para>The enable.acl configuration is not supported for instances of versions earlier than 2.2.0. Only Professional Edition and Serverless instances support access control lists (ACLs).</para>
-        /// </description></item>
+        /// <item><description>Confluent instances do not support specifying the Config parameter during deployment.</description></item>
+        /// <item><description>The enable.acl configuration is not supported for instance versions earlier than 2.2.0. Only Professional Edition and Serverless instances support enabling access control lists (ACLs).</description></item>
         /// </list>
         /// </remarks>
-        /// <para>The following parameters of <b>Config</b> are supported for reserved instances:</para>
+        /// <para>The <b>Config</b> parameter currently supports the following parameter settings for reserved instances:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>enable.vpc_sasl_ssl</b></para>
-        /// </description></item>
-        /// <item><description><para><b>enable.acl</b></para>
-        /// </description></item>
-        /// <item><description><para><b>kafka.log.retention.hours</b></para>
-        /// </description></item>
-        /// <item><description><para><b>kafka.message.max.bytes</b></para>
-        /// </description></item>
+        /// <item><description><b>enable.vpc_sasl_ssl</b></description></item>
+        /// <item><description><b>enable.acl</b></description></item>
+        /// <item><description><b>kafka.log.retention.hours</b></description></item>
+        /// <item><description><b>kafka.message.max.bytes</b></description></item>
+        /// <item><description><b>kafka.offsets.retention.minutes</b></description></item>
         /// </list>
-        /// <para>The following parameters of <b>Config</b> are supported for Serverless instances:</para>
+        /// <para>The <b>Config</b> parameter currently supports the following parameter settings for serverless instances:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>enable.vpc_sasl_ssl</b></para>
-        /// </description></item>
-        /// <item><description><para><b>enable.acl</b></para>
-        /// </description></item>
-        /// <item><description><para><b>log.retention.hours</b></para>
-        /// </description></item>
-        /// <item><description><para><b>offsets.retention.minutes</b></para>
-        /// </description></item>
-        /// <item><description><para><b>message.max.bytes</b></para>
-        /// </description></item>
-        /// <item><description><para><b>auto.create.topics.enable</b></para>
-        /// </description></item>
-        /// <item><description><para><b>num.partitions</b></para>
-        /// </description></item>
+        /// <item><description><b>enable.vpc_sasl_ssl</b></description></item>
+        /// <item><description><b>enable.acl</b></description></item>
+        /// <item><description><b>log.retention.hours</b></description></item>
+        /// <item><description><b>offsets.retention.minutes</b></description></item>
+        /// <item><description><b>message.max.bytes</b></description></item>
+        /// <item><description><b>auto.create.topics.enable</b></description></item>
+        /// <item><description><b>num.partitions</b></description></item>
         /// </list>
-        /// <para>&lt;props=&quot;china&quot;&gt;</para>
-        /// <para>For more information, see <a href="https://help.aliyun.com/zh/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig?spm=a2c4g.11186623.0.0.3e9e2a04vLr5nF">UpdateInstanceConfig</a>.</para>
-        /// <para>&lt;props=&quot;intl&quot;&gt;</para>
-        /// <para>For more information, see <a href="https://www.alibabacloud.com/help/zh/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig?spm=a2c63.p38356.0.i1">UpdateInstanceConfig</a>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig">For the metric description, see</a></para>
+        /// <para>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-updateinstanceconfig?spm=a2c63.p38356.0.i1">For the metric description, see</a></para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;kafka.log.retention.hours&quot;:&quot;33&quot;}</para>
@@ -60,11 +46,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to deploy the instance across zones.</para>
+        /// <para>Specifies whether to deploy the instance across active zones. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Deploy the instance across zones.</para>
+        /// <item><description><para><b>true</b>: Deployment across active zones is required.</para>
         /// </description></item>
-        /// <item><description><para>false: Do not deploy the instance across zones.</para>
+        /// <item><description><para><b>false</b>: Deployment across active zones is not required.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: true.</para>
@@ -77,14 +63,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public bool? CrossZone { get; set; }
 
         /// <summary>
-        /// <para>The deployment mode of the instance. This parameter is required for provisioned instances. This parameter is not required for Serverless and Confluent instances. Valid values:</para>
+        /// <para>The deployment mode. This parameter is required for reserved instances and optional for serverless instances and Confluent instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>vpc</b>: VPC instance</para>
+        /// <item><description><para><b>vpc</b>: VPC-connected instance</para>
         /// </description></item>
-        /// <item><description><para><b>eip</b>: Internet/VPC instance</para>
+        /// <item><description><para><b>eip</b>: Internet- and VPC-connected instance</para>
         /// </description></item>
         /// </list>
-        /// <para>The deployment mode of the instance must be consistent with the instance type. If the instance is a VPC instance, set this parameter to <b>vpc</b>. If the instance is an Internet/VPC instance, set this parameter to <b>eip</b>.</para>
+        /// <para>The deployment mode of the instance must match its type. For a VPC-connected instance, set this parameter to <b>vpc</b>. For an Internet- and VPC-connected instance, set this parameter to <b>eip</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc</para>
@@ -105,14 +91,14 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable elastic IP addresses (EIPs). Valid values:</para>
+        /// <para>Specifies whether the instance supports elastic IP addresses (EIPs). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The instance is an Internet/VPC instance.</para>
+        /// <item><description><para><b>true</b>: The instance is an Internet- and VPC-connected instance.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: The instance is a VPC instance.</para>
+        /// <item><description><para><b>false</b>: The instance is a VPC-connected instance.</para>
         /// </description></item>
         /// </list>
-        /// <para>The value of this parameter must be consistent with the instance type. For example, if the instance is a VPC instance, you must set this parameter to <b>false</b>.</para>
+        /// <para>The value of this parameter must match the instance type. For example, if the instance is a VPC-connected instance, you must set this parameter to <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -134,12 +120,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>Specifies whether to set a new username and password. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Set a new username and password.</para>
+        /// <item><description><para><b>true</b>: Sets a new username and password.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: Do not set a new username and password.</para>
+        /// <item><description><para><b>false</b>: Does not set a new username and password.</para>
         /// </description></item>
         /// </list>
-        /// <para>This parameter is supported only for Internet/VPC instances.</para>
+        /// <para>This parameter is supported only for Internet- and VPC-connected instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -149,11 +135,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public bool? IsSetUserAndPassword { get; set; }
 
         /// <summary>
-        /// <para>The ID of the key that is used for disk encryption in the same region. You can view the key ID in the <a href="https://kms.console.aliyun.com/?spm=a2c4g.11186623.2.5.336745b8hfiU21">Key Management Service (KMS) console</a> or create a key. For more information, see <a href="https://help.aliyun.com/document_detail/181610.html">Manage keys</a>.</para>
-        /// <para>If you specify this parameter, disk encryption is enabled. You cannot disable disk encryption after it is enabled. When you call this operation, the system checks whether the AliyunServiceRoleForAlikafkaInstanceEncryption service-linked role is created. If the role is not created, the system automatically creates the role. For more information, see <a href="https://help.aliyun.com/document_detail/190460.html">Service-linked Role</a>.</para>
+        /// <para>The ID of the key used for cloud disk encryption in the same region. You can view the key ID in the <a href="https://kms.console.aliyun.com/?spm=a2c4g.11186623.2.5.336745b8hfiU21">Key Management Service (KMS) console</a> or create a new key. For more information, see <a href="https://help.aliyun.com/document_detail/181610.html">Manage keys</a>.</para>
+        /// <para>Specifying this parameter enables instance encryption, which cannot be shutdown after it is enabled. When you invoke this operation, the system checks whether the service-linked associate role AliyunServiceRoleForAlikafkaInstanceEncryption is created. If not, the system performs automatic creation of the service-linked associate role. For more information, see <a href="https://help.aliyun.com/document_detail/190460.html">Service-linked roles</a>.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>You cannot specify the KMSKeyId parameter when you deploy a Serverless instance.</description></item>
+        /// <item><description>Serverless instances do not support specifying the KMSKeyId parameter during deployment.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -166,9 +152,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The name of the instance.</para>
-        /// <para>This parameter is not supported for Serverless and Confluent instances.</para>
+        /// <para>This parameter is not supported for serverless instances and Confluent instances.</para>
         /// <remarks>
-        /// <para>If you specify this parameter, make sure that the value is unique in the same region.</para>
+        /// <para>If you specify this parameter, make sure that the name is unique within the region.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -191,9 +177,9 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The password.</para>
         /// <list type="bullet">
-        /// <item><description><para>For provisioned and Serverless instances, this parameter is supported only for Internet/VPC instances.</para>
+        /// <item><description><para>For reserved instances and serverless instances, this parameter is supported only for Internet- and VPC-connected instances.</para>
         /// </description></item>
-        /// <item><description><para>This parameter is required for Confluent instances. The password must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters are !@#$%^&amp;\*()_+-=.</para>
+        /// <item><description><para>For Confluent instances, this parameter is required. The password must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The supported special characters are !@#$%^&amp;*()_+-=.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -205,7 +191,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -217,7 +203,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 
         /// <summary>
         /// <para>The security group of the instance.</para>
-        /// <para>If you do not specify this parameter, ApsaraMQ for Kafka automatically configures a security group for your instance. If you want to specify this parameter, you must create a security group for the instance in advance. For more information, see <a href="https://help.aliyun.com/document_detail/25468.html">Create a security group</a>.</para>
+        /// <para>If you do not specify this parameter, the ApsaraMQ for Kafka message queue (MSMQ) automatically configures a security group for your instance. If you want to specify this parameter, you must first create a security group for the instance. For more information, see <a href="https://help.aliyun.com/document_detail/25468.html">Create a security group</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sg-bp13wfx7kz9pko****</para>
@@ -227,47 +213,47 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string SecurityGroup { get; set; }
 
         /// <summary>
-        /// <para>A two-dimensional array that consists of the candidate set of the primary zone and the candidate set of the secondary zone. The values can be custom codes (<c>zone{zone}</c>) or standard codes (<c>cn-RegionID-{zone}</c>).</para>
+        /// <para>The two-dimensional array of candidate primary zones and secondary zones for deployment. Custom codes (<c>zone{zone}</c>) and standard codes (<c>cn-RegionID-{zone}</c>) are supported.</para>
         /// <list type="bullet">
-        /// <item><description><para>If you want to deploy the instance across zones (isCrossZone=true), the candidate set of the primary zone is Zone H or Zone F, and the candidate set of the secondary zone is Zone K, set this parameter to <c>[[\\&quot;zoneh\\&quot;,\\&quot;zonef\\&quot;],[\\&quot;zonek\\&quot;]]</c>. This example uses custom codes.</para>
+        /// <item><description><para>If you want cross-zone deployment (isCrossZone=true) and the candidate primary zones are active zone H or active zone F, and the candidate secondary zone is active zone K, you can pass <c>[[\&quot;zoneh\&quot;,\&quot;zonef\&quot;],[\&quot;zonek\&quot;]]</c> as the parameter by using custom codes in the Settings.</para>
         /// <remarks>
-        /// <para>If you specify multiple zones for the primary or secondary zone, the system selects one of the zones for deployment without a priority. For example, if you set the parameter to <c>[[\\&quot;zoneh\\&quot;,\\&quot;zonef\\&quot;],[\\&quot;zonek\\&quot;]]</c>, the primary zone of the deployed instance is Zone H or Zone F, and the secondary zone is Zone K.</para>
+        /// <para>If you specify multiple active zones for the primary or secondary zone, the system randomly selects one zone from the specified zones without priority. For example, if you pass <c>[[\&quot;zoneh\&quot;,\&quot;zonef\&quot;],[\&quot;zonek\&quot;]]</c>, the final primary zone is active zone H or active zone F, and the secondary zone is active zone K.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>If you do not want to deploy the instance across zones (isCrossZone=false) and want to deploy the instance in Zone K, set this parameter to <c>[[\\&quot;zonek\\&quot;],[]]</c>. This example uses a custom code. Note that you must still specify two arrays. The second array, which represents the candidate set of the secondary zone, can be empty [].</para>
+        /// <item><description><para>If you do not want cross-zone deployment (isCrossZone=false) and want to deploy the instance in active zone K, you can pass <c>[[\&quot;zonek\&quot;],[]]</c> as the parameter by using custom codes. Note that you must still pass two arrays, and the second array for the candidate secondary zones is left empty as <c>[]</c>.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>Relationship between the SelectedZones and VSwitchIds parameters for provisioned instances</para>
+        /// <para>Relationship between the SelectedZones and VSwitchIds parameters for reserved instances</para>
         /// <list type="bullet">
-        /// <item><description>If you specify only VSwitchIds and do not specify SelectedZones, the system preferentially selects the zones that correspond to the vSwitches in VSwitchIds.</description></item>
+        /// <item><description>If you only configure Settings for VSwitchIds and do not specify SelectedZones, the system preferentially selects the zones corresponding to the vSwitches specified by VSwitchIds.</description></item>
         /// </list>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>[[\&quot;zonel\&quot;],[\&quot;zonek\&quot;]]</para>
+        /// <para>[[&quot;zonel&quot;],[&quot;zonek&quot;]]</para>
         /// </summary>
         [NameInMap("SelectedZones")]
         [Validation(Required=false)]
         public string SelectedZones { get; set; }
 
         /// <summary>
-        /// <para>The version of the ApsaraMQ for Kafka instance that you want to deploy.</para>
+        /// <para>The version of the ApsaraMQ for Kafka MSMQ message service to be deployed.</para>
         /// <list type="bullet">
-        /// <item><description><para>For provisioned instances, valid values are 2.2.0 and 2.6.2.</para>
+        /// <item><description><para>For reserved instances, valid values are 2.2.0 and 2.6.2.</para>
         /// </description></item>
-        /// <item><description><para>For Serverless instances, the valid value is 3.3.1.</para>
+        /// <item><description><para>For serverless instances, the valid value is 3.3.1.</para>
         /// </description></item>
         /// <item><description><para>For Confluent instances, the valid value is 7.4.0.</para>
         /// </description></item>
         /// </list>
         /// <para>Default value:</para>
         /// <list type="bullet">
-        /// <item><description><para>Provisioned instances: 2.2.0</para>
+        /// <item><description><para>Reserved instance edition: 2.2.0</para>
         /// </description></item>
-        /// <item><description><para>Serverless instances: 3.3.1</para>
+        /// <item><description><para>Serverless instance edition: 3.3.1</para>
         /// </description></item>
-        /// <item><description><para>Confluent instances: 7.4.0</para>
+        /// <item><description><para>Confluent instance edition: 7.4.0</para>
         /// </description></item>
         /// </list>
         /// 
@@ -293,12 +279,12 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <summary>
         /// <para>The username.</para>
         /// <list type="bullet">
-        /// <item><description><para>For provisioned and Serverless instances, this parameter is supported only for Internet/VPC instances.</para>
+        /// <item><description><para>For reserved instances and serverless instances, this parameter is supported only for Internet- and VPC-connected instances.</para>
         /// </description></item>
-        /// <item><description><para>For Confluent instances, you can set this parameter only to root or leave it empty.</para>
+        /// <item><description><para>For Confluent instances, you can only specify root or leave this parameter empty.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: For provisioned and Serverless instances, the default value is username. For Confluent instances, the default value is root.</para>
+        /// <para>Default value: username for reserved instances and serverless instances, and root for Confluent instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>username</para>
@@ -308,7 +294,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string Username { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vSwitch to which the instance is deployed.</para>
+        /// <para>The ID of the vSwitch in which the instance is deployed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -319,7 +305,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The list of vSwitch IDs. This parameter is required for provisioned and Serverless instances. This parameter is supported for Confluent instances. You must specify at least one of VSwitchIds and VSwitchId. If you specify both, VSwitchIds takes precedence.</para>
+        /// <para>The list of vSwitch IDs for the instance deployment. This parameter is required for reserved instances and serverless instances. Confluent instances support this parameter. You must specify at least one of VSwitchIds and VSwitchId. If both are specified, VSwitchIds takes precedence.</para>
         /// </summary>
         [NameInMap("VSwitchIds")]
         [Validation(Required=false)]
@@ -341,11 +327,11 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         /// <list type="bullet">
         /// <item><description><para>The value must be the zone ID of the vSwitch.</para>
         /// </description></item>
-        /// <item><description><para>The value can be in the zoneX or RegionId-X format. For example, you can set the value to zonea or cn-hangzhou-k.</para>
+        /// <item><description><para>The format can be zoneX or RegionId-X. For example, you can set this parameter to zonea or cn-hangzhou-k.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If resources in the specified zone are insufficient, the instance may be deployed in another zone.</para>
+        /// <para>If the specified zone does not have sufficient resources, the instance may be deployed in another zone.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

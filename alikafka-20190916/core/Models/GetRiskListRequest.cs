@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The start index for paging.</para>
+        /// <para>The start index for pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

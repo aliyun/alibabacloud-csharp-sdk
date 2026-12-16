@@ -10,13 +10,13 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
 {
     public class ModifyPartitionNumRequest : TeaModel {
         /// <summary>
-        /// <para>Number of partitions to add.</para>
+        /// <para>The number of partitions to add.</para>
         /// <list type="bullet">
-        /// <item><description><para>Must be greater than 0.</para>
+        /// <item><description><para>The value must be greater than 0.</para>
         /// </description></item>
-        /// <item><description><para>It is recommended that the number of partitions is a multiple of 6 to reduce the risk of data skew.</para>
+        /// <item><description><para>Set the value to a multiple of 6 to reduce the risk of data skew.</para>
         /// </description></item>
-        /// <item><description><para>The total number of partitions is limited to 1-360.</para>
+        /// <item><description><para>The total number of partitions must be between 1 and 360.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public int? AddPartitionNum { get; set; }
 
         /// <summary>
-        /// <para>Instance ID.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Region ID of the instance.</para>
+        /// <para>The region ID of the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Alikafka20190916.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>Topic name.</para>
+        /// <para>The topic name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
