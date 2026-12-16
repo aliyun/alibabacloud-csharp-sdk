@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string DirectCommand { get; set; }
 
         /// <summary>
-        /// <para>The default model parameters for the inference engine. The case of business keys and the value types of nested JSON are preserved.</para>
+        /// <para>The default model parameters of the inference engine. The case of business keys and the value types of nested JSON are preserved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;--max-model-len&quot;:32768}</para>

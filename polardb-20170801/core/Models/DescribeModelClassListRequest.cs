@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 {
     public class DescribeModelClassListRequest : TeaModel {
         /// <summary>
-        /// <para>The specification code used for exact match filtering. The results are intersected with the associated database family and the model support scope.</para>
+        /// <para>The specification code used for exact filtering. The filtered results represent the intersection of the associated database family and the model support scope.</para>
         /// 
         /// <b>Example:</b>
         /// <para>polar.ai.g8.2xlarge</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string ModelName { get; set; }
 
         /// <summary>
-        /// <para>The model type. Valid values: public and custom. If this parameter is specified, ModelName must also be provided.</para>
+        /// <para>The model type. Valid values: public and custom. If this parameter is not empty, ModelName must also be provided.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The type of the associated database. Valid values: mysql and pg. If this parameter is not specified or is left empty, the default value is pg. This parameter is independent of the inference engine.</para>
+        /// <para>The associated database type. Valid values: mysql and pg. If this parameter is not provided or is left empty, the default value is pg. This parameter is independent of the inference engine.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mysql</para>

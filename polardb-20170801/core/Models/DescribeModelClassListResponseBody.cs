@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public int? Cpu { get; set; }
 
             /// <summary>
-            /// <para>The default model capacity for the specification.</para>
+            /// <para>The default model capacity of the specification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public Dictionary<string, ItemsEngineConfigsValue> EngineConfigs { get; set; }
 
             /// <summary>
-            /// <para>The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. If price inquiry is unavailable, an empty string is returned.</para>
+            /// <para>The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. This parameter is an empty string if the price inquiry is unavailable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>28.75</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public int? MemoryClass { get; set; }
 
             /// <summary>
-            /// <para>The discounted monthly subscription price of the specification for the customer, in CNY. If price inquiry is unavailable, an empty string is returned.</para>
+            /// <para>The discounted monthly subscription price of the specification for the customer, in CNY. This parameter is an empty string if the price inquiry is unavailable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20700.00</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string MonthlyDiscountPrice { get; set; }
 
             /// <summary>
-            /// <para>The original monthly subscription price of the specification, in CNY. If price inquiry is unavailable, an empty string is returned.</para>
+            /// <para>The original monthly subscription price of the specification, in CNY. This parameter is an empty string if the price inquiry is unavailable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20700.00</para>
