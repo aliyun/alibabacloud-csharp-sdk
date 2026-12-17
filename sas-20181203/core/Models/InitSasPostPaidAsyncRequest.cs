@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AutoBind { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically disable the service when the trial plan expires. Valid values: 1 (enabled) and 0 (disabled). Default value: 1.</para>
+        /// <para>Specifies whether to automatically disable the service when the trial plan expires. A value of 1 indicates that the feature is enabled. A value of 0 indicates that the feature is disabled. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The UUID of the asset instance, which is the UUID of the Server Guard agent.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the value of this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

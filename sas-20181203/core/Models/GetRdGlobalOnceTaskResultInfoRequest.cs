@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetRdGlobalOnceTaskResultInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The task name. This is the name passed when the global task is initiated and is used to match the most recent root task record. Valid values:</para>
+        /// <para>The task name. This is the task name passed when the global task is initiated and is used to match the most recent root task record. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>RefreshAssets</b>: Synchronize assets.</description></item>
         /// <item><description><b>CreateOrUpdateAssetGroup</b>: Create or update an asset group.</description></item>
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>ModifyAssetImportant</b>: Modify asset importance.</description></item>
         /// <item><description><b>ModifyTagWithUuid</b>: Modify asset tags.</description></item>
         /// <item><description><b>DeleteTagWithUuid</b>: Delete asset tags.</description></item>
-        /// <item><description><b>ModifyPushAllTask</b>: Dispatch a plug-in task.
+        /// <item><description><b>ModifyPushAllTask</b>: Deliver a plug-in task.
         /// Other names are passed through as one-time task names.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>

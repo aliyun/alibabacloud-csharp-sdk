@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Reason { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.</para>
+        /// <para>The list of UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

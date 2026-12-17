@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExecType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the policy for which the task is to be executed.</para>
+        /// <para>The ID of the policy for which you want to execute the task.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</para>
+        /// <para>Call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The list of UUIDs of the servers on which to execute the task.</para>
+        /// <para>The list of UUIDs of the servers on which you want to execute the task.</para>
         /// <remarks>
         /// <para>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
         /// </remarks>

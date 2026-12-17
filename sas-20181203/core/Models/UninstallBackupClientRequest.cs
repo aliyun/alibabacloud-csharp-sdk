@@ -42,9 +42,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <remarks>
         /// <para>UuidList and UUID cannot both be empty.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;D0D6E6E4-CB8C-4897-B852-46AEFDA0****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

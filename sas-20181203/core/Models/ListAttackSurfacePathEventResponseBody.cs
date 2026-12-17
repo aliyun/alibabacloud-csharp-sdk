@@ -47,10 +47,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PathLength { get; set; }
 
             /// <summary>
-            /// <para>The path name description. The readable text is returned in the language specified by Lang.</para>
+            /// <para>The path name description, which returns the readable text in the language specified by Lang.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Internet Exposure attack path to expose</para>
+            /// <para>Internet exposure attack path</para>
             /// </summary>
             [NameInMap("PathNameDesc")]
             [Validation(Required=false)]
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> PathType { get; set; }
 
             /// <summary>
-            /// <para>The list of path type descriptions, which corresponds to PathType one by one. The readable text is returned in the language specified by Lang.</para>
+            /// <para>The list of path type descriptions. Each item corresponds to a path type in PathType and returns the readable text in the language specified by Lang.</para>
             /// </summary>
             [NameInMap("PathTypeDesc")]
             [Validation(Required=false)]
@@ -73,8 +73,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level of the path. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>high</b>: High risk. The score is not lower than the high-risk threshold, which is 80 by default.</description></item>
-            /// <item><description><b>medium</b>: Medium risk. The score is not lower than the medium-risk threshold, which is 50 by default.</description></item>
+            /// <item><description><b>high</b>: High risk. The score is not lower than the high-risk threshold, which defaults to 80.</description></item>
+            /// <item><description><b>medium</b>: Medium risk. The score is not lower than the medium-risk threshold, which defaults to 50.</description></item>
             /// <item><description><b>low</b>: Low risk. The score is lower than the medium-risk threshold.
             /// The thresholds are configurable on the server side.</description></item>
             /// </list>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListAttackSurfacePathEventResponseBodyPageInfo PageInfo { get; set; }
         public class ListAttackSurfacePathEventResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries displayed on the current page during paging in a paged query.</para>
+            /// <para>The number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page displayed during paging in a paged query.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

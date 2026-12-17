@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListFeedbackResponseBodyFeedbacks> Feedbacks { get; set; }
         public class ListFeedbackResponseBodyFeedbacks : TeaModel {
             /// <summary>
-            /// <para>The time when the feedback ticket was created.</para>
+            /// <para>The time when the feedback ticket was created. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1773215949000</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListFeedbackResponseBodyPageInfo PageInfo { get; set; }
         public class ListFeedbackResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of entries on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -105,9 +105,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paged query. This parameter applies to standard paging.</para>
+            /// <para>The page number of the current page displayed in a paged query when using paging.</para>
             /// <remarks>
-            /// <para>This parameter is not returned when <b>UseNextToken</b> is set to <b>true</b>.</para>
+            /// <para>This parameter is not returned if <b>UseNextToken</b> is set to <b>true</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The NextToken value returned when the NextToken method is used.</para>
             /// <remarks>
-            /// <para>This parameter is returned when the NextToken method is used. If this parameter is empty, no more data is available.</para>
+            /// <para>This parameter is returned only when the NextToken method is used. If this parameter is empty, no more data is available.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

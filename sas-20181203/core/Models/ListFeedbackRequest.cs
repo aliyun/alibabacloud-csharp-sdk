@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListFeedbackRequest : TeaModel {
         /// <summary>
-        /// <para>The current page number in a paged query. If no paging Settings are specified, page 1 is displayed by default.</para>
+        /// <para>The number of the current page displayed in a paged query. When using paging, if no Settings are specified, page 1 is displayed by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. Valid values: 1 to 100. Default value: 10.</para>
+        /// <para>The number of entries to return per page in a paginated query. Valid values: 1 to 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The token that specifies the position from which to start reading. If you leave this parameter empty, the query starts from the beginning.</para>
         /// <remarks>
-        /// <para>You do not need to specify this parameter in the first call. The response to the first call includes the NextToken value for the second call. The response to each subsequent call includes the NextToken value for the next call.</para>
+        /// <para>You do not need to specify this parameter in the first call. The response includes the NextToken value for the second call. Each subsequent response includes the NextToken value for the next call.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ReadStatus { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the NextToken method to retrieve data. Default value: <b>false</b>. Valid values:</para>
+        /// <para>Specifies whether to use the NextToken method to retrieve the feedback ticket list. Default value: <b>false</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Use the NextToken method.</description></item>
         /// <item><description><b>false</b>: Do not use the NextToken method.</description></item>

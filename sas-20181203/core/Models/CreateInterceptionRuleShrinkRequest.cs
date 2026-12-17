@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateInterceptionRuleShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the container cluster to query.</para>
+        /// <para>Specifies the ID of the container cluster to query.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
-        /// <para>This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</para>
+        /// <para>This parameter must be from an ACK cluster. You can query existing clusters by calling the DescribeClustersV1 operation of Container Service, or create a cluster by calling the CreateCluster operation, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of the managed cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DstTargetListShrink { get; set; }
 
         /// <summary>
-        /// <para>The block mode. Valid values:</para>
+        /// <para>The interception mode. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Block mode.</description></item>
         /// <item><description><b>2</b>: Alert mode.</description></item>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the rule is enabled. Valid values:</para>
+        /// <para>Specifies whether to enable the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Disabled.</description></item>
         /// <item><description><b>1</b>: Enabled.</description></item>

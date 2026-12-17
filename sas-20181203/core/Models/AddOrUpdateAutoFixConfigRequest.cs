@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the configuration applies to all assets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no. The configuration applies only to the assets specified by Uuids.</description></item>
-        /// <item><description><b>1</b>: yes.</description></item>
+        /// <item><description><b>0</b>: No. The configuration applies only to the assets specified by Uuids.</description></item>
+        /// <item><description><b>1</b>: Yes.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -47,8 +47,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the automatic fix configuration is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: disabled</description></item>
-        /// <item><description><b>1</b>: enabled</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -62,9 +62,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The priority levels of the vulnerabilities to be fixed. Separate multiple levels with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>asap</b>: high</description></item>
-        /// <item><description><b>later</b>: medium</description></item>
-        /// <item><description><b>nntf</b>: low</description></item>
+        /// <item><description><b>asap</b>: High priority.</description></item>
+        /// <item><description><b>later</b>: Medium priority.</description></item>
+        /// <item><description><b>nntf</b>: Low priority.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -77,8 +77,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to create a snapshot before the fix. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no</description></item>
-        /// <item><description><b>1</b>: yes</description></item>
+        /// <item><description><b>0</b>: Do not create a snapshot.</description></item>
+        /// <item><description><b>1</b>: Create a snapshot.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -92,9 +92,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The unit of the fix cycle. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>day</b>: days</description></item>
-        /// <item><description><b>week</b>: weeks
-        /// Default value: day.</description></item>
+        /// <item><description><b>day</b>: Day.</description></item>
+        /// <item><description><b>week</b>: Week. Default value: day.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -125,7 +124,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SnapshotName { get; set; }
 
         /// <summary>
-        /// <para>The retention period in days for the snapshot created before the fix.</para>
+        /// <para>The retention period of the snapshot created before the fix. Unit: days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -145,7 +144,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24.</para>
+        /// <para>The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24. Unit: hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24</para>
@@ -167,8 +166,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the automatic fix task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cron</b>: periodic task</description></item>
-        /// <item><description><b>once</b>: one-time task</description></item>
+        /// <item><description><b>cron</b>: Periodic task.</description></item>
+        /// <item><description><b>once</b>: One-time task.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

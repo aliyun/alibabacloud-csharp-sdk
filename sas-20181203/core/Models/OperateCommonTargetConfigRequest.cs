@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The target type of the image switch. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>repoName</b>: the repository name</description></item>
-        /// <item><description><b>repoNamespace</b>: the repository namespace name</description></item>
+        /// <item><description><b>repoName</b>: the name of the repository</description></item>
+        /// <item><description><b>repoNamespace</b>: the namespace of the repository</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string FieldName { get; set; }
 
         /// <summary>
-        /// <para>The repository name or the repository namespace name.</para>
+        /// <para>The name of the repository or the namespace of the repository.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cafcmc-dev</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
         /// <remarks>
-        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -57,11 +57,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The parameters for configuring proactive defense for servers. This includes the following parameters:</para>
+        /// <para>The parameters for configuring proactive defense for the server. This includes the following parameters:</para>
         /// <list type="bullet">
         /// <item><description><b>targetType</b>: the dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to <b>uuid</b>.</description></item>
-        /// <item><description><b>target</b>: the UUID of the server for which you want to configure defense settings</description></item>
-        /// <item><description><b>flag</b>: specifies whether to enable or disable proactive defense for the server. Valid values: <b>add</b> (enable) and <b>del</b> (disable).</description></item>
+        /// <item><description><b>target</b>: the UUID of the server for which you want to configure the defense settings.</description></item>
+        /// <item><description><b>flag</b>: specifies whether to enable or disable proactive defense for the server. Set the value to <b>add</b> to enable the feature or <b>del</b> to disable the feature.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -81,9 +81,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The target asset type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>uuid</b>: the server UUID</description></item>
-        /// <item><description><b>Cluster</b>: the cluster ID</description></item>
-        /// <item><description><b>image_repo</b>: the image repository name</description></item>
+        /// <item><description><b>uuid</b>: the UUID of the server</description></item>
+        /// <item><description><b>Cluster</b>: the ID of the cluster</description></item>
+        /// <item><description><b>image_repo</b>: the name of the image repository</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -96,16 +96,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The switch type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>alidetect-scan-enable</b>: local-only file detection</description></item>
+        /// <item><description><b>alidetect-scan-enable</b>: local file detection performed only locally</description></item>
         /// <item><description><b>ACTION-TRIAL-PERMISSION</b>: ActionTrail data delivery</description></item>
-        /// <item><description><b>alidetect</b>: the local file detection engine</description></item>
+        /// <item><description><b>alidetect</b>: local file detection engine</description></item>
         /// <item><description><b>container_prevent_escape</b>: container escape prevention</description></item>
-        /// <item><description><b>image_repo</b>: repository image scanning</description></item>
+        /// <item><description><b>image_repo</b>: image repository scanning</description></item>
         /// <item><description><b>proc_filter_switch</b>: log filtering</description></item>
         /// <item><description><b>agentless</b>: agentless detection</description></item>
         /// <item><description><b>rasp</b>: application protection</description></item>
         /// <item><description><b>sensitiveFile</b>: sensitive information scanning</description></item>
-        /// <item><description><b>aliscriptengine</b>: the deep detection engine</description></item>
+        /// <item><description><b>aliscriptengine</b>: deep detection engine</description></item>
         /// <item><description><b>containerNetwork</b>: container visualization</description></item>
         /// </list>
         /// <para>This parameter is required.</para>

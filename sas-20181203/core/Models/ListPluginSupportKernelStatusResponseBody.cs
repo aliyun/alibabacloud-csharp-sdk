@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListPluginSupportKernelStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of information about kernels supported by plugins.</para>
+        /// <para>The list of information about the kernels supported by the plugin.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <list type="bullet">
             /// <item><description><b>alihips</b>: Executes the virus and trojan protection feature.</description></item>
             /// <item><description><b>alisecguard</b>: Executes the attack prevention feature.</description></item>
-            /// <item><description><b>alinet</b>: Protects servers against network attacks.</description></item>
+            /// <item><description><b>alinet</b>: Protects servers against network-side attacks.</description></item>
             /// <item><description><b>aliwebguard</b>: Executes the file tamper-proofing feature.</description></item>
             /// </list>
             /// 

@@ -18,8 +18,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>CommonOverallConfig</b>: the general global switch configuration.</description></item>
         /// <item><description><b>ClientConfSetup</b>: the client resource configuration.</description></item>
         /// <item><description><b>ServiceTrailStatus</b>: the ActionTrail data delivery (service trail) switch.</description></item>
-        /// <item><description><b>PostPaidAutoBindConfig</b>: the automatic edition binding configuration for pay-as-you-go servers.
-        /// This parameter is required. If this parameter is left empty, an invalid parameter error is returned.</description></item>
+        /// <item><description><b>PostPaidAutoBindConfig</b>: the automatic binding edition for pay-as-you-go servers.
+        /// This parameter is required. If it is empty, an invalid parameter error is returned.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The code of the child configuration item. This parameter is optional and is used together with Code to locate a global configuration record. The valid values are determined by the convention when you invoke the API.</para>
+        /// <para>The code of the child configuration item. This parameter is optional. It is used together with Code to locate a global configuration record. The valid values are subject to the convention of the caller that invokes the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sub-config-demo</para>

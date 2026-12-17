@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Batch1</para>
+        /// <para>Batch 1</para>
         /// </summary>
         [NameInMap("BatchName")]
         [Validation(Required=false)]
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Interval { get; set; }
 
         /// <summary>
-        /// <para>The dimension for asset selection. Valid values:</para>
+        /// <para>The asset selection dimension. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: server instance</description></item>
-        /// <item><description><b>1</b>: server group</description></item>
+        /// <item><description><b>0</b>: machine instance</description></item>
+        /// <item><description><b>1</b>: machine group</description></item>
         /// <item><description><b>2</b>: VPC-connected instance ID</description></item>
         /// </list>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? OperationBase { get; set; }
 
         /// <summary>
-        /// <para>The target version to which you want to upgrade.</para>
+        /// <para>Specifies the target upgrade version.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

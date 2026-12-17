@@ -10,34 +10,34 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateHybridProxyClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the cluster.</para>
+        /// <para>The cluster name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Chester-Test</para>
+        /// <para>hybrid-proxy-cluster-01</para>
         /// </summary>
         [NameInMap("ClusterName")]
         [Validation(Required=false)]
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The endpoint of the cluster.</para>
+        /// <para>The access address of the cluster.</para>
         /// <remarks>
-        /// <para> You can specify an IP address or a domain name</para>
+        /// <para>The access IP address or domain name.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>192.168.xx.xx</para>
+        /// <para>117.71.xx.xx</para>
         /// </summary>
         [NameInMap("Ip")]
         [Validation(Required=false)]
         public string Ip { get; set; }
 
         /// <summary>
-        /// <para>The description of the cluster.</para>
+        /// <para>The cluster remark.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>remark test</para>
+        /// <para>testRemark</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]

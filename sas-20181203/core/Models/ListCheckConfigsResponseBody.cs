@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ConfigId { get; set; }
 
             /// <summary>
-            /// <para>The specific days of the month for monthly reminders. Valid values: 1 to 31.</para>
+            /// <para>The specific days of the month for reminders. Valid values: 1 to 31.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[1,2]</para>
@@ -59,13 +59,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The check cycle. You can specify multiple days, separated by commas. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Monday.</description></item>
-            /// <item><description><b>2</b>: Tuesday.</description></item>
-            /// <item><description><b>3</b>: Wednesday.</description></item>
-            /// <item><description><b>4</b>: Thursday.</description></item>
-            /// <item><description><b>5</b>: Friday.</description></item>
-            /// <item><description><b>6</b>: Saturday.</description></item>
-            /// <item><description><b>7</b>: Sunday.</description></item>
+            /// <item><description><b>1</b>: Monday</description></item>
+            /// <item><description><b>2</b>: Tuesday</description></item>
+            /// <item><description><b>3</b>: Wednesday</description></item>
+            /// <item><description><b>4</b>: Thursday</description></item>
+            /// <item><description><b>5</b>: Friday</description></item>
+            /// <item><description><b>6</b>: Saturday</description></item>
+            /// <item><description><b>7</b>: Sunday</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? EnableAutoCheck { get; set; }
 
             /// <summary>
-            /// <para>The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Valid values:</para>
+            /// <para>The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Unit: hours. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>6</b>: The check ends between 00:00 and 06:00.</description></item>
             /// <item><description><b>12</b>: The check ends between 06:00 and 12:00.</description></item>
@@ -116,13 +116,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? EndTimeSeconds { get; set; }
 
             /// <summary>
-            /// <para>The frequency type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>DAILY: Daily.</description></item>
-            /// <item><description>WEEKLY: Weekly.</description></item>
-            /// <item><description>MONTHLY: Monthly.</description></item>
-            /// <item><description>6HOURLY: Every 6 hours.</description></item>
-            /// </list>
+            /// <para>The frequency type. Valid values: DAILY: daily, WEEKLY: weekly, MONTHLY: monthly, 6HOURLY: every 6 hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6HOURLY</para>
@@ -154,7 +148,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the policy is the default policy.</para>
+            /// <para>Indicates whether the policy is the default policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -164,7 +158,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Valid values:</para>
+            /// <para>The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Unit: hours. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: The check starts between 00:00 and 06:00.</description></item>
             /// <item><description><b>6</b>: The check starts between 06:00 and 12:00.</description></item>

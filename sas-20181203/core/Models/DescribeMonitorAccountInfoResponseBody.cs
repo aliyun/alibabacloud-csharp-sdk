@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The multi-account control pattern of the current account. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Custom policy.</description></item>
-        /// <item><description><b>1</b>: Inherits the policy of the management account.</description></item>
+        /// <item><description><b>1</b>: Inherited management account policy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

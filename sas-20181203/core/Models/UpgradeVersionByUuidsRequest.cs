@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpgradeVersionByUuidsRequest : TeaModel {
         /// <summary>
-        /// <para>The target version to which you want to upgrade.</para>
+        /// <para>The target version to which the agent is upgraded.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string UpgradeVersion { get; set; }
 
         /// <summary>
-        /// <para>The list of UUIDs of the assets to be checked.</para>
+        /// <para>The UUIDs of the assets to be checked.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("UuidList")]

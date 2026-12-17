@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListDiscoveryAssetsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of discovered assets.</para>
+        /// <para>The asset discovery list.</para>
         /// </summary>
         [NameInMap("DiscoveryAssets")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetCount { get; set; }
 
             /// <summary>
-            /// <para>The asset details. It is a JSON string and is returned only in the subdomain scenario. The keys include portPreview (port preview list), portTotalCount, urlCount, pageUrlCount, apiUrlCount, staticUrlCount, and apiCount.</para>
+            /// <para>The asset details. The value is a JSON string and is returned only in the subdomain scenario. Keys include portPreview (port preview list), portTotalCount, urlCount, pageUrlCount, apiUrlCount, staticUrlCount, and apiCount.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;portPreview&quot;:[&quot;80&quot;,&quot;443&quot;],&quot;portTotalCount&quot;:2,&quot;urlCount&quot;:10,&quot;pageUrlCount&quot;:6,&quot;apiUrlCount&quot;:4,&quot;staticUrlCount&quot;:3,&quot;apiCount&quot;:2}</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? AssetSubType { get; set; }
 
                 /// <summary>
-                /// <para>The Asset Type of the cloud asset.</para>
+                /// <para>The cloud asset type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the cloud asset instance. If the name is empty, the instance ID is returned instead.</para>
+                /// <para>The name of the cloud asset instance. If the name is empty, the instance ID is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>db-server-01</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region where the cloud asset is located.</para>
+                /// <para>The region ID of the cloud asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Brand { get; set; }
 
             /// <summary>
-            /// <para>The type of the certificate.</para>
+            /// <para>The certificate type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DV</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CertType { get; set; }
 
             /// <summary>
-            /// <para>The version of the certificate.</para>
+            /// <para>The certificate version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CertVersion { get; set; }
 
             /// <summary>
-            /// <para>The country or region to which the IP address belongs.</para>
+            /// <para>The country to which the IP address belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CN</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Country { get; set; }
 
             /// <summary>
-            /// <para>The creation time. It is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS registration time. In the certificate scenario, this is the effective period of the certificate. In the website scenario, this is the discovery time.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS registration time. In the certificate scenario, this is the effective period of the certificate. In the website scenario, this is the discovery time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1657244824669</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The WHOIS name server information. It is returned as an original string and may be a JSON array string.</para>
+            /// <para>The WHOIS name server information. The value is a raw string and may be a JSON array string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;ns1.example.test&quot;]</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The original value of the WHOIS domain name status.</para>
+            /// <para>The original WHOIS domain name status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ok</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DomainStatus { get; set; }
 
             /// <summary>
-            /// <para>The expiration time. It is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS expiration time. In the certificate scenario, this is the expiration time of the certificate.</para>
+            /// <para>The expiration time. The value is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS expiration time. In the certificate scenario, this is the expiration time of the certificate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1688780824669</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Issuer { get; set; }
 
             /// <summary>
-            /// <para>The status of the certificate. Valid values:</para>
+            /// <para>The certificate status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ASSIGNED</b>: Normal.</description></item>
             /// <item><description><b>EXPIRED</b>: Expired.</description></item>
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RootDomain { get; set; }
 
             /// <summary>
-            /// <para>The certificate sequence number.</para>
+            /// <para>The certificate serial number sequence.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0A1B2C3D4E5F</para>
@@ -392,11 +392,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Service { get; set; }
 
             /// <summary>
-            /// <para>The source of the asset. Valid values:</para>
+            /// <para>The asset source. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>CLOUD_ASSET</b>: Cloud asset.</description></item>
             /// <item><description><b>MULTI_CLOUD_ASSET</b>: Multi-cloud asset.</description></item>
-            /// <item><description><b>OUT_CLOUD</b>: Off-cloud asset.</description></item>
+            /// <item><description><b>OUT_CLOUD</b>: Asset outside the cloud.</description></item>
             /// <item><description><b>BLUE_TEAM_SCAN</b>: Blue team scan.</description></item>
             /// <item><description><b>ALIYUN_OPENAPI</b>: Alibaba Cloud OpenAPI.</description></item>
             /// <item><description><b>BLUE_TEAM_CUSTOM_FEATURE</b>: Blue team custom feature.</description></item>
@@ -444,7 +444,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<ListDiscoveryAssetsResponseBodyDiscoveryAssetsTagList> TagList { get; set; }
             public class ListDiscoveryAssetsResponseBodyDiscoveryAssetsTagList : TeaModel {
                 /// <summary>
-                /// <para>The ID of the tag.</para>
+                /// <para>The tag ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -456,7 +456,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The name of the website. This field is not returned in the current version.</para>
+            /// <para>The website name. This field is not returned in the current version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-site</para>
@@ -466,7 +466,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string WebName { get; set; }
 
             /// <summary>
-            /// <para>The URL of the website.</para>
+            /// <para>The website URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://www.example.test/one">https://www.example.test/one</a></para>
@@ -476,7 +476,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string WebUrl { get; set; }
 
             /// <summary>
-            /// <para>The version of the website. This field is not returned in the current version.</para>
+            /// <para>The website version. This field is not returned in the current version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0</para>
@@ -515,7 +515,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -537,7 +537,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3B3F3A90-46A5-4023-A2D8-D68B14262F96</para>

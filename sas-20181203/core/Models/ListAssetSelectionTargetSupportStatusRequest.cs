@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAssetSelectionTargetSupportStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The business type of asset selection. Valid values:</para>
+        /// <para>The business type for asset selection. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>TEST</b>: Testing.</description></item>
         /// <item><description><b>AGENTLESS_CYCLE_CONFIG</b>: Agentless periodic scan configuration.</description></item>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>VIRUS_SCAN_ONCE_TASK</b>: One-time virus scan task.</description></item>
         /// <item><description><b>COMMON_GT_BASIC_ONCE_SELECTION</b>: General paid asset selection.</description></item>
         /// <item><description><b>FILE_PROTECT_RULE_SWITCH_TYPE_[ID]</b>: Core file monitoring.</description></item>
-        /// <item><description><b>AGENTLESS_SCAN_CYCLE_CONFIG_INSTANCE</b>: Agentless detection configuration.</description></item>
+        /// <item><description><b>AGENTLESS_SCAN_CYCLE_CONFIG_INSTANCE</b>: Agentless scan configuration.</description></item>
         /// <item><description><b>CSPM_CHECK_SCOPE_CONFIG</b>: Cloud Security Posture Management (CSPM) check scope configuration.</description></item>
-        /// <item><description><b>AGENTLESS_SCAN_ONCE_TASK_[ID]</b>: One-time agentless detection task.</description></item>
+        /// <item><description><b>AGENTLESS_SCAN_ONCE_TASK_[ID]</b>: One-time agentless scan task.</description></item>
         /// <item><description><b>UNKNOWN_THREAT_DETECT_CONFIG_[ID]</b>: Unknown threat detection (EDR) configuration.
-        /// For values with [ID], append the specific configuration ID. Currently, support verification applies only to the UNKNOWN_THREAT_DETECT_CONFIG_ prefix. All other types are supported by default.</description></item>
+        /// For values with [ID], append the specific configuration ID. Currently, support verification applies only to the UNKNOWN_THREAT_DETECT_CONFIG_ prefix. All other types return supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>0</b>: domain name.</description></item>
         /// <item><description><b>1</b>: IP address.</description></item>
         /// <item><description><b>2</b>: certificate.
-        /// Other values return an invalid parameter error.</description></item>
+        /// If you specify other values, an invalid parameter error is returned.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Category { get; set; }
 
         /// <summary>
-        /// <para>The filter condition, which is a JSON array string in the format of [{&quot;name&quot;:&quot;filter key&quot;,&quot;logicalExp&quot;:&quot;AND or OR&quot;,&quot;value&quot;:&quot;filter value&quot;}]. Filter keys include rootDomain, subDomain, relatedIp, ip, port, status, license, createTime, expireTime, and tagIdList. The default value of logicalExp is OR. An empty array <b>[]</b> indicates that all matching assets of the current tenant are selected. This parameter is ignored if IdList is specified. Batch status changes filtered by tag (tagIdList) are not supported.</para>
+        /// <para>The filter condition. The value is a JSON array string in the format of [{&quot;name&quot;:&quot;filter key&quot;,&quot;logicalExp&quot;:&quot;AND or OR&quot;,&quot;value&quot;:&quot;filter value&quot;}]. Filter keys include rootDomain, subDomain, relatedIp, ip, port, status, license, createTime, expireTime, and tagIdList. The default value of logicalExp is OR. An empty array <b>[]</b> indicates that all matching assets of the current tenant are selected. This parameter is ignored if IdList is specified. Batch status changes filtered by tag (tagIdList) are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExclusionReason { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to handle associated assets in conjunction. Default value: false. Domain names are associated with their related IP addresses. IP addresses are associated with associated domain names. Certificates are associated with associated domain names. If the Status of a domain name is IGNORED or NOT_OWNED, no associated assets are handled in conjunction. If RelatedIpAssetIdList is explicitly specified, the exact selected assets are handled in conjunction.</para>
+        /// <para>Specifies whether to handle associated assets in a coordinated manner. Default value: false. Domain names are handled along with their associated IP addresses. IP addresses are handled along with their associated domain names. Certificates are handled along with their associated domain names. Coordinated handling is not performed for domain names whose Status is IGNORED or NOT_OWNED. If RelatedIpAssetIdList is explicitly specified, the coordinated handling is performed based on the exact selection.</para>
         /// </summary>
         [NameInMap("HandleRelated")]
         [Validation(Required=false)]
@@ -89,14 +89,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The name of the department to which the asset belongs. This parameter takes effect only for domain names (Category=0). Maximum length: 256 characters. If you do not specify this parameter, the value is not modified. If you specify an empty string, the value is cleared.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Security O&amp;M department</para>
+        /// <para>Security O&amp;M Department</para>
         /// </summary>
         [NameInMap("OwnerDepartment")]
         [Validation(Required=false)]
         public string OwnerDepartment { get; set; }
 
         /// <summary>
-        /// <para>The list of associated IP asset IDs whose ownership needs to be synchronized. A maximum of 100 IDs are supported. This parameter is supported only for single domain name operations (Status must be specified and IdList must contain exactly one domain name), and you can only select IP assets that are directly resolved from the domain name. An empty array indicates that no associated assets are handled in conjunction. If this parameter is not specified and HandleRelated is set to true, all recommended IP addresses are handled in conjunction.</para>
+        /// <para>The list of associated IP asset IDs whose ownership needs to be synchronously updated. A maximum of 100 IDs are supported. This parameter is supported only for single domain name operations. You must specify Status and exactly one domain name in IdList. You can only select IP assets that are directly resolved from the domain name. An empty array indicates that no associated assets are synchronously processed. If you do not specify this parameter and HandleRelated is set to true, all recommended IP addresses are synchronously processed.</para>
         /// </summary>
         [NameInMap("RelatedIpAssetIdList")]
         [Validation(Required=false)]
@@ -105,12 +105,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The target asset status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ASSIGNED</b>: assigned. The attack surface management feature must be enabled. Otherwise, an unsupported operation error is returned.</description></item>
+        /// <item><description><b>ASSIGNED</b>: assigned. The Attack Surface Management feature must be enabled. Otherwise, an unsupported operation error is returned.</description></item>
         /// <item><description><b>UNCONFIRMED</b>: unconfirmed.</description></item>
         /// <item><description><b>UNDER_INVESTIGATION</b>: under investigation.</description></item>
         /// <item><description><b>IGNORED</b>: ignored.</description></item>
         /// <item><description><b>NOT_OWNED</b>: not owned by the company. This value is supported only for domain names (Category=0).
-        /// When the status is IGNORED or NOT_OWNED, the ownership of associated IP addresses is not modified in conjunction. For domain names, you can leave Status empty to update only the ownership information.</description></item>
+        /// When the status is IGNORED or NOT_OWNED, the ownership of associated IP addresses is not synchronously modified. For domain names, you can leave Status empty to update only the ownership information.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

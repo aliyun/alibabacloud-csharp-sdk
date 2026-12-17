@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Database { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the database backup client on the destination server for restoration.</para>
+        /// <para>The unique identifier of the database backup client on the target server for recovery.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,16 +35,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the database anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</para>
         /// </remarks>
-        /// <para>Before calling this operation, complete the following steps in order:</para>
+        /// <para>Before you call this operation, complete the following steps in sequence:</para>
         /// <ol>
         /// <item><description>Install the Security Center agent on the ECS instance and deploy a MySQL, Oracle, or MSSQL database.</description></item>
-        /// <item><description>Call the StartDiscoverDatabaseTask operation to discover databases.</description></item>
+        /// <item><description>Call the StartDiscoverDatabaseTask operation to discover the database.</description></item>
         /// <item><description>Call the CreateUniBackupPolicy operation to create a backup policy and obtain the PolicyId.</description></item>
         /// <item><description>Wait for the policy to complete at least one successful backup.</description></item>
         /// </ol>
-        /// <para>Dependency order: Database and agent preparation → Database discovery → Create backup policy → Successful backup → Create restoration task.</para>
+        /// <para>Dependency sequence: Database and agent preparation → Database discovery → Backup policy creation → Successful backup → Recovery plan creation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,9 +55,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The <b>reset_scn</b> value of the selected record from the recoverable points in time when you query backups for an Oracle database.</para>
+        /// <para>The <b>reset_scn</b> value of the selected record among the queried recoverable points in time for an Oracle database backup.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -68,9 +68,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ResetScn { get; set; }
 
         /// <summary>
-        /// <para>The <b>reset_time</b> value of the selected record from the recoverable points in time when you query backups for an Oracle database.</para>
+        /// <para>The <b>reset_time</b> value of the selected record among the queried recoverable points in time for an Oracle database backup.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter. Format: YYYY-MM-DD HH:mm:ss.</para>
+        /// <para>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter. The format is YYYY-MM-DD HH:mm:ss.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -81,11 +81,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ResetTime { get; set; }
 
         /// <summary>
-        /// <para>The database restoration information when the database type is MSSQL. The value is a JSON string. Valid values:</para>
+        /// <para>The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>name</b>: the name of the database.</description></item>
-        /// <item><description><b>files</b>: the file path of the database.<remarks>
-        /// <para>Call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</para>
+        /// <item><description><b>files</b>: the path of the database files.<remarks>
+        /// <para>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -99,9 +99,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RestoreInfo { get; set; }
 
         /// <summary>
-        /// <para>The point in time to which you want to restore the database.</para>
+        /// <para>The recovery point in time.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeRestorePlans~~">DescribeRestorePlans</a> operation to obtain this parameter. The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>You can call the <a href="~~DescribeRestorePlans~~">DescribeRestorePlans</a> operation to obtain this parameter. The value is a UNIX timestamp in milliseconds.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

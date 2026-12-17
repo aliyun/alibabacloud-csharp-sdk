@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class InitSasModuleRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The automatic binding mode for protecting new assets. Valid values:</para>
+        /// <para>Specifies the automatic protection binding mode for new assets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Do not bind.</description></item>
-        /// <item><description><b>1</b>: Bind only for the Free Edition.</description></item>
-        /// <item><description><b>2</b>: Bind for paid editions.</description></item>
+        /// <item><description><b>0</b>: No binding.</description></item>
+        /// <item><description><b>1</b>: Bind only for free protection.</description></item>
+        /// <item><description><b>2</b>: Bind for paid protection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The UUID of the asset instance, which is the Server Guard agent UUID.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to activate the service in trial mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Trial.</description></item>
+        /// <item><description><b>true</b>: Trial mode.</description></item>
         /// <item><description><b>false</b>: Official activation.</description></item>
         /// </list>
         /// </summary>

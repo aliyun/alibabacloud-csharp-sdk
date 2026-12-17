@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddIdcProbeRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the data center.</para>
+        /// <para>The name of the IDC.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string IdcName { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>The region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? IntervalPeriod { get; set; }
 
         /// <summary>
-        /// <para>The settings of the CIDR block.</para>
+        /// <para>The CIDR block settings.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,8 +67,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The unit of the scan interval. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>day</b></description></item>
-        /// <item><description><b>hour</b></description></item>
+        /// <item><description><b>day</b>: Day.</description></item>
+        /// <item><description><b>hour</b>: Hour.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -80,9 +80,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUID.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

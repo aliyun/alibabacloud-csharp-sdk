@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAttackSurfacePathEventRequest : TeaModel {
         /// <summary>
-        /// <para>The region ID of the asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.</para>
+        /// <para>The region ID of the asset. This parameter is required. If it is left empty, an invalid parameter error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AssetRegionId { get; set; }
 
         /// <summary>
-        /// <para>The subtype encoding of the cloud service asset, which is interpreted together with AssetType. Valid values:</para>
+        /// <para>The asset subtype encoding of the cloud service asset, interpreted together with AssetType. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>When AssetType is <b>0</b> (ECS): <b>100</b>.</description></item>
-        /// <item><description>When AssetType is <b>1</b> (load balancing): <b>0</b> for CLB, <b>1</b> for ALB, and <b>3</b> for NLB.</description></item>
-        /// <item><description>When AssetType is <b>9</b> (VPC): <b>0</b> for NAT and <b>1</b> for EIP.
+        /// <item><description>When AssetType is 0 (ECS): <b>100</b>.</description></item>
+        /// <item><description>When AssetType is 1 (load balancing): <b>0</b> for CLB, <b>1</b> for ALB, and <b>3</b> for NLB.</description></item>
+        /// <item><description>When AssetType is 9 (VPC): <b>0</b> for NAT gateway and <b>1</b> for EIP.
         /// This parameter is required.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -41,21 +41,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>0</b>: ECS.</description></item>
         /// <item><description><b>1</b>: load balancing (CLB/ALB/NLB).</description></item>
-        /// <item><description><b>3</b>: ApsaraDB RDS.</description></item>
-        /// <item><description><b>4</b>: ApsaraDB for MongoDB.</description></item>
-        /// <item><description><b>5</b>: ApsaraDB for Redis.</description></item>
+        /// <item><description><b>3</b>: RDS.</description></item>
+        /// <item><description><b>4</b>: MongoDB.</description></item>
+        /// <item><description><b>5</b>: Redis.</description></item>
         /// <item><description><b>9</b>: VPC (NAT/EIP).</description></item>
-        /// <item><description><b>12</b>: Alibaba Cloud CDN.</description></item>
-        /// <item><description><b>13</b>: Certificate.</description></item>
+        /// <item><description><b>12</b>: CDN.</description></item>
+        /// <item><description><b>13</b>: certificate.</description></item>
         /// <item><description><b>17</b>: WAF.</description></item>
         /// <item><description><b>18</b>: OSS.</description></item>
         /// <item><description><b>30</b>: API Gateway.</description></item>
         /// <item><description><b>38</b>: ECI.</description></item>
         /// <item><description><b>40</b>: Function Compute.</description></item>
-        /// <item><description><b>50</b>: Domain name.</description></item>
+        /// <item><description><b>50</b>: domain name.</description></item>
         /// <item><description><b>53</b>: PAI.</description></item>
-        /// <item><description><b>71</b>: ApsaraDB for Memcache.
-        /// This parameter is required and used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.</description></item>
+        /// <item><description><b>71</b>: Memcache.
+        /// This parameter is required and is used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AssetType { get; set; }
 
         /// <summary>
-        /// <para>The advanced filter conditions in JSON string format. The structure is {&quot;combinator&quot;:&quot;AND or OR&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;filter key&quot;,&quot;operator&quot;:&quot;operator&quot;,&quot;value&quot;:&quot;filter value&quot;}]}. The rules can be nested. Supported filter keys:</para>
+        /// <para>The advanced filter conditions, specified as a JSON string. The structure is {&quot;combinator&quot;:&quot;AND or OR&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;filter key&quot;,&quot;operator&quot;:&quot;operator&quot;,&quot;value&quot;:&quot;filter value&quot;}]}. The rules can be nested. Supported filter keys:</para>
         /// <list type="bullet">
         /// <item><description><b>pathName</b>: Fuzzy match by path name description.</description></item>
         /// <item><description><b>pathVerifyStatus</b>: The path verification status. If the operator is <b>NE</b>, it means not equal to; otherwise, it means equal to. Valid values: <b>NOT_TRIGGERED</b> (verification not triggered), <b>PROCESSING</b> (verifying), <b>COMPLETED</b> (completed), <b>FAILED</b> (failed), and <b>TIMEOUT</b> (timed out).</description></item>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the destination asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.</para>
+        /// <para>The instance ID of the destination asset. This parameter is required. If it is left empty, an invalid parameter error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp1g6wxdwps7s9dz****</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The rendering language for the path name and path type descriptions. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language used to render the path name and path type descriptions. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging in a paged query. Default value: <b>10</b>. Maximum value: 200.</para>
+        /// <para>The maximum number of entries to return on each page. Default value: <b>10</b>. Maximum value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>7</b>: AWS.</description></item>
         /// <item><description><b>14</b>: Volcengine.</description></item>
         /// <item><description><b>16</b>: GCP.
-        /// This parameter is required and used to locate the destination asset of the path.</description></item>
+        /// This parameter is required and is used to locate the destination asset of the path.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

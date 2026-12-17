@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAiBomRequest : TeaModel {
         /// <summary>
-        /// <para>The BOM asset name, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, this parameter specifies the specific service or tool name.</para>
+        /// <para>The name of the BOM asset, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, specify the specific service or tool name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecsInstance</para>
@@ -92,11 +92,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to filter by risk status. Valid values:</para>
+        /// <para>Specifies whether to filter records by risk status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>YES</b>: Returns only records with risks.</description></item>
         /// <item><description><b>NO</b>: Returns only records without risks.
-        /// If you do not specify this parameter, no filtering is applied.</description></item>
+        /// If you do not specify this parameter, no filtering is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

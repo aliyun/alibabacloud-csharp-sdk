@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeUniBackupPolicyDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the anti-ransomware backup policy for databases.</para>
+        /// <para>The ID of the database anti-ransomware backup policy.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
-        /// <para>If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first, make sure that the Security Center agent is installed on the ECS instance and the database has been discovered, and then call CreateUniBackupPolicy to create a backup policy.</para>
+        /// <para>If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first. Make sure that the Security Center agent is installed on the ECS instance and the database is discovered. Then, call CreateUniBackupPolicy to create a backup policy.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

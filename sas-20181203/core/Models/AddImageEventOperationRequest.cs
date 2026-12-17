@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddImageEventOperationRequest : TeaModel {
         /// <summary>
-        /// <para>The rule conditions. The value is in JSON format. Valid keys:</para>
+        /// <para>The rule conditions in JSON format. Valid keys:</para>
         /// <list type="bullet">
         /// <item><description><b>condition</b>: The matching condition.</description></item>
         /// <item><description><b>type</b>: The matching type.</description></item>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Conditions { get; set; }
 
         /// <summary>
-        /// <para>The alert metric keyword.</para>
+        /// <para>The alert item keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PEM</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventKey { get; set; }
 
         /// <summary>
-        /// <para>The alert metric name.</para>
+        /// <para>The alert item name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PEM</para>
@@ -45,9 +45,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>The Alarm Metric for alerting. Valid values:</para>
+        /// <para>The alerting type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>sensitiveFile</b>: Sensitive file.</description></item>
+        /// <item><description><b>sensitiveFile</b>: Sensitive files.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventType { get; set; }
 
         /// <summary>
-        /// <para>The note to add.</para>
+        /// <para>The note to be added.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -81,11 +81,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OperationCode { get; set; }
 
         /// <summary>
-        /// <para>The rule scope. The value is in JSON format. Valid keys:</para>
+        /// <para>The rule scope in JSON format. Valid keys:</para>
         /// <list type="bullet">
         /// <item><description><b>type</b>: The scope type.</description></item>
         /// <item><description><b>value</b>: The scope value.<remarks>
-        /// <para>This parameter and <b>Source</b> cannot be empty at the same time. If <b>Source</b> is set to <b>agentless</b>, this parameter does not take effect.</para>
+        /// <para>This parameter and <b>Source</b> cannot be left empty at the same time. If <b>Source</b> is set to <b>agentless</b>, this parameter is invalid.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>image</b>: Image.</description></item>
         /// <item><description><b>agentless</b>: Agentless detection.<remarks>
-        /// <para>This parameter and <b>Scenarios</b> cannot be empty at the same time. If this parameter is set to <b>agentless</b>, the <b>Scenarios</b> parameter does not take effect.</para>
+        /// <para>This parameter and <b>Scenarios</b> cannot be left empty at the same time. If this parameter is set to <b>agentless</b>, the <b>Scenarios</b> parameter is invalid.</para>
         /// </remarks>
         /// </description></item>
         /// </list>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeSuspEventExportInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The processing status of suspicious events. Valid values:</para>
+        /// <para>The processing status of the suspicious events. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>exporting</b>: Processing.</description></item>
         /// <item><description><b>success</b>: Succeeded.</description></item>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Link { get; set; }
 
         /// <summary>
-        /// <para>The export progress percentage of suspicious events.</para>
+        /// <para>The export progress percentage of the suspicious events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

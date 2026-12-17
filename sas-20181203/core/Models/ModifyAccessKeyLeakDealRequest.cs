@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the AccessKey leak record.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> operation to obtain this parameter. This parameter and <b>IdList</b> cannot both be empty.</para>
+        /// <para>You can call the <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> operation to obtain this parameter. This parameter and the <b>IdList</b> parameter cannot both be empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The collection of AccessKey leak record IDs.</para>
+        /// <para>The list of AccessKey leak record IDs.</para>
         /// </summary>
         [NameInMap("IdList")]
         [Validation(Required=false)]
         public List<long?> IdList { get; set; }
 
         /// <summary>
-        /// <para>The remarks for handling the AccessKey leak record.</para>
+        /// <para>The remarks for processing the AccessKey leak record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>disabled.</para>
@@ -40,11 +40,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The method used to handle the AccessKey leak information. Valid values:</para>
+        /// <para>The method used to process the AccessKey leak information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>manual</b>: Manual handling.</description></item>
-        /// <item><description><b>disable</b>: Disable.</description></item>
-        /// <item><description><b>add-whitelist</b>: Add to whitelist.</description></item>
+        /// <item><description><b>manual</b>: Manually processes the record.</description></item>
+        /// <item><description><b>disable</b>: Disables the AccessKey.</description></item>
+        /// <item><description><b>add-whitelist</b>: Adds the AccessKey to the whitelist.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

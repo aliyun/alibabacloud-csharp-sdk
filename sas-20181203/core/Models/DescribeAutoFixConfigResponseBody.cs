@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAutoFixConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, while other values indicate failure. You can use this field to determine the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>Specifies whether to fix all vulnerabilities. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: no. Only the vulnerabilities specified by Rules are fixed.</description></item>
-            /// <item><description><b>1</b>: yes.</description></item>
+            /// <item><description><b>1</b>: yes</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>Specifies whether the configuration applies to all assets. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: no. The configuration applies only to the assets specified by Uuids.</description></item>
-            /// <item><description><b>1</b>: yes.</description></item>
+            /// <item><description><b>1</b>: yes</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -118,11 +118,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? NeedSnapshot { get; set; }
 
             /// <summary>
-            /// <para>The unit of the fix cycle. Valid values:</para>
+            /// <para>The unit of the fix cycle. Default value: <b>day</b>. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>day</b>: day</description></item>
-            /// <item><description><b>week</b>: week
-            /// Default value: <b>day</b>.</description></item>
+            /// <item><description><b>week</b>: week</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -140,7 +139,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<DescribeAutoFixConfigResponseBodyDataRules> Rules { get; set; }
             public class DescribeAutoFixConfigResponseBodyDataRules : TeaModel {
                 /// <summary>
-                /// <para>The vulnerability alias.</para>
+                /// <para>The alias of the vulnerability.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RHSA-2022:0274-Important: polkit pkexec Local Privilege Escalation Vulnerability(CVE-2021-4034)</para>
@@ -150,7 +149,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string AliasName { get; set; }
 
                 /// <summary>
-                /// <para>The vulnerability name.</para>
+                /// <para>The name of the vulnerability.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>anolisos:8.4:ANSA-2022:0001</para>
@@ -160,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The vulnerability type. Valid values:</para>
+                /// <para>The type of the vulnerability. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>cve</b>: Linux software vulnerability</description></item>
                 /// <item><description><b>sys</b>: Windows system vulnerability</description></item>
@@ -186,7 +185,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SnapshotName { get; set; }
 
             /// <summary>
-            /// <para>The retention period in days for the snapshot created before fixing.</para>
+            /// <para>The retention period of the snapshot created before fixing. Unit: days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -196,7 +195,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? SnapshotTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the automatic fix task. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The start time of the automatic fix task. It is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1657244824669</para>
@@ -206,7 +205,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24.</para>
+            /// <para>The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24. Unit: hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>24</para>
@@ -240,7 +239,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The list of UUIDs of the assets to which the configuration applies.</para>
+            /// <para>The UUIDs of the assets to which the configuration applies.</para>
             /// </summary>
             [NameInMap("Uuids")]
             [Validation(Required=false)]
@@ -249,7 +248,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3B3F3A90-46A5-4023-A2D8-D68B14262F96</para>
@@ -259,10 +258,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The API call succeeded.</description></item>
-        /// <item><description><b>false</b>: The API call failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Success")]
