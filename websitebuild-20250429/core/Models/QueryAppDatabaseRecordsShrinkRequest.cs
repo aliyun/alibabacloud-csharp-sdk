@@ -20,24 +20,21 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The starting point for cursor pagination. Do not specify this parameter for the first query. For subsequent queries, pass the NextCursor value returned from the previous page exactly as it is, retaining the six decimal places for the UTC time.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{&quot;UpdatedAt&quot;:&quot;2026-12-15T08:30:20.123456Z&quot;,&quot;Id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;}</para>
+        /// <para>The cursor object that consists of UpdatedAt and Id.</para>
         /// </summary>
         [NameInMap("Cursor")]
         [Validation(Required=false)]
         public string CursorShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of filter conditions. Each condition specifies a field, an operator, and a comparison value.</para>
+        /// <para>The array of filters.</para>
         /// </summary>
         [NameInMap("Filters")]
         [Validation(Required=false)]
         public string FiltersShrink { get; set; }
 
         /// <summary>
-        /// <para>The associated data to return together with the main records. For products, you can expand product_skus and product_category_links.</para>
+        /// <para>The array of relations to expand.</para>
         /// </summary>
         [NameInMap("Include")]
         [Validation(Required=false)]
@@ -64,7 +61,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? IncludeDeletedChildren { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to calculate the total number of records that match the filter conditions. By default, this is calculated for offset pagination but not for cursor pagination.</para>
+        /// <para>Specifies whether to calculate the total number of records that meet the filter conditions. By default, standard pagination calculates the total number, whereas cursor pagination does not.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -74,14 +71,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? NeedTotal { get; set; }
 
         /// <summary>
-        /// <para>The sorting rules for offset paging. The Direction property can be set to asc or desc. Cursor paging always sorts records by update time and primary key in ascending order.</para>
+        /// <para>The sort array.</para>
         /// </summary>
         [NameInMap("OrderBy")]
         [Validation(Required=false)]
         public string OrderByShrink { get; set; }
 
         /// <summary>
-        /// <para>The page number for offset pagination. Pages start from 1.</para>
+        /// <para>The page number for standard pagination. The value starts from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -91,7 +88,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Default value: 20. The maximum value is 200 for offset pagination and 500 for cursor pagination.</para>
+        /// <para>The number of records per page. Default value: 20. The maximum value is 200 for standard pagination and 500 for cursor pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -101,7 +98,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The pagination mode. Set the value to offset to query by page number, or cursor to query by cursor. Default value: offset.</para>
+        /// <para>The pagination mode. offset queries by page number, and cursor queries by cursor. Default value: offset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>offset</para>
@@ -111,14 +108,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string PaginationMode { get; set; }
 
         /// <summary>
-        /// <para>The list of field names to return. When synchronizing versioned records, include id, revision, and updated_at.</para>
+        /// <para>The array of public API field projections.</para>
         /// </summary>
         [NameInMap("Select")]
         [Validation(Required=false)]
         public string SelectShrink { get; set; }
 
         /// <summary>
-        /// <para>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</para>
+        /// <para>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents items.</para>
         /// 
         /// <b>Example:</b>
         /// <para>products</para>

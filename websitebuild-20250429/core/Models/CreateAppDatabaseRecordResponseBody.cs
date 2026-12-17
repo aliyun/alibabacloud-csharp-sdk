@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. For batch operations, also check the processing result of each record.</para>
+        /// <para>Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

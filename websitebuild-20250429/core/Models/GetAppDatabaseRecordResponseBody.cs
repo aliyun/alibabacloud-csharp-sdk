@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class GetAppDatabaseRecordResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned when the request fails.</para>
+        /// <para>The error code returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SITE_ACCESS_DENIED</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public GetAppDatabaseRecordResponseBodyData Data { get; set; }
         public class GetAppDatabaseRecordResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The record returned by this operation. The fields depend on the target table.</para>
+            /// <para>The record returned by the operation. The fields depend on the target table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;,&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;,&quot;revision&quot;:3}</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>The error message returned when the request fails.</para>
+        /// <para>The error message returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>No permissions to access the target site</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used for troubleshooting.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.</para>
+        /// <para>Indicates whether the request was successful. For batch operations, also check the processing result of each record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

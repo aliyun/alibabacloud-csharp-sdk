@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class DeleteAppDatabaseRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.</para>
+        /// <para>The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WS20261215090000000001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.</para>
+        /// <para>Specifies whether to check reference relationships. This parameter must be set to true when you delete categories or single pages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? CheckReferences { get; set; }
 
         /// <summary>
-        /// <para>Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.</para>
+        /// <para>Required when modifying a record that has a version number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.</para>
+        /// <para>The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents commodities.</para>
         /// 
         /// <b>Example:</b>
         /// <para>products</para>

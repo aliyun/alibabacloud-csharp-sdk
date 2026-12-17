@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class AggregateAppDatabaseRecordsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.</para>
+        /// <para>The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WS20261215090000000001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.</para>
+        /// <para>The name of the field used to query distinct values. This parameter is only applicable to the distinct_values mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>status</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DistinctField { get; set; }
 
         /// <summary>
-        /// <para>The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).</para>
+        /// <para>The filter conditions in JSON format.</para>
         /// </summary>
         [NameInMap("Filters")]
         [Validation(Required=false)]
         public string FiltersShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.</para>
+        /// <para>The array of grouping fields.</para>
         /// </summary>
         [NameInMap("GroupBy")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? IncludeDeleted { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of rows to return in the aggregation results. Maximum value: 2000.</para>
+        /// <para>The maximum number of rows to return for the statistical results. Maximum value: 2000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -64,19 +64,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.</para>
+        /// <para>The array of aggregation metrics.</para>
         /// </summary>
         [NameInMap("Metrics")]
         [Validation(Required=false)]
         public string MetricsShrink { get; set; }
 
         /// <summary>
-        /// <para>The statistical method. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>group_agg: Performs grouping and aggregation by field.</description></item>
-        /// <item><description>distinct_values: Queries values to deduplicate.</description></item>
-        /// <item><description>jsonb_specs_summary: Summarizes product specifications.</description></item>
-        /// </list>
+        /// <para>The statistical method. group_agg performs grouping and aggregation by field, distinct_values queries deduplicate values, and jsonb_specs_summary summarizes item specifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>group_agg</para>
@@ -86,7 +81,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</para>
+        /// <para>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents items.</para>
         /// 
         /// <b>Example:</b>
         /// <para>products</para>

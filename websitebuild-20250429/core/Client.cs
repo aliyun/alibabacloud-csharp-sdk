@@ -262,14 +262,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["DistinctField"] = request.DistinctField;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
-            {
-                query["Filters"] = request.FiltersShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
-            {
-                query["GroupBy"] = request.GroupByShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
             {
                 query["IncludeDeleted"] = request.IncludeDeleted;
@@ -277,10 +269,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
             {
                 query["Limit"] = request.Limit;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetricsShrink))
-            {
-                query["Metrics"] = request.MetricsShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
             {
@@ -290,9 +278,23 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                body["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
+            {
+                body["GroupBy"] = request.GroupByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetricsShrink))
+            {
+                body["Metrics"] = request.MetricsShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -350,14 +352,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["DistinctField"] = request.DistinctField;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
-            {
-                query["Filters"] = request.FiltersShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
-            {
-                query["GroupBy"] = request.GroupByShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
             {
                 query["IncludeDeleted"] = request.IncludeDeleted;
@@ -365,10 +359,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
             {
                 query["Limit"] = request.Limit;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetricsShrink))
-            {
-                query["Metrics"] = request.MetricsShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
             {
@@ -378,9 +368,23 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                body["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupByShrink))
+            {
+                body["GroupBy"] = request.GroupByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MetricsShrink))
+            {
+                body["Metrics"] = request.MetricsShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -1110,33 +1114,35 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["BizId"] = request.BizId;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevisionsShrink))
-            {
-                query["ExpectedRevisions"] = request.ExpectedRevisionsShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
-            {
-                query["Filters"] = request.FiltersShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdsShrink))
-            {
-                query["Ids"] = request.IdsShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
             {
                 query["Limit"] = request.Limit;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
-            {
-                query["Patch"] = request.PatchShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevisionsShrink))
+            {
+                body["ExpectedRevisions"] = request.ExpectedRevisionsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                body["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdsShrink))
+            {
+                body["Ids"] = request.IdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                body["Patch"] = request.PatchShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -1194,33 +1200,35 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["BizId"] = request.BizId;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevisionsShrink))
-            {
-                query["ExpectedRevisions"] = request.ExpectedRevisionsShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
-            {
-                query["Filters"] = request.FiltersShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdsShrink))
-            {
-                query["Ids"] = request.IdsShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
             {
                 query["Limit"] = request.Limit;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
-            {
-                query["Patch"] = request.PatchShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevisionsShrink))
+            {
+                body["ExpectedRevisions"] = request.ExpectedRevisionsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                body["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdsShrink))
+            {
+                body["Ids"] = request.IdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                body["Patch"] = request.PatchShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -1314,17 +1322,19 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["OnExisting"] = request.OnExisting;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordsShrink))
-            {
-                query["Records"] = request.RecordsShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordsShrink))
+            {
+                body["Records"] = request.RecordsShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -1382,17 +1392,19 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["OnExisting"] = request.OnExisting;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordsShrink))
-            {
-                query["Records"] = request.RecordsShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordsShrink))
+            {
+                body["Records"] = request.RecordsShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -3366,17 +3378,19 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["ClientToken"] = request.ClientToken;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordShrink))
-            {
-                query["Record"] = request.RecordShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordShrink))
+            {
+                body["Record"] = request.RecordShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -3426,17 +3440,19 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["ClientToken"] = request.ClientToken;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordShrink))
-            {
-                query["Record"] = request.RecordShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordShrink))
+            {
+                body["Record"] = request.RecordShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -5855,7 +5871,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Soft deletes a site content record.</para>
+        /// <para>Soft deletes site content records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5913,7 +5929,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Soft deletes a site content record.</para>
+        /// <para>Soft deletes site content records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5971,7 +5987,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Soft deletes a site content record.</para>
+        /// <para>Soft deletes site content records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5989,7 +6005,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Soft deletes a site content record.</para>
+        /// <para>Soft deletes site content records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8563,7 +8579,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// <para>Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8609,7 +8625,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// <para>Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8655,7 +8671,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// <para>Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8673,7 +8689,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</para>
+        /// <para>Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9454,10 +9470,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Id"] = request.Id;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
-            {
-                query["Include"] = request.IncludeShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
             {
                 query["IncludeDeleted"] = request.IncludeDeleted;
@@ -9466,17 +9478,23 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["IncludeDeletedChildren"] = request.IncludeDeletedChildren;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookupKeyShrink))
-            {
-                query["LookupKey"] = request.LookupKeyShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                body["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookupKeyShrink))
+            {
+                body["LookupKey"] = request.LookupKeyShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -9530,10 +9548,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Id"] = request.Id;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
-            {
-                query["Include"] = request.IncludeShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
             {
                 query["IncludeDeleted"] = request.IncludeDeleted;
@@ -9542,17 +9556,23 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["IncludeDeletedChildren"] = request.IncludeDeletedChildren;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookupKeyShrink))
-            {
-                query["LookupKey"] = request.LookupKeyShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                body["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LookupKeyShrink))
+            {
+                body["LookupKey"] = request.LookupKeyShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -22938,18 +22958,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["BizId"] = request.BizId;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorShrink))
-            {
-                query["Cursor"] = request.CursorShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
-            {
-                query["Filters"] = request.FiltersShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
-            {
-                query["Include"] = request.IncludeShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
             {
                 query["IncludeDeleted"] = request.IncludeDeleted;
@@ -22961,10 +22969,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedTotal))
             {
                 query["NeedTotal"] = request.NeedTotal;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
-            {
-                query["OrderBy"] = request.OrderByShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
             {
@@ -22978,17 +22982,35 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["PaginationMode"] = request.PaginationMode;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectShrink))
-            {
-                query["Select"] = request.SelectShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorShrink))
+            {
+                body["Cursor"] = request.CursorShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                body["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                body["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                body["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectShrink))
+            {
+                body["Select"] = request.SelectShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -23050,18 +23072,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["BizId"] = request.BizId;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorShrink))
-            {
-                query["Cursor"] = request.CursorShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
-            {
-                query["Filters"] = request.FiltersShrink;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
-            {
-                query["Include"] = request.IncludeShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeDeleted))
             {
                 query["IncludeDeleted"] = request.IncludeDeleted;
@@ -23073,10 +23083,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedTotal))
             {
                 query["NeedTotal"] = request.NeedTotal;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
-            {
-                query["OrderBy"] = request.OrderByShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
             {
@@ -23090,17 +23096,35 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["PaginationMode"] = request.PaginationMode;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectShrink))
-            {
-                query["Select"] = request.SelectShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorShrink))
+            {
+                body["Cursor"] = request.CursorShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                body["Filters"] = request.FiltersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeShrink))
+            {
+                body["Include"] = request.IncludeShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderByShrink))
+            {
+                body["OrderBy"] = request.OrderByShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectShrink))
+            {
+                body["Select"] = request.SelectShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -28215,7 +28239,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
+        /// <para>Atomically saves products, category associations, and SKUs for a site.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -28250,10 +28274,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["BizId"] = request.BizId;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryIdsShrink))
-            {
-                query["CategoryIds"] = request.CategoryIdsShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
@@ -28266,25 +28286,31 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["ExternalSyncKey"] = request.ExternalSyncKey;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductShrink))
-            {
-                query["Product"] = request.ProductShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductId))
             {
                 query["ProductId"] = request.ProductId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkusShrink))
-            {
-                query["Skus"] = request.SkusShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncMode))
             {
                 query["SyncMode"] = request.SyncMode;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryIdsShrink))
+            {
+                body["CategoryIds"] = request.CategoryIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductShrink))
+            {
+                body["Product"] = request.ProductShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkusShrink))
+            {
+                body["Skus"] = request.SkusShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -28303,7 +28329,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
+        /// <para>Atomically saves products, category associations, and SKUs for a site.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -28338,10 +28364,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["BizId"] = request.BizId;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryIdsShrink))
-            {
-                query["CategoryIds"] = request.CategoryIdsShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
@@ -28354,25 +28376,31 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["ExternalSyncKey"] = request.ExternalSyncKey;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductShrink))
-            {
-                query["Product"] = request.ProductShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductId))
             {
                 query["ProductId"] = request.ProductId;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkusShrink))
-            {
-                query["Skus"] = request.SkusShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncMode))
             {
                 query["SyncMode"] = request.SyncMode;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CategoryIdsShrink))
+            {
+                body["CategoryIds"] = request.CategoryIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductShrink))
+            {
+                body["Product"] = request.ProductShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkusShrink))
+            {
+                body["Skus"] = request.SkusShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -28391,7 +28419,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
+        /// <para>Atomically saves products, category associations, and SKUs for a site.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28409,7 +28437,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Atomically saves a site product, its category associations, and SKUs.</para>
+        /// <para>Atomically saves products, category associations, and SKUs for a site.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31211,7 +31239,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a site content record.</para>
+        /// <para>Updates site content.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -31246,17 +31274,19 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Id"] = request.Id;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
-            {
-                query["Patch"] = request.PatchShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                body["Patch"] = request.PatchShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -31275,7 +31305,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a site content record.</para>
+        /// <para>Updates site content.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -31310,17 +31340,19 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["Id"] = request.Id;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
-            {
-                query["Patch"] = request.PatchShrink;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
             {
                 query["Table"] = request.Table;
             }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PatchShrink))
+            {
+                body["Patch"] = request.PatchShrink;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -31339,7 +31371,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a site content record.</para>
+        /// <para>Updates site content.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31357,7 +31389,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a site content record.</para>
+        /// <para>Updates site content.</para>
         /// </summary>
         /// 
         /// <param name="request">

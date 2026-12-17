@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BatchUpsertAppDatabaseRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.</para>
+        /// <para>The business ID of the target site. Use a site that is managed by the current account and has the standard CMS initialized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WS20261215090000000001</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ConflictKey { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to process in this request. The maximum value is 200.</para>
+        /// <para>The maximum number of records to process in this request. Maximum value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The processing method when a valid record is matched. require_revision updates the record by version, and skip skips existing versioned records.</para>
+        /// <para>The action to take when an active record is matched. require_revision updates the record by version. skip skips existing versioned records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>require_revision</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string OnExisting { get; set; }
 
         /// <summary>
-        /// <para>Each element is a record that contains the fields corresponding to the conflict key. When an existing versioned record is matched and updated, provide ExpectedRevision in the element.</para>
+        /// <para>The array of records. The fields must be included in the write whitelist.</para>
         /// </summary>
         [NameInMap("Records")]
         [Validation(Required=false)]
         public List<Dictionary<string, object>> Records { get; set; }
 
         /// <summary>
-        /// <para>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents items.</para>
+        /// <para>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</para>
         /// 
         /// <b>Example:</b>
         /// <para>products</para>

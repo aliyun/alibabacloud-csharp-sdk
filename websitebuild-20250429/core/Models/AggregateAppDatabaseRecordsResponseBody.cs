@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The aggregation results of the site content records.</para>
+        /// <para>The results of aggregating site content records.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public AggregateAppDatabaseRecordsResponseBodyData Data { get; set; }
         public class AggregateAppDatabaseRecordsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.</para>
+            /// <para>The grouping and aggregation results. Each row contains the grouping fields and metrics named by their aliases.</para>
             /// </summary>
             [NameInMap("Rows")]
             [Validation(Required=false)]
             public List<Dictionary<string, object>> Rows { get; set; }
 
             /// <summary>
-            /// <para>The list of available values summarized by product specification name.</para>
+            /// <para>The list of available values summarized by item specification name.</para>
             /// </summary>
             [NameInMap("Specs")]
             [Validation(Required=false)]
@@ -53,14 +53,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The error message returned when the request fails.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>You do not have permissions to access the target site</para>
+        /// <para>You do not have permission to access the target site</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The unique identifier of the request, which can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</para>
