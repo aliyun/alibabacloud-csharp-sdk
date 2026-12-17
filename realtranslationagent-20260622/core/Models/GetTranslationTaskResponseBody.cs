@@ -27,7 +27,37 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
         public GetTranslationTaskResponseBodyData Data { get; set; }
         public class GetTranslationTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The translation task ID of a previously submitted task. This parameter is passed in when resubmitting a translation task.</para>
+            /// <para>The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>mq-408cc8807278e81cdfab3940af825d03ecc33aa2d9d35d95f57bac406587</para>
+            /// </summary>
+            [NameInMap("AgentRequestId")]
+            [Validation(Required=false)]
+            public string AgentRequestId { get; set; }
+
+            /// <summary>
+            /// <para>The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>word-62199-1797410206185</para>
+            /// </summary>
+            [NameInMap("AgentSessionId")]
+            [Validation(Required=false)]
+            public string AgentSessionId { get; set; }
+
+            /// <summary>
+            /// <para>The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cc8e9885-a08c-393a-b9cf-eea9a37a0f74</para>
+            /// </summary>
+            [NameInMap("AgentTraceId")]
+            [Validation(Required=false)]
+            public string AgentTraceId { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the original translation task. This field is returned when a translation task is resubmitted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f9c35b0453b</para>
@@ -44,7 +74,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public GetTranslationTaskResponseBodyDataConfig Config { get; set; }
             public class GetTranslationTaskResponseBodyDataConfig : TeaModel {
                 /// <summary>
-                /// <para>The security level.</para>
+                /// <para>The confidentiality level. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>public: Standard confidentiality.</description></item>
                 /// </list>
@@ -57,7 +87,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string SecurityLevel { get; set; }
 
                 /// <summary>
-                /// <para>The source file language.</para>
+                /// <para>The source language of the file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>zh</para>
@@ -67,10 +97,10 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string SourceLanguage { get; set; }
 
                 /// <summary>
-                /// <para>The translation style. This parameter takes effect only when the translation file is a PPT file.</para>
+                /// <para>The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>normal: Standard. The original information is fully preserved.</description></item>
-                /// <item><description>minimal: More concise information with a more visually appealing layout.</description></item>
+                /// <item><description>normal: Standard. Complete original information is preserved.</description></item>
+                /// <item><description>minimal: Minimalist. Information is more concise and the layout is more visually appealing.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -91,9 +121,9 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string TargetLanguage { get; set; }
 
                 /// <summary>
-                /// <para>The translation template.</para>
+                /// <para>The translation template. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>common: General-purpose.</description></item>
+                /// <item><description>common: General.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -106,7 +136,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             }
 
             /// <summary>
-            /// <para>The credits consumed by this task.</para>
+            /// <para>The number of credits consumed by the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.5510</para>
@@ -126,7 +156,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public long? CostTime { get; set; }
 
             /// <summary>
-            /// <para>The error message when the task fails.</para>
+            /// <para>The error message returned when the task fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>error</para>
@@ -136,7 +166,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The estimated credits to be consumed.</para>
+            /// <para>The estimated number of credits to be consumed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.5510</para>
@@ -156,7 +186,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public long? EstimatedTime { get; set; }
 
             /// <summary>
-            /// <para>The terms used in this task.</para>
+            /// <para>The terms used in the task.</para>
             /// </summary>
             [NameInMap("ExtractedTerms")]
             [Validation(Required=false)]
@@ -173,7 +203,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
                 public string SourceTerm { get; set; }
 
                 /// <summary>
-                /// <para>The translated term.</para>
+                /// <para>The target term.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dog</para>
@@ -195,7 +225,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string FileFormat { get; set; }
 
             /// <summary>
-            /// <para>The file name.</para>
+            /// <para>The name of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>translated_a_file.pptx</para>
@@ -205,7 +235,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The task completion time, expressed as a 13-digit timestamp.</para>
+            /// <para>The time when the task was completed. The value is a 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1774147442</para>
@@ -215,7 +245,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string FinishedAt { get; set; }
 
             /// <summary>
-            /// <para>The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.</para>
+            /// <para>The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -251,7 +281,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public Dictionary<string, List<string>> Fonts { get; set; }
 
             /// <summary>
-            /// <para>The organization ID.</para>
+            /// <para>The ID of the organization to which the task belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>org_e5b74*****9c94209</para>
@@ -261,7 +291,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string OrgId { get; set; }
 
             /// <summary>
-            /// <para>The source file address.</para>
+            /// <para>The URL of the source file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>translated_a_file.pptx</para>
@@ -281,7 +311,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public long? PageCount { get; set; }
 
             /// <summary>
-            /// <para>The progress, expressed as a percentage number.</para>
+            /// <para>The progress of the task, represented as a percentage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>90</para>
@@ -291,7 +321,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public int? Progress { get; set; }
 
             /// <summary>
-            /// <para>The task status.</para>
+            /// <para>The status of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROCESSING</para>
@@ -301,7 +331,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The translation task ID.</para>
+            /// <para>The ID of the translation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f9c35b0453b</para>
@@ -311,9 +341,9 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The task type.</para>
+            /// <para>The type of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>DOCUMENT: Document type.</description></item>
+            /// <item><description>DOCUMENT: Document.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -334,7 +364,7 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             public long? WordCount { get; set; }
 
             /// <summary>
-            /// <para>The workspace ID.</para>
+            /// <para>The ID of the workspace to which the task belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c2b898f******c985c</para>

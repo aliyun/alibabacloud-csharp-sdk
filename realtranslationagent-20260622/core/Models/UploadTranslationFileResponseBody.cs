@@ -84,6 +84,35 @@ namespace AlibabaCloud.SDK.RealTranslationAgent20260622.Models
             /// <list type="bullet">
             /// <item><description>Currently supported fonts include: English, French, Indonesian, and Japanese.</description></item>
             /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{
+            ///     &quot;default&quot;: [
+            ///         &quot;Arial&quot;,
+            ///         &quot;Calibri&quot;,
+            ///         &quot;Times New Roman&quot;
+            ///     ],
+            ///     &quot;ja&quot;: [
+            ///         &quot;MS Mincho&quot;,
+            ///         &quot;Yu Mincho&quot;,
+            ///         &quot;Meiryo&quot;
+            ///     ],
+            ///     &quot;en&quot;: [
+            ///         &quot;Times New Roman&quot;,
+            ///         &quot;Calibri&quot;,
+            ///         &quot;Arial&quot;
+            ///     ],
+            ///     &quot;id&quot;: [
+            ///         &quot;Arial&quot;,
+            ///         &quot;Calibri&quot;,
+            ///         &quot;Times New Roman&quot;
+            ///     ],
+            ///     &quot;fr&quot;: [
+            ///         &quot;Calibri&quot;,
+            ///         &quot;Arial&quot;,
+            ///         &quot;Marianne&quot;
+            ///     ]
+            /// }</para>
             /// </summary>
             [NameInMap("Fonts")]
             [Validation(Required=false)]
