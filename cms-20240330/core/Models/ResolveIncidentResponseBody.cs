@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ResolveIncidentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The single alert template object.</para>
+        /// <para>The alert template object.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>

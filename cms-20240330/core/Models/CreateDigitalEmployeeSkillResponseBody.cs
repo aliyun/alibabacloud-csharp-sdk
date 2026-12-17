@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The skill name.</para>
+        /// <para>The name of the skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>skill</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CreateDigitalEmployeeSkillRequest : TeaModel {
         /// <summary>
-        /// <para>The skill description.</para>
+        /// <para>The description of the skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The remark.</para>
+        /// <para>The remarks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>remark</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The skill name.</para>
+        /// <para>The name of the skill.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

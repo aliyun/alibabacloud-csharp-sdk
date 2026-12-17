@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Created { get; set; }
 
         /// <summary>
-        /// <para>The policy.</para>
+        /// <para>The uploaded policy.</para>
         /// </summary>
         [NameInMap("policy")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string PolicyType { get; set; }
 
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>The region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-heyuan</para>

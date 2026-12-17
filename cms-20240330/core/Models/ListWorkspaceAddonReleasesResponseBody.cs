@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListWorkspaceAddonReleasesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token for the next page. An empty value indicates that there are no more pages. The example shows the format only. Do not construct it manually.</para>
+        /// <para>The pagination token for the next page. An empty value indicates that no more pages are available. The example shows only the format. Do not construct the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The add-on releases on the current page. Use the nextToken value in the response to query the next page.</para>
+        /// <para>The add-on releases on the current page. To query the next page, use the nextToken value in the response.</para>
         /// </summary>
         [NameInMap("releases")]
         [Validation(Required=false)]
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string EntityGroupId { get; set; }
 
             /// <summary>
-            /// <para>The statements used to query the workspace EntityStore and obtain the connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.</para>
+            /// <para>The statements used to query the workspace EntityStore and retrieve connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.</para>
             /// </summary>
             [NameInMap("entityQueries")]
             [Validation(Required=false)]
             public List<ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries> EntityQueries { get; set; }
             public class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries : TeaModel {
                 /// <summary>
-                /// <para>The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</para>
+                /// <para>The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs.ecs.instance</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string EntityType { get; set; }
 
                 /// <summary>
-                /// <para>The SPL used to query this entity type. Filter conditions are retained in this statement.</para>
+                /// <para>The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>.entity with(type=&quot;acs.ecs.instance&quot;)</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ReleaseName { get; set; }
 
             /// <summary>
-            /// <para>The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.</para>
+            /// <para>The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ready</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string InterURL { get; set; }
 
                     /// <summary>
-                    /// <para>The internal network endpoint of the storage instance.</para>
+                    /// <para>The internal network access endpoint of the storage instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://cn-hangzhou-intranet.arms.aliyuncs.com">https://cn-hangzhou-intranet.arms.aliyuncs.com</a></para>
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The project to which data is actually written.</para>
+                    /// <para>The actual project to which data is written.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cms-project</para>

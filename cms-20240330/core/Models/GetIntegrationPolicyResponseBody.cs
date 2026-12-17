@@ -34,12 +34,74 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ApiVersion { get; set; }
 
             /// <summary>
-            /// <para>The bound resource information.</para>
+            /// <para>The information about the bound resources.</para>
             /// </summary>
             [NameInMap("bindResource")]
             [Validation(Required=false)]
             public GetIntegrationPolicyResponseBodyPolicyBindResource BindResource { get; set; }
             public class GetIntegrationPolicyResponseBodyPolicyBindResource : TeaModel {
+                /// <summary>
+                /// <para>The internal API server connectivity of the cluster attached to the access policy. This field is returned only when you query a single Container Service (CS) policy and obtain the internal load balancer information.</para>
+                /// </summary>
+                [NameInMap("apiServerAccess")]
+                [Validation(Required=false)]
+                public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess ApiServerAccess { get; set; }
+                public class GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess : TeaModel {
+                    /// <summary>
+                    /// <para>The access control type of the Classic Load Balancer (CLB) listener. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description>off: Disabled.</description></item>
+                    /// <item><description>white: Whitelist.</description></item>
+                    /// <item><description>black: Blacklist.
+                    /// This field is omitted for Network Load Balancer (NLB) instances.</description></item>
+                    /// </list>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>white</para>
+                    /// </summary>
+                    [NameInMap("aclType")]
+                    [Validation(Required=false)]
+                    public string AclType { get; set; }
+
+                    /// <summary>
+                    /// <para>Indicates whether the control plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("controlPlaneAccessible")]
+                    [Validation(Required=false)]
+                    public bool? ControlPlaneAccessible { get; set; }
+
+                    /// <summary>
+                    /// <para>Indicates whether the data plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>false</para>
+                    /// </summary>
+                    [NameInMap("dataPlaneAccessible")]
+                    [Validation(Required=false)]
+                    public bool? DataPlaneAccessible { get; set; }
+
+                    /// <summary>
+                    /// <para>The access control entries for the internal API server port listener. Bare IP addresses are normalized to /32 or /128. This field is omitted for Network Load Balancer (NLB) instances.</para>
+                    /// </summary>
+                    [NameInMap("entries")]
+                    [Validation(Required=false)]
+                    public List<string> Entries { get; set; }
+
+                    /// <summary>
+                    /// <para>The ID of the internal load balancer instance for the control plane. Both Classic Load Balancer (CLB) instances with the lb- prefix and Network Load Balancer (NLB) instances with the nlb- prefix are supported.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>lb-bp1example123456789</para>
+                    /// </summary>
+                    [NameInMap("loadBalancerId")]
+                    [Validation(Required=false)]
+                    public string LoadBalancerId { get; set; }
+
+                }
+
                 /// <summary>
                 /// <para>The cluster ID.</para>
                 /// 
@@ -61,7 +123,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string ClusterType { get; set; }
 
                 /// <summary>
-                /// <para>The UID of the actual owner of the bound resource in cross-account scenarios.</para>
+                /// <para>The actual owner UID of the bound resource in cross-account scenarios.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12xxxx</para>
@@ -93,7 +155,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The installation status of umodel in the container environment.</para>
+            /// <para>The umodel installation status in the container environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -154,7 +216,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations> Annotations { get; set; }
                     public class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations : TeaModel {
                         /// <summary>
-                        /// <para>The operation performed.</para>
+                        /// <para>The operation to perform.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>add</para>
@@ -190,7 +252,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<string> EntityTypes { get; set; }
 
                     /// <summary>
-                    /// <para>The list of property rules.</para>
+                    /// <para>The list of field rules.</para>
                     /// </summary>
                     [NameInMap("fieldRules")]
                     [Validation(Required=false)]
@@ -207,14 +269,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string FieldKey { get; set; }
 
                         /// <summary>
-                        /// <para>The field content.</para>
+                        /// <para>The field values.</para>
                         /// </summary>
                         [NameInMap("fieldValues")]
                         [Validation(Required=false)]
                         public List<string> FieldValues { get; set; }
 
                         /// <summary>
-                        /// <para>The operation performed.</para>
+                        /// <para>The operation to perform.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>add</para>
@@ -233,7 +295,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<string> InstanceIds { get; set; }
 
                     /// <summary>
-                    /// <para>The IP address matching rule.</para>
+                    /// <para>The IP match rule.</para>
                     /// </summary>
                     [NameInMap("ipMatchRule")]
                     [Validation(Required=false)]
@@ -250,7 +312,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string IpCidr { get; set; }
 
                         /// <summary>
-                        /// <para>The key of the IP address field.</para>
+                        /// <para>The key of the IP field.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>test-key</para>
@@ -269,7 +331,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels> Labels { get; set; }
                     public class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels : TeaModel {
                         /// <summary>
-                        /// <para>The operation performed.</para>
+                        /// <para>The operation to perform.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>add</para>
@@ -322,7 +384,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesTags> Tags { get; set; }
                     public class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesTags : TeaModel {
                         /// <summary>
-                        /// <para>The operation performed.</para>
+                        /// <para>The operation to perform.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>add</para>
@@ -353,7 +415,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 }
 
                 /// <summary>
-                /// <para>The query condition.</para>
+                /// <para>Used for queries.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>status: 200 AND totalTime &gt; 0.5</para>

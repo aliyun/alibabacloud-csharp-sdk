@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class EnableAlertEventIntegrationPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the integration.</para>
+        /// <para>The returned integration ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11ebd9ef8b614829bcb492af2c941a3f</para>

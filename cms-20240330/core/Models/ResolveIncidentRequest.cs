@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The name of the operator.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Zhang San</para>
+        /// <para>John Doe</para>
         /// </summary>
         [NameInMap("operatorName")]
         [Validation(Required=false)]
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RootCauseCategory { get; set; }
 
         /// <summary>
-        /// <para>The description of the Solutions.</para>
+        /// <para>The Solutions description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Normal operation restored after restarting the service</para>
+        /// <para>Recovered to normal after restarting the service</para>
         /// </summary>
         [NameInMap("solution")]
         [Validation(Required=false)]

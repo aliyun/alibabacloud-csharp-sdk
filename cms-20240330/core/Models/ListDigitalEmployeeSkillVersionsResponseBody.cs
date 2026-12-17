@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether it is enabled.</para>
+            /// <para>Indicates whether the skill version is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

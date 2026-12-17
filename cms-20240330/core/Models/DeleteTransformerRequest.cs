@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteTransformerRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the workspace.</para>
+        /// <para>The workspace name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

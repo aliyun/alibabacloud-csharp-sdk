@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteAddonReleaseRequest : TeaModel {
         /// <summary>
-        /// <para>The addon name. If AddonName is specified, the ReleaseName parameter is ignored and all AddonRelease instances that belong to the same addon are uninstalled in a batch.</para>
+        /// <para>The Addon name. When AddonName is specified, the ReleaseName parameter is ignored, and all AddonReleases belonging to the same Addon are uninstalled in bulk.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-gpu</para>
@@ -18,6 +18,16 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         [NameInMap("addonName")]
         [Validation(Required=false)]
         public string AddonName { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to perform only pre-checks. Default value: false. If set to true, parameter, permission, and resource read checks are performed, but the Release or associated resources are not deleted, no data is written to the business database, and no uninstallation task is delivered. Deletion is not executed even if force is set to true. If this parameter is not specified or is set to false, the normal process is executed.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("dryRun")]
+        [Validation(Required=false)]
+        public bool? DryRun { get; set; }
 
         /// <term><b>Obsolete</b></term>
         /// 
