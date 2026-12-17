@@ -21,7 +21,11 @@ namespace AlibabaCloud.SDK.Aiad20261022
             this._productId = "Aiad";
             AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
             this._spi = gatewayClient;
-            this._endpointRule = "";
+            this._endpointRule = "regional";
+            this._endpointMap = new Dictionary<string, string>
+            {
+                {"cn-shanghai", "aiadinner-pre.cn-shanghai.aliyuncs.com"},
+            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("aiad", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -42,12 +46,13 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询媒资详情并列出忽略项</para>
+        /// <para>Queries the details of up to 100 media assets in a batch and lists the ignored items.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+        /// When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -95,12 +100,13 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询媒资详情并列出忽略项</para>
+        /// <para>Queries the details of up to 100 media assets in a batch and lists the ignored items.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+        /// When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -148,12 +154,13 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询媒资详情并列出忽略项</para>
+        /// <para>Queries the details of up to 100 media assets in a batch and lists the ignored items.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+        /// When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -171,12 +178,13 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询媒资详情并列出忽略项</para>
+        /// <para>Queries the details of up to 100 media assets in a batch and lists the ignored items.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+        /// When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -194,12 +202,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认直传文件并登记上传媒资</para>
+        /// <para>Confirms a directly uploaded file and registers the uploaded media asset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。</para>
+        /// <para>After you upload a file to OSS, confirm the upload by using the <c>UploadRecordId</c>. The media asset is available for use once it is ready.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -241,12 +249,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认直传文件并登记上传媒资</para>
+        /// <para>Confirms a directly uploaded file and registers the uploaded media asset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。</para>
+        /// <para>After you upload a file to OSS, confirm the upload by using the <c>UploadRecordId</c>. The media asset is available for use once it is ready.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -288,12 +296,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认直传文件并登记上传媒资</para>
+        /// <para>Confirms a directly uploaded file and registers the uploaded media asset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。</para>
+        /// <para>After you upload a file to OSS, confirm the upload by using the <c>UploadRecordId</c>. The media asset is available for use once it is ready.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -311,12 +319,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>确认直传文件并登记上传媒资</para>
+        /// <para>Confirms a directly uploaded file and registers the uploaded media asset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。</para>
+        /// <para>After you upload a file to OSS, confirm the upload by using the <c>UploadRecordId</c>. The media asset is available for use once it is ready.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -334,12 +342,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请文件直传 OSS 的临时凭证</para>
+        /// <para>Obtains temporary credentials for uploading files directly to OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。</para>
+        /// <para>Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -393,12 +401,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请文件直传 OSS 的临时凭证</para>
+        /// <para>Obtains temporary credentials for uploading files directly to OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。</para>
+        /// <para>Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -452,12 +460,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请文件直传 OSS 的临时凭证</para>
+        /// <para>Obtains temporary credentials for uploading files directly to OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。</para>
+        /// <para>Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -475,12 +483,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请文件直传 OSS 的临时凭证</para>
+        /// <para>Obtains temporary credentials for uploading files directly to OSS.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。</para>
+        /// <para>Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -498,12 +506,168 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询单个媒资详细信息</para>
+        /// <para>Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public GetAiGenerationWithSuperResolutionJobResponse GetAiGenerationWithSuperResolutionJobWithOptions(GetAiGenerationWithSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAiGenerationWithSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAiGenerationWithSuperResolutionJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public async Task<GetAiGenerationWithSuperResolutionJobResponse> GetAiGenerationWithSuperResolutionJobWithOptionsAsync(GetAiGenerationWithSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAiGenerationWithSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAiGenerationWithSuperResolutionJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public GetAiGenerationWithSuperResolutionJobResponse GetAiGenerationWithSuperResolutionJob(GetAiGenerationWithSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetAiGenerationWithSuperResolutionJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public async Task<GetAiGenerationWithSuperResolutionJobResponse> GetAiGenerationWithSuperResolutionJobAsync(GetAiGenerationWithSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetAiGenerationWithSuperResolutionJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a single media asset.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a specified media asset. Returns <c>ResourceNotFound</c> if the media asset does not exist or you do not have permission to access it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -545,12 +709,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询单个媒资详细信息</para>
+        /// <para>Queries the details of a single media asset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries a specified media asset. Returns <c>ResourceNotFound</c> if the media asset does not exist or you do not have permission to access it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -592,12 +756,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询单个媒资详细信息</para>
+        /// <para>Queries the details of a single media asset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries a specified media asset. Returns <c>ResourceNotFound</c> if the media asset does not exist or you do not have permission to access it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -615,12 +779,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询单个媒资详细信息</para>
+        /// <para>Queries the details of a single media asset.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。</para>
+        /// <para>Queries a specified media asset. Returns <c>ResourceNotFound</c> if the media asset does not exist or you do not have permission to access it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -638,12 +802,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询视频横竖屏转换任务</para>
+        /// <para>Queries video orientation conversion tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Queries the progress and output video of a video orientation conversion task by job ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -689,12 +853,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询视频横竖屏转换任务</para>
+        /// <para>Queries video orientation conversion tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Queries the progress and output video of a video orientation conversion task by job ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -740,12 +904,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询视频横竖屏转换任务</para>
+        /// <para>Queries video orientation conversion tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Queries the progress and output video of a video orientation conversion task by job ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -763,12 +927,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询视频横竖屏转换任务</para>
+        /// <para>Queries video orientation conversion tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Queries the progress and output video of a video orientation conversion task by job ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -786,12 +950,368 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询视频横竖屏转换任务</para>
+        /// <para>Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Queries the video super-resolution processing progress and output video by job ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVideoSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoSuperResolutionJobResponse
+        /// </returns>
+        public GetVideoSuperResolutionJobResponse GetVideoSuperResolutionJobWithOptions(GetVideoSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetVideoSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetVideoSuperResolutionJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the video super-resolution processing progress and output video by job ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVideoSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoSuperResolutionJobResponse
+        /// </returns>
+        public async Task<GetVideoSuperResolutionJobResponse> GetVideoSuperResolutionJobWithOptionsAsync(GetVideoSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetVideoSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetVideoSuperResolutionJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the video super-resolution processing progress and output video by job ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVideoSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoSuperResolutionJobResponse
+        /// </returns>
+        public GetVideoSuperResolutionJobResponse GetVideoSuperResolutionJob(GetVideoSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetVideoSuperResolutionJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the video super-resolution processing progress and output video by job ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetVideoSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetVideoSuperResolutionJobResponse
+        /// </returns>
+        public async Task<GetVideoSuperResolutionJobResponse> GetVideoSuperResolutionJobAsync(GetVideoSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetVideoSuperResolutionJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to [&quot;Finished&quot;].</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public ListAiGenerationWithSuperResolutionJobResponse ListAiGenerationWithSuperResolutionJobWithOptions(ListAiGenerationWithSuperResolutionJobRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListAiGenerationWithSuperResolutionJobShrinkRequest request = new ListAiGenerationWithSuperResolutionJobShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Statuses))
+            {
+                request.StatusesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Statuses, "Statuses", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StatusesShrink))
+            {
+                query["Statuses"] = request.StatusesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAiGenerationWithSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAiGenerationWithSuperResolutionJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to [&quot;Finished&quot;].</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ListAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public async Task<ListAiGenerationWithSuperResolutionJobResponse> ListAiGenerationWithSuperResolutionJobWithOptionsAsync(ListAiGenerationWithSuperResolutionJobRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListAiGenerationWithSuperResolutionJobShrinkRequest request = new ListAiGenerationWithSuperResolutionJobShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Statuses))
+            {
+                request.StatusesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Statuses, "Statuses", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StatusesShrink))
+            {
+                query["Statuses"] = request.StatusesShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAiGenerationWithSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAiGenerationWithSuperResolutionJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to [&quot;Finished&quot;].</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public ListAiGenerationWithSuperResolutionJobResponse ListAiGenerationWithSuperResolutionJob(ListAiGenerationWithSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListAiGenerationWithSuperResolutionJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to [&quot;Finished&quot;].</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public async Task<ListAiGenerationWithSuperResolutionJobResponse> ListAiGenerationWithSuperResolutionJobAsync(ListAiGenerationWithSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListAiGenerationWithSuperResolutionJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Filters video landscape-to-portrait conversion tasks by status and returns the results by page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -845,12 +1365,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询视频横竖屏转换任务</para>
+        /// <para>Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Filters video landscape-to-portrait conversion tasks by status and returns the results by page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -904,12 +1424,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询视频横竖屏转换任务</para>
+        /// <para>Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Filters video landscape-to-portrait conversion tasks by status and returns the results by page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -927,12 +1447,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询视频横竖屏转换任务</para>
+        /// <para>Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。</para>
+        /// <para>Filters video landscape-to-portrait conversion tasks by status and returns the results by page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -950,12 +1470,424 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交视频智能横竖屏转换</para>
+        /// <para>Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。</para>
+        /// <para>Filters video super resolution jobs by status and returns the results by paging.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVideoSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVideoSuperResolutionJobResponse
+        /// </returns>
+        public ListVideoSuperResolutionJobResponse ListVideoSuperResolutionJobWithOptions(ListVideoSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListVideoSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListVideoSuperResolutionJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Filters video super resolution jobs by status and returns the results by paging.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVideoSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVideoSuperResolutionJobResponse
+        /// </returns>
+        public async Task<ListVideoSuperResolutionJobResponse> ListVideoSuperResolutionJobWithOptionsAsync(ListVideoSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TeamId))
+            {
+                query["TeamId"] = request.TeamId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.YikeLang))
+            {
+                query["YikeLang"] = request.YikeLang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListVideoSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListVideoSuperResolutionJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Filters video super resolution jobs by status and returns the results by paging.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVideoSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVideoSuperResolutionJobResponse
+        /// </returns>
+        public ListVideoSuperResolutionJobResponse ListVideoSuperResolutionJob(ListVideoSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListVideoSuperResolutionJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Filters video super resolution jobs by status and returns the results by paging.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListVideoSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListVideoSuperResolutionJobResponse
+        /// </returns>
+        public async Task<ListVideoSuperResolutionJobResponse> ListVideoSuperResolutionJobAsync(ListVideoSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListVideoSuperResolutionJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// SubmitAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public SubmitAiGenerationWithSuperResolutionJobResponse SubmitAiGenerationWithSuperResolutionJobWithOptions(SubmitAiGenerationWithSuperResolutionJobRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SubmitAiGenerationWithSuperResolutionJobShrinkRequest request = new SubmitAiGenerationWithSuperResolutionJobShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.InputAssets))
+            {
+                request.InputAssetsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.InputAssets, "InputAssets", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.JobParams))
+            {
+                request.JobParamsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.JobParams, "JobParams", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SuperResolution))
+            {
+                request.SuperResolutionShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SuperResolution, "SuperResolution", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AspectRatio))
+            {
+                query["AspectRatio"] = request.AspectRatio;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Duration))
+            {
+                query["Duration"] = request.Duration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputAssetsShrink))
+            {
+                query["InputAssets"] = request.InputAssetsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobParamsShrink))
+            {
+                query["JobParams"] = request.JobParamsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobType))
+            {
+                query["JobType"] = request.JobType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["Prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resolution))
+            {
+                query["Resolution"] = request.Resolution;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SuperResolutionShrink))
+            {
+                query["SuperResolution"] = request.SuperResolutionShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitAiGenerationWithSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitAiGenerationWithSuperResolutionJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// SubmitAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public async Task<SubmitAiGenerationWithSuperResolutionJobResponse> SubmitAiGenerationWithSuperResolutionJobWithOptionsAsync(SubmitAiGenerationWithSuperResolutionJobRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SubmitAiGenerationWithSuperResolutionJobShrinkRequest request = new SubmitAiGenerationWithSuperResolutionJobShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.InputAssets))
+            {
+                request.InputAssetsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.InputAssets, "InputAssets", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.JobParams))
+            {
+                request.JobParamsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.JobParams, "JobParams", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SuperResolution))
+            {
+                request.SuperResolutionShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SuperResolution, "SuperResolution", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AspectRatio))
+            {
+                query["AspectRatio"] = request.AspectRatio;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Duration))
+            {
+                query["Duration"] = request.Duration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputAssetsShrink))
+            {
+                query["InputAssets"] = request.InputAssetsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobParamsShrink))
+            {
+                query["JobParams"] = request.JobParamsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobType))
+            {
+                query["JobType"] = request.JobType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Model))
+            {
+                query["Model"] = request.Model;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["Prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resolution))
+            {
+                query["Resolution"] = request.Resolution;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SuperResolutionShrink))
+            {
+                query["SuperResolution"] = request.SuperResolutionShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitAiGenerationWithSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitAiGenerationWithSuperResolutionJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public SubmitAiGenerationWithSuperResolutionJobResponse SubmitAiGenerationWithSuperResolutionJob(SubmitAiGenerationWithSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitAiGenerationWithSuperResolutionJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitAiGenerationWithSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAiGenerationWithSuperResolutionJobResponse
+        /// </returns>
+        public async Task<SubmitAiGenerationWithSuperResolutionJobResponse> SubmitAiGenerationWithSuperResolutionJobAsync(SubmitAiGenerationWithSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitAiGenerationWithSuperResolutionJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an intelligent landscape-to-portrait video conversion job.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1013,12 +1945,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交视频智能横竖屏转换</para>
+        /// <para>Submits an intelligent landscape-to-portrait video conversion job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。</para>
+        /// <para>Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1076,12 +2008,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交视频智能横竖屏转换</para>
+        /// <para>Submits an intelligent landscape-to-portrait video conversion job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。</para>
+        /// <para>Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1099,12 +2031,12 @@ namespace AlibabaCloud.SDK.Aiad20261022
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>提交视频智能横竖屏转换</para>
+        /// <para>Submits an intelligent landscape-to-portrait video conversion job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。</para>
+        /// <para>Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1118,6 +2050,186 @@ namespace AlibabaCloud.SDK.Aiad20261022
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await SubmitVideoAutoFlipJobWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoSuperResolutionJobResponse
+        /// </returns>
+        public SubmitVideoSuperResolutionJobResponse SubmitVideoSuperResolutionJobWithOptions(SubmitVideoSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlgoType))
+            {
+                query["AlgoType"] = request.AlgoType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MediaId))
+            {
+                query["MediaId"] = request.MediaId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Strength))
+            {
+                query["Strength"] = request.Strength;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetResolution))
+            {
+                query["TargetResolution"] = request.TargetResolution;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            {
+                query["UserData"] = request.UserData;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitVideoSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitVideoSuperResolutionJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoSuperResolutionJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoSuperResolutionJobResponse
+        /// </returns>
+        public async Task<SubmitVideoSuperResolutionJobResponse> SubmitVideoSuperResolutionJobWithOptionsAsync(SubmitVideoSuperResolutionJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlgoType))
+            {
+                query["AlgoType"] = request.AlgoType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MediaId))
+            {
+                query["MediaId"] = request.MediaId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Strength))
+            {
+                query["Strength"] = request.Strength;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetResolution))
+            {
+                query["TargetResolution"] = request.TargetResolution;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserData))
+            {
+                query["UserData"] = request.UserData;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitVideoSuperResolutionJob",
+                Version = "2026-10-22",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitVideoSuperResolutionJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoSuperResolutionJobResponse
+        /// </returns>
+        public SubmitVideoSuperResolutionJobResponse SubmitVideoSuperResolutionJob(SubmitVideoSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitVideoSuperResolutionJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitVideoSuperResolutionJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitVideoSuperResolutionJobResponse
+        /// </returns>
+        public async Task<SubmitVideoSuperResolutionJobResponse> SubmitVideoSuperResolutionJobAsync(SubmitVideoSuperResolutionJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitVideoSuperResolutionJobWithOptionsAsync(request, runtime);
         }
 
     }

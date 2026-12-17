@@ -10,8 +10,11 @@ namespace AlibabaCloud.SDK.Aiad20261022.Models
 {
     public class ConfirmUploadRequest : TeaModel {
         /// <summary>
-        /// <para>上传记录业务句柄；值是服务端返回的字符串，不是自增主键。</para>
+        /// <para>The upload record ID, which can be used to confirm the upload or reference the file.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>upl_5811457b1f3949239c7183159b67a2ec</para>
         /// </summary>
         [NameInMap("UploadRecordId")]
         [Validation(Required=false)]

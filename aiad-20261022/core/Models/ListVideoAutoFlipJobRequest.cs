@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiad20261022.Models
 {
     public class ListVideoAutoFlipJobRequest : TeaModel {
         /// <summary>
-        /// <para>页码，从 1 开始，省略默认 1，显式 null 不合法。偏移量 (PageNumber-1)*PageSize 不得超过 2147483647。</para>
+        /// <para>The page number. Pages start from 1. Default value: 1. An explicit null value is invalid. The offset, which is calculated by using the formula (PageNumber - 1) × PageSize, cannot exceed 2147483647. Minimum value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Aiad20261022.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>每页数量，省略默认 20，显式 null 不合法。</para>
+        /// <para>The number of entries per page. Default value: 20. An explicit null value is invalid. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Aiad20261022.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>按任务状态筛选：CREATED、EXECUTING、FINISHED、FAILED；不区分大小写，忽略首尾空白，不传或空白查询全部。不得含控制字符。为保留后端大小写兼容性，此处不配置平台严格枚举。</para>
+        /// <para>Filters tasks by status. Valid values: CREATED, EXECUTING, FINISHED, and FAILED. The value is case-insensitive, and leading and trailing spaces are ignored. If you do not specify this parameter or leave it empty, all tasks are queried. The value cannot contain control characters and can be up to 32 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FINISHED</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Aiad20261022.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>可选的展示错误语言，例如 zh-CN、en-US；只影响展示文案，不改变错误码或任务状态。</para>
+        /// <para>The optional language for displaying error messages, such as zh-CN or en-US. This parameter only affects the displayed text and does not change the error code or task status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh-CN</para>

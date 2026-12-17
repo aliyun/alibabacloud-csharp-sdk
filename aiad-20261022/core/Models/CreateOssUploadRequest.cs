@@ -10,31 +10,43 @@ namespace AlibabaCloud.SDK.Aiad20261022.Models
 {
     public class CreateOssUploadRequest : TeaModel {
         /// <summary>
-        /// <para>幂等提交键；同一次逻辑请求重试保持不变，新请求换新值。具体必填性见本行。</para>
+        /// <para>The client token that is used to ensure idempotence. Keep the same value for retries of the same logical request, and use a new value for a new request. The value can be up to 128 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>559042c9-b928-4aec-ba5f-44bbf6e81ba6</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>扩展名，按配置白名单校验，可使用 .png / .mp4 等。</para>
+        /// <para>The file name extension, such as <c>.png</c> or <c>.mp4</c>.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>.png</para>
         /// </summary>
         [NameInMap("FileExt")]
         [Validation(Required=false)]
         public string FileExt { get; set; }
 
         /// <summary>
-        /// <para>文件名；媒资查询结果中为可下载名称。</para>
+        /// <para>The name of the file to be uploaded. The value can be up to 256 characters in length.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>travel-cup.png</para>
         /// </summary>
         [NameInMap("FileName")]
         [Validation(Required=false)]
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>业务用途标记，非空且最长 64 字符；不是 MIME Type 枚举。</para>
+        /// <para>The business purpose tag of the file. The value must be 1 to 64 characters in length.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ImageInput</para>
         /// </summary>
         [NameInMap("FileType")]
         [Validation(Required=false)]

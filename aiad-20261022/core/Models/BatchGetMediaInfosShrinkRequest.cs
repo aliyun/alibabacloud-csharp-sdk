@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Aiad20261022.Models
 {
     public class BatchGetMediaInfosShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>媒资 ID 数组。</para>
+        /// <para>The array of media asset IDs to query. A maximum of 100 items are allowed, and duplicate items count towards the limit. If an empty array is passed, both result lists are empty.</para>
         /// </summary>
         [NameInMap("MediaIds")]
         [Validation(Required=false)]
