@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
 {
     public class CustomerNoteListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial returned by the POP API when the RAM user lacks the required permissions.</para>
+        /// <para>The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
         public CustomerNoteListResponseBodyData Data { get; set; }
         public class CustomerNoteListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The details of the access denial returned by the POP API when the RAM user lacks the required permissions.</para>
+            /// <para>The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public string CreatorName { get; set; }
 
                 /// <summary>
-                /// <para>The creation time. Format: yyyy-MM-dd HH:mm:ss.</para>
+                /// <para>The time when the note was created. Format: yyyy-MM-dd HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-07-17 12:18:23</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
                 public long? NoteId { get; set; }
 
                 /// <summary>
-                /// <para>The note type. Valid value: CUSTOMER.</para>
+                /// <para>The note type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CUSTOMER</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Agency20250227.Models
             public string Msg { get; set; }
 
             /// <summary>
-            /// <para><b>[Deprecated]</b> The pagination information compatible with the legacy fenxiao-service API.</para>
+            /// <para><b>[Deprecated]</b> The pagination information compatible with the legacy API.</para>
             /// </summary>
             [NameInMap("PageInfo")]
             [Validation(Required=false)]

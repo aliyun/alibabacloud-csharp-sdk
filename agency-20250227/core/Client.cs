@@ -413,7 +413,7 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the customer note list by using paging.</para>
+        /// <para>Queries the list of customer notes by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -463,7 +463,7 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the customer note list by using paging.</para>
+        /// <para>Queries the list of customer notes by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -513,7 +513,7 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the customer note list by using paging.</para>
+        /// <para>Queries the list of customer notes by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -531,7 +531,7 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the customer note list by using paging.</para>
+        /// <para>Queries the list of customer notes by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2041,7 +2041,1395 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>外呼-分页查询外呼记录列表</para>
+        /// <para>Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceDetailResponse
+        /// </returns>
+        public IntelligenceDetailResponse IntelligenceDetailWithOptions(IntelligenceDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceDetailResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceDetailResponse
+        /// </returns>
+        public async Task<IntelligenceDetailResponse> IntelligenceDetailWithOptionsAsync(IntelligenceDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceDetailResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceDetailResponse
+        /// </returns>
+        public IntelligenceDetailResponse IntelligenceDetail(IntelligenceDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return IntelligenceDetailWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceDetailResponse
+        /// </returns>
+        public async Task<IntelligenceDetailResponse> IntelligenceDetailAsync(IntelligenceDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await IntelligenceDetailWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch feedback for intelligence groups.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceFeedbackRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceFeedbackResponse
+        /// </returns>
+        public IntelligenceFeedbackResponse IntelligenceFeedbackWithOptions(IntelligenceFeedbackRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackInfo))
+            {
+                body["FeedbackInfo"] = request.FeedbackInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackJson))
+            {
+                body["FeedbackJson"] = request.FeedbackJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpportunityId))
+            {
+                body["OpportunityId"] = request.OpportunityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpportunityName))
+            {
+                body["OpportunityName"] = request.OpportunityName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetStatus))
+            {
+                body["TargetStatus"] = request.TargetStatus;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceFeedback",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceFeedbackResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch feedback for intelligence groups.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceFeedbackRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceFeedbackResponse
+        /// </returns>
+        public async Task<IntelligenceFeedbackResponse> IntelligenceFeedbackWithOptionsAsync(IntelligenceFeedbackRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackInfo))
+            {
+                body["FeedbackInfo"] = request.FeedbackInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackJson))
+            {
+                body["FeedbackJson"] = request.FeedbackJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpportunityId))
+            {
+                body["OpportunityId"] = request.OpportunityId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpportunityName))
+            {
+                body["OpportunityName"] = request.OpportunityName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetStatus))
+            {
+                body["TargetStatus"] = request.TargetStatus;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceFeedback",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceFeedbackResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch feedback for intelligence groups.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceFeedbackRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceFeedbackResponse
+        /// </returns>
+        public IntelligenceFeedbackResponse IntelligenceFeedback(IntelligenceFeedbackRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return IntelligenceFeedbackWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits batch feedback for intelligence groups.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceFeedbackRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceFeedbackResponse
+        /// </returns>
+        public async Task<IntelligenceFeedbackResponse> IntelligenceFeedbackAsync(IntelligenceFeedbackRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await IntelligenceFeedbackWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the intelligence records grouped by customer.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// IntelligenceListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceListResponse
+        /// </returns>
+        public IntelligenceListResponse IntelligenceListWithOptions(IntelligenceListRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            IntelligenceListShrinkRequest request = new IntelligenceListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.IntelligenceStatusList))
+            {
+                request.IntelligenceStatusListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.IntelligenceStatusList, "IntelligenceStatusList", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountName))
+            {
+                body["AccountName"] = request.AccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                body["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                body["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmployeeAccountName))
+            {
+                body["EmployeeAccountName"] = request.EmployeeAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FollowDaysMax))
+            {
+                body["FollowDaysMax"] = request.FollowDaysMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FollowDaysMin))
+            {
+                body["FollowDaysMin"] = request.FollowDaysMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateEnd))
+            {
+                body["GmtCreateEnd"] = request.GmtCreateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateStart))
+            {
+                body["GmtCreateStart"] = request.GmtCreateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntelligenceName))
+            {
+                body["IntelligenceName"] = request.IntelligenceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntelligenceStatusListShrink))
+            {
+                body["IntelligenceStatusList"] = request.IntelligenceStatusListShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderDirection))
+            {
+                body["OrderDirection"] = request.OrderDirection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderField))
+            {
+                body["OrderField"] = request.OrderField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                body["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the intelligence records grouped by customer.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// IntelligenceListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceListResponse
+        /// </returns>
+        public async Task<IntelligenceListResponse> IntelligenceListWithOptionsAsync(IntelligenceListRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            IntelligenceListShrinkRequest request = new IntelligenceListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.IntelligenceStatusList))
+            {
+                request.IntelligenceStatusListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.IntelligenceStatusList, "IntelligenceStatusList", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccountName))
+            {
+                body["AccountName"] = request.AccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                body["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                body["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EmployeeAccountName))
+            {
+                body["EmployeeAccountName"] = request.EmployeeAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FollowDaysMax))
+            {
+                body["FollowDaysMax"] = request.FollowDaysMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FollowDaysMin))
+            {
+                body["FollowDaysMin"] = request.FollowDaysMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateEnd))
+            {
+                body["GmtCreateEnd"] = request.GmtCreateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateStart))
+            {
+                body["GmtCreateStart"] = request.GmtCreateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntelligenceName))
+            {
+                body["IntelligenceName"] = request.IntelligenceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IntelligenceStatusListShrink))
+            {
+                body["IntelligenceStatusList"] = request.IntelligenceStatusListShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderDirection))
+            {
+                body["OrderDirection"] = request.OrderDirection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderField))
+            {
+                body["OrderField"] = request.OrderField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                body["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the intelligence records grouped by customer.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceListResponse
+        /// </returns>
+        public IntelligenceListResponse IntelligenceList(IntelligenceListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return IntelligenceListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the intelligence records grouped by customer.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceListResponse
+        /// </returns>
+        public async Task<IntelligenceListResponse> IntelligenceListAsync(IntelligenceListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await IntelligenceListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceProcessRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceProcessRecordsResponse
+        /// </returns>
+        public IntelligenceProcessRecordsResponse IntelligenceProcessRecordsWithOptions(IntelligenceProcessRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceProcessRecords",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceProcessRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceProcessRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceProcessRecordsResponse
+        /// </returns>
+        public async Task<IntelligenceProcessRecordsResponse> IntelligenceProcessRecordsWithOptionsAsync(IntelligenceProcessRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
+            {
+                body["GroupId"] = request.GroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "IntelligenceProcessRecords",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<IntelligenceProcessRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceProcessRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceProcessRecordsResponse
+        /// </returns>
+        public IntelligenceProcessRecordsResponse IntelligenceProcessRecords(IntelligenceProcessRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return IntelligenceProcessRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// IntelligenceProcessRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// IntelligenceProcessRecordsResponse
+        /// </returns>
+        public async Task<IntelligenceProcessRecordsResponse> IntelligenceProcessRecordsAsync(IntelligenceProcessRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await IntelligenceProcessRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a lead based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsDetailResponse
+        /// </returns>
+        public LeadsDetailResponse LeadsDetailWithOptions(LeadsDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsDetailResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a lead based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsDetailResponse
+        /// </returns>
+        public async Task<LeadsDetailResponse> LeadsDetailWithOptionsAsync(LeadsDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsDetailResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a lead based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsDetailResponse
+        /// </returns>
+        public LeadsDetailResponse LeadsDetail(LeadsDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return LeadsDetailWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a lead based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsDetailResponse
+        /// </returns>
+        public async Task<LeadsDetailResponse> LeadsDetailAsync(LeadsDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await LeadsDetailWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsListResponse
+        /// </returns>
+        public LeadsListResponse LeadsListWithOptions(LeadsListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssignedEmpId))
+            {
+                body["AssignedEmpId"] = request.AssignedEmpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                body["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                body["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateEnd))
+            {
+                body["GmtCreateEnd"] = request.GmtCreateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateStart))
+            {
+                body["GmtCreateStart"] = request.GmtCreateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtProtectionEndEnd))
+            {
+                body["GmtProtectionEndEnd"] = request.GmtProtectionEndEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtProtectionEndStart))
+            {
+                body["GmtProtectionEndStart"] = request.GmtProtectionEndStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsName))
+            {
+                body["LeadsName"] = request.LeadsName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsStatus))
+            {
+                body["LeadsStatus"] = request.LeadsStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsTag))
+            {
+                body["LeadsTag"] = request.LeadsTag;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderDirection))
+            {
+                body["OrderDirection"] = request.OrderDirection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderField))
+            {
+                body["OrderField"] = request.OrderField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                body["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsListResponse
+        /// </returns>
+        public async Task<LeadsListResponse> LeadsListWithOptionsAsync(LeadsListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssignedEmpId))
+            {
+                body["AssignedEmpId"] = request.AssignedEmpId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                body["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerName))
+            {
+                body["CustomerName"] = request.CustomerName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateEnd))
+            {
+                body["GmtCreateEnd"] = request.GmtCreateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtCreateStart))
+            {
+                body["GmtCreateStart"] = request.GmtCreateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtProtectionEndEnd))
+            {
+                body["GmtProtectionEndEnd"] = request.GmtProtectionEndEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GmtProtectionEndStart))
+            {
+                body["GmtProtectionEndStart"] = request.GmtProtectionEndStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsName))
+            {
+                body["LeadsName"] = request.LeadsName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsStatus))
+            {
+                body["LeadsStatus"] = request.LeadsStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsTag))
+            {
+                body["LeadsTag"] = request.LeadsTag;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderDirection))
+            {
+                body["OrderDirection"] = request.OrderDirection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OrderField))
+            {
+                body["OrderField"] = request.OrderField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                body["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsListResponse
+        /// </returns>
+        public LeadsListResponse LeadsList(LeadsListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return LeadsListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsListResponse
+        /// </returns>
+        public async Task<LeadsListResponse> LeadsListAsync(LeadsListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await LeadsListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the feedback records for a lead by lead ID, sorted in descending order by time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsProcessRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsProcessRecordsResponse
+        /// </returns>
+        public LeadsProcessRecordsResponse LeadsProcessRecordsWithOptions(LeadsProcessRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsProcessRecords",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsProcessRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the feedback records for a lead by lead ID, sorted in descending order by time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsProcessRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsProcessRecordsResponse
+        /// </returns>
+        public async Task<LeadsProcessRecordsResponse> LeadsProcessRecordsWithOptionsAsync(LeadsProcessRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsProcessRecords",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsProcessRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the feedback records for a lead by lead ID, sorted in descending order by time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsProcessRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsProcessRecordsResponse
+        /// </returns>
+        public LeadsProcessRecordsResponse LeadsProcessRecords(LeadsProcessRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return LeadsProcessRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the feedback records for a lead by lead ID, sorted in descending order by time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsProcessRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsProcessRecordsResponse
+        /// </returns>
+        public async Task<LeadsProcessRecordsResponse> LeadsProcessRecordsAsync(LeadsProcessRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await LeadsProcessRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the registration records of a lead customer based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsReportRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsReportRecordsResponse
+        /// </returns>
+        public LeadsReportRecordsResponse LeadsReportRecordsWithOptions(LeadsReportRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                body["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsReportRecords",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsReportRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the registration records of a lead customer based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsReportRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsReportRecordsResponse
+        /// </returns>
+        public async Task<LeadsReportRecordsResponse> LeadsReportRecordsWithOptionsAsync(LeadsReportRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                body["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsReportRecords",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsReportRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the registration records of a lead customer based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsReportRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsReportRecordsResponse
+        /// </returns>
+        public LeadsReportRecordsResponse LeadsReportRecords(LeadsReportRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return LeadsReportRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the registration records of a lead customer based on the lead ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsReportRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsReportRecordsResponse
+        /// </returns>
+        public async Task<LeadsReportRecordsResponse> LeadsReportRecordsAsync(LeadsReportRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await LeadsReportRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits lead feedback information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsSubmitFeedbackRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsSubmitFeedbackResponse
+        /// </returns>
+        public LeadsSubmitFeedbackResponse LeadsSubmitFeedbackWithOptions(LeadsSubmitFeedbackRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackInfo))
+            {
+                body["FeedbackInfo"] = request.FeedbackInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackJson))
+            {
+                body["FeedbackJson"] = request.FeedbackJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsStatus))
+            {
+                body["LeadsStatus"] = request.LeadsStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NoIntentionReason))
+            {
+                body["NoIntentionReason"] = request.NoIntentionReason;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsSubmitFeedback",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsSubmitFeedbackResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits lead feedback information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsSubmitFeedbackRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsSubmitFeedbackResponse
+        /// </returns>
+        public async Task<LeadsSubmitFeedbackResponse> LeadsSubmitFeedbackWithOptionsAsync(LeadsSubmitFeedbackRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackInfo))
+            {
+                body["FeedbackInfo"] = request.FeedbackInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FeedbackJson))
+            {
+                body["FeedbackJson"] = request.FeedbackJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsId))
+            {
+                body["LeadsId"] = request.LeadsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LeadsStatus))
+            {
+                body["LeadsStatus"] = request.LeadsStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NoIntentionReason))
+            {
+                body["NoIntentionReason"] = request.NoIntentionReason;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "LeadsSubmitFeedback",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<LeadsSubmitFeedbackResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits lead feedback information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsSubmitFeedbackRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsSubmitFeedbackResponse
+        /// </returns>
+        public LeadsSubmitFeedbackResponse LeadsSubmitFeedback(LeadsSubmitFeedbackRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return LeadsSubmitFeedbackWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits lead feedback information.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// LeadsSubmitFeedbackRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// LeadsSubmitFeedbackResponse
+        /// </returns>
+        public async Task<LeadsSubmitFeedbackResponse> LeadsSubmitFeedbackAsync(LeadsSubmitFeedbackRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await LeadsSubmitFeedbackWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2137,7 +3525,7 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>外呼-分页查询外呼记录列表</para>
+        /// <para>Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2233,7 +3621,7 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>外呼-分页查询外呼记录列表</para>
+        /// <para>Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2251,7 +3639,7 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>外呼-分页查询外呼记录列表</para>
+        /// <para>Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.</para>
         /// </summary>
         /// 
         /// <param name="request">
