@@ -31,6 +31,7 @@ namespace AlibabaCloud.SDK.Cms20190101
                 {"ap-northeast-2", "metrics.ap-northeast-2.aliyuncs.com"},
                 {"ap-northeast-1", "metrics.ap-northeast-1.aliyuncs.com"},
                 {"ap-southeast-1", "metrics.ap-southeast-1.aliyuncs.com"},
+                {"ap-southeast-2", "metrics.ap-southeast-2.aliyuncs.com"},
                 {"ap-southeast-3", "metrics.ap-southeast-3.aliyuncs.com"},
                 {"ap-southeast-5", "metrics.ap-southeast-5.aliyuncs.com"},
                 {"ap-southeast-6", "metrics.ap-southeast-6.aliyuncs.com"},
@@ -43,6 +44,8 @@ namespace AlibabaCloud.SDK.Cms20190101
                 {"cn-shanghai", "metrics.cn-shanghai.aliyuncs.com"},
                 {"cn-hongkong", "metrics.cn-hongkong.aliyuncs.com"},
                 {"cn-shenzhen", "metrics.cn-shenzhen.aliyuncs.com"},
+                {"cn-nanjing", "metrics.cn-nanjing.aliyuncs.com"},
+                {"cn-fuzhou", "metrics.cn-fuzhou.aliyuncs.com"},
                 {"cn-chengdu", "metrics.cn-chengdu.aliyuncs.com"},
                 {"cn-guangzhou", "metrics.cn-guangzhou.aliyuncs.com"},
                 {"cn-huhehaote", "metrics.cn-huhehaote.aliyuncs.com"},
@@ -50,8 +53,10 @@ namespace AlibabaCloud.SDK.Cms20190101
                 {"us-southeast-1", "metrics.us-southeast-1.aliyuncs.com"},
                 {"eu-west-1", "metrics.eu-west-1.aliyuncs.com"},
                 {"eu-west-2", "metrics.eu-west-2.aliyuncs.com"},
+                {"eu-west-3", "metrics.eu-west-3.aliyuncs.com"},
                 {"eu-central-1", "metrics.eu-central-1.aliyuncs.com"},
                 {"us-east-1", "metrics.us-east-1.aliyuncs.com"},
+                {"sa-east-1", "metrics.sa-east-1.aliyuncs.com"},
                 {"us-west-1", "metrics.us-west-1.aliyuncs.com"},
                 {"na-south-1", "metrics.na-south-1.aliyuncs.com"},
                 {"me-east-1", "metrics.me-east-1.aliyuncs.com"},
@@ -4957,7 +4962,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Deletes a monitoring data export configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5005,7 +5010,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Deletes a monitoring data export configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5053,7 +5058,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Deletes a monitoring data export configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5077,7 +5082,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Deletes a monitoring data export configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7238,7 +7243,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7293,7 +7298,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7348,7 +7353,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7371,7 +7376,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
+        /// <para>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <c>InstanceId</c> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10633,7 +10638,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Queries the monitoring data export list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10685,7 +10690,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Queries the monitoring data export list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10737,7 +10742,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Queries the monitoring data export list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10761,7 +10766,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>exporteroutput</para>
+        /// <para>Queries the monitoring data export list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10790,7 +10795,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// <para>This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named <c>Rule_01</c> with the ID <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10847,7 +10852,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// <para>This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named <c>Rule_01</c> with the ID <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10904,7 +10909,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// <para>This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named <c>Rule_01</c> with the ID <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10933,7 +10938,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <c>Rule_01</c> and the ID is <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
+        /// <para>This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named <c>Rule_01</c> with the ID <c>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14509,6 +14514,110 @@ namespace AlibabaCloud.SDK.Cms20190101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeMetricTopWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries all metric units.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeMetricUnitListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeMetricUnitListResponse
+        /// </returns>
+        public DescribeMetricUnitListResponse DescribeMetricUnitListWithOptions(DescribeMetricUnitListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeMetricUnitList",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeMetricUnitListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries all metric units.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeMetricUnitListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeMetricUnitListResponse
+        /// </returns>
+        public async Task<DescribeMetricUnitListResponse> DescribeMetricUnitListWithOptionsAsync(DescribeMetricUnitListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeMetricUnitList",
+                Version = "2019-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeMetricUnitListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries all metric units.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeMetricUnitListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeMetricUnitListResponse
+        /// </returns>
+        public DescribeMetricUnitListResponse DescribeMetricUnitList(DescribeMetricUnitListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeMetricUnitListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries all metric units.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeMetricUnitListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeMetricUnitListResponse
+        /// </returns>
+        public async Task<DescribeMetricUnitListResponse> DescribeMetricUnitListAsync(DescribeMetricUnitListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeMetricUnitListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -24273,7 +24382,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
+        /// <para>Invokes the PutExporterRule operation to create or modify export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24341,7 +24450,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
+        /// <para>Invokes the PutExporterRule operation to create or modify export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24409,7 +24518,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
+        /// <para>Invokes the PutExporterRule operation to create or modify export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24433,7 +24542,7 @@ namespace AlibabaCloud.SDK.Cms20190101
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the PutExporterRule API operation to create or modify data export rules.</para>
+        /// <para>Invokes the PutExporterRule operation to create or modify export rules.</para>
         /// </summary>
         /// 
         /// <param name="request">

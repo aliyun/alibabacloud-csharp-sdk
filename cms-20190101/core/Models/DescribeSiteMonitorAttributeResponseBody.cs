@@ -1169,6 +1169,12 @@ namespace AlibabaCloud.SDK.Cms20190101.Models
                 }
 
                 /// <summary>
+                /// <para>Specifies whether page elements are allowed to fail to load. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><c>false</c>: Page elements are allowed to fail to load.</description></item>
+                /// <item><description><c>true</c>: Page elements are not allowed to fail to load.</description></item>
+                /// </list>
+                /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
                 /// </summary>
