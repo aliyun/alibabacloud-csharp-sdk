@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
 {
     public class CreateVideoTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code of the request processing. <c>OK</c> indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.</para>
+        /// <para>The result code of the request. A value of OK indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The video generation task information, including the task ID, task type, current status, and submission time. The value is <c>null</c> if the call fails.</para>
+        /// <para>The video generation task information, including the task ID, task type, current status, and submission time. The value is null if the call fails.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The task end time in ISO 8601 format with the time zone offset, such as <c>2026-11-20T20:01:00+08:00</c>. This parameter can be empty if the task has not ended.</para>
+            /// <para>The task end time in ISO 8601 format with the time zone offset, such as 2026-11-20T20:01:00+08:00. This parameter is empty if the task has not ended.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-20T20:01:00+08:00</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as <c>2026-11-19T00:00:00+08:00</c>.</para>
+            /// <para>The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as 2026-11-19T00:00:00+08:00.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-19T00:00:00+08:00</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string SubmitTime { get; set; }
 
             /// <summary>
-            /// <para>The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.</para>
+            /// <para>The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tsk_8a7247f39b2c4d80a6e51c70fd93b142</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The task status. Valid values: <c>PENDING</c> for waiting to be processed, <c>RUNNING</c> for processing, <c>SUCCEEDED</c> for success, <c>FAILED</c> for failure, and <c>CANCELED</c> for canceled.</para>
+            /// <para>The task status. Valid values: PENDING (waiting to be processed), RUNNING (being processed), SUCCEEDED (successful), FAILED (failed), and CANCELED (canceled).</para>
             /// 
             /// <b>Example:</b>
             /// <para>FAILED</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string TaskStatus { get; set; }
 
             /// <summary>
-            /// <para>The task type. For video generation tasks created by this operation, the value is <c>VIDEO_GENERATION</c>.</para>
+            /// <para>The task type. For video generation tasks created by this operation, the value is VIDEO_GENERATION.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VIDEO_GENERATION</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
         }
 
         /// <summary>
-        /// <para>The result description of the API call. The value is <c>SUCCESS</c> if the call is successful, or the cause of failure if the call fails.</para>
+        /// <para>The result description of the API call. The value is SUCCESS if the call is successful, or the cause of the failure if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.</para>
+        /// <para>The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo-request-001</para>

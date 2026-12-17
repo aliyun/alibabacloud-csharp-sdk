@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The information about the viral video replication task created in this call, including the task ID and current status. If the task has failed, this object may also contain the task error details. The value is null if the call fails.</para>
+        /// <para>The information about the viral video replication task created in this call, including the task ID and current status. If the task has failed, it may also include task error details. The value is null if the call fails.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public CreateViralReplicaTaskResponseBodyData Data { get; set; }
         public class CreateViralReplicaTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The task-level error code. This parameter is returned when an error occurs during task processing and an error code is available. You can use this parameter together with message in the same object for troubleshooting.</para>
+            /// <para>The task-level error code. Returned when an error occurs during task processing and an error code is available. Can be used together with message in the same object for troubleshooting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InvalidParameter</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The task end time in ISO 8601 format with the UTC+8 time zone offset. This parameter is omitted if the task has not ended.</para>
+            /// <para>The task end time in ISO 8601 format with the UTC+8 time zone offset. Omitted if the task has not ended.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-20T20:01:00+08:00</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The task-level error description. This parameter is returned when error details are available to explain the cause of the replication task failure.</para>
+            /// <para>The task-level error description. Returned when error details are available to explain the cause of the replication task failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Input material URL is unavailable or expired</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string SubmitTime { get; set; }
 
             /// <summary>
-            /// <para>The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.</para>
+            /// <para>The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>task_example_001</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The task status. PENDING indicates that the task is waiting to be processed. RUNNING indicates that the task is being processed. SUCCEEDED indicates that the task is successful. FAILED indicates that the task failed. CANCELED indicates that the task is canceled.</para>
+            /// <para>The task status. PENDING indicates waiting to be processed, RUNNING indicates being processed, SUCCEEDED indicates success, FAILED indicates failure, and CANCELED indicates canceled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FAILED</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.</para>
+        /// <para>The request ID of the API call. Provide this value when troubleshooting call issues. Use data.taskId to query the task progress.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo-request-001</para>
