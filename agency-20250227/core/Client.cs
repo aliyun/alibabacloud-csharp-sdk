@@ -1049,6 +1049,554 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the basic details of a customer (basic information block).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerBasicDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerBasicDetailResponse
+        /// </returns>
+        public GetCustomerBasicDetailResponse GetCustomerBasicDetailWithOptions(GetCustomerBasicDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerBasicDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerBasicDetailResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the basic details of a customer (basic information block).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerBasicDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerBasicDetailResponse
+        /// </returns>
+        public async Task<GetCustomerBasicDetailResponse> GetCustomerBasicDetailWithOptionsAsync(GetCustomerBasicDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerBasicDetail",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerBasicDetailResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the basic details of a customer (basic information block).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerBasicDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerBasicDetailResponse
+        /// </returns>
+        public GetCustomerBasicDetailResponse GetCustomerBasicDetail(GetCustomerBasicDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetCustomerBasicDetailWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the basic details of a customer (basic information block).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerBasicDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerBasicDetailResponse
+        /// </returns>
+        public async Task<GetCustomerBasicDetailResponse> GetCustomerBasicDetailAsync(GetCustomerBasicDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetCustomerBasicDetailWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the customer invitations for a registration record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerInvitationListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerInvitationListResponse
+        /// </returns>
+        public GetCustomerInvitationListResponse GetCustomerInvitationListWithOptions(GetCustomerInvitationListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordId))
+            {
+                query["RecordId"] = request.RecordId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerInvitationList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerInvitationListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the customer invitations for a registration record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerInvitationListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerInvitationListResponse
+        /// </returns>
+        public async Task<GetCustomerInvitationListResponse> GetCustomerInvitationListWithOptionsAsync(GetCustomerInvitationListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RecordId))
+            {
+                query["RecordId"] = request.RecordId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerInvitationList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerInvitationListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the customer invitations for a registration record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerInvitationListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerInvitationListResponse
+        /// </returns>
+        public GetCustomerInvitationListResponse GetCustomerInvitationList(GetCustomerInvitationListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetCustomerInvitationListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the customer invitations for a registration record.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerInvitationListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerInvitationListResponse
+        /// </returns>
+        public async Task<GetCustomerInvitationListResponse> GetCustomerInvitationListAsync(GetCustomerInvitationListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetCustomerInvitationListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the customers associated with a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// GetCustomerListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerListResponse
+        /// </returns>
+        public GetCustomerListResponse GetCustomerListWithOptions(GetCustomerListRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetCustomerListShrinkRequest request = new GetCustomerListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.GlobalConsumptionTag))
+            {
+                request.GlobalConsumptionTagShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.GlobalConsumptionTag, "GlobalConsumptionTag", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.MaasConsumptionTag))
+            {
+                request.MaasConsumptionTagShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.MaasConsumptionTag, "MaasConsumptionTag", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMax))
+            {
+                query["CashBalanceMax"] = request.CashBalanceMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMin))
+            {
+                query["CashBalanceMin"] = request.CashBalanceMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerAccount))
+            {
+                query["CustomerAccount"] = request.CustomerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerClassification))
+            {
+                query["CustomerClassification"] = request.CustomerClassification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerRebateType))
+            {
+                query["CustomerRebateType"] = request.CustomerRebateType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GlobalConsumptionTagShrink))
+            {
+                query["GlobalConsumptionTag"] = request.GlobalConsumptionTagShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsNewCustomer))
+            {
+                query["IsNewCustomer"] = request.IsNewCustomer;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaasConsumptionTagShrink))
+            {
+                query["MaasConsumptionTag"] = request.MaasConsumptionTagShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaasLibraryType))
+            {
+                query["MaasLibraryType"] = request.MaasLibraryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentNotificationStatus))
+            {
+                query["PaymentNotificationStatus"] = request.PaymentNotificationStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMax))
+            {
+                query["PendingInvoiceAmountMax"] = request.PendingInvoiceAmountMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMin))
+            {
+                query["PendingInvoiceAmountMin"] = request.PendingInvoiceAmountMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlanReleaseDateEnd))
+            {
+                query["PlanReleaseDateEnd"] = request.PlanReleaseDateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlanReleaseDateStart))
+            {
+                query["PlanReleaseDateStart"] = request.PlanReleaseDateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlanReleaseReason))
+            {
+                query["PlanReleaseReason"] = request.PlanReleaseReason;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RealName))
+            {
+                query["RealName"] = request.RealName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportType))
+            {
+                query["ReportType"] = request.ReportType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the customers associated with a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// GetCustomerListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerListResponse
+        /// </returns>
+        public async Task<GetCustomerListResponse> GetCustomerListWithOptionsAsync(GetCustomerListRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            GetCustomerListShrinkRequest request = new GetCustomerListShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.GlobalConsumptionTag))
+            {
+                request.GlobalConsumptionTagShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.GlobalConsumptionTag, "GlobalConsumptionTag", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.MaasConsumptionTag))
+            {
+                request.MaasConsumptionTagShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.MaasConsumptionTag, "MaasConsumptionTag", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMax))
+            {
+                query["CashBalanceMax"] = request.CashBalanceMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMin))
+            {
+                query["CashBalanceMin"] = request.CashBalanceMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerAccount))
+            {
+                query["CustomerAccount"] = request.CustomerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerClassification))
+            {
+                query["CustomerClassification"] = request.CustomerClassification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerRebateType))
+            {
+                query["CustomerRebateType"] = request.CustomerRebateType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GlobalConsumptionTagShrink))
+            {
+                query["GlobalConsumptionTag"] = request.GlobalConsumptionTagShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsNewCustomer))
+            {
+                query["IsNewCustomer"] = request.IsNewCustomer;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaasConsumptionTagShrink))
+            {
+                query["MaasConsumptionTag"] = request.MaasConsumptionTagShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaasLibraryType))
+            {
+                query["MaasLibraryType"] = request.MaasLibraryType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentNotificationStatus))
+            {
+                query["PaymentNotificationStatus"] = request.PaymentNotificationStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMax))
+            {
+                query["PendingInvoiceAmountMax"] = request.PendingInvoiceAmountMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMin))
+            {
+                query["PendingInvoiceAmountMin"] = request.PendingInvoiceAmountMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlanReleaseDateEnd))
+            {
+                query["PlanReleaseDateEnd"] = request.PlanReleaseDateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlanReleaseDateStart))
+            {
+                query["PlanReleaseDateStart"] = request.PlanReleaseDateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PlanReleaseReason))
+            {
+                query["PlanReleaseReason"] = request.PlanReleaseReason;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RealName))
+            {
+                query["RealName"] = request.RealName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportType))
+            {
+                query["ReportType"] = request.ReportType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the customers associated with a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerListResponse
+        /// </returns>
+        public GetCustomerListResponse GetCustomerList(GetCustomerListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetCustomerListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the customers associated with a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerListResponse
+        /// </returns>
+        public async Task<GetCustomerListResponse> GetCustomerListAsync(GetCustomerListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetCustomerListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries partner customer acquisition orders.</para>
         /// </summary>
         /// 
@@ -1325,6 +1873,238 @@ namespace AlibabaCloud.SDK.Agency20250227
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries a list of customer registration records by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerReportListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerReportListResponse
+        /// </returns>
+        public GetCustomerReportListResponse GetCustomerReportListWithOptions(GetCustomerReportListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplyType))
+            {
+                query["ApplyType"] = request.ApplyType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerAccount))
+            {
+                query["CustomerAccount"] = request.CustomerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportInvalidTimeEnd))
+            {
+                query["ReportInvalidTimeEnd"] = request.ReportInvalidTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportInvalidTimeStart))
+            {
+                query["ReportInvalidTimeStart"] = request.ReportInvalidTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportName))
+            {
+                query["ReportName"] = request.ReportName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportStatus))
+            {
+                query["ReportStatus"] = request.ReportStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportTimeEnd))
+            {
+                query["ReportTimeEnd"] = request.ReportTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportTimeStart))
+            {
+                query["ReportTimeStart"] = request.ReportTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneType))
+            {
+                query["SceneType"] = request.SceneType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubmittedByAccount))
+            {
+                query["SubmittedByAccount"] = request.SubmittedByAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubmittedByName))
+            {
+                query["SubmittedByName"] = request.SubmittedByName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerReportList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerReportListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of customer registration records by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerReportListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerReportListResponse
+        /// </returns>
+        public async Task<GetCustomerReportListResponse> GetCustomerReportListWithOptionsAsync(GetCustomerReportListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplyType))
+            {
+                query["ApplyType"] = request.ApplyType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerAccount))
+            {
+                query["CustomerAccount"] = request.CustomerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportInvalidTimeEnd))
+            {
+                query["ReportInvalidTimeEnd"] = request.ReportInvalidTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportInvalidTimeStart))
+            {
+                query["ReportInvalidTimeStart"] = request.ReportInvalidTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportName))
+            {
+                query["ReportName"] = request.ReportName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportStatus))
+            {
+                query["ReportStatus"] = request.ReportStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportTimeEnd))
+            {
+                query["ReportTimeEnd"] = request.ReportTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportTimeStart))
+            {
+                query["ReportTimeStart"] = request.ReportTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SceneType))
+            {
+                query["SceneType"] = request.SceneType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubmittedByAccount))
+            {
+                query["SubmittedByAccount"] = request.SubmittedByAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubmittedByName))
+            {
+                query["SubmittedByName"] = request.SubmittedByName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCustomerReportList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCustomerReportListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of customer registration records by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerReportListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerReportListResponse
+        /// </returns>
+        public GetCustomerReportListResponse GetCustomerReportList(GetCustomerReportListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetCustomerReportListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of customer registration records by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCustomerReportListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCustomerReportListResponse
+        /// </returns>
+        public async Task<GetCustomerReportListResponse> GetCustomerReportListAsync(GetCustomerReportListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetCustomerReportListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Downloads the commission details of international partners.</para>
         /// </summary>
         /// 
@@ -1513,6 +2293,254 @@ namespace AlibabaCloud.SDK.Agency20250227
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetIntlCommissionDetailFileListWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of released customers for a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetReleasedCustomerListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetReleasedCustomerListResponse
+        /// </returns>
+        public GetReleasedCustomerListResponse GetReleasedCustomerListWithOptions(GetReleasedCustomerListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActualReleaseDateEnd))
+            {
+                query["ActualReleaseDateEnd"] = request.ActualReleaseDateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActualReleaseDateStart))
+            {
+                query["ActualReleaseDateStart"] = request.ActualReleaseDateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActualReleaseReason))
+            {
+                query["ActualReleaseReason"] = request.ActualReleaseReason;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMax))
+            {
+                query["CashBalanceMax"] = request.CashBalanceMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMin))
+            {
+                query["CashBalanceMin"] = request.CashBalanceMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerAccount))
+            {
+                query["CustomerAccount"] = request.CustomerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerClassification))
+            {
+                query["CustomerClassification"] = request.CustomerClassification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerRebateType))
+            {
+                query["CustomerRebateType"] = request.CustomerRebateType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentNotificationStatus))
+            {
+                query["PaymentNotificationStatus"] = request.PaymentNotificationStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMax))
+            {
+                query["PendingInvoiceAmountMax"] = request.PendingInvoiceAmountMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMin))
+            {
+                query["PendingInvoiceAmountMin"] = request.PendingInvoiceAmountMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RealName))
+            {
+                query["RealName"] = request.RealName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportType))
+            {
+                query["ReportType"] = request.ReportType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetReleasedCustomerList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetReleasedCustomerListResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of released customers for a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetReleasedCustomerListRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetReleasedCustomerListResponse
+        /// </returns>
+        public async Task<GetReleasedCustomerListResponse> GetReleasedCustomerListWithOptionsAsync(GetReleasedCustomerListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActualReleaseDateEnd))
+            {
+                query["ActualReleaseDateEnd"] = request.ActualReleaseDateEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActualReleaseDateStart))
+            {
+                query["ActualReleaseDateStart"] = request.ActualReleaseDateStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActualReleaseReason))
+            {
+                query["ActualReleaseReason"] = request.ActualReleaseReason;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessRelationType))
+            {
+                query["BusinessRelationType"] = request.BusinessRelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMax))
+            {
+                query["CashBalanceMax"] = request.CashBalanceMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CashBalanceMin))
+            {
+                query["CashBalanceMin"] = request.CashBalanceMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerAccount))
+            {
+                query["CustomerAccount"] = request.CustomerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerClassification))
+            {
+                query["CustomerClassification"] = request.CustomerClassification;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerPk))
+            {
+                query["CustomerPk"] = request.CustomerPk;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomerRebateType))
+            {
+                query["CustomerRebateType"] = request.CustomerRebateType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["PageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentNotificationStatus))
+            {
+                query["PaymentNotificationStatus"] = request.PaymentNotificationStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMax))
+            {
+                query["PendingInvoiceAmountMax"] = request.PendingInvoiceAmountMax;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PendingInvoiceAmountMin))
+            {
+                query["PendingInvoiceAmountMin"] = request.PendingInvoiceAmountMin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RealName))
+            {
+                query["RealName"] = request.RealName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportType))
+            {
+                query["ReportType"] = request.ReportType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetReleasedCustomerList",
+                Version = "2025-02-27",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetReleasedCustomerListResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of released customers for a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetReleasedCustomerListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetReleasedCustomerListResponse
+        /// </returns>
+        public GetReleasedCustomerListResponse GetReleasedCustomerList(GetReleasedCustomerListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetReleasedCustomerListWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of released customers for a partner.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetReleasedCustomerListRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetReleasedCustomerListResponse
+        /// </returns>
+        public async Task<GetReleasedCustomerListResponse> GetReleasedCustomerListAsync(GetReleasedCustomerListRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetReleasedCustomerListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
