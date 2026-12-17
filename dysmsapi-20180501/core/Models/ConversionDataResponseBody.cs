@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Status code. Returning OK means the request was successful. For other error codes, please refer to the <a href="https://help.aliyun.com/document_detail/180674.html">Error codes</a> list.</para>
+        /// <para>The status code. A value of OK indicates that the request is successful. For other error codes, see <a href="https://www.alibabacloud.com/help/zh/doc-detail/180674.html">Error codes</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

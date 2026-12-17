@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
 {
     public class SendMessageToGlobeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The sender ID returned.</para>
+        /// <para>The sender ID. The value is the sender ID that you specified in the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alicloud321</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>The ID of the message.</para>
+        /// <para>The message ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1008030300****</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string MessageId { get; set; }
 
         /// <summary>
-        /// <para>The details about the mobile phone number of the recipient.</para>
+        /// <para>The details of the phone number.</para>
         /// </summary>
         [NameInMap("NumberDetail")]
         [Validation(Required=false)]
         public SendMessageToGlobeResponseBodyNumberDetail NumberDetail { get; set; }
         public class SendMessageToGlobeResponseBodyNumberDetail : TeaModel {
             /// <summary>
-            /// <para>The carrier that owns the mobile phone number.</para>
+            /// <para>The carrier network to which the phone number belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CMI</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
             public string Carrier { get; set; }
 
             /// <summary>
-            /// <para>The country to which the mobile phone number belongs.</para>
+            /// <para>The country to which the phone number belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>China</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
             public string Country { get; set; }
 
             /// <summary>
-            /// <para>The region to which the mobile phone number belongs.</para>
+            /// <para>The region to which the phone number belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HongKong</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F655A8D5-B967-440B-8683-DAD6FF8DE990</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status code of the delivery request.</para>
+        /// <para>The submit status code of the text message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ResponseCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the delivery request status.</para>
+        /// <para>The description of the submit status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The SMS Send Request was accepted</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ResponseDescription { get; set; }
 
         /// <summary>
-        /// <para>The number of messages that incurred fees.</para>
+        /// <para>The number of billed message segments.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string Segments { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone number to which the message was sent.</para>
+        /// <para>The recipient phone number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1380000****</para>

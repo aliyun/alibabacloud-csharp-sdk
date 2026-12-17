@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
 {
     public class SendMessageWithTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the channel.</para>
+        /// <para>The channel ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5739</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>The signature. To query the signature, log on to the <a href="https://sms-intl.console.aliyun.com/overview">Short Message Service (SMS) console</a> and navigate to the <b>Signatures</b> tab of the <b>Go China</b> page.</para>
+        /// <para>The sender identifier. Specify the name of the text message signature. You can log on to the <a href="https://sms-intl.console.aliyun.com/overview">Short Message Service console</a>, choose <b>Send to Chinese Mainland</b> &gt; <b>Signatures</b>, and view the signature name in the signature list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>The extension code of the MO message.</para>
+        /// <para>The extension code for upstream text messages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>90999</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string SmsUpExtendCode { get; set; }
 
         /// <summary>
-        /// <para>The code of the message template. To query the code, log on to the <a href="https://sms-intl.console.aliyun.com/overview">SMS console</a> and navigate to the <b>Templates</b> tab of the <b>Go China</b> page.</para>
+        /// <para>The code of the text message template. You can log on to the <a href="https://sms-intl.console.aliyun.com/overview">Short Message Service console</a>, choose <b>Send to Chinese Mainland</b> &gt; <b>Message Templates</b>, and view the template code in the template list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The value of the variable in the message template. If a variable exists in the template, the parameter is required.</para>
+        /// <para>The actual values of the variables in the text message template. This parameter is required if the template contains variables.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;code&quot;:&quot;1234&quot;,&quot;product&quot;:&quot;ytx&quot;}</para>
@@ -62,8 +62,8 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string TemplateParam { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone number to which the message is sent. You must add the country code to the beginning of the mobile phone number. Example: 861503871\<em>\</em>\<em>\</em>.</para>
-        /// <para>For more information, see <a href="https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.367279cbwQFoeM">Dialing codes</a>.</para>
+        /// <para>The phone number of the recipient. Format: country code + phone number. Example: 861503871****.</para>
+        /// <para>For more information about country codes, see <a href="https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes">Dialing codes</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string To { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the message.</para>
+        /// <para>The validity period of the text message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

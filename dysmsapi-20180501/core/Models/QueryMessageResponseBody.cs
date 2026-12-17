@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
 {
     public class QueryMessageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the message.</para>
+        /// <para>The delivery status code of the SMS message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DELIVERED</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The description of the SMS delivery status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ErrorDescription { get; set; }
 
         /// <summary>
-        /// <para>The content of the message.</para>
+        /// <para>The content of the SMS message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Hello!</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the message.</para>
+        /// <para>The message ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1008030xxx3003</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string MessageId { get; set; }
 
         /// <summary>
-        /// <para>The details about the mobile phone number.</para>
+        /// <para>The number details.</para>
         /// </summary>
         [NameInMap("NumberDetail")]
         [Validation(Required=false)]
         public QueryMessageResponseBodyNumberDetail NumberDetail { get; set; }
         public class QueryMessageResponseBodyNumberDetail : TeaModel {
             /// <summary>
-            /// <para>The carrier that owns the mobile phone number.</para>
+            /// <para>The carrier network to which the number belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CMI</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
             public string Carrier { get; set; }
 
             /// <summary>
-            /// <para>The country to which the mobile phone number belongs.</para>
+            /// <para>The country to which the number belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>China</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
             public string Country { get; set; }
 
             /// <summary>
-            /// <para>The region to which the mobile phone number belongs.</para>
+            /// <para>The region to which the number belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HongKong</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         }
 
         /// <summary>
-        /// <para>The time when the delivery receipt was received from the carrier.</para>
+        /// <para>The time when the carrier receipt is received for the sent SMS message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Mon, 24 Dec 2018 16:58:22 +0800</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ReceiveDate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F655A8D5-B967-440B-8683-DAD6FF8D28D0</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status code of the delivery request.</para>
+        /// <para>The submission status of the SMS message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ResponseCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the delivery request status.</para>
+        /// <para>The detailed description of the SMS submission status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The SMS Send Request was accepted</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ResponseDescription { get; set; }
 
         /// <summary>
-        /// <para>The time when the message was sent to the carrier.</para>
+        /// <para>The time when the SMS message is forwarded to the carrier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Mon, 24 Dec 2018 16:58:22 +0800</para>
@@ -139,11 +139,11 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string SendDate { get; set; }
 
         /// <summary>
-        /// <para>The delivery status of the message.</para>
+        /// <para>The delivery status of the SMS message. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: The message was sent.</description></item>
-        /// <item><description>2: The message failed to be sent.</description></item>
-        /// <item><description>3: The message is being sent.</description></item>
+        /// <item><description>1: Delivered.</description></item>
+        /// <item><description>2: Delivery failed. </description></item>
+        /// <item><description>3: Delivering.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone number to which the message was sent.</para>
+        /// <para>The recipient number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6581xxx810</para>

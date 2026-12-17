@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
 {
     public class QueryMessageRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the message.</para>
+        /// <para>The message ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

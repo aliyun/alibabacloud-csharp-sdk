@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
 {
     public class BatchSendMessageToGlobeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of the mobile phone numbers that failed to receive the messages.</para>
+        /// <para>The list of numbers to which the text messages failed to be sent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;931520581****&quot;,&quot;931530581****&quot;]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string FailedList { get; set; }
 
         /// <summary>
-        /// <para>The sender ID that was returned. The API operation returns the sender ID that you have specified in the request parameters.</para>
+        /// <para>The sender ID. The value is the sender ID that you specified in the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alicloud321</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>The ID of the sent message.</para>
+        /// <para>The IDs of the messages that were successfully sent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;123****&quot;,&quot;124****&quot;]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string MessageIdList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F655A8D5-B967-440B-8683-DAD6FF8D28D3</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. If OK is returned, the request is successful. For more information, see <a href="https://help.aliyun.com/document_detail/180674.html">Error codes</a>.</para>
+        /// <para>The response code. A value of OK indicates that the request is successful. For other error codes, see <a href="https://www.alibabacloud.com/help/zh/short-message-service/latest/error-codes">Error codes</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ResponseCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the status code.</para>
+        /// <para>The description of the response code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The SMS Send Request was accepted</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ResponseDescription { get; set; }
 
         /// <summary>
-        /// <para>The number of sent messages.</para>
+        /// <para>The number of text messages that were successfully sent.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

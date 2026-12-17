@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
 {
     public class SendMessageToGlobeRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the channel.</para>
+        /// <para>The channel ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3790</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone number of the sender. You can also specify a sender ID. The sender ID can contain both letters and digits. If it does, the ID must be between 1 to 11 characters in length. If the sender ID contains only digits, it must be 1 to 15 characters in length.</para>
+        /// <para>The sender ID. Sender IDs are supported and can contain only digits and letters. A sender ID that contains letters can be up to 11 characters in length, and a sender ID that contains only digits can be up to 15 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alicloud321</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string From { get; set; }
 
         /// <summary>
-        /// <para>The content of the message.</para>
+        /// <para>The content of the text message.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the messaging campaign. It must be 1 to 255 characters in length. The ID is the value of the TaskId field in the delivery receipt of the message.</para>
+        /// <para>The task ID. The ID can be up to 255 characters in length. You can obtain the task ID from the TaskId field in the text message receipt.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123****789</para>
@@ -51,10 +51,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone number to which the message is sent. You must add the dialing code to the beginning of the mobile phone number. Example: 8521245567\<em>\</em>\<em>\</em>.</para>
-        /// <para>For more information, see <a href="https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.48b940a1PFYRMz">Dialing codes</a>.</para>
+        /// <para>The recipient phone number. Format: <c>Country code+Phone number</c>. Example: 8521245567****.</para>
+        /// <para>For more information about country codes, see <a href="https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes">Dialing codes</a>.</para>
         /// <remarks>
-        /// <para> You cannot call the SendMessageToGlobe operation to send messages to the Chinese mainland.</para>
+        /// <para>The SendMessageToGlobe operation does not support sending text messages to the Chinese mainland.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -65,12 +65,23 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         [Validation(Required=false)]
         public string To { get; set; }
 
+        /// <summary>
+        /// <para>The message type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>OTP: verification code message.</description></item>
+        /// <item><description>NOTIFY: notification message.</description></item>
+        /// <item><description>MKT: promotional message.</description></item>
+        /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>NOTIFY</para>
+        /// </summary>
         [NameInMap("Type")]
         [Validation(Required=false)]
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the message. Unit: seconds.</para>
+        /// <para>The validity period of the text message. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>600</para>

@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
 {
     public class SmsConversionRequest : TeaModel {
         /// <summary>
-        /// <para>The time when the OTP message was delivered. The value is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>The timestamp when the message was delivered to the recipient. The value must be a UNIX timestamp in milliseconds.</para>
         /// <list type="bullet">
-        /// <item><description>If you leave the parameter empty, the current timestamp is specified by default.</description></item>
-        /// <item><description>If you specify the parameter, the timestamp must be greater than the message sending time and less than the current timestamp.</description></item>
+        /// <item><description><para>If you do not specify this parameter, the current timestamp is used by default.</para>
+        /// </description></item>
+        /// <item><description><para>If you specify this parameter, the timestamp must be later than the time when the message was sent and earlier than the current timestamp.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public long? ConversionTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether customers replied to the OTP message. Valid values: true and false.</para>
+        /// <para>Specifies whether the user replied to the message you sent. Set this parameter to true if the user replied to the message. Otherwise, set this parameter to false.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +37,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public bool? Delivered { get; set; }
 
         /// <summary>
-        /// <para>The ID of the OTP message.</para>
+        /// <para>The message ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1008030300****</para>
@@ -45,8 +47,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20180501.Models
         public string MessageId { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone number of the recipient. You must add the dialing code to the beginning of the mobile phone number.</para>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/158400.html">Dialing codes</a>.</para>
+        /// <para>The phone number of the recipient. The number must be in the format of country code + phone number. For more information about country codes, see <a href="https://help.aliyun.com/document_detail/158400.html">Country codes</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8521245567****</para>
