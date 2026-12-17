@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryAnalysisJobListRequest : TeaModel {
         /// <summary>
-        /// <para>The template analysis job ID list.</para>
+        /// <para>The IDs of the template analysis jobs.</para>
+        /// <list type="bullet">
+        /// <item><description>You can query up to 10 jobs at a time.</description></item>
+        /// <item><description>Separate multiple IDs with commas (,).</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

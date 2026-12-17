@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class CreateFpShotDBRequest : TeaModel {
         /// <summary>
-        /// <para>The configurations of the media fingerprint library. By default, this parameter is left empty. You can customize the configurations based on your business requirements. The value must be a string in the JSON format.</para>
+        /// <para>The configuration of the fingerprint library. Default value: empty. You can customize the configuration. The value is a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -20,27 +20,37 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The description of the media fingerprint library.</para>
+        /// <para>The description of the DNA library.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The library is a text fingerprint library.</para>
+        /// <para>This is a text DNA library</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The model ID of the media fingerprint library. To create a text fingerprint library, set the parameter to <b>11</b>. To create a video fingerprint library, set the parameter to <b>12</b>. To create an audio fingerprint library, set the parameter to <b>13</b>. To create an image fingerprint library, set the parameter to <b>14</b>.</para>
+        /// <para>The model ID of the DNA library.</para>
+        /// <list type="bullet">
+        /// <item><description><para>The model ID for text DNA is <b>11</b> (deprecated).</para>
+        /// </description></item>
+        /// <item><description><para>The model ID for video DNA is <b>12</b>.</para>
+        /// </description></item>
+        /// <item><description><para>The model ID for audio DNA is <b>13</b>.</para>
+        /// </description></item>
+        /// <item><description><para>The model ID for image DNA is <b>14</b> (deprecated).</para>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>11</para>
+        /// <para>12</para>
         /// </summary>
         [NameInMap("ModelId")]
         [Validation(Required=false)]
         public int? ModelId { get; set; }
 
         /// <summary>
-        /// <para>The name of the media fingerprint library.</para>
+        /// <para>The name of the DNA library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

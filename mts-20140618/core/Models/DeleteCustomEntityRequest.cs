@@ -10,6 +10,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class DeleteCustomEntityRequest : TeaModel {
         /// <summary>
+        /// <para>The custom type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>landmark: custom landmark.</para>
+        /// </description></item>
+        /// <item><description><para>object: custom object.</para>
+        /// </description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +27,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Algorithm { get; set; }
 
         /// <summary>
+        /// <para>The ID of the custom library entity.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -30,6 +38,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string CustomEntityId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the custom library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

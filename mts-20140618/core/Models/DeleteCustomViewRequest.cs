@@ -10,6 +10,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class DeleteCustomViewRequest : TeaModel {
         /// <summary>
+        /// <para>The custom type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>landmark: custom landmark.</description></item>
+        /// <item><description>object: custom object.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +25,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Algorithm { get; set; }
 
         /// <summary>
+        /// <para>The ID of the entity in the custom library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -30,6 +36,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string CustomEntityId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the custom library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,6 +47,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string CustomGroupId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the view image for the entity in the custom library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

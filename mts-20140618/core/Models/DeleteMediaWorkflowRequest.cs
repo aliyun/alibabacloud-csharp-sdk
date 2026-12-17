@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class DeleteMediaWorkflowRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the media workflow that you want to delete. To obtain the ID of the media workflow, you can log on to the <b>ApsaraVideo Media Processing (MPS) console</b> and choose <b>Workflows</b> &gt; <b>Workflow Settings</b> in the left-side navigation pane.</para>
+        /// <para>The ID of the media workflow to be deleted. You can obtain the ID by choosing <b>MPS console</b> &gt; <b>Workflows</b> &gt; <b>Workflow settings</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

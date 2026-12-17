@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the MPS queues that you want to query. To view the IDs, you can log on to the <b>MPS console</b> and choose <b>Global Settings</b> &gt; <b>Pipelines</b> in the left-side navigation pane. You can query up to 10 MPS queues at a time. Separate multiple IDs of MPS queues with commas (,).</para>
+        /// <para>The IDs of the MPS queues to query. You can obtain the IDs by choosing <b>MPS Console</b> &gt; <b>Global Settings</b> &gt; <b>MPS Queues</b> in the console. You can query up to 10 MPS queues at a time. Separate multiple IDs with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

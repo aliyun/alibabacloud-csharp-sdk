@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryFpShotJobListRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range within which the jobs to be queried were created. </para>
+        /// <para>The latest job creation time.</para>
         /// <list type="bullet">
-        /// <item><description>Specify the time in the ISO 8601 standard in the</description></item>
-        /// <item><description>YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.</description></item>
+        /// <item><description>The time must be in UTC and conform to the ISO 8601 standard.</description></item>
+        /// <item><description>Format: YYYY-MM-DDThh:mm:ssZ.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string EndOfJobCreatedTimeRange { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media fingerprint analysis job that you want to query. To view the job ID, log on to the <a href="https://mps.console.aliyun.com/overview">ApsaraVideo Media Processing (MPS) console</a>, click <b>Tasks</b> in the left-side navigation pane, and then click the <b>Video DNA</b> tab on the Tasks page. You can query up to 10 media fingerprint analysis jobs at a time. Separate multiple job IDs with commas (,).</para>
+        /// <para>The list of DNA job IDs to query. We recommend that you query up to 10 job IDs at a time. Separate multiple job IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>88c6ca184c0e47098a5b665e2a12****</para>
@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string JobIds { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page. </para>
+        /// <para>The maximum number of entries to return per page.</para>
         /// <list type="bullet">
-        /// <item><description>Default value: <b>10</b>.</description></item>
-        /// <item><description>Valid values: <b>1 to 100</b>.</description></item>
+        /// <item><description>Default value: 10.</description></item>
+        /// <item><description>Valid values: 1 to 30.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? MaximumPageSize { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of the query results. You do not need to specify this parameter in the first request. The response to the first request contains this parameter, which you add to the next request.</para>
+        /// <para>The token for the next page. You do not need to specify this parameter in the first request. The service returns this token, and you can use it in the second request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16f01ad6175e4230ac42bb5182cd****</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the MPS queue. To view the ID of the MPS queue, log on to the <a href="https://mps.console.aliyun.com/overview">MPS console</a> and choose <b>Global Settings</b> &gt; <b>Pipelines</b> in the left-side navigation pane.</para>
+        /// <para>The ID of the MPS queue. You can obtain the ID by choosing <b>Global Settings</b> &gt; <b>MPS Queues and Callbacks</b> in the <a href="https://mps.console.aliyun.com/overview"><b>ApsaraVideo Media Processing console</b></a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b11c171cced04565b1f38f1ecc39****</para>
@@ -84,10 +84,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range within which the jobs to be queried were created. </para>
+        /// <para>The earliest job creation time.</para>
         /// <list type="bullet">
-        /// <item><description>Specify the time in the ISO 8601 standard in the</description></item>
-        /// <item><description>YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.</description></item>
+        /// <item><description>The time must be in UTC and conform to the ISO 8601 standard.</description></item>
+        /// <item><description>Format: YYYY-MM-DDThh:mm:ssZ.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -98,13 +98,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string StartOfJobCreatedTimeRange { get; set; }
 
         /// <summary>
-        /// <para>The status of the jobs to be queried. Valid values:</para>
+        /// <para>The status of the jobs to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>All</b>: all jobs.</description></item>
-        /// <item><description><b>Queuing</b>: the jobs that are being queued.</description></item>
-        /// <item><description><b>Analysing</b>: the jobs that are in progress.</description></item>
-        /// <item><description><b>Fail</b>: failed jobs.</description></item>
-        /// <item><description><b>Success</b>: successful jobs.</description></item>
+        /// <item><description>All: all jobs</description></item>
+        /// <item><description>Queuing: queuing</description></item>
+        /// <item><description>Analysing: analyzing</description></item>
+        /// <item><description>Fail: failed</description></item>
+        /// <item><description>Success: successful</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

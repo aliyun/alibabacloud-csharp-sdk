@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class UpdateTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The transmuxing configurations. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">MuxConfig</a> parameter of the &quot;Parameter details&quot; topic.</para>
+        /// <para>The audio stream configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Audio details</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Codec&quot;:&quot;aac&quot;,&quot;Samplerate&quot;:&quot;44100&quot;,&quot;Bitrate&quot;:&quot;500&quot;,&quot;Channels&quot;:&quot;2&quot;}</para>
@@ -20,7 +20,16 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Audio { get; set; }
 
         /// <summary>
-        /// <para>The configurations of the video stream. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">Video</a> parameter of the &quot;Parameter details&quot; topic.</para>
+        /// <para>The container format. It is a JSON object. Default value: <b>mp4</b>.</para>
+        /// <list type="bullet">
+        /// <item><description><para>Video transcoding supports FLV, MP4, HLS (M3U8+TS), and MPEG-DASH (MPD+fMP4).</para>
+        /// </description></item>
+        /// <item><description><para>Audio transcoding supports MP3, MP4, OGG, FLAC, and M4A.</para>
+        /// </description></item>
+        /// <item><description><para>Image formats support GIF and WebP.</para>
+        /// </description></item>
+        /// </list>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Container details</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Format&quot;:&quot;mp4&quot;}</para>
@@ -30,7 +39,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Container { get; set; }
 
         /// <summary>
-        /// <para>The general transcoding configurations. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">TransConfig</a> parameter of the &quot;Parameter details&quot; topic.</para>
+        /// <para>The muxing configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">MuxConfig details</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Segment&quot;:{&quot;Duration&quot;:&quot;10&quot;}}</para>
@@ -40,13 +49,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string MuxConfig { get; set; }
 
         /// <summary>
-        /// <para>The container format. The value is a JSON object. Default format: <b>MP4</b>.</para>
-        /// <list type="bullet">
-        /// <item><description>Video formats: FLV, MP4, HLS (M3U8 + TS), and MPEG-DASH (MPD + fMP4)</description></item>
-        /// <item><description>Audio formats: MP3, MP4, OGG, FLAC, and M4A</description></item>
-        /// <item><description>Images formats: GIF and WebP</description></item>
-        /// </list>
-        /// <para>For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">Container</a> parameter of the &quot;Parameter details&quot; topic.</para>
+        /// <para>The name of the template. The maximum length is 128 bytes.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +76,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the template. The name can be up to 128 bytes in length.</para>
+        /// <para>The ID of the template. You can obtain the ID from the response parameters of <a href="https://help.aliyun.com/document_detail/213306.html">Create a custom transcoding template</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -84,7 +87,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The general transcoding configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">TransConfig</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;TransMode&quot;:&quot;onepass&quot;}</para>
@@ -94,7 +97,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string TransConfig { get; set; }
 
         /// <summary>
-        /// <para>The configurations of the audio stream. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">Audio</a> parameter of the &quot;Parameter details&quot; topic.</para>
+        /// <para>The video stream configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Video details</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Codec&quot;:&quot;H.264&quot;,&quot;Profile&quot;:&quot;high&quot;,&quot;Bitrate&quot;:&quot;500&quot;,&quot;Crf&quot;:&quot;15&quot;,&quot;Width&quot;:&quot;256&quot;,&quot;Height&quot;:&quot;800&quot;,&quot;Fps&quot;:&quot;25&quot;,&quot;Gop&quot;:&quot;10&quot;}</para>

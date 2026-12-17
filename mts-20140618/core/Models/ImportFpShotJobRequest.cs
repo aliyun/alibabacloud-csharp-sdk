@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class ImportFpShotJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the text fingerprint library to which the text file is imported. You can specify only one job of importing text files to a text fingerprint library at a time. You can obtain the library ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">CreateFpShotDB</a> operation.</para>
+        /// <para>The ID of the DNA library. It is used to import text features in batches. A library can process only one import job in parallel. You can obtain the ID from the response parameters of <a href="https://help.aliyun.com/document_detail/170149.html">Submit a DNA library creation job</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string FpDBId { get; set; }
 
         /// <summary>
-        /// <para>The job configurations. The value must be a JSON object. Example: <c>{&quot;SaveType&quot;:&quot;onlysave&quot;}</c>. The <c>SaveType</c> field indicates the storage type. Valid values of the SaveType field:</para>
+        /// <para>The import configuration. The value is a JSON object. Example: <c>{&quot;SaveType&quot;:&quot;onlysave&quot;}</c>. The <c>SaveType</c> field specifies the storage type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>save</b>: The fingerprints of the text file are saved to the text fingerprint library only if the text file is not duplicated with content in the text fingerprint library.</description></item>
-        /// <item><description><b>onlysave</b>: The fingerprints of the text file are saved to the text fingerprint library.</description></item>
+        /// <item><description><para><b>save</b>: Deduplicates and imports data.</para>
+        /// </description></item>
+        /// <item><description><para><b>onlysave</b>: Imports data without deduplication.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -36,14 +38,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string FpImportConfig { get; set; }
 
         /// <summary>
-        /// <para>The Object Storage Service (OSS) URL of the text file to be imported to the text fingerprint library. The value must be a JSON object. Example: {&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.flv&quot;}.</para>
+        /// <para>The OSS address of the import file. The value is a JSON object. Example: <c>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.txt&quot;}</c>.</para>
         /// <remarks>
-        /// <para>The OSS bucket must reside in the same region as your MPS service.</para>
+        /// <para>The region of the OSS bucket must be the same as the region where ApsaraVideo Media Processing (MPS) is deployed.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{“Bucket”:”example-bucket”,“Location”:”oss-cn-shanghai”,“Object”:”example.txt”}</para>
+        /// <para>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.txt&quot;}</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
@@ -58,7 +60,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ApsaraVideo Media Processing (MPS) queue. To view the ID of the MPS queue, perform the following steps: Log on to the <b>MPS console</b>. In the left-side navigation pane, choose <b>Global Settings</b> &gt; <b>Pipelines</b>. The MPS queue is associated with a specified Message Service (MNS) topic. You can submit jobs for different services to different MPS queues. If you do not specify this parameter, the job is submitted to the default MPS queue and no MNS topic is associated with the MPS queue.</para>
+        /// <para>The ID of the MPS queue. You can obtain the ID from the <b>MPS console</b> &gt; <b>Global Settings</b> &gt; <b>MPS Queues</b> page. It is used to distinguish business and bind message notifications. If this parameter is not specified, the default MPS queue is used and no message notification is bound.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ae687c02fe944327ba9631e50da2****</para>
@@ -76,7 +78,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The user-defined data. The value can contain letters, digits, and special characters. The value can be up to 128 bytes in length.</para>
+        /// <para>The custom user data. It supports Chinese characters, English letters, digits, and special characters. The maximum length is 128 bytes.</para>
         /// </summary>
         [NameInMap("UserData")]
         [Validation(Required=false)]

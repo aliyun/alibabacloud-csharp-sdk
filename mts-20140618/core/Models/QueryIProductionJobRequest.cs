@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryIProductionJobRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the intelligent production job that you want to query. You can obtain the job ID from the response of the <a href="https://help.aliyun.com/document_detail/170216.html">SubmitMediaProducingJob</a> operation.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>88c6ca184c0e432bbf5b665e2a15****</para>
         /// </summary>

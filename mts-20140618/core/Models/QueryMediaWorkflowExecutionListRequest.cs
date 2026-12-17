@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the media workflow execution instances. To obtain the instance ID, log on to the <b>ApsaraVideo Media Processing (MPS) console</b> and choose <b>Workflows</b> &gt; <b>Execution Instances</b> in the left-side navigation pane. Separate multiple IDs with commas (,). You can query a maximum of 10 media workflow execution instances at a time.</para>
+        /// <para>The list of media workflow execution instance IDs. You can obtain the IDs by choosing <b>MPS console</b> &gt; <b>Workflow management</b> &gt; <b>Execution instances</b>. Separate multiple IDs with commas (,). You can query up to 10 IDs at a time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

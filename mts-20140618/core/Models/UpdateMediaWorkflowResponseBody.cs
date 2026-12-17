@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public UpdateMediaWorkflowResponseBodyMediaWorkflow MediaWorkflow { get; set; }
         public class UpdateMediaWorkflowResponseBodyMediaWorkflow : TeaModel {
             /// <summary>
-            /// <para>The time when the media workflow was created.</para>
+            /// <para>The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2016-04-01T05:29:38Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the media workflow that is updated.</para>
+            /// <para>The ID of the updated media workflow.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6307eb0d3f85477882d205aa040f****</para>
@@ -49,8 +49,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             /// <summary>
             /// <para>The state of the media workflow. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Inactive</b>: The media workflow is disabled.</description></item>
-            /// <item><description><b>Active</b>: The media workflow is enabled.</description></item>
+            /// <item><description><para><b>Inactive</b>: The workflow is disabled.</para>
+            /// </description></item>
+            /// <item><description><para><b>Active</b>: The workflow is enabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -69,7 +71,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             ///             &quot;Act-Start&quot;: {
             ///                   &quot;Parameters&quot;: {
             ///                         &quot;PipelineId&quot;: &quot;130266f58161436a80bf07cb12c8****&quot;,
-            ///                         &quot;InputFile&quot;: &quot;{\&quot;Bucket\&quot;: \&quot;example-bucket-<b><b>\&quot;,\&quot;Location\&quot;: \&quot;cn-shanghai\&quot;}&quot;
+            ///                         &quot;InputFile&quot;: &quot;{&quot;Bucket&quot;: &quot;example-bucket-<b><b>&quot;,&quot;Location&quot;: &quot;cn-shanghai&quot;}&quot;
             ///                   },
             ///                   &quot;Type&quot;: &quot;Start&quot;
             ///             },
@@ -79,7 +81,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             ///             },
             ///             &quot;Act-Transcode-M3U8&quot;: {
             ///                   &quot;Parameters&quot;: {
-            ///                         &quot;Outputs&quot;: &quot;[{\&quot;Object\&quot;:\&quot;transcode/{ObjectPrefix}{FileName}\&quot;,\&quot;TemplateId\&quot;: \&quot;957d1719ee85ed6527b90cf62726</b></b>\&quot;}]&quot;,
+            ///                         &quot;Outputs&quot;: &quot;[{&quot;Object&quot;:&quot;transcode/{ObjectPrefix}{FileName}&quot;,&quot;TemplateId&quot;: &quot;957d1719ee85ed6527b90cf62726</b></b>&quot;}]&quot;,
             ///                         &quot;OutputBucket&quot;: &quot;example-bucket-****&quot;,
             ///                         &quot;OutputLocation&quot;: &quot;cn-shanghai&quot;
             ///                   },
@@ -102,10 +104,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Topology { get; set; }
 
             /// <summary>
-            /// <para>The trigger mode of the media workflow. Valid values:</para>
+            /// <para>The trigger mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>OssAutoTrigger</b>: The media workflow is automatically triggered.</description></item>
-            /// <item><description><b>NotInAuto</b>: The media workflow is not automatically triggered.</description></item>
+            /// <item><description><para><b>OssAutoTrigger</b>: Automatically triggers the workflow.</para>
+            /// </description></item>
+            /// <item><description><para><b>NotInAuto</b>: Does not automatically trigger the workflow.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

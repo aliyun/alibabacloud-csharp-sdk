@@ -12,9 +12,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         /// <summary>
         /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Purge</b>: clears the media fingerprint library. The content in the library is deleted, but the library is not deleted.</description></item>
-        /// <item><description><b>Delete</b>: deletes the media fingerprint library. Both the library and its content are deleted.</description></item>
-        /// <item><description>Default value: <b>Purge</b>.</description></item>
+        /// <item><description><para><b>Purge</b>: clears the DNA library. This removes all content in the DNA library without deleting the library itself.</para>
+        /// </description></item>
+        /// <item><description><para><b>Delete</b>: deletes the DNA library. New fingerprint libraries with a modelId in the range of [11, 14] only support this operation.</para>
+        /// </description></item>
+        /// <item><description><para>Default value: <b>Purge</b>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +28,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string DelType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media fingerprint library. You can obtain the library ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">CreateFpShotDB</a> operation.</para>
+        /// <para>The ID of the DNA library. You can obtain the ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">Submit a DNA library creation job</a> operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -44,7 +47,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ApsaraVideo Media Processing (MPS) queue. This ID can be used to associate the job with a notification method. To view the MPS queue ID, log on to the <b>MPS console</b> and choose <b>Global Settings</b> &gt; <b>Pipelines</b> in the left-side navigation pane.</para>
+        /// <para>The ID of the MPS queue, which is used to bind message notifications. You can obtain the ID by choosing <b>MPS console</b> &gt; <b>Global settings</b> &gt; <b>MPS queues</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fb712a6890464059b1b2ea7c8647****</para>
@@ -62,7 +65,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The custom data. The value can contain letters and digits and can be up to 128 bytes in length.</para>
+        /// <para>The custom data. It supports Chinese and English characters, digits, and other characters, and can be up to 128 bytes in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example data</para>

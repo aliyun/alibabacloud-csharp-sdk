@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class SubmitFpShotJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the media fingerprint analysis job. We recommend that you keep this ID for subsequent operation calls.</para>
+        /// <para>The ID of the video fingerprinting job. Save this ID for subsequent calls to other related operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2a0697e35a7342859f733a9190c4****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25818875-5F78-4A13-BEF6-D7393642CA58</para>

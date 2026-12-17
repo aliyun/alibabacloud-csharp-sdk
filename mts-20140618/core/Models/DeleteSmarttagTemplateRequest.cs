@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the template that you want to delete. You can obtain the template ID from the response of the <a href="https://help.aliyun.com/document_detail/187759.html">AddSmarttagTemplate</a> operation.</para>
+        /// <para>The ID of the template to delete. You can obtain the template ID from the response parameters of <a href="https://help.aliyun.com/document_detail/187759.html">Add a template</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

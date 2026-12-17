@@ -10,7 +10,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QuerySnapshotJobListRequest : TeaModel {
         /// <summary>
-        /// <para>The snapshot configuration.</para>
+        /// <para>The latest time when the snapshot job was created.</para>
+        /// <list type="bullet">
+        /// <item><description>Specify the time in the ISO 8601 standard. The time must be in UTC.</description></item>
+        /// <item><description>Format: YYYY-MM-DDThh:mm:ssZ.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>2014-01-12T12:00:00Z</para>
@@ -20,7 +24,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string EndOfJobCreatedTimeRange { get; set; }
 
         /// <summary>
-        /// <para>The ID of the MPS queue to which the snapshot jobs that you want to query are submitted. To obtain the ID, you can log on to the <b>MPS console</b> and choose <b>Global Settings</b> &gt; <b>Pipelines</b> in the left-side navigation pane.</para>
+        /// <para>The maximum number of entries to return on each page in a paging query.</para>
+        /// <list type="bullet">
+        /// <item><description>Valid values: <b>[1,300]</b>.</description></item>
+        /// <item><description>Default value: <b>30</b>.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -30,10 +38,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? MaximumPageSize { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range within which the creation time of snapshot jobs to be queried is.</para>
+        /// <para>The token for the next page, which is a 32-character UUID.</para>
         /// <list type="bullet">
-        /// <item><description>Specify the time in the ISO 8601 standard in the</description></item>
-        /// <item><description>YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.</description></item>
+        /// <item><description>If the query results exceed one page, the NextPageToken parameter is returned and updated for each query. Use the returned token in the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,7 +59,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The start time for taking snapshots. Unit: milliseconds.</para>
+        /// <para>The ID of the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>Valid values: You can query and create MPS queues from the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <b>Global Settings</b> &gt; <b>Pipelines</b>.</description></item>
+        /// <item><description>If you require asynchronous notifications, bind an MNS message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>b11c171cced04565b1f38f1ecc39****</para>
@@ -70,10 +81,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range within which the creation time of snapshot jobs to be queried is.</para>
+        /// <para>The list of snapshot job IDs.</para>
         /// <list type="bullet">
-        /// <item><description>Specify the time in the ISO 8601 standard in the</description></item>
-        /// <item><description>YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.</description></item>
+        /// <item><description>You can query up to <b>10</b> snapshot jobs at a time. Separate multiple IDs with commas (,). </description></item>
+        /// <item><description>You can obtain the IDs from the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <b>Job Management</b> &gt; <b>Snapshots</b>, or from the response parameters of the <a href="https://help.aliyun.com/document_detail/602857.html">Submit a snapshot job</a> operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -84,7 +95,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string SnapshotJobIds { get; set; }
 
         /// <summary>
-        /// <para>The time when the job was created.</para>
+        /// <para>The earliest time when the snapshot job was created.</para>
+        /// <list type="bullet">
+        /// <item><description>Specify the time in the ISO 8601 standard. The time must be in UTC.</description></item>
+        /// <item><description>Format: YYYY-MM-DDThh:mm:ssZ.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>2014-01-10T12:00:00Z</para>
@@ -94,7 +109,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string StartOfJobCreatedTimeRange { get; set; }
 
         /// <summary>
-        /// <para>The information about the snapshot jobs.</para>
+        /// <para>The snapshot status to query. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>Submitted</b>: submitted</description></item>
+        /// <item><description><b>Snapshoting</b>: in progress</description></item>
+        /// <item><description><b>Success</b>: successful</description></item>
+        /// <item><description><b>Fail</b>: failed</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Snapshoting</para>

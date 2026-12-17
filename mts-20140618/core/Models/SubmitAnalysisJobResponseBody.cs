@@ -10,37 +10,37 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class SubmitAnalysisJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the preset template analysis job that was submitted.</para>
+        /// <para>The template analysis job for system preset templates.</para>
         /// </summary>
         [NameInMap("AnalysisJob")]
         [Validation(Required=false)]
         public SubmitAnalysisJobResponseBodyAnalysisJob AnalysisJob { get; set; }
         public class SubmitAnalysisJobResponseBodyAnalysisJob : TeaModel {
             /// <summary>
-            /// <para>The job configurations.</para>
+            /// <para>The job configuration.</para>
             /// </summary>
             [NameInMap("AnalysisConfig")]
             [Validation(Required=false)]
             public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig AnalysisConfig { get; set; }
             public class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig : TeaModel {
                 /// <summary>
-                /// <para>The control on the attributes of the job output.</para>
+                /// <para>The property control.</para>
                 /// </summary>
                 [NameInMap("PropertiesControl")]
                 [Validation(Required=false)]
                 public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl PropertiesControl { get; set; }
                 public class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl : TeaModel {
                     /// <summary>
-                    /// <para>The cropping configurations of video images.</para>
+                    /// <para>The video cropping configuration.</para>
                     /// </summary>
                     [NameInMap("Crop")]
                     [Validation(Required=false)]
                     public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop Crop { get; set; }
                     public class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop : TeaModel {
                         /// <summary>
-                        /// <para>The height of the video after the margins were cropped out.</para>
+                        /// <para>The height after cropping.</para>
                         /// <remarks>
-                        /// <para>This parameter is invalid if the <b>Mode</b> parameter is set to Auto or None.</para>
+                        /// <para>If <b>Mode</b> is set to Auto or None, this value does not take effect.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                         public string Height { get; set; }
 
                         /// <summary>
-                        /// <para>The left margin that was cropped out.</para>
+                        /// <para>The left margin for cropping.</para>
                         /// <remarks>
-                        /// <para>This parameter is invalid if the <b>Mode</b> parameter is set to Auto or None.</para>
+                        /// <para>If <b>Mode</b> is set to Auto or None, this value does not take effect.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -64,11 +64,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                         public string Left { get; set; }
 
                         /// <summary>
-                        /// <para>The cropping mode. Valid values:</para>
+                        /// <para>The cropping method. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><b>Auto</b>: Cropping was automatically run. This is the default value.</description></item>
-                        /// <item><description><b>Force</b>: Cropping was forced to run.</description></item>
-                        /// <item><description><b>None</b>: Cropping was forced not to run.</description></item>
+                        /// <item><description><b>Auto</b>: Automatic. This is the default value.</description></item>
+                        /// <item><description><b>Force</b>: Forced.</description></item>
+                        /// <item><description><b>None</b>: No forced cropping.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -79,9 +79,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                         public string Mode { get; set; }
 
                         /// <summary>
-                        /// <para>The top margin that was cropped out.</para>
+                        /// <para>The top margin for cropping.</para>
                         /// <remarks>
-                        /// <para>This parameter is invalid if the <b>Mode</b> parameter is set to Auto or None.</para>
+                        /// <para>If <b>Mode</b> is set to Auto or None, this value does not take effect.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -92,9 +92,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                         public string Top { get; set; }
 
                         /// <summary>
-                        /// <para>The width of the video after the margins were cropped out.</para>
+                        /// <para>The width after cropping.</para>
                         /// <remarks>
-                        /// <para>This parameter is invalid if the <b>Mode</b> parameter is set to Auto or None.</para>
+                        /// <para>If <b>Mode</b> is set to Auto or None, this value does not take effect.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -107,11 +107,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     }
 
                     /// <summary>
-                    /// <para>Indicates whether deinterlacing was forced to run. Valid values:</para>
+                    /// <para>The forced scan mode determination. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>Auto</b>: Deinterlacing was automatically run.</description></item>
-                    /// <item><description><b>Force</b>: Deinterlacing was forced to run.</description></item>
-                    /// <item><description><b>None</b>: Deinterlacing was forced not to run.</description></item>
+                    /// <item><description><b>Auto</b>: Automatic.</description></item>
+                    /// <item><description><b>Force</b>: Forced deinterlacing.</description></item>
+                    /// <item><description><b>None</b>: No forced deinterlacing.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -124,18 +124,18 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>The quality control on the job output.</para>
+                /// <para>The output quality control.</para>
                 /// </summary>
                 [NameInMap("QualityControl")]
                 [Validation(Required=false)]
                 public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl QualityControl { get; set; }
                 public class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl : TeaModel {
                     /// <summary>
-                    /// <para>The playback mode. Valid values:</para>
+                    /// <para>The playback method. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>network</b>: online playback</description></item>
-                    /// <item><description><b>local</b>: playback on local devices</description></item>
-                    /// <item><description>Default value: <b>network</b>.</description></item>
+                    /// <item><description><b>network</b>: Online.</description></item>
+                    /// <item><description><b>local</b>: Local.
+                    /// Default value: <b>network</b>.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string MethodStreaming { get; set; }
 
                     /// <summary>
-                    /// <para>The quality level of the output file.</para>
+                    /// <para>The output quality level.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The error code returned if the job failed. This parameter is not returned if the job was successful.</para>
+            /// <para>The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InvalidParameter.ResourceNotFound</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2014-01-10T12:00:00Z</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the template analysis job.</para>
+            /// <para>The template analysis job ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>57f6aa3f84824309bcba67231b40****</para>
@@ -190,14 +190,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The information about the job input.</para>
+            /// <para>The job input.</para>
             /// </summary>
             [NameInMap("InputFile")]
             [Validation(Required=false)]
             public SubmitAnalysisJobResponseBodyAnalysisJobInputFile InputFile { get; set; }
             public class SubmitAnalysisJobResponseBodyAnalysisJobInputFile : TeaModel {
                 /// <summary>
-                /// <para>The name of the OSS bucket.</para>
+                /// <para>The OSS bucket.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-bucket</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the OSS region.</para>
+                /// <para>The OSS region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss-cn-hangzhou</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Location { get; set; }
 
                 /// <summary>
-                /// <para>The name of the OSS object that is used as the input file.</para>
+                /// <para>The OSS object.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example.flv</para>
@@ -229,14 +229,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The message sent by MNS to notify users of the job result.</para>
+            /// <para>The result of the MNS notification sent to the user when the job is completed.</para>
             /// </summary>
             [NameInMap("MNSMessageResult")]
             [Validation(Required=false)]
             public SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult MNSMessageResult { get; set; }
             public class SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult : TeaModel {
                 /// <summary>
-                /// <para>The error code returned if the job failed. This parameter is not returned if the job was successful.</para>
+                /// <para>The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>InvalidParameter.ResourceNotFound</para>
@@ -246,17 +246,17 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned if the job failed. This parameter is not returned if the job was successful.</para>
+                /// <para>The error message returned when the analysis fails. This parameter is not returned when the analysis is successful.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The resource operated \&quot;PipelineId\&quot; cannot be found</para>
+                /// <para>The resource operated &quot;PipelineId&quot; cannot be found</para>
                 /// </summary>
                 [NameInMap("ErrorMessage")]
                 [Validation(Required=false)]
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the message returned if the job was successful. This parameter is not returned if the job failed.</para>
+                /// <para>The message ID returned when the analysis is successful. This parameter is not returned when the analysis fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3ca84a39a9024f19853b21be9cf9****</para>
@@ -268,10 +268,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The error message returned if the job failed.</para>
+            /// <para>The error message returned when the analysis fails.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The resource operated \&quot;PipelineId\&quot; cannot be found</para>
+            /// <para>The resource operated &quot;PipelineId&quot; cannot be found</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public long? Percent { get; set; }
 
             /// <summary>
-            /// <para>The ID of the MPS queue to which the analysis job was submitted.</para>
+            /// <para>The MPS queue ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bb558c1cc25b45309aab5be44d19****</para>
@@ -298,9 +298,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The priority of the job in the MPS queue to which the job was submitted.</para>
+            /// <para>The priority of the job in the corresponding MPS queue.</para>
             /// <list type="bullet">
-            /// <item><description>Valid values: <b>1 to 10</b>. A value of 10 indicates the highest priority.</description></item>
+            /// <item><description>Valid values: <b>[1,10]</b>. A value of 10 indicates the highest priority.</description></item>
             /// <item><description>Default value: <b>10</b>.</description></item>
             /// </list>
             /// 
@@ -312,12 +312,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Priority { get; set; }
 
             /// <summary>
-            /// <para>The status of the job. Valid values:</para>
+            /// <para>The job status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Submitted</b>: The job is submitted.</description></item>
-            /// <item><description><b>Analyzing</b>: The job is being run.</description></item>
-            /// <item><description><b>Success</b>: The job is successful.</description></item>
-            /// <item><description><b>Fail</b>: The job fails.</description></item>
+            /// <item><description><b>Analyzing</b>: The job is being analyzed.</description></item>
+            /// <item><description><b>Success</b>: The analysis succeeded.</description></item>
+            /// <item><description><b>Fail</b>: The analysis failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -512,7 +512,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The custom data.</para>
+            /// <para>The user-defined data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testid-001</para>
@@ -524,7 +524,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B52658D4-07AB-43CD-82B0-210958A65E23</para>

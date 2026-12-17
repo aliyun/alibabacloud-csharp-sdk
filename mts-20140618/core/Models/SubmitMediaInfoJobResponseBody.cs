@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public SubmitMediaInfoJobResponseBodyMediaInfoJob MediaInfoJob { get; set; }
         public class SubmitMediaInfoJobResponseBodyMediaInfoJob : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the job is run in asynchronous mode.</para>
+            /// <para>Specifies whether the job is asynchronous.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public bool? Async { get; set; }
 
             /// <summary>
-            /// <para>The error code returned if the job fails.</para>
+            /// <para>The error code returned when the media information analysis fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InvalidParameter.JsonObjectFormatInvalid</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2014-01-10T12:00:00Z</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The information about the input media file.</para>
+            /// <para>The job input.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public SubmitMediaInfoJobResponseBodyMediaInfoJobInput Input { get; set; }
             public class SubmitMediaInfoJobResponseBodyMediaInfoJobInput : TeaModel {
                 /// <summary>
-                /// <para>The name of the OSS bucket in which the input media file is stored.</para>
+                /// <para>The OSS bucket of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-bucket</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the OSS bucket that stores the input media file resides.</para>
+                /// <para>The OSS region of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example-location</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Location { get; set; }
 
                 /// <summary>
-                /// <para>The name of the OSS object that is used as the input media file.</para>
+                /// <para>The OSS object of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example.flv</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The ID of the job.</para>
+            /// <para>The ID of the media information analysis job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23ca1d184c0e4341e5b665e2a12****</para>
@@ -96,24 +96,24 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The message sent by Message Service (MNS) to notify users of the job result.</para>
+            /// <para>The result of the MNS notification sent upon job completion.</para>
             /// </summary>
             [NameInMap("MNSMessageResult")]
             [Validation(Required=false)]
             public SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult MNSMessageResult { get; set; }
             public class SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult : TeaModel {
                 /// <summary>
-                /// <para>The error code that is returned if the job fails. This parameter is not returned if the job is successful.</para>
+                /// <para>The error code returned when the job fails. This parameter is not returned if the job succeeds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>The parameter \&quot;Input\&quot; does not conform to the JSON Object specification</para>
+                /// <para>The parameter &quot;Input&quot; does not conform to the JSON Object specification</para>
                 /// </summary>
                 [NameInMap("ErrorCode")]
                 [Validation(Required=false)]
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message that is returned if the job fails. This parameter is not returned if the job is successful.</para>
+                /// <para>The error message returned when the job fails. This parameter is not returned if the job succeeds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>InvalidParameter.JsonObjectFormatInvalid</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the message that is returned if the job is successful. This parameter is not returned if the job fails.</para>
+                /// <para>The message ID returned when the job succeeds. This parameter is not returned if the job fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16f01ad6175e4230ac42bb5182cd****</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The error message returned if the job fails.</para>
+            /// <para>The error message returned when the media information analysis fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The parameter ”*” does not conform to the JSON Object specification</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The ID of the MPS queue to which the analysis job is submitted.</para>
+            /// <para>The ID of the MPS queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88c6ca184c0e432bbf5b665e2a15****</para>
@@ -155,14 +155,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The properties of the input media file.</para>
+            /// <para>The properties of the media file.</para>
             /// </summary>
             [NameInMap("Properties")]
             [Validation(Required=false)]
             public SubmitMediaInfoJobResponseBodyMediaInfoJobProperties Properties { get; set; }
             public class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties : TeaModel {
                 /// <summary>
-                /// <para>The bitrate. Unit: Kbit/s.</para>
+                /// <para>The bitrate, in Kbps.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1630.045</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Bitrate { get; set; }
 
                 /// <summary>
-                /// <para>The duration of the input media file. Unit: seconds.</para>
+                /// <para>The total duration, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>17.226000</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Duration { get; set; }
 
                 /// <summary>
-                /// <para>The format of the input media file.</para>
+                /// <para>The file format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>QuickTime/MOV</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string FileFormat { get; set; }
 
                 /// <summary>
-                /// <para>The size of the file. Unit: bytes.</para>
+                /// <para>The size of the file, in bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3509895</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat Format { get; set; }
                 public class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat : TeaModel {
                     /// <summary>
-                    /// <para>The total bitrate. Unit: Kbit/s.</para>
+                    /// <para>The total bitrate, in Kbps.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1630.045</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>The duration of the input media file. Unit: seconds.</para>
+                    /// <para>The total duration, in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>17.226000</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Duration { get; set; }
 
                     /// <summary>
-                    /// <para>The full name of the container format.</para>
+                    /// <para>The long name of the container or wrapper format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>QuickTime/MOV</para>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string FormatLongName { get; set; }
 
                     /// <summary>
-                    /// <para>The short name of the container format. For more information about the parameters, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>.</para>
+                    /// <para>The short name of the container or wrapper format. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mov</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string NumStreams { get; set; }
 
                     /// <summary>
-                    /// <para>The size of the file. Unit: bytes.</para>
+                    /// <para>The size of the file, in bytes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3509895</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Size { get; set; }
 
                     /// <summary>
-                    /// <para>The start time.</para>
+                    /// <para>The start time, in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.000000</para>
@@ -288,6 +288,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     [Validation(Required=false)]
                     public string StartTime { get; set; }
 
+                    /// <summary>
+                    /// <para>The tag information of the media file format.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;majorBrand&quot;:&quot;isom&quot;,&quot;minorVersion&quot;:&quot;512&quot;,&quot;compatibleBrands&quot;:&quot;isomiso2avc1mp41&quot;,&quot;encoder&quot;:&quot;Lavf58.76.100&quot;}</para>
+                    /// </summary>
                     [NameInMap("Tags")]
                     [Validation(Required=false)]
                     public Dictionary<string, object> Tags { get; set; }
@@ -305,7 +311,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Fps { get; set; }
 
                 /// <summary>
-                /// <para>The height of the video. Unit: pixel.</para>
+                /// <para>The height of the video, in pixels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1080</para>
@@ -314,12 +320,18 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 [Validation(Required=false)]
                 public string Height { get; set; }
 
+                /// <summary>
+                /// <para>The MD5 checksum of the media file.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>ad195fd1317a761d4425232867759d1e</para>
+                /// </summary>
                 [NameInMap("MD5")]
                 [Validation(Required=false)]
                 public string MD5 { get; set; }
 
                 /// <summary>
-                /// <para>The media streams that are contained in the input media file.</para>
+                /// <para>The stream information.</para>
                 /// </summary>
                 [NameInMap("Streams")]
                 [Validation(Required=false)]
@@ -384,6 +396,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                             [NameInMap("NumFrames")]
                             [Validation(Required=false)]
                             public string NumFrames { get; set; }
+
+                            /// <summary>
+                            /// <b>Example:</b>
+                            /// <para>aac_he</para>
+                            /// </summary>
+                            [NameInMap("Profile")]
+                            [Validation(Required=false)]
+                            public string Profile { get; set; }
 
                             [NameInMap("SampleFmt")]
                             [Validation(Required=false)]
@@ -612,7 +632,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>The width of the video. Unit: pixel.</para>
+                /// <para>The width of the video, in pixels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1920</para>
@@ -626,9 +646,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             /// <summary>
             /// <para>The status of the job. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Success</b>: The job is successful.</description></item>
-            /// <item><description><b>Fail</b>: The job fails.</description></item>
-            /// <item><description><b>Analyzing</b>: The job is being run.</description></item>
+            /// <item><description><b>Success</b>: The job succeeded.</description></item>
+            /// <item><description><b>Fail</b>: The job failed.</description></item>
+            /// <item><description><b>Analyzing</b>: The job is being analyzed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -639,7 +659,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The custom data.</para>
+            /// <para>The custom user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testid-001</para>
@@ -651,7 +671,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>62D9BE16-B7D5-550C-A482-7A0F60E09877</para>

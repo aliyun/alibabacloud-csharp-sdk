@@ -12,11 +12,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         /// <summary>
         /// <para>The IDs of the media information analysis jobs.</para>
         /// <list type="bullet">
-        /// <item><description>You can query up to 10 jobs at a time. Separate multiple IDs with commas (,).</description></item>
-        /// <item><description>You can obtain the details from the response parameters of the <a href="https://help.aliyun.com/document_detail/602827.html">SubmitMediaInfoJob</a> operation.</description></item>
+        /// <item><description>You can specify up to 10 IDs at a time. Separate multiple IDs with commas (,).</description></item>
+        /// <item><description>You can obtain the IDs from the response parameters of the <a href="https://help.aliyun.com/document_detail/602827.html">Submit a media information analysis job</a> operation.</description></item>
         /// </list>
         /// <remarks>
-        /// <para> If you do not specify the JobIds parameter, the <b>InvalidParameter</b> error code is returned.</para>
+        /// <para>If you do not specify this parameter, the <b>InvalidParameter</b> error code is returned.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -215,6 +215,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                                 [Validation(Required=false)]
                                 public string NumFrames { get; set; }
 
+                                /// <summary>
+                                /// <b>Example:</b>
+                                /// <para>aac_he</para>
+                                /// </summary>
+                                [NameInMap("Profile")]
+                                [Validation(Required=false)]
+                                public string Profile { get; set; }
+
                                 [NameInMap("SampleFmt")]
                                 [Validation(Required=false)]
                                 public string SampleFmt { get; set; }
@@ -470,7 +478,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>46A04AA5-B119-41BB-B750-7C5327AC3E7A</para>

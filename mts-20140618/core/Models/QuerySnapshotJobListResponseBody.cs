@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QuerySnapshotJobListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The OSS object that is used as the input file.</para>
+        /// <para>The token for the next page, which is a 32-character UUID. This parameter is returned and updated for each query when the query results exceed one page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b11c171cced04565b1f38f1ecc39****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the snapshot job.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34BCAB31-2833-43A7-9FBD-B34302AB23EQ</para>

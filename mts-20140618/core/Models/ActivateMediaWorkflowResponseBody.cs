@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class ActivateMediaWorkflowResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the media workflow.</para>
+        /// <para>The detailed parameters of the media workflow.</para>
         /// </summary>
         [NameInMap("MediaWorkflow")]
         [Validation(Required=false)]
         public ActivateMediaWorkflowResponseBodyMediaWorkflow MediaWorkflow { get; set; }
         public class ActivateMediaWorkflowResponseBodyMediaWorkflow : TeaModel {
             /// <summary>
-            /// <para>The time when the media workflow was created.</para>
+            /// <para>The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2016-04-01T05:29:37Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The status of the media workflow. The value is <b>Active</b>.</para>
+            /// <para>The state of the media workflow. The state returned by this operation is <b>Active</b> by default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Active</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             /// <para>The topology of the media workflow.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Activities\&quot;:{\&quot;Act-Start\&quot;:{\&quot;Parameters\&quot;:{\&quot;PipelineId\&quot;:\&quot;130266f58161436a80bf07cb12c8****\&quot;,\&quot;InputFile\&quot;:\&quot;{\\\&quot;Bucket\\\&quot;: \\\&quot;example\\\&quot;,\\\&quot;Location\\\&quot;: \\\&quot;oss-cn-hangzhou\\\&quot;}\&quot;},\&quot;Type\&quot;:\&quot;Start\&quot;},\&quot;Act-Report\&quot;:{\&quot;Parameters\&quot;:{},\&quot;Type\&quot;:\&quot;Report\&quot;},\&quot;Act-Transcode-M3U8\&quot;:{\&quot;Parameters\&quot;:{\&quot;Outputs\&quot;:\&quot;[{\\\&quot;OutputObject\\\&quot;:\\\&quot;transcode%2F%7BObjectPrefix%7D%7BFileName%7D\\\&quot;,\\\&quot;TemplateId\\\&quot;: \\\&quot;957d1719ee85ed6527b90cf62726****\\\&quot;}]\&quot;,\&quot;OutputBucket\&quot;:\&quot;panda-vod-hls\&quot;,\&quot;OutputLocation\&quot;:\&quot;oss-cn-hangzhou\&quot;},\&quot;Type\&quot;:\&quot;Transcode\&quot;}},\&quot;Dependencies\&quot;:{\&quot;Act-Start\&quot;:[\&quot;Act-Transcode-M3U8\&quot;],\&quot;Act-Report\&quot;:[],\&quot;Act-Transcode-M3U8\&quot;:[\&quot;Act-Report\&quot;]}}</para>
+            /// <para>{&quot;Activities&quot;:{&quot;Act-Start&quot;:{&quot;Parameters&quot;:{&quot;PipelineId&quot;:&quot;130266f58161436a80bf07cb12c8****&quot;,&quot;InputFile&quot;:&quot;{\&quot;Bucket\&quot;: \&quot;example\&quot;,\&quot;Location\&quot;: \&quot;oss-cn-hangzhou\&quot;}&quot;},&quot;Type&quot;:&quot;Start&quot;},&quot;Act-Report&quot;:{&quot;Parameters&quot;:{},&quot;Type&quot;:&quot;Report&quot;},&quot;Act-Transcode-M3U8&quot;:{&quot;Parameters&quot;:{&quot;Outputs&quot;:&quot;[{\&quot;OutputObject\&quot;:\&quot;transcode%2F%7BObjectPrefix%7D%7BFileName%7D\&quot;,\&quot;TemplateId\&quot;: \&quot;957d1719ee85ed6527b90cf62726****\&quot;}]&quot;,&quot;OutputBucket&quot;:&quot;panda-vod-hls&quot;,&quot;OutputLocation&quot;:&quot;oss-cn-hangzhou&quot;},&quot;Type&quot;:&quot;Transcode&quot;}},&quot;Dependencies&quot;:{&quot;Act-Start&quot;:[&quot;Act-Transcode-M3U8&quot;],&quot;Act-Report&quot;:[],&quot;Act-Transcode-M3U8&quot;:[&quot;Act-Report&quot;]}}</para>
             /// </summary>
             [NameInMap("Topology")]
             [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A1326BD4-30B1-4CB6-Q123-3330B877B0D4</para>

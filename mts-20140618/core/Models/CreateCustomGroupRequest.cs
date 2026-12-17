@@ -10,6 +10,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class CreateCustomGroupRequest : TeaModel {
         /// <summary>
+        /// <para>The custom type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>landmark: custom landmark.</para>
+        /// </description></item>
+        /// <item><description><para>object: custom object.</para>
+        /// </description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -19,12 +26,22 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         [Validation(Required=false)]
         public string Algorithm { get; set; }
 
+        /// <summary>
+        /// <para>The description of the custom library. The description can be up to 128 bytes in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>For landmark testing</para>
+        /// </summary>
         [NameInMap("CustomGroupDescription")]
         [Validation(Required=false)]
         public string CustomGroupDescription { get; set; }
 
         /// <summary>
+        /// <para>The name of the custom library. The name can be up to 64 bytes in length.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>landmark test library</para>
         /// </summary>
         [NameInMap("CustomGroupName")]
         [Validation(Required=false)]

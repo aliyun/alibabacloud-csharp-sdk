@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class SearchWaterMarkTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The width of the watermark image in the output video. The value can be an integer or a decimal.</para>
-        /// <list type="bullet">
-        /// <item><description><b>Integer</b>: the width of the watermark image. This indicates the absolute position. Unit: pixel.</description></item>
-        /// <item><description><b>Decimal</b>: the ratio of the width of the watermark image to the width of the output video. The ratio varies based on the size of the video. Four decimal places are supported, such as 0.9999. More decimal places are discarded.</description></item>
-        /// </list>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -24,13 +20,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The values of the Height, Width, Dx, and Dy parameters relative to the reference edges. If the values of the Height, Width, Dx, and Dy parameters are decimals between 0 and 1, the values are calculated by referring to the following edges in sequence:</para>
-        /// <list type="bullet">
-        /// <item><description><b>Width</b>: the width edge.</description></item>
-        /// <item><description><b>Height</b>: the height edge.</description></item>
-        /// <item><description><b>Long</b>: the long edge.</description></item>
-        /// <item><description><b>Short</b>: the short edge.</description></item>
-        /// </list>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +30,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FC029D04-8F47-57FF-A759-23383C15617D</para>
@@ -50,14 +40,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The type of the watermark. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Image: an image watermark.</description></item>
-        /// <item><description>Text: a text watermark.</description></item>
-        /// </list>
-        /// <remarks>
-        /// <para> Only watermarks of the <b>Image</b> types are supported.</para>
-        /// </remarks>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

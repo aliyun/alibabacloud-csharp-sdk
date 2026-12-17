@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class SubmitMediaInfoJobRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the asynchronous mode for the job. We recommend that you set this parameter to true. Valid values:</para>
+        /// <para>Specifies whether to submit an asynchronous job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: enables the asynchronous mode.</description></item>
-        /// <item><description><b>false</b>: does not enable the asynchronous mode.</description></item>
+        /// <item><description><b>true</b>: submits an asynchronous job. This value is recommended.</description></item>
+        /// <item><description><b>false</b>: does not submit an asynchronous job.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -23,15 +23,26 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         [Validation(Required=false)]
         public bool? Async { get; set; }
 
+        /// <summary>
+        /// <para>The additional configuration for media information analysis, which is a JSON string. Currently, only the needMd5 field (Boolean) is supported. This field specifies whether to calculate and return the MD5 hash value of the input media file. This field takes effect only for asynchronous jobs (when Async is set to <b>true</b>). If this field is not configured, the MD5 hash value is not calculated.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;needMd5&quot;:true}</para>
+        /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The information about the input media file. The value is a JSON string. You must perform the following operations to add the OSS bucket in which the input media file is stored as a media bucket: Log on to the <b>MPS console</b>, choose <b>Workflows</b> &gt; <b>Media Buckets</b> in the left-side navigation pane, and then click <b>Add Bucket</b>. After you add the OSS bucket as a media bucket, you must perform URL encoding for the OSS object. For example, <c>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;example-location&quot;,&quot;Object&quot;:&quot;example%2Fexample.flv&quot;}</c> indicates the <c>example-bucket.example-location.aliyuncs.com/example/example.flv</c> file.</para>
+        /// <para>The job input. For more information, see <a href="~~29253#section-f3p-d24-y2b~~">Input details</a>.</para>
         /// <remarks>
-        /// <para>The OSS bucket must reside in the same region as your MPS service.</para>
+        /// <list type="bullet">
+        /// <item><description>In ApsaraVideo Media Processing API operations, the Object parameter must be <a href="https://help.aliyun.com/document_detail/423796.html">URL-encoded</a> based on UTF-8 before use.</description></item>
+        /// </list>
         /// </remarks>
+        /// <list type="bullet">
+        /// <item><description>The region of the OSS bucket must be the same as the region where MPS is deployed.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,10 +61,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the MPS queue to which the job was submitted. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</para>
+        /// <para>The ID of the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</para>
         /// <list type="bullet">
-        /// <item><description>To view the ID of the MPS queue, log on to the <a href="https://mps.console.aliyun.com/overview">MPS console</a> and choose <b>Global Settings</b> &gt; <b>MPS queue and Callback</b> in the left-side navigation pane. On the MPS queue and Callback page, you can view the ID of an MPS queue or create an MPS queue.</description></item>
-        /// <item><description>If you want to receive asynchronous message notifications, associate an MNS queue or topic with the MPS queue. For more information, see <a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
+        /// <item><description>Valid values: You can query and create MPS queues in the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <b>Global Settings</b> &gt; <b>MPS Queues</b>.</description></item>
+        /// <item><description>If you need asynchronous notifications, attach an MNS message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Accept message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Accept message notifications</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,7 +83,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The custom data. The custom data can contain letters, digits, and hyphens (-), and can be up to 1,024 bytes in length. The custom data cannot start with a special character.</para>
+        /// <para>The custom user data. It can contain letters, digits, and hyphens (-), and cannot start with a special character. The maximum length is 1,024 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testid-001</para>

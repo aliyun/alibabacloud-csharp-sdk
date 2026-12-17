@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>The page number. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,8 +30,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         /// <summary>
         /// <para>The number of entries to return on each page.</para>
         /// <list type="bullet">
-        /// <item><description>A maximum of <b>100</b> entries can be returned on each page.</description></item>
-        /// <item><description>Default value: <b>10</b>.</description></item>
+        /// <item><description><para>Maximum value: <b>100</b>.</para>
+        /// </description></item>
+        /// <item><description><para>Default value: <b>10</b>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,11 +52,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The status of the media workflows that you want to query. You can specify multiple states. Separate multiple states with commas (,). Default value: <b>Inactive,Active,Deleted</b>. Valid values:</para>
+        /// <para>The list of media workflow states. You can specify multiple states and separate them with commas (,). Default value: <b>Inactive,Active,Deleted</b>, which indicates all states. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Inactive</b>: Deactivated media workflows are queried.</description></item>
-        /// <item><description><b>Active</b>: Activated media workflows are queried.</description></item>
-        /// <item><description><b>Deleted</b>: Deleted media workflows are queried.</description></item>
+        /// <item><description><para><b>Inactive</b>: Inactive.</para>
+        /// </description></item>
+        /// <item><description><para><b>Active</b>: Active.</para>
+        /// </description></item>
+        /// <item><description><para><b>Deleted</b>: Deleted.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

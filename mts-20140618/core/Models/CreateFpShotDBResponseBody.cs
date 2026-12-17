@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class CreateFpShotDBResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the media fingerprint library.</para>
+        /// <para>The details of the DNA library.</para>
         /// </summary>
         [NameInMap("FpShotDB")]
         [Validation(Required=false)]
         public CreateFpShotDBResponseBodyFpShotDB FpShotDB { get; set; }
         public class CreateFpShotDBResponseBodyFpShotDB : TeaModel {
             /// <summary>
-            /// <para>The configurations of the media fingerprint library.</para>
+            /// <para>The configuration of the DNA library.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The description of the media fingerprint library.</para>
+            /// <para>The description of the DNA library.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The library is a text fingerprint library.</para>
+            /// <para>This is a text DNA library</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The ID of the media fingerprint library. We recommend that you keep this ID for subsequent operation calls.</para>
+            /// <para>The ID of the DNA library. Save this ID for subsequent calls to related operations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88c6ca184c0e47098a5b665e2a12****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string FpDBId { get; set; }
 
             /// <summary>
-            /// <para>The model ID of the media fingerprint library.</para>
+            /// <para>The model ID of the DNA library.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public int? ModelId { get; set; }
 
             /// <summary>
-            /// <para>The name of the media fingerprint library.</para>
+            /// <para>The name of the DNA library.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example-name-****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The status of the media fingerprint library. After the media fingerprint library is created, it enters the <b>offline</b> state. After the media fingerprint library is processed at the backend, it enters the <b>active</b> state.</para>
+            /// <para>The status of the DNA library. After the DNA library is created, the default status is <b>offline</b>. The status automatically transforms to <b>active</b> after spooling is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>offline</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25818875-5F78-4A13-BEF6-D7393642CA58</para>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         /// <summary>
         /// <para>The configuration of the watermark template. The value is a JSON object. For more information, see the &quot;WaterMarks&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</para>
         /// <remarks>
-        /// <para>If you do not require a positive correlation between the size of text in the watermark and the resolution, you can enable adaptation for the watermark. To do so, add <c>[\\&quot;adaptive\\&quot;]=true</c> to the TextWaterMark parameter.</para>
+        /// <para>If you do not require a positive correlation between the size of text in the watermark and the resolution, you can enable adaptation for the watermark. To do so, add <c>[\&quot;adaptive\&quot;]=true</c> to the TextWaterMark parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

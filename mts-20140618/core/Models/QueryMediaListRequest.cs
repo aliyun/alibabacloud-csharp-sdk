@@ -10,11 +10,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryMediaListRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to include media information in the returned result.</para>
+        /// <para>Specifies whether to include media information in the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values: true and false.</description></item>
-        /// <item><description>Default value: <b>false</b>.</description></item>
+        /// <item><description>true: yes</description></item>
+        /// <item><description>false: no</description></item>
         /// </list>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -24,11 +25,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public bool? IncludeMediaInfo { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include playback information in the returned result.</para>
+        /// <para>Specifies whether to include playback information in the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values: true and false.</description></item>
-        /// <item><description>Default value: <b>false</b>.</description></item>
+        /// <item><description>true: yes</description></item>
+        /// <item><description>false: no</description></item>
         /// </list>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -38,11 +40,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public bool? IncludePlayList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include snapshot information in the returned result.</para>
+        /// <para>Specifies whether to include snapshot information in the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values: true and false.</description></item>
-        /// <item><description>Default value: <b>false</b>.</description></item>
+        /// <item><description>true: yes</description></item>
+        /// <item><description>false: no</description></item>
         /// </list>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -52,11 +55,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public bool? IncludeSnapshotList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include summaries in the returned result.</para>
+        /// <para>Specifies whether to include summaries in the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values: true and false.</description></item>
-        /// <item><description>Default value: <b>false</b>.</description></item>
+        /// <item><description>true: yes</description></item>
+        /// <item><description>false: no</description></item>
         /// </list>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -66,7 +70,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public bool? IncludeSummaryList { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the media files. To obtain the ID of a media file, you can perform the following operations in the ApsaraVideo Media Processing (MPS) console: In the left-side navigation pane, choose <b>Media Management</b> &gt; <b>Media List</b>. Find the required video and click Manage. The ID of the video is displayed on the Basics tab. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.</para>
+        /// <para>The IDs of the media files to query. You can log on to the ApsaraVideo Media Processing console and obtain the IDs by choosing <b>Media Management</b> &gt; <b>Media List</b>. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

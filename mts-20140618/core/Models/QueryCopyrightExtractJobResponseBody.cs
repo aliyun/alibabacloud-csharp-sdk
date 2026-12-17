@@ -9,11 +9,16 @@ using Tea;
 namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryCopyrightExtractJobResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The response data.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public QueryCopyrightExtractJobResponseBodyData Data { get; set; }
         public class QueryCopyrightExtractJobResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The copyright watermark information.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>example water mark</para>
             /// </summary>
@@ -24,6 +29,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
+        /// <para>The response message.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>ok</para>
         /// </summary>
@@ -42,6 +49,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>The status code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>200</para>
         /// </summary>

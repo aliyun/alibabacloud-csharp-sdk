@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryCopyrightExtractJobRequest : TeaModel {
         /// <summary>
+        /// <para>The job ID. You can obtain the ID from the response parameters of the operation that submits a copyright watermark extraction job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class DeleteCustomGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request. This parameter is unique.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5</para>

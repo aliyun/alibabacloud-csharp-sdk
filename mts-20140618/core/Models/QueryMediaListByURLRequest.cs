@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryMediaListByURLRequest : TeaModel {
         /// <summary>
-        /// <para>The OSS URLs of the media files. To obtain the OSS URL of a media file, you can perform the following operations in the ApsaraVideo Media Processing (MPS) console: In the left-side navigation pane, choose <b>Media Management</b> &gt; <b>Media List</b>. Find the media file whose OSS URL you want to view and click <b>Manage</b> in the <b>Actions</b> column. The OSS URL of the media file is displayed on the <b>Obtain Encoding URL</b> tab. Separate multiple URLs with commas (,). You can query up to 10 media files at a time.</para>
+        /// <para>The URLs of the media files to be queried. You can log on to the MPS console, choose <b>Media management</b> &gt; <b>Media list</b> to find the media file to be queried, click <b>Manage</b> in the <b>Actions</b> column, and obtain the media file URL on the <b>Obtain transcoding URL</b> tab. Separate multiple URLs with commas (,). You can query up to 10 URLs at a time.</para>
         /// <list type="bullet">
-        /// <item><description>The URL complies with RFC 3986 and is encoded in UTF-8, with reserved characters being percent-encoded. The value can be up to 3,200 bytes in size. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</description></item>
-        /// <item><description>Only OSS HTTP URLs are supported. Alibaba Cloud CDN URLs and HTTPS URLs are not supported.</description></item>
+        /// <item><description><para>The URL must comply with RFC 3986. It must be UTF-8 encoded, and reserved characters must be URL-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>. The URL cannot exceed 3,200 bytes in length.</para>
+        /// </description></item>
+        /// <item><description><para>Only OSS HTTP URLs are supported. CDN URLs and HTTPS URLs are not supported.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,16 +27,15 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string FileURLs { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include media information in the returned result.</para>
+        /// <para>Specifies whether the response includes media information.
+        /// Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Valid values: true and false.</para>
-        /// </description></item>
-        /// <item><description><para>Default value: <b>false</b>.</para>
-        /// </description></item>
+        /// <item><description>true: Included.</description></item>
+        /// <item><description>false: Not included.</description></item>
         /// </list>
-        /// <remarks>
-        /// <para>To obtain detailed information about the media files, set this parameter to true.</para>
-        /// </remarks>
+        /// <para>Default value: <b>false</b>.</para>
+        /// <pre><c>&gt; To obtain detailed media information, set this parameter to true.
+        /// </c></pre>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -44,11 +45,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public bool? IncludeMediaInfo { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include playback information in the returned result.</para>
+        /// <para>Specifies whether the response includes playback information.</para>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values: true and false.</description></item>
-        /// <item><description>Default value: <b>false</b>.</description></item>
+        /// <item><description>true: Included.</description></item>
+        /// <item><description>false: Not included.</description></item>
         /// </list>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -58,11 +61,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public bool? IncludePlayList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include snapshot information in the returned result.</para>
+        /// <para>Specifies whether the response includes snapshot information.
+        /// Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values: true and false.</description></item>
-        /// <item><description>Default value: <b>false</b>.</description></item>
+        /// <item><description>true: Included.</description></item>
+        /// <item><description>false: Not included.</description></item>
         /// </list>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -72,11 +77,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public bool? IncludeSnapshotList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include summaries in the returned result.</para>
+        /// <para>Specifies whether the response includes the summary list.
+        /// Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values: true and false.</description></item>
-        /// <item><description>Default value: <b>false</b>.</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
+        /// <para>Default value: <b>false</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

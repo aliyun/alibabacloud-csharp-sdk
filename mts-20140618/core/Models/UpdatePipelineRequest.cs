@@ -9,6 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class UpdatePipelineRequest : TeaModel {
+        /// <summary>
+        /// <para>Extension configuration</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;IsBoostNew&quot;:true,&quot;MultiSpeedDowngradePolicy&quot;:&quot;NormalSpeed&quot;,&quot;MaxMultiSpeed&quot;:20}</para>
+        /// </summary>
         [NameInMap("ExtendConfig")]
         [Validation(Required=false)]
         public string ExtendConfig { get; set; }

@@ -326,7 +326,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of the query results. The value is a UUID that contains 32 characters. If the returned query results cannot be displayed within one page, this parameter is returned. The value of this parameter is updated for each query.</para>
+        /// <para>The token for the next page, which is a 32-character UUID. This parameter is returned when the query results exceed one page. The value is updated with each query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9b1a42bc6e8d46e6a1383b7e7f01****</para>

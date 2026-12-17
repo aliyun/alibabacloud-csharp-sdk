@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The IDs of the templates to query. You can specify up to 10 template IDs at a time. Separate multiple IDs with commas (,).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

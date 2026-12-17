@@ -10,10 +10,15 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class SubmitSnapshotJobRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the job input. The value must be a JSON object. You must add the Object Storage Service (OSS) bucket that stores the OSS object to be used as the job input as a media bucket in the MPS console. To add an OSS bucket as a media bucket, you can log on to the MPS console, choose Workflows &gt; Media Buckets in the left-side navigation pane, and then click Add Bucket. After the OSS bucket is added as a media bucket, you must perform URL encoding for the OSS object. Example: <c>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;example-location&quot;,&quot;Object&quot;:&quot;example%2Ftest.flv&quot;}</c>. This example indicates the <c>&quot;example-bucket.example-location.aliyuncs.com/example/test.flv&quot;</c> object.</para>
+        /// <para>The job input. For more information, see <a href="~~29253#section-f3p-d24-y2b~~">Input details</a>.</para>
         /// <remarks>
-        /// <para>The OSS bucket must reside in the same region as your MPS service.</para>
+        /// <list type="bullet">
+        /// <item><description>In ApsaraVideo Media Processing API operations, the Object parameter must be <a href="https://help.aliyun.com/document_detail/423796.html">URL-encoded</a> based on UTF-8.</description></item>
+        /// </list>
         /// </remarks>
+        /// <list type="bullet">
+        /// <item><description>The OSS region must be the same as the region where MPS resides.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,10 +37,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the MPS queue to which you want to submit the snapshot job. To obtain the ID, you can log on to the <b>MPS console</b> and choose <b>Global Settings</b> &gt; <b>Pipelines</b> in the left-side navigation pane.</para>
-        /// <remarks>
-        /// <para>Make sure that an available Message Service (MNS) topic is bound to the specified MPS queue. Otherwise, the relevant messages may fail to be sent as expected.</para>
-        /// </remarks>
+        /// <para>The MPS queue ID. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>Valid values: You can query and create MPS queues by choosing <b>Global Settings</b> &gt; <b>MPS queues</b> in the <a href="https://mps.console.aliyun.com/overview">MPS console</a>.</description></item>
+        /// <item><description>If you require asynchronous notifications, attach an MNS message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">accept message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">accept message notifications</a>.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>dd3dae411e704030b921e52698e5****</para>
@@ -53,10 +59,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The snapshot configurations. For more information, see the &quot;AliyunSnapshotConfig&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Data types</a> topic.</para>
-        /// <remarks>
-        /// <para>If you set the Interval parameter that is nested under SnapshotConfig, snapshots are captured at the specified intervals. The default value of the Interval parameter is 10, in seconds. If an input video is short but you specify large values for both the Num and Interval parameters, the actual number of snapshots captured may be smaller than the specified number. For example, if you set the Num parameter to 5 and the Interval parameter to 3 for a video of 10 seconds, the number of snapshots captured cannot reach 5.</para>
-        /// </remarks>
+        /// <para>The snapshot configuration. For more information, see <a href="~~29253#section-zh2-324-y2b~~">SnapshotConfig parameters</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,7 +70,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string SnapshotConfig { get; set; }
 
         /// <summary>
-        /// <para>The custom data. The custom data can contain letters, digits, and hyphens (-) and be up to 1,024 bytes in size. The custom data cannot start with a special character.</para>
+        /// <para>The custom user data. The value can contain Chinese and English characters, digits, and hyphens (-), and cannot start with a special character. The maximum length is 1,024 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testid-001</para>

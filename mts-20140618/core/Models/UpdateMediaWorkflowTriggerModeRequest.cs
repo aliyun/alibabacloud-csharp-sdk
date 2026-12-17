@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class UpdateMediaWorkflowTriggerModeRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the <b>ApsaraVideo Media Processing (MPS) console</b> and choose <b>Workflows</b> &gt; <b>Workflow Settings</b> in the left-side navigation pane.</para>
+        /// <para>The ID of the media workflow to be updated. You can obtain the ID by choosing <b>MPS Console</b> &gt; <b>Workflow Management</b> &gt; <b>Workflow Settings</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -37,10 +37,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The trigger mode of the media workflow. Valid values:</para>
+        /// <para>The trigger mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OssAutoTrigger</b>: automatically triggers the media workflow.</description></item>
-        /// <item><description><b>NotInAuto</b>: does not automatically trigger the media workflow.</description></item>
+        /// <item><description><para><b>OssAutoTrigger</b>: Automatically triggered.</para>
+        /// </description></item>
+        /// <item><description><para><b>NotInAuto</b>: Not automatically triggered.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

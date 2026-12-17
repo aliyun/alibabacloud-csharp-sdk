@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class UpdateMediaRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the category to which the media file belongs. The value must be an integer.</para>
+        /// <para>The category ID. The value must be an integer.</para>
         /// <list type="bullet">
-        /// <item><description>If you do not specify this parameter, the value is NULL.</description></item>
-        /// <item><description>The value cannot be negative.</description></item>
+        /// <item><description>If you do not specify this parameter, the field is cleared.</description></item>
+        /// <item><description>The value cannot be a negative number.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? CateId { get; set; }
 
         /// <summary>
-        /// <para>The URL of the thumbnail. This parameter is used to specify the storage location of the thumbnail. To obtain the URL, you can log on to the <b>MPS console</b> and choose <b>Workflows</b> &gt; <b>Media Buckets</b> in the left-side navigation pane. Alternatively, you can log on to the <b>OSS console</b> and click <b>Buckets</b> in the left-side navigation pane.</para>
+        /// <para>The URL of the cover image. This is the storage address of the cover image that you want to set. You can obtain the address from the <b>MPS console</b> &gt; <b>workflow management</b> &gt; <b>media bucket</b> or the <b>OSS console</b> &gt; <b>my access paths</b>.</para>
         /// <list type="bullet">
-        /// <item><description>The value can be up to 3,200 bytes in length.</description></item>
-        /// <item><description>The URL complies with RFC 2396 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</description></item>
+        /// <item><description>The value can be up to 3,200 bytes in size.</description></item>
+        /// <item><description>The URL must comply with RFC 2396 (UTF-8 encoded and URL-encoded). For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding description</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,10 +38,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string CoverURL { get; set; }
 
         /// <summary>
-        /// <para>The description of the media file. Multiple character types, such as letters and digits, are supported.</para>
+        /// <para>The description of the media file. Chinese characters, English letters, and digits are supported.</para>
         /// <list type="bullet">
-        /// <item><description>If you do not specify this parameter, the value is NULL.</description></item>
-        /// <item><description>The value is encoded in UTF-8 and can be up to 1,024 bytes in length.</description></item>
+        /// <item><description>If you do not specify this parameter, the field is cleared.</description></item>
+        /// <item><description>The value must be UTF-8 encoded and can be up to 1,024 bytes in size.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media file whose basic information you want to update. To obtain the ID of the media file, you can log on to the <b>ApsaraVideo Media Processing (MPS) console</b> and choose <b>Media Management</b> &gt; <b>Media List</b> in the left-side navigation pane.</para>
+        /// <para>The ID of the media file whose basic information you want to update. You can obtain the ID from the <b>MPS console</b> &gt; <b>media management</b> &gt; <b>media list</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -79,11 +79,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The tags that you want to add to the media file.</para>
+        /// <para>The list of tags.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify up to 16 tags for a media file. Separate multiple tags with commas (,).</description></item>
-        /// <item><description>Each tag can be up to 32 bytes in length.</description></item>
-        /// <item><description>The value is encoded in UTF-8.</description></item>
+        /// <item><description>Separate multiple tags with commas (,). You can specify up to 16 tags.</description></item>
+        /// <item><description>Each tag can be up to 32 bytes in size.</description></item>
+        /// <item><description>The value must be UTF-8 encoded.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,10 +94,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Tags { get; set; }
 
         /// <summary>
-        /// <para>The title of the media file. Multiple character types, such as letters and digits, are supported.</para>
+        /// <para>The title of the media file. Chinese characters, English letters, and digits are supported.</para>
         /// <list type="bullet">
-        /// <item><description>If you do not specify this parameter, the value is NULL.</description></item>
-        /// <item><description>The value is encoded in UTF-8 and can be up to 128 bytes in length.</description></item>
+        /// <item><description>If you do not specify this parameter, the field is cleared.</description></item>
+        /// <item><description>The value must be UTF-8 encoded and can be up to 128 bytes in size.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

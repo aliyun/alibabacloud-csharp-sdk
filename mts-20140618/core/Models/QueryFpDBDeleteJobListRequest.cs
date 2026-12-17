@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryFpDBDeleteJobListRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the jobs of clearing or deleting a media fingerprint library. You can obtain the job IDs from the response parameters of the <a href="https://help.aliyun.com/document_detail/209341.html">SubmitFpDBDeleteJob</a> operation. Separate multiple job IDs with commas (,). If you leave this parameter empty, the system returns the latest 20 jobs that are submitted.</para>
+        /// <para>The IDs of the jobs that clear or delete DNA libraries. You can obtain the IDs from the response parameters of <a href="https://help.aliyun.com/document_detail/209341.html">Submit a job to clear or delete a DNA library</a>. Separate multiple IDs with commas (,). If this parameter is left empty, a list of the latest 20 jobs is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2288c6ca184c0e47098a5b665e2a12****,78dc866518b843259669df58ed30****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class UnbindOutputBucketRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The name of the output media bucket to detach. You can find it in the <b>MPS console</b> &gt; <b>Workflow Management</b> &gt; <b>Media Buckets</b>, or in the <b>OSS console</b> &gt; <b>My Access Paths</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryTraceExtractJobRequest : TeaModel {
         /// <summary>
+        /// <para>The job ID. You can obtain this ID from the response parameters of the API operation that submits a tracing watermark extraction job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

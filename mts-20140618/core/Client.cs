@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Mts";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -89,9 +92,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to activate a media workflow that has been deactivated. After you activate a media workflow, you cannot modify the workflow information, such as the name, topology, or trigger mode. A media workflow is activated by default after it is created.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Activates a media workflow that is in the inactive state. When a media workflow is in the active state, you cannot modify the workflow information, such as the name, topology, and trigger mode. A newly created workflow is in the Active state by default and does not require manual activation.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -154,9 +157,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to activate a media workflow that has been deactivated. After you activate a media workflow, you cannot modify the workflow information, such as the name, topology, or trigger mode. A media workflow is activated by default after it is created.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Activates a media workflow that is in the inactive state. When a media workflow is in the active state, you cannot modify the workflow information, such as the name, topology, and trigger mode. A newly created workflow is in the Active state by default and does not require manual activation.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -219,9 +222,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to activate a media workflow that has been deactivated. After you activate a media workflow, you cannot modify the workflow information, such as the name, topology, or trigger mode. A media workflow is activated by default after it is created.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Activates a media workflow that is in the inactive state. When a media workflow is in the active state, you cannot modify the workflow information, such as the name, topology, and trigger mode. A newly created workflow is in the Active state by default and does not require manual activation.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -244,9 +247,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to activate a media workflow that has been deactivated. After you activate a media workflow, you cannot modify the workflow information, such as the name, topology, or trigger mode. A media workflow is activated by default after it is created.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Activates a media workflow that is in the inactive state. When a media workflow is in the active state, you cannot modify the workflow information, such as the name, topology, and trigger mode. A newly created workflow is in the Active state by default and does not require manual activation.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -264,17 +267,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a media file.</para>
+        /// <para>Submits a job to add media.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to process videos that are uploaded to Object Storage Service (OSS) but not processed. This way, you do not need to upload the videos to OSS again. If you have configured media workflows, OSS automatically notifies ApsaraVideo Media Processing (MPS) when a media file is uploaded to OSS. MPS automatically finds the corresponding workflow in the Active state based on the specified OSS bucket and object. Therefore, in most cases, you do not need to manually call the AddMedia operation to process the media file.</para>
         /// <list type="bullet">
-        /// <item><description>Media information is automatically obtained only when the specified media workflow is in the Active state. If no media workflow is specified or the specified media workflow is not in the Active state, media information is not obtained.</description></item>
+        /// <item><description>If you have existing videos in OSS, you can use this operation to process them without re-uploading the videos to OSS. If a workflow is configured, OSS automatically notifies ApsaraVideo Media Processing (MPS) after a media file is uploaded to OSS. Based on the configured OSS bucket, the object automatically matches and triggers an active workflow. Therefore, you usually do not need to manually call the AddMedia operation to process files.</description></item>
+        /// <item><description>Media information is automatically retrieved only when an active workflow is specified to process the media file. If no workflow is specified or a workflow in another state is specified, media information is not retrieved.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -368,17 +371,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a media file.</para>
+        /// <para>Submits a job to add media.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to process videos that are uploaded to Object Storage Service (OSS) but not processed. This way, you do not need to upload the videos to OSS again. If you have configured media workflows, OSS automatically notifies ApsaraVideo Media Processing (MPS) when a media file is uploaded to OSS. MPS automatically finds the corresponding workflow in the Active state based on the specified OSS bucket and object. Therefore, in most cases, you do not need to manually call the AddMedia operation to process the media file.</para>
         /// <list type="bullet">
-        /// <item><description>Media information is automatically obtained only when the specified media workflow is in the Active state. If no media workflow is specified or the specified media workflow is not in the Active state, media information is not obtained.</description></item>
+        /// <item><description>If you have existing videos in OSS, you can use this operation to process them without re-uploading the videos to OSS. If a workflow is configured, OSS automatically notifies ApsaraVideo Media Processing (MPS) after a media file is uploaded to OSS. Based on the configured OSS bucket, the object automatically matches and triggers an active workflow. Therefore, you usually do not need to manually call the AddMedia operation to process files.</description></item>
+        /// <item><description>Media information is automatically retrieved only when an active workflow is specified to process the media file. If no workflow is specified or a workflow in another state is specified, media information is not retrieved.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -472,17 +475,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a media file.</para>
+        /// <para>Submits a job to add media.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to process videos that are uploaded to Object Storage Service (OSS) but not processed. This way, you do not need to upload the videos to OSS again. If you have configured media workflows, OSS automatically notifies ApsaraVideo Media Processing (MPS) when a media file is uploaded to OSS. MPS automatically finds the corresponding workflow in the Active state based on the specified OSS bucket and object. Therefore, in most cases, you do not need to manually call the AddMedia operation to process the media file.</para>
         /// <list type="bullet">
-        /// <item><description>Media information is automatically obtained only when the specified media workflow is in the Active state. If no media workflow is specified or the specified media workflow is not in the Active state, media information is not obtained.</description></item>
+        /// <item><description>If you have existing videos in OSS, you can use this operation to process them without re-uploading the videos to OSS. If a workflow is configured, OSS automatically notifies ApsaraVideo Media Processing (MPS) after a media file is uploaded to OSS. Based on the configured OSS bucket, the object automatically matches and triggers an active workflow. Therefore, you usually do not need to manually call the AddMedia operation to process files.</description></item>
+        /// <item><description>Media information is automatically retrieved only when an active workflow is specified to process the media file. If no workflow is specified or a workflow in another state is specified, media information is not retrieved.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -500,17 +503,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a media file.</para>
+        /// <para>Submits a job to add media.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to process videos that are uploaded to Object Storage Service (OSS) but not processed. This way, you do not need to upload the videos to OSS again. If you have configured media workflows, OSS automatically notifies ApsaraVideo Media Processing (MPS) when a media file is uploaded to OSS. MPS automatically finds the corresponding workflow in the Active state based on the specified OSS bucket and object. Therefore, in most cases, you do not need to manually call the AddMedia operation to process the media file.</para>
         /// <list type="bullet">
-        /// <item><description>Media information is automatically obtained only when the specified media workflow is in the Active state. If no media workflow is specified or the specified media workflow is not in the Active state, media information is not obtained.</description></item>
+        /// <item><description>If you have existing videos in OSS, you can use this operation to process them without re-uploading the videos to OSS. If a workflow is configured, OSS automatically notifies ApsaraVideo Media Processing (MPS) after a media file is uploaded to OSS. Based on the configured OSS bucket, the object automatically matches and triggers an active workflow. Therefore, you usually do not need to manually call the AddMedia operation to process files.</description></item>
+        /// <item><description>Media information is automatically retrieved only when an active workflow is specified to process the media file. If no workflow is specified or a workflow in another state is specified, media information is not retrieved.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -721,12 +724,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to define the topology, activities, and dependencies of a media workflow. The topology is represented by a directed acyclic graph (DAG) in the console. For more information, see <a href="https://help.aliyun.com/document_detail/68494.html">Workflow activities</a>. You can view and run the workflows that are created by calling this operation in the ApsaraVideo Media Processing (MPS) console.</para>
         /// <list type="bullet">
-        /// <item><description>MPS media workflows can be automatically triggered only by using the prefix of the file path. Automatic triggering by using the suffix is not supported. For more information about the trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">Workflow triggering rules for files</a>.</description></item>
+        /// <item><description>This operation defines the topology (DAG), activities, and dependencies of a media workflow. For more information about activities, see <a href="https://help.aliyun.com/document_detail/68494.html">Introduction to media workflow activities</a>. Workflows created by using this operation can be viewed and called in the ApsaraVideo Media Processing console.</description></item>
+        /// <item><description>ApsaraVideo Media Processing media workflows can only be automatically triggered by prefixes (file paths). They cannot be triggered by file name extensions. For detailed trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">File trigger matching rules for media workflows</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -797,12 +800,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to define the topology, activities, and dependencies of a media workflow. The topology is represented by a directed acyclic graph (DAG) in the console. For more information, see <a href="https://help.aliyun.com/document_detail/68494.html">Workflow activities</a>. You can view and run the workflows that are created by calling this operation in the ApsaraVideo Media Processing (MPS) console.</para>
         /// <list type="bullet">
-        /// <item><description>MPS media workflows can be automatically triggered only by using the prefix of the file path. Automatic triggering by using the suffix is not supported. For more information about the trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">Workflow triggering rules for files</a>.</description></item>
+        /// <item><description>This operation defines the topology (DAG), activities, and dependencies of a media workflow. For more information about activities, see <a href="https://help.aliyun.com/document_detail/68494.html">Introduction to media workflow activities</a>. Workflows created by using this operation can be viewed and called in the ApsaraVideo Media Processing console.</description></item>
+        /// <item><description>ApsaraVideo Media Processing media workflows can only be automatically triggered by prefixes (file paths). They cannot be triggered by file name extensions. For detailed trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">File trigger matching rules for media workflows</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -873,12 +876,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to define the topology, activities, and dependencies of a media workflow. The topology is represented by a directed acyclic graph (DAG) in the console. For more information, see <a href="https://help.aliyun.com/document_detail/68494.html">Workflow activities</a>. You can view and run the workflows that are created by calling this operation in the ApsaraVideo Media Processing (MPS) console.</para>
         /// <list type="bullet">
-        /// <item><description>MPS media workflows can be automatically triggered only by using the prefix of the file path. Automatic triggering by using the suffix is not supported. For more information about the trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">Workflow triggering rules for files</a>.</description></item>
+        /// <item><description>This operation defines the topology (DAG), activities, and dependencies of a media workflow. For more information about activities, see <a href="https://help.aliyun.com/document_detail/68494.html">Introduction to media workflow activities</a>. Workflows created by using this operation can be viewed and called in the ApsaraVideo Media Processing console.</description></item>
+        /// <item><description>ApsaraVideo Media Processing media workflows can only be automatically triggered by prefixes (file paths). They cannot be triggered by file name extensions. For detailed trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">File trigger matching rules for media workflows</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -901,12 +904,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to define the topology, activities, and dependencies of a media workflow. The topology is represented by a directed acyclic graph (DAG) in the console. For more information, see <a href="https://help.aliyun.com/document_detail/68494.html">Workflow activities</a>. You can view and run the workflows that are created by calling this operation in the ApsaraVideo Media Processing (MPS) console.</para>
         /// <list type="bullet">
-        /// <item><description>MPS media workflows can be automatically triggered only by using the prefix of the file path. Automatic triggering by using the suffix is not supported. For more information about the trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">Workflow triggering rules for files</a>.</description></item>
+        /// <item><description>This operation defines the topology (DAG), activities, and dependencies of a media workflow. For more information about activities, see <a href="https://help.aliyun.com/document_detail/68494.html">Introduction to media workflow activities</a>. Workflows created by using this operation can be viewed and called in the ApsaraVideo Media Processing console.</description></item>
+        /// <item><description>ApsaraVideo Media Processing media workflows can only be automatically triggered by prefixes (file paths). They cannot be triggered by file name extensions. For detailed trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">File trigger matching rules for media workflows</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -924,7 +927,7 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Creates an MPS queue.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -998,7 +1001,7 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Creates an MPS queue.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1072,7 +1075,7 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Creates an MPS queue.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1090,7 +1093,7 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Creates an MPS queue.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1108,8 +1111,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an analysis template of a smart tagging job.</para>
+        /// <para>Adds an analysis template for a smart tagging job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template added by this operation specifies the analysis algorithms used in a smart tagging job. You can combine different parameters based on your actual business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddSmarttagTemplateRequest
@@ -1226,8 +1236,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an analysis template of a smart tagging job.</para>
+        /// <para>Adds an analysis template for a smart tagging job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template added by this operation specifies the analysis algorithms used in a smart tagging job. You can combine different parameters based on your actual business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddSmarttagTemplateRequest
@@ -1344,8 +1361,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an analysis template of a smart tagging job.</para>
+        /// <para>Adds an analysis template for a smart tagging job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template added by this operation specifies the analysis algorithms used in a smart tagging job. You can combine different parameters based on your actual business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddSmarttagTemplateRequest
@@ -1362,8 +1386,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds an analysis template of a smart tagging job.</para>
+        /// <para>Adds an analysis template for a smart tagging job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template added by this operation specifies the analysis algorithms used in a smart tagging job. You can combine different parameters based on your actual business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddSmarttagTemplateRequest
@@ -1380,14 +1411,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom transcoding template. You need to configure the information such as the container format, video stream settings, and audio stream settings.</para>
+        /// <para>Creates a custom template that includes container information, video stream settings, and audio stream settings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, you need to set transcoding parameters such as those related to the container format, video stream, and audio stream. If you do not specify some parameters, streams that are generated by using the template do not contain the information specified by those parameters.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>The request parameters of this operation include container information, video stream settings, and audio stream settings. If you do not configure a specific part, the corresponding information is not included in the output stream transcoded by using the template.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1465,14 +1496,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom transcoding template. You need to configure the information such as the container format, video stream settings, and audio stream settings.</para>
+        /// <para>Creates a custom template that includes container information, video stream settings, and audio stream settings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, you need to set transcoding parameters such as those related to the container format, video stream, and audio stream. If you do not specify some parameters, streams that are generated by using the template do not contain the information specified by those parameters.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>The request parameters of this operation include container information, video stream settings, and audio stream settings. If you do not configure a specific part, the corresponding information is not included in the output stream transcoded by using the template.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1550,14 +1581,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom transcoding template. You need to configure the information such as the container format, video stream settings, and audio stream settings.</para>
+        /// <para>Creates a custom template that includes container information, video stream settings, and audio stream settings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, you need to set transcoding parameters such as those related to the container format, video stream, and audio stream. If you do not specify some parameters, streams that are generated by using the template do not contain the information specified by those parameters.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>The request parameters of this operation include container information, video stream settings, and audio stream settings. If you do not configure a specific part, the corresponding information is not included in the output stream transcoded by using the template.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1575,14 +1606,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom transcoding template. You need to configure the information such as the container format, video stream settings, and audio stream settings.</para>
+        /// <para>Creates a custom template that includes container information, video stream settings, and audio stream settings.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, you need to set transcoding parameters such as those related to the container format, video stream, and audio stream. If you do not specify some parameters, streams that are generated by using the template do not contain the information specified by those parameters.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>The request parameters of this operation include container information, video stream settings, and audio stream settings. If you do not configure a specific part, the corresponding information is not included in the output stream transcoded by using the template.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2348,8 +2379,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom entity in a custom library.</para>
+        /// <para>Creates a custom entity in the specified custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateCustomEntityRequest
@@ -2418,8 +2456,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom entity in a custom library.</para>
+        /// <para>Creates a custom entity in the specified custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateCustomEntityRequest
@@ -2488,8 +2533,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom entity in a custom library.</para>
+        /// <para>Creates a custom entity in the specified custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateCustomEntityRequest
@@ -2506,8 +2558,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom entity in a custom library.</para>
+        /// <para>Creates a custom entity in the specified custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateCustomEntityRequest
@@ -2526,6 +2585,16 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <summary>
         /// <para>Creates a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>To use self-registered objects or landmarks (taking objects as an example): create a custom object library and a custom object entity. After creation, register images for the custom object entity. After registration, create Template A that includes the self-registered object library, submit an analysis job by using Template A, and then query the results.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateCustomGroupRequest
@@ -2593,6 +2662,16 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <para>Creates a custom library.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>To use self-registered objects or landmarks (taking objects as an example): create a custom object library and a custom object entity. After creation, register images for the custom object entity. After registration, create Template A that includes the self-registered object library, submit an analysis job by using Template A, and then query the results.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateCustomGroupRequest
         /// </param>
@@ -2659,6 +2738,16 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <para>Creates a custom library.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>To use self-registered objects or landmarks (taking objects as an example): create a custom object library and a custom object entity. After creation, register images for the custom object entity. After registration, create Template A that includes the self-registered object library, submit an analysis job by using Template A, and then query the results.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateCustomGroupRequest
         /// </param>
@@ -2677,6 +2766,16 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <para>Creates a custom library.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>To use self-registered objects or landmarks (taking objects as an example): create a custom object library and a custom object entity. After creation, register images for the custom object entity. After registration, create Template A that includes the self-registered object library, submit an analysis job by using Template A, and then query the results.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateCustomGroupRequest
         /// </param>
@@ -2692,18 +2791,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of creating a media fingerprint library.</para>
+        /// <para>Submits a job to create a DNA library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a job to create a video or text fingerprint library. You can use a text fingerprint library to store fingerprints for text.</para>
         /// <list type="bullet">
-        /// <item><description>You can submit a job of creating a text fingerprint library only in the China (Shanghai) region.</description></item>
-        /// <item><description>By default, you can submit up to 10 jobs of creating a video fingerprint library to an ApsaraVideo Media Processing (MPS) queue at a time. If you submit more than 10 jobs at a time, the call may fail.</description></item>
+        /// <item><description>This operation creates video, audio, image, and text DNA libraries.</description></item>
+        /// <item><description>Text DNA-related operations are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>By default, each user can create up to 5 fingerprint libraries. To increase the quota, submit a ticket. You can call the SubmitFpDBDeleteJob operation to delete unused fingerprint libraries.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2773,18 +2872,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of creating a media fingerprint library.</para>
+        /// <para>Submits a job to create a DNA library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a job to create a video or text fingerprint library. You can use a text fingerprint library to store fingerprints for text.</para>
         /// <list type="bullet">
-        /// <item><description>You can submit a job of creating a text fingerprint library only in the China (Shanghai) region.</description></item>
-        /// <item><description>By default, you can submit up to 10 jobs of creating a video fingerprint library to an ApsaraVideo Media Processing (MPS) queue at a time. If you submit more than 10 jobs at a time, the call may fail.</description></item>
+        /// <item><description>This operation creates video, audio, image, and text DNA libraries.</description></item>
+        /// <item><description>Text DNA-related operations are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>By default, each user can create up to 5 fingerprint libraries. To increase the quota, submit a ticket. You can call the SubmitFpDBDeleteJob operation to delete unused fingerprint libraries.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2854,18 +2953,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of creating a media fingerprint library.</para>
+        /// <para>Submits a job to create a DNA library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a job to create a video or text fingerprint library. You can use a text fingerprint library to store fingerprints for text.</para>
         /// <list type="bullet">
-        /// <item><description>You can submit a job of creating a text fingerprint library only in the China (Shanghai) region.</description></item>
-        /// <item><description>By default, you can submit up to 10 jobs of creating a video fingerprint library to an ApsaraVideo Media Processing (MPS) queue at a time. If you submit more than 10 jobs at a time, the call may fail.</description></item>
+        /// <item><description>This operation creates video, audio, image, and text DNA libraries.</description></item>
+        /// <item><description>Text DNA-related operations are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>By default, each user can create up to 5 fingerprint libraries. To increase the quota, submit a ticket. You can call the SubmitFpDBDeleteJob operation to delete unused fingerprint libraries.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2883,18 +2982,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of creating a media fingerprint library.</para>
+        /// <para>Submits a job to create a DNA library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a job to create a video or text fingerprint library. You can use a text fingerprint library to store fingerprints for text.</para>
         /// <list type="bullet">
-        /// <item><description>You can submit a job of creating a text fingerprint library only in the China (Shanghai) region.</description></item>
-        /// <item><description>By default, you can submit up to 10 jobs of creating a video fingerprint library to an ApsaraVideo Media Processing (MPS) queue at a time. If you submit more than 10 jobs at a time, the call may fail.</description></item>
+        /// <item><description>This operation creates video, audio, image, and text DNA libraries.</description></item>
+        /// <item><description>Text DNA-related operations are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>By default, each user can create up to 5 fingerprint libraries. To increase the quota, submit a ticket. You can call the SubmitFpDBDeleteJob operation to delete unused fingerprint libraries.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2912,12 +3011,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a media workflow.</para>
+        /// <para>Deactivates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the media workflow was created.</para>
+        /// <list type="bullet">
+        /// <item><description>You can modify the information about a media workflow when it is deactivated.</description></item>
+        /// <item><description>After a media workflow is deleted or deactivated, it becomes unavailable. If you upload a file to the bucket path specified for the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or deactivating a media workflow does not affect submitted jobs. If you delete or deactivate a workflow after submitting a job, the job that is already queued for processing cannot be canceled. The job will be executed as usual and you will be charged for it.</para>
+        /// </remarks>
+        /// </description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The Queries Per Second (QPS) limit per user for this API operation is 100. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2975,12 +3083,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a media workflow.</para>
+        /// <para>Deactivates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the media workflow was created.</para>
+        /// <list type="bullet">
+        /// <item><description>You can modify the information about a media workflow when it is deactivated.</description></item>
+        /// <item><description>After a media workflow is deleted or deactivated, it becomes unavailable. If you upload a file to the bucket path specified for the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or deactivating a media workflow does not affect submitted jobs. If you delete or deactivate a workflow after submitting a job, the job that is already queued for processing cannot be canceled. The job will be executed as usual and you will be charged for it.</para>
+        /// </remarks>
+        /// </description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The Queries Per Second (QPS) limit per user for this API operation is 100. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3038,12 +3155,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a media workflow.</para>
+        /// <para>Deactivates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the media workflow was created.</para>
+        /// <list type="bullet">
+        /// <item><description>You can modify the information about a media workflow when it is deactivated.</description></item>
+        /// <item><description>After a media workflow is deleted or deactivated, it becomes unavailable. If you upload a file to the bucket path specified for the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or deactivating a media workflow does not affect submitted jobs. If you delete or deactivate a workflow after submitting a job, the job that is already queued for processing cannot be canceled. The job will be executed as usual and you will be charged for it.</para>
+        /// </remarks>
+        /// </description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The Queries Per Second (QPS) limit per user for this API operation is 100. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3061,12 +3187,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables a media workflow.</para>
+        /// <para>Deactivates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the media workflow was created.</para>
+        /// <list type="bullet">
+        /// <item><description>You can modify the information about a media workflow when it is deactivated.</description></item>
+        /// <item><description>After a media workflow is deleted or deactivated, it becomes unavailable. If you upload a file to the bucket path specified for the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or deactivating a media workflow does not affect submitted jobs. If you delete or deactivate a workflow after submitting a job, the job that is already queued for processing cannot be canceled. The job will be executed as usual and you will be charged for it.</para>
+        /// </remarks>
+        /// </description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The Queries Per Second (QPS) limit per user for this API operation is 100. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3084,8 +3219,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom entity from a custom library.</para>
+        /// <para>Deletes a custom library entity.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomEntityRequest
@@ -3150,8 +3292,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom entity from a custom library.</para>
+        /// <para>Deletes a custom library entity.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomEntityRequest
@@ -3216,8 +3365,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom entity from a custom library.</para>
+        /// <para>Deletes a custom library entity.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomEntityRequest
@@ -3234,8 +3390,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom entity from a custom library.</para>
+        /// <para>Deletes a custom library entity.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomEntityRequest
@@ -3252,14 +3415,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a custom image library.</para>
+        /// <para>Deletes a custom library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3321,14 +3484,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a custom image library.</para>
+        /// <para>Deletes a custom library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3390,14 +3553,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a custom image library.</para>
+        /// <para>Deletes a custom library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3415,14 +3578,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a custom image library.</para>
+        /// <para>Deletes a custom library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3440,8 +3603,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an image of a custom entity in a custom library.</para>
+        /// <para>Deletes custom entity photos.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomViewRequest
@@ -3510,8 +3680,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an image of a custom entity in a custom library.</para>
+        /// <para>Deletes custom entity photos.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomViewRequest
@@ -3580,8 +3757,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an image of a custom entity in a custom library.</para>
+        /// <para>Deletes custom entity photos.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomViewRequest
@@ -3598,8 +3782,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an image of a custom entity in a custom library.</para>
+        /// <para>Deletes custom entity photos.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteCustomViewRequest
@@ -3984,14 +4175,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a media workflow. This does not affect workflow instances that are running.</para>
+        /// <para>Deletes a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you delete or disable a workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>After a workflow is deleted or disabled, it becomes unavailable. In this case, if you upload a file to the bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;</para>
+        /// <remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. They are executed normally and you are charged accordingly.</para>
+        /// </remarks>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user calling this API operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4049,14 +4244,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a media workflow. This does not affect workflow instances that are running.</para>
+        /// <para>Deletes a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you delete or disable a workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>After a workflow is deleted or disabled, it becomes unavailable. In this case, if you upload a file to the bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;</para>
+        /// <remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. They are executed normally and you are charged accordingly.</para>
+        /// </remarks>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user calling this API operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4114,14 +4313,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a media workflow. This does not affect workflow instances that are running.</para>
+        /// <para>Deletes a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you delete or disable a workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>After a workflow is deleted or disabled, it becomes unavailable. In this case, if you upload a file to the bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;</para>
+        /// <remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. They are executed normally and you are charged accordingly.</para>
+        /// </remarks>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user calling this API operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4139,14 +4342,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a media workflow. This does not affect workflow instances that are running.</para>
+        /// <para>Deletes a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you delete or disable a workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>After a workflow is deleted or disabled, it becomes unavailable. In this case, if you upload a file to the bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;</para>
+        /// <remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. They are executed normally and you are charged accordingly.</para>
+        /// </remarks>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user calling this API operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4344,14 +4551,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a template.</para>
+        /// <para>Deletes an analysis template for an intelligent tag job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete only one template at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>You can delete only one template at a time by calling this operation.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4409,14 +4616,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a template.</para>
+        /// <para>Deletes an analysis template for an intelligent tag job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete only one template at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>You can delete only one template at a time by calling this operation.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4474,14 +4681,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a template.</para>
+        /// <para>Deletes an analysis template for an intelligent tag job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete only one template at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>You can delete only one template at a time by calling this operation.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4499,14 +4706,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a template.</para>
+        /// <para>Deletes an analysis template for an intelligent tag job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete only one template at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>You can delete only one template at a time by calling this operation.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4884,17 +5091,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews images and text and returns the review results.</para>
+        /// <para>Moderates image and text content and synchronously returns the moderation results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The moderation results are synchronously returned after the moderation is complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can use the image and text moderation feature only in the China (Beijing), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>The moderation results are synchronously returned after the moderation is completed.</description></item>
+        /// <item><description>The image and text moderation feature is currently available in the China (Beijing), China (Shanghai), and Singapore regions. Other regions are not supported.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4960,17 +5167,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews images and text and returns the review results.</para>
+        /// <para>Moderates image and text content and synchronously returns the moderation results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The moderation results are synchronously returned after the moderation is complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can use the image and text moderation feature only in the China (Beijing), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>The moderation results are synchronously returned after the moderation is completed.</description></item>
+        /// <item><description>The image and text moderation feature is currently available in the China (Beijing), China (Shanghai), and Singapore regions. Other regions are not supported.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5036,17 +5243,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews images and text and returns the review results.</para>
+        /// <para>Moderates image and text content and synchronously returns the moderation results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The moderation results are synchronously returned after the moderation is complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can use the image and text moderation feature only in the China (Beijing), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>The moderation results are synchronously returned after the moderation is completed.</description></item>
+        /// <item><description>The image and text moderation feature is currently available in the China (Beijing), China (Shanghai), and Singapore regions. Other regions are not supported.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5064,17 +5271,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reviews images and text and returns the review results.</para>
+        /// <para>Moderates image and text content and synchronously returns the moderation results.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  The moderation results are synchronously returned after the moderation is complete.</para>
         /// <list type="bullet">
-        /// <item><description>You can use the image and text moderation feature only in the China (Beijing), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>The moderation results are synchronously returned after the moderation is completed.</description></item>
+        /// <item><description>The image and text moderation feature is currently available in the China (Beijing), China (Shanghai), and Singapore regions. Other regions are not supported.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5092,17 +5299,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of importing text files to a text fingerprint library.</para>
+        /// <para>Submits a text library import job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to import multiple text files to a text fingerprint library at a time. The system extracts fingerprints from the text files and saves the fingerprints to the text fingerprint library.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation imports text in batches into a text DNA library by extracting and saving text features.</description></item>
+        /// <item><description>Text DNA features are currently supported only in the China (Shanghai) region.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5176,17 +5383,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of importing text files to a text fingerprint library.</para>
+        /// <para>Submits a text library import job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to import multiple text files to a text fingerprint library at a time. The system extracts fingerprints from the text files and saves the fingerprints to the text fingerprint library.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation imports text in batches into a text DNA library by extracting and saving text features.</description></item>
+        /// <item><description>Text DNA features are currently supported only in the China (Shanghai) region.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5260,17 +5467,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of importing text files to a text fingerprint library.</para>
+        /// <para>Submits a text library import job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to import multiple text files to a text fingerprint library at a time. The system extracts fingerprints from the text files and saves the fingerprints to the text fingerprint library.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation imports text in batches into a text DNA library by extracting and saving text features.</description></item>
+        /// <item><description>Text DNA features are currently supported only in the China (Shanghai) region.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5288,17 +5495,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of importing text files to a text fingerprint library.</para>
+        /// <para>Submits a text library import job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to import multiple text files to a text fingerprint library at a time. The system extracts fingerprints from the text files and saves the fingerprints to the text fingerprint library.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation imports text in batches into a text DNA library by extracting and saving text features.</description></item>
+        /// <item><description>Text DNA features are currently supported only in the China (Shanghai) region.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5504,8 +5711,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of entities in a custom library.</para>
+        /// <para>Queries the list of entities in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomEntitiesRequest
@@ -5574,8 +5788,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of entities in a custom library.</para>
+        /// <para>Queries the list of entities in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomEntitiesRequest
@@ -5644,8 +5865,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of entities in a custom library.</para>
+        /// <para>Queries the list of entities in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomEntitiesRequest
@@ -5662,8 +5890,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of entities in a custom library.</para>
+        /// <para>Queries the list of entities in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomEntitiesRequest
@@ -5680,8 +5915,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom libraries.</para>
+        /// <para>Queries the list of custom libraries.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomGroupsRequest
@@ -5746,8 +5988,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom libraries.</para>
+        /// <para>Queries the list of custom libraries.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomGroupsRequest
@@ -5812,8 +6061,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom libraries.</para>
+        /// <para>Queries the list of custom libraries.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomGroupsRequest
@@ -5830,8 +6086,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom libraries.</para>
+        /// <para>Queries the list of custom libraries.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomGroupsRequest
@@ -5848,14 +6111,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all figures and faces in a specific figure library.</para>
+        /// <para>Lists all persons and face information in a specified person library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can specify the ID of a figure or a figure library to query the corresponding information. If neither the figure ID nor figure library ID is specified, the operation returns the information about all figures and faces in all figure libraries within the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries by person ID and person library ID. If neither is specified, all person libraries and face information of the current Resource Access Management (RAM) user are listed by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invocation is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5917,14 +6180,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all figures and faces in a specific figure library.</para>
+        /// <para>Lists all persons and face information in a specified person library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can specify the ID of a figure or a figure library to query the corresponding information. If neither the figure ID nor figure library ID is specified, the operation returns the information about all figures and faces in all figure libraries within the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries by person ID and person library ID. If neither is specified, all person libraries and face information of the current Resource Access Management (RAM) user are listed by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invocation is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5986,14 +6249,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all figures and faces in a specific figure library.</para>
+        /// <para>Lists all persons and face information in a specified person library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can specify the ID of a figure or a figure library to query the corresponding information. If neither the figure ID nor figure library ID is specified, the operation returns the information about all figures and faces in all figure libraries within the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries by person ID and person library ID. If neither is specified, all person libraries and face information of the current Resource Access Management (RAM) user are listed by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invocation is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6011,14 +6274,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all figures and faces in a specific figure library.</para>
+        /// <para>Lists all persons and face information in a specified person library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can specify the ID of a figure or a figure library to query the corresponding information. If neither the figure ID nor figure library ID is specified, the operation returns the information about all figures and faces in all figure libraries within the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries by person ID and person library ID. If neither is specified, all person libraries and face information of the current Resource Access Management (RAM) user are listed by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invocation is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6036,8 +6299,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of images of an entity in a custom library.</para>
+        /// <para>Queries the list of images from different views for an entity in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomViewsRequest
@@ -6110,8 +6380,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of images of an entity in a custom library.</para>
+        /// <para>Queries the list of images from different views for an entity in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomViewsRequest
@@ -6184,8 +6461,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of images of an entity in a custom library.</para>
+        /// <para>Queries the list of images from different views for an entity in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomViewsRequest
@@ -6202,8 +6486,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of images of an entity in a custom library.</para>
+        /// <para>Queries the list of images from different views for an entity in a custom library.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListCustomViewsRequest
@@ -6220,18 +6511,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint libraries.</para>
+        /// <para>Queries DNA libraries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query the status and information about the media fingerprint libraries based on the specified IDs.</para>
         /// <list type="bullet">
-        /// <item><description>You can query text fingerprint libraries only in the China (Shanghai) region.</description></item>
-        /// <item><description>You can call this operation to query up to 10 media fingerprint libraries.</description></item>
+        /// <item><description>This operation returns the status and information of DNA libraries based on their IDs.</description></item>
+        /// <item><description>Text DNA-related features are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>You can query up to 10 DNA libraries in a single call.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6289,18 +6580,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint libraries.</para>
+        /// <para>Queries DNA libraries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query the status and information about the media fingerprint libraries based on the specified IDs.</para>
         /// <list type="bullet">
-        /// <item><description>You can query text fingerprint libraries only in the China (Shanghai) region.</description></item>
-        /// <item><description>You can call this operation to query up to 10 media fingerprint libraries.</description></item>
+        /// <item><description>This operation returns the status and information of DNA libraries based on their IDs.</description></item>
+        /// <item><description>Text DNA-related features are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>You can query up to 10 DNA libraries in a single call.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6358,18 +6649,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint libraries.</para>
+        /// <para>Queries DNA libraries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query the status and information about the media fingerprint libraries based on the specified IDs.</para>
         /// <list type="bullet">
-        /// <item><description>You can query text fingerprint libraries only in the China (Shanghai) region.</description></item>
-        /// <item><description>You can call this operation to query up to 10 media fingerprint libraries.</description></item>
+        /// <item><description>This operation returns the status and information of DNA libraries based on their IDs.</description></item>
+        /// <item><description>Text DNA-related features are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>You can query up to 10 DNA libraries in a single call.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6387,18 +6678,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint libraries.</para>
+        /// <para>Queries DNA libraries.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query the status and information about the media fingerprint libraries based on the specified IDs.</para>
         /// <list type="bullet">
-        /// <item><description>You can query text fingerprint libraries only in the China (Shanghai) region.</description></item>
-        /// <item><description>You can call this operation to query up to 10 media fingerprint libraries.</description></item>
+        /// <item><description>This operation returns the status and information of DNA libraries based on their IDs.</description></item>
+        /// <item><description>Text DNA-related features are currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>You can query up to 10 DNA libraries in a single call.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6416,17 +6707,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files in a media fingerprint library.</para>
+        /// <para>Queries the list of files in a media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query media files in a specific media fingerprint library based on the library ID. This operation supports paged queries.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Beijing), China (Hangzhou), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>This operation queries the file list by media fingerprint library ID and supports paging.</description></item>
+        /// <item><description>This operation is currently available in the China (Beijing), China (Hangzhou), China (Shanghai), Asia-Pacific Southeast 1 (Singapore), and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>A single user can invoke this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Manage your calls appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6500,17 +6791,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files in a media fingerprint library.</para>
+        /// <para>Queries the list of files in a media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query media files in a specific media fingerprint library based on the library ID. This operation supports paged queries.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Beijing), China (Hangzhou), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>This operation queries the file list by media fingerprint library ID and supports paging.</description></item>
+        /// <item><description>This operation is currently available in the China (Beijing), China (Hangzhou), China (Shanghai), Asia-Pacific Southeast 1 (Singapore), and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>A single user can invoke this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Manage your calls appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6584,17 +6875,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files in a media fingerprint library.</para>
+        /// <para>Queries the list of files in a media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query media files in a specific media fingerprint library based on the library ID. This operation supports paged queries.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Beijing), China (Hangzhou), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>This operation queries the file list by media fingerprint library ID and supports paging.</description></item>
+        /// <item><description>This operation is currently available in the China (Beijing), China (Hangzhou), China (Shanghai), Asia-Pacific Southeast 1 (Singapore), and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>A single user can invoke this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Manage your calls appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6612,17 +6903,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files in a media fingerprint library.</para>
+        /// <para>Queries the list of files in a media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query media files in a specific media fingerprint library based on the library ID. This operation supports paged queries.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation only in the China (Beijing), China (Hangzhou), China (Shanghai), and Singapore regions.</description></item>
+        /// <item><description>This operation queries the file list by media fingerprint library ID and supports paging.</description></item>
+        /// <item><description>This operation is currently available in the China (Beijing), China (Hangzhou), China (Shanghai), Asia-Pacific Southeast 1 (Singapore), and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>A single user can invoke this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Manage your calls appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6640,14 +6931,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs of importing text files to a text fingerprint library.</para>
+        /// <para>Queries text fingerprint import jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Shanghai) region.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Text fingerprint-related API operations are currently supported only in the China (Shanghai) region.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6705,14 +6996,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs of importing text files to a text fingerprint library.</para>
+        /// <para>Queries text fingerprint import jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Shanghai) region.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Text fingerprint-related API operations are currently supported only in the China (Shanghai) region.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6770,14 +7061,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs of importing text files to a text fingerprint library.</para>
+        /// <para>Queries text fingerprint import jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Shanghai) region.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Text fingerprint-related API operations are currently supported only in the China (Shanghai) region.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6795,14 +7086,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs of importing text files to a text fingerprint library.</para>
+        /// <para>Queries text fingerprint import jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only in the China (Shanghai) region.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>Text fingerprint-related API operations are currently supported only in the China (Shanghai) region.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6820,19 +7111,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses transcoding jobs</para>
+        /// <para>Queries transcoding jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, the returned transcoding jobs are sorted by CreationTime in descending order.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to return transcoding jobs of the last 90 days. The jobs are returned based on the specified time range.</description></item>
-        /// <item><description>You can filter query results by configuring request parameters such as job status, creation time interval, and ApsaraVideo Media Processing (MPS) queue for transcoding.</description></item>
-        /// <item><description>By default, MPS does not allow you to access data across regions within the same account. Before you call this operation, make sure that the region that you specify is the same as the region of the transcoding jobs to be queried. Otherwise, this operation may fail to be called, or invalid information may be returned.</description></item>
+        /// <item><description>By default, the response returned by this operation is sorted in descending order of CreationTime.</description></item>
+        /// <item><description>This operation returns only the nodes created within the last 90 days. If the specified time range is less than 90 days, the nodes are returned based on the actual Settings time.</description></item>
+        /// <item><description>You can perform a filtered query based on the Settings of request parameters such as the job status, creation time range, and MPS queue.</description></item>
+        /// <item><description>By default, data in different regions within the same account is not interconnected in ApsaraVideo Media Processing. Before you invoke this operation, confirm that the region you specify is the same as the region where the files to be queried are stored. Otherwise, it may result in a failed API invocation or inconsistent information.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Make API invocations at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6910,19 +7201,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses transcoding jobs</para>
+        /// <para>Queries transcoding jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, the returned transcoding jobs are sorted by CreationTime in descending order.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to return transcoding jobs of the last 90 days. The jobs are returned based on the specified time range.</description></item>
-        /// <item><description>You can filter query results by configuring request parameters such as job status, creation time interval, and ApsaraVideo Media Processing (MPS) queue for transcoding.</description></item>
-        /// <item><description>By default, MPS does not allow you to access data across regions within the same account. Before you call this operation, make sure that the region that you specify is the same as the region of the transcoding jobs to be queried. Otherwise, this operation may fail to be called, or invalid information may be returned.</description></item>
+        /// <item><description>By default, the response returned by this operation is sorted in descending order of CreationTime.</description></item>
+        /// <item><description>This operation returns only the nodes created within the last 90 days. If the specified time range is less than 90 days, the nodes are returned based on the actual Settings time.</description></item>
+        /// <item><description>You can perform a filtered query based on the Settings of request parameters such as the job status, creation time range, and MPS queue.</description></item>
+        /// <item><description>By default, data in different regions within the same account is not interconnected in ApsaraVideo Media Processing. Before you invoke this operation, confirm that the region you specify is the same as the region where the files to be queried are stored. Otherwise, it may result in a failed API invocation or inconsistent information.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Make API invocations at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7000,19 +7291,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses transcoding jobs</para>
+        /// <para>Queries transcoding jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, the returned transcoding jobs are sorted by CreationTime in descending order.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to return transcoding jobs of the last 90 days. The jobs are returned based on the specified time range.</description></item>
-        /// <item><description>You can filter query results by configuring request parameters such as job status, creation time interval, and ApsaraVideo Media Processing (MPS) queue for transcoding.</description></item>
-        /// <item><description>By default, MPS does not allow you to access data across regions within the same account. Before you call this operation, make sure that the region that you specify is the same as the region of the transcoding jobs to be queried. Otherwise, this operation may fail to be called, or invalid information may be returned.</description></item>
+        /// <item><description>By default, the response returned by this operation is sorted in descending order of CreationTime.</description></item>
+        /// <item><description>This operation returns only the nodes created within the last 90 days. If the specified time range is less than 90 days, the nodes are returned based on the actual Settings time.</description></item>
+        /// <item><description>You can perform a filtered query based on the Settings of request parameters such as the job status, creation time range, and MPS queue.</description></item>
+        /// <item><description>By default, data in different regions within the same account is not interconnected in ApsaraVideo Media Processing. Before you invoke this operation, confirm that the region you specify is the same as the region where the files to be queried are stored. Otherwise, it may result in a failed API invocation or inconsistent information.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Make API invocations at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7030,19 +7321,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Traverses transcoding jobs</para>
+        /// <para>Queries transcoding jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, the returned transcoding jobs are sorted by CreationTime in descending order.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to return transcoding jobs of the last 90 days. The jobs are returned based on the specified time range.</description></item>
-        /// <item><description>You can filter query results by configuring request parameters such as job status, creation time interval, and ApsaraVideo Media Processing (MPS) queue for transcoding.</description></item>
-        /// <item><description>By default, MPS does not allow you to access data across regions within the same account. Before you call this operation, make sure that the region that you specify is the same as the region of the transcoding jobs to be queried. Otherwise, this operation may fail to be called, or invalid information may be returned.</description></item>
+        /// <item><description>By default, the response returned by this operation is sorted in descending order of CreationTime.</description></item>
+        /// <item><description>This operation returns only the nodes created within the last 90 days. If the specified time range is less than 90 days, the nodes are returned based on the actual Settings time.</description></item>
+        /// <item><description>You can perform a filtered query based on the Settings of request parameters such as the job status, creation time range, and MPS queue.</description></item>
+        /// <item><description>By default, data in different regions within the same account is not interconnected in ApsaraVideo Media Processing. Before you invoke this operation, confirm that the region you specify is the same as the region where the files to be queried are stored. Otherwise, it may result in a failed API invocation or inconsistent information.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Make API invocations at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7060,14 +7351,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution instances of a media workflow.</para>
+        /// <para>Lists media workflow execution instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns execution instances only in the recent 90 days.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation returns only the execution instances from the last 90 days.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7141,14 +7432,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution instances of a media workflow.</para>
+        /// <para>Lists media workflow execution instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns execution instances only in the recent 90 days.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation returns only the execution instances from the last 90 days.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7222,14 +7513,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution instances of a media workflow.</para>
+        /// <para>Lists media workflow execution instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns execution instances only in the recent 90 days.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation returns only the execution instances from the last 90 days.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7247,14 +7538,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution instances of a media workflow.</para>
+        /// <para>Lists media workflow execution instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation returns execution instances only in the recent 90 days.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation returns only the execution instances from the last 90 days.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7272,12 +7563,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the template analysis job and returns a list of available preset templates when the template analysis job is complete.</para>
+        /// <para>Queries template analysis jobs and returns a list of available preset templates after the template analysis jobs are completed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the job was created.</para>
+        /// <para>This operation queries up to 10 template analysis jobs at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7335,12 +7628,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the template analysis job and returns a list of available preset templates when the template analysis job is complete.</para>
+        /// <para>Queries template analysis jobs and returns a list of available preset templates after the template analysis jobs are completed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the job was created.</para>
+        /// <para>This operation queries up to 10 template analysis jobs at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7398,12 +7693,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the template analysis job and returns a list of available preset templates when the template analysis job is complete.</para>
+        /// <para>Queries template analysis jobs and returns a list of available preset templates after the template analysis jobs are completed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the job was created.</para>
+        /// <para>This operation queries up to 10 template analysis jobs at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7421,12 +7718,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the template analysis job and returns a list of available preset templates when the template analysis job is complete.</para>
+        /// <para>Queries template analysis jobs and returns a list of available preset templates after the template analysis jobs are completed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The time when the job was created.</para>
+        /// <para>This operation queries up to 10 template analysis jobs at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7444,8 +7743,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting copyright watermarks.</para>
+        /// <para>Queries a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightExtractJobRequest
@@ -7486,8 +7790,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting copyright watermarks.</para>
+        /// <para>Queries a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightExtractJobRequest
@@ -7528,8 +7837,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting copyright watermarks.</para>
+        /// <para>Queries a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightExtractJobRequest
@@ -7546,8 +7860,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting copyright watermarks.</para>
+        /// <para>Queries a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightExtractJobRequest
@@ -7564,8 +7883,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding copyright watermarks to videos.</para>
+        /// <para>Queries video copyright watermark jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions. </description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightJobRequest
@@ -7626,8 +7953,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding copyright watermarks to videos.</para>
+        /// <para>Queries video copyright watermark jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions. </description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightJobRequest
@@ -7688,8 +8023,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding copyright watermarks to videos.</para>
+        /// <para>Queries video copyright watermark jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions. </description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightJobRequest
@@ -7706,8 +8049,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding copyright watermarks to videos.</para>
+        /// <para>Queries video copyright watermark jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions. </description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryCopyrightJobRequest
@@ -7724,14 +8075,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of clearing or deleting a media fingerprint library.</para>
+        /// <para>Queries DNA library deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of clearing or deleting a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries jobs based on the IDs of jobs that clear or delete DNA libraries. If no IDs are specified, a list of the latest 20 jobs is returned by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7789,14 +8140,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of clearing or deleting a media fingerprint library.</para>
+        /// <para>Queries DNA library deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of clearing or deleting a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries jobs based on the IDs of jobs that clear or delete DNA libraries. If no IDs are specified, a list of the latest 20 jobs is returned by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7854,14 +8205,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of clearing or deleting a media fingerprint library.</para>
+        /// <para>Queries DNA library deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of clearing or deleting a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries jobs based on the IDs of jobs that clear or delete DNA libraries. If no IDs are specified, a list of the latest 20 jobs is returned by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7879,14 +8230,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of clearing or deleting a media fingerprint library.</para>
+        /// <para>Queries DNA library deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of clearing or deleting a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries jobs based on the IDs of jobs that clear or delete DNA libraries. If no IDs are specified, a list of the latest 20 jobs is returned by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7904,14 +8255,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of deleting media files from a media fingerprint library.</para>
+        /// <para>Queries DNA file deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of deleting media files from a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries the details of DNA file deletion jobs by job ID. If no job ID is specified, it returns a list of the 20 most recent jobs.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7969,14 +8320,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of deleting media files from a media fingerprint library.</para>
+        /// <para>Queries DNA file deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of deleting media files from a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries the details of DNA file deletion jobs by job ID. If no job ID is specified, it returns a list of the 20 most recent jobs.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8034,14 +8385,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of deleting media files from a media fingerprint library.</para>
+        /// <para>Queries DNA file deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of deleting media files from a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries the details of DNA file deletion jobs by job ID. If no job ID is specified, it returns a list of the 20 most recent jobs.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8059,14 +8410,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the jobs of deleting media files from a media fingerprint library.</para>
+        /// <para>Queries DNA file deletion jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the specified jobs of deleting media files from a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries the details of DNA file deletion jobs by job ID. If no job ID is specified, it returns a list of the 20 most recent jobs.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8084,17 +8435,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint analysis jobs. You can call this operation to query video fingerprint analysis jobs and text fingerprint analysis jobs.</para>
+        /// <para>Queries the results of DNA jobs. This operation supports querying the results of all types of DNA jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After a media fingerprint analysis job is submitted, the media fingerprinting service compares the fingerprints of the job input with those of the media files in the media fingerprint library. You can call this operation to query the job results.</para>
         /// <list type="bullet">
-        /// <item><description>You can query the results of a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
+        /// <item><description>After you submit a DNA job, the DNA service performs DNA comparison. You can call this operation to query the job results.</description></item>
+        /// <item><description>Querying text DNA jobs is currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation supports querying DNA job information only within the last six months.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8176,17 +8528,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint analysis jobs. You can call this operation to query video fingerprint analysis jobs and text fingerprint analysis jobs.</para>
+        /// <para>Queries the results of DNA jobs. This operation supports querying the results of all types of DNA jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After a media fingerprint analysis job is submitted, the media fingerprinting service compares the fingerprints of the job input with those of the media files in the media fingerprint library. You can call this operation to query the job results.</para>
         /// <list type="bullet">
-        /// <item><description>You can query the results of a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
+        /// <item><description>After you submit a DNA job, the DNA service performs DNA comparison. You can call this operation to query the job results.</description></item>
+        /// <item><description>Querying text DNA jobs is currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation supports querying DNA job information only within the last six months.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8268,17 +8621,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint analysis jobs. You can call this operation to query video fingerprint analysis jobs and text fingerprint analysis jobs.</para>
+        /// <para>Queries the results of DNA jobs. This operation supports querying the results of all types of DNA jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After a media fingerprint analysis job is submitted, the media fingerprinting service compares the fingerprints of the job input with those of the media files in the media fingerprint library. You can call this operation to query the job results.</para>
         /// <list type="bullet">
-        /// <item><description>You can query the results of a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
+        /// <item><description>After you submit a DNA job, the DNA service performs DNA comparison. You can call this operation to query the job results.</description></item>
+        /// <item><description>Querying text DNA jobs is currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation supports querying DNA job information only within the last six months.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8296,17 +8650,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media fingerprint analysis jobs. You can call this operation to query video fingerprint analysis jobs and text fingerprint analysis jobs.</para>
+        /// <para>Queries the results of DNA jobs. This operation supports querying the results of all types of DNA jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After a media fingerprint analysis job is submitted, the media fingerprinting service compares the fingerprints of the job input with those of the media files in the media fingerprint library. You can call this operation to query the job results.</para>
         /// <list type="bullet">
-        /// <item><description>You can query the results of a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
+        /// <item><description>After you submit a DNA job, the DNA service performs DNA comparison. You can call this operation to query the job results.</description></item>
+        /// <item><description>Querying text DNA jobs is currently supported only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation supports querying DNA job information only within the last six months.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8324,8 +8679,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a smart production job.</para>
+        /// <para>Queries an intelligent production job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The query results of this operation contain the processing results of the corresponding request algorithm.</description></item>
+        /// <item><description>If the response contains only RequestId and JobId, confirm whether the job is an intelligent production job.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user of this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryIProductionJobRequest
@@ -8382,8 +8747,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a smart production job.</para>
+        /// <para>Queries an intelligent production job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The query results of this operation contain the processing results of the corresponding request algorithm.</description></item>
+        /// <item><description>If the response contains only RequestId and JobId, confirm whether the job is an intelligent production job.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user of this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryIProductionJobRequest
@@ -8440,8 +8815,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a smart production job.</para>
+        /// <para>Queries an intelligent production job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The query results of this operation contain the processing results of the corresponding request algorithm.</description></item>
+        /// <item><description>If the response contains only RequestId and JobId, confirm whether the job is an intelligent production job.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user of this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryIProductionJobRequest
@@ -8458,8 +8843,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a smart production job.</para>
+        /// <para>Queries an intelligent production job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The query results of this operation contain the processing results of the corresponding request algorithm.</description></item>
+        /// <item><description>If the response contains only RequestId and JobId, confirm whether the job is an intelligent production job.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user of this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryIProductionJobRequest
@@ -8476,18 +8871,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries transcoding jobs at a time by job ID.</para>
+        /// <para>Queries transcoding jobs in batches by job ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, returned jobs are sorted in descending order by CreationTime.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 transcoding jobs at a time.</description></item>
-        /// <item><description>If you do not set the JobIds parameter, the <c>InvalidParameter</c> error code is returned.</description></item>
+        /// <item><description>This operation queries up to 10 transcoding jobs at a time.</description></item>
+        /// <item><description>If you do not specify JobIds, the <c>InvalidParameter</c> error code is returned.</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8545,18 +8939,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries transcoding jobs at a time by job ID.</para>
+        /// <para>Queries transcoding jobs in batches by job ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, returned jobs are sorted in descending order by CreationTime.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 transcoding jobs at a time.</description></item>
-        /// <item><description>If you do not set the JobIds parameter, the <c>InvalidParameter</c> error code is returned.</description></item>
+        /// <item><description>This operation queries up to 10 transcoding jobs at a time.</description></item>
+        /// <item><description>If you do not specify JobIds, the <c>InvalidParameter</c> error code is returned.</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8614,18 +9007,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries transcoding jobs at a time by job ID.</para>
+        /// <para>Queries transcoding jobs in batches by job ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, returned jobs are sorted in descending order by CreationTime.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 transcoding jobs at a time.</description></item>
-        /// <item><description>If you do not set the JobIds parameter, the <c>InvalidParameter</c> error code is returned.</description></item>
+        /// <item><description>This operation queries up to 10 transcoding jobs at a time.</description></item>
+        /// <item><description>If you do not specify JobIds, the <c>InvalidParameter</c> error code is returned.</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8643,18 +9035,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries transcoding jobs at a time by job ID.</para>
+        /// <para>Queries transcoding jobs in batches by job ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  By default, returned jobs are sorted in descending order by CreationTime.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 transcoding jobs at a time.</description></item>
-        /// <item><description>If you do not set the JobIds parameter, the <c>InvalidParameter</c> error code is returned.</description></item>
+        /// <item><description>This operation queries up to 10 transcoding jobs at a time.</description></item>
+        /// <item><description>If you do not specify JobIds, the <c>InvalidParameter</c> error code is returned.</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8672,14 +9063,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a content moderation job.</para>
+        /// <para>Queries the details of a content moderation job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In the content moderation results, the moderation results of the video are sorted in ascending order by time into a timeline. If the video is long, the content moderation results are paginated, and the first page is returned. You can call this operation again to query the remaining moderation results of the video.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>In the content moderation results, the video section is organized into a timeline sorted by timestamp in ascending order. If the video is very long, the query returns only the first page of results. To query the full results of the video section, call this operation separately.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8745,14 +9136,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a content moderation job.</para>
+        /// <para>Queries the details of a content moderation job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In the content moderation results, the moderation results of the video are sorted in ascending order by time into a timeline. If the video is long, the content moderation results are paginated, and the first page is returned. You can call this operation again to query the remaining moderation results of the video.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>In the content moderation results, the video section is organized into a timeline sorted by timestamp in ascending order. If the video is very long, the query returns only the first page of results. To query the full results of the video section, call this operation separately.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8818,14 +9209,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a content moderation job.</para>
+        /// <para>Queries the details of a content moderation job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In the content moderation results, the moderation results of the video are sorted in ascending order by time into a timeline. If the video is long, the content moderation results are paginated, and the first page is returned. You can call this operation again to query the remaining moderation results of the video.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>In the content moderation results, the video section is organized into a timeline sorted by timestamp in ascending order. If the video is very long, the query returns only the first page of results. To query the full results of the video section, call this operation separately.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8843,14 +9234,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a content moderation job.</para>
+        /// <para>Queries the details of a content moderation job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>In the content moderation results, the moderation results of the video are sorted in ascending order by time into a timeline. If the video is long, the content moderation results are paginated, and the first page is returned. You can call this operation again to query the remaining moderation results of the video.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>In the content moderation results, the video section is organized into a timeline sorted by timestamp in ascending order. If the video is very long, the query returns only the first page of results. To query the full results of the video section, call this operation separately.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user for this operation is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8868,14 +9259,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries content moderation jobs.</para>
+        /// <para>Queries a list of content moderation jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query only the content moderation jobs within three months.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only supports querying content moderation jobs from the past three months.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8957,14 +9348,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries content moderation jobs.</para>
+        /// <para>Queries a list of content moderation jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query only the content moderation jobs within three months.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only supports querying content moderation jobs from the past three months.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9046,14 +9437,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries content moderation jobs.</para>
+        /// <para>Queries a list of content moderation jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query only the content moderation jobs within three months.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only supports querying content moderation jobs from the past three months.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9071,14 +9462,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries content moderation jobs.</para>
+        /// <para>Queries a list of content moderation jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query only the content moderation jobs within three months.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only supports querying content moderation jobs from the past three months.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9096,18 +9487,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the results of media information analysis jobs.</para>
+        /// <para>Queries media information analysis jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In asynchronous mode, the media information can be retrieved only after the Message Service (MNS) callback of <b>submitting a media information job</b> is returned. If you have not retrieved the media information for a long period, the job may have failed.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 media information analysis jobs at a time.</description></item>
-        /// <item><description>By default, returned jobs are sorted in descending order by CreationTime.</description></item>
+        /// <item><description>In asynchronous mode, media information can be queried only after the Message Service (MNS) callback for the <b><a href="https://help.aliyun.com/document_detail/602827.html">Submit a media information analysis job</a></b> operation succeeds. If you cannot query the media information after a long period of time, the media information analysis job may have failed.</description></item>
+        /// <item><description>You can query up to 10 media information analysis jobs at a time by calling this operation.</description></item>
+        /// <item><description>By default, the response elements are sorted in descending order of CreationTime.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9165,18 +9556,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the results of media information analysis jobs.</para>
+        /// <para>Queries media information analysis jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In asynchronous mode, the media information can be retrieved only after the Message Service (MNS) callback of <b>submitting a media information job</b> is returned. If you have not retrieved the media information for a long period, the job may have failed.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 media information analysis jobs at a time.</description></item>
-        /// <item><description>By default, returned jobs are sorted in descending order by CreationTime.</description></item>
+        /// <item><description>In asynchronous mode, media information can be queried only after the Message Service (MNS) callback for the <b><a href="https://help.aliyun.com/document_detail/602827.html">Submit a media information analysis job</a></b> operation succeeds. If you cannot query the media information after a long period of time, the media information analysis job may have failed.</description></item>
+        /// <item><description>You can query up to 10 media information analysis jobs at a time by calling this operation.</description></item>
+        /// <item><description>By default, the response elements are sorted in descending order of CreationTime.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9234,18 +9625,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the results of media information analysis jobs.</para>
+        /// <para>Queries media information analysis jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In asynchronous mode, the media information can be retrieved only after the Message Service (MNS) callback of <b>submitting a media information job</b> is returned. If you have not retrieved the media information for a long period, the job may have failed.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 media information analysis jobs at a time.</description></item>
-        /// <item><description>By default, returned jobs are sorted in descending order by CreationTime.</description></item>
+        /// <item><description>In asynchronous mode, media information can be queried only after the Message Service (MNS) callback for the <b><a href="https://help.aliyun.com/document_detail/602827.html">Submit a media information analysis job</a></b> operation succeeds. If you cannot query the media information after a long period of time, the media information analysis job may have failed.</description></item>
+        /// <item><description>You can query up to 10 media information analysis jobs at a time by calling this operation.</description></item>
+        /// <item><description>By default, the response elements are sorted in descending order of CreationTime.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9263,18 +9654,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the results of media information analysis jobs.</para>
+        /// <para>Queries media information analysis jobs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In asynchronous mode, the media information can be retrieved only after the Message Service (MNS) callback of <b>submitting a media information job</b> is returned. If you have not retrieved the media information for a long period, the job may have failed.</para>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to query up to 10 media information analysis jobs at a time.</description></item>
-        /// <item><description>By default, returned jobs are sorted in descending order by CreationTime.</description></item>
+        /// <item><description>In asynchronous mode, media information can be queried only after the Message Service (MNS) callback for the <b><a href="https://help.aliyun.com/document_detail/602827.html">Submit a media information analysis job</a></b> operation succeeds. If you cannot query the media information after a long period of time, the media information analysis job may have failed.</description></item>
+        /// <item><description>You can query up to 10 media information analysis jobs at a time by calling this operation.</description></item>
+        /// <item><description>By default, the response elements are sorted in descending order of CreationTime.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9292,14 +9683,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on media file IDs.</para>
+        /// <para>Queries media files by media ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media files at a time.</para>
+        /// <para>This operation queries up to 10 media files at a time.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limits</a>.</para>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9373,14 +9764,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on media file IDs.</para>
+        /// <para>Queries media files by media ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media files at a time.</para>
+        /// <para>This operation queries up to 10 media files at a time.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limits</a>.</para>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9454,14 +9845,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on media file IDs.</para>
+        /// <para>Queries media files by media ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media files at a time.</para>
+        /// <para>This operation queries up to 10 media files at a time.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limits</a>.</para>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9479,14 +9870,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on media file IDs.</para>
+        /// <para>Queries media files by media ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media files at a time.</para>
+        /// <para>This operation queries up to 10 media files at a time.</para>
         /// <h2>QPS limit</h2>
-        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limits</a>.</para>
+        /// <para>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9504,18 +9895,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on their Object Storage Service (OSS) URLs.</para>
+        /// <para>Queries media by using OSS file URLs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 media files at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/44458.html">AddMedia</a> operation to add media files.</description></item>
-        /// <item><description>You can call this operation to query only media files that are processed in a workflow. To obtain comprehensive information about a media file that is newly uploaded to OSS, you can call this operation after the corresponding workflow is complete. To query media files that are not processed in a workflow, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job. After the job is complete, you can query the information about the media files.</description></item>
+        /// <item><description>This operation queries up to 10 media files at a time.</description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/44458.html">Add media</a> operation to add media files, and then call this operation to query media information.</description></item>
+        /// <item><description>This operation only supports querying file information processed by workflows. For newly uploaded media files, the file information obtained by using this operation is complete only after the workflow execution is completed. To obtain video data information for non-workflow processing tasks, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job before you can view the information.</description></item>
         /// </list>
-        /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9589,18 +9980,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on their Object Storage Service (OSS) URLs.</para>
+        /// <para>Queries media by using OSS file URLs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 media files at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/44458.html">AddMedia</a> operation to add media files.</description></item>
-        /// <item><description>You can call this operation to query only media files that are processed in a workflow. To obtain comprehensive information about a media file that is newly uploaded to OSS, you can call this operation after the corresponding workflow is complete. To query media files that are not processed in a workflow, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job. After the job is complete, you can query the information about the media files.</description></item>
+        /// <item><description>This operation queries up to 10 media files at a time.</description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/44458.html">Add media</a> operation to add media files, and then call this operation to query media information.</description></item>
+        /// <item><description>This operation only supports querying file information processed by workflows. For newly uploaded media files, the file information obtained by using this operation is complete only after the workflow execution is completed. To obtain video data information for non-workflow processing tasks, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job before you can view the information.</description></item>
         /// </list>
-        /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9674,18 +10065,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on their Object Storage Service (OSS) URLs.</para>
+        /// <para>Queries media by using OSS file URLs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 media files at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/44458.html">AddMedia</a> operation to add media files.</description></item>
-        /// <item><description>You can call this operation to query only media files that are processed in a workflow. To obtain comprehensive information about a media file that is newly uploaded to OSS, you can call this operation after the corresponding workflow is complete. To query media files that are not processed in a workflow, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job. After the job is complete, you can query the information about the media files.</description></item>
+        /// <item><description>This operation queries up to 10 media files at a time.</description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/44458.html">Add media</a> operation to add media files, and then call this operation to query media information.</description></item>
+        /// <item><description>This operation only supports querying file information processed by workflows. For newly uploaded media files, the file information obtained by using this operation is complete only after the workflow execution is completed. To obtain video data information for non-workflow processing tasks, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job before you can view the information.</description></item>
         /// </list>
-        /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9703,18 +10094,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media files based on their Object Storage Service (OSS) URLs.</para>
+        /// <para>Queries media by using OSS file URLs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 media files at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/44458.html">AddMedia</a> operation to add media files.</description></item>
-        /// <item><description>You can call this operation to query only media files that are processed in a workflow. To obtain comprehensive information about a media file that is newly uploaded to OSS, you can call this operation after the corresponding workflow is complete. To query media files that are not processed in a workflow, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job. After the job is complete, you can query the information about the media files.</description></item>
+        /// <item><description>This operation queries up to 10 media files at a time.</description></item>
+        /// <item><description>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/44458.html">Add media</a> operation to add media files, and then call this operation to query media information.</description></item>
+        /// <item><description>This operation only supports querying file information processed by workflows. For newly uploaded media files, the file information obtained by using this operation is complete only after the workflow execution is completed. To obtain video data information for non-workflow processing tasks, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job before you can view the information.</description></item>
         /// </list>
-        /// <h2>QPS limit</h2>
-        /// <para>You can call this API operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9737,12 +10128,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query a maximum of 10 media workflow execution instances at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that the workflow pipeline is enabled. Otherwise, the workflow may not run as expected. For example, the following exceptions may occur: the workflow node is invalid and jobs created in the workflow cannot be executed.</description></item>
+        /// <item><description>This operation queries up to 10 media workflow execute instances at a time.</description></item>
+        /// <item><description>Make sure that the MPS queue used in the workflow is in the enabling status. Otherwise, the workflow may not operate in a Normal state. For example, the workflow streaming node may be displayed as invalid, or the workflow status may remain stuck in the commit state.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 times per second. If the limit is exceeded, API invoke requests are throttled, which may affect your business. Invoke APIs at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9805,12 +10196,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query a maximum of 10 media workflow execution instances at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that the workflow pipeline is enabled. Otherwise, the workflow may not run as expected. For example, the following exceptions may occur: the workflow node is invalid and jobs created in the workflow cannot be executed.</description></item>
+        /// <item><description>This operation queries up to 10 media workflow execute instances at a time.</description></item>
+        /// <item><description>Make sure that the MPS queue used in the workflow is in the enabling status. Otherwise, the workflow may not operate in a Normal state. For example, the workflow streaming node may be displayed as invalid, or the workflow status may remain stuck in the commit state.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 times per second. If the limit is exceeded, API invoke requests are throttled, which may affect your business. Invoke APIs at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9873,12 +10264,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query a maximum of 10 media workflow execution instances at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that the workflow pipeline is enabled. Otherwise, the workflow may not run as expected. For example, the following exceptions may occur: the workflow node is invalid and jobs created in the workflow cannot be executed.</description></item>
+        /// <item><description>This operation queries up to 10 media workflow execute instances at a time.</description></item>
+        /// <item><description>Make sure that the MPS queue used in the workflow is in the enabling status. Otherwise, the workflow may not operate in a Normal state. For example, the workflow streaming node may be displayed as invalid, or the workflow status may remain stuck in the commit state.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 times per second. If the limit is exceeded, API invoke requests are throttled, which may affect your business. Invoke APIs at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9901,12 +10292,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query a maximum of 10 media workflow execution instances at a time.</para>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that the workflow pipeline is enabled. Otherwise, the workflow may not run as expected. For example, the following exceptions may occur: the workflow node is invalid and jobs created in the workflow cannot be executed.</description></item>
+        /// <item><description>This operation queries up to 10 media workflow execute instances at a time.</description></item>
+        /// <item><description>Make sure that the MPS queue used in the workflow is in the enabling status. Otherwise, the workflow may not operate in a Normal state. For example, the workflow streaming node may be displayed as invalid, or the workflow status may remain stuck in the commit state.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 times per second. If the limit is exceeded, API invoke requests are throttled, which may affect your business. Invoke APIs at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9929,9 +10320,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media workflows at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries up to 10 media workflows at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9994,9 +10385,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media workflows at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries up to 10 media workflows at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10059,9 +10450,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media workflows at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries up to 10 media workflows at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10084,9 +10475,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query up to 10 media workflows at a time.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries up to 10 media workflows at a time.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10104,17 +10495,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an ApsaraVideo Media Processing (MPS) queue by using the ID of the queue.</para>
+        /// <para>Queries MPS queues by MPS queue ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 MPS queues at a time.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c> is returned after you call this operation, check whether the RAM user that you use is assigned the AliyunMTSDefaultRole role to obtain the permissions on MPS and whether your Alibaba Cloud account has overdue payments.</description></item>
+        /// <item><description>You can query up to 10 MPS queues at a time by calling this operation.</description></item>
+        /// <item><description>If the response contains <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c>, check whether you have the permissions on ApsaraVideo Media Processing (whether the AliyunMTSDefaultRole role is authorized) and whether your account has overdue payments.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10172,17 +10563,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an ApsaraVideo Media Processing (MPS) queue by using the ID of the queue.</para>
+        /// <para>Queries MPS queues by MPS queue ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 MPS queues at a time.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c> is returned after you call this operation, check whether the RAM user that you use is assigned the AliyunMTSDefaultRole role to obtain the permissions on MPS and whether your Alibaba Cloud account has overdue payments.</description></item>
+        /// <item><description>You can query up to 10 MPS queues at a time by calling this operation.</description></item>
+        /// <item><description>If the response contains <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c>, check whether you have the permissions on ApsaraVideo Media Processing (whether the AliyunMTSDefaultRole role is authorized) and whether your account has overdue payments.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10240,17 +10631,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an ApsaraVideo Media Processing (MPS) queue by using the ID of the queue.</para>
+        /// <para>Queries MPS queues by MPS queue ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 MPS queues at a time.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c> is returned after you call this operation, check whether the RAM user that you use is assigned the AliyunMTSDefaultRole role to obtain the permissions on MPS and whether your Alibaba Cloud account has overdue payments.</description></item>
+        /// <item><description>You can query up to 10 MPS queues at a time by calling this operation.</description></item>
+        /// <item><description>If the response contains <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c>, check whether you have the permissions on ApsaraVideo Media Processing (whether the AliyunMTSDefaultRole role is authorized) and whether your account has overdue payments.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10268,17 +10659,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an ApsaraVideo Media Processing (MPS) queue by using the ID of the queue.</para>
+        /// <para>Queries MPS queues by MPS queue ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to query up to 10 MPS queues at a time.</para>
         /// <list type="bullet">
-        /// <item><description>If <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c> is returned after you call this operation, check whether the RAM user that you use is assigned the AliyunMTSDefaultRole role to obtain the permissions on MPS and whether your Alibaba Cloud account has overdue payments.</description></item>
+        /// <item><description>You can query up to 10 MPS queues at a time by calling this operation.</description></item>
+        /// <item><description>If the response contains <c>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</c>, check whether you have the permissions on ApsaraVideo Media Processing (whether the AliyunMTSDefaultRole role is authorized) and whether your account has overdue payments.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10296,8 +10687,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a smart tagging job.</para>
+        /// <para>Queries a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The response data of this operation includes data obtained through intelligent algorithm analysis, such as figures, scenes, and keywords in a video.</description></item>
+        /// <item><description>The smart tag feature is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit on this API operation is 100 calls per second for a single user. If the limit is exceeded, API calls are throttled, which may affect your business. Plan your API calls accordingly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QuerySmarttagJobRequest
@@ -10358,8 +10759,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a smart tagging job.</para>
+        /// <para>Queries a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The response data of this operation includes data obtained through intelligent algorithm analysis, such as figures, scenes, and keywords in a video.</description></item>
+        /// <item><description>The smart tag feature is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit on this API operation is 100 calls per second for a single user. If the limit is exceeded, API calls are throttled, which may affect your business. Plan your API calls accordingly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QuerySmarttagJobRequest
@@ -10420,8 +10831,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a smart tagging job.</para>
+        /// <para>Queries a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The response data of this operation includes data obtained through intelligent algorithm analysis, such as figures, scenes, and keywords in a video.</description></item>
+        /// <item><description>The smart tag feature is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit on this API operation is 100 calls per second for a single user. If the limit is exceeded, API calls are throttled, which may affect your business. Plan your API calls accordingly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QuerySmarttagJobRequest
@@ -10438,8 +10859,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a smart tagging job.</para>
+        /// <para>Queries a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The response data of this operation includes data obtained through intelligent algorithm analysis, such as figures, scenes, and keywords in a video.</description></item>
+        /// <item><description>The smart tag feature is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h3>QPS limit</h3>
+        /// <para>The queries per second (QPS) limit on this API operation is 100 calls per second for a single user. If the limit is exceeded, API calls are throttled, which may affect your business. Plan your API calls accordingly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QuerySmarttagJobRequest
@@ -10456,14 +10887,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis template of a smart tagging job.</para>
+        /// <para>Queries the analysis template of an intelligent tagging job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to query the information about a smart tagging template, you must specify the template ID. Otherwise, the operation returns the information about all the templates that are created by the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries a template by template ID. If no template ID is specified, all templates of the current Resource Access Management (RAM) user are queried by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10521,14 +10952,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis template of a smart tagging job.</para>
+        /// <para>Queries the analysis template of an intelligent tagging job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to query the information about a smart tagging template, you must specify the template ID. Otherwise, the operation returns the information about all the templates that are created by the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries a template by template ID. If no template ID is specified, all templates of the current Resource Access Management (RAM) user are queried by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10586,14 +11017,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis template of a smart tagging job.</para>
+        /// <para>Queries the analysis template of an intelligent tagging job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to query the information about a smart tagging template, you must specify the template ID. Otherwise, the operation returns the information about all the templates that are created by the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries a template by template ID. If no template ID is specified, all templates of the current Resource Access Management (RAM) user are queried by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10611,14 +11042,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the analysis template of a smart tagging job.</para>
+        /// <para>Queries the analysis template of an intelligent tagging job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to query the information about a smart tagging template, you must specify the template ID. Otherwise, the operation returns the information about all the templates that are created by the current RAM user.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation queries a template by template ID. If no template ID is specified, all templates of the current Resource Access Management (RAM) user are queried by default.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10641,13 +11072,13 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The status of the snapshot jobs that you want to query.</para>
         /// <list type="bullet">
-        /// <item><description><b>Submitted</b>: The job was submitted.</description></item>
-        /// <item><description><b>Snapshoting</b>: The job is being processed.</description></item>
-        /// <item><description><b>Success</b>: The job was successfully processed.</description></item>
-        /// <item><description><b>Fail</b>: The job failed.</description></item>
+        /// <item><description>You can specify multiple snapshot job IDs (SnapshotJobIds) to query. Alternatively, you can perform a paging query by filtering conditions such as snapshot status, creation time, and MPS queue without specifying specific snapshot job IDs.</description></item>
+        /// <item><description>This operation can query up to 10 snapshot jobs at a time.</description></item>
+        /// <item><description>By default, the response of this operation is sorted in descending order of CreationTime.</description></item>
         /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10734,13 +11165,13 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The status of the snapshot jobs that you want to query.</para>
         /// <list type="bullet">
-        /// <item><description><b>Submitted</b>: The job was submitted.</description></item>
-        /// <item><description><b>Snapshoting</b>: The job is being processed.</description></item>
-        /// <item><description><b>Success</b>: The job was successfully processed.</description></item>
-        /// <item><description><b>Fail</b>: The job failed.</description></item>
+        /// <item><description>You can specify multiple snapshot job IDs (SnapshotJobIds) to query. Alternatively, you can perform a paging query by filtering conditions such as snapshot status, creation time, and MPS queue without specifying specific snapshot job IDs.</description></item>
+        /// <item><description>This operation can query up to 10 snapshot jobs at a time.</description></item>
+        /// <item><description>By default, the response of this operation is sorted in descending order of CreationTime.</description></item>
         /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10827,13 +11258,13 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The status of the snapshot jobs that you want to query.</para>
         /// <list type="bullet">
-        /// <item><description><b>Submitted</b>: The job was submitted.</description></item>
-        /// <item><description><b>Snapshoting</b>: The job is being processed.</description></item>
-        /// <item><description><b>Success</b>: The job was successfully processed.</description></item>
-        /// <item><description><b>Fail</b>: The job failed.</description></item>
+        /// <item><description>You can specify multiple snapshot job IDs (SnapshotJobIds) to query. Alternatively, you can perform a paging query by filtering conditions such as snapshot status, creation time, and MPS queue without specifying specific snapshot job IDs.</description></item>
+        /// <item><description>This operation can query up to 10 snapshot jobs at a time.</description></item>
+        /// <item><description>By default, the response of this operation is sorted in descending order of CreationTime.</description></item>
         /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10856,13 +11287,13 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The status of the snapshot jobs that you want to query.</para>
         /// <list type="bullet">
-        /// <item><description><b>Submitted</b>: The job was submitted.</description></item>
-        /// <item><description><b>Snapshoting</b>: The job is being processed.</description></item>
-        /// <item><description><b>Success</b>: The job was successfully processed.</description></item>
-        /// <item><description><b>Fail</b>: The job failed.</description></item>
+        /// <item><description>You can specify multiple snapshot job IDs (SnapshotJobIds) to query. Alternatively, you can perform a paging query by filtering conditions such as snapshot status, creation time, and MPS queue without specifying specific snapshot job IDs.</description></item>
+        /// <item><description>This operation can query up to 10 snapshot jobs at a time.</description></item>
+        /// <item><description>By default, the response of this operation is sorted in descending order of CreationTime.</description></item>
         /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10880,12 +11311,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query up to 10 transcoding templates at a time.</para>
+        /// <para>Queries the details of transcoding templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IDs of the transcoding templates that you want to query. You can query up to 10 transcoding templates at a time. Separate multiple IDs of custom transcoding templates with commas (,).</para>
+        /// <para>You can query the information of up to 10 templates in a single request.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10943,12 +11376,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query up to 10 transcoding templates at a time.</para>
+        /// <para>Queries the details of transcoding templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IDs of the transcoding templates that you want to query. You can query up to 10 transcoding templates at a time. Separate multiple IDs of custom transcoding templates with commas (,).</para>
+        /// <para>You can query the information of up to 10 templates in a single request.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11006,12 +11441,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query up to 10 transcoding templates at a time.</para>
+        /// <para>Queries the details of transcoding templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IDs of the transcoding templates that you want to query. You can query up to 10 transcoding templates at a time. Separate multiple IDs of custom transcoding templates with commas (,).</para>
+        /// <para>You can query the information of up to 10 templates in a single request.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11029,12 +11466,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to query up to 10 transcoding templates at a time.</para>
+        /// <para>Queries the details of transcoding templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The IDs of the transcoding templates that you want to query. You can query up to 10 transcoding templates at a time. Separate multiple IDs of custom transcoding templates with commas (,).</para>
+        /// <para>You can query the information of up to 10 templates in a single request.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11052,8 +11491,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to AB video streams.</para>
+        /// <para>Queries video tracing watermark A/B stream jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceAbJobRequest
@@ -11098,8 +11542,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to AB video streams.</para>
+        /// <para>Queries video tracing watermark A/B stream jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceAbJobRequest
@@ -11144,8 +11593,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to AB video streams.</para>
+        /// <para>Queries video tracing watermark A/B stream jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceAbJobRequest
@@ -11162,8 +11616,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to AB video streams.</para>
+        /// <para>Queries video tracing watermark A/B stream jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceAbJobRequest
@@ -11180,8 +11639,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting tracing watermarks.</para>
+        /// <para>Queries the details of a tracing watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Digital watermarking API operations are currently supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceExtractJobRequest
@@ -11222,8 +11686,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting tracing watermarks.</para>
+        /// <para>Queries the details of a tracing watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Digital watermarking API operations are currently supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceExtractJobRequest
@@ -11264,8 +11733,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting tracing watermarks.</para>
+        /// <para>Queries the details of a tracing watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Digital watermarking API operations are currently supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceExtractJobRequest
@@ -11282,8 +11756,13 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for extracting tracing watermarks.</para>
+        /// <para>Queries the details of a tracing watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Digital watermarking API operations are currently supported only in the China (Shanghai) and China (Beijing) regions.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceExtractJobRequest
@@ -11300,8 +11779,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to M3U8 videos.</para>
+        /// <para>Queries video tracing watermark M3U8 jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>The signature authentication for the absolute path of the M3U8 file generated by a video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceM3u8JobRequest
@@ -11358,8 +11846,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to M3U8 videos.</para>
+        /// <para>Queries video tracing watermark M3U8 jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>The signature authentication for the absolute path of the M3U8 file generated by a video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceM3u8JobRequest
@@ -11416,8 +11913,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to M3U8 videos.</para>
+        /// <para>Queries video tracing watermark M3U8 jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>The signature authentication for the absolute path of the M3U8 file generated by a video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceM3u8JobRequest
@@ -11434,8 +11940,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries jobs for adding tracing watermarks to M3U8 videos.</para>
+        /// <para>Queries video tracing watermark M3U8 jobs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>The signature authentication for the absolute path of the M3U8 file generated by a video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// <item><description>The maximum time range for querying historical data (job information) is six months.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTraceM3u8JobRequest
@@ -11637,12 +12152,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to register only one custom face at a time.</para>
         /// <list type="bullet">
-        /// <item><description>A maximum of 10 images can be registered for a custom face.</description></item>
+        /// <item><description>This operation can register only one custom face at a time.</description></item>
+        /// <item><description>You can register up to 10 images for a single custom face.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11717,12 +12232,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to register only one custom face at a time.</para>
         /// <list type="bullet">
-        /// <item><description>A maximum of 10 images can be registered for a custom face.</description></item>
+        /// <item><description>This operation can register only one custom face at a time.</description></item>
+        /// <item><description>You can register up to 10 images for a single custom face.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11797,12 +12312,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to register only one custom face at a time.</para>
         /// <list type="bullet">
-        /// <item><description>A maximum of 10 images can be registered for a custom face.</description></item>
+        /// <item><description>This operation can register only one custom face at a time.</description></item>
+        /// <item><description>You can register up to 10 images for a single custom face.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11825,12 +12340,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to register only one custom face at a time.</para>
         /// <list type="bullet">
-        /// <item><description>A maximum of 10 images can be registered for a custom face.</description></item>
+        /// <item><description>This operation can register only one custom face at a time.</description></item>
+        /// <item><description>You can register up to 10 images for a single custom face.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Rate limit</h2>
+        /// <para>The rate limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11848,8 +12363,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an image of a custom entity.</para>
+        /// <para>Registers a custom entity photo.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RegisterCustomViewRequest
@@ -11922,8 +12444,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an image of a custom entity.</para>
+        /// <para>Registers a custom entity photo.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RegisterCustomViewRequest
@@ -11996,8 +12525,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an image of a custom entity.</para>
+        /// <para>Registers a custom entity photo.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RegisterCustomViewRequest
@@ -12014,8 +12550,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers an image of a custom entity.</para>
+        /// <para>Registers a custom entity photo.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit per user for this API operation is 50 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RegisterCustomViewRequest
@@ -12032,14 +12575,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media workflows in the specified state.</para>
+        /// <para>Searches for media workflows.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query media workflows in the specified state. If you do not specify the state, all media workflows are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for media workflows by workflow state. If no state is specified, workflows in all states are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12105,14 +12648,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media workflows in the specified state.</para>
+        /// <para>Searches for media workflows.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query media workflows in the specified state. If you do not specify the state, all media workflows are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for media workflows by workflow state. If no state is specified, workflows in all states are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12178,14 +12721,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media workflows in the specified state.</para>
+        /// <para>Searches for media workflows.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query media workflows in the specified state. If you do not specify the state, all media workflows are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for media workflows by workflow state. If no state is specified, workflows in all states are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12203,14 +12746,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries media workflows in the specified state.</para>
+        /// <para>Searches for media workflows.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query media workflows in the specified state. If you do not specify the state, all media workflows are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for media workflows by workflow state. If no state is specified, workflows in all states are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12228,14 +12771,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for ApsaraVideo Media Processing (MPS) queues in the specified state.</para>
+        /// <para>Searches for MPS queues by status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query MPS queues in the specified state. If you do not specify the state, all MPS queues are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for MPS queues by status. If no status is specified, all MPS queues are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12301,14 +12844,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for ApsaraVideo Media Processing (MPS) queues in the specified state.</para>
+        /// <para>Searches for MPS queues by status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query MPS queues in the specified state. If you do not specify the state, all MPS queues are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for MPS queues by status. If no status is specified, all MPS queues are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12374,14 +12917,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for ApsaraVideo Media Processing (MPS) queues in the specified state.</para>
+        /// <para>Searches for MPS queues by status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query MPS queues in the specified state. If you do not specify the state, all MPS queues are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for MPS queues by status. If no status is specified, all MPS queues are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12399,14 +12942,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for ApsaraVideo Media Processing (MPS) queues in the specified state.</para>
+        /// <para>Searches for MPS queues by status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query MPS queues in the specified state. If you do not specify the state, all MPS queues are queried by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation searches for MPS queues by status. If no status is specified, all MPS queues are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12625,7 +13168,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The total number of returned entries.</para>
+        /// <para>This operation searches for watermark templates by status. If no status is specified, all templates are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12696,7 +13241,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The total number of returned entries.</para>
+        /// <para>This operation searches for watermark templates by status. If no status is specified, all templates are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12767,7 +13314,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The total number of returned entries.</para>
+        /// <para>This operation searches for watermark templates by status. If no status is specified, all templates are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12790,7 +13339,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The total number of returned entries.</para>
+        /// <para>This operation searches for watermark templates by status. If no status is specified, all templates are searched by default.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12813,12 +13364,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After you call the SubmitAnalysisJob operation to submit a preset template analysis job, ApsaraVideo Media Processing (MPS) intelligently analyzes the input file of the job and recommends a suitable preset template. You can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a> operation to query the analysis result or enable asynchronous notifications to receive the analysis result.</para>
         /// <list type="bullet">
-        /// <item><description>The analysis result is retained only for two weeks after it is generated. The analysis result is deleted after two weeks. If you use the recommended preset template in a transcoding job after two weeks, the job fails, and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
+        /// <item><description>After you submit a job by calling this operation, ApsaraVideo Media Processing intelligently analyzes the input file and recommends preset templates that are suitable for the input file. You can obtain the template analysis job result by calling the <a href="https://help.aliyun.com/document_detail/29224.html">Query template analysis jobs</a> operation, or use the asynchronous notification mechanism.</description></item>
+        /// <item><description>The preset template analysis results are retained for only half a month from the time the results are generated. After half a month, the results are deleted. If you use a recommended preset template to submit a job after half a month, the transcoding job fails and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12897,12 +13448,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After you call the SubmitAnalysisJob operation to submit a preset template analysis job, ApsaraVideo Media Processing (MPS) intelligently analyzes the input file of the job and recommends a suitable preset template. You can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a> operation to query the analysis result or enable asynchronous notifications to receive the analysis result.</para>
         /// <list type="bullet">
-        /// <item><description>The analysis result is retained only for two weeks after it is generated. The analysis result is deleted after two weeks. If you use the recommended preset template in a transcoding job after two weeks, the job fails, and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
+        /// <item><description>After you submit a job by calling this operation, ApsaraVideo Media Processing intelligently analyzes the input file and recommends preset templates that are suitable for the input file. You can obtain the template analysis job result by calling the <a href="https://help.aliyun.com/document_detail/29224.html">Query template analysis jobs</a> operation, or use the asynchronous notification mechanism.</description></item>
+        /// <item><description>The preset template analysis results are retained for only half a month from the time the results are generated. After half a month, the results are deleted. If you use a recommended preset template to submit a job after half a month, the transcoding job fails and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12981,12 +13532,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After you call the SubmitAnalysisJob operation to submit a preset template analysis job, ApsaraVideo Media Processing (MPS) intelligently analyzes the input file of the job and recommends a suitable preset template. You can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a> operation to query the analysis result or enable asynchronous notifications to receive the analysis result.</para>
         /// <list type="bullet">
-        /// <item><description>The analysis result is retained only for two weeks after it is generated. The analysis result is deleted after two weeks. If you use the recommended preset template in a transcoding job after two weeks, the job fails, and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
+        /// <item><description>After you submit a job by calling this operation, ApsaraVideo Media Processing intelligently analyzes the input file and recommends preset templates that are suitable for the input file. You can obtain the template analysis job result by calling the <a href="https://help.aliyun.com/document_detail/29224.html">Query template analysis jobs</a> operation, or use the asynchronous notification mechanism.</description></item>
+        /// <item><description>The preset template analysis results are retained for only half a month from the time the results are generated. After half a month, the results are deleted. If you use a recommended preset template to submit a job after half a month, the transcoding job fails and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13009,12 +13560,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  After you call the SubmitAnalysisJob operation to submit a preset template analysis job, ApsaraVideo Media Processing (MPS) intelligently analyzes the input file of the job and recommends a suitable preset template. You can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a> operation to query the analysis result or enable asynchronous notifications to receive the analysis result.</para>
         /// <list type="bullet">
-        /// <item><description>The analysis result is retained only for two weeks after it is generated. The analysis result is deleted after two weeks. If you use the recommended preset template in a transcoding job after two weeks, the job fails, and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
+        /// <item><description>After you submit a job by calling this operation, ApsaraVideo Media Processing intelligently analyzes the input file and recommends preset templates that are suitable for the input file. You can obtain the template analysis job result by calling the <a href="https://help.aliyun.com/document_detail/29224.html">Query template analysis jobs</a> operation, or use the asynchronous notification mechanism.</description></item>
+        /// <item><description>The preset template analysis results are retained for only half a month from the time the results are generated. After half a month, the results are deleted. If you use a recommended preset template to submit a job after half a month, the transcoding job fails and the <c>AnalysisResultNotFound</c> error code is returned.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13032,8 +13583,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a copyright watermark.</para>
+        /// <para>Submits a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking-related API operations are only supported in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API operation</a>. After you submit a node, a node ID is returned. The node is not completed at this time and is queued to execute asynchronously in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/2834790.html">Query copyright watermark extraction jobs</a> operation to query the node status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightExtractJobRequest
@@ -13090,8 +13649,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a copyright watermark.</para>
+        /// <para>Submits a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking-related API operations are only supported in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API operation</a>. After you submit a node, a node ID is returned. The node is not completed at this time and is queued to execute asynchronously in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/2834790.html">Query copyright watermark extraction jobs</a> operation to query the node status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightExtractJobRequest
@@ -13148,8 +13715,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a copyright watermark.</para>
+        /// <para>Submits a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking-related API operations are only supported in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API operation</a>. After you submit a node, a node ID is returned. The node is not completed at this time and is queued to execute asynchronously in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/2834790.html">Query copyright watermark extraction jobs</a> operation to query the node status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightExtractJobRequest
@@ -13166,8 +13741,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a copyright watermark.</para>
+        /// <para>Submits a copyright watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Currently, digital watermarking-related API operations are only supported in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API operation</a>. After you submit a node, a node ID is returned. The node is not completed at this time and is queued to execute asynchronously in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/2834790.html">Query copyright watermark extraction jobs</a> operation to query the node status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightExtractJobRequest
@@ -13184,8 +13767,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a copyright watermark to a video.</para>
+        /// <para>Submits a video copyright watermark job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, submitting a video copyright watermark job supports only videos that are 3 minutes or longer. If the video is too short, the API call may fail or produce no output. To add a copyright watermark to a short video that is less than 3 minutes long, you can specify this by using the Params parameter. For more information, see the parameter description.</description></item>
+        /// <item><description>Each API call for submitting a video copyright watermark job adds a watermark to a single video. Submitting multiple videos at the same time is not supported.</description></item>
+        /// <item><description>Digital watermark-related API operations are currently supported only in the China (Shanghai) and China (Beijing) regions. For more information about limits, see <a href="~~2527021#893034503fwvw~~">Digital watermarking</a>.</description></item>
+        /// <item><description>This API operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by using a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2834792.html">Query a video copyright watermark job</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightJobRequest
@@ -13266,8 +13859,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a copyright watermark to a video.</para>
+        /// <para>Submits a video copyright watermark job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, submitting a video copyright watermark job supports only videos that are 3 minutes or longer. If the video is too short, the API call may fail or produce no output. To add a copyright watermark to a short video that is less than 3 minutes long, you can specify this by using the Params parameter. For more information, see the parameter description.</description></item>
+        /// <item><description>Each API call for submitting a video copyright watermark job adds a watermark to a single video. Submitting multiple videos at the same time is not supported.</description></item>
+        /// <item><description>Digital watermark-related API operations are currently supported only in the China (Shanghai) and China (Beijing) regions. For more information about limits, see <a href="~~2527021#893034503fwvw~~">Digital watermarking</a>.</description></item>
+        /// <item><description>This API operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by using a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2834792.html">Query a video copyright watermark job</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightJobRequest
@@ -13348,8 +13951,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a copyright watermark to a video.</para>
+        /// <para>Submits a video copyright watermark job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, submitting a video copyright watermark job supports only videos that are 3 minutes or longer. If the video is too short, the API call may fail or produce no output. To add a copyright watermark to a short video that is less than 3 minutes long, you can specify this by using the Params parameter. For more information, see the parameter description.</description></item>
+        /// <item><description>Each API call for submitting a video copyright watermark job adds a watermark to a single video. Submitting multiple videos at the same time is not supported.</description></item>
+        /// <item><description>Digital watermark-related API operations are currently supported only in the China (Shanghai) and China (Beijing) regions. For more information about limits, see <a href="~~2527021#893034503fwvw~~">Digital watermarking</a>.</description></item>
+        /// <item><description>This API operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by using a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2834792.html">Query a video copyright watermark job</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightJobRequest
@@ -13366,8 +13979,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a copyright watermark to a video.</para>
+        /// <para>Submits a video copyright watermark job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>By default, submitting a video copyright watermark job supports only videos that are 3 minutes or longer. If the video is too short, the API call may fail or produce no output. To add a copyright watermark to a short video that is less than 3 minutes long, you can specify this by using the Params parameter. For more information, see the parameter description.</description></item>
+        /// <item><description>Each API call for submitting a video copyright watermark job adds a watermark to a single video. Submitting multiple videos at the same time is not supported.</description></item>
+        /// <item><description>Digital watermark-related API operations are currently supported only in the China (Shanghai) and China (Beijing) regions. For more information about limits, see <a href="~~2527021#893034503fwvw~~">Digital watermarking</a>.</description></item>
+        /// <item><description>This API operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by using a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2834792.html">Query a video copyright watermark job</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitCopyrightJobRequest
@@ -13384,14 +14007,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of clearing or deleting a media fingerprint library.</para>
+        /// <para>Submits a DNA library deletion job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to clear or delete the specified media fingerprint library based on the library ID. If you clear a media fingerprint library, the content in the library is deleted, but the library is not deleted. If you delete a media fingerprint library, both the library and the content in the library are deleted. If you do not specify the operation type, the system clears the media fingerprint library by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation clears or deletes a DNA library by specifying the DNA library ID. Clearing a DNA library removes all content in the library without deleting the library itself, whereas deleting a DNA library removes the library entirely. If the operation type is not specified, the DNA library is cleared by default. Note that new fingerprint libraries with a modelId in the range of [11, 14] only support the delete operation, which means DelType must be set to Delete.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13461,14 +14084,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of clearing or deleting a media fingerprint library.</para>
+        /// <para>Submits a DNA library deletion job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to clear or delete the specified media fingerprint library based on the library ID. If you clear a media fingerprint library, the content in the library is deleted, but the library is not deleted. If you delete a media fingerprint library, both the library and the content in the library are deleted. If you do not specify the operation type, the system clears the media fingerprint library by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation clears or deletes a DNA library by specifying the DNA library ID. Clearing a DNA library removes all content in the library without deleting the library itself, whereas deleting a DNA library removes the library entirely. If the operation type is not specified, the DNA library is cleared by default. Note that new fingerprint libraries with a modelId in the range of [11, 14] only support the delete operation, which means DelType must be set to Delete.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13538,14 +14161,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of clearing or deleting a media fingerprint library.</para>
+        /// <para>Submits a DNA library deletion job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to clear or delete the specified media fingerprint library based on the library ID. If you clear a media fingerprint library, the content in the library is deleted, but the library is not deleted. If you delete a media fingerprint library, both the library and the content in the library are deleted. If you do not specify the operation type, the system clears the media fingerprint library by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation clears or deletes a DNA library by specifying the DNA library ID. Clearing a DNA library removes all content in the library without deleting the library itself, whereas deleting a DNA library removes the library entirely. If the operation type is not specified, the DNA library is cleared by default. Note that new fingerprint libraries with a modelId in the range of [11, 14] only support the delete operation, which means DelType must be set to Delete.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13563,14 +14186,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of clearing or deleting a media fingerprint library.</para>
+        /// <para>Submits a DNA library deletion job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to clear or delete the specified media fingerprint library based on the library ID. If you clear a media fingerprint library, the content in the library is deleted, but the library is not deleted. If you delete a media fingerprint library, both the library and the content in the library are deleted. If you do not specify the operation type, the system clears the media fingerprint library by default.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation clears or deletes a DNA library by specifying the DNA library ID. Clearing a DNA library removes all content in the library without deleting the library itself, whereas deleting a DNA library removes the library entirely. If the operation type is not specified, the DNA library is cleared by default. Note that new fingerprint libraries with a modelId in the range of [11, 14] only support the delete operation, which means DelType must be set to Delete.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13588,18 +14211,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of deleting media files from a media fingerprint library.</para>
+        /// <para>Submits a job to delete DNA files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to delete up to 200 media files from a media fingerprint library at a time.</description></item>
-        /// <item><description>This operation is available in the following regions: China (Beijing), China (Hangzhou), China (Shanghai), and Singapore.</description></item>
+        /// <item><description>This operation deletes up to 200 DNA files at a time.</description></item>
+        /// <item><description>This operation is currently supported in the China (Beijing), China (Hangzhou), China (Shanghai), Singapore, and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h2><a href="#qps-"></a>QPS limits</h2>
-        /// <para>You can call this operation up to 10 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13673,18 +14295,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of deleting media files from a media fingerprint library.</para>
+        /// <para>Submits a job to delete DNA files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to delete up to 200 media files from a media fingerprint library at a time.</description></item>
-        /// <item><description>This operation is available in the following regions: China (Beijing), China (Hangzhou), China (Shanghai), and Singapore.</description></item>
+        /// <item><description>This operation deletes up to 200 DNA files at a time.</description></item>
+        /// <item><description>This operation is currently supported in the China (Beijing), China (Hangzhou), China (Shanghai), Singapore, and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h2><a href="#qps-"></a>QPS limits</h2>
-        /// <para>You can call this operation up to 10 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13758,18 +14379,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of deleting media files from a media fingerprint library.</para>
+        /// <para>Submits a job to delete DNA files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to delete up to 200 media files from a media fingerprint library at a time.</description></item>
-        /// <item><description>This operation is available in the following regions: China (Beijing), China (Hangzhou), China (Shanghai), and Singapore.</description></item>
+        /// <item><description>This operation deletes up to 200 DNA files at a time.</description></item>
+        /// <item><description>This operation is currently supported in the China (Beijing), China (Hangzhou), China (Shanghai), Singapore, and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h2><a href="#qps-"></a>QPS limits</h2>
-        /// <para>You can call this operation up to 10 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13787,18 +14407,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job of deleting media files from a media fingerprint library.</para>
+        /// <para>Submits a job to delete DNA files.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Limits</h2>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to delete up to 200 media files from a media fingerprint library at a time.</description></item>
-        /// <item><description>This operation is available in the following regions: China (Beijing), China (Hangzhou), China (Shanghai), and Singapore.</description></item>
+        /// <item><description>This operation deletes up to 200 DNA files at a time.</description></item>
+        /// <item><description>This operation is currently supported in the China (Beijing), China (Hangzhou), China (Shanghai), Singapore, and Saudi Arabia (Riyadh) regions.</description></item>
         /// </list>
-        /// <h2><a href="#qps-"></a>QPS limits</h2>
-        /// <para>You can call this operation up to 10 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13816,24 +14435,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media fingerprint analysis job to query the media fingerprint repository for a media file with the identical or similar fingerprint as the input file.</para>
+        /// <para>Queries whether identical or similar media fingerprint results exist in the media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a video, audio, image, or text fingerprint analysis job.</para>
         /// <list type="bullet">
-        /// <item><description>This operation asynchronously submits a job. The query results may not have been generated when the response is returned. After the results are generated, an asynchronous message is returned.</description></item>
-        /// <item><description>You can submit a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
-        /// <item><description>The input file of the job must be in one of the following formats:<list type="bullet">
+        /// <item><description>You can call this operation to submit video, audio, image, and text DNA jobs.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed immediately but queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602896.html">Query DNA job results</a> operation to actively query the job status.</description></item>
+        /// <item><description>DNA-related operations are currently available in the China (Beijing), China (Shanghai), China (Hangzhou), Singapore, and Saudi Arabia (Riyadh) regions. The Saudi Arabia (Riyadh) region is operated by a partner. Other regions are not supported. Text DNA-related features are currently available only in the China (Shanghai) region.</description></item>
+        /// <item><description>Input file format limits:<list type="bullet">
         /// <item><description>Image formats: JPEG, PNG, and BMP.</description></item>
-        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, MXF.</description></item>
-        /// <item><description>Video encoding formats: MPEG2, MPEG4, H264, HEVC, and WMV.</description></item>
+        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, and MXF.</description></item>
+        /// <item><description>Video codecs: MPEG-2, MPEG-4, H.264, HEVC, and WMV.</description></item>
         /// </list>
         /// </description></item>
+        /// <item><description>Text DNA scenarios: The library only supports importing long text strings with TextType=Text. For search, the input with TextType=ASR is the ASR recognition result, which is a JSON string array containing start, end, and text.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 150 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 100 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13903,24 +14523,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media fingerprint analysis job to query the media fingerprint repository for a media file with the identical or similar fingerprint as the input file.</para>
+        /// <para>Queries whether identical or similar media fingerprint results exist in the media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a video, audio, image, or text fingerprint analysis job.</para>
         /// <list type="bullet">
-        /// <item><description>This operation asynchronously submits a job. The query results may not have been generated when the response is returned. After the results are generated, an asynchronous message is returned.</description></item>
-        /// <item><description>You can submit a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
-        /// <item><description>The input file of the job must be in one of the following formats:<list type="bullet">
+        /// <item><description>You can call this operation to submit video, audio, image, and text DNA jobs.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed immediately but queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602896.html">Query DNA job results</a> operation to actively query the job status.</description></item>
+        /// <item><description>DNA-related operations are currently available in the China (Beijing), China (Shanghai), China (Hangzhou), Singapore, and Saudi Arabia (Riyadh) regions. The Saudi Arabia (Riyadh) region is operated by a partner. Other regions are not supported. Text DNA-related features are currently available only in the China (Shanghai) region.</description></item>
+        /// <item><description>Input file format limits:<list type="bullet">
         /// <item><description>Image formats: JPEG, PNG, and BMP.</description></item>
-        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, MXF.</description></item>
-        /// <item><description>Video encoding formats: MPEG2, MPEG4, H264, HEVC, and WMV.</description></item>
+        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, and MXF.</description></item>
+        /// <item><description>Video codecs: MPEG-2, MPEG-4, H.264, HEVC, and WMV.</description></item>
         /// </list>
         /// </description></item>
+        /// <item><description>Text DNA scenarios: The library only supports importing long text strings with TextType=Text. For search, the input with TextType=ASR is the ASR recognition result, which is a JSON string array containing start, end, and text.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 150 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 100 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13990,24 +14611,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media fingerprint analysis job to query the media fingerprint repository for a media file with the identical or similar fingerprint as the input file.</para>
+        /// <para>Queries whether identical or similar media fingerprint results exist in the media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a video, audio, image, or text fingerprint analysis job.</para>
         /// <list type="bullet">
-        /// <item><description>This operation asynchronously submits a job. The query results may not have been generated when the response is returned. After the results are generated, an asynchronous message is returned.</description></item>
-        /// <item><description>You can submit a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
-        /// <item><description>The input file of the job must be in one of the following formats:<list type="bullet">
+        /// <item><description>You can call this operation to submit video, audio, image, and text DNA jobs.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed immediately but queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602896.html">Query DNA job results</a> operation to actively query the job status.</description></item>
+        /// <item><description>DNA-related operations are currently available in the China (Beijing), China (Shanghai), China (Hangzhou), Singapore, and Saudi Arabia (Riyadh) regions. The Saudi Arabia (Riyadh) region is operated by a partner. Other regions are not supported. Text DNA-related features are currently available only in the China (Shanghai) region.</description></item>
+        /// <item><description>Input file format limits:<list type="bullet">
         /// <item><description>Image formats: JPEG, PNG, and BMP.</description></item>
-        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, MXF.</description></item>
-        /// <item><description>Video encoding formats: MPEG2, MPEG4, H264, HEVC, and WMV.</description></item>
+        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, and MXF.</description></item>
+        /// <item><description>Video codecs: MPEG-2, MPEG-4, H.264, HEVC, and WMV.</description></item>
         /// </list>
         /// </description></item>
+        /// <item><description>Text DNA scenarios: The library only supports importing long text strings with TextType=Text. For search, the input with TextType=ASR is the ASR recognition result, which is a JSON string array containing start, end, and text.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 150 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 100 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14025,24 +14647,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media fingerprint analysis job to query the media fingerprint repository for a media file with the identical or similar fingerprint as the input file.</para>
+        /// <para>Queries whether identical or similar media fingerprint results exist in the media fingerprint library.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to submit a video, audio, image, or text fingerprint analysis job.</para>
         /// <list type="bullet">
-        /// <item><description>This operation asynchronously submits a job. The query results may not have been generated when the response is returned. After the results are generated, an asynchronous message is returned.</description></item>
-        /// <item><description>You can submit a text fingerprint analysis job only in the China (Shanghai) region.</description></item>
-        /// <item><description>The input file of the job must be in one of the following formats:<list type="bullet">
+        /// <item><description>You can call this operation to submit video, audio, image, and text DNA jobs.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed immediately but queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602896.html">Query DNA job results</a> operation to actively query the job status.</description></item>
+        /// <item><description>DNA-related operations are currently available in the China (Beijing), China (Shanghai), China (Hangzhou), Singapore, and Saudi Arabia (Riyadh) regions. The Saudi Arabia (Riyadh) region is operated by a partner. Other regions are not supported. Text DNA-related features are currently available only in the China (Shanghai) region.</description></item>
+        /// <item><description>Input file format limits:<list type="bullet">
         /// <item><description>Image formats: JPEG, PNG, and BMP.</description></item>
-        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, MXF.</description></item>
-        /// <item><description>Video encoding formats: MPEG2, MPEG4, H264, HEVC, and WMV.</description></item>
+        /// <item><description>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, and MXF.</description></item>
+        /// <item><description>Video codecs: MPEG-2, MPEG-4, H.264, HEVC, and WMV.</description></item>
         /// </list>
         /// </description></item>
+        /// <item><description>Text DNA scenarios: The library only supports importing long text strings with TextType=Text. For search, the input with TextType=ASR is the ASR recognition result, which is a JSON string array containing start, end, and text.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 150 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit on this operation is 100 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14060,17 +14683,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a smart production job.</para>
+        /// <para>Submits an intelligent production job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Jobs that are submitted by calling this operation run in an asynchronous manner. After a job is added to the ApsaraVideo Media Processing (MPS) queue, the job is scheduled to run. You can call the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation or configure a callback to query the job result.</para>
-        /// <list type="bullet">
-        /// <item><description>Capabilities provided by the intelligent production feature vary based on the region. Before you call this operation to submit an intelligent production job, check whether the job is supported in the region in which your service is activated. For more information, see <a href="https://help.aliyun.com/document_detail/43248.html">Regions and endpoints</a>.</description></item>
-        /// </list>
-        /// <h3><a href="#qps"></a>QPS limit</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <para>Jobs committed by invoking this operation are executed in <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a>. The job is added to an MPS queue for scheduling and execution. You can invoke the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation to query the job execution result, or use the asynchronous message notification mechanism to obtain the result.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14160,17 +14780,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a smart production job.</para>
+        /// <para>Submits an intelligent production job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Jobs that are submitted by calling this operation run in an asynchronous manner. After a job is added to the ApsaraVideo Media Processing (MPS) queue, the job is scheduled to run. You can call the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation or configure a callback to query the job result.</para>
-        /// <list type="bullet">
-        /// <item><description>Capabilities provided by the intelligent production feature vary based on the region. Before you call this operation to submit an intelligent production job, check whether the job is supported in the region in which your service is activated. For more information, see <a href="https://help.aliyun.com/document_detail/43248.html">Regions and endpoints</a>.</description></item>
-        /// </list>
-        /// <h3><a href="#qps"></a>QPS limit</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <para>Jobs committed by invoking this operation are executed in <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a>. The job is added to an MPS queue for scheduling and execution. You can invoke the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation to query the job execution result, or use the asynchronous message notification mechanism to obtain the result.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14260,17 +14877,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a smart production job.</para>
+        /// <para>Submits an intelligent production job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Jobs that are submitted by calling this operation run in an asynchronous manner. After a job is added to the ApsaraVideo Media Processing (MPS) queue, the job is scheduled to run. You can call the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation or configure a callback to query the job result.</para>
-        /// <list type="bullet">
-        /// <item><description>Capabilities provided by the intelligent production feature vary based on the region. Before you call this operation to submit an intelligent production job, check whether the job is supported in the region in which your service is activated. For more information, see <a href="https://help.aliyun.com/document_detail/43248.html">Regions and endpoints</a>.</description></item>
-        /// </list>
-        /// <h3><a href="#qps"></a>QPS limit</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <para>Jobs committed by invoking this operation are executed in <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a>. The job is added to an MPS queue for scheduling and execution. You can invoke the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation to query the job execution result, or use the asynchronous message notification mechanism to obtain the result.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14288,17 +14902,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a smart production job.</para>
+        /// <para>Submits an intelligent production job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Jobs that are submitted by calling this operation run in an asynchronous manner. After a job is added to the ApsaraVideo Media Processing (MPS) queue, the job is scheduled to run. You can call the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation or configure a callback to query the job result.</para>
-        /// <list type="bullet">
-        /// <item><description>Capabilities provided by the intelligent production feature vary based on the region. Before you call this operation to submit an intelligent production job, check whether the job is supported in the region in which your service is activated. For more information, see <a href="https://help.aliyun.com/document_detail/43248.html">Regions and endpoints</a>.</description></item>
-        /// </list>
-        /// <h3><a href="#qps"></a>QPS limit</h3>
-        /// <para>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <para>Jobs committed by invoking this operation are executed in <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a>. The job is added to an MPS queue for scheduling and execution. You can invoke the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation to query the job execution result, or use the asynchronous message notification mechanism to obtain the result.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14316,8 +14927,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a transparent image watermark.</para>
+        /// <para>Submits a job to generate a transparent image watermark.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation currently supports transparent image watermarks. A transparent image watermark is a transparent image that contains invisible watermark information. You can place this image at the top layer of a web page to defend against attacks such as screenshot capturing. You must specify the Params, Output, and Message parameters.</description></item>
+        /// <item><description>This operation is available only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, the system returns a job ID. The job is not completed immediately and is queued for asynchronous execution in the background. The final result is returned through a callback notification.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitImageCopyrightRequest
@@ -14366,8 +14986,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a transparent image watermark.</para>
+        /// <para>Submits a job to generate a transparent image watermark.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation currently supports transparent image watermarks. A transparent image watermark is a transparent image that contains invisible watermark information. You can place this image at the top layer of a web page to defend against attacks such as screenshot capturing. You must specify the Params, Output, and Message parameters.</description></item>
+        /// <item><description>This operation is available only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, the system returns a job ID. The job is not completed immediately and is queued for asynchronous execution in the background. The final result is returned through a callback notification.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitImageCopyrightRequest
@@ -14416,8 +15045,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a transparent image watermark.</para>
+        /// <para>Submits a job to generate a transparent image watermark.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation currently supports transparent image watermarks. A transparent image watermark is a transparent image that contains invisible watermark information. You can place this image at the top layer of a web page to defend against attacks such as screenshot capturing. You must specify the Params, Output, and Message parameters.</description></item>
+        /// <item><description>This operation is available only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, the system returns a job ID. The job is not completed immediately and is queued for asynchronous execution in the background. The final result is returned through a callback notification.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitImageCopyrightRequest
@@ -14434,8 +15072,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a transparent image watermark.</para>
+        /// <para>Submits a job to generate a transparent image watermark.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This operation currently supports transparent image watermarks. A transparent image watermark is a transparent image that contains invisible watermark information. You can place this image at the top layer of a web page to defend against attacks such as screenshot capturing. You must specify the Params, Output, and Message parameters.</description></item>
+        /// <item><description>This operation is available only in the China (Shanghai) region.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, the system returns a job ID. The job is not completed immediately and is queued for asynchronous execution in the background. The final result is returned through a callback notification.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitImageCopyrightRequest
@@ -14452,21 +15099,22 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits transcoding jobs. If the transcoding jobs and workflows created in the ApsaraVideo Media Processing (MPS) console cannot meet your business requirements, you can call the SubmitJobs operation to submit transcoding jobs. Specify transcoding parameters as required when you call the SubmitJobs operation.</para>
+        /// <para>Submits a transcoding job. When the transcoding tasks and workflows created in the console cannot meet your business scenarios, you can call the SubmitJobs operation to perform transcoding as needed. Configure the required transcoding parameters based on your business logic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  SubmitJobs is an asynchronous operation. After you submit transcoding jobs, the jobs are added to an MPS queue to be scheduled and run. The transcoding jobs may not have been complete when the response is returned. After you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/602836.html">QueryJobList</a> operation to query the job results. You can also associate a Message Service (MNS) queue or topic with the MPS queue to receive notifications on the jobs. For more information, see <a href="https://help.aliyun.com/document_detail/42618.html">Receive notifications</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An input file can be up to 100 GB in size. If the size of the input file exceeds this limit, the job may fail.</description></item>
-        /// <item><description>If you use an <b>intelligent preset template</b> to transcode an input file, you must first call the <a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a> operation to submit a preset template analysis job. After the analysis job is complete, you can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>operation to obtain the available preset templates for the input file. When you submit a transcoding job, set TemplateId to the ID of an available preset template. If you specify a preset template that is not in the available preset templates, the transcoding job fails.</description></item>
-        /// <item><description>If you use a <b>static preset template</b> to transcode an input file, you do not need to submit a preset template analysis job.</description></item>
-        /// <item><description>If you want to use multiple accounts in MPS, you can create Resource Access Management (RAM) users by using your Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions to the RAM user</a>. If the Alibaba Cloud account that is used to query transcoding jobs is not the one that is used to submit the transcoding jobs, no data is returned.</description></item>
-        /// <item><description>For information about transcoding FAQ, see <a href="https://help.aliyun.com/document_detail/38986.html">FAQ about MPS</a>.</description></item>
+        /// <item><description>A transcoding job is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous job</a>, and its completion time is not guaranteed. After you submit a transcoding job, the job is added to an ApsaraVideo Media Processing (MPS) queue for scheduling and execution. Therefore, when the operation returns, transcoding may not be complete. After the job completes, call the <a href="https://help.aliyun.com/document_detail/602836.html">Query transcoding jobs</a> operation to poll the execution result, or attach a Message Service (MNS) message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the size exceeds 100 GB, the job may fail.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset intelligent template</b>, you must first call the operation that submits a preset template analysis job (<a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a>). After the analysis job succeeds, you can call the operation that queries template analysis jobs (<a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>) to obtain the list of available preset templates for the input file. When you submit a transcoding job, the TemplateId parameter Settings must be an available preset template ID. If the template specified in the submitted transcoding job is not in the list of available preset templates, the transcoding job fails.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset static template</b>, you do not need to submit a template analysis job.</description></item>
+        /// <item><description>If you need to use multiple accounts in MPS, you can create a Resource Access Management (RAM) user for your Alibaba Cloud account and grant permissions to the user. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions</a>. If you use different Alibaba Cloud accounts to submit and query a transcoding job, the query returns no data.
+        /// &lt;props=&quot;china&quot;&gt;- If your account has an overdue payment, the service is paused within 24 hours after the payment becomes overdue. For more information, see <a href="https://help.aliyun.com/document_detail/29203.html">Overdue payments</a>.</description></item>
+        /// <item><description>For more frequently asked questions about transcoding, see <a href="https://help.aliyun.com/document_detail/38986.html">ApsaraVideo Media Processing FAQ</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 100 requests per second. If you exceed this limit, API calls are throttled. This may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14540,21 +15188,22 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits transcoding jobs. If the transcoding jobs and workflows created in the ApsaraVideo Media Processing (MPS) console cannot meet your business requirements, you can call the SubmitJobs operation to submit transcoding jobs. Specify transcoding parameters as required when you call the SubmitJobs operation.</para>
+        /// <para>Submits a transcoding job. When the transcoding tasks and workflows created in the console cannot meet your business scenarios, you can call the SubmitJobs operation to perform transcoding as needed. Configure the required transcoding parameters based on your business logic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  SubmitJobs is an asynchronous operation. After you submit transcoding jobs, the jobs are added to an MPS queue to be scheduled and run. The transcoding jobs may not have been complete when the response is returned. After you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/602836.html">QueryJobList</a> operation to query the job results. You can also associate a Message Service (MNS) queue or topic with the MPS queue to receive notifications on the jobs. For more information, see <a href="https://help.aliyun.com/document_detail/42618.html">Receive notifications</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An input file can be up to 100 GB in size. If the size of the input file exceeds this limit, the job may fail.</description></item>
-        /// <item><description>If you use an <b>intelligent preset template</b> to transcode an input file, you must first call the <a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a> operation to submit a preset template analysis job. After the analysis job is complete, you can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>operation to obtain the available preset templates for the input file. When you submit a transcoding job, set TemplateId to the ID of an available preset template. If you specify a preset template that is not in the available preset templates, the transcoding job fails.</description></item>
-        /// <item><description>If you use a <b>static preset template</b> to transcode an input file, you do not need to submit a preset template analysis job.</description></item>
-        /// <item><description>If you want to use multiple accounts in MPS, you can create Resource Access Management (RAM) users by using your Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions to the RAM user</a>. If the Alibaba Cloud account that is used to query transcoding jobs is not the one that is used to submit the transcoding jobs, no data is returned.</description></item>
-        /// <item><description>For information about transcoding FAQ, see <a href="https://help.aliyun.com/document_detail/38986.html">FAQ about MPS</a>.</description></item>
+        /// <item><description>A transcoding job is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous job</a>, and its completion time is not guaranteed. After you submit a transcoding job, the job is added to an ApsaraVideo Media Processing (MPS) queue for scheduling and execution. Therefore, when the operation returns, transcoding may not be complete. After the job completes, call the <a href="https://help.aliyun.com/document_detail/602836.html">Query transcoding jobs</a> operation to poll the execution result, or attach a Message Service (MNS) message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the size exceeds 100 GB, the job may fail.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset intelligent template</b>, you must first call the operation that submits a preset template analysis job (<a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a>). After the analysis job succeeds, you can call the operation that queries template analysis jobs (<a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>) to obtain the list of available preset templates for the input file. When you submit a transcoding job, the TemplateId parameter Settings must be an available preset template ID. If the template specified in the submitted transcoding job is not in the list of available preset templates, the transcoding job fails.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset static template</b>, you do not need to submit a template analysis job.</description></item>
+        /// <item><description>If you need to use multiple accounts in MPS, you can create a Resource Access Management (RAM) user for your Alibaba Cloud account and grant permissions to the user. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions</a>. If you use different Alibaba Cloud accounts to submit and query a transcoding job, the query returns no data.
+        /// &lt;props=&quot;china&quot;&gt;- If your account has an overdue payment, the service is paused within 24 hours after the payment becomes overdue. For more information, see <a href="https://help.aliyun.com/document_detail/29203.html">Overdue payments</a>.</description></item>
+        /// <item><description>For more frequently asked questions about transcoding, see <a href="https://help.aliyun.com/document_detail/38986.html">ApsaraVideo Media Processing FAQ</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 100 requests per second. If you exceed this limit, API calls are throttled. This may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14628,21 +15277,22 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits transcoding jobs. If the transcoding jobs and workflows created in the ApsaraVideo Media Processing (MPS) console cannot meet your business requirements, you can call the SubmitJobs operation to submit transcoding jobs. Specify transcoding parameters as required when you call the SubmitJobs operation.</para>
+        /// <para>Submits a transcoding job. When the transcoding tasks and workflows created in the console cannot meet your business scenarios, you can call the SubmitJobs operation to perform transcoding as needed. Configure the required transcoding parameters based on your business logic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  SubmitJobs is an asynchronous operation. After you submit transcoding jobs, the jobs are added to an MPS queue to be scheduled and run. The transcoding jobs may not have been complete when the response is returned. After you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/602836.html">QueryJobList</a> operation to query the job results. You can also associate a Message Service (MNS) queue or topic with the MPS queue to receive notifications on the jobs. For more information, see <a href="https://help.aliyun.com/document_detail/42618.html">Receive notifications</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An input file can be up to 100 GB in size. If the size of the input file exceeds this limit, the job may fail.</description></item>
-        /// <item><description>If you use an <b>intelligent preset template</b> to transcode an input file, you must first call the <a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a> operation to submit a preset template analysis job. After the analysis job is complete, you can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>operation to obtain the available preset templates for the input file. When you submit a transcoding job, set TemplateId to the ID of an available preset template. If you specify a preset template that is not in the available preset templates, the transcoding job fails.</description></item>
-        /// <item><description>If you use a <b>static preset template</b> to transcode an input file, you do not need to submit a preset template analysis job.</description></item>
-        /// <item><description>If you want to use multiple accounts in MPS, you can create Resource Access Management (RAM) users by using your Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions to the RAM user</a>. If the Alibaba Cloud account that is used to query transcoding jobs is not the one that is used to submit the transcoding jobs, no data is returned.</description></item>
-        /// <item><description>For information about transcoding FAQ, see <a href="https://help.aliyun.com/document_detail/38986.html">FAQ about MPS</a>.</description></item>
+        /// <item><description>A transcoding job is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous job</a>, and its completion time is not guaranteed. After you submit a transcoding job, the job is added to an ApsaraVideo Media Processing (MPS) queue for scheduling and execution. Therefore, when the operation returns, transcoding may not be complete. After the job completes, call the <a href="https://help.aliyun.com/document_detail/602836.html">Query transcoding jobs</a> operation to poll the execution result, or attach a Message Service (MNS) message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the size exceeds 100 GB, the job may fail.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset intelligent template</b>, you must first call the operation that submits a preset template analysis job (<a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a>). After the analysis job succeeds, you can call the operation that queries template analysis jobs (<a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>) to obtain the list of available preset templates for the input file. When you submit a transcoding job, the TemplateId parameter Settings must be an available preset template ID. If the template specified in the submitted transcoding job is not in the list of available preset templates, the transcoding job fails.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset static template</b>, you do not need to submit a template analysis job.</description></item>
+        /// <item><description>If you need to use multiple accounts in MPS, you can create a Resource Access Management (RAM) user for your Alibaba Cloud account and grant permissions to the user. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions</a>. If you use different Alibaba Cloud accounts to submit and query a transcoding job, the query returns no data.
+        /// &lt;props=&quot;china&quot;&gt;- If your account has an overdue payment, the service is paused within 24 hours after the payment becomes overdue. For more information, see <a href="https://help.aliyun.com/document_detail/29203.html">Overdue payments</a>.</description></item>
+        /// <item><description>For more frequently asked questions about transcoding, see <a href="https://help.aliyun.com/document_detail/38986.html">ApsaraVideo Media Processing FAQ</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 100 requests per second. If you exceed this limit, API calls are throttled. This may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14660,21 +15310,22 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits transcoding jobs. If the transcoding jobs and workflows created in the ApsaraVideo Media Processing (MPS) console cannot meet your business requirements, you can call the SubmitJobs operation to submit transcoding jobs. Specify transcoding parameters as required when you call the SubmitJobs operation.</para>
+        /// <para>Submits a transcoding job. When the transcoding tasks and workflows created in the console cannot meet your business scenarios, you can call the SubmitJobs operation to perform transcoding as needed. Configure the required transcoding parameters based on your business logic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  SubmitJobs is an asynchronous operation. After you submit transcoding jobs, the jobs are added to an MPS queue to be scheduled and run. The transcoding jobs may not have been complete when the response is returned. After you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/602836.html">QueryJobList</a> operation to query the job results. You can also associate a Message Service (MNS) queue or topic with the MPS queue to receive notifications on the jobs. For more information, see <a href="https://help.aliyun.com/document_detail/42618.html">Receive notifications</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An input file can be up to 100 GB in size. If the size of the input file exceeds this limit, the job may fail.</description></item>
-        /// <item><description>If you use an <b>intelligent preset template</b> to transcode an input file, you must first call the <a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a> operation to submit a preset template analysis job. After the analysis job is complete, you can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>operation to obtain the available preset templates for the input file. When you submit a transcoding job, set TemplateId to the ID of an available preset template. If you specify a preset template that is not in the available preset templates, the transcoding job fails.</description></item>
-        /// <item><description>If you use a <b>static preset template</b> to transcode an input file, you do not need to submit a preset template analysis job.</description></item>
-        /// <item><description>If you want to use multiple accounts in MPS, you can create Resource Access Management (RAM) users by using your Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions to the RAM user</a>. If the Alibaba Cloud account that is used to query transcoding jobs is not the one that is used to submit the transcoding jobs, no data is returned.</description></item>
-        /// <item><description>For information about transcoding FAQ, see <a href="https://help.aliyun.com/document_detail/38986.html">FAQ about MPS</a>.</description></item>
+        /// <item><description>A transcoding job is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous job</a>, and its completion time is not guaranteed. After you submit a transcoding job, the job is added to an ApsaraVideo Media Processing (MPS) queue for scheduling and execution. Therefore, when the operation returns, transcoding may not be complete. After the job completes, call the <a href="https://help.aliyun.com/document_detail/602836.html">Query transcoding jobs</a> operation to poll the execution result, or attach a Message Service (MNS) message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the size exceeds 100 GB, the job may fail.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset intelligent template</b>, you must first call the operation that submits a preset template analysis job (<a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a>). After the analysis job succeeds, you can call the operation that queries template analysis jobs (<a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>) to obtain the list of available preset templates for the input file. When you submit a transcoding job, the TemplateId parameter Settings must be an available preset template ID. If the template specified in the submitted transcoding job is not in the list of available preset templates, the transcoding job fails.</description></item>
+        /// <item><description>To transcode an input file by using a <b>preset static template</b>, you do not need to submit a template analysis job.</description></item>
+        /// <item><description>If you need to use multiple accounts in MPS, you can create a Resource Access Management (RAM) user for your Alibaba Cloud account and grant permissions to the user. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions</a>. If you use different Alibaba Cloud accounts to submit and query a transcoding job, the query returns no data.
+        /// &lt;props=&quot;china&quot;&gt;- If your account has an overdue payment, the service is paused within 24 hours after the payment becomes overdue. For more information, see <a href="https://help.aliyun.com/document_detail/29203.html">Overdue payments</a>.</description></item>
+        /// <item><description>For more frequently asked questions about transcoding, see <a href="https://help.aliyun.com/document_detail/38986.html">ApsaraVideo Media Processing FAQ</a>.</description></item>
         /// </list>
-        /// <h3><a href="#qps"></a>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The single-user queries per second (QPS) limit for this operation is 100 requests per second. If you exceed this limit, API calls are throttled. This may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14697,9 +15348,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The job that you submit by calling this operation is run in asynchronous mode. The job is added to an ApsaraVideo Media Processing (MPS) queue and then scheduled, queued, and run. You can call the <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a> operation or configure an asynchronous notification to obtain the job result.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a task, the task ID is returned. The task is not yet complete at this point and enters a backend queue for asynchronous execution. The final result is sent through a callback notification. You can also proactively query the task status by calling <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a>.</description></item>
+        /// <item><description>The content moderation feature is currently available only in the China (Beijing), China (Shanghai), and Asia-Pacific Southeast 1 (Singapore) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14794,9 +15448,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The job that you submit by calling this operation is run in asynchronous mode. The job is added to an ApsaraVideo Media Processing (MPS) queue and then scheduled, queued, and run. You can call the <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a> operation or configure an asynchronous notification to obtain the job result.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a task, the task ID is returned. The task is not yet complete at this point and enters a backend queue for asynchronous execution. The final result is sent through a callback notification. You can also proactively query the task status by calling <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a>.</description></item>
+        /// <item><description>The content moderation feature is currently available only in the China (Beijing), China (Shanghai), and Asia-Pacific Southeast 1 (Singapore) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14891,9 +15548,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The job that you submit by calling this operation is run in asynchronous mode. The job is added to an ApsaraVideo Media Processing (MPS) queue and then scheduled, queued, and run. You can call the <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a> operation or configure an asynchronous notification to obtain the job result.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a task, the task ID is returned. The task is not yet complete at this point and enters a backend queue for asynchronous execution. The final result is sent through a callback notification. You can also proactively query the task status by calling <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a>.</description></item>
+        /// <item><description>The content moderation feature is currently available only in the China (Beijing), China (Shanghai), and Asia-Pacific Southeast 1 (Singapore) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14916,9 +15576,12 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The job that you submit by calling this operation is run in asynchronous mode. The job is added to an ApsaraVideo Media Processing (MPS) queue and then scheduled, queued, and run. You can call the <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a> operation or configure an asynchronous notification to obtain the job result.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <list type="bullet">
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a task, the task ID is returned. The task is not yet complete at this point and enters a backend queue for asynchronous execution. The final result is sent through a callback notification. You can also proactively query the task status by calling <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a>.</description></item>
+        /// <item><description>The content moderation feature is currently available only in the China (Beijing), China (Shanghai), and Asia-Pacific Southeast 1 (Singapore) regions. Other regions are not supported.</description></item>
+        /// </list>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for a single user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14936,18 +15599,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media information analysis job.</para>
+        /// <para>Submits a media information analysis job. After this operation is called, ApsaraVideo Media Processing (MPS) analyzes the input file and returns its media information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you submit a media information analysis job, make sure that the input file is uploaded to an Object Storage Service (OSS) bucket. Otherwise, the job fails. You can configure upload callbacks to be notified of the upload status of files.****</para>
         /// <list type="bullet">
-        /// <item><description>A media information analysis job can be run in synchronous or asynchronous mode.</description></item>
-        /// <item><description>In asynchronous mode, the media information analysis job is submitted to and scheduled in an ApsaraVideo Media Processing (MPS) queue. In this case, the media information analysis job may be queued. The media information analysis job may not be generated when the response to the SubmitMediaInfoJob operation is returned. After the execution is complete, you can call the <a href="https://help.aliyun.com/document_detail/602828.html">QueryMediaInfoJobList</a> operation to poll the execution results, or associate a Message Service (MNS) queue or topic with the MPS queue to receive the execution results. For more information, see <a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
+        /// <item><description>Make sure that the file is successfully uploaded to OSS before you submit a media information analysis job. Otherwise, the job fails. You can check the file upload status by <b>configuring OSS callback messages</b>.</description></item>
+        /// <item><description>Media information analysis jobs support synchronous and asynchronous modes.</description></item>
+        /// <item><description>The asynchronous mode does not guarantee timeliness. After you submit a media information analysis job, the task is added to the MPS queue for scheduling and execution. Therefore, the job may not be generated when the API response is returned. After the execution is complete, you must call the <a href="https://help.aliyun.com/document_detail/602828.html">Query media information analysis jobs</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 50 times per second per account. If the number of requests that you send to call this operation within one second reaches the request limit of this operation, new requests fail and you may experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15021,18 +15684,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media information analysis job.</para>
+        /// <para>Submits a media information analysis job. After this operation is called, ApsaraVideo Media Processing (MPS) analyzes the input file and returns its media information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you submit a media information analysis job, make sure that the input file is uploaded to an Object Storage Service (OSS) bucket. Otherwise, the job fails. You can configure upload callbacks to be notified of the upload status of files.****</para>
         /// <list type="bullet">
-        /// <item><description>A media information analysis job can be run in synchronous or asynchronous mode.</description></item>
-        /// <item><description>In asynchronous mode, the media information analysis job is submitted to and scheduled in an ApsaraVideo Media Processing (MPS) queue. In this case, the media information analysis job may be queued. The media information analysis job may not be generated when the response to the SubmitMediaInfoJob operation is returned. After the execution is complete, you can call the <a href="https://help.aliyun.com/document_detail/602828.html">QueryMediaInfoJobList</a> operation to poll the execution results, or associate a Message Service (MNS) queue or topic with the MPS queue to receive the execution results. For more information, see <a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
+        /// <item><description>Make sure that the file is successfully uploaded to OSS before you submit a media information analysis job. Otherwise, the job fails. You can check the file upload status by <b>configuring OSS callback messages</b>.</description></item>
+        /// <item><description>Media information analysis jobs support synchronous and asynchronous modes.</description></item>
+        /// <item><description>The asynchronous mode does not guarantee timeliness. After you submit a media information analysis job, the task is added to the MPS queue for scheduling and execution. Therefore, the job may not be generated when the API response is returned. After the execution is complete, you must call the <a href="https://help.aliyun.com/document_detail/602828.html">Query media information analysis jobs</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 50 times per second per account. If the number of requests that you send to call this operation within one second reaches the request limit of this operation, new requests fail and you may experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15106,18 +15769,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media information analysis job.</para>
+        /// <para>Submits a media information analysis job. After this operation is called, ApsaraVideo Media Processing (MPS) analyzes the input file and returns its media information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you submit a media information analysis job, make sure that the input file is uploaded to an Object Storage Service (OSS) bucket. Otherwise, the job fails. You can configure upload callbacks to be notified of the upload status of files.****</para>
         /// <list type="bullet">
-        /// <item><description>A media information analysis job can be run in synchronous or asynchronous mode.</description></item>
-        /// <item><description>In asynchronous mode, the media information analysis job is submitted to and scheduled in an ApsaraVideo Media Processing (MPS) queue. In this case, the media information analysis job may be queued. The media information analysis job may not be generated when the response to the SubmitMediaInfoJob operation is returned. After the execution is complete, you can call the <a href="https://help.aliyun.com/document_detail/602828.html">QueryMediaInfoJobList</a> operation to poll the execution results, or associate a Message Service (MNS) queue or topic with the MPS queue to receive the execution results. For more information, see <a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
+        /// <item><description>Make sure that the file is successfully uploaded to OSS before you submit a media information analysis job. Otherwise, the job fails. You can check the file upload status by <b>configuring OSS callback messages</b>.</description></item>
+        /// <item><description>Media information analysis jobs support synchronous and asynchronous modes.</description></item>
+        /// <item><description>The asynchronous mode does not guarantee timeliness. After you submit a media information analysis job, the task is added to the MPS queue for scheduling and execution. Therefore, the job may not be generated when the API response is returned. After the execution is complete, you must call the <a href="https://help.aliyun.com/document_detail/602828.html">Query media information analysis jobs</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 50 times per second per account. If the number of requests that you send to call this operation within one second reaches the request limit of this operation, new requests fail and you may experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15135,18 +15798,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a media information analysis job.</para>
+        /// <para>Submits a media information analysis job. After this operation is called, ApsaraVideo Media Processing (MPS) analyzes the input file and returns its media information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Before you submit a media information analysis job, make sure that the input file is uploaded to an Object Storage Service (OSS) bucket. Otherwise, the job fails. You can configure upload callbacks to be notified of the upload status of files.****</para>
         /// <list type="bullet">
-        /// <item><description>A media information analysis job can be run in synchronous or asynchronous mode.</description></item>
-        /// <item><description>In asynchronous mode, the media information analysis job is submitted to and scheduled in an ApsaraVideo Media Processing (MPS) queue. In this case, the media information analysis job may be queued. The media information analysis job may not be generated when the response to the SubmitMediaInfoJob operation is returned. After the execution is complete, you can call the <a href="https://help.aliyun.com/document_detail/602828.html">QueryMediaInfoJobList</a> operation to poll the execution results, or associate a Message Service (MNS) queue or topic with the MPS queue to receive the execution results. For more information, see <a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
+        /// <item><description>Make sure that the file is successfully uploaded to OSS before you submit a media information analysis job. Otherwise, the job fails. You can check the file upload status by <b>configuring OSS callback messages</b>.</description></item>
+        /// <item><description>Media information analysis jobs support synchronous and asynchronous modes.</description></item>
+        /// <item><description>The asynchronous mode does not guarantee timeliness. After you submit a media information analysis job, the task is added to the MPS queue for scheduling and execution. Therefore, the job may not be generated when the API response is returned. After the execution is complete, you must call the <a href="https://help.aliyun.com/document_detail/602828.html">Query media information analysis jobs</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</description></item>
         /// </list>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 50 times per second per account. If the number of requests that you send to call this operation within one second reaches the request limit of this operation, new requests fail and you may experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15166,6 +15829,19 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <summary>
         /// <para>Submits a smart tagging job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When you call this operation to submit a smart tagging job, you must first configure the analysis type by using a template. For more information, see <a href="https://help.aliyun.com/document_detail/187759.html">Add a template</a>.</description></item>
+        /// <item><description>The smart tagging feature is available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is sent by using a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602909.html">Query smart tagging jobs</a> operation to query the job status.</description></item>
+        /// <item><description>The default concurrency of a smart tagging MPS queue is 2. If you require a higher concurrency, &lt;props=&quot;china&quot;&gt;<a href="https://smartservice.console.aliyun.com/service/create-ticket?product=mts">submit a ticket</a>&lt;props=&quot;intl&quot;&gt;<a href="https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.dticket.68797bbcm8H408#/ticket/add/?productId=1232">submit a ticket</a> to contact Alibaba Cloud technical support for evaluation and configuration.</description></item>
+        /// <item><description>Smart tagging jobs and related results are retained for 180 days and are automatically cleared after this period.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitSmarttagJobRequest
@@ -15265,6 +15941,19 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <para>Submits a smart tagging job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When you call this operation to submit a smart tagging job, you must first configure the analysis type by using a template. For more information, see <a href="https://help.aliyun.com/document_detail/187759.html">Add a template</a>.</description></item>
+        /// <item><description>The smart tagging feature is available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is sent by using a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602909.html">Query smart tagging jobs</a> operation to query the job status.</description></item>
+        /// <item><description>The default concurrency of a smart tagging MPS queue is 2. If you require a higher concurrency, &lt;props=&quot;china&quot;&gt;<a href="https://smartservice.console.aliyun.com/service/create-ticket?product=mts">submit a ticket</a>&lt;props=&quot;intl&quot;&gt;<a href="https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.dticket.68797bbcm8H408#/ticket/add/?productId=1232">submit a ticket</a> to contact Alibaba Cloud technical support for evaluation and configuration.</description></item>
+        /// <item><description>Smart tagging jobs and related results are retained for 180 days and are automatically cleared after this period.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SubmitSmarttagJobRequest
         /// </param>
@@ -15363,6 +16052,19 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <para>Submits a smart tagging job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When you call this operation to submit a smart tagging job, you must first configure the analysis type by using a template. For more information, see <a href="https://help.aliyun.com/document_detail/187759.html">Add a template</a>.</description></item>
+        /// <item><description>The smart tagging feature is available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is sent by using a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602909.html">Query smart tagging jobs</a> operation to query the job status.</description></item>
+        /// <item><description>The default concurrency of a smart tagging MPS queue is 2. If you require a higher concurrency, &lt;props=&quot;china&quot;&gt;<a href="https://smartservice.console.aliyun.com/service/create-ticket?product=mts">submit a ticket</a>&lt;props=&quot;intl&quot;&gt;<a href="https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.dticket.68797bbcm8H408#/ticket/add/?productId=1232">submit a ticket</a> to contact Alibaba Cloud technical support for evaluation and configuration.</description></item>
+        /// <item><description>Smart tagging jobs and related results are retained for 180 days and are automatically cleared after this period.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SubmitSmarttagJobRequest
         /// </param>
@@ -15381,6 +16083,19 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// <para>Submits a smart tagging job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When you call this operation to submit a smart tagging job, you must first configure the analysis type by using a template. For more information, see <a href="https://help.aliyun.com/document_detail/187759.html">Add a template</a>.</description></item>
+        /// <item><description>The smart tagging feature is available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is sent by using a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602909.html">Query smart tagging jobs</a> operation to query the job status.</description></item>
+        /// <item><description>The default concurrency of a smart tagging MPS queue is 2. If you require a higher concurrency, &lt;props=&quot;china&quot;&gt;<a href="https://smartservice.console.aliyun.com/service/create-ticket?product=mts">submit a ticket</a>&lt;props=&quot;intl&quot;&gt;<a href="https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.dticket.68797bbcm8H408#/ticket/add/?productId=1232">submit a ticket</a> to contact Alibaba Cloud technical support for evaluation and configuration.</description></item>
+        /// <item><description>Smart tagging jobs and related results are retained for 180 days and are automatically cleared after this period.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit for a single user calling this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SubmitSmarttagJobRequest
         /// </param>
@@ -15396,18 +16111,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a snapshot job.</para>
+        /// <para>Submits a snapshot job. After you call this operation, ApsaraVideo Media Processing takes snapshots and generates image sprites for the input file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Only JPG images can be generated by calling this operation.</para>
         /// <list type="bullet">
-        /// <item><description>Asynchronous mode: This operation may return a response before snapshots are captured. Snapshot jobs are queued in the background and asynchronously processed by ApsaraVideo Media Processing (MPS). If the <b>Interval</b> or <b>Num</b> parameter is set, the snapshot job is processed in asynchronous mode. For more information about FAQ about capturing snapshots, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about taking snapshots</a>.</description></item>
-        /// <item><description>Notifications: When you submit a snapshot job, the <b>PipelineId</b> parameter is required. An asynchronous message is sent only after the notification feature is enabled for the MPS queue.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the file size exceeds this limit, the job may fail.</description></item>
+        /// <item><description>Make sure that the file is uploaded to Object Storage Service (OSS) before you submit the snapshot job. Otherwise, the job fails. You can configure OSS callback messages to check the file upload status.</description></item>
+        /// <item><description>Snapshot jobs support synchronous and asynchronous modes.<list type="bullet">
+        /// <item><description>The synchronous mode supports only single-frame snapshots. The snapshot is generated when the API response is returned.</description></item>
+        /// <item><description>The <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a> does not guarantee real-time processing. After you submit a snapshot job, the task is added to an MPS queue for scheduling and execution. Therefore, the snapshot may not be generated when the API response is returned. After the job is completed, you must call the <a href="https://help.aliyun.com/document_detail/602858.html">query snapshot job result</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>If you specify the <b>Interval</b> or <b>Num</b> parameter, the asynchronous mode is used.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description></item>
+        /// <item><description>Only JPG images can be generated.</description></item>
+        /// <item><description>For more information about snapshot FAQs, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about snapshots</a>.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15477,18 +16199,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a snapshot job.</para>
+        /// <para>Submits a snapshot job. After you call this operation, ApsaraVideo Media Processing takes snapshots and generates image sprites for the input file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Only JPG images can be generated by calling this operation.</para>
         /// <list type="bullet">
-        /// <item><description>Asynchronous mode: This operation may return a response before snapshots are captured. Snapshot jobs are queued in the background and asynchronously processed by ApsaraVideo Media Processing (MPS). If the <b>Interval</b> or <b>Num</b> parameter is set, the snapshot job is processed in asynchronous mode. For more information about FAQ about capturing snapshots, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about taking snapshots</a>.</description></item>
-        /// <item><description>Notifications: When you submit a snapshot job, the <b>PipelineId</b> parameter is required. An asynchronous message is sent only after the notification feature is enabled for the MPS queue.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the file size exceeds this limit, the job may fail.</description></item>
+        /// <item><description>Make sure that the file is uploaded to Object Storage Service (OSS) before you submit the snapshot job. Otherwise, the job fails. You can configure OSS callback messages to check the file upload status.</description></item>
+        /// <item><description>Snapshot jobs support synchronous and asynchronous modes.<list type="bullet">
+        /// <item><description>The synchronous mode supports only single-frame snapshots. The snapshot is generated when the API response is returned.</description></item>
+        /// <item><description>The <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a> does not guarantee real-time processing. After you submit a snapshot job, the task is added to an MPS queue for scheduling and execution. Therefore, the snapshot may not be generated when the API response is returned. After the job is completed, you must call the <a href="https://help.aliyun.com/document_detail/602858.html">query snapshot job result</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>If you specify the <b>Interval</b> or <b>Num</b> parameter, the asynchronous mode is used.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description></item>
+        /// <item><description>Only JPG images can be generated.</description></item>
+        /// <item><description>For more information about snapshot FAQs, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about snapshots</a>.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15558,18 +16287,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a snapshot job.</para>
+        /// <para>Submits a snapshot job. After you call this operation, ApsaraVideo Media Processing takes snapshots and generates image sprites for the input file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Only JPG images can be generated by calling this operation.</para>
         /// <list type="bullet">
-        /// <item><description>Asynchronous mode: This operation may return a response before snapshots are captured. Snapshot jobs are queued in the background and asynchronously processed by ApsaraVideo Media Processing (MPS). If the <b>Interval</b> or <b>Num</b> parameter is set, the snapshot job is processed in asynchronous mode. For more information about FAQ about capturing snapshots, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about taking snapshots</a>.</description></item>
-        /// <item><description>Notifications: When you submit a snapshot job, the <b>PipelineId</b> parameter is required. An asynchronous message is sent only after the notification feature is enabled for the MPS queue.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the file size exceeds this limit, the job may fail.</description></item>
+        /// <item><description>Make sure that the file is uploaded to Object Storage Service (OSS) before you submit the snapshot job. Otherwise, the job fails. You can configure OSS callback messages to check the file upload status.</description></item>
+        /// <item><description>Snapshot jobs support synchronous and asynchronous modes.<list type="bullet">
+        /// <item><description>The synchronous mode supports only single-frame snapshots. The snapshot is generated when the API response is returned.</description></item>
+        /// <item><description>The <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a> does not guarantee real-time processing. After you submit a snapshot job, the task is added to an MPS queue for scheduling and execution. Therefore, the snapshot may not be generated when the API response is returned. After the job is completed, you must call the <a href="https://help.aliyun.com/document_detail/602858.html">query snapshot job result</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>If you specify the <b>Interval</b> or <b>Num</b> parameter, the asynchronous mode is used.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description></item>
+        /// <item><description>Only JPG images can be generated.</description></item>
+        /// <item><description>For more information about snapshot FAQs, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about snapshots</a>.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15587,18 +16323,25 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a snapshot job.</para>
+        /// <para>Submits a snapshot job. After you call this operation, ApsaraVideo Media Processing takes snapshots and generates image sprites for the input file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Only JPG images can be generated by calling this operation.</para>
         /// <list type="bullet">
-        /// <item><description>Asynchronous mode: This operation may return a response before snapshots are captured. Snapshot jobs are queued in the background and asynchronously processed by ApsaraVideo Media Processing (MPS). If the <b>Interval</b> or <b>Num</b> parameter is set, the snapshot job is processed in asynchronous mode. For more information about FAQ about capturing snapshots, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about taking snapshots</a>.</description></item>
-        /// <item><description>Notifications: When you submit a snapshot job, the <b>PipelineId</b> parameter is required. An asynchronous message is sent only after the notification feature is enabled for the MPS queue.</description></item>
+        /// <item><description>The maximum size of a single input file is 100 GB. If the file size exceeds this limit, the job may fail.</description></item>
+        /// <item><description>Make sure that the file is uploaded to Object Storage Service (OSS) before you submit the snapshot job. Otherwise, the job fails. You can configure OSS callback messages to check the file upload status.</description></item>
+        /// <item><description>Snapshot jobs support synchronous and asynchronous modes.<list type="bullet">
+        /// <item><description>The synchronous mode supports only single-frame snapshots. The snapshot is generated when the API response is returned.</description></item>
+        /// <item><description>The <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a> does not guarantee real-time processing. After you submit a snapshot job, the task is added to an MPS queue for scheduling and execution. Therefore, the snapshot may not be generated when the API response is returned. After the job is completed, you must call the <a href="https://help.aliyun.com/document_detail/602858.html">query snapshot job result</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</description></item>
+        /// <item><description>If you specify the <b>Interval</b> or <b>Num</b> parameter, the asynchronous mode is used.</description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description></item>
+        /// <item><description>Only JPG images can be generated.</description></item>
+        /// <item><description>For more information about snapshot FAQs, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about snapshots</a>.</description></item>
+        /// </list>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15616,8 +16359,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an AB video stream.</para>
+        /// <para>The SubmitTraceAbJob operation submits a video tracing watermark A/B stream job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can submit a video tracing watermark A/B stream job only for videos that are 3 minutes or longer. Processing shorter videos may cause the operation to fail or produce no output.</description></item>
+        /// <item><description>Digital watermark-related operations are currently available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After submission, the system returns a job ID and processes the job in the background. A callback notification delivers the final result. You can also call the <a href="https://help.aliyun.com/document_detail/2834788.html">QueryTraceAbJob</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceAbJobRequest
@@ -15690,8 +16442,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an AB video stream.</para>
+        /// <para>The SubmitTraceAbJob operation submits a video tracing watermark A/B stream job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can submit a video tracing watermark A/B stream job only for videos that are 3 minutes or longer. Processing shorter videos may cause the operation to fail or produce no output.</description></item>
+        /// <item><description>Digital watermark-related operations are currently available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After submission, the system returns a job ID and processes the job in the background. A callback notification delivers the final result. You can also call the <a href="https://help.aliyun.com/document_detail/2834788.html">QueryTraceAbJob</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceAbJobRequest
@@ -15764,8 +16525,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an AB video stream.</para>
+        /// <para>The SubmitTraceAbJob operation submits a video tracing watermark A/B stream job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can submit a video tracing watermark A/B stream job only for videos that are 3 minutes or longer. Processing shorter videos may cause the operation to fail or produce no output.</description></item>
+        /// <item><description>Digital watermark-related operations are currently available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After submission, the system returns a job ID and processes the job in the background. A callback notification delivers the final result. You can also call the <a href="https://help.aliyun.com/document_detail/2834788.html">QueryTraceAbJob</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceAbJobRequest
@@ -15782,8 +16552,17 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an AB video stream.</para>
+        /// <para>The SubmitTraceAbJob operation submits a video tracing watermark A/B stream job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can submit a video tracing watermark A/B stream job only for videos that are 3 minutes or longer. Processing shorter videos may cause the operation to fail or produce no output.</description></item>
+        /// <item><description>Digital watermark-related operations are currently available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After submission, the system returns a job ID and processes the job in the background. A callback notification delivers the final result. You can also call the <a href="https://help.aliyun.com/document_detail/2834788.html">QueryTraceAbJob</a> operation to query the job status.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceAbJobRequest
@@ -15800,8 +16579,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a tracing watermark.</para>
+        /// <para>Submits a trace watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Digital watermark APIs are available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API</a>. After you submit a job, a job ID is returned. The job is then queued for background processing. The final result is sent via a callback. You can also check the job status by calling the <a href="https://help.aliyun.com/document_detail/2834787.html">Query Trace Extraction Job</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceExtractJobRequest
@@ -15858,8 +16645,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a tracing watermark.</para>
+        /// <para>Submits a trace watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Digital watermark APIs are available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API</a>. After you submit a job, a job ID is returned. The job is then queued for background processing. The final result is sent via a callback. You can also check the job status by calling the <a href="https://help.aliyun.com/document_detail/2834787.html">Query Trace Extraction Job</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceExtractJobRequest
@@ -15916,8 +16711,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a tracing watermark.</para>
+        /// <para>Submits a trace watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Digital watermark APIs are available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API</a>. After you submit a job, a job ID is returned. The job is then queued for background processing. The final result is sent via a callback. You can also check the job status by calling the <a href="https://help.aliyun.com/document_detail/2834787.html">Query Trace Extraction Job</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceExtractJobRequest
@@ -15934,8 +16737,16 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for extracting a tracing watermark.</para>
+        /// <para>Submits a trace watermark extraction job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Digital watermark APIs are available only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API</a>. After you submit a job, a job ID is returned. The job is then queued for background processing. The final result is sent via a callback. You can also check the job status by calling the <a href="https://help.aliyun.com/document_detail/2834787.html">Query Trace Extraction Job</a> operation.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceExtractJobRequest
@@ -15952,8 +16763,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an M3U8 video.</para>
+        /// <para>Submits a video tracing watermark M3U8 job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before invoking this operation, invoke the operation for committing a video tracing watermark AB stream to obtain the media ID of the processed AB stream, and then invoke this operation.</description></item>
+        /// <item><description>Currently, operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After a node is committed, a node ID is returned. The node is not completed immediately but is queued and executed asynchronously in the background. The final result is notified through a callback. You can also invoke the <a href="https://help.aliyun.com/document_detail/2834784.html">Query a video tracing watermark M3U8 job</a> operation to query the node status.</description></item>
+        /// <item><description>The signature authentication for the M3U8 file generated by the video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the watermark information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceM3u8JobRequest
@@ -16010,8 +16831,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an M3U8 video.</para>
+        /// <para>Submits a video tracing watermark M3U8 job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before invoking this operation, invoke the operation for committing a video tracing watermark AB stream to obtain the media ID of the processed AB stream, and then invoke this operation.</description></item>
+        /// <item><description>Currently, operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After a node is committed, a node ID is returned. The node is not completed immediately but is queued and executed asynchronously in the background. The final result is notified through a callback. You can also invoke the <a href="https://help.aliyun.com/document_detail/2834784.html">Query a video tracing watermark M3U8 job</a> operation to query the node status.</description></item>
+        /// <item><description>The signature authentication for the M3U8 file generated by the video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the watermark information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceM3u8JobRequest
@@ -16068,8 +16899,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an M3U8 video.</para>
+        /// <para>Submits a video tracing watermark M3U8 job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before invoking this operation, invoke the operation for committing a video tracing watermark AB stream to obtain the media ID of the processed AB stream, and then invoke this operation.</description></item>
+        /// <item><description>Currently, operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After a node is committed, a node ID is returned. The node is not completed immediately but is queued and executed asynchronously in the background. The final result is notified through a callback. You can also invoke the <a href="https://help.aliyun.com/document_detail/2834784.html">Query a video tracing watermark M3U8 job</a> operation to query the node status.</description></item>
+        /// <item><description>The signature authentication for the M3U8 file generated by the video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the watermark information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceM3u8JobRequest
@@ -16086,8 +16927,18 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits a job for adding a tracing watermark to an M3U8 video.</para>
+        /// <para>Submits a video tracing watermark M3U8 job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Before invoking this operation, invoke the operation for committing a video tracing watermark AB stream to obtain the media ID of the processed AB stream, and then invoke this operation.</description></item>
+        /// <item><description>Currently, operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</description></item>
+        /// <item><description>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After a node is committed, a node ID is returned. The node is not completed immediately but is queued and executed asynchronously in the background. The final result is notified through a callback. You can also invoke the <a href="https://help.aliyun.com/document_detail/2834784.html">Query a video tracing watermark M3U8 job</a> operation to query the node status.</description></item>
+        /// <item><description>The signature authentication for the M3U8 file generated by the video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the watermark information after expiration, recommit the video tracing watermark M3U8 job.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SubmitTraceM3u8JobRequest
@@ -16104,12 +16955,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to a custom figure library or a figure.</para>
+        /// <para>Add labels to a custom person library or a person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The response parameters.</para>
+        /// <para>You can add labels to a custom person library or a person in two ways:</para>
+        /// <list type="bullet">
+        /// <item><description>Specify CategoryId, and set CategoryName and CategoryDescription.</description></item>
+        /// <item><description>Specify PersonId, and set PersonName and PersonDescription.
+        /// You can set both at the same time or set only one at a time.</description></item>
+        /// </list>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The queries per second (QPS) limit for this API is 100 requests per second per user. If you exceed this limit, your API calls will be subject to rate limiting, which may impact your business. Call the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16187,12 +17045,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to a custom figure library or a figure.</para>
+        /// <para>Add labels to a custom person library or a person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The response parameters.</para>
+        /// <para>You can add labels to a custom person library or a person in two ways:</para>
+        /// <list type="bullet">
+        /// <item><description>Specify CategoryId, and set CategoryName and CategoryDescription.</description></item>
+        /// <item><description>Specify PersonId, and set PersonName and PersonDescription.
+        /// You can set both at the same time or set only one at a time.</description></item>
+        /// </list>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The queries per second (QPS) limit for this API is 100 requests per second per user. If you exceed this limit, your API calls will be subject to rate limiting, which may impact your business. Call the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16270,12 +17135,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to a custom figure library or a figure.</para>
+        /// <para>Add labels to a custom person library or a person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The response parameters.</para>
+        /// <para>You can add labels to a custom person library or a person in two ways:</para>
+        /// <list type="bullet">
+        /// <item><description>Specify CategoryId, and set CategoryName and CategoryDescription.</description></item>
+        /// <item><description>Specify PersonId, and set PersonName and PersonDescription.
+        /// You can set both at the same time or set only one at a time.</description></item>
+        /// </list>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The queries per second (QPS) limit for this API is 100 requests per second per user. If you exceed this limit, your API calls will be subject to rate limiting, which may impact your business. Call the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16293,12 +17165,19 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to a custom figure library or a figure.</para>
+        /// <para>Add labels to a custom person library or a person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The response parameters.</para>
+        /// <para>You can add labels to a custom person library or a person in two ways:</para>
+        /// <list type="bullet">
+        /// <item><description>Specify CategoryId, and set CategoryName and CategoryDescription.</description></item>
+        /// <item><description>Specify PersonId, and set PersonName and PersonDescription.
+        /// You can set both at the same time or set only one at a time.</description></item>
+        /// </list>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The queries per second (QPS) limit for this API is 100 requests per second per user. If you exceed this limit, your API calls will be subject to rate limiting, which may impact your business. Call the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16508,14 +17387,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to unbind an output media bucket from the media library based on the name of the output media bucket.
-        /// \## QPS limit
-        /// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits]\(<a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit</a>).</para>
+        /// <para>Detaches an output media bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The name of the output media bucket to be unbound. To obtain the media bucket name, you can log on to the <b>ApsaraVideo Media Processing (MPS)</b> console and choose <b>Workflows</b> &gt; <b>Media Buckets</b> in the left-side navigation pane. Alternatively, you can log on to the <b>Object Storage Service (OSS) console</b> and click <b>My OSS Paths</b>.</para>
+        /// <para>This API operation detaches the specified output media bucket by its bucket name.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for this API operation is 100 per user. Exceeding this limit triggers rate limiting, which may affect your business. Call this operation only as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16573,14 +17452,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to unbind an output media bucket from the media library based on the name of the output media bucket.
-        /// \## QPS limit
-        /// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits]\(<a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit</a>).</para>
+        /// <para>Detaches an output media bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The name of the output media bucket to be unbound. To obtain the media bucket name, you can log on to the <b>ApsaraVideo Media Processing (MPS)</b> console and choose <b>Workflows</b> &gt; <b>Media Buckets</b> in the left-side navigation pane. Alternatively, you can log on to the <b>Object Storage Service (OSS) console</b> and click <b>My OSS Paths</b>.</para>
+        /// <para>This API operation detaches the specified output media bucket by its bucket name.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for this API operation is 100 per user. Exceeding this limit triggers rate limiting, which may affect your business. Call this operation only as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16638,14 +17517,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to unbind an output media bucket from the media library based on the name of the output media bucket.
-        /// \## QPS limit
-        /// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits]\(<a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit</a>).</para>
+        /// <para>Detaches an output media bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The name of the output media bucket to be unbound. To obtain the media bucket name, you can log on to the <b>ApsaraVideo Media Processing (MPS)</b> console and choose <b>Workflows</b> &gt; <b>Media Buckets</b> in the left-side navigation pane. Alternatively, you can log on to the <b>Object Storage Service (OSS) console</b> and click <b>My OSS Paths</b>.</para>
+        /// <para>This API operation detaches the specified output media bucket by its bucket name.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for this API operation is 100 per user. Exceeding this limit triggers rate limiting, which may affect your business. Call this operation only as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16663,14 +17542,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to unbind an output media bucket from the media library based on the name of the output media bucket.
-        /// \## QPS limit
-        /// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits]\(<a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit</a>).</para>
+        /// <para>Detaches an output media bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The name of the output media bucket to be unbound. To obtain the media bucket name, you can log on to the <b>ApsaraVideo Media Processing (MPS)</b> console and choose <b>Workflows</b> &gt; <b>Media Buckets</b> in the left-side navigation pane. Alternatively, you can log on to the <b>Object Storage Service (OSS) console</b> and click <b>My OSS Paths</b>.</para>
+        /// <para>This API operation detaches the specified output media bucket by its bucket name.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The queries per second (QPS) limit for this API operation is 100 per user. Exceeding this limit triggers rate limiting, which may affect your business. Call this operation only as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16688,14 +17567,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
+        /// <para>Unregisters a custom face or all faces under a specific custom person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete a specific custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation unregisters a custom face, or all faces or the person library under a specific custom person library.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16761,14 +17640,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
+        /// <para>Unregisters a custom face or all faces under a specific custom person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete a specific custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation unregisters a custom face, or all faces or the person library under a specific custom person library.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16834,14 +17713,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
+        /// <para>Unregisters a custom face or all faces under a specific custom person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete a specific custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation unregisters a custom face, or all faces or the person library under a specific custom person library.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16859,14 +17738,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
+        /// <para>Unregisters a custom face or all faces under a specific custom person.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to delete a specific custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation unregisters a custom face, or all faces or the person library under a specific custom person library.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16884,14 +17763,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic information about a media file.</para>
+        /// <para>Updates the basic information of a media file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The basic information that you can update by calling this operation includes the title, description, and category of a media file. This operation applies to a full update. You must set all the parameters unless you want to replace the value of a specific parameter with a NULL value.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation updates the basic information of a media file, including the title, description, and category. Note that this is a full update. You must specify all properties. Unspecified properties will be overwritten with null values.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16969,14 +17848,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic information about a media file.</para>
+        /// <para>Updates the basic information of a media file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The basic information that you can update by calling this operation includes the title, description, and category of a media file. This operation applies to a full update. You must set all the parameters unless you want to replace the value of a specific parameter with a NULL value.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation updates the basic information of a media file, including the title, description, and category. Note that this is a full update. You must specify all properties. Unspecified properties will be overwritten with null values.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17054,14 +17933,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic information about a media file.</para>
+        /// <para>Updates the basic information of a media file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The basic information that you can update by calling this operation includes the title, description, and category of a media file. This operation applies to a full update. You must set all the parameters unless you want to replace the value of a specific parameter with a NULL value.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation updates the basic information of a media file, including the title, description, and category. Note that this is a full update. You must specify all properties. Unspecified properties will be overwritten with null values.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17079,14 +17958,14 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic information about a media file.</para>
+        /// <para>Updates the basic information of a media file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The basic information that you can update by calling this operation includes the title, description, and category of a media file. This operation applies to a full update. You must set all the parameters unless you want to replace the value of a specific parameter with a NULL value.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation updates the basic information of a media file, including the title, description, and category. Note that this is a full update. You must specify all properties. Unspecified properties will be overwritten with null values.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17668,18 +18547,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the topology of a media workflow.</para>
+        /// <para>Updates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to update the topology of a media workflow. To update the trigger mode of a media workflow, call the <a href="https://help.aliyun.com/document_detail/70372.html">UpdateMediaWorkflowTriggerMode</a> operation.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
-        /// <warning>Deleting or deactivating a workflow will not affect tasks that have already been submitted. If a workflow is deleted or deactivated after a task has been submitted, tasks that are already in the processing queue will not be canceled and will be executed normally and charged the corresponding fees.</description></item>
+        /// <item><description>This operation updates the topology of a media workflow. To update the trigger mode of a media workflow, see <a href="https://help.aliyun.com/document_detail/70372.html">Update the trigger mode of a media workflow</a>.</description></item>
+        /// <item><description>After a workflow is deleted or disabled, the workflow becomes unavailable. In this case, if you upload a file to the Object Storage Service (OSS) bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. These jobs are executed as usual and you are charged for the execution.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.&gt;</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17749,18 +18631,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the topology of a media workflow.</para>
+        /// <para>Updates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to update the topology of a media workflow. To update the trigger mode of a media workflow, call the <a href="https://help.aliyun.com/document_detail/70372.html">UpdateMediaWorkflowTriggerMode</a> operation.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
-        /// <warning>Deleting or deactivating a workflow will not affect tasks that have already been submitted. If a workflow is deleted or deactivated after a task has been submitted, tasks that are already in the processing queue will not be canceled and will be executed normally and charged the corresponding fees.</description></item>
+        /// <item><description>This operation updates the topology of a media workflow. To update the trigger mode of a media workflow, see <a href="https://help.aliyun.com/document_detail/70372.html">Update the trigger mode of a media workflow</a>.</description></item>
+        /// <item><description>After a workflow is deleted or disabled, the workflow becomes unavailable. In this case, if you upload a file to the Object Storage Service (OSS) bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. These jobs are executed as usual and you are charged for the execution.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.&gt;</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17830,18 +18715,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the topology of a media workflow.</para>
+        /// <para>Updates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to update the topology of a media workflow. To update the trigger mode of a media workflow, call the <a href="https://help.aliyun.com/document_detail/70372.html">UpdateMediaWorkflowTriggerMode</a> operation.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
-        /// <warning>Deleting or deactivating a workflow will not affect tasks that have already been submitted. If a workflow is deleted or deactivated after a task has been submitted, tasks that are already in the processing queue will not be canceled and will be executed normally and charged the corresponding fees.</description></item>
+        /// <item><description>This operation updates the topology of a media workflow. To update the trigger mode of a media workflow, see <a href="https://help.aliyun.com/document_detail/70372.html">Update the trigger mode of a media workflow</a>.</description></item>
+        /// <item><description>After a workflow is deleted or disabled, the workflow becomes unavailable. In this case, if you upload a file to the Object Storage Service (OSS) bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. These jobs are executed as usual and you are charged for the execution.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.&gt;</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17859,18 +18747,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the topology of a media workflow.</para>
+        /// <para>Updates a media workflow.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to update the topology of a media workflow. To update the trigger mode of a media workflow, call the <a href="https://help.aliyun.com/document_detail/70372.html">UpdateMediaWorkflowTriggerMode</a> operation.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
-        /// <warning>Deleting or deactivating a workflow will not affect tasks that have already been submitted. If a workflow is deleted or deactivated after a task has been submitted, tasks that are already in the processing queue will not be canceled and will be executed normally and charged the corresponding fees.</description></item>
+        /// <item><description>This operation updates the topology of a media workflow. To update the trigger mode of a media workflow, see <a href="https://help.aliyun.com/document_detail/70372.html">Update the trigger mode of a media workflow</a>.</description></item>
+        /// <item><description>After a workflow is deleted or disabled, the workflow becomes unavailable. In this case, if you upload a file to the Object Storage Service (OSS) bucket path specified by the workflow, the workflow is not automatically triggered.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. These jobs are executed as usual and you are charged for the execution.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.&gt;</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17893,9 +18784,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only to modify the trigger mode of a media workflow. To modify other information about the workflow, call the <a href="https://help.aliyun.com/document_detail/44438.html">UpdateMediaWorkflow</a> operation.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only modifies the trigger mode of a workflow. To modify other information, refer to <a href="https://help.aliyun.com/document_detail/44438.html">Update a media workflow</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, refer to <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17962,9 +18853,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only to modify the trigger mode of a media workflow. To modify other information about the workflow, call the <a href="https://help.aliyun.com/document_detail/44438.html">UpdateMediaWorkflow</a> operation.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only modifies the trigger mode of a workflow. To modify other information, refer to <a href="https://help.aliyun.com/document_detail/44438.html">Update a media workflow</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, refer to <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18031,9 +18922,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only to modify the trigger mode of a media workflow. To modify other information about the workflow, call the <a href="https://help.aliyun.com/document_detail/44438.html">UpdateMediaWorkflow</a> operation.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only modifies the trigger mode of a workflow. To modify other information, refer to <a href="https://help.aliyun.com/document_detail/44438.html">Update a media workflow</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, refer to <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18056,9 +18947,9 @@ namespace AlibabaCloud.SDK.Mts20140618
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation only to modify the trigger mode of a media workflow. To modify other information about the workflow, call the <a href="https://help.aliyun.com/document_detail/44438.html">UpdateMediaWorkflow</a> operation.</para>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>This operation only modifies the trigger mode of a workflow. To modify other information, refer to <a href="https://help.aliyun.com/document_detail/44438.html">Update a media workflow</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, refer to <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18076,17 +18967,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Update an MPS queue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to modify the name, status, and notification settings of the specified MPS queue.</para>
         /// <list type="bullet">
-        /// <item><description>If a paused MPS queue is selected in a workflow or a job, such as a video review or media fingerprint job, the workflow or job fails.</description></item>
+        /// <item><description>This API allows you to modify the name, status, and notification settings of a specified MPS queue.  </description></item>
+        /// <item><description>If an MPS queue is paused, any pipeline or individual job (such as automated review or media fingerprint) that uses this paused queue will fail and cannot proceed.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Pausing an MPS queue does not affect jobs already submitted. If an MPS queue is shut down after a job is submitted, any job already queued for processing cannot be canceled and will execute normally, incurring the corresponding fee.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The QPS limit for this API is 100 requests per second per user. If this limit is exceeded, API calls will be rate-limited, which may impact your business operations. Please invoke the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18164,17 +19059,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Update an MPS queue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to modify the name, status, and notification settings of the specified MPS queue.</para>
         /// <list type="bullet">
-        /// <item><description>If a paused MPS queue is selected in a workflow or a job, such as a video review or media fingerprint job, the workflow or job fails.</description></item>
+        /// <item><description>This API allows you to modify the name, status, and notification settings of a specified MPS queue.  </description></item>
+        /// <item><description>If an MPS queue is paused, any pipeline or individual job (such as automated review or media fingerprint) that uses this paused queue will fail and cannot proceed.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Pausing an MPS queue does not affect jobs already submitted. If an MPS queue is shut down after a job is submitted, any job already queued for processing cannot be canceled and will execute normally, incurring the corresponding fee.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The QPS limit for this API is 100 requests per second per user. If this limit is exceeded, API calls will be rate-limited, which may impact your business operations. Please invoke the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18252,17 +19151,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Update an MPS queue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to modify the name, status, and notification settings of the specified MPS queue.</para>
         /// <list type="bullet">
-        /// <item><description>If a paused MPS queue is selected in a workflow or a job, such as a video review or media fingerprint job, the workflow or job fails.</description></item>
+        /// <item><description>This API allows you to modify the name, status, and notification settings of a specified MPS queue.  </description></item>
+        /// <item><description>If an MPS queue is paused, any pipeline or individual job (such as automated review or media fingerprint) that uses this paused queue will fail and cannot proceed.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Pausing an MPS queue does not affect jobs already submitted. If an MPS queue is shut down after a job is submitted, any job already queued for processing cannot be canceled and will execute normally, incurring the corresponding fee.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The QPS limit for this API is 100 requests per second per user. If this limit is exceeded, API calls will be rate-limited, which may impact your business operations. Please invoke the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18280,17 +19183,21 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ApsaraVideo Media Processing (MPS) queue.</para>
+        /// <para>Update an MPS queue.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can call this operation to modify the name, status, and notification settings of the specified MPS queue.</para>
         /// <list type="bullet">
-        /// <item><description>If a paused MPS queue is selected in a workflow or a job, such as a video review or media fingerprint job, the workflow or job fails.</description></item>
+        /// <item><description>This API allows you to modify the name, status, and notification settings of a specified MPS queue.  </description></item>
+        /// <item><description>If an MPS queue is paused, any pipeline or individual job (such as automated review or media fingerprint) that uses this paused queue will fail and cannot proceed.
+        /// &lt;props=&quot;china&quot;&gt;<remarks>
+        /// <para>Notice: Pausing an MPS queue does not affect jobs already submitted. If an MPS queue is shut down after a job is submitted, any job already queued for processing cannot be canceled and will execute normally, incurring the corresponding fee.</para>
+        /// </remarks>
+        /// </description></item>
         /// </list>
-        /// <h3>QPS limit</h3>
-        /// <para>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <h2>Queries per second (QPS) limit</h2>
+        /// <para>The QPS limit for this API is 100 requests per second per user. If this limit is exceeded, API calls will be rate-limited, which may impact your business operations. Please invoke the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18308,8 +19215,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the analysis template of a smart tagging job.</para>
+        /// <para>Updates the analysis template of a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template updated by this operation specifies the analysis algorithm for a smart tag job. You can combine different parameters based on your business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSmarttagTemplateRequest
@@ -18422,8 +19336,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the analysis template of a smart tagging job.</para>
+        /// <para>Updates the analysis template of a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template updated by this operation specifies the analysis algorithm for a smart tag job. You can combine different parameters based on your business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSmarttagTemplateRequest
@@ -18536,8 +19457,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the analysis template of a smart tagging job.</para>
+        /// <para>Updates the analysis template of a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template updated by this operation specifies the analysis algorithm for a smart tag job. You can combine different parameters based on your business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSmarttagTemplateRequest
@@ -18554,8 +19482,15 @@ namespace AlibabaCloud.SDK.Mts20140618
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the analysis template of a smart tagging job.</para>
+        /// <para>Updates the analysis template of a smart tag job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The template updated by this operation specifies the analysis algorithm for a smart tag job. You can combine different parameters based on your business requirements.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateSmarttagTemplateRequest
@@ -18570,11 +19505,16 @@ namespace AlibabaCloud.SDK.Mts20140618
             return await UpdateSmarttagTemplateWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the settings of a custom transcoding template.</para>
+        /// </summary>
+        /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A custom transcoding template cannot be updated if it is being used by a job that has been submitted.The ID of the template. You can obtain the template ID from the response of the <a href="https://help.aliyun.com/document_detail/213306.html">AddTemplate</a> operation.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>If a job in the Submitted state is configured to use this custom template, the corresponding transcoding template information cannot be updated.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18654,11 +19594,16 @@ namespace AlibabaCloud.SDK.Mts20140618
             return TeaModel.ToObject<UpdateTemplateResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the settings of a custom transcoding template.</para>
+        /// </summary>
+        /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A custom transcoding template cannot be updated if it is being used by a job that has been submitted.The ID of the template. You can obtain the template ID from the response of the <a href="https://help.aliyun.com/document_detail/213306.html">AddTemplate</a> operation.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>If a job in the Submitted state is configured to use this custom template, the corresponding transcoding template information cannot be updated.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18738,11 +19683,16 @@ namespace AlibabaCloud.SDK.Mts20140618
             return TeaModel.ToObject<UpdateTemplateResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the settings of a custom transcoding template.</para>
+        /// </summary>
+        /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A custom transcoding template cannot be updated if it is being used by a job that has been submitted.The ID of the template. You can obtain the template ID from the response of the <a href="https://help.aliyun.com/document_detail/213306.html">AddTemplate</a> operation.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>If a job in the Submitted state is configured to use this custom template, the corresponding transcoding template information cannot be updated.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18758,11 +19708,16 @@ namespace AlibabaCloud.SDK.Mts20140618
             return UpdateTemplateWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the settings of a custom transcoding template.</para>
+        /// </summary>
+        /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A custom transcoding template cannot be updated if it is being used by a job that has been submitted.The ID of the template. You can obtain the template ID from the response of the <a href="https://help.aliyun.com/document_detail/213306.html">AddTemplate</a> operation.</para>
-        /// <h3>QPS limits</h3>
-        /// <para>You can call this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</para>
+        /// <para>If a job in the Submitted state is configured to use this custom template, the corresponding transcoding template information cannot be updated.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">

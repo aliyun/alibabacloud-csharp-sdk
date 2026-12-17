@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class ImAuditRequest : TeaModel {
         /// <summary>
-        /// <para>The business type. By default, the public business type is used.</para>
+        /// <para>The business type. Default value: public configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>139440480445****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The custom text entries. You can specify up to 5 text entries. The value must be a JSON array. You must specify at least one of the Images and Contents parameters.</para>
+        /// <para>The JSON array of text content. This is a user-defined array. By default, a maximum of five text segments are processed. Each text segment can contain up to 10,000 characters, including punctuation marks. Specify at least one of the Images and Contents parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;Hello&quot;,&quot;Who are you&quot;,&quot;Where am I&quot;]</para>
@@ -30,14 +30,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Contents { get; set; }
 
         /// <summary>
-        /// <para>The image URLs. You can specify up to 5 image URLs. The value must be a JSON array. To view the URLs of the images, you can log on to the <b>ApsaraVideo Media Processing (MPS) console</b> and choose <b>Media Management</b> &gt; <b>Media List</b> in the left-side navigation pane. You must set at least one of the Images and Contents parameters. The image to be moderated must meet the following limits. Otherwise, the moderation task may fail.</para>
+        /// <para>The JSON array of image URLs. By default, a maximum of five images are processed. You can obtain the URLs by choosing <b>MPS console</b> &gt; <b>media management</b> &gt; <b>media list</b>. Specify at least one of the Images and Contents parameters. The image files to be moderated must meet the following limits. Otherwise, the job may fail:</para>
         /// <list type="bullet">
-        /// <item><description>The image size cannot exceed 20 MB, the height or width of the image cannot exceed 30,000 pixels, and the image cannot exceed 0.25 billion pixels.</description></item>
-        /// <item><description>We recommend that you upload images of at least 256 × 256 pixels to ensure required moderation result.</description></item>
+        /// <item><description><para>The size of an image does not exceed 20 MB, the height or width does not exceed 30,000 pixels, and the total number of pixels does not exceed 250 million.</para>
+        /// </description></item>
+        /// <item><description><para>(Recommended) The resolution of an image is no less than 256 × 256 pixels. A low resolution may affect the moderation results.</para>
+        /// </description></item>
         /// </list>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;http://<c>127.66.**.**</c>/image.jpeg&quot;,&quot;http://<c>127.66.**.**</c>/photo.jpeg&quot;]</para>
         /// </summary>
         [NameInMap("Images")]
         [Validation(Required=false)]
@@ -56,15 +55,22 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The moderation scenarios. Separate multiple scenarios with commas (,). For example, if you specify {&quot;porn&quot;,&quot;terrorism&quot;} for this parameter, both pornographic content detection and terrorist content detection are performed on the images and text. Valid values:</para>
+        /// <para>The moderation scenarios. You can specify multiple scenarios and separate them with commas (,). For example, {&quot;porn&quot;,&quot;terrorism&quot;} indicates that the images are moderated for both pornographic content and terrorist and political content. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>porn: pornography</description></item>
-        /// <item><description>terrorism: terrorist content</description></item>
-        /// <item><description>ad: ad violation</description></item>
-        /// <item><description>qrcode: QR code</description></item>
-        /// <item><description>live: undesirable scene</description></item>
-        /// <item><description>logo: special logo</description></item>
-        /// <item><description>antispam: text anti-spam (valid only for text)</description></item>
+        /// <item><description><para>porn: intelligent detection of pornographic content in images.</para>
+        /// </description></item>
+        /// <item><description><para>terrorism: detection of terrorist and political content in images.</para>
+        /// </description></item>
+        /// <item><description><para>ad: detection of ad violations in images and text.</para>
+        /// </description></item>
+        /// <item><description><para>qrcode: detection of QR codes in images.</para>
+        /// </description></item>
+        /// <item><description><para>live: detection of undesirable scenes in images.</para>
+        /// </description></item>
+        /// <item><description><para>logo: detection of logos in images.</para>
+        /// </description></item>
+        /// <item><description><para>antispam: text anti-spam. This value applies only to text.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -344,13 +344,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The status of the job. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>Submitted</b>: The job has been submitted.</description></item>
-        /// <item><description><b>Analyzing</b>: The job is being run.</description></item>
-        /// <item><description><b>Success</b>: The job is successful.</description></item>
-        /// <item><description><b>Fail</b>: The job fails.</description></item>
-        /// </list>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5CA6E020-4102-4FFF-AA56-5ED7ECD811A1</para>

@@ -552,7 +552,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1C8A0AEB-4321-485B-B4CB-DA4E9E6C9B42</para>

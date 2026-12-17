@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class ListFpShotFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query. The media files to be returned must be stored before the specified end time. Specify the time in the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The end time of the time range during which files were added to the library. Specify the time in the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>This parameter is available only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.</para>
+        /// <para>This parameter is supported only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions. The Singapore region is not supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the media fingerprint library whose files you want to query. You can obtain the library ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">CreateFpShotDB</a> operation.</para>
+        /// <para>The ID of the media fingerprint library to query. You can obtain the ID from the response of <a href="https://help.aliyun.com/document_detail/170149.html">Submit a media fingerprint library creation job</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string FpDBId { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request.</para>
+        /// <para>The paging token for a paging query. Leave this parameter empty for the first page. For subsequent files, set this parameter to the NextPageToken value returned in the previous paging query result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ae0fd49c0840e14daf0d66a75b83****</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 20.</para>
+        /// <para>The number of entries per page. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -70,9 +70,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. The media files to be returned must be stored after the specified start time. Specify the time in the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The start time of the time range during which files were added to the library. Specify the time in the ISO 8601 standard in the <c>YYYY-MM-DDThh:mm:ssZ</c> format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>This parameter is available only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.</para>
+        /// <para>This parameter is supported only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions. The Singapore region is not supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

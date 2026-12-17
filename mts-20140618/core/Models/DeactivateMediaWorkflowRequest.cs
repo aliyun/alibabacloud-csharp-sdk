@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class DeactivateMediaWorkflowRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the media workflow that is deactivated.</para>
+        /// <para>The ID of the media workflow to be deactivated. You can obtain the ID from the <b>ApsaraVideo Media Processing console</b> by choosing <b>Workflows</b> &gt; <b>Workflow Settings</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

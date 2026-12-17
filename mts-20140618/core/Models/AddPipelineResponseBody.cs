@@ -30,21 +30,21 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             /// <para>The name of the MPS queue.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Media Fingerprint</para>
+            /// <para>Video DNA</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The MNS configuration.</para>
+            /// <para>The MNS notification configuration.</para>
             /// </summary>
             [NameInMap("NotifyConfig")]
             [Validation(Required=false)]
             public AddPipelineResponseBodyPipelineNotifyConfig NotifyConfig { get; set; }
             public class AddPipelineResponseBodyPipelineNotifyConfig : TeaModel {
                 /// <summary>
-                /// <para>The tag string.</para>
+                /// <para>The MSMQ label.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mts-test</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string MqTag { get; set; }
 
                 /// <summary>
-                /// <para>The queue of messages that are received.</para>
+                /// <para>The MSMQ topic.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example1</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The quota that is allocated to the MPS queue.</para>
+            /// <para>The quota allocation of the MPS queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -126,10 +126,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public long? SpeedLevel { get; set; }
 
             /// <summary>
-            /// <para>The state of the MPS queue.</para>
+            /// <para>The status of the MPS queue. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Active: The MPS queue is active. The jobs in the MPS queue are scheduled and transcoded by MPS.</description></item>
-            /// <item><description>Paused: The MPS queue is paused. Jobs in the MPS queue are no longer scheduled for transcoding by MPS. All of the jobs in the MPS queue remain in the Submitted state. Jobs that are being transcoded are not affected.</description></item>
+            /// <item><description>Active: Jobs in the MPS queue are scheduled and executed by ApsaraVideo Media Processing.</description></item>
+            /// <item><description>Paused: The MPS queue is paused. Jobs are no longer scheduled and executed by ApsaraVideo Media Processing. All jobs in the MPS queue remain in the submitted state. Jobs that are already being transcoded continue to be transcoded and are not affected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CFEA608A-5A1C-4C83-A54B-6197BC250D23</para>

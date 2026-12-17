@@ -10,28 +10,28 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class SubmitJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the input file. For more information, see the &quot;Input&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</para>
+        /// <para>The job input. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Input details</a>.</para>
         /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>In ApsaraVideo Media Processing (MPS) API operations, an object must be URL-encoded in UTF-8 before it is used.</description></item>
+        /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>The path of an Object Storage Service (OSS) object must be URL-encoded in UTF-8 before you use the path in MPS.</para>
-        /// </description></item>
-        /// <item><description><para>The OSS bucket must reside in the same region as your MPS service.</para>
-        /// </description></item>
+        /// <item><description>The region of the OSS bucket must be the same as the region where MPS is deployed.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>a/b/c/test-cn.srt</para>
+        /// <para>{&quot;Bucket&quot;:&quot;exampleBucket&quot;,&quot;Location&quot;:&quot;oss-cn-hangzhou&quot;,&quot;Object&quot;:&quot;example.flv&quot;,&quot;Referer&quot;: &quot;OSS anti-theft chain parameters set by the user in the OSS console&quot;}</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public string Input { get; set; }
 
         /// <summary>
-        /// <para>The name of the OSS bucket that stores the output file.</para>
+        /// <para>The OSS bucket where the output file is stored.</para>
         /// <list type="bullet">
-        /// <item><description>For more information about the term bucket, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</description></item>
+        /// <item><description>The bucket must comply with OSS bucket definitions. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -43,10 +43,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string OutputBucket { get; set; }
 
         /// <summary>
-        /// <para>The region in which the OSS bucket that stores the output file resides.</para>
+        /// <para>The region (OSS region) of the OSS bucket where the output file is stored.</para>
         /// <list type="bullet">
-        /// <item><description>The OSS bucket must reside in the same region as MPS.</description></item>
-        /// <item><description>For more information about the term bucket, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</description></item>
+        /// <item><description>The OSS bucket must be in the same region as ApsaraVideo Media Processing.</description></item>
+        /// <item><description>The bucket must comply with OSS bucket definitions. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -57,9 +57,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string OutputLocation { get; set; }
 
         /// <summary>
-        /// <para>The job output configurations. For more information, see the &quot;Output&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</para>
+        /// <para>The job output configurations. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Output details</a>.</para>
         /// <list type="bullet">
-        /// <item><description>Specify the value in a JSON array of Output objects. You can specify up to 30 Output objects.</description></item>
+        /// <item><description>Outputs is a JSON array of Output objects. The maximum size is 30.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -79,10 +79,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</para>
+        /// <para>The ApsaraVideo Media Processing (MPS) queue ID. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</para>
         /// <list type="bullet">
-        /// <item><description>To obtain the ID of an MPS queue, you can log on to the <a href="https://mps.console.aliyun.com/overview">MPS console</a> and choose <b>Global Settings</b> &gt; <b>MPS Queue and Callback</b> in the left-side navigation pane.</description></item>
-        /// <item><description>If you want to receive asynchronous message notifications, associate an MNS queue or topic with the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/42618.html">Receive notifications</a>.</description></item>
+        /// <item><description><para>You can view the ID in the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <b>Global Settings</b> &gt; <b>MPS queues and callbacks</b>.</para>
+        /// </description></item>
+        /// <item><description><para>If you need asynchronous notifications, attach a Message Service (MNS) message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

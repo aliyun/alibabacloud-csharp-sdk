@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class SubmitSnapshotJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>19B6D8C5-A5DD-467A-B435-29D393C71E2D</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The information about the snapshot job.</para>
+        /// <para>The snapshot job.</para>
         /// </summary>
         [NameInMap("SnapshotJob")]
         [Validation(Required=false)]
         public SubmitSnapshotJobResponseBodySnapshotJob SnapshotJob { get; set; }
         public class SubmitSnapshotJobResponseBodySnapshotJob : TeaModel {
             /// <summary>
-            /// <para>The error code returned if the job fails. This parameter is not returned if the job is successful.</para>
+            /// <para>The error code returned when the snapshot job fails. This parameter is not returned if the job is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ResourceContentBad</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The number of snapshots that are captured.</para>
+            /// <para>The number of captured snapshots.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Count { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-05-19T03:11:48Z</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the snapshot job.</para>
+            /// <para>The snapshot job ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f4e3b9ba9f3840c39d6e288056f0****</para>
@@ -67,14 +67,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The information about the job input.</para>
+            /// <para>The job input.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public SubmitSnapshotJobResponseBodySnapshotJobInput Input { get; set; }
             public class SubmitSnapshotJobResponseBodySnapshotJobInput : TeaModel {
                 /// <summary>
-                /// <para>The OSS bucket that stores the object.</para>
+                /// <para>The OSS bucket where the input file is stored.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example</para>
@@ -84,17 +84,17 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the OSS bucket resides.</para>
+                /// <para>The data center where the input OSS bucket resides (OSS location).</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>example-location\&quot;</para>
+                /// <para>example-location&quot;</para>
                 /// </summary>
                 [NameInMap("Location")]
                 [Validation(Required=false)]
                 public string Location { get; set; }
 
                 /// <summary>
-                /// <para>The OSS object that is used as the input file.</para>
+                /// <para>The input file (OSS object).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>example.flv</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Object { get; set; }
 
                 /// <summary>
-                /// <para>The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.</para>
+                /// <para>The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs:ram::1:role/testrole</para>
@@ -116,14 +116,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The message sent by MNS to notify the user of the job result.</para>
+            /// <para>The result of the MNS notification for job completion.</para>
             /// </summary>
             [NameInMap("MNSMessageResult")]
             [Validation(Required=false)]
             public SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult MNSMessageResult { get; set; }
             public class SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult : TeaModel {
                 /// <summary>
-                /// <para>The error code returned if the job fails. This parameter is not returned if the job is successful.</para>
+                /// <para>The error code returned when the notification fails. This parameter is not returned if the notification is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>InvalidParameter</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned if the job fails. This parameter is not returned if the job is successful.</para>
+                /// <para>The error message returned when the notification fails. This parameter is not returned if the notification is successful.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>The resource operated InputFile is bad</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the message. This parameter is not returned if the job fails.</para>
+                /// <para>The message ID returned when the notification is successful. This parameter is not returned if the notification fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>799454621135656C7F815F198A76****</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The error message returned if the job fails. This parameter is not returned if the job is successful.</para>
+            /// <para>The error message returned when the snapshot job fails. This parameter is not returned if the job is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The resource operated InputFile is bad</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The ID of the MPS queue to which the snapshot job is submitted.</para>
+            /// <para>The MPS queue ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dd3dae411e704030b921e52698e5****</para>
@@ -175,20 +175,20 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The snapshot configurations.</para>
+            /// <para>The snapshot configuration.</para>
             /// </summary>
             [NameInMap("SnapshotConfig")]
             [Validation(Required=false)]
             public SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig SnapshotConfig { get; set; }
             public class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig : TeaModel {
                 /// <summary>
-                /// <para>The type of the snapshot. Default value: <b>Normal</b>. Valid values:</para>
+                /// <para>The snapshot type. Default value: <b>normal</b>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>normal</b>: normal frames.</description></item>
-                /// <item><description><b>intra</b>: I-frames (keyframes).</description></item>
+                /// <item><description><b>normal</b>: normal frame.</description></item>
+                /// <item><description><b>intra</b>: I-frame (keyframe).</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>If the FrameType parameter is set to intra in the request, only keyframes are captured. If no keyframe is found at the specified point in time, the keyframe closest to the specified point in time is captured. Keyframes are captured faster than normal frames if the same snapshot rules are applied.</para>
+                /// <para>If the FrameType parameter Settings in the request parameter is I-frame (keyframe), only keyframes are captured. If the specified time point is not a keyframe, the nearest keyframe is captured. Under the same snapshot rules, capturing keyframes is faster than capturing normal frames.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string FrameType { get; set; }
 
                 /// <summary>
-                /// <para>The height of the output snapshot.</para>
+                /// <para>The height of the output snapshot image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8</para>
@@ -209,9 +209,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Height { get; set; }
 
                 /// <summary>
-                /// <para>The interval for capturing snapshots.</para>
+                /// <para>The time interval between snapshots.</para>
                 /// <list type="bullet">
-                /// <item><description>If this parameter is specified in the request, snapshots are captured at intervals. The value must be greater than 0 in the request.</description></item>
+                /// <item><description>If this parameter is specified, sequential snapshots are taken, and the value must be greater than 0.</description></item>
                 /// <item><description>Unit: seconds.</description></item>
                 /// <item><description>Default value: <b>10</b>.</description></item>
                 /// </list>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Interval { get; set; }
 
                 /// <summary>
-                /// <para>The number of snapshots. If the Num parameter is set in the request, snapshots are captured at intervals.</para>
+                /// <para>The number of snapshots. If this parameter is specified, sequential snapshots are taken.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -234,14 +234,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Num { get; set; }
 
                 /// <summary>
-                /// <para>The information about the output file of the snapshot job.</para>
+                /// <para>The OSS configuration for the snapshot output.</para>
                 /// </summary>
                 [NameInMap("OutputFile")]
                 [Validation(Required=false)]
                 public SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile OutputFile { get; set; }
                 public class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile : TeaModel {
                     /// <summary>
-                    /// <para>The OSS bucket that stores the output snapshot.</para>
+                    /// <para>The OSS bucket where the output file is stored.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example</para>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Bucket { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS region in which the OSS bucket for storing the output snapshot resides.</para>
+                    /// <para>The data center where the output OSS bucket resides (OSS location).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example-location</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Location { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS object that is generated as the output file of the snapshot job.</para>
+                    /// <para>The output file (OSS object).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test.png</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Object { get; set; }
 
                     /// <summary>
-                    /// <para>The Alibaba Cloud Resource Name (ARN) of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.</para>
+                    /// <para>The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs:ram::1:role/testrole</para>
@@ -283,14 +283,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>The tiling configurations.</para>
+                /// <para>The image sprite configuration.</para>
                 /// </summary>
                 [NameInMap("TileOut")]
                 [Validation(Required=false)]
                 public SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut TileOut { get; set; }
                 public class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut : TeaModel {
                     /// <summary>
-                    /// <para>The height of a single image. The default value is the height of the output snapshot.</para>
+                    /// <para>The height of a single image. Default value: the height of the snapshot output resolution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string CellHeight { get; set; }
 
                     /// <summary>
-                    /// <para>The step for selecting a single image.</para>
+                    /// <para>The step size for selecting a single image.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string CellSelStep { get; set; }
 
                     /// <summary>
-                    /// <para>The width of a single image. The default value is the width of the output snapshot.</para>
+                    /// <para>The width of a single image. Default value: the width of the snapshot output resolution.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -323,10 +323,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     /// <para>The background color.</para>
                     /// <list type="bullet">
                     /// <item><description>Default value: <b>black</b>.</description></item>
-                    /// <item><description>You can set the Color parameter to a <b>color keyword</b> or <b>random</b> in the request.</description></item>
+                    /// <item><description>Valid values: <b>color keyword</b> and <b>random</b>.</description></item>
                     /// </list>
                     /// <remarks>
-                    /// <para>If you want to set the background color to black, you can specify the color keyword in one of the following three formats: Black, black, and #000000.</para>
+                    /// <para>A color keyword supports three formats. For example, black can be specified as Black, black, or #000000.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -337,7 +337,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Color { get; set; }
 
                     /// <summary>
-                    /// <para>The number of columns that the tiled image contains. Default value: <b>10</b>.</para>
+                    /// <para>The number of columns in the image sprite. Default value: <b>10</b>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -347,11 +347,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Columns { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the single images are retained. Valid values:</para>
+                    /// <para>Specifies whether to retain the single images. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>true</b>: The single images are retained.</description></item>
-                    /// <item><description><b>false</b>: The single images are not retained.</description></item>
-                    /// <item><description>Default value: <b>true</b>.</description></item>
+                    /// <item><description><para><b>true</b>: Retains the single images.</para>
+                    /// </description></item>
+                    /// <item><description><para><b>false</b>: Does not retain the single images.</para>
+                    /// </description></item>
+                    /// <item><description><para>Default value: <b>true</b>.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -362,7 +365,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string IsKeepCellPic { get; set; }
 
                     /// <summary>
-                    /// <para>The number of rows that the tiled image contains. Default value: <b>10</b>.</para>
+                    /// <para>The number of rows in the image sprite. Default value: <b>10</b>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -372,10 +375,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Lines { get; set; }
 
                     /// <summary>
-                    /// <para>The margin width of the tiled image.</para>
+                    /// <para>The width of the outer frame.</para>
                     /// <list type="bullet">
-                    /// <item><description>Default value: <b>0</b>.</description></item>
-                    /// <item><description>Unit: pixel.</description></item>
+                    /// <item><description><para>Default value: <b>0</b>.</para>
+                    /// </description></item>
+                    /// <item><description><para>Unit: pixels.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -386,10 +391,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Margin { get; set; }
 
                     /// <summary>
-                    /// <para>The distance between two consecutive single images in the tiled image.</para>
+                    /// <para>The spacing between images.</para>
                     /// <list type="bullet">
-                    /// <item><description>Default value: <b>0</b>.</description></item>
-                    /// <item><description>Unit: pixel.</description></item>
+                    /// <item><description><para>Default value: <b>0</b>.</para>
+                    /// </description></item>
+                    /// <item><description><para>Unit: pixels.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -402,14 +409,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>The information about the output file of the tiling job.</para>
+                /// <para>The OSS configuration for the output image sprite.</para>
                 /// </summary>
                 [NameInMap("TileOutputFile")]
                 [Validation(Required=false)]
                 public SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFile TileOutputFile { get; set; }
                 public class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFile : TeaModel {
                     /// <summary>
-                    /// <para>The OSS bucket that stores the object.</para>
+                    /// <para>The OSS bucket where the output file is stored.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example</para>
@@ -419,7 +426,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Bucket { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the region in which the OSS bucket that stores the object is located.</para>
+                    /// <para>The data center where the output OSS bucket resides (OSS location).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example-location</para>
@@ -429,7 +436,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Location { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS object that is generated as the output file of the tiling job.</para>
+                    /// <para>The output file (OSS object).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>example.png</para>
@@ -439,7 +446,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Object { get; set; }
 
                     /// <summary>
-                    /// <para>The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.</para>
+                    /// <para>The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs:ram::1:role/testrole</para>
@@ -451,7 +458,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>The start time for capturing snapshots. Unit: milliseconds.</para>
+                /// <para>The start time of the snapshot. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -460,6 +467,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 [Validation(Required=false)]
                 public string Time { get; set; }
 
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>[10050, 50000, 110000, 1000500, 1100500]</para>
+                /// </summary>
                 [NameInMap("TimeArray")]
                 [Validation(Required=false)]
                 public SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTimeArray TimeArray { get; set; }
@@ -471,7 +482,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>The width of the output snapshot.</para>
+                /// <para>The width of the output snapshot image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8</para>
@@ -483,12 +494,16 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The status of the snapshot job. Valid values:</para>
+            /// <para>The snapshot status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Submitted</b>: The job is submitted.</description></item>
-            /// <item><description><b>Snapshoting</b>: The job is being processed.</description></item>
-            /// <item><description><b>Success</b>: The job is successful.</description></item>
-            /// <item><description><b>Fail</b>: The job fails.</description></item>
+            /// <item><description><para><b>Submitted</b>: The job is submitted.</para>
+            /// </description></item>
+            /// <item><description><para><b>Snapshoting</b>: The snapshot is being taken.</para>
+            /// </description></item>
+            /// <item><description><para><b>Success</b>: The snapshot job is successful.</para>
+            /// </description></item>
+            /// <item><description><para><b>Fail</b>: The snapshot job fails.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -499,7 +514,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The number of single images that are contained in the tiled image.</para>
+            /// <para>The number of images in the image sprite.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -509,7 +524,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string TileCount { get; set; }
 
             /// <summary>
-            /// <para>The custom data.</para>
+            /// <para>The custom user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testid-001</para>

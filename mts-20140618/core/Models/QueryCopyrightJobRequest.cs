@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryCopyrightJobRequest : TeaModel {
         /// <summary>
+        /// <para>The end creation time, in the UNIX timestamp format.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1627357325</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? CreateTimeEnd { get; set; }
 
         /// <summary>
+        /// <para>The start creation time, in the UNIX timestamp format.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1627357322</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? CreateTimeStart { get; set; }
 
         /// <summary>
+        /// <para>The job ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2a0697e35a7342859f733a9190c4****</para>
         /// </summary>
@@ -34,6 +40,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string JobId { get; set; }
 
         /// <summary>
+        /// <para>The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channels), and 2 (yuv channels).</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
@@ -42,6 +50,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? Level { get; set; }
 
         /// <summary>
+        /// <para>The page number.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -50,6 +60,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
+        /// <para>The number of entries per page.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>

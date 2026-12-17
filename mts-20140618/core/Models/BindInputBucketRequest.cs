@@ -33,6 +33,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 
         /// <summary>
         /// <para>The settings of Object Storage Service (OSS) hotlink protection. For more information, see <a href="https://help.aliyun.com/document_detail/31869.html">Hotlink protection</a>.</para>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <item><description>The hotlink protection settings of MPS do not take effect on the hotlink protection of OSS files. If hotlink protection is not configured for OSS, you do not need to configure hotlink protection for MPS.</description></item>
+        /// <item><description>The Referer that you specify must be included in the Referers configured for hotlink protection in OSS. If multiple Referers are configured for OSS, you need to specify only one Referer in MPS.</description></item>
+        /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://www.example.com">http://www.example.com</a></para>

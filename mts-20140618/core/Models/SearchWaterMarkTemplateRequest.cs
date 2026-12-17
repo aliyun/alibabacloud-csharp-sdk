@@ -28,9 +28,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size Settings for paging in a paged query.</para>
         /// <list type="bullet">
-        /// <item><description>A maximum of <b>100</b> entries can be returned on each page.</description></item>
+        /// <item><description>Maximum value: <b>100</b>.</description></item>
         /// <item><description>Default value: <b>10</b>.</description></item>
         /// </list>
         /// 
@@ -50,11 +50,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The state of the watermark templates that you want to query. Valid values:</para>
+        /// <para>The status of the watermark template. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>All (default)</b></description></item>
-        /// <item><description><b>Normal</b></description></item>
-        /// <item><description><b>Deleted</b></description></item>
+        /// <item><description><b>All</b>: all templates. This is the default value.</description></item>
+        /// <item><description><b>Normal</b>: normal templates.</description></item>
+        /// <item><description><b>Deleted</b>: deleted templates.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

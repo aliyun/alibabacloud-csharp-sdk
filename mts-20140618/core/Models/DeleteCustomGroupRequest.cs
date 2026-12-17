@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class DeleteCustomGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The custom type of the image library. Valid values:</para>
+        /// <para>The type of the custom library. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>landmark: custom landmarks.</description></item>
-        /// <item><description>object: custom objects.</description></item>
+        /// <item><description>landmark: custom landmark</description></item>
+        /// <item><description>object: custom object</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The ID of the custom image library.</para>
+        /// <para>The ID of the custom library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

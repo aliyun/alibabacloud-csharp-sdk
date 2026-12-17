@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class UpdateMediaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the media file.</para>
+        /// <para>The media information.</para>
         /// </summary>
         [NameInMap("Media")]
         [Validation(Required=false)]
         public UpdateMediaResponseBodyMedia Media { get; set; }
         public class UpdateMediaResponseBodyMedia : TeaModel {
             /// <summary>
-            /// <para>The bitrate of the media file.</para>
+            /// <para>The bitrate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2659.326</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Bitrate { get; set; }
 
             /// <summary>
-            /// <para>The ID of the category to which the media file belongs.</para>
+            /// <para>The category ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,10 +37,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public long? CateId { get; set; }
 
             /// <summary>
-            /// <para>The review state of the media file. Valid values:</para>
+            /// <para>The content moderation status of the video. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Initiated</b>: The media file is uploaded but not reviewed.</description></item>
-            /// <item><description><b>Pass</b>: The media file is uploaded and passes the review.</description></item>
+            /// <item><description><para><b>Initiated</b>: The video is uploaded, but moderation is not completed.</para>
+            /// </description></item>
+            /// <item><description><para><b>Pass</b>: The video is uploaded and has passed moderation.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +53,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string CensorState { get; set; }
 
             /// <summary>
-            /// <para>The URL of the thumbnail.</para>
+            /// <para>The URL of the cover image.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example-bucket-****.oss-cn-shanghai.aliyuncs.com/example-****.jpg">http://example-bucket-****.oss-cn-shanghai.aliyuncs.com/example-****.jpg</a></para>
@@ -61,7 +63,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string CoverURL { get; set; }
 
             /// <summary>
-            /// <para>The time when the media file was created.</para>
+            /// <para>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2016-09-14T08:30:33Z</para>
@@ -81,7 +83,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The duration of the media file.</para>
+            /// <para>The duration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7.965000</para>
@@ -91,17 +93,19 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Duration { get; set; }
 
             /// <summary>
-            /// <para>The information about the input file.</para>
+            /// <para>The source file.</para>
             /// </summary>
             [NameInMap("File")]
             [Validation(Required=false)]
             public UpdateMediaResponseBodyMediaFile File { get; set; }
             public class UpdateMediaResponseBodyMediaFile : TeaModel {
                 /// <summary>
-                /// <para>The state of the input file. Valid values:</para>
+                /// <para>The status of the file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Normal</b>: The input file is normal.</description></item>
-                /// <item><description><b>Deleted</b>: The input file is deleted.</description></item>
+                /// <item><description><para><b>Normal</b>: normal.</para>
+                /// </description></item>
+                /// <item><description><para><b>Deleted</b>: deleted.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -112,7 +116,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string State { get; set; }
 
                 /// <summary>
-                /// <para>The name of the OSS bucket in which the input media file is stored.</para>
+                /// <para>The OSS bucket of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com//example-****.mp4">http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com//example-****.mp4</a></para>
@@ -124,7 +128,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The format of the media file. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.</para>
+            /// <para>The format. Supported formats: mov, mp4, m4a, 3gp, 3g2, and mj2.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mov</para>
@@ -134,7 +138,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Format { get; set; }
 
             /// <summary>
-            /// <para>The frame rate of the media file.</para>
+            /// <para>The frame rate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25.0</para>
@@ -164,12 +168,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string MediaId { get; set; }
 
             /// <summary>
-            /// <para>The publishing state of the media file. Valid values:</para>
+            /// <para>The publish status of the media file, which indicates whether the media file is published. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Initiated</b>: The media file is in the initial state.</description></item>
-            /// <item><description><b>UnPublish</b>: The media file has not been published, and the playback permission on the OSS object is Private.</description></item>
-            /// <item><description><b>Published</b>: The media file has been published, and the playback permission on the OSS object is Default.</description></item>
-            /// <item><description><b>Deleted</b>: The media file is deleted.</description></item>
+            /// <item><description><b>Initiated</b>: initial state.</description></item>
+            /// <item><description><b>UnPublish</b>: unpublished. The playback permission of the OSS file is Private.</description></item>
+            /// <item><description><b>Published</b>: published. The playback permission of the OSS file is Default.</description></item>
+            /// <item><description><b>Deleted</b>: deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -210,7 +214,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The title of the media file.</para>
+            /// <para>The title.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hello</para>

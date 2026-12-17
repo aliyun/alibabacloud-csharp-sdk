@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class ImportFpShotJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the import job. We recommend that you save this ID for subsequent operations.</para>
+        /// <para>The ID of the batch import job. Save this ID for use in subsequent API calls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c074b118ace44395a02063a5ab94****</para>

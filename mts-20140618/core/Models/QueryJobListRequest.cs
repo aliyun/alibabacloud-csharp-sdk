@@ -10,9 +10,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryJobListRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of transcoding jobs. Separate multiple IDs with commas (,). You can query a maximum of 10 transcoding jobs at a time. You can log on to the <a href="https://mps.console.aliyun.com/overview">ApsaraVideo Media Processing (MPS) console</a> and click <b>Tasks</b> in the left-side navigation pane to obtain job IDs. Alternatively, you can obtain job IDs from the response to the <a href="https://help.aliyun.com/document_detail/29226.html">SubmitJobs</a> operation.</para>
+        /// <para>The IDs of the transcoding jobs.</para>
+        /// <list type="bullet">
+        /// <item><description>You can specify up to 10 IDs at a time. Separate multiple IDs with commas (,).</description></item>
+        /// <item><description>You can obtain the IDs from <b>Job Management</b> in the <a href="https://mps.console.aliyun.com/overview">ApsaraVideo Media Processing console</a> or from the response parameters of the <a href="https://help.aliyun.com/document_detail/29226.html">Submit a transcoding job</a> operation.</description></item>
+        /// </list>
         /// <remarks>
-        /// <para> If you do not set the JobIds parameter, the <c>InvalidParameter</c> error code is returned.</para>
+        /// <para>If you do not specify this parameter, the <c>InvalidParameter</c> error code is returned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

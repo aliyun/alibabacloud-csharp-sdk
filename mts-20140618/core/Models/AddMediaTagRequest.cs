@@ -40,7 +40,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The tag that you want to add to the medial file. The value is encoded in UTF-8 and can be up to 32 bytes in length.</para>
+        /// <para>The tag that you want to add to the media file. The value is encoded in UTF-8 and can be up to 32 bytes in length.</para>
+        /// <remarks>
+        /// <para>Only one tag can be added at a time. To add multiple tags at a time, you can call the <a href="https://help.aliyun.com/document_detail/44464.html">Update media basic information</a> operation.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>tag1</para>

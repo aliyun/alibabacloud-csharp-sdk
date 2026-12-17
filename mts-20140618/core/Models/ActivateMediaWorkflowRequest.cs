@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class ActivateMediaWorkflowRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the media workflow. You can obtain the ID from the response of the <a href="https://help.aliyun.com/document_detail/44437.html">AddMediaWorkflow</a> operation.</para>
+        /// <para>The ID of the media workflow. You can obtain this parameter from the response parameters of <a href="https://help.aliyun.com/document_detail/44437.html">Create a media workflow</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

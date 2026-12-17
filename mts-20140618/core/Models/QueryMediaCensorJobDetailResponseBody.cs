@@ -10,12 +10,15 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryMediaCensorJobDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The results of the content moderation job.</para>
+        /// <para>The list of content moderation job results.</para>
         /// </summary>
         [NameInMap("MediaCensorJobDetail")]
         [Validation(Required=false)]
         public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail MediaCensorJobDetail { get; set; }
         public class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail : TeaModel {
+            /// <summary>
+            /// <para>The audio moderation result.</para>
+            /// </summary>
             [NameInMap("AudioCensorResult")]
             [Validation(Required=false)]
             public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailAudioCensorResult AudioCensorResult { get; set; }
@@ -48,33 +51,20 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 
                 }
 
-                [NameInMap("Label")]
-                [Validation(Required=false)]
-                public string Label { get; set; }
-
-                [NameInMap("Suggestion")]
-                [Validation(Required=false)]
-                public string Suggestion { get; set; }
-
-            }
-
-            /// <summary>
-            /// <para>The moderation result of live comments.</para>
-            /// </summary>
-            [NameInMap("BarrageCensorResult")]
-            [Validation(Required=false)]
-            public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult BarrageCensorResult { get; set; }
-            public class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult : TeaModel {
                 /// <summary>
-                /// <para>The labels of the moderation result. Multiple labels are separated with commas (,). Valid values:</para>
+                /// <para>The category of the detection result. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>spam</b>: spam</description></item>
-                /// <item><description><b>ad</b>: ads</description></item>
-                /// <item><description><b>abuse</b>: abuse</description></item>
-                /// <item><description><b>flood</b>: excessive junk content</description></item>
-                /// <item><description><b>contraband</b>: prohibited content</description></item>
-                /// <item><description><b>meaningless</b>: meaningless content</description></item>
-                /// <item><description><b>normal</b>: normal content</description></item>
+                /// <item><description><b>normal</b>: Normal text.</description></item>
+                /// <item><description><b>spam</b>: Spam.</description></item>
+                /// <item><description><b>ad</b>: Advertisement.</description></item>
+                /// <item><description><b>politics</b>: Political content.</description></item>
+                /// <item><description><b>terrorism</b>: Terrorism.</description></item>
+                /// <item><description><b>abuse</b>: Abuse.</description></item>
+                /// <item><description><b>porn</b>: Pornography.</description></item>
+                /// <item><description><b>flood</b>: Flooding.</description></item>
+                /// <item><description><b>contraband</b>: Contraband.</description></item>
+                /// <item><description><b>meaningless</b>: Meaningless.</description></item>
+                /// <item><description><b>harmful</b>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -85,31 +75,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Label { get; set; }
 
                 /// <summary>
-                /// <para>The score.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>99.91</para>
-                /// </summary>
-                [NameInMap("Rate")]
-                [Validation(Required=false)]
-                public string Rate { get; set; }
-
-                /// <summary>
-                /// <para>The moderation scenario. Valid values: The value is <b>antispam</b>.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>antispam</para>
-                /// </summary>
-                [NameInMap("Scene")]
-                [Validation(Required=false)]
-                public string Scene { get; set; }
-
-                /// <summary>
-                /// <para>The recommended subsequent operation. Valid values:</para>
+                /// <para>The moderation suggestion. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>pass</b>: The content passes the moderation.</description></item>
-                /// <item><description><b>review</b>: The content needs to be manually reviewed again.</description></item>
-                /// <item><description><b>block</b>: The content needs to be blocked.</description></item>
+                /// <item><description><b>review</b>: The content requires manual review.</description></item>
+                /// <item><description><b>block</b>: The content is blocked.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -122,7 +92,74 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The error code returned if the job fails. This parameter is not returned if the job is successful.</para>
+            /// <para>The live comment moderation result.</para>
+            /// </summary>
+            [NameInMap("BarrageCensorResult")]
+            [Validation(Required=false)]
+            public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult BarrageCensorResult { get; set; }
+            public class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult : TeaModel {
+                /// <summary>
+                /// <para>The category of the moderation result. Multiple categories are separated by commas (,). Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>normal</b>: Normal.</description></item>
+                /// <item><description><b>spam</b>: Spam.</description></item>
+                /// <item><description><b>ad</b>: Advertisement.</description></item>
+                /// <item><description><b>politics</b>: Political content.</description></item>
+                /// <item><description><b>terrorism</b>: Terrorism.</description></item>
+                /// <item><description><b>abuse</b>: Abuse.</description></item>
+                /// <item><description><b>porn</b>: Pornography.</description></item>
+                /// <item><description><b>flood</b>: Flooding.</description></item>
+                /// <item><description><b>contraband</b>: Contraband.</description></item>
+                /// <item><description><b>meaningless</b>: Meaningless.</description></item>
+                /// <item><description><b>harmful</b>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>normal</para>
+                /// </summary>
+                [NameInMap("Label")]
+                [Validation(Required=false)]
+                public string Label { get; set; }
+
+                /// <summary>
+                /// <para>The confidence score.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>99.91</para>
+                /// </summary>
+                [NameInMap("Rate")]
+                [Validation(Required=false)]
+                public string Rate { get; set; }
+
+                /// <summary>
+                /// <para>The moderation scenario. Set the value to <b>antispam</b>, which indicates text anti-spam.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>antispam</para>
+                /// </summary>
+                [NameInMap("Scene")]
+                [Validation(Required=false)]
+                public string Scene { get; set; }
+
+                /// <summary>
+                /// <para>The moderation suggestion. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>pass</b>: The content passes the moderation.</description></item>
+                /// <item><description><b>review</b>: The content requires manual review.</description></item>
+                /// <item><description><b>block</b>: The content is blocked.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>pass</para>
+                /// </summary>
+                [NameInMap("Suggestion")]
+                [Validation(Required=false)]
+                public string Suggestion { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The error code returned when the job fails. This parameter is not returned when the job is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InvalidParameter.ResourceNotFound</para>
@@ -184,7 +221,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The time when the job was created.</para>
+            /// <para>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-09-13T16:32:24Z</para>
@@ -194,22 +231,26 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string CreationTime { get; set; }
 
             /// <summary>
-            /// <para>The moderation result of the description.</para>
+            /// <para>The description moderation result.</para>
             /// </summary>
             [NameInMap("DescCensorResult")]
             [Validation(Required=false)]
             public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult DescCensorResult { get; set; }
             public class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult : TeaModel {
                 /// <summary>
-                /// <para>The labels of the moderation result. Valid values:</para>
+                /// <para>The category of the moderation result. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>spam</b>: spam</description></item>
-                /// <item><description><b>ad</b>: ads</description></item>
-                /// <item><description><b>abuse</b>: abuse</description></item>
-                /// <item><description><b>flood</b>: excessive junk content</description></item>
-                /// <item><description><b>contraband</b>: prohibited content</description></item>
-                /// <item><description><b>meaningless</b>: meaningless content</description></item>
-                /// <item><description><b>normal</b>: normal content</description></item>
+                /// <item><description><b>normal</b>: Normal.</description></item>
+                /// <item><description><b>spam</b>: Spam.</description></item>
+                /// <item><description><b>ad</b>: Advertisement.</description></item>
+                /// <item><description><b>politics</b>: Political content.</description></item>
+                /// <item><description><b>terrorism</b>: Terrorism.</description></item>
+                /// <item><description><b>abuse</b>: Abuse.</description></item>
+                /// <item><description><b>porn</b>: Pornography.</description></item>
+                /// <item><description><b>flood</b>: Flooding.</description></item>
+                /// <item><description><b>contraband</b>: Contraband.</description></item>
+                /// <item><description><b>meaningless</b>: Meaningless.</description></item>
+                /// <item><description><b>harmful</b>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -220,7 +261,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Label { get; set; }
 
                 /// <summary>
-                /// <para>The score.</para>
+                /// <para>The confidence score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -230,7 +271,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Rate { get; set; }
 
                 /// <summary>
-                /// <para>The moderation scenario. Valid values: The value is <b>antispam</b>.</para>
+                /// <para>The moderation scenario. Set the value to <b>antispam</b>, which indicates text anti-spam.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>antispam</para>
@@ -240,11 +281,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Scene { get; set; }
 
                 /// <summary>
-                /// <para>The recommended subsequent operation. Valid values:</para>
+                /// <para>The moderation suggestion. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>pass</b>: The content passes the moderation.</description></item>
-                /// <item><description><b>review</b>: The content needs to be manually reviewed again.</description></item>
-                /// <item><description><b>block</b>: The content needs to be blocked.</description></item>
+                /// <item><description><b>review</b>: The content requires manual review.</description></item>
+                /// <item><description><b>block</b>: The content is blocked.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -257,7 +298,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The time when the job was complete.</para>
+            /// <para>The completion time in the YYYY-MM-DD format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-09-21</para>
@@ -267,14 +308,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The information about the job input.</para>
+            /// <para>The job input.</para>
             /// </summary>
             [NameInMap("Input")]
             [Validation(Required=false)]
             public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput Input { get; set; }
             public class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput : TeaModel {
                 /// <summary>
-                /// <para>The name of the OSS bucket in which the input media file is stored.</para>
+                /// <para>The OSS bucket of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bucket-test-in-****</para>
@@ -284,7 +325,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Bucket { get; set; }
 
                 /// <summary>
-                /// <para>The OSS region in which the input media file resides.</para>
+                /// <para>The OSS location of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss-cn-shanghai</para>
@@ -294,7 +335,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Location { get; set; }
 
                 /// <summary>
-                /// <para>The name of the OSS object that is used as the input media file.</para>
+                /// <para>The OSS object of the input file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test/ai/censor/test-****.mp4</para>
@@ -316,7 +357,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The error message returned if the job fails. This parameter is not returned if the job is successful.</para>
+            /// <para>The error message returned when the job fails. This parameter is not returned when the job is successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The resource operated cannot be found</para>
@@ -326,7 +367,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ApsaraVideo Media Processing (MPS) queue to which the content moderation job is submitted.</para>
+            /// <para>The ID of the MPS queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c5b30b7c0d0e4a0abde1d5f9e751****</para>
@@ -336,7 +377,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string PipelineId { get; set; }
 
             /// <summary>
-            /// <para>The status of the job. Valid values:</para>
+            /// <para>The job status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>
@@ -346,13 +387,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The overall result of the job. Valid values:</para>
+            /// <para>The overall moderation result of the job. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>pass</b>: The content passes the moderation.</description></item>
-            /// <item><description><b>review</b>: The content needs to be manually reviewed again.</description></item>
-            /// <item><description><b>block</b>: The content needs to be blocked.</description></item>
+            /// <item><description><b>review</b>: The content requires manual review.</description></item>
+            /// <item><description><b>block</b>: The content is blocked.</description></item>
             /// </list>
-            /// <para>If the moderation result of one type of the moderated content is review, the overall result is review. If the moderation result of one type of the moderated content is block, the overall result is block.</para>
+            /// <para>If the moderation result of any category is review, the overall result is review. If the moderation result of any category is block, the overall result is block.</para>
             /// 
             /// <b>Example:</b>
             /// <para>block</para>
@@ -362,22 +403,26 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Suggestion { get; set; }
 
             /// <summary>
-            /// <para>The moderation result of the title.</para>
+            /// <para>The title moderation result.</para>
             /// </summary>
             [NameInMap("TitleCensorResult")]
             [Validation(Required=false)]
             public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult TitleCensorResult { get; set; }
             public class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult : TeaModel {
                 /// <summary>
-                /// <para>The labels of the moderation result. Valid values:</para>
+                /// <para>The label of the moderation result. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>normal</b>: normal content</description></item>
-                /// <item><description><b>spam</b>: spam</description></item>
-                /// <item><description><b>ad</b>: ads</description></item>
-                /// <item><description><b>abuse</b>: abuse</description></item>
-                /// <item><description><b>flood</b>: excessive junk content</description></item>
-                /// <item><description><b>contraband</b>: prohibited content</description></item>
-                /// <item><description><b>meaningless</b>: meaningless content</description></item>
+                /// <item><description><b>normal</b>: Normal.</description></item>
+                /// <item><description><b>spam</b>: Spam.</description></item>
+                /// <item><description><b>ad</b>: Advertisement.</description></item>
+                /// <item><description><b>politics</b>: Political content.</description></item>
+                /// <item><description><b>terrorism</b>: Terrorism.</description></item>
+                /// <item><description><b>abuse</b>: Abuse.</description></item>
+                /// <item><description><b>porn</b>: Pornography.</description></item>
+                /// <item><description><b>flood</b>: Flooding.</description></item>
+                /// <item><description><b>contraband</b>: Contraband.</description></item>
+                /// <item><description><b>meaningless</b>: Meaningless.</description></item>
+                /// <item><description><b>harmful</b>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -388,7 +433,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Label { get; set; }
 
                 /// <summary>
-                /// <para>The score.</para>
+                /// <para>The confidence score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>99.91</para>
@@ -398,7 +443,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Rate { get; set; }
 
                 /// <summary>
-                /// <para>The moderation scenario. Valid values: The value is <b>antispam</b>.</para>
+                /// <para>The moderation scenario. Set the value to <b>antispam</b>, which indicates text anti-spam.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>antispam</para>
@@ -408,11 +453,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string Scene { get; set; }
 
                 /// <summary>
-                /// <para>The recommended subsequent operation. Valid values:</para>
+                /// <para>The moderation suggestion. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>pass</b>: The content passes the moderation.</description></item>
-                /// <item><description><b>review</b>: The content needs to be manually reviewed again.</description></item>
-                /// <item><description><b>block</b>: The content needs to be blocked.</description></item>
+                /// <item><description><b>review</b>: The content requires manual review.</description></item>
+                /// <item><description><b>block</b>: The content is blocked.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -425,7 +470,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The custom data.</para>
+            /// <para>The custom user data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example userdata ****</para>
@@ -435,7 +480,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string UserData { get; set; }
 
             /// <summary>
-            /// <para>The moderation results of the video.</para>
+            /// <para>The video moderation result.</para>
             /// </summary>
             [NameInMap("VensorCensorResult")]
             [Validation(Required=false)]
@@ -470,7 +515,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results.</para>
+                /// <para>The token for the next page.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ea04afcca7cd4e80b9ece8fbb251****</para>
@@ -530,7 +575,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             }
 
             /// <summary>
-            /// <para>The video moderation configurations.</para>
+            /// <para>The video moderation configuration.</para>
             /// </summary>
             [NameInMap("VideoCensorConfig")]
             [Validation(Required=false)]
@@ -547,14 +592,14 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 public string BizType { get; set; }
 
                 /// <summary>
-                /// <para>The information about output snapshots.</para>
+                /// <para>The storage path of the video snapshot results.</para>
                 /// </summary>
                 [NameInMap("OutputFile")]
                 [Validation(Required=false)]
                 public QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfigOutputFile OutputFile { get; set; }
                 public class QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfigOutputFile : TeaModel {
                     /// <summary>
-                    /// <para>The OSS bucket that stores the output snapshots.</para>
+                    /// <para>The OSS bucket where the snapshot output file is stored.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test-bucket-****</para>
@@ -564,7 +609,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Bucket { get; set; }
 
                     /// <summary>
-                    /// <para>The region in which the OSS bucket that stores the output snapshot resides.</para>
+                    /// <para>The OSS location of the data center where the snapshot output OSS bucket resides.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oss-cn-shanghai</para>
@@ -574,9 +619,9 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                     public string Location { get; set; }
 
                     /// <summary>
-                    /// <para>The one or more OSS objects that are generated as the output snapshots.</para>
+                    /// <para>The OSS object of the snapshot output file.</para>
                     /// <remarks>
-                    /// <para>In the example, {Count} is a placeholder. The OSS objects that are generated as output snapshots are named <c>output00001-****.jpg</c>, <c>output00002-****.jpg</c>, and so on.</para>
+                    /// <para>In the example, {Count} is a placeholder. The image objects are named in the format of <c>output00001-****.jpg</c>, <c>output00002-****.jpg</c>, and so on.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -589,10 +634,10 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
                 }
 
                 /// <summary>
-                /// <para>Indicates whether the video content needs to be moderated. Default value: <b>true</b> Valid values:</para>
+                /// <para>Specifies whether to moderate the video content. Default value: <b>true</b>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: The video content needs to be moderated.</description></item>
-                /// <item><description><b>false</b>: The video content does not need to be moderated.</description></item>
+                /// <item><description><b>true</b>: Moderate the video content.</description></item>
+                /// <item><description><b>false</b>: Do not moderate the video content.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -607,7 +652,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B42299E6-F71F-465F-8FE9-4FC2E3D3C2CA</para>

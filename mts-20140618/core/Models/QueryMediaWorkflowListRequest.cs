@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryMediaWorkflowListRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the media workflows that you want to query. To obtain the IDs of the media workflows, you can log on to the <b>ApsaraVideo Media Processing (MPS) console</b> and choose <b>Workflows</b> &gt; <b>Workflow Settings</b> in the left-side navigation pane. You can query up to 10 media workflows at a time. Separate multiple IDs of media workflows with commas (,).</para>
+        /// <para>The IDs of the media workflows. You can obtain the IDs by choosing <b>MPS console</b> &gt; <b>Workflow management</b> &gt; <b>Workflow settings</b>. Separate multiple IDs with commas (,). You can query up to 10 media workflows at a time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

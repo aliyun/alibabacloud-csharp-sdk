@@ -9,11 +9,16 @@ using Tea;
 namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryCopyrightJobResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The response data.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<QueryCopyrightJobResponseBodyData> Data { get; set; }
         public class QueryCopyrightJobResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The callback URL.</para>
+            /// 
             /// <b>Example:</b>
             /// <para><a href="http://callbacktest.com/callback">http://callbacktest.com/callback</a></para>
             /// </summary>
@@ -22,6 +27,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Callback { get; set; }
 
             /// <summary>
+            /// <para>The creation time.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1627357322</para>
             /// </summary>
@@ -30,6 +37,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public long? GmtCreate { get; set; }
 
             /// <summary>
+            /// <para>The update time.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1627357328</para>
             /// </summary>
@@ -38,6 +47,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public long? GmtModified { get; set; }
 
             /// <summary>
+            /// <para>The input video for watermarking.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;gambling.mp4&quot;}</para>
             /// </summary>
@@ -46,6 +57,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Input { get; set; }
 
             /// <summary>
+            /// <para>The job ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>bfb786c639894f4d80648792021e****</para>
             /// </summary>
@@ -54,6 +67,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string JobId { get; set; }
 
             /// <summary>
+            /// <para>The watermark level.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2</para>
             /// </summary>
@@ -62,14 +77,18 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public long? Level { get; set; }
 
             /// <summary>
+            /// <para>The watermark information.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>平头哥半导体(上海)</para>
+            /// <para>T-Head Semiconductor(Shanghai)</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
+            /// <para>The output video with the watermark.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;out.mp4&quot;}</para>
             /// </summary>
@@ -78,6 +97,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Output { get; set; }
 
             /// <summary>
+            /// <para>The task result.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>{&quot;Code&quot;:&quot;success&quot;,&quot;Message&quot;:&quot;ok&quot;}</para>
             /// </summary>
@@ -86,6 +107,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Result { get; set; }
 
             /// <summary>
+            /// <para>The status.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>success</para>
             /// </summary>
@@ -94,6 +117,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string Status { get; set; }
 
             /// <summary>
+            /// <para>The user data.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>123</para>
             /// </summary>
@@ -102,6 +127,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
             public string UserData { get; set; }
 
             /// <summary>
+            /// <para>The user ID.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1346693***</para>
             /// </summary>
@@ -112,6 +139,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
+        /// <para>The response message.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>ok</para>
         /// </summary>
@@ -130,6 +159,8 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>The status code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>200</para>
         /// </summary>

@@ -10,6 +10,11 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class RegisterCustomViewRequest : TeaModel {
         /// <summary>
+        /// <para>The custom type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>landmark: custom landmark.</description></item>
+        /// <item><description>object: custom object.</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +25,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string Algorithm { get; set; }
 
         /// <summary>
+        /// <para>The ID of the custom entity.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -30,6 +36,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string CustomEntityId { get; set; }
 
         /// <summary>
+        /// <para>The ID of the custom library.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,13 +47,18 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public string CustomGroupId { get; set; }
 
         /// <summary>
-        /// <b>Example:</b>
-        /// <para>http://<c>127.66.**.**</c>/image.jpeg</para>
+        /// <para>The URL of the image.</para>
         /// </summary>
         [NameInMap("ImageUrl")]
         [Validation(Required=false)]
         public string ImageUrl { get; set; }
 
+        /// <summary>
+        /// <para>The custom label text prompt.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Little sister to the mobile phone live</para>
+        /// </summary>
         [NameInMap("LabelPrompt")]
         [Validation(Required=false)]
         public string LabelPrompt { get; set; }

@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>The page number. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -28,10 +28,12 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The page size Settings for paging in a paged query.</para>
         /// <list type="bullet">
-        /// <item><description>A maximum of <b>100</b> entries can be returned on each page.</description></item>
-        /// <item><description>Default value: <b>10</b>.</description></item>
+        /// <item><description><para>Maximum value: <b>100</b>.</para>
+        /// </description></item>
+        /// <item><description><para>Default value: <b>10</b>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,12 +52,16 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The status of the MPS queues that you want to query. If you leave this parameter empty, all MPS queues are queried.</para>
+        /// <para>The status of the MPS queues to search for. If this parameter is left empty, all MPS queues are searched by default. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>All</b>: queries all MPS queues.</description></item>
-        /// <item><description><b>Active</b>: queries the MPS queues that are active.</description></item>
-        /// <item><description><b>Paused</b>: queues the MPS queues that are paused.</description></item>
-        /// <item><description>Default value: <b>All</b>.</description></item>
+        /// <item><description><para><b>All</b>: all MPS queues.</para>
+        /// </description></item>
+        /// <item><description><para><b>Active</b>: the MPS queue is enabled.</para>
+        /// </description></item>
+        /// <item><description><para><b>Paused</b>: the MPS queue is paused.</para>
+        /// </description></item>
+        /// <item><description><para>Default value: <b>All</b>.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

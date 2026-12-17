@@ -10,6 +10,13 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class ListCustomGroupsRequest : TeaModel {
         /// <summary>
+        /// <para>The custom type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para>landmark: custom landmark.</para>
+        /// </description></item>
+        /// <item><description><para>object: custom object.</para>
+        /// </description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -28,6 +35,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
+        /// <para>The page number.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,6 +46,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
+        /// <para>The number of entries per page. Maximum value: 50.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

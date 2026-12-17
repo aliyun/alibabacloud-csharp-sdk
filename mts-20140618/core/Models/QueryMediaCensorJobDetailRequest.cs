@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
 {
     public class QueryMediaCensorJobDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the content moderation job. You can obtain the job ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/91774.html">SubmitMediaCensorJob</a> operation.</para>
+        /// <para>The ID of the content moderation job. You can obtain the ID from the response parameters of <a href="https://help.aliyun.com/document_detail/91774.html">Submit a content moderation job</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         /// <para>The maximum number of entries to return on each page.</para>
         /// <list type="bullet">
         /// <item><description>Default value: <b>30</b>.</description></item>
-        /// <item><description>Valid values: <b>1 to 300</b>.</description></item>
+        /// <item><description>Valid values: <b>1</b> to <b>300</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         public long? MaximumPageSize { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The token of the next page is returned after you call this operation to query the results of a content moderation job for the first time.</para>
+        /// <para>The next page token. Leave this parameter empty for the first request. The next page token is returned after the first query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ae0fd49c0840e14daf0d66a75b83****</para>

@@ -1022,7 +1022,7 @@ namespace AlibabaCloud.SDK.Mts20140618.Models
         }
 
         /// <summary>
-        /// <para>The pagination token. It can be used in the next request to retrieve a new page of results.</para>
+        /// <para>The token for the next page. Record this token and pass it in the next request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16f01ad6175e4230ac42bb5182cd****</para>
