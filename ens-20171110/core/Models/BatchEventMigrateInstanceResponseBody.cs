@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of results.</para>
+        /// <para>The result list.</para>
         /// </summary>
         [NameInMap("Results")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EventId { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when Code is not 200.</para>
+            /// <para>The specific error message returned when Code is not 200.</para>
             /// 
             /// <b>Example:</b>
             /// <para>success</para>

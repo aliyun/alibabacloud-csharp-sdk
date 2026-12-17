@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page that was specified in the request.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The array of ARM server and AIC instance information.</para>
+        /// <para>The array of server and AIC instance information.</para>
         /// </summary>
         [NameInMap("Servers")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public List<DescribeARMServerInstancesResponseBodyServersAICInstances> AICInstances { get; set; }
             public class DescribeARMServerInstancesResponseBodyServersAICInstances : TeaModel {
                 /// <summary>
-                /// <para>The refresh rate of the AIC instance. Unit: Hz.</para>
+                /// <para>The refresh rate of the AIC instance, in Hz.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>120</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The most recent operation.</para>
+                /// <para>The latest operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ServerCreate</para>
@@ -153,14 +153,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string Resolution { get; set; }
 
                 /// <summary>
-                /// <para>The shared data group (SDG) information deployed on the instance.</para>
+                /// <para>The information about the shared dataset (SDG) deployed on the instance.</para>
                 /// </summary>
                 [NameInMap("SdgDeployInfo")]
                 [Validation(Required=false)]
                 public DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo SdgDeployInfo { get; set; }
                 public class DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the SDG.</para>
+                    /// <para>The SDG ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sdg-xxxxx</para>
@@ -170,13 +170,13 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                     public string SDGId { get; set; }
 
                     /// <summary>
-                    /// <para>The deployment status of the SDG. Valid values:</para>
+                    /// <para>The deployment state of the SDG. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>sdg_deploying</b>: Being deployed.</para>
+                    /// <item><description><para><b>sdg_deploying</b>: The SDG is being deployed.</para>
                     /// </description></item>
-                    /// <item><description><para><b>failed</b>: Deployment failed.</para>
+                    /// <item><description><para><b>failed</b>: The deployment failed.</para>
                     /// </description></item>
-                    /// <item><description><para><b>success</b>: Deployment succeeded.</para>
+                    /// <item><description><para><b>success</b>: The deployment succeeded.</para>
                     /// </description></item>
                     /// </list>
                     /// 
@@ -202,12 +202,12 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 /// <summary>
                 /// <para>The operation state of the AIC instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>success</b>: Succeeded.</description></item>
-                /// <item><description><b>failed</b>: Failed.</description></item>
-                /// <item><description><b>creating</b>: Being created.</description></item>
-                /// <item><description><b>releasing</b>: Being released.</description></item>
-                /// <item><description><b>rebooting</b>: Being restarted.</description></item>
-                /// <item><description><b>reseting</b>: Being reset.</description></item>
+                /// <item><description><b>success</b>: The operation succeeded.</description></item>
+                /// <item><description><b>failed</b>: The operation failed.</description></item>
+                /// <item><description><b>creating</b>: The instance is being created.</description></item>
+                /// <item><description><b>releasing</b>: The instance is being released.</description></item>
+                /// <item><description><b>rebooting</b>: The instance is being restarted.</description></item>
+                /// <item><description><b>reseting</b>: The instance is being reset.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -218,11 +218,11 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string State { get; set; }
 
                 /// <summary>
-                /// <para>The running status of the AIC instance. Valid values:</para>
+                /// <para>The running state of the AIC instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>running</b>: Running.</description></item>
-                /// <item><description><b>pending</b>: Pending.</description></item>
-                /// <item><description><b>terminating</b>: Being terminated.</description></item>
+                /// <item><description><b>running</b>: The instance is running.</description></item>
+                /// <item><description><b>pending</b>: The instance is pending.</description></item>
+                /// <item><description><b>terminating</b>: The instance is being terminated.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             }
 
             /// <summary>
-            /// <para>The time when the instance was created.</para>
+            /// <para>The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-05-07 11:59:09</para>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EnsRegionId { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance expires.</para>
+            /// <para>The expiration time of the instance. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2027-05-07 11:59:09</para>
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string ExpiredTime { get; set; }
 
             /// <summary>
-            /// <para>The most recent operation.</para>
+            /// <para>The latest operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ServerCreate</para>
@@ -285,7 +285,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The namespace of the cluster to which the card belongs.</para>
+            /// <para>The name of the namespace of the cluster to which the board belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -327,12 +327,12 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <summary>
             /// <para>The operation state of the server. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>success</b>: Succeeded.</description></item>
-            /// <item><description><b>failed</b>: Failed.</description></item>
-            /// <item><description><b>creating</b>: Being created.</description></item>
-            /// <item><description><b>releasing</b>: Being released.</description></item>
-            /// <item><description><b>rebooting</b>: Being restarted.</description></item>
-            /// <item><description><b>upgrading</b>: Being upgraded.</description></item>
+            /// <item><description><b>success</b>: The operation succeeded.</description></item>
+            /// <item><description><b>failed</b>: The operation failed.</description></item>
+            /// <item><description><b>creating</b>: The server is being created.</description></item>
+            /// <item><description><b>releasing</b>: The server is being released.</description></item>
+            /// <item><description><b>rebooting</b>: The server is being restarted.</description></item>
+            /// <item><description><b>upgrading</b>: The server is being upgraded.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -343,12 +343,12 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The running status of the server. Valid values:</para>
+            /// <para>The running state of the server. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>running</b>: Running.</description></item>
-            /// <item><description><b>stopping</b>: Being stopped.</description></item>
-            /// <item><description><b>down</b>: Shut down.</description></item>
-            /// <item><description><b>starting</b>: Being started.</description></item>
+            /// <item><description><b>running</b>: The server is running.</description></item>
+            /// <item><description><b>stopping</b>: The server is being stopped.</description></item>
+            /// <item><description><b>down</b>: The server is shut down.</description></item>
+            /// <item><description><b>starting</b>: The server is being started.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -359,7 +359,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The collection of tags.</para>
+            /// <para>The tag set.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
@@ -390,7 +390,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         }
 
         /// <summary>
-        /// <para>The total number of instances returned.</para>
+        /// <para>The total number of queried instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

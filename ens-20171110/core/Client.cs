@@ -180,14 +180,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds backend servers.</para>
+        /// <para>Adds one or more backend servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>API call rate limit: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate limit: 10 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -240,14 +240,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds backend servers.</para>
+        /// <para>Adds one or more backend servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>API call rate limit: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate limit: 10 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -300,14 +300,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds backend servers.</para>
+        /// <para>Adds one or more backend servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>API call rate limit: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate limit: 10 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -326,14 +326,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds backend servers.</para>
+        /// <para>Adds one or more backend servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>API call rate limit: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate limit: 10 calls per second.</description></item>
+        /// <item><description>Rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2124,18 +2124,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches elastic network interfaces (ENIs) to an ENS instance.</para>
+        /// <para>Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you call this operation:</para>
+        /// <para>When you invoke this operation, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The elastic network interfaces (ENIs) must be in the Available state.</description></item>
-        /// <item><description>Each ENI can be attached to only one instance in the same zone and VPC at a time.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.</description></item>
+        /// <item><description>Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.</description></item>
         /// <item><description>The instance must be in the Stopped state.</description></item>
-        /// <item><description>You can attach up to 10 elastic network interfaces (ENIs) to an instance.</description></item>
-        /// <item><description>This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.</description></item>
+        /// <item><description>Up to 10 elastic network interfaces (ENIs) can be attached to an instance.</description></item>
+        /// <item><description>This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2182,18 +2182,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches elastic network interfaces (ENIs) to an ENS instance.</para>
+        /// <para>Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you call this operation:</para>
+        /// <para>When you invoke this operation, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The elastic network interfaces (ENIs) must be in the Available state.</description></item>
-        /// <item><description>Each ENI can be attached to only one instance in the same zone and VPC at a time.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.</description></item>
+        /// <item><description>Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.</description></item>
         /// <item><description>The instance must be in the Stopped state.</description></item>
-        /// <item><description>You can attach up to 10 elastic network interfaces (ENIs) to an instance.</description></item>
-        /// <item><description>This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.</description></item>
+        /// <item><description>Up to 10 elastic network interfaces (ENIs) can be attached to an instance.</description></item>
+        /// <item><description>This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2240,18 +2240,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches elastic network interfaces (ENIs) to an ENS instance.</para>
+        /// <para>Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you call this operation:</para>
+        /// <para>When you invoke this operation, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The elastic network interfaces (ENIs) must be in the Available state.</description></item>
-        /// <item><description>Each ENI can be attached to only one instance in the same zone and VPC at a time.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.</description></item>
+        /// <item><description>Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.</description></item>
         /// <item><description>The instance must be in the Stopped state.</description></item>
-        /// <item><description>You can attach up to 10 elastic network interfaces (ENIs) to an instance.</description></item>
-        /// <item><description>This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.</description></item>
+        /// <item><description>Up to 10 elastic network interfaces (ENIs) can be attached to an instance.</description></item>
+        /// <item><description>This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2270,18 +2270,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Attaches elastic network interfaces (ENIs) to an ENS instance.</para>
+        /// <para>Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you call this operation:</para>
+        /// <para>When you invoke this operation, note the following:</para>
         /// <list type="bullet">
-        /// <item><description>The elastic network interfaces (ENIs) must be in the Available state.</description></item>
-        /// <item><description>Each ENI can be attached to only one instance in the same zone and VPC at a time.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.</description></item>
+        /// <item><description>Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.</description></item>
         /// <item><description>The instance must be in the Stopped state.</description></item>
-        /// <item><description>You can attach up to 10 elastic network interfaces (ENIs) to an instance.</description></item>
-        /// <item><description>This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.</description></item>
+        /// <item><description>Up to 10 elastic network interfaces (ENIs) can be attached to an instance.</description></item>
+        /// <item><description>This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2656,14 +2656,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch migrates instances under a specified event. Supports immediate or scheduled execution.</para>
+        /// <para>Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2712,14 +2712,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch migrates instances under a specified event. Supports immediate or scheduled execution.</para>
+        /// <para>Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2768,14 +2768,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch migrates instances under a specified event. Supports immediate or scheduled execution.</para>
+        /// <para>Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2794,14 +2794,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch migrates instances under a specified event. Supports immediate or scheduled execution.</para>
+        /// <para>Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2820,7 +2820,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch restarts specified resources immediately or at a scheduled time.</para>
+        /// <para>Restarts events for specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2875,7 +2875,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch restarts specified resources immediately or at a scheduled time.</para>
+        /// <para>Restarts events for specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2930,7 +2930,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch restarts specified resources immediately or at a scheduled time.</para>
+        /// <para>Restarts events for specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2955,7 +2955,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch restarts specified resources immediately or at a scheduled time.</para>
+        /// <para>Restarts events for specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2980,7 +2980,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch redeploys specified resources immediately or at a scheduled time.</para>
+        /// <para>Redeploys the specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3035,7 +3035,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch redeploys specified resources immediately or at a scheduled time.</para>
+        /// <para>Redeploys the specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3090,7 +3090,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch redeploys specified resources immediately or at a scheduled time.</para>
+        /// <para>Redeploys the specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3115,7 +3115,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Batch redeploys specified resources immediately or at a scheduled time.</para>
+        /// <para>Redeploys the specified resources immediately or on a schedule in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10187,6 +10187,17 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <para>Creates a storage volume.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>前提条件</h2>
+        /// <ol>
+        /// <item><description>先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。</description></item>
+        /// <item><description>通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。</description></item>
+        /// <item><description>通过 DescribeNetworks 获取网络。</description></item>
+        /// <item><description>存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateStorageVolumeRequest
         /// </param>
@@ -10264,6 +10275,17 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <summary>
         /// <para>Creates a storage volume.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>前提条件</h2>
+        /// <ol>
+        /// <item><description>先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。</description></item>
+        /// <item><description>通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。</description></item>
+        /// <item><description>通过 DescribeNetworks 获取网络。</description></item>
+        /// <item><description>存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateStorageVolumeRequest
@@ -10343,6 +10365,17 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <para>Creates a storage volume.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>前提条件</h2>
+        /// <ol>
+        /// <item><description>先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。</description></item>
+        /// <item><description>通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。</description></item>
+        /// <item><description>通过 DescribeNetworks 获取网络。</description></item>
+        /// <item><description>存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。</description></item>
+        /// </ol>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateStorageVolumeRequest
         /// </param>
@@ -10360,6 +10393,17 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <summary>
         /// <para>Creates a storage volume.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>前提条件</h2>
+        /// <ol>
+        /// <item><description>先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。</description></item>
+        /// <item><description>通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。</description></item>
+        /// <item><description>通过 DescribeNetworks 获取网络。</description></item>
+        /// <item><description>存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateStorageVolumeRequest
@@ -13996,7 +14040,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a network peer connection.</para>
+        /// <para>Releases a network peering connection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14038,7 +14082,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a network peer connection.</para>
+        /// <para>Releases a network peering connection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14080,7 +14124,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a network peer connection.</para>
+        /// <para>Releases a network peering connection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14098,7 +14142,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a network peer connection.</para>
+        /// <para>Releases a network peering connection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15896,7 +15940,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about ARM servers and AIC instances.</para>
+        /// <para>Queries the information about ARM servers and AIC instances.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15960,7 +16004,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about ARM servers and AIC instances.</para>
+        /// <para>Queries the information about ARM servers and AIC instances.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -16024,7 +16068,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about ARM servers and AIC instances.</para>
+        /// <para>Queries the information about ARM servers and AIC instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16042,7 +16086,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about ARM servers and AIC instances.</para>
+        /// <para>Queries the information about ARM servers and AIC instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17156,7 +17200,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.</para>
+        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17206,7 +17250,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.</para>
+        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17256,7 +17300,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.</para>
+        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17274,7 +17318,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.</para>
+        /// <para>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18352,7 +18396,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.</para>
+        /// <para>Queries the distribution status of data files on application edge resource instances.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -18432,7 +18476,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.</para>
+        /// <para>Queries the distribution status of data files on application edge resource instances.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -18512,7 +18556,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.</para>
+        /// <para>Queries the distribution status of data files on application edge resource instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18530,7 +18574,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.</para>
+        /// <para>Queries the distribution status of data files on application edge resource instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18548,7 +18592,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.</para>
+        /// <para>Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18586,7 +18630,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.</para>
+        /// <para>Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18624,7 +18668,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.</para>
+        /// <para>Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18642,7 +18686,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.</para>
+        /// <para>Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18665,7 +18709,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.</para>
+        /// <para>Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18740,7 +18784,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.</para>
+        /// <para>Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18815,7 +18859,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.</para>
+        /// <para>Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18838,7 +18882,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.</para>
+        /// <para>Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18856,7 +18900,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of basic property information such as instances and virtual device network status under an edge application.</para>
+        /// <para>Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18894,7 +18938,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of basic property information such as instances and virtual device network status under an edge application.</para>
+        /// <para>Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18932,7 +18976,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of basic property information such as instances and virtual device network status under an edge application.</para>
+        /// <para>Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18950,7 +18994,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of basic property information such as instances and virtual device network status under an edge application.</para>
+        /// <para>Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19312,7 +19356,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the specifications of available resources for creating an instance.</para>
+        /// <para>Queries the specifications of available resources for purchase when creating an instance.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -19342,7 +19386,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the specifications of available resources for creating an instance.</para>
+        /// <para>Queries the specifications of available resources for purchase when creating an instance.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -19372,7 +19416,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the specifications of available resources for creating an instance.</para>
+        /// <para>Queries the specifications of available resources for purchase when creating an instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -19386,7 +19430,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the specifications of available resources for creating an instance.</para>
+        /// <para>Queries the specifications of available resources for purchase when creating an instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -22596,7 +22640,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes DescribeFileSystems to query NAS file system info.</para>
+        /// <para>Invokes DescribeFileSystems to query the system info of NAS file systems.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22634,7 +22678,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes DescribeFileSystems to query NAS file system info.</para>
+        /// <para>Invokes DescribeFileSystems to query the system info of NAS file systems.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22672,7 +22716,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes DescribeFileSystems to query NAS file system info.</para>
+        /// <para>Invokes DescribeFileSystems to query the system info of NAS file systems.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22690,7 +22734,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes DescribeFileSystems to query NAS file system info.</para>
+        /// <para>Invokes DescribeFileSystems to query the system info of NAS file systems.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23122,7 +23166,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.</description></item>
+        /// <item><description>You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23209,7 +23253,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.</description></item>
+        /// <item><description>You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23296,7 +23340,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.</description></item>
+        /// <item><description>You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23321,7 +23365,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.</description></item>
+        /// <item><description>You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23604,7 +23648,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available images.</para>
+        /// <para>Queries the image resources that you can use.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23670,7 +23714,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available images.</para>
+        /// <para>Queries the image resources that you can use.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23736,7 +23780,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available images.</para>
+        /// <para>Queries the image resources that you can use.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23754,7 +23798,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available images.</para>
+        /// <para>Queries the image resources that you can use.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23906,7 +23950,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
+        /// <item><description>Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23951,7 +23995,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
+        /// <item><description>Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23996,7 +24040,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
+        /// <item><description>Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24021,7 +24065,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
+        /// <item><description>Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24560,7 +24604,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of instance types by calling DescribeInstanceTypes.</para>
+        /// <para>Queries the list of instance types.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24602,7 +24646,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of instance types by calling DescribeInstanceTypes.</para>
+        /// <para>Queries the list of instance types.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24644,7 +24688,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of instance types by calling DescribeInstanceTypes.</para>
+        /// <para>Queries the list of instance types.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24662,7 +24706,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of instance types by calling DescribeInstanceTypes.</para>
+        /// <para>Queries the list of instance types.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25776,14 +25820,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Layer 4 listener-level monitoring data for a load balancer.</para>
+        /// <para>Queries Layer 4 listener monitoring data for a load balancer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Call rate per user: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -25822,14 +25866,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Layer 4 listener-level monitoring data for a load balancer.</para>
+        /// <para>Queries Layer 4 listener monitoring data for a load balancer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Call rate per user: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -25868,14 +25912,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Layer 4 listener-level monitoring data for a load balancer.</para>
+        /// <para>Queries Layer 4 listener monitoring data for a load balancer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Call rate per user: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -25894,14 +25938,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries Layer 4 listener-level monitoring data for a load balancer.</para>
+        /// <para>Queries Layer 4 listener monitoring data for a load balancer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Call rate per user: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -27776,7 +27820,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeNetworkPeerConnections</c> to query network peer connections.</para>
+        /// <para>Queries network peer connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27838,7 +27882,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeNetworkPeerConnections</c> to query network peer connections.</para>
+        /// <para>Queries network peer connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27900,7 +27944,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeNetworkPeerConnections</c> to query network peer connections.</para>
+        /// <para>Queries network peer connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27918,7 +27962,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeNetworkPeerConnections</c> to query network peer connections.</para>
+        /// <para>Queries network peer connections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28900,7 +28944,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic SDG information, including node preload information.</para>
+        /// <para>Queries the basic information of SDGs, including edge zone preload information.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -28960,7 +29004,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic SDG information, including node preload information.</para>
+        /// <para>Queries the basic information of SDGs, including edge zone preload information.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -29020,7 +29064,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic SDG information, including node preload information.</para>
+        /// <para>Queries the basic information of SDGs, including edge zone preload information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29038,7 +29082,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic SDG information, including node preload information.</para>
+        /// <para>Queries the basic information of SDGs, including edge zone preload information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29412,7 +29456,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about created shared data groups (SDGs).</para>
+        /// <para>Queries the details of created shared data groups.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -29468,7 +29512,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about created shared data groups (SDGs).</para>
+        /// <para>Queries the details of created shared data groups.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -29524,7 +29568,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about created shared data groups (SDGs).</para>
+        /// <para>Queries the details of created shared data groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29542,7 +29586,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about created shared data groups (SDGs).</para>
+        /// <para>Queries the details of created shared data groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30286,8 +30330,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30332,8 +30376,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30378,8 +30422,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30404,8 +30448,8 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call rate: 100 calls per second.</description></item>
-        /// <item><description>Per-user call rate: 10 calls per second.</description></item>
+        /// <item><description>API call rate limit: 100 calls per second.</description></item>
+        /// <item><description>Call rate limit per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30424,14 +30468,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries request monitoring data of an ESLB instance.</para>
+        /// <para>Queries the request monitoring data of an ESLB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call frequency: 100 calls per second.</description></item>
-        /// <item><description>Per-user call frequency: 10 calls per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30470,14 +30514,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries request monitoring data of an ESLB instance.</para>
+        /// <para>Queries the request monitoring data of an ESLB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call frequency: 100 calls per second.</description></item>
-        /// <item><description>Per-user call frequency: 10 calls per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30516,14 +30560,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries request monitoring data of an ESLB instance.</para>
+        /// <para>Queries the request monitoring data of an ESLB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call frequency: 100 calls per second.</description></item>
-        /// <item><description>Per-user call frequency: 10 calls per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30542,14 +30586,14 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries request monitoring data of an ESLB instance.</para>
+        /// <para>Queries the request monitoring data of an ESLB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>API call frequency: 100 calls per second.</description></item>
-        /// <item><description>Per-user call frequency: 10 calls per second.</description></item>
+        /// <item><description>API call rate: 100 calls per second.</description></item>
+        /// <item><description>Call rate per user: 10 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30780,7 +30824,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries snapshot information by calling DescribeSnapshots.</para>
+        /// <para>Queries snapshot information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30850,7 +30894,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries snapshot information by calling DescribeSnapshots.</para>
+        /// <para>Queries snapshot information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30920,7 +30964,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries snapshot information by calling DescribeSnapshots.</para>
+        /// <para>Queries snapshot information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30938,7 +30982,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries snapshot information by calling DescribeSnapshots.</para>
+        /// <para>Queries snapshot information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -32248,18 +32292,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.</para>
+        /// <para>Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.</para>
+        /// <h2>Request description</h2>
+        /// <para>This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.</para>
         /// <list type="bullet">
-        /// <item><description>You can detach a key pair from a maximum of 30 instances in a single request.</description></item>
-        /// <item><description>The operation returns an error if you specify the <c>KeyPairName</c> parameter and any of the specified instances are not associated with that key pair name.</description></item>
-        /// <item><description>You must specify either the <c>KeyPairName</c> or <c>KeyPairId</c> parameter.</description></item>
-        /// <item><description>We recommend using the <c>KeyPairId</c> parameter. The <c>KeyPairName</c> parameter will be deprecated in a future release.</description></item>
+        /// <item><description>You can detach the key pair from up to 30 instances in a single request.</description></item>
+        /// <item><description>If the key pair name of an instance does not match the specified KeyPairName, an error is returned.</description></item>
+        /// <item><description>You must specify at least one of KeyPairName and KeyPairId.</description></item>
+        /// <item><description>Pass KeyPairId when you call this operation. KeyPairName will be deprecated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32316,18 +32360,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.</para>
+        /// <para>Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.</para>
+        /// <h2>Request description</h2>
+        /// <para>This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.</para>
         /// <list type="bullet">
-        /// <item><description>You can detach a key pair from a maximum of 30 instances in a single request.</description></item>
-        /// <item><description>The operation returns an error if you specify the <c>KeyPairName</c> parameter and any of the specified instances are not associated with that key pair name.</description></item>
-        /// <item><description>You must specify either the <c>KeyPairName</c> or <c>KeyPairId</c> parameter.</description></item>
-        /// <item><description>We recommend using the <c>KeyPairId</c> parameter. The <c>KeyPairName</c> parameter will be deprecated in a future release.</description></item>
+        /// <item><description>You can detach the key pair from up to 30 instances in a single request.</description></item>
+        /// <item><description>If the key pair name of an instance does not match the specified KeyPairName, an error is returned.</description></item>
+        /// <item><description>You must specify at least one of KeyPairName and KeyPairId.</description></item>
+        /// <item><description>Pass KeyPairId when you call this operation. KeyPairName will be deprecated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32384,18 +32428,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.</para>
+        /// <para>Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.</para>
+        /// <h2>Request description</h2>
+        /// <para>This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.</para>
         /// <list type="bullet">
-        /// <item><description>You can detach a key pair from a maximum of 30 instances in a single request.</description></item>
-        /// <item><description>The operation returns an error if you specify the <c>KeyPairName</c> parameter and any of the specified instances are not associated with that key pair name.</description></item>
-        /// <item><description>You must specify either the <c>KeyPairName</c> or <c>KeyPairId</c> parameter.</description></item>
-        /// <item><description>We recommend using the <c>KeyPairId</c> parameter. The <c>KeyPairName</c> parameter will be deprecated in a future release.</description></item>
+        /// <item><description>You can detach the key pair from up to 30 instances in a single request.</description></item>
+        /// <item><description>If the key pair name of an instance does not match the specified KeyPairName, an error is returned.</description></item>
+        /// <item><description>You must specify at least one of KeyPairName and KeyPairId.</description></item>
+        /// <item><description>Pass KeyPairId when you call this operation. KeyPairName will be deprecated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32414,18 +32458,18 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.</para>
+        /// <para>Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
-        /// <para>This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.</para>
+        /// <h2>Request description</h2>
+        /// <para>This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.</para>
         /// <list type="bullet">
-        /// <item><description>You can detach a key pair from a maximum of 30 instances in a single request.</description></item>
-        /// <item><description>The operation returns an error if you specify the <c>KeyPairName</c> parameter and any of the specified instances are not associated with that key pair name.</description></item>
-        /// <item><description>You must specify either the <c>KeyPairName</c> or <c>KeyPairId</c> parameter.</description></item>
-        /// <item><description>We recommend using the <c>KeyPairId</c> parameter. The <c>KeyPairName</c> parameter will be deprecated in a future release.</description></item>
+        /// <item><description>You can detach the key pair from up to 30 instances in a single request.</description></item>
+        /// <item><description>If the key pair name of an instance does not match the specified KeyPairName, an error is returned.</description></item>
+        /// <item><description>You must specify at least one of KeyPairName and KeyPairId.</description></item>
+        /// <item><description>Pass KeyPairId when you call this operation. KeyPairName will be deprecated.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32444,17 +32488,17 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detach an elastic network interface (ENI) from an instance.</para>
+        /// <para>Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, take note of the following items:</para>
+        /// <para>When you invoke this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot detach a primary ENI from an instance.</description></item>
-        /// <item><description>The ENI must be in the InUse state.</description></item>
-        /// <item><description>The instances are in the Stopped state.</description></item>
-        /// <item><description>This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.</description></item>
+        /// <item><description>You cannot uninstall the primary network interface controller (NIC) from an instance.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs) must be in the InUse state.</description></item>
+        /// <item><description>The instance must be in the Stopped state.</description></item>
+        /// <item><description>This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32497,17 +32541,17 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detach an elastic network interface (ENI) from an instance.</para>
+        /// <para>Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, take note of the following items:</para>
+        /// <para>When you invoke this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot detach a primary ENI from an instance.</description></item>
-        /// <item><description>The ENI must be in the InUse state.</description></item>
-        /// <item><description>The instances are in the Stopped state.</description></item>
-        /// <item><description>This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.</description></item>
+        /// <item><description>You cannot uninstall the primary network interface controller (NIC) from an instance.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs) must be in the InUse state.</description></item>
+        /// <item><description>The instance must be in the Stopped state.</description></item>
+        /// <item><description>This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32550,17 +32594,17 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detach an elastic network interface (ENI) from an instance.</para>
+        /// <para>Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, take note of the following items:</para>
+        /// <para>When you invoke this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot detach a primary ENI from an instance.</description></item>
-        /// <item><description>The ENI must be in the InUse state.</description></item>
-        /// <item><description>The instances are in the Stopped state.</description></item>
-        /// <item><description>This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.</description></item>
+        /// <item><description>You cannot uninstall the primary network interface controller (NIC) from an instance.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs) must be in the InUse state.</description></item>
+        /// <item><description>The instance must be in the Stopped state.</description></item>
+        /// <item><description>This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32579,17 +32623,17 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detach an elastic network interface (ENI) from an instance.</para>
+        /// <para>Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, take note of the following items:</para>
+        /// <para>When you invoke this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot detach a primary ENI from an instance.</description></item>
-        /// <item><description>The ENI must be in the InUse state.</description></item>
-        /// <item><description>The instances are in the Stopped state.</description></item>
-        /// <item><description>This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.</description></item>
+        /// <item><description>You cannot uninstall the primary network interface controller (NIC) from an instance.</description></item>
+        /// <item><description>The elastic network interfaces (ENIs) must be in the InUse state.</description></item>
+        /// <item><description>The instance must be in the Stopped state.</description></item>
+        /// <item><description>This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32744,13 +32788,13 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an instance across nodes after an O&amp;M event occurs.</para>
+        /// <para>Migrates an instance across nodes after an O&amp;M event occurs on the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32817,13 +32861,13 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an instance across nodes after an O&amp;M event occurs.</para>
+        /// <para>Migrates an instance across nodes after an O&amp;M event occurs on the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32890,13 +32934,13 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an instance across nodes after an O&amp;M event occurs.</para>
+        /// <para>Migrates an instance across nodes after an O&amp;M event occurs on the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32915,13 +32959,13 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates an instance across nodes after an O&amp;M event occurs.</para>
+        /// <para>Migrates an instance across nodes after an O&amp;M event occurs on the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).</description></item>
+        /// <item><description>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -34471,6 +34515,13 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <para>Imports image information.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+        /// For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// ImportImageRequest
         /// </param>
@@ -34566,6 +34617,13 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <summary>
         /// <para>Imports image information.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+        /// For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// ImportImageRequest
@@ -34663,6 +34721,13 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <para>Imports image information.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+        /// For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ImportImageRequest
         /// </param>
@@ -34680,6 +34745,13 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <summary>
         /// <para>Imports image information.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Before you begin</h2>
+        /// <para>Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+        /// For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ImportImageRequest
@@ -36104,7 +36176,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the created applications.</para>
+        /// <para>Lists the created applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36174,7 +36246,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the created applications.</para>
+        /// <para>Lists the created applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36244,7 +36316,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the created applications.</para>
+        /// <para>Lists the created applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36262,7 +36334,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the created applications.</para>
+        /// <para>Lists the created applications.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36536,7 +36608,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all objects in a bucket.</para>
+        /// <para>Queries the information of all objects in a bucket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36602,7 +36674,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all objects in a bucket.</para>
+        /// <para>Queries the information of all objects in a bucket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36668,7 +36740,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all objects in a bucket.</para>
+        /// <para>Queries the information of all objects in a bucket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36686,7 +36758,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about all objects in a bucket.</para>
+        /// <para>Queries the information of all objects in a bucket.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38746,9 +38818,9 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot reset the password of an instance when the instance status is Starting.</description></item>
-        /// <item><description>You cannot modify the password of an instance when the instance status is Running.</description></item>
-        /// <item><description>After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.</description></item>
+        /// <item><description>You cannot reset the instance password when the instance status is Starting.</description></item>
+        /// <item><description>You cannot modify the instance password when the instance status is Running.</description></item>
+        /// <item><description>After you reset the password, the instance automatically starts and the new password takes effect.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -38817,9 +38889,9 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot reset the password of an instance when the instance status is Starting.</description></item>
-        /// <item><description>You cannot modify the password of an instance when the instance status is Running.</description></item>
-        /// <item><description>After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.</description></item>
+        /// <item><description>You cannot reset the instance password when the instance status is Starting.</description></item>
+        /// <item><description>You cannot modify the instance password when the instance status is Running.</description></item>
+        /// <item><description>After you reset the password, the instance automatically starts and the new password takes effect.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -38888,9 +38960,9 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot reset the password of an instance when the instance status is Starting.</description></item>
-        /// <item><description>You cannot modify the password of an instance when the instance status is Running.</description></item>
-        /// <item><description>After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.</description></item>
+        /// <item><description>You cannot reset the instance password when the instance status is Starting.</description></item>
+        /// <item><description>You cannot modify the instance password when the instance status is Running.</description></item>
+        /// <item><description>After you reset the password, the instance automatically starts and the new password takes effect.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -38915,9 +38987,9 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot reset the password of an instance when the instance status is Starting.</description></item>
-        /// <item><description>You cannot modify the password of an instance when the instance status is Running.</description></item>
-        /// <item><description>After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.</description></item>
+        /// <item><description>You cannot reset the instance password when the instance status is Starting.</description></item>
+        /// <item><description>You cannot modify the instance password when the instance status is Running.</description></item>
+        /// <item><description>After you reset the password, the instance automatically starts and the new password takes effect.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -45900,7 +45972,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back the container version of edge resources under an application to a historical version.</para>
+        /// <para>Rolls back the container version of edge resources for an application to a historical version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45954,7 +46026,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back the container version of edge resources under an application to a historical version.</para>
+        /// <para>Rolls back the container version of edge resources for an application to a historical version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46008,7 +46080,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back the container version of edge resources under an application to a historical version.</para>
+        /// <para>Rolls back the container version of edge resources for an application to a historical version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46026,7 +46098,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back the container version of edge resources under an application to a historical version.</para>
+        /// <para>Rolls back the container version of edge resources for an application to a historical version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51439,7 +51511,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <description>
         /// <list type="bullet">
         /// <item><description>Rate limit per user: 10 calls per second.</description></item>
-        /// <item><description>Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
+        /// <item><description>Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -51489,7 +51561,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <description>
         /// <list type="bullet">
         /// <item><description>Rate limit per user: 10 calls per second.</description></item>
-        /// <item><description>Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
+        /// <item><description>Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -51539,7 +51611,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <description>
         /// <list type="bullet">
         /// <item><description>Rate limit per user: 10 calls per second.</description></item>
-        /// <item><description>Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
+        /// <item><description>Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -51565,7 +51637,7 @@ namespace AlibabaCloud.SDK.Ens20171110
         /// <description>
         /// <list type="bullet">
         /// <item><description>Rate limit per user: 10 calls per second.</description></item>
-        /// <item><description>Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
+        /// <item><description>Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -51864,7 +51936,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the container in an asynchronous manner. You can configure multiple canary release policies.</para>
+        /// <para>Upgrades the container version of an application asynchronously and supports multiple canary release strategies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51914,7 +51986,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the container in an asynchronous manner. You can configure multiple canary release policies.</para>
+        /// <para>Upgrades the container version of an application asynchronously and supports multiple canary release strategies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51964,7 +52036,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the container in an asynchronous manner. You can configure multiple canary release policies.</para>
+        /// <para>Upgrades the container version of an application asynchronously and supports multiple canary release strategies.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -51982,7 +52054,7 @@ namespace AlibabaCloud.SDK.Ens20171110
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the container in an asynchronous manner. You can configure multiple canary release policies.</para>
+        /// <para>Upgrades the container version of an application asynchronously and supports multiple canary release strategies.</para>
         /// </summary>
         /// 
         /// <param name="request">

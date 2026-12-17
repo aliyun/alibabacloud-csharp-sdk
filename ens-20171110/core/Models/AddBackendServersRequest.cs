@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class AddBackendServersRequest : TeaModel {
         /// <summary>
-        /// <para>The list of backend servers to add. You can add up to 20 backend servers per invoke.</para>
+        /// <para>The list of backend servers to be added. You can add up to 20 backend servers each time you invoke the API.</para>
         /// <remarks>
-        /// <para>Backend servers (ENS instances) must be in the Running state before they can be added to a load balancing instance.</para>
+        /// <para>A backend server (ENS instance) must be in the running state before it can be added to the load balancing instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <para>The backend port used by the load balancing instance.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>3309</para>
+            /// <para>0</para>
             /// </summary>
             [NameInMap("Port")]
             [Validation(Required=false)]
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <para>The backend server type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ens</b>: ENS instance.</description></item>
-            /// <item><description><b>eni</b>: network interface controller (NIC) instance.</description></item>
+            /// <item><description><b>eni</b>: network interface controller (NIC).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <summary>
             /// <para>The weight of the backend server. Default value: 100. Valid values: <b>0</b> to <b>100</b>.</para>
             /// <remarks>
-            /// <para>A value of 0 indicates that no requests are forwarded to the backend server.</para>
+            /// <para>A value of 0 indicates that requests are not forwarded to the backend server.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

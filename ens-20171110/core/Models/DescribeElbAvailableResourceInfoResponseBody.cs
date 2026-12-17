@@ -16,6 +16,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         [Validation(Required=false)]
         public List<DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo> ElbAvailableResourceInfo { get; set; }
         public class DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo : TeaModel {
+            /// <summary>
+            /// <para>The product capabilities of the edge zone.</para>
+            /// </summary>
             [NameInMap("Ability")]
             [Validation(Required=false)]
             public List<string> Ability { get; set; }
@@ -31,7 +34,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Area { get; set; }
 
             /// <summary>
-            /// <para>The Quantity available for purchase.</para>
+            /// <para>The purchasable quantity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -51,7 +54,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EnName { get; set; }
 
             /// <summary>
-            /// <para>The edge zone ID.</para>
+            /// <para>The ID of the Edge Node Service (ENS) edge zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-guangdong-10</para>
@@ -90,7 +93,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         }
 
         /// <summary>
-        /// <para>The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.</para>
+        /// <para>The ID of the request. This is a common parameter. Each request has a unique ID that can be used for troubleshooting and issue tracking.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25AAD194-4A37-51CF-B1CA-1E86FDAC23A6</para>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public long? Capacity { get; set; }
 
             /// <summary>
-            /// <para>The time when the file system was created.</para>
+            /// <para>The time when the file system was created. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-08-31 12:00:00</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>The edge zone ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing-cmcc</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EnsRegionId { get; set; }
 
             /// <summary>
-            /// <para>The file system ID.</para>
+            /// <para>The ID of the file system.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c50f8*****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string FileSystemId { get; set; }
 
             /// <summary>
-            /// <para>The file system name.</para>
+            /// <para>The name of the file system.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FileSystem1</para>
@@ -77,8 +77,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string FileSystemName { get; set; }
 
             /// <summary>
-            /// <para>The file system usage.
-            /// Non-real-time usage. It indicates the maximum usage in the previous hour. Unit: bytes.</para>
+            /// <para>The usage of the file system. This is not real-time usage. It indicates the maximum usage in the previous hour. Unit: Byte.</para>
             /// 
             /// <b>Example:</b>
             /// <para>102400</para>
@@ -95,7 +94,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public List<DescribeFileSystemsResponseBodyFileSystemsMountTargets> MountTargets { get; set; }
             public class DescribeFileSystemsResponseBodyFileSystemsMountTargets : TeaModel {
                 /// <summary>
-                /// <para>The mount target path.</para>
+                /// <para>The path of the mount target.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><em>.</em>.<em>.</em>:/${FileSystemName}/{MountTargetName}</para>
@@ -105,7 +104,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string MountTargetDomain { get; set; }
 
                 /// <summary>
-                /// <para>The mount target name.</para>
+                /// <para>The name of the mount target.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>target1</para>
@@ -115,7 +114,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string MountTargetName { get; set; }
 
                 /// <summary>
-                /// <para>The network ID.</para>
+                /// <para>The ID of the network.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>n-****</para>
@@ -125,12 +124,12 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string NetWorkId { get; set; }
 
                 /// <summary>
-                /// <para>The mount target status. Valid values:</para>
+                /// <para>The status of the mount target. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>active: Available.</description></item>
                 /// <item><description>inactive: Unavailable.</description></item>
-                /// <item><description>pending: Processing a task.</description></item>
-                /// <item><description>deleting: Being deleted.</description></item>
+                /// <item><description>pending: The task is being processed.</description></item>
+                /// <item><description>deleting: The mount target is being deleted.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -143,7 +142,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             }
 
             /// <summary>
-            /// <para>The billing method. Valid values: PostPaid (pay-as-you-go).</para>
+            /// <para>The billing method. Valid value: PostPaid (pay-as-you-go).</para>
             /// 
             /// <b>Example:</b>
             /// <para>PostPaid</para>
@@ -153,7 +152,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string PayType { get; set; }
 
             /// <summary>
-            /// <para>The file system protocol type. Valid values:</para>
+            /// <para>The protocol type of the file system. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>NFS: NFS protocol.</description></item>
             /// <item><description>SMB: SMB protocol.</description></item>
@@ -167,12 +166,12 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string ProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The file system status. Valid values:</para>
+            /// <para>The status of the file system. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>pending: The file system is processing a node.</description></item>
-            /// <item><description>running: The file system is active. You can perform What to do next, such as creating a mount target, only when the status is running.</description></item>
+            /// <item><description>running: The file system is active. You can perform What to do next, such as creating a mount target, only when the file system is in the running state.</description></item>
             /// <item><description>stopped: The file system is unavailable.</description></item>
-            /// <item><description>extending: The file system is being expanded.</description></item>
+            /// <item><description>extending: The file system is being scaled out.</description></item>
             /// <item><description>stopping: The file system is being stopped.</description></item>
             /// <item><description>deleting: The file system is being deleted.</description></item>
             /// </list>
@@ -187,7 +186,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <summary>
             /// <para>The storage type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>capacity: Storage-optimized.</description></item>
+            /// <item><description>capacity: Capacity.</description></item>
             /// <item><description>performance: Extreme.</description></item>
             /// </list>
             /// 
@@ -221,7 +220,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>762DD527-358B-1E48-8005-CCE3ED4EB9E0</para>
@@ -231,7 +230,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total count.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

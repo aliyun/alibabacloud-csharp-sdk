@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 
         /// <summary>
         /// <para>The password of the instance.</para>
-        /// <para>The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported: <c>()`~!@#$%^&amp;*-_+=|{}[]:;\\&quot;&lt;&gt;,.?/</c></para>
+        /// <para>The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported: <c>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/</c></para>
         /// 
         /// <b>Example:</b>
         /// <para>yourPassword:1</para>

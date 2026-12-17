@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class ImportImageRequest : TeaModel {
         /// <summary>
-        /// <para>The system architecture. Valid values:</br></para>
+        /// <para>The system architecture. Valid values:<br></para>
         /// <list type="bullet">
         /// <item><description>x86_64</description></item>
         /// </list>
-        /// <para>Currently, only x86_64 is supported.</para>
+        /// <para>Only x86_64 is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,8 +25,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Architecture { get; set; }
 
         /// <summary>
-        /// <para>The image type. Valid values:</para>
-        /// <para>ens_vm: ENS virtual machine image (default).</para>
+        /// <para><c>Image type</c>
+        /// ens_vm: ENS virtual machine image (default).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public List<ImportImageRequestDiskDeviceMapping> DiskDeviceMapping { get; set; }
         public class ImportImageRequestDiskDeviceMapping : TeaModel {
             /// <summary>
-            /// <para>The OSS bucket that stores the image.</para>
+            /// <para>The OSS bucket where the image is stored.</para>
             /// 
             /// <b>Example:</b>
             /// <para>www-cn</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string OSSBucket { get; set; }
 
             /// <summary>
-            /// <para>The file name (key) of the image file stored in the OSS bucket after the image is uploaded.</para>
+            /// <para>The name (key) of the image file saved in the OSS bucket after the image is uploaded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>image-bucket</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string OSSObject { get; set; }
 
             /// <summary>
-            /// <para>The region where the image resides.</para>
+            /// <para>The region where the image is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -76,9 +76,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         }
 
         /// <summary>
-        /// <para>The image format. Valid values:</br>
-        /// qcow2.</br>
-        /// Currently, only qcow2 is supported.</para>
+        /// <para>The supported image formats. <notice>(QCOW2 is not supported)</notice> Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>raw</description></item>
+        /// <item><description>vdi</description></item>
+        /// <item><description>vmdk</description></item>
+        /// <item><description>vhd</description></item>
+        /// <item><description>tar.gz</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -89,18 +94,18 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string ImageFormat { get; set; }
 
         /// <summary>
-        /// <para>The image name. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.</para>
+        /// <para>The image name. The name must be 2 to 128 characters in length and can contain letters, digits, half-width colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ImageName</para>
+        /// <para>Image name</para>
         /// </summary>
         [NameInMap("ImageName")]
         [Validation(Required=false)]
         public string ImageName { get; set; }
 
         /// <summary>
-        /// <para>The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own Key).</para>
+        /// <para>The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own License).</para>
         /// 
         /// <b>Example:</b>
         /// <para>Aliyun</para>
@@ -110,7 +115,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string LicenseType { get; set; }
 
         /// <summary>
-        /// <para>The OSS bucket that stores the image file.</para>
+        /// <para>The OSS bucket where the image file is stored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tmp-hybrid</para>
@@ -130,7 +135,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string OSSObject { get; set; }
 
         /// <summary>
-        /// <para>The region where the image resides. Currently, only cn-beijing is supported.</para>
+        /// <para>The region where the image is located. Only cn-beijing is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
@@ -140,12 +145,12 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string OSSRegion { get; set; }
 
         /// <summary>
-        /// <para>The type of the operating system platform. Valid values:</para>
+        /// <para>The operating system platform type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>windows</description></item>
         /// <item><description>linux</description></item>
         /// </list>
-        /// <para>Currently, only linux is supported.</para>
+        /// <para>Only linux is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -180,9 +185,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The region of the destination OSS bucket where the image is stored.</br></para>
+        /// <para>The destination OSS region where the image is to be stored.<br></para>
         /// <remarks>
-        /// <para>Currently, only cn-beijing and ap-southeast-1 are supported.</para>
+        /// <para>Only cn-beijing and ap-southeast-1 are supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

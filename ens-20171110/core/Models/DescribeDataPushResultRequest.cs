@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string DataVersions { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Format: YYYY-MM-DD. By default, there is no time limit.</para>
+        /// <para>The end time of the query, in the 2006-01-02 format. By default, no time limit is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-20</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string MaxDate { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. Format: YYYY-MM-DD. By default, there is no time limit.</para>
+        /// <para>The start time of the query, in the 2006-01-02 format. By default, no time limit is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-02-15</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page set in Settings for paging during a paged query. This parameter is not required when you export all entries.</para>
+        /// <para>The number of entries per page in a paging query. This parameter is not required when you export all entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

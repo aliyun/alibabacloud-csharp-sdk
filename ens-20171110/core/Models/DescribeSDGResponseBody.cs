@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for the current query.</para>
+        /// <para>The number of entries per page in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public List<DescribeSDGResponseBodySDGs> SDGs { get; set; }
         public class DescribeSDGResponseBodySDGs : TeaModel {
             /// <summary>
-            /// <para>The list of edge zones where SDG snapshots exist.</para>
+            /// <para>The list of edge zones where the SDG has snapshots.</para>
             /// </summary>
             [NameInMap("AvaliableRegionIds")]
             [Validation(Required=false)]
             public List<DescribeSDGResponseBodySDGsAvaliableRegionIds> AvaliableRegionIds { get; set; }
             public class DescribeSDGResponseBodySDGsAvaliableRegionIds : TeaModel {
                 /// <summary>
-                /// <para>The creation time of the SDG in the edge zone.</para>
+                /// <para>The time when the SDG was created in the edge zone. Format: yyyy-MM-dd HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-27 15:13:26</para>
@@ -86,9 +86,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 /// <summary>
                 /// <para>The status of the SDG in the edge zone. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>sdg_making</b>: Being created.</description></item>
-                /// <item><description><b>sdg_saving</b>: Being saved.</description></item>
-                /// <item><description><b>sdg_copying</b>: Being synchronized across edge zones.</description></item>
+                /// <item><description><b>sdg_making</b>: Creating.</description></item>
+                /// <item><description><b>sdg_saving</b>: Saving.</description></item>
+                /// <item><description><b>sdg_copying</b>: Synchronizing across edge zones.</description></item>
                 /// <item><description><b>failed</b>: Creation failed.</description></item>
                 /// <item><description><b>success</b>: Creation succeeded.</description></item>
                 /// </list>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string BillingCycle { get; set; }
 
             /// <summary>
-            /// <para>The billing type.</para>
+            /// <para>The billing method.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Open</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string BillingType { get; set; }
 
             /// <summary>
-            /// <para>The disk type of the source disk used to create the SDG.</para>
+            /// <para>The disk type of the base disk used to create the SDG.</para>
             /// 
             /// <b>Example:</b>
             /// <para>standard</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string CreationDiskType { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the instance from which the SDG was created.</para>
+            /// <para>The instance ID used to create the SDG.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aic-5x20dyeos****</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string CreationRegionId { get; set; }
 
             /// <summary>
-            /// <para>The time when the SDG was first created.</para>
+            /// <para>The time when the SDG was first created. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-02-27 15:07:21</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The ID of the source SDG for incremental creation. This is the FromSDGId parameter specified when you called <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</para>
+            /// <para>The ID of the source SDG for incremental creation, which is the <b>FromSDGId</b> passed when calling <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sdg-xxxxx</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public List<DescribeSDGResponseBodySDGsPreloadInfos> PreloadInfos { get; set; }
             public class DescribeSDGResponseBodySDGsPreloadInfos : TeaModel {
                 /// <summary>
-                /// <para>The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+                /// <para>The creation time. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-16T06:18:40Z</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string CreationTime { get; set; }
 
                 /// <summary>
-                /// <para>The disk type of the redundant shared disks.</para>
+                /// <para>The disk type of the redundant shared disk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>standard</para>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string Namespace { get; set; }
 
                 /// <summary>
-                /// <para>The number of redundant copies for fast shared mounting response.</para>
+                /// <para>The number of redundant copies for fast response to shared disk mounting.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The most recent status update time.</para>
+                /// <para>The time of the latest status update. Format: yyyy-MM-ddTHH:mmZ (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-01-22T08:17Z</para>
@@ -284,8 +284,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <summary>
             /// <para>The creation status of the SDG. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>sdg_making</b>: Being created.</description></item>
-            /// <item><description><b>sdg_saving</b>: Being saved.</description></item>
+            /// <item><description><b>sdg_making</b>: Creating.</description></item>
+            /// <item><description><b>sdg_saving</b>: Saving.</description></item>
             /// <item><description><b>failed</b>: Creation failed.</description></item>
             /// <item><description><b>success</b>: Creation succeeded.</description></item>
             /// </list>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the SDG was last updated.</para>
+            /// <para>The time when the SDG was last updated. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-02-27 16:04:39</para>

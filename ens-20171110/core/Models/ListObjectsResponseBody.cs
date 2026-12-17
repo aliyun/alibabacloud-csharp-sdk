@@ -20,10 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>If the delimiter parameter is specified in the request, the response contains CommonPrefixes. Objects whose names contain the same string from the prefix to the next occurrence of the delimiter are grouped as a single result element in CommonPrefixes.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Not applicable</para>
+        /// <para>The common prefixes. If the Delimiter parameter is specified in the request, the response contains the CommonPrefixes element. This element indicates a collection of object names that share the same prefix up to the delimiter.</para>
         /// </summary>
         [NameInMap("CommonPrefixes")]
         [Validation(Required=false)]
@@ -37,13 +34,13 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public List<ListObjectsResponseBodyContents> Contents { get; set; }
         public class ListObjectsResponseBodyContents : TeaModel {
             /// <summary>
-            /// <para>The entity tag (ETag). When an object is created, an ETag is created to identify the content of the object.</para>
+            /// <para>The ETag that is generated when the object is created to identify the object content.</para>
             /// <list type="bullet">
-            /// <item><description><para>For an object that is created by calling the PutObject operation, the ETag value of the object is the MD5 hash of the object content.</para>
+            /// <item><description><para>For an object created by a PutObject request, the ETag value is the MD5 hash of the object content.</para>
             /// </description></item>
-            /// <item><description><para>For an object that is not created by calling the PutObject operation, the ETag value of the object is the UUID of the object content.</para>
+            /// <item><description><para>For an object created by other methods, the ETag value is the UUID of the object content.</para>
             /// </description></item>
-            /// <item><description><para>The ETag of an object can be used to check whether the object content is modified. However, we recommend that you use the MD5 hash of an object rather than the ETag value of the object to verify data integrity.</para>
+            /// <item><description><para>You can use the ETag value to check whether the object content has changed. Do not use the ETag value as the MD5 hash to verify data integrity.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -75,7 +72,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string LastModified { get; set; }
 
             /// <summary>
-            /// <para>The size of the returned object. Unit: bytes.</para>
+            /// <para>The size of the object in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>15</para>
@@ -87,7 +84,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         }
 
         /// <summary>
-        /// <para>The token used in this list operation.</para>
+        /// <para>The continuation token used for the current listing operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test1.txt</para>
@@ -97,7 +94,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string ContinuationToken { get; set; }
 
         /// <summary>
-        /// <para>The character used to group objects by name.</para>
+        /// <para>The character used to group object names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/</para>
@@ -107,21 +104,21 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Delimiter { get; set; }
 
         /// <summary>
-        /// <para>The encoding type of the object names in the response.</para>
+        /// <para>The encoding type used in the response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Not applicable</para>
+        /// <para>N/A</para>
         /// </summary>
         [NameInMap("EncodingType")]
         [Validation(Required=false)]
         public string EncodingType { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the listed objects are truncated. Valid values:</para>
+        /// <para>Indicates whether the listing is truncated.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>false</b></para>
+        /// <item><description><para><b>false</b>: The listing is not truncated.</para>
         /// </description></item>
-        /// <item><description><para><b>true</b></para>
+        /// <item><description><para><b>true</b>: The listing is truncated.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -133,7 +130,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public bool? IsTruncated { get; set; }
 
         /// <summary>
-        /// <para>The number of keys returned for this request.</para>
+        /// <para>The number of keys returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -143,7 +140,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public long? KeyCount { get; set; }
 
         /// <summary>
-        /// <para>The position from which the list operation starts.</para>
+        /// <para>The starting point for the current listing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ceshi.txt1617853707991</para>
@@ -153,7 +150,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Marker { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of objects returned.</para>
+        /// <para>The maximum number of objects to list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -163,7 +160,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public long? MaxKeys { get; set; }
 
         /// <summary>
-        /// <para>The token used in the next list operation.</para>
+        /// <para>The continuation token for the next listing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CgJiYw--</para>
@@ -173,7 +170,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string NextContinuationToken { get; set; }
 
         /// <summary>
-        /// <para>The position from which the next list operation starts.</para>
+        /// <para>The starting point for the next listing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ceshi.txt1617853707991</para>
@@ -183,7 +180,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string NextMarker { get; set; }
 
         /// <summary>
-        /// <para>The prefix contained in the names of returned objects.</para>
+        /// <para>The prefix of the current query result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b</para>
@@ -193,7 +190,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Prefix { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4833C4AC-9396-458C-8F25-1D701334E560</para>

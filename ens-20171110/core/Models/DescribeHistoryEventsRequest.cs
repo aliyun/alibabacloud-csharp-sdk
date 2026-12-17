@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeHistoryEventsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of event levels.</para>
+        /// <para>The event levels.</para>
         /// </summary>
         [NameInMap("EventLevels")]
         [Validation(Required=false)]
         public List<string> EventLevels { get; set; }
 
         /// <summary>
-        /// <para>The list of event statuses.</para>
+        /// <para>The event statuses.</para>
         /// </summary>
         [NameInMap("EventStatus")]
         [Validation(Required=false)]
         public List<string> EventStatus { get; set; }
 
         /// <summary>
-        /// <para>The list of event types.</para>
+        /// <para>The event types.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("EventTypes")]
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query.</para>
+        /// <para>The number of entries per page for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The list of resource IDs.</para>
+        /// <para>The resource IDs.</para>
         /// </summary>
         [NameInMap("ResourceIds")]
         [Validation(Required=false)]

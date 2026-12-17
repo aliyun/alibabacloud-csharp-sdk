@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paging query. Default value: 10. Valid values: <b>10</b> to <b>100</b>.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Default value: 10. Valid values: <b>10</b> to <b>100</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

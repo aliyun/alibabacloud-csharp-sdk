@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public List<DescribeSDGsResponseBodySDGsAvaliableRegionIds> AvaliableRegionIds { get; set; }
             public class DescribeSDGsResponseBodySDGsAvaliableRegionIds : TeaModel {
                 /// <summary>
-                /// <para>The creation time of the SDG in the edge zone.</para>
+                /// <para>The time when the SDG was created in the edge zone. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-27 15:13:26</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string CreationDiskType { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the instance used to create the SDG.</para>
+            /// <para>The instance ID used to create the SDG.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aic-5x20dyeos****</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string CreationInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The edge zone ID where the SDG was created.</para>
+            /// <para>The ID of the edge zone where the SDG was created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-26</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string CreationRegionId { get; set; }
 
             /// <summary>
-            /// <para>The time when the SDG was first created.</para>
+            /// <para>The time when the SDG was first created. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-02-27 15:07:21</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public List<DescribeSDGsResponseBodySDGsDeployedInstanceIds> DeployedInstanceIds { get; set; }
             public class DescribeSDGsResponseBodySDGsDeployedInstanceIds : TeaModel {
                 /// <summary>
-                /// <para>The time when the SDG was deployed on the instance.</para>
+                /// <para>The time when the SDG was deployed on the instance. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-27 16:48:43</para>
@@ -162,8 +162,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 /// <summary>
                 /// <para>The SDG deployment type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>common: standard deployment</description></item>
-                /// <item><description>overlay: read/write splitting deployment</description></item>
+                /// <item><description>common: Common deployment.</description></item>
+                /// <item><description>overlay: Read/write splitting deployment.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The ID of the source SDG used for incremental creation. This is the <b>FromSDGId</b> parameter passed when calling <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</para>
+            /// <para>The ID of the source SDG for incremental creation, which is the <b>FromSDGId</b> passed when calling <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sdg-xxxxx</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the SDG was last updated.</para>
+            /// <para>The last update time of the SDG. The time is in the yyyy-MM-dd HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-02-27 16:04:39</para>

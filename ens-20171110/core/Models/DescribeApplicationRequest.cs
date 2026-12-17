@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the application. You can obtain the ID by calling the ListApplications operation.</para>
+        /// <para>The ID of the application. You can call the ListApplications operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string AppId { get; set; }
 
         /// <summary>
-        /// <para>The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with the stable version number is returned.</para>
+        /// <para>The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with stable version numbers is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1,v2</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string AppVersions { get; set; }
 
         /// <summary>
-        /// <para>The regional statistical level of the application edge resources. Valid values:</para>
+        /// <para>The regional statistical level of the edge resources for the application. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>National: nationwide</description></item>
         /// <item><description>Big: region</description></item>
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Level { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return information about statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.</para>
+        /// <para>Specifies whether to output information in dimensions such as statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;appInfo\&quot;:true,\&quot;detailStat\&quot;: true, \&quot;appVersionStat\&quot;: true, \&quot;districtStat\&quot;:true ,\&quot;instanceStat\&quot;: true, \&quot;podCountStat\&quot;: true}</para>
+        /// <para>{&quot;appInfo&quot;:true,&quot;detailStat&quot;: true, &quot;appVersionStat&quot;: true, &quot;districtStat&quot;:true ,&quot;instanceStat&quot;: true, &quot;podCountStat&quot;: true}</para>
         /// </summary>
         [NameInMap("OutDetailStatParams")]
         [Validation(Required=false)]
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The resource filter conditions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;regionCode\&quot;: \&quot;cn-wuxi-telecom_unicom_cmcc-3\&quot;,    \&quot;ispCode\&quot;: \&quot;telecom\&quot;,    \&quot;count\&quot;: 2	},{    \&quot;regionCode\&quot;: \&quot;cn-shanghai-cmcc\&quot;,    \&quot;count\&quot;: 4	}]</para>
+        /// <para>[{&quot;regionCode&quot;: &quot;cn-wuxi-telecom_unicom_cmcc-3&quot;,    &quot;ispCode&quot;: &quot;telecom&quot;,    &quot;count&quot;: 2	},{    &quot;regionCode&quot;: &quot;cn-shanghai-cmcc&quot;,    &quot;count&quot;: 4	}]</para>
         /// </summary>
         [NameInMap("ResourceSelector")]
         [Validation(Required=false)]

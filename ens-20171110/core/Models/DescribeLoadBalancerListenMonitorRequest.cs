@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeLoadBalancerListenMonitorRequest : TeaModel {
         /// <summary>
-        /// <para>The end time.</para>
+        /// <para>The end time. Format: yyyy-MM-dd HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The load balancer instance ID.</para>
+        /// <para>The instance ID of the load balancer.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Proto { get; set; }
 
         /// <summary>
-        /// <para>The start time.</para>
+        /// <para>The start time. Format: yyyy-MM-dd HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The VIP port of the load balancer instance.</para>
+        /// <para>The virtual IP (VIP) port of the load balancer instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

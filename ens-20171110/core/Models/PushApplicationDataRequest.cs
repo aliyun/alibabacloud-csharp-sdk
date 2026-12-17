@@ -22,21 +22,21 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string AppId { get; set; }
 
         /// <summary>
-        /// <para>The list of data files to be pre-pushed, in the string format of a JSON array.</para>
+        /// <para>The list of data files to be pre-pushed, formatted as a JSON array string.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;name\&quot;:\&quot;app01\&quot;,       \&quot;version\&quot;:\&quot;1.0\&quot;,       \&quot;size\&quot;:100,\&quot;archiveType\&quot;:\&quot;tar.gz\&quot;,       \&quot;md5\&quot;:\&quot;\&quot;,       \&quot;url\&quot;:\&quot;<a href="http://xxxx%5C%5C%22,%5C%5C%22timeout%5C%5C">http://xxxx\\&quot;,\\&quot;timeout\\</a>&quot;: 1000   },    {       \&quot;name\&quot;:\&quot;app02\&quot;,       \&quot;version\&quot;:\&quot;1.1\&quot;,       \&quot;size\&quot;:10,\&quot;archiveType\&quot;:\&quot;zip\&quot;,       \&quot;md5\&quot;:\&quot;xxxx\&quot;,       \&quot;url\&quot;:\&quot;<a href="http://xxxxxx%5C%5C%22,%5C%5C%22timeout%5C%5C">http://xxxxxx\\&quot;,\\&quot;timeout\\</a>&quot;: 1000   }]</para>
+        /// <para>[{&quot;name&quot;:&quot;app01&quot;,       &quot;version&quot;:&quot;1.0&quot;,       &quot;size&quot;:100,&quot;archiveType&quot;:&quot;tar.gz&quot;,       &quot;md5&quot;:&quot;&quot;,       &quot;url&quot;:&quot;<a href="http://xxxx%5C%22,%5C%22timeout%5C">http://xxxx\&quot;,\&quot;timeout\</a>&quot;: 1000   },    {       &quot;name&quot;:&quot;app02&quot;,       &quot;version&quot;:&quot;1.1&quot;,       &quot;size&quot;:10,&quot;archiveType&quot;:&quot;zip&quot;,       &quot;md5&quot;:&quot;xxxx&quot;,       &quot;url&quot;:&quot;<a href="http://xxxxxx%5C%22,%5C%22timeout%5C">http://xxxxxx\&quot;,\&quot;timeout\</a>&quot;: 1000   }]</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The canary pre-push policy in JSON string format. Multiple distribution policies are supported. By default, all data is pre-pushed.</para>
+        /// <para>The canary push strategy, formatted as a JSON string. Multiple distribution strategies are supported. By default, a full push is performed.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;name\&quot;: \&quot;ScheduleToRegionId\&quot;,  \&quot;parameters\&quot;:{      \&quot;operator\&quot;: \&quot;In\&quot;,       \&quot;values\&quot;: [\&quot;cn-chegndu-telecom-4\&quot;, \&quot;cn-shanghai-cmcc-4\&quot;]  }}</para>
+        /// <para>{&quot;name&quot;: &quot;ScheduleToRegionId&quot;,  &quot;parameters&quot;:{      &quot;operator&quot;: &quot;In&quot;,       &quot;values&quot;: [&quot;cn-chegndu-telecom-4&quot;, &quot;cn-shanghai-cmcc-4&quot;]  }}</para>
         /// </summary>
         [NameInMap("PushStrategy")]
         [Validation(Required=false)]

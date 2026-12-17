@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeServerLoadBalancerMonitorRequest : TeaModel {
         /// <summary>
-        /// <para>The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.</para>
+        /// <para>The end time. The maximum time interval between StartTime and EndTime cannot exceed 24 hours. Format: yyyy-MM-dd HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string LoadBalancerId { get; set; }
 
         /// <summary>
-        /// <para>The start time in the format of yyyy-MM-dd HH:mm:ss.</para>
+        /// <para>The start time. Format: yyyy-MM-dd HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -13,8 +13,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The data migration policy. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>abandon: Does not migrate data. This is the default value.</description></item>
-        /// <item><description>force_transfer: forcible migration of EPS resource.</description></item>
-        /// <item><description>try_transfer: Tries to migrate data.</description></item>
+        /// <item><description>force_transfer: Performs forcible migration of EPS resource data.</description></item>
+        /// <item><description>try_transfer: Attempts to migrate data.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,8 +38,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The type of the O&amp;M task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>immediate: Immediate execution.</description></item>
-        /// <item><description>scheduled: Scheduled execution.</description></item>
+        /// <item><description>immediate: Executes the task immediately.</description></item>
+        /// <item><description>scheduled: Executes the task at a scheduled time.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -51,9 +51,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string OpsType { get; set; }
 
         /// <summary>
-        /// <para>The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.</para>
+        /// <para>The password of the instance. This parameter is optional. If you do not specify this parameter, a random password is used.</para>
         /// <para>The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.</para>
-        /// <para>Note: You cannot specify a password for scheduled execution.</para>
+        /// <para>Note: You cannot specify a password when you schedule the execution time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAaa1234</para>
@@ -74,6 +74,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 
         /// <summary>
         /// <para>The scheduled UTC time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-03-20T15:42:09Z</para>
         /// </summary>
         [NameInMap("PlanUtcTime")]
         [Validation(Required=false)]

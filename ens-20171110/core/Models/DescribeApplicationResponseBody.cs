@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeApplicationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned application information.</para>
+        /// <para>The application information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         ///     },
         ///     &quot;AppStatus&quot;:{
         ///         &quot;Phase&quot;:&quot;RUNNING&quot;,
-        ///         &quot;StatusDescrip&quot;:&quot;{\&quot;status\&quot;:\&quot;UPDATE_SUCCESS\&quot;,\&quot;step\&quot;:\&quot;DONE\&quot;,\&quot;descrip\&quot;:\&quot;delVersion success\&quot;,\&quot;start_time\&quot;:\&quot;2021-08-18 14:46:45\&quot;}&quot;,
+        ///         &quot;StatusDescrip&quot;:&quot;{&quot;status&quot;:&quot;UPDATE_SUCCESS&quot;,&quot;step&quot;:&quot;DONE&quot;,&quot;descrip&quot;:&quot;delVersion success&quot;,&quot;start_time&quot;:&quot;2021-08-18 14:46:45&quot;}&quot;,
         ///         &quot;UpdateTime&quot;:&quot;2021-08-18 14:46:45&quot;
         ///     },
         ///     &quot;ResourceAttribute&quot;:{
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Application { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

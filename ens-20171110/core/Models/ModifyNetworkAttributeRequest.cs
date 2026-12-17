@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
     public class ModifyNetworkAttributeRequest : TeaModel {
         /// <summary>
         /// <para>The description of the network.</para>
-        /// <para>The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http\:// or https\://.</para>
+        /// <para>The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>this is my first network</para>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <list type="bullet">
         /// <item><description><para>The name must be 2 to 128 characters in length</para>
         /// </description></item>
-        /// <item><description><para>It must start with a letter but cannot start with http\:// or https\://.</para>
+        /// <item><description><para>It must start with a letter but cannot start with http:// or https://.</para>
         /// </description></item>
         /// <item><description><para>The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).</para>
         /// </description></item>

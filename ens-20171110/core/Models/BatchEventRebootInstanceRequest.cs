@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public List<BatchEventRebootInstanceRequestEventInfos> EventInfos { get; set; }
         public class BatchEventRebootInstanceRequestEventInfos : TeaModel {
             /// <summary>
-            /// <para>The system event ID.</para>
+            /// <para>The ID of the system event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>e-4452cec5a8f8eb9b2879a054207687d6</para>
@@ -27,11 +27,11 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EventId { get; set; }
 
             /// <summary>
-            /// <para>The O&amp;M task type. Valid values:</para>
+            /// <para>The type of the O&amp;M task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>immediate: immediate execution.</para>
+            /// <item><description><para>immediate: Executes the task immediately.</para>
             /// </description></item>
-            /// <item><description><para>scheduled: scheduled execution.</para>
+            /// <item><description><para>scheduled: Executes the task on a schedule.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string OpsType { get; set; }
 
             /// <summary>
-            /// <para>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.</para>
+            /// <para>The scheduled execution time, which is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742452232000</para>
@@ -52,12 +52,18 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             [Validation(Required=false)]
             public long? PlanTime { get; set; }
 
+            /// <summary>
+            /// <para>The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-03-20T15:42:09Z</para>
+            /// </summary>
             [NameInMap("PlanUtcTime")]
             [Validation(Required=false)]
             public string PlanUtcTime { get; set; }
 
             /// <summary>
-            /// <para>The resource ID.</para>
+            /// <para>The ID of the resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>n-54hi3ffi63zrjt4wzx9mepeyh</para>

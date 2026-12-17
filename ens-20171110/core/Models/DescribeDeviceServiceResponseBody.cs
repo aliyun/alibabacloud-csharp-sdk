@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeDeviceServiceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The basic properties of the application.</para>
+        /// <para>The basic attributes of the application.</para>
         /// </summary>
         [NameInMap("AppMetaData")]
         [Validation(Required=false)]
@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <summary>
             /// <para>The application type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Common: common.</description></item>
-            /// <item><description>Scheduler: schedule resource.</description></item>
+            /// <item><description>Common: Common application.</description></item>
+            /// <item><description>Scheduler: Scheduling unit.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string AppType { get; set; }
 
             /// <summary>
-            /// <para>The application cluster name.</para>
+            /// <para>The name of the application cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>poc</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The time when the application was created.</para>
+            /// <para>The time when the application was created. The time is in the yyyy-MM-ddTHH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-03-03T03:42:11</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string StatusDescrip { get; set; }
 
             /// <summary>
-            /// <para>The most recent status update time.</para>
+            /// <para>The latest status update time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-01-26T05:04Z</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The device list.</para>
+        /// <para>The list of devices.</para>
         /// </summary>
         [NameInMap("ResourceDetailInfos")]
         [Validation(Required=false)]
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string IP { get; set; }
 
             /// <summary>
-            /// <para>The Internet service provider (ISP) information.</para>
+            /// <para>The ISP information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cmcc</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Mac { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ENS edge node.</para>
+            /// <para>The Edge Node Service (ENS) edge node ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-jiaozuo-2</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string RegionID { get; set; }
 
             /// <summary>
-            /// <para>The server NC name of the ENS edge node.</para>
+            /// <para>The name of the server NC in the ENS edge node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ens-nc2</para>
@@ -301,7 +301,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string AreaName { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was created.</para>
+            /// <para>The creation time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2019-10-02T08:26Z</para>
@@ -432,7 +432,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             }
 
             /// <summary>
-            /// <para>The public IP addresses.</para>
+            /// <para>The public IP address.</para>
             /// </summary>
             [NameInMap("PublicIps")]
             [Validation(Required=false)]
@@ -461,7 +461,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string RegionCode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ENS edge node.</para>
+            /// <para>The Edge Node Service (ENS) edge node ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-jiaozuo-2</para>

@@ -19,9 +19,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>Specifies whether the query results include container information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Included.</para>
+        /// <item><description><para><b>true</b>: The query results include container information.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: Not included.</para>
+        /// <item><description><para><b>false</b>: The query results do not include container information.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string EnsRegionIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. Format: &quot;2006-01-02&quot;. By default, no time limit is applied.</para>
+        /// <para>The end time of the query. Format: yyyy-MM-dd. By default, no time limit is specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2006-01-03</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string MaxDate { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. Format: &quot;2006-01-02&quot;. By default, no time limit is applied.</para>
+        /// <para>The start time of the query. Format: yyyy-MM-dd. By default, no time limit is specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2006-01-02</para>
@@ -80,8 +80,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The sorting method for query results. You can sort results by one or more of the following fields: ServerIdSort (server ID), ServerNameSort (server name), ExpireTimeSort (expiration time), CreationTimeSort (creation time), and EnsRegionIdSort (edge zone ID).</para>
-        /// <para>Valid values: asc (ascending order) and desc (descending order).</para>
+        /// <para>The sorting method for query results. You can sort the results by one or more of the following fields: ServerIdSort (server ID), ServerNameSort (server name), ExpireTimeSort (expiration time), CreationTimeSort (creation time), and EnsRegionIdSort (edge zone ID).</para>
+        /// <para>Valid values for the sort order: asc for ascending order, and desc for descending order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ServerIdSort&quot;:&quot;desc&quot;,&quot;ServerNameSort&quot;:&quot;desc&quot;,&quot;ExpireTimeSort&quot;:&quot;asc&quot;}</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string OrderByParams { get; set; }
 
         /// <summary>
-        /// <para>The page number of the query list. Minimum value: <b>1</b>.</para>
+        /// <para>The page number of the list to query. The minimum value is <b>1</b>.</para>
         /// <para>Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query. Maximum value: <b>100</b>.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query. Maximum value: <b>100</b>.</para>
         /// <para>Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>

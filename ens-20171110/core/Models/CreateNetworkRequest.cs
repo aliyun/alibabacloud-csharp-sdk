@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 
         /// <summary>
         /// <para>The description of the network.</para>
-        /// <para>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://.</para>
+        /// <para>The description must be 2 to 256 characters in length. It must start with a letter and cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>this is my first network</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>Specifies whether to enable IPv6. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>false (default): disables IPv6.</description></item>
+        /// <item><description>false: disables IPv6. This is the default value.</description></item>
         /// <item><description>true: enables IPv6.</description></item>
         /// </list>
         /// 
@@ -51,11 +51,12 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public bool? EnableIpv6 { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ENS edge zone.</para>
+        /// <para>The ID of the Edge Node Service (ENS) edge zone.</para>
+        /// <para>You can call the DescribeEnsRegions operation to query the list of available ENS edge zones.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cn-beijing-telecom</para>
+        /// <para>cn-suzhou-telecom</para>
         /// </summary>
         [NameInMap("EnsRegionId")]
         [Validation(Required=false)]
@@ -80,8 +81,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The name of the network. The name must meet the following requirements:</para>
         /// <list type="bullet">
         /// <item><description>The name must be 2 to 128 characters in length.</description></item>
-        /// <item><description>The name must start with a letter or a Chinese character, and cannot start with http:// or https://.</description></item>
-        /// <item><description>The name can contain digits, colons (:), underscores (_), and hyphens (-).</description></item>
+        /// <item><description>The name must start with a letter and cannot start with http:// or https://.</description></item>
+        /// <item><description>The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -99,11 +100,11 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public List<CreateNetworkRequestTag> Tag { get; set; }
         public class CreateNetworkRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of tag N of the instance. Valid values of N: <b>1</b> to <b>20</b>.</para>
+            /// <para>The tag key of the instance. Valid values of N: <b>1</b> to <b>20</b>.</para>
             /// <list type="bullet">
-            /// <item><description>The key cannot start with <c>aliyun</c>, <c>acs:</c>, <c>http://</c>, or <c>https://</c>.</description></item>
-            /// <item><description>The key can be up to 64 characters in length.</description></item>
-            /// <item><description>The key cannot be an empty string.</description></item>
+            /// <item><description>The tag key cannot start with <c>aliyun</c>, <c>acs:</c>, <c>http://</c>, or <c>https://</c>.</description></item>
+            /// <item><description>The tag key can be up to 64 characters in length.</description></item>
+            /// <item><description>The tag key cannot be an empty string.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -114,7 +115,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of tag N of the resource. Valid values of N: 1 to 20. The value can be an empty string. The value can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.</para>
+            /// <para>The tag value of the resource. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tagValue</para>

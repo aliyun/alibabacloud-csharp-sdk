@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeInstanceBandwidthDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The collection of Internet bandwidth cap information.</para>
+        /// <para>The Internet bandwidth limit information.</para>
         /// </summary>
         [NameInMap("Bandwidths")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth business time. The bandwidth calculation granularity is 5 minutes.</para>
+            /// <para>The time when the bandwidth is used. The bandwidth calculation granularity is 5 minutes. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-01-11 00:00:00</para>
@@ -47,11 +47,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EnsRegionId { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>1: public network.</description></item>
-            /// <item><description>2: internal network.</description></item>
-            /// </list>
+            /// <para>The bandwidth type. Valid values: 1: Internet. 2: Internal network.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -71,7 +67,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The instance type, such as vm, eip, single_tenant, or nc.</para>
+            /// <para>The instance type, such as vm, eip, single_tenant, and nc.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vm</para>
@@ -91,7 +87,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The Internet service provider (ISP) of the IP address.</para>
+            /// <para>The ISP of the IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cmcc</para>
@@ -111,7 +107,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public long? RxBw { get; set; }
 
             /// <summary>
-            /// <para>The service type, such as vm, eip, esk, or meta.</para>
+            /// <para>The service type, such as vm, eip, esk, and meta.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vm</para>
@@ -133,7 +129,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -163,7 +159,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

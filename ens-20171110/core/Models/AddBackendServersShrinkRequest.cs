@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class AddBackendServersShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of backend servers to add. You can add up to 20 backend servers per invoke.</para>
+        /// <para>The list of backend servers to be added. You can add up to 20 backend servers each time you invoke the API.</para>
         /// <remarks>
-        /// <para>Backend servers (ENS instances) must be in the Running state before they can be added to a load balancing instance.</para>
+        /// <para>A backend server (ENS instance) must be in the running state before it can be added to the load balancing instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>

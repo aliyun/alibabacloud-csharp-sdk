@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string ClientIp { get; set; }
 
         /// <summary>
-        /// <para>The list of directories of user data files to be mounted. The directories must be absolute paths, and the \&quot;/../\&quot; format is not supported. Example: [&quot;/data/app01&quot;, &quot;/data/user&quot;]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.</para>
+        /// <para>The list of directories of user data files to be mounted. The directories must be absolute paths, and the &quot;/../&quot; format is not supported. Example: [&quot;/data/app01&quot;, &quot;/data/user&quot;]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;/data/app01\&quot;, \&quot;/data/user\&quot;]</para>
+        /// <para>[&quot;/data/app01&quot;, &quot;/data/user&quot;]</para>
         /// </summary>
         [NameInMap("Directorys")]
         [Validation(Required=false)]
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The device scheduling policy. The value is a string in JSON format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;selectLevel\&quot;: \&quot;RegionId\&quot;, \&quot;values\&quot;: [\&quot;cn-chengdu-telecom-2\&quot;]  }</para>
+        /// <para>{&quot;selectLevel&quot;: &quot;RegionId&quot;, &quot;values&quot;: [&quot;cn-chengdu-telecom-2&quot;]  }</para>
         /// </summary>
         [NameInMap("ScheduleStrategy")]
         [Validation(Required=false)]
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The list of container service commands. The value is a string in JSON array format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;containerName\&quot;: \&quot;android\&quot;,       \&quot;commands\&quot;:[\&quot;cat /tmp/token.json\&quot;]    },    {      \&quot;commands\&quot;:[\&quot;ls -l /data/data\&quot;]    }]</para>
+        /// <para>[{&quot;containerName&quot;: &quot;android&quot;,       &quot;commands&quot;:[&quot;cat /tmp/token.json&quot;]    },    {      &quot;commands&quot;:[&quot;ls -l /data/data&quot;]    }]</para>
         /// </summary>
         [NameInMap("ServiceCommands")]
         [Validation(Required=false)]

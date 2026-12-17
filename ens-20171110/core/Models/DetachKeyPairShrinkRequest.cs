@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DetachKeyPairShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>An array of instance IDs from which to detach the key pair.</para>
+        /// <para>The IDs of the instances.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string BucketName { get; set; }
 
         /// <summary>
-        /// <para>The token used in this list operation. If the number of objects exceeds the value of MaxKeys, the NextContinuationToken is included in the response as the token for the next list operation.</para>
+        /// <para>The continuation token used for listing objects. If the maximum number of objects to return is reached and the listing is not complete, the response includes NextContinuationToken as the continuation token for the next listing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test1.txt</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string ContinuationToken { get; set; }
 
         /// <summary>
-        /// <para>The encoding type of the object names in the response. Only URL encoding is supported.</para>
+        /// <para>The encoding type of object names in the response. Only URL encoding is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>url</para>
@@ -41,8 +41,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string EncodingType { get; set; }
 
         /// <summary>
-        /// <para>The position from which the list operation starts. If this parameter is specified, objects whose names are alphabetically greater than value of Marker are returned. The Marker parameter is used to list the returned objects by page, and its value must be smaller than 1,024 bytes in length.</para>
-        /// <para>Even if the value specified for Marker does not exist in the list during a conditional query, the list starts from the object whose name is alphabetically greater than the value of Marker.</para>
+        /// <para>The starting point for listing objects. Objects are returned in alphabetical order starting from the marker. The marker is used to paginate results. The length of this parameter must be less than 1,024 bytes. If the marker does not exist in the list during a conditional query, the listing starts from the next object in alphabetical order after the marker.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a</para>
@@ -52,7 +51,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Marker { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of objects to return. Valid values: 0 to 1000. Default value: 100.</para>
+        /// <para>The maximum number of objects to list. Valid values: 0 to 1000. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -62,8 +61,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public long? MaxKeys { get; set; }
 
         /// <summary>
-        /// <para>The prefix that must be included in the names of objects you want to list. If you specify a prefix to query objects, the returned object names contain the prefix.</para>
-        /// <para>The value of the parameter must be less than 1,000 bytes in length.</para>
+        /// <para>The prefix that returned objects must match. When you query objects by prefix, the returned object names still include the prefix. The length of this parameter must be less than 1,000 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b</para>
@@ -73,7 +71,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string Prefix { get; set; }
 
         /// <summary>
-        /// <para>The position from which the list operation starts. If this parameter is specified, objects whose names are alphabetically greater than the value of StartAfter are returned. The StartAfter parameter is used to list the returned objects by page, and its value must be less than 1,000 bytes in length. Even if the value specified for StartAfter does not exist in the list during a conditional query, the list starts from the object whose name is alphabetically greater than the value of StartAfter.</para>
+        /// <para>The starting point for listing objects. Objects are returned in alphabetical order starting from the specified start-after value. The start-after value is used to paginate results. The length of this parameter must be less than 1,000 bytes. If the start-after value does not exist in the list during a conditional query, the listing starts from the next object in alphabetical order after the start-after value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b</para>

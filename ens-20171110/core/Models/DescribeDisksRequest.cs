@@ -12,10 +12,10 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The category of the cloud disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cloud_efficiency: Ultra cloud disk.</description></item>
-        /// <item><description>cloud_ssd: All-flash cloud disk.</description></item>
-        /// <item><description>local_hdd: Local HDD.</description></item>
-        /// <item><description>local_ssd: Local SSD.</description></item>
+        /// <item><description>cloud_efficiency: ultra disk</description></item>
+        /// <item><description>cloud_ssd: standard SSD</description></item>
+        /// <item><description>local_hdd: local HDD</description></item>
+        /// <item><description>local_ssd: local SSD</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,8 +28,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>prepay: Subscription.</description></item>
-        /// <item><description>postpay: Pay-as-you-go.</description></item>
+        /// <item><description>prepay: subscription</description></item>
+        /// <item><description>postpay: pay-as-you-go</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string DiskChargeType { get; set; }
 
         /// <summary>
-        /// <para>The cloud disk ID.</para>
+        /// <para>The ID of the cloud disk.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d-5soak1gqa507lyfzvz0xo****</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The IDs of the cloud disks.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;d-wz99njena32z90ki****\&quot;]</para>
+        /// <para>[&quot;d-wz99njena32z90ki****&quot;]</para>
         /// </summary>
         [NameInMap("DiskIds")]
         [Validation(Required=false)]
@@ -72,9 +72,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The purchase method of the cloud disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ServiceDisk: Created by Edge Node Service.</description></item>
-        /// <item><description>ResoureDisk: Purchased with an instance.</description></item>
-        /// <item><description>PostPayDisk: Purchased separately.</description></item>
+        /// <item><description>ServiceDisk: created by Edge Node Service</description></item>
+        /// <item><description>ResoureDisk: purchased with an instance</description></item>
+        /// <item><description>PostPayDisk: purchased separately</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string EnsRegionId { get; set; }
 
         /// <summary>
-        /// <para>The list of edge zone IDs.</para>
+        /// <para>The list of edge zones.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;cn-suzhou-telecom&quot;,&quot;cn-chengdu-telecom&quot;]</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string EnsRegionIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the cloud disk is attached.</para>
+        /// <para>The ID of the instance to which the cloud disk is mounted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-5t77rb0yoz79m28ku60sx****</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The sorting parameter. Format example: {&quot;EnsRegionId&quot;:&quot;desc&quot;}. By default, the results are sorted in descending order of edge zone ID.</para>
+        /// <para>The sorting parameter. Example format: {&quot;EnsRegionId&quot;:&quot;desc&quot;}. By default, the results are sorted in descending order of edge zone ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{ &quot;DiskNameSort&quot;:&quot;desc&quot;,&quot;EnsRegionIdSort&quot;:&quot;asc&quot; }</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string OrderByParams { get; set; }
 
         /// <summary>
-        /// <para>The page number of the query list. The minimum value is <b>1</b>.</para>
+        /// <para>The page number of the query list. Pages start from <b>1</b>.</para>
         /// <para>Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: <b>50</b>.</para>
+        /// <para>The number of entries per page in a paged query. Maximum value: <b>50</b>.</para>
         /// <para>Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The snapshot ID.</para>
+        /// <para>The ID of the snapshot.</para>
         /// 
         /// <b>Example:</b>
         /// <para>s-897654321****</para>
@@ -159,15 +159,15 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The status of the cloud disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>In-use: In use.</description></item>
-        /// <item><description>Available: Unattached.</description></item>
-        /// <item><description>Attaching: Attaching.</description></item>
-        /// <item><description>Detaching: Detaching.</description></item>
-        /// <item><description>Creating: Creating.</description></item>
-        /// <item><description>ReIniting: Reinitializing.</description></item>
-        /// <item><description>Deleting: Releasing.</description></item>
-        /// <item><description>Deleted: Released.</description></item>
-        /// <item><description>Expiring: Expiring.</description></item>
+        /// <item><description>In-use: in use</description></item>
+        /// <item><description>Available: available for mounting</description></item>
+        /// <item><description>Attaching: being mounted</description></item>
+        /// <item><description>Detaching: being unmounted</description></item>
+        /// <item><description>Creating: being created</description></item>
+        /// <item><description>ReIniting: being reset</description></item>
+        /// <item><description>Deleting: being released</description></item>
+        /// <item><description>Deleted: released</description></item>
+        /// <item><description>Expiring: expiring</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -180,8 +180,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The type of the cloud disk. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>system: System cloud disk.</description></item>
-        /// <item><description>data: Data cloud disk.</description></item>
+        /// <item><description>system: system cloud disk</description></item>
+        /// <item><description>data: data cloud disk</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -1,3 +1,8 @@
+2026-12-17 Version: 11.2.1
+- Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.InstancePpsRx.
+- Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.QueueNumber.
+
+
 2026-11-12 Version: 11.2.0
 - Support API DescribeSharedDiskRecords.
 - Update API CreateSDG: add request parameters ResetOptimize.

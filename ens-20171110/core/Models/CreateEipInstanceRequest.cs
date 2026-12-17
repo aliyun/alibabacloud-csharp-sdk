@@ -73,6 +73,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 
         /// <summary>
         /// <para>The instance ID of the EIP.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>eip-25877c70gddh****</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
@@ -91,6 +94,9 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 
         /// <summary>
         /// <para>The IP address.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>120.24.243.91</para>
         /// </summary>
         [NameInMap("IpAddress")]
         [Validation(Required=false)]

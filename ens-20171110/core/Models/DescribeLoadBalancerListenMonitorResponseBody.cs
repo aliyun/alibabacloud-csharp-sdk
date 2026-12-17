@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeLoadBalancerListenMonitorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The array of Layer 4 monitoring data for the load balancer.</para>
+        /// <para>The array of Layer 4 monitoring data for ELB.</para>
         /// </summary>
         [NameInMap("LoadBalancerMonitorListenData")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string ActConns { get; set; }
 
             /// <summary>
-            /// <para>The business time.</para>
+            /// <para>The service time. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-01-15 16:03:00</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string InPkts { get; set; }
 
             /// <summary>
-            /// <para>The number of unavailable backend servers associated with the listener.</para>
+            /// <para>The number of unavailable backend servers attached to the listener.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string InValidRsNum { get; set; }
 
             /// <summary>
-            /// <para>The load balancing instance.</para>
+            /// <para>The load balancer instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lb-5q73cv04zeyh43lh74lp4****</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string VPort { get; set; }
 
             /// <summary>
-            /// <para>The number of available backend servers associated with the listener.</para>
+            /// <para>The number of available backend servers attached to the listener.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>

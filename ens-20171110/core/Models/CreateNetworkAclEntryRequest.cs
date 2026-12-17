@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 
         /// <summary>
         /// <para>The description of the network ACL.</para>
-        /// <para>The description must be 1 to 256 characters in length and cannot start with http\:// or https\://.</para>
+        /// <para>The description must be 1 to 256 characters in length and cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is my NetworkAcl.</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 
         /// <summary>
         /// <para>The name of the rule.</para>
-        /// <para>The name must be 1 to 128 characters in length and cannot start with http\:// or https\://.</para>
+        /// <para>The name must be 1 to 128 characters in length and cannot start with http:// or https://.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acl-1</para>

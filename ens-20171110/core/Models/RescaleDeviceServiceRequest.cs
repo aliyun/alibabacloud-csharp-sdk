@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The resource specification template information. The value is a string in JSON format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;imageId\&quot;:\&quot;m-5s4z4c10avgwvwtn33gl2vgob\&quot;,\&quot;ipType\&quot;:2,\&quot;specName\&quot;:\&quot;ens.pfb-c3m7.medium\&quot;}</para>
+        /// <para>{&quot;imageId&quot;:&quot;m-5s4z4c10avgwvwtn33gl2vgob&quot;,&quot;ipType&quot;:2,&quot;specName&quot;:&quot;ens.pfb-c3m7.medium&quot;}</para>
         /// </summary>
         [NameInMap("ResourceInfo")]
         [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;regionCode\&quot;: \&quot;cn-wuxi-telecom_unicom_cmcc-3\&quot;,    \&quot;ispCode\&quot;: \&quot;telecom\&quot;,    \&quot;count\&quot;: 2	},{    \&quot;regionCode\&quot;: \&quot;cn-shanghai-cmcc\&quot;,    \&quot;count\&quot;: 4	}]</para>
+        /// <para>[{&quot;regionCode&quot;: &quot;cn-wuxi-telecom_unicom_cmcc-3&quot;,    &quot;ispCode&quot;: &quot;telecom&quot;,    &quot;count&quot;: 2	},{    &quot;regionCode&quot;: &quot;cn-shanghai-cmcc&quot;,    &quot;count&quot;: 4	}]</para>
         /// </summary>
         [NameInMap("ResourceSelector")]
         [Validation(Required=false)]

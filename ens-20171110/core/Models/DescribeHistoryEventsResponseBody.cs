@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeHistoryEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of events.</para>
+        /// <para>The events.</para>
         /// </summary>
         [NameInMap("Events")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EventId { get; set; }
 
             /// <summary>
-            /// <para>The event level. Valid values:</para>
+            /// <para>The specific event level. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>CRITICAL: Critical.</description></item>
             /// <item><description>WARN: Warning.</description></item>
@@ -63,15 +63,15 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <summary>
             /// <para>The event type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Instance:SystemFailure.Redeploy: The instance deployment due to a system fault.</description></item>
+            /// <item><description>Instance:SystemFailure.Redeploy: The instance undergoes a new deployment due to a system failure.</description></item>
             /// <item><description>Instance:SystemFailure.Reboot: The instance is restarted due to a system fault.</description></item>
-            /// <item><description>Instance:RegionNetworkDown: The edge zone network break.</description></item>
-            /// <item><description>Disk:Stalled: The disk performance is degraded.</description></item>
+            /// <item><description>Instance:RegionNetworkDown: Edge zone network break.</description></item>
+            /// <item><description>Disk:Stalled: The cloud disk performance is impaired.</description></item>
             /// <item><description>EnsRegion:NetworkMigration: Instance migration due to a system fault.</description></item>
-            /// <item><description>IP:SafeRisk: IP alerting.</description></item>
+            /// <item><description>IP:SafeRisk: IP address alerting.</description></item>
             /// <item><description>IP:SafeBan: The IP address is blocked.</description></item>
-            /// <item><description>Instance:SystemUpgrade.Migrate: The instance needs to be migrated due to an underlying upgrade.</description></item>
-            /// <item><description>Instance:SystemMaintenance.Redeploy: The instance deployment due to system maintenance.</description></item>
+            /// <item><description>Instance:SystemUpgrade.Migrate: Instance migration due to an underlying upgrade.</description></item>
+            /// <item><description>Instance:SystemMaintenance.Redeploy: The instance undergoes a new deployment due to system maintenance.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string EventType { get; set; }
 
             /// <summary>
-            /// <para>The extended attribute.</para>
+            /// <para>The extended attributes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -101,12 +101,18 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             [Validation(Required=false)]
             public long? NotBefore { get; set; }
 
+            /// <summary>
+            /// <para>The scheduled execution time of the event in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-03-25T15:42:09Z</para>
+            /// </summary>
             [NameInMap("NotBeforeUtcTime")]
             [Validation(Required=false)]
             public string NotBeforeUtcTime { get; set; }
 
             /// <summary>
-            /// <para>The publish time, in milliseconds.</para>
+            /// <para>The time when the event was published, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1715578245000</para>
@@ -115,12 +121,18 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             [Validation(Required=false)]
             public long? PublishTime { get; set; }
 
+            /// <summary>
+            /// <para>The time when the event was published in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-03-20T15:42:09Z</para>
+            /// </summary>
             [NameInMap("PublishUtcTime")]
             [Validation(Required=false)]
             public string PublishUtcTime { get; set; }
 
             /// <summary>
-            /// <para>The reason for the event.</para>
+            /// <para>The cause of the event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The current system policy quota is insufficient</para>
@@ -152,7 +164,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query.</para>
+        /// <para>The number of entries per page for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

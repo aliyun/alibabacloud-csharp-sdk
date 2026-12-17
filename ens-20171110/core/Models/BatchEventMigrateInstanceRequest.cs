@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class BatchEventMigrateInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The list of events.</para>
+        /// <para>The event list.</para>
         /// </summary>
         [NameInMap("EventInfos")]
         [Validation(Required=false)]
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <para>The data migration policy. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>abandon: Does not migrate data. This is the default value.</description></item>
-            /// <item><description>force_transfer: Performs forcible migration of EPS resource data.</description></item>
-            /// <item><description>try_transfer: Migrates data on a best-effort basis.</description></item>
+            /// <item><description>force_transfer: Performs forcible migration of EPS resource.</description></item>
+            /// <item><description>try_transfer: Attempts to migrate data.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string DataPolicy { get; set; }
 
             /// <summary>
-            /// <para>The event ID, in the format of e-*.</para>
+            /// <para>The event ID.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -45,8 +45,8 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <summary>
             /// <para>The O&amp;M task type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>immediate: immediate execution.</description></item>
-            /// <item><description>scheduled: scheduled execution.</description></item>
+            /// <item><description>immediate: Executes the task immediately.</description></item>
+            /// <item><description>scheduled: Executes the task at a scheduled time.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -58,9 +58,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string OpsType { get; set; }
 
             /// <summary>
-            /// <para>The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.</para>
-            /// <para>The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.</para>
-            /// <para>Note: Password specification is not supported for scheduled execution.</para>
+            /// <para>The instance password. This parameter is optional. If you do not specify this parameter, a random password is used. The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits. Note: You cannot specify a password for scheduled execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AAaa1234</para>
@@ -70,8 +68,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>The scheduled execution time. The value is a timestamp in milliseconds.
-            /// This parameter is required when OpsType is set to scheduled.</para>
+            /// <para>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742452232000</para>
@@ -80,12 +77,18 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             [Validation(Required=false)]
             public long? PlanTime { get; set; }
 
+            /// <summary>
+            /// <para>The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-03-20T15:42:09Z</para>
+            /// </summary>
             [NameInMap("PlanUtcTime")]
             [Validation(Required=false)]
             public string PlanUtcTime { get; set; }
 
             /// <summary>
-            /// <para>The resource ID, in the format of i-*.</para>
+            /// <para>The resource ID.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

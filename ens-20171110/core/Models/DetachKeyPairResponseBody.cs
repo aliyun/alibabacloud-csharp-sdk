@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DetachKeyPairResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of instances for which the detach operation failed.</para>
+        /// <para>The number of instances from which the key pair failed to be detached.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The results of the operation for each instance.</para>
+        /// <para>The result set that indicates whether the key pair was successfully detached from the instances.</para>
         /// </summary>
         [NameInMap("Results")]
         [Validation(Required=false)]
         public List<DetachKeyPairResponseBodyResults> Results { get; set; }
         public class DetachKeyPairResponseBodyResults : TeaModel {
             /// <summary>
-            /// <para>The status code for the operation on a specific instance. A value of <c>200</c> indicates a successful operation.</para>
+            /// <para>The status code returned for the operation. A value of 200 indicates that the operation was successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The response message for the operation. If the <c>Code</c> is <c>200</c>, the message is <c>successful</c>.</para>
+            /// <para>The operation message. If the code is 200, the message is &quot;successful&quot;.</para>
             /// 
             /// <b>Example:</b>
             /// <para>successful</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the operation on the instance succeeded. Valid values: <c>true</c> and <c>false</c>.</para>
+            /// <para>Indicates whether the operation was successful.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         }
 
         /// <summary>
-        /// <para>The total number of instances specified in the request.</para>
+        /// <para>The total number of instances from which the key pair was detached.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

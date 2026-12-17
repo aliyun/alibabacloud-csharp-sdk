@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             /// <item><description><para><b>1</b>: yes</para>
             /// </description></item>
             /// </list>
-            /// <para>\<em>\</em></para>
+            /// <para>**</para>
             /// <para><b>Description</b> After you enable EIP affinity, if multiple EIPs are associated with an SNAT entry, each client uses one EIP to access the Internet. If EIP affinity is disabled, each client uses a random EIP to access the Internet.</para>
             /// 
             /// <b>Example:</b>

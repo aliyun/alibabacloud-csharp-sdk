@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeSDGsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of AIC instance IDs to query.</para>
+        /// <para>The instance ID of the AIC instances to query.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The list of SDG IDs to query.</para>
+        /// <para>The IDs of the SDGs to query.</para>
         /// </summary>
         [NameInMap("SDGIds")]
         [Validation(Required=false)]

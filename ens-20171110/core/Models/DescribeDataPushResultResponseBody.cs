@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeDataPushResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number for paging during a paged query.</para>
+        /// <para>The page number of the paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page set in Settings for paging during a paged query.</para>
+        /// <para>The number of entries per page for the paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

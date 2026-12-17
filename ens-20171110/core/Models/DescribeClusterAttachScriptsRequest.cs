@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The optional parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;key1\&quot;:\&quot;val1\&quot;}</para>
+        /// <para>{&quot;key1&quot;:&quot;val1&quot;}</para>
         /// </summary>
         [NameInMap("Options")]
         [Validation(Required=false)]

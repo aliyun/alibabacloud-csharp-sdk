@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeInstanceTypesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business code. A value of 0 indicates success. An error code is returned upon failure.</para>
+        /// <para>The business code. Returns 0 for a successful call and an error code for a failed call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -39,6 +39,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 [Validation(Required=false)]
                 public long? InstanceBandwidthTx { get; set; }
 
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>30000</para>
+                /// </summary>
+                [NameInMap("InstancePpsRx")]
+                [Validation(Required=false)]
+                public long? InstancePpsRx { get; set; }
+
                 [NameInMap("InstanceType")]
                 [Validation(Required=false)]
                 public string InstanceType { get; set; }
@@ -54,6 +62,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
                 [NameInMap("MemorySize")]
                 [Validation(Required=false)]
                 public int? MemorySize { get; set; }
+
+                /// <summary>
+                /// <b>Example:</b>
+                /// <para>4</para>
+                /// </summary>
+                [NameInMap("QueueNumber")]
+                [Validation(Required=false)]
+                public long? QueueNumber { get; set; }
 
             }
 

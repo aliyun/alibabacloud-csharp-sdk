@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class CreateApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The edge application template in JSON format. It contains the following information:</para>
+        /// <para>The edge application template. It is a JSON-formatted string that includes:</para>
         /// <list type="bullet">
         /// <item><description>Basic information such as the application name.</description></item>
         /// <item><description>Resource specifications and network security configurations.</description></item>
         /// <item><description>Business configurations.</description></item>
-        /// <item><description>Resource requirements.</description></item>
+        /// <item><description>Required resource amounts.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;appMetaData\&quot;:{        \&quot;appName\&quot;:\&quot;nginx\&quot;,        \&quot;clusterName\&quot;:\&quot;poc\&quot;,        \&quot;appType\&quot;:\&quot;Common\&quot;,        \&quot;description\&quot;:\&quot; test service\&quot;    },    \&quot;resourceAttribute\&quot;:{        \&quot;resourceType\&quot;:\&quot;\&quot;,        \&quot;instanceSpec\&quot;:\&quot;ens.sn1.tiny\&quot;,        \&quot;systemDiskSize\&quot;:20,        \&quot;dataDiskSize\&quot;:0,        \&quot;bandwithOut\&quot;:10,        \&quot;areaLevel\&quot;:\&quot;National\&quot;,        \&quot;netSecurityStrategy\&quot;:null,        \&quot;initConfig\&quot;:null    },    \&quot;resourceSelector\&quot;:[        {            \&quot;count\&quot;:1        }    ],    \&quot;workload\&quot;:[        {            \&quot;podCount\&quot;:1,            \&quot;serviceConfig\&quot;:null,            \&quot;name\&quot;:\&quot;nginx\&quot;,            \&quot;podSpec\&quot;:{                \&quot;containers\&quot;:[                    {                        \&quot;name\&quot;:\&quot;android\&quot;,                        \&quot;image\&quot;:\&quot;edge-registry.alicdn.com/test/nginx\&quot;                    }                ]            },            \&quot;count\&quot;:1        }    ]}</para>
+        /// <para>{&quot;appMetaData&quot;:{        &quot;appName&quot;:&quot;nginx&quot;,        &quot;clusterName&quot;:&quot;poc&quot;,        &quot;appType&quot;:&quot;Common&quot;,        &quot;description&quot;:&quot; test service&quot;    },    &quot;resourceAttribute&quot;:{        &quot;resourceType&quot;:&quot;&quot;,        &quot;instanceSpec&quot;:&quot;ens.sn1.tiny&quot;,        &quot;systemDiskSize&quot;:20,        &quot;dataDiskSize&quot;:0,        &quot;bandwithOut&quot;:10,        &quot;areaLevel&quot;:&quot;National&quot;,        &quot;netSecurityStrategy&quot;:null,        &quot;initConfig&quot;:null    },    &quot;resourceSelector&quot;:[        {            &quot;count&quot;:1        }    ],    &quot;workload&quot;:[        {            &quot;podCount&quot;:1,            &quot;serviceConfig&quot;:null,            &quot;name&quot;:&quot;nginx&quot;,            &quot;podSpec&quot;:{                &quot;containers&quot;:[                    {                        &quot;name&quot;:&quot;android&quot;,                        &quot;image&quot;:&quot;edge-registry.alicdn.com/test/nginx&quot;                    }                ]            },            &quot;count&quot;:1        }    ]}</para>
         /// </summary>
         [NameInMap("Template")]
         [Validation(Required=false)]

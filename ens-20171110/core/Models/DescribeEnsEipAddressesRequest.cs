@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeEnsEipAddressesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the EIP instance. You can specify up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).</para>
+        /// <para>The instance IDs of the EIP instances to query. You can specify up to 50 EIP instance IDs, separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>eip-5q9uwkd9bznjpxz8hr6cirnjk</para>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The type of the cloud service instance to attach. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para><b>EnsInstance</b>: ENS instance in a VPC.</para>
+        /// <item><description><para><b>EnsInstance</b>: VPC-connected ENS instance.</para>
         /// </description></item>
         /// <item><description><para><b>SlbInstance</b>: load balancing instance.</para>
         /// </description></item>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string AssociatedInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the EIP. You can specify up to 50 IP addresses. Separate multiple IP addresses with commas (,).</para>
+        /// <para>The IP addresses of the EIPs to query. You can specify up to 50 IP addresses, separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>120.XXX.XXX.4</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string EnsRegionId { get; set; }
 
         /// <summary>
-        /// <para>The array of ENS edge zone IDs. The array must contain 1 to 100 IDs.</para>
+        /// <para>The array of ENS edge zone IDs. Array length: 1 to 100.</para>
         /// </summary>
         [NameInMap("EnsRegionIds")]
         [Validation(Required=false)]
@@ -85,8 +85,10 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>Specifies whether to enable ICMP echo reply. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: ICMP echo reply is enabled. This is the default value.</description></item>
-        /// <item><description><b>false</b>: ICMP echo reply is disabled.</description></item>
+        /// <item><description><para><b>true</b> (default): Enabled.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: Disabled.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -99,7 +101,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The lock reason. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>financial</b>: The EIP is locked due to an overdue payment.</description></item>
+        /// <item><description>financial: The instance is locked due to overdue payments.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -120,7 +122,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paging query. Maximum value: 100. Default value: 10.</para>
+        /// <para>The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -148,10 +150,14 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <summary>
         /// <para>The status of the EIP. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Associating</b>: The EIP is being associated.</description></item>
-        /// <item><description><b>Unassociating</b>: The EIP is being disassociated.</description></item>
-        /// <item><description><b>InUse</b>: The EIP is allocated.</description></item>
-        /// <item><description><b>Available</b>: The EIP is available.</description></item>
+        /// <item><description><para><b>Associating</b>: Being associated.</para>
+        /// </description></item>
+        /// <item><description><para><b>Unassociating</b>: Being disassociated.</para>
+        /// </description></item>
+        /// <item><description><para><b>InUse</b>: Allocated.</para>
+        /// </description></item>
+        /// <item><description><para><b>Available</b>: Available.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

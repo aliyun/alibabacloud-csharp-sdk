@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The cluster onboarding script.</para>
+        /// <para>The cluster access script.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Y2QgWnhiU0o=</para>

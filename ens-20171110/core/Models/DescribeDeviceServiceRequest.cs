@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string AppId { get; set; }
 
         /// <summary>
-        /// <para>Invalid parameter.</para>
+        /// <para>This parameter is invalid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-chongqing-10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string OrderId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ENS edge node.</para>
+        /// <para>The Edge Node Service (ENS) edge node ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-chongqing-11</para>

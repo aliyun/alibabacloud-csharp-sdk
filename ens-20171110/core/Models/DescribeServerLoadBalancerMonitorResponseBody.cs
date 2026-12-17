@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
 {
     public class DescribeServerLoadBalancerMonitorResponseBody : TeaModel {
         /// <summary>
-        /// <para>Id of the request。</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAE90880-4970-4D81-A534-A6C0F3631F74</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The array of objects.</para>
+        /// <para>The array object.</para>
         /// </summary>
         [NameInMap("ServerLoadBalancerMonitorData")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public int? Acc { get; set; }
 
             /// <summary>
-            /// <para>The log business time. The log collection granularity is 1 minute.</para>
+            /// <para>The business time of the log. The log collection granularity is 1 minute. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-09-15 16:00:00</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string LoadBalancerId { get; set; }
 
             /// <summary>
-            /// <para>The load balancing instance name.</para>
+            /// <para>The name of the load balancing instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>esk-edge-service-lb-a34****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string LoadBalancerName { get; set; }
 
             /// <summary>
-            /// <para>The load balancing instance specification.</para>
+            /// <para>The specification of the load balancing instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>elb.s2.medium</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public int? Reqs5xx { get; set; }
 
             /// <summary>
-            /// <para>The average request latency. Unit: milliseconds.</para>
+            /// <para>The average request duration, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1404</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
             public string Vip { get; set; }
 
             /// <summary>
-            /// <para>The tunnel ID.</para>
+            /// <para>The tunnel identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3018</para>

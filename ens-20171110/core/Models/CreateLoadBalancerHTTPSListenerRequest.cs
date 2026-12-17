@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Ens20171110.Models
         /// <para>The listener port that is used to redirect HTTP requests to HTTPS.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>0</para>
+        /// <para>443</para>
         /// </summary>
         [NameInMap("ForwardPort")]
         [Validation(Required=false)]
