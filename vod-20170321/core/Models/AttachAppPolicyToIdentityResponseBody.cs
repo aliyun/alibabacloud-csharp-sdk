@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 {
     public class AttachAppPolicyToIdentityResponseBody : TeaModel {
         /// <summary>
-        /// <para>The Policy Name of the failed policy.</para>
+        /// <para>The failed policy names.</para>
         /// </summary>
         [NameInMap("FailedPolicyNames")]
         [Validation(Required=false)]

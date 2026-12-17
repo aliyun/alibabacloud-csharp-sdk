@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 {
     public class BatchGetMediaInfosResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of media asset IDs for which operations are forbidden. This is typically caused by a lack of multi-application permissions. For more information, see <a href="https://help.aliyun.com/document_detail/113600.html">Multi-application</a>.</para>
+        /// <para>The list of media asset IDs for which operations are forbidden. This is usually because you do not have the required permissions for the multi-application feature. For more information, see <a href="https://help.aliyun.com/document_detail/113600.html">Multi-application</a>.</para>
         /// </summary>
         [NameInMap("ForbiddenMediaIds")]
         [Validation(Required=false)]
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string CoverURL { get; set; }
 
                 /// <summary>
-                /// <para>The time when the audio or video file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
+                /// <para>The time when the audio or video file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2017-11-14T09:15:50Z</para>
@@ -101,10 +101,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline viewing. For more information, see <a href="https://help.aliyun.com/document_detail/86107.html">Offline download</a>. Valid values:</para>
+                /// <para>The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline playback. For more information, see <a href="https://help.aliyun.com/document_detail/86107.html">Offline download</a>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>on</b>: The offline download feature is enabled.</description></item>
-                /// <item><description><b>off</b>: The offline download feature is disabled.</description></item>
+                /// <item><description><b>on</b>: Enabled. Offline download is allowed.</description></item>
+                /// <item><description><b>off</b>: Disabled. Offline download is not allowed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string MediaId { get; set; }
 
                 /// <summary>
-                /// <para>The time when the audio or video file was last updated. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
+                /// <para>The time when the audio or video file was last updated. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2017-06-26T06:38:48Z</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string ModificationTime { get; set; }
 
                 /// <summary>
-                /// <para>The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within the user dimension.</para>
+                /// <para>The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within a user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123-123</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <list type="bullet">
                 /// <item><description><b>Processing</b>: The media asset is being restored.</description></item>
                 /// <item><description><b>Success</b>: The media asset is restored.</description></item>
-                /// <item><description><b>Failed</b>: The restoration failed.</description></item>
+                /// <item><description><b>Failed</b>: The media asset failed to be restored.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string RestoreStatus { get; set; }
 
                 /// <summary>
-                /// <para>The array of video snapshot URLs.</para>
+                /// <para>The array of URLs for video snapshots.</para>
                 /// </summary>
                 [NameInMap("Snapshots")]
                 [Validation(Required=false)]
@@ -180,10 +180,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <para>The video status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>Uploading</b>: The video is being uploaded.</description></item>
-                /// <item><description><b>UploadFail</b>: The upload failed.</description></item>
-                /// <item><description><b>UploadSucc</b>: The upload is complete.</description></item>
+                /// <item><description><b>UploadFail</b>: The video failed to be uploaded.</description></item>
+                /// <item><description><b>UploadSucc</b>: The video is uploaded.</description></item>
                 /// <item><description><b>Transcoding</b>: The video is being transcoded.</description></item>
-                /// <item><description><b>TranscodeFail</b>: The transcoding failed.</description></item>
+                /// <item><description><b>TranscodeFail</b>: The video failed to be transcoded.</description></item>
                 /// <item><description><b>Blocked</b>: The video is blocked.</description></item>
                 /// <item><description><b>Normal</b>: The video is normal.</description></item>
                 /// </list>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Channels { get; set; }
 
                     /// <summary>
-                    /// <para>The long name of the codec.</para>
+                    /// <para>The long name of the codec format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AAC (Advanced Audio Coding)</para>
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string CodecLongName { get; set; }
 
                     /// <summary>
-                    /// <para>The short name of the codec.</para>
+                    /// <para>The short name of the codec format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>aac</para>
@@ -377,7 +377,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Duration { get; set; }
 
                     /// <summary>
-                    /// <para>The index of the audio stream, which indicates the position of the audio stream in all media streams.</para>
+                    /// <para>The index of the audio stream, which identifies the position of the audio stream in all media streams.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -407,7 +407,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string NumFrames { get; set; }
 
                     /// <summary>
-                    /// <para>The sampling format.</para>
+                    /// <para>The sample format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>fltp</para>
@@ -427,7 +427,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string SampleRate { get; set; }
 
                     /// <summary>
-                    /// <para>The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
+                    /// <para>The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2017-01-11T12:00:00Z</para>
@@ -459,7 +459,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Bitrate { get; set; }
 
                 /// <summary>
-                /// <para>The time when the file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
+                /// <para>The time when the file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2017-11-14T09:15:50Z</para>
@@ -479,7 +479,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Duration { get; set; }
 
                 /// <summary>
-                /// <para>The MD5 hash value of the source file.</para>
+                /// <para>The MD5 hash of the source file.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>6d5f8c9a3b2e1d4c7a8b9c0d1e2f3a4b</para>
                 /// </summary>
                 [NameInMap("FileMD5")]
                 [Validation(Required=false)]
@@ -506,7 +509,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string FileURL { get; set; }
 
                 /// <summary>
-                /// <para>The frame rate of the file. Unit: frames per second.</para>
+                /// <para>The frame rate of the file, in frames per second.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>25.0000</para>
@@ -550,7 +553,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <list type="bullet">
                 /// <item><description><b>Uploading</b>: The file is being uploaded. This is the initial status of the file.</description></item>
                 /// <item><description><b>Normal</b>: The file is uploaded.</description></item>
-                /// <item><description><b>UploadFail</b>: The upload failed.</description></item>
+                /// <item><description><b>UploadFail</b>: The file failed to be uploaded.</description></item>
                 /// <item><description><b>Deleted</b>: The file is deleted.</description></item>
                 /// </list>
                 /// 
@@ -589,7 +592,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>The long name of the codec.</para>
+                    /// <para>The long name of the codec format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</para>
@@ -599,7 +602,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string CodecLongName { get; set; }
 
                     /// <summary>
-                    /// <para>The short name of the codec.</para>
+                    /// <para>The short name of the codec format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>h264</para>
@@ -679,7 +682,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string HDRType { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the video contains B-frames.</para>
+                    /// <para>Specifies whether the video has B-frames.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -699,7 +702,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Height { get; set; }
 
                     /// <summary>
-                    /// <para>The index of the video stream, which indicates the position of the video stream in all media streams.</para>
+                    /// <para>The index of the video stream, which identifies the position of the video stream in all media streams.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -759,7 +762,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Profile { get; set; }
 
                     /// <summary>
-                    /// <para>The rotation angle of the video. Value range: [0, 360).</para>
+                    /// <para>The rotation angle of the video. Valid values: [0, 360).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>90</para>
@@ -779,7 +782,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Sar { get; set; }
 
                     /// <summary>
-                    /// <para>The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</para>
+                    /// <para>The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2017-01-11T12:00:00Z</para>
@@ -830,7 +833,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public List<BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList> PlayInfoList { get; set; }
             public class BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList : TeaModel {
                 /// <summary>
-                /// <para>The color depth. The value is an integer.</para>
+                /// <para>The color bit depth. The value is an integer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8</para>
@@ -850,7 +853,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Bitrate { get; set; }
 
                 /// <summary>
-                /// <para>The short name of the codec.</para>
+                /// <para>The short name of the codec format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>h264</para>
@@ -860,7 +863,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string CodecName { get; set; }
 
                 /// <summary>
-                /// <para>The creation time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+                /// <para>The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-04-18T07:37:15Z</para>
@@ -872,16 +875,16 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <summary>
                 /// <para>The definition of the video stream. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>FD</b>: smooth</description></item>
-                /// <item><description><b>LD</b>: standard definition</description></item>
-                /// <item><description><b>SD</b>: high definition</description></item>
-                /// <item><description><b>HD</b>: ultra-high definition</description></item>
-                /// <item><description><b>OD</b>: original quality</description></item>
-                /// <item><description><b>2K</b>: 2K</description></item>
-                /// <item><description><b>4K</b>: 4K</description></item>
-                /// <item><description><b>SQ</b>: standard audio quality</description></item>
-                /// <item><description><b>HQ</b>: high audio quality</description></item>
-                /// <item><description><b>AUTO</b>: adaptive bitrate</description></item>
+                /// <item><description><b>FD</b>: Smooth.</description></item>
+                /// <item><description><b>LD</b>: Standard definition.</description></item>
+                /// <item><description><b>SD</b>: High definition.</description></item>
+                /// <item><description><b>HD</b>: Ultra high definition.</description></item>
+                /// <item><description><b>OD</b>: Original.</description></item>
+                /// <item><description><b>2K</b>: 2K.</description></item>
+                /// <item><description><b>4K</b>: 4K.</description></item>
+                /// <item><description><b>SQ</b>: Standard sound quality.</description></item>
+                /// <item><description><b>HQ</b>: High sound quality.</description></item>
+                /// <item><description><b>AUTO</b>: Adaptive bitrate.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -904,8 +907,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <summary>
                 /// <para>Specifies whether the media stream is encrypted. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: no</description></item>
-                /// <item><description><b>1</b>: yes</description></item>
+                /// <item><description><b>0</b>: No.</description></item>
+                /// <item><description><b>1</b>: Yes.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -918,10 +921,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <summary>
                 /// <para>The encryption mode of the media stream. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>License</b>: local decryption mode</description></item>
+                /// <item><description><b>License</b>: Local decryption mode.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>If the encryption mode is <b>License</b>, the stream can only be played by using the ApsaraVideo Player SDK.</para>
+                /// <para>If the encryption mode is <b>License</b>, the video can be played only by using the ApsaraVideo Player SDK.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -934,11 +937,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <summary>
                 /// <para>The encryption type of the media stream. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>AliyunVoDEncryption</b>: Alibaba Cloud video encryption</description></item>
-                /// <item><description><b>HLSEncryption</b>: HLS encryption</description></item>
+                /// <item><description><b>AliyunVoDEncryption</b>: Alibaba Cloud video encryption.</description></item>
+                /// <item><description><b>HLSEncryption</b>: HLS encryption.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>If the encryption type is <b>AliyunVoDEncryption</b>, the stream can only be played by using the ApsaraVideo Player SDK.</para>
+                /// <para>If the encryption type is <b>AliyunVoDEncryption</b>, the video can be played only by using the ApsaraVideo Player SDK.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -949,10 +952,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string EncryptType { get; set; }
 
                 /// <summary>
-                /// <para>The format of the media stream.</para>
+                /// <para>The format of the media stream. </para>
                 /// <list type="bullet">
-                /// <item><description>If the media file is a video, valid values are <b>mp4</b> and <b>m3u8</b>.</description></item>
-                /// <item><description>If the media file is audio-only, the valid value is <b>mp3</b>.</description></item>
+                /// <item><description>If the media file is a video, the value is <b>mp4</b> or <b>m3u8</b>.</description></item>
+                /// <item><description>If the media file is audio-only, the value is <b>mp3</b>.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -991,7 +994,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string HDRType { get; set; }
 
                 /// <summary>
-                /// <para>The height of the media stream. Unit: pixels.</para>
+                /// <para>The height of the media stream. Unit: px.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>640</para>
@@ -1001,7 +1004,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public long? Height { get; set; }
 
                 /// <summary>
-                /// <para>The custom watermark information for the copyright watermark. This field is returned only when <c>JobType</c> is set to <c>2</c>.</para>
+                /// <para>The custom watermark information of the copyright watermark. This field is returned only when JobType is 2.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CopyrightMarkTest</para>
@@ -1023,8 +1026,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <summary>
                 /// <para>The digital watermarking type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: tracing watermark</description></item>
-                /// <item><description><b>2</b>: copyright watermark</description></item>
+                /// <item><description><b>1</b>: Tracing watermark.</description></item>
+                /// <item><description><b>2</b>: Copyright watermark.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1035,7 +1038,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public int? JobType { get; set; }
 
                 /// <summary>
-                /// <para>The update time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+                /// <para>The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-04-20T06:32:19Z</para>
@@ -1047,9 +1050,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <summary>
                 /// <para>The transcoding type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: standard transcoding</description></item>
-                /// <item><description><b>1.0</b>: Narrowband HD 1.0 transcoding</description></item>
-                /// <item><description><b>2.0</b>: Narrowband HD 2.0 transcoding</description></item>
+                /// <item><description><b>0</b>: Standard transcoding.</description></item>
+                /// <item><description><b>1.0</b>: Narrowband HD 1.0 transcoding.</description></item>
+                /// <item><description><b>2.0</b>: Narrowband HD 2.0 transcoding.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1077,7 +1080,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public long? Size { get; set; }
 
                 /// <summary>
-                /// <para>The output specification of video transcoding. For more information about the valid values and descriptions, see <a href="~~124671#section-6bv-l0g-opq~~">Output specifications: Specification</a>.</para>
+                /// <para>The output specification of the audio and video transcoding. For more information about the valid values and descriptions, see <a href="~~124671#section-6bv-l0g-opq~~">Output specifications: Specification</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>H264.LD</para>
@@ -1090,7 +1093,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 /// <para>The status of the media stream. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>Normal</b>: The stream is in the normal state. This state marks the latest transcoded stream for each definition and format.</description></item>
-                /// <item><description><b>Invisible</b>: The stream is in the invisible state. If multiple transcoded streams exist for the same definition and format, only the latest stream is marked as Normal, and the other streams are marked as Invisible.</description></item>
+                /// <item><description><b>Invisible</b>: The stream is in the invisible state. If multiple duplicate transcoded streams exist for the same definition and format, only the latest stream is marked as normal, and the other streams are marked as invisible.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1101,8 +1104,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The type of the media stream.
-                /// If the media stream is a video, the value is <b>video</b>. If the media stream is audio-only, the value is <b>audio</b>.</para>
+                /// <para>The type of the media stream. If the media stream is a video, the value is <b>video</b>. If the media stream is audio-only, the value is <b>audio</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>video</para>
@@ -1142,7 +1144,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string WatermarkId { get; set; }
 
                 /// <summary>
-                /// <para>The width of the media stream. Unit: pixels.</para>
+                /// <para>The width of the media stream. Unit: px.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>360</para>

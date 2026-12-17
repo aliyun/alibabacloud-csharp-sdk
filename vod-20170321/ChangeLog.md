@@ -1,3 +1,7 @@
+2026-12-17 Version: 3.15.1
+- Update API SetDefaultTranscodeTemplateGroup: add request parameters AppId.
+
+
 2026-11-27 Version: 3.15.0
 - Generated csharp 2017-03-21 for vod.
 

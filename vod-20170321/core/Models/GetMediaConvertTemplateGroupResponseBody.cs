@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup TranscodeTemplateGroup { get; set; }
         public class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup : TeaModel {
             /// <summary>
-            /// <para>The application ID. Default value: <b>app-1000000</b>. For more information, see <a href="https://help.aliyun.com/document_detail/113600.html">Multiple applications</a>.</para>
+            /// <para>The application ID. Default value: <b>app-1000000</b>. For more information, see <a href="https://help.aliyun.com/document_detail/113600.html">Multi-application</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app-****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</para>
+            /// <para>The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-10T08:00:00Z</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string GroupConfig { get; set; }
 
             /// <summary>
-            /// <para>The modification time. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</para>
+            /// <para>The modification time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-10T08:00:00Z</para>
@@ -77,7 +77,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The type of the template group, which is determined by the purpose of the first template in the group. Valid values: <b>Normal</b>: normal transcoding template group. <b>VideoPackage</b>: video packaging template group.</para>
+            /// <para>The type of the template group, which is determined by the purpose of the first template in the group. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>Normal</b>: regular transcoding template group</description></item>
+            /// <item><description><b>VideoPackage</b>: video packaging template group</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>
@@ -104,7 +108,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public List<GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTranscodeTemplateList> TranscodeTemplateList { get; set; }
             public class GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTranscodeTemplateList : TeaModel {
                 /// <summary>
-                /// <para>The transcoding parameters for the audio stream. The value is a JSON string that includes Codec, Bitrate, Samplerate, and Channels. The default value of Codec is AAC.</para>
+                /// <para>The transcoding parameters for the audio stream. The value is a JSON string that includes parameters such as Codec (default value: AAC), Bitrate, Samplerate, and Channels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Codec&quot;:&quot;AAC&quot;,&quot;Bitrate&quot;:&quot;128&quot;,&quot;Samplerate&quot;:&quot;44100&quot;}</para>
@@ -114,7 +118,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Audio { get; set; }
 
                 /// <summary>
-                /// <para>The container format configuration. The value is a JSON string that includes Format. Valid values for Format: mp4, m3u8, and mpd.</para>
+                /// <para>The container format configuration. The value is a JSON string that contains the Format parameter. Valid values of Format: mp4, m3u8, and mpd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Format&quot;:&quot;m3u8&quot;}</para>
@@ -134,7 +138,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Definition { get; set; }
 
                 /// <summary>
-                /// <para>The encryption configuration. The value is a JSON string that includes EncryptType and EncryptConfig.</para>
+                /// <para>The encryption configuration. The value is a JSON string that includes parameters such as EncryptType and EncryptConfig.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;EncryptType&quot;:&quot;Private&quot;}</para>
@@ -144,7 +148,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string EncryptSetting { get; set; }
 
                 /// <summary>
-                /// <para>The muxing parameters. The value is a JSON string. When you generate an m3u8 file, you can set Segment.Duration to specify the segment duration.</para>
+                /// <para>The muxing parameters. The value is a JSON string. When you generate an M3U8 file, you can set the segment duration by using the Segment.Duration parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Segment&quot;:{&quot;Duration&quot;:&quot;10&quot;}}</para>
@@ -154,7 +158,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string MuxConfig { get; set; }
 
                 /// <summary>
-                /// <para>The packaging configuration. The value is a JSON string that includes PackageType. This parameter is used for video and subtitle packaging templates.</para>
+                /// <para>The packaging configuration. The value is a JSON string that is used for video and subtitle packaging templates and includes parameters such as PackageType.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;PackageType&quot;:&quot;HLSPackage&quot;}</para>
@@ -164,7 +168,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string PackageSetting { get; set; }
 
                 /// <summary>
-                /// <para>The list of subtitle configurations. The value is a JSON string array.</para>
+                /// <para>The list of subtitle configurations. The value is an array of JSON strings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;Language&quot;:&quot;eng&quot;}]</para>
@@ -184,7 +188,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string TemplateName { get; set; }
 
                 /// <summary>
-                /// <para>The general transcoding configuration. The value is a JSON string that includes TransMode and other parameters.</para>
+                /// <para>The general transcoding configuration. The value is a JSON string that includes parameters such as TransMode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;TransMode&quot;:&quot;ONE&quot;}</para>
@@ -204,7 +208,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string TranscodeTemplateId { get; set; }
 
                 /// <summary>
-                /// <para>The templatetype. Valid values: <b>Normal</b>: normal transcoding template. <b>VideoPackage</b>: video packaging template. <b>SubtitlePackage</b>: subtitle packaging template.</para>
+                /// <para>The template type. Valid values: <b>Normal</b>: regular transcoding template. <b>VideoPackage</b>: video packaging template. <b>SubtitlePackage</b>: subtitle packaging template.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Normal</para>
@@ -214,7 +218,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The transcoding parameters for the video stream. The value is a JSON string that includes Codec, Bitrate, Width, Height, and Fps. The default value of Codec is H.264.</para>
+                /// <para>The transcoding parameters for the video stream. The value is a JSON string that includes parameters such as Codec (default value: H.264), Bitrate, Width, Height, and Fps.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;Codec&quot;:&quot;H.264&quot;,&quot;Bitrate&quot;:&quot;2000&quot;,&quot;Width&quot;:&quot;1280&quot;,&quot;Height&quot;:&quot;720&quot;}</para>

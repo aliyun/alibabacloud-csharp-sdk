@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Channels { get; set; }
 
                 /// <summary>
-                /// <para>The long name of the codec format.</para>
+                /// <para>The full name of the codec format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AAC (Advanced Audio Coding)</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string SampleRate { get; set; }
 
                 /// <summary>
-                /// <para>The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
+                /// <para>The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2017-01-11T12:00:00Z</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Bitrate { get; set; }
 
             /// <summary>
-            /// <para>The time when the file was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
+            /// <para>The time when the file was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-11-14T09:15:50Z</para>
@@ -221,6 +221,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 
             /// <summary>
             /// <para>The MD5 hash of the source file.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>6d5f8c9a3b2e1d4c7a8b9c0d1e2f3a4b</para>
             /// </summary>
             [NameInMap("FileMD5")]
             [Validation(Required=false)]
@@ -267,13 +270,13 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public long? Height { get; set; }
 
             /// <summary>
-            /// <para>The output URL type. Valid values:</para>
+            /// <para>The type of the output URL. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>oss</b>: the back-to-origin URL.</description></item>
             /// <item><description><b>cdn</b> (default): the accelerated URL.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>Only OSS URLs for MP4 playback are supported.</para>
+            /// <para>Only OSS URLs for MP4 files are supported.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -286,10 +289,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <summary>
             /// <para>The preprocessing status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>UnPreprocess</b>: Not preprocessed.</description></item>
-            /// <item><description><b>Preprocessing</b>: Being preprocessed.</description></item>
-            /// <item><description><b>PreprocessSucceed</b>: Preprocessed.</description></item>
-            /// <item><description><b>PreprocessFailed</b>: Preprocessing failed.</description></item>
+            /// <item><description><b>UnPreprocess</b>: The file is not preprocessed.</description></item>
+            /// <item><description><b>Preprocessing</b>: The file is being preprocessed.</description></item>
+            /// <item><description><b>PreprocessSucceed</b>: The file is preprocessed.</description></item>
+            /// <item><description><b>PreprocessFailed</b>: The file fails to be preprocessed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -310,11 +313,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string RestoreExpiration { get; set; }
 
             /// <summary>
-            /// <para>The media asset restoration status. Valid values:</para>
+            /// <para>The restoration status of the media asset. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Processing</b>: Restoring.</description></item>
             /// <item><description><b>Success</b>: Restored.</description></item>
-            /// <item><description><b>Failed</b>: Restoration failed.</description></item>
+            /// <item><description><b>Failed</b>: The restoration failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -351,13 +354,13 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The media asset storage class. Valid values:</para>
+            /// <para>The storage class of the media asset. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Standard</b>: Standard.</description></item>
-            /// <item><description><b>IA</b>: Infrequent Access for media assets.</description></item>
+            /// <item><description><b>IA</b>: Infrequent access for media assets.</description></item>
             /// <item><description><b>Archive</b>: Archive for media assets.</description></item>
             /// <item><description><b>ColdArchive</b>: Cold Archive for media assets.</description></item>
-            /// <item><description><b>SourceIA</b>: Infrequent Access for source files.</description></item>
+            /// <item><description><b>SourceIA</b>: Infrequent access for source files.</description></item>
             /// <item><description><b>SourceArchive</b>: Archive for source files.</description></item>
             /// <item><description><b>SourceColdArchive</b>: Cold Archive for source files.</description></item>
             /// <item><description><b>Changing</b>: The storage class of the media asset is being changed.</description></item>
@@ -409,7 +412,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Bitrate { get; set; }
 
                 /// <summary>
-                /// <para>The long name of the codec format.</para>
+                /// <para>The full name of the codec format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</para>
@@ -599,7 +602,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Sar { get; set; }
 
                 /// <summary>
-                /// <para>The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
+                /// <para>The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2017-01-11T12:00:00Z</para>

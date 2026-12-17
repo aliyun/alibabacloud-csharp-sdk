@@ -96,9 +96,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <summary>
             /// <para>The type of the media asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>video</b>: video</description></item>
-            /// <item><description><b>audio</b>: audio-only</description></item>
-            /// <item><description><b>image</b>: image</description></item>
+            /// <item><description><b>video</b>: video.</description></item>
+            /// <item><description><b>audio</b>: audio-only.</description></item>
+            /// <item><description><b>image</b>: image.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,24 +129,24 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The array of snapshot URLs for the media asset.</para>
+            /// <para>The URLs of the media asset snapshots.</para>
             /// </summary>
             [NameInMap("Snapshots")]
             [Validation(Required=false)]
             public List<string> Snapshots { get; set; }
 
             /// <summary>
-            /// <para>The sprite configuration.</para>
+            /// <para>The sprite configurations.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>{&quot;pad&quot;:&quot;1&quot;,&quot;color&quot;:&quot;kqpde&quot;,&quot;num&quot;:&quot;74&quot;,&quot;tm&quot;:&quot;21&quot;,&quot;mgin&quot;:&quot;9&quot;,&quot;lines&quot;:&quot;91&quot;,&quot;cols&quot;:&quot;95&quot;,&quot;wd&quot;:&quot;904&quot;,&quot;hg&quot;:&quot;57&quot;}</para>
             /// </summary>
             [NameInMap("SpriteConfig")]
             [Validation(Required=false)]
             public string SpriteConfig { get; set; }
 
             /// <summary>
-            /// <para>The array of sprite URLs for the media asset.</para>
+            /// <para>The URLs of the media asset sprites.</para>
             /// </summary>
             [NameInMap("Sprites")]
             [Validation(Required=false)]

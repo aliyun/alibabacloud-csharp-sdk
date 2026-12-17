@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 {
     public class AddManifestEditTemplateResponseBody : TeaModel {
         /// <summary>
-        /// <para><b>The request ID.</b></para>
+        /// <para><b>The ID of the request.</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>req-001</para>
+        /// <para>25818875-5F78-4AF6-D7393642CA58****</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         /// <para><b>The ID of the new template.</b></para>
         /// 
         /// <b>Example:</b>
-        /// <para>met-abc123</para>
+        /// <para>9c6581d59240de5e258ffa4c71a3e01b</para>
         /// </summary>
         [NameInMap("TemplateId")]
         [Validation(Required=false)]

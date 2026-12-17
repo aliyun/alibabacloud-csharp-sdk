@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 {
     public class GetJobDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the AI task. This field has a value only when TaskType is AI.</para>
+        /// <para>The detailed information about the AI task. This field has a value only when TaskType is set to AI.</para>
         /// </summary>
         [NameInMap("AIJobDetail")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The job ID.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5c9dff751ba**********59d50a967f5</para>
@@ -97,8 +97,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <summary>
             /// <para>The trigger method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Auto: Automatically triggered by a workflow.</description></item>
-            /// <item><description>Manual: Manually submitted.</description></item>
+            /// <item><description>Auto: The task is automatically triggered by a workflow.</description></item>
+            /// <item><description>Manual: The task is manually submitted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6708D849-F109-1A6C-AC91-************</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The details of the snapshot task. This field has a value only when JobType is Snapshot.</para>
+        /// <para>The detailed information about the snapshot task. This field has a value only when JobType is set to Snapshot.</para>
         /// </summary>
         [NameInMap("SnapshotJobDetail")]
         [Validation(Required=false)]
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The job ID.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>63df12s0**********4hdq249t82kr91</para>
@@ -215,8 +215,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <summary>
             /// <para>The trigger method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Auto: Automatically triggered by a workflow.</description></item>
-            /// <item><description>Manual: Manually submitted.</description></item>
+            /// <item><description>Auto: The task is automatically triggered by a workflow.</description></item>
+            /// <item><description>Manual: The task is manually submitted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         }
 
         /// <summary>
-        /// <para>The details of the transcoding task. This field has a value only when JobType is Transcode.</para>
+        /// <para>The detailed information about the transcoding task. This field has a value only when JobType is set to Transcode.</para>
         /// </summary>
         [NameInMap("TranscodeJobDetail")]
         [Validation(Required=false)]
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Definition { get; set; }
 
             /// <summary>
-            /// <para>The job ID.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2dc1634e**********3f1d22d1a0174e</para>
@@ -300,9 +300,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <list type="bullet">
             /// <item><description>Submitted: The task is submitted.</description></item>
             /// <item><description>Transcoding: The task is being transcoded.</description></item>
-            /// <item><description>TranscodeSuccess: Transcoding succeeded.</description></item>
-            /// <item><description>TranscodeFail: Transcoding failed.</description></item>
-            /// <item><description>TranscodeCancelled: Transcoding is canceled.</description></item>
+            /// <item><description>TranscodeSuccess: The task is transcoded.</description></item>
+            /// <item><description>TranscodeFail: The task failed to be transcoded.</description></item>
+            /// <item><description>TranscodeCancelled: The transcoding task is canceled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -345,7 +345,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         }
 
         /// <summary>
-        /// <para>The details of the workflow task. This field has a value only when TaskType is Workflow.</para>
+        /// <para>The detailed information about the workflow task. This field has a value only when TaskType is set to Workflow.</para>
         /// </summary>
         [NameInMap("WorkflowTaskDetail")]
         [Validation(Required=false)]
@@ -400,7 +400,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The job ID.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>46ecc024******92c8e26237e51</para>
@@ -492,7 +492,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The workflow type. By default, this field is not populated.</para>
+                /// <para>The workflow type. This field is not populated by default.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Transcode</para>
                 /// </summary>
                 [NameInMap("Type")]
                 [Validation(Required=false)]

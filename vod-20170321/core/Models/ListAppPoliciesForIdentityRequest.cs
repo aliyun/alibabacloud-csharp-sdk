@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         /// <summary>
         /// <para>The identity name.</para>
         /// <list type="bullet">
-        /// <item><description>If IdentityType is set to RamUser, specify the Resource Access Management (RAM) user ID.</description></item>
-        /// <item><description>If IdentityType is set to RamRole, specify the role name.</description></item>
+        /// <item><description>If the type is RamUser, specify the RAM user ID.</description></item>
+        /// <item><description>If the type is RamRole, specify the role name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,8 +36,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         /// <summary>
         /// <para>The identity type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>RamUser</b>: Resource Access Management (RAM) user.</description></item>
-        /// <item><description><b>RamRole</b>: RAM role.</description></item>
+        /// <item><description><b>RamUser</b>: RAM user</description></item>
+        /// <item><description><b>RamRole</b>: RAM role</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

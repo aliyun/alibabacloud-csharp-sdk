@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The time when the application policy was granted to the role. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The time when the application policy granted to the role was created. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2019-01-01T01:01:01Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The time when the application policy granted to the role was last modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The time when the application policy granted to the role was modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2019-01-01T01:08:01Z</para>
@@ -72,8 +72,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <summary>
             /// <para>The policy type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>System</b>: system policy.</description></item>
-            /// <item><description><b>Custom</b>: user-defined policy.</description></item>
+            /// <item><description><b>System</b>: system policy</description></item>
+            /// <item><description><b>Custom</b>: custom policy</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <para>The policy value.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>{&quot;Version&quot;:1,&quot;Statement&quot;:[{&quot;Action&quot;:&quot;<em>&quot;,&quot;Resource&quot;:&quot;dnh:</em>&quot;,&quot;Effect&quot;:&quot;Vvxge&quot;}]}</para>
             /// </summary>
             [NameInMap("PolicyValue")]
             [Validation(Required=false)]

@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The status of the template. Valid values: <b>1</b>: enabled. <b>0</b>: disabled.</para>
+            /// <para>The status of the template. Valid values: <b>1</b> (enabled) and <b>0</b> (disabled).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

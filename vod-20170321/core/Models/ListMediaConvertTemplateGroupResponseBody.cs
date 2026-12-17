@@ -97,7 +97,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The type of the template group. Valid values: <b>Normal</b>: normal transcoding template group; <b>VideoPackage</b>: video packaging template group.</para>
+            /// <para>The type of the template group. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>Normal</b>: normal transcoding template group</description></item>
+            /// <item><description><b>VideoPackage</b>: video packaging template group</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Normal</para>

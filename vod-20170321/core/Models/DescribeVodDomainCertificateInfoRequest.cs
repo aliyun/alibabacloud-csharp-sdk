@@ -20,6 +20,12 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         [Validation(Required=false)]
         public string DomainName { get; set; }
 
+        /// <summary>
+        /// <para>The internal version control parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>15682584300</para>
+        /// </summary>
         [NameInMap("HeraApiAutoVersion")]
         [Validation(Required=false)]
         public string HeraApiAutoVersion { get; set; }

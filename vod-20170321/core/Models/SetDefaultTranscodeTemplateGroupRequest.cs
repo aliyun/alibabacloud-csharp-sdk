@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 {
     public class SetDefaultTranscodeTemplateGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The transcoding template group ID.</para>
+        /// <para>The application ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>app-*</para>
+        /// </summary>
+        [NameInMap("AppId")]
+        [Validation(Required=false)]
+        public string AppId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the transcoding template group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public GetAIMediaAuditJobResponseBodyMediaAuditJob MediaAuditJob { get; set; }
         public class GetAIMediaAuditJobResponseBodyMediaAuditJob : TeaModel {
             /// <summary>
-            /// <para>The job error code. Check this field when the job status is fail.</para>
+            /// <para>The job error code. This field is applicable when the status is fail.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     /// <item><description><b>terrorism</b>: Terrorist content.</description></item>
                     /// <item><description><b>abuse</b>: Abuse.</description></item>
                     /// <item><description><b>porn</b>: Pornographic content.</description></item>
-                    /// <item><description><b>flood</b>: Flooding.</description></item>
+                    /// <item><description><b>flood</b>: Spam flooding.</description></item>
                     /// <item><description><b>contraband</b>: Contraband.</description></item>
                     /// <item><description><b>meaningless</b>: Meaningless.</description></item>
                     /// </list>
@@ -118,10 +118,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Score { get; set; }
 
                     /// <summary>
-                    /// <para>The review suggestion. Valid values:</para>
+                    /// <para>The review result suggestion. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>block</b>: Violation.</description></item>
-                    /// <item><description><b>review</b>: Suspected violation.</description></item>
+                    /// <item><description><b>review</b>: Suspected.</description></item>
                     /// <item><description><b>pass</b>: Passed.</description></item>
                     /// </list>
                     /// 
@@ -184,9 +184,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         /// <item><description><b>weapon</b>: Weapon.</description></item>
                         /// <item><description><b>politics</b>: Political content.</description></item>
                         /// <item><description><b>violence</b>: Violence.</description></item>
-                        /// <item><description><b>crowd</b>: Crowd.</description></item>
+                        /// <item><description><b>crowd</b>: Crowd gathering.</description></item>
                         /// <item><description><b>parade</b>: Parade.</description></item>
-                        /// <item><description><b>carcrash</b>: Car crash.</description></item>
+                        /// <item><description><b>carcrash</b>: Car crash scene.</description></item>
                         /// <item><description><b>flag</b>: Flag.</description></item>
                         /// <item><description><b>location</b>: Landmark.</description></item>
                         /// <item><description><b>others</b>: Others.</description></item>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         /// <para>When the scene is <b>logo</b>, valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>normal</b>: Normal.</description></item>
-                        /// <item><description><b>TV</b>: Regulated logo included.</description></item>
+                        /// <item><description><b>TV</b>: Controlled logo included.</description></item>
                         /// <item><description><b>trademark</b>: Trademark included.</description></item>
                         /// </list>
                         /// 
@@ -255,10 +255,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string Score { get; set; }
 
                         /// <summary>
-                        /// <para>The review suggestion. Valid values:</para>
+                        /// <para>The review result suggestion. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>block</b>: Violation.</description></item>
-                        /// <item><description><b>review</b>: Suspected violation.</description></item>
+                        /// <item><description><b>review</b>: Suspected.</description></item>
                         /// <item><description><b>pass</b>: Passed.</description></item>
                         /// </list>
                         /// 
@@ -272,10 +272,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     }
 
                     /// <summary>
-                    /// <para>The review suggestion. Valid values:</para>
+                    /// <para>The review result suggestion. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>block</b>: Violation.</description></item>
-                    /// <item><description><b>review</b>: Suspected violation.</description></item>
+                    /// <item><description><b>review</b>: Suspected.</description></item>
                     /// <item><description><b>pass</b>: Passed.</description></item>
                     /// </list>
                     /// 
@@ -328,10 +328,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                 public string Label { get; set; }
 
                 /// <summary>
-                /// <para>The review suggestion. Valid values:</para>
+                /// <para>The review result suggestion. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>block</b>: Violation.</description></item>
-                /// <item><description><b>review</b>: Suspected violation.</description></item>
+                /// <item><description><b>review</b>: Suspected.</description></item>
                 /// <item><description><b>pass</b>: Passed.</description></item>
                 /// </list>
                 /// 
@@ -365,7 +365,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     /// <item><description><b>spam</b>: Spam content.</description></item>
                     /// <item><description><b>ad</b>: Ad.</description></item>
                     /// <item><description><b>abuse</b>: Abuse.</description></item>
-                    /// <item><description><b>flood</b>: Flooding.</description></item>
+                    /// <item><description><b>flood</b>: Spam flooding.</description></item>
                     /// <item><description><b>contraband</b>: Contraband.</description></item>
                     /// <item><description><b>meaningless</b>: Meaningless.</description></item>
                     /// <item><description><b>normal</b>: Normal.</description></item>
@@ -399,10 +399,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public string Score { get; set; }
 
                     /// <summary>
-                    /// <para>The review suggestion. Valid values:</para>
+                    /// <para>The review result suggestion. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>block</b>: Violation.</description></item>
-                    /// <item><description><b>review</b>: Suspected violation.</description></item>
+                    /// <item><description><b>review</b>: Suspected.</description></item>
                     /// <item><description><b>pass</b>: Passed.</description></item>
                     /// </list>
                     /// 
@@ -525,10 +525,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string MaxScore { get; set; }
 
                         /// <summary>
-                        /// <para>The review suggestion. Valid values:</para>
+                        /// <para>The review result suggestion. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>block</b>: Violation.</description></item>
-                        /// <item><description><b>review</b>: Suspected violation.</description></item>
+                        /// <item><description><b>review</b>: Suspected.</description></item>
                         /// <item><description><b>pass</b>: Passed.</description></item>
                         /// </list>
                         /// 
@@ -540,7 +540,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The information about the video snapshots with the highest scores for the hit label.</para>
+                        /// <para>The information about the video snapshots with the highest scores under the hit label.</para>
                         /// </summary>
                         [NameInMap("TopList")]
                         [Validation(Required=false)]
@@ -604,7 +604,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     }
 
                     /// <summary>
-                    /// <para>The GreenEnhanced moderation result.</para>
+                    /// <para>The moderation result of the GreenEnhanced route.</para>
                     /// </summary>
                     [NameInMap("GreenEnhancedResult")]
                     [Validation(Required=false)]
@@ -612,27 +612,36 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     public class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResult : TeaModel {
                         /// <summary>
                         /// <para>The average confidence score of the hit frames. This parameter is not returned if no frames are hit.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>99.5</para>
                         /// </summary>
                         [NameInMap("AverageScore")]
                         [Validation(Required=false)]
                         public string AverageScore { get; set; }
 
                         /// <summary>
-                        /// <para>The aggregated count of violation labels, including Label (the Green label) and Count (the number of frames that hit the label).</para>
+                        /// <para>The aggregation of violation tag counts, including Label for the Green tag and Count for the number of hit frames for the tag.</para>
                         /// </summary>
                         [NameInMap("CounterList")]
                         [Validation(Required=false)]
                         public List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList> CounterList { get; set; }
                         public class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList : TeaModel {
                             /// <summary>
-                            /// <para>The number of video frames that correspond to the label.</para>
+                            /// <para>The number of video frames for the corresponding tag.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>10</para>
                             /// </summary>
                             [NameInMap("Count")]
                             [Validation(Required=false)]
                             public int? Count { get; set; }
 
                             /// <summary>
-                            /// <para>The moderation result label.</para>
+                            /// <para>The category of the moderation result.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>porn</para>
                             /// </summary>
                             [NameInMap("Label")]
                             [Validation(Required=false)]
@@ -641,7 +650,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         }
 
                         /// <summary>
-                        /// <para>The union of hit Green native labels, separated by commas, such as pornographic_adultContent_tii. If no labels are hit, the value is normal.</para>
+                        /// <para>The union of the hit native Green tags, which are concatenated by commas, such as pornographic_adultContent_tii. If no tags are hit, the value is normal.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>normal</para>
@@ -652,6 +661,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 
                         /// <summary>
                         /// <para>The highest confidence score of the hit frames. This parameter is not returned if no frames are hit.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>100</para>
                         /// </summary>
                         [NameInMap("MaxScore")]
                         [Validation(Required=false)]
@@ -668,21 +680,27 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The details of the hit frames, sorted in descending order of confidence score.</para>
+                        /// <para>The details of the hit frames, sorted by confidence score in descending order.</para>
                         /// </summary>
                         [NameInMap("TopList")]
                         [Validation(Required=false)]
                         public List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList> TopList { get; set; }
                         public class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList : TeaModel {
                             /// <summary>
-                            /// <para>The moderation category.</para>
+                            /// <para>The category of the moderation result.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>porn</para>
                             /// </summary>
                             [NameInMap("Label")]
                             [Validation(Required=false)]
                             public string Label { get; set; }
 
                             /// <summary>
-                            /// <para>The confidence score of the video snapshot that hits the label.</para>
+                            /// <para>The confidence score of the video snapshot that hit the label.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>99.5</para>
                             /// </summary>
                             [NameInMap("Score")]
                             [Validation(Required=false)]
@@ -690,6 +708,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 
                             /// <summary>
                             /// <para>The position of the video snapshot in the video.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>2026-01-02T03:04:05Z</para>
                             /// </summary>
                             [NameInMap("Timestamp")]
                             [Validation(Required=false)]
@@ -697,6 +718,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 
                             /// <summary>
                             /// <para>The URL of the video snapshot.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para><a href="https://example.com/audit/snapshot-00001.jpg">https://example.com/audit/snapshot-00001.jpg</a></para>
                             /// </summary>
                             [NameInMap("Url")]
                             [Validation(Required=false)]
@@ -742,7 +766,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string AverageScore { get; set; }
 
                         /// <summary>
-                        /// <para>The moderation categories and the number of video snapshots for each category.</para>
+                        /// <para>The categories of the moderation result and the number of video snapshots for each category.</para>
                         /// </summary>
                         [NameInMap("CounterList")]
                         [Validation(Required=false)]
@@ -759,13 +783,13 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                             public int? Count { get; set; }
 
                             /// <summary>
-                            /// <para>The moderation category. Valid values:</para>
+                            /// <para>The category of the moderation result. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description><b>normal</b>: normal</description></item>
-                            /// <item><description><b>meaningless</b>: the image contains no content, such as a black or white screen</description></item>
+                            /// <item><description><b>meaningless</b>: no content in the image, such as a black or white screen</description></item>
                             /// <item><description><b>PIP</b>: Picture-in-Picture (PiP)</description></item>
                             /// <item><description><b>smoking</b>: smoking</description></item>
-                            /// <item><description><b>drivelive</b>: live streaming inside a vehicle</description></item>
+                            /// <item><description><b>drivelive</b>: in-car live streaming</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -778,13 +802,13 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         }
 
                         /// <summary>
-                        /// <para>The moderation category. Valid values:</para>
+                        /// <para>The category of the moderation result. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>normal</b>: normal</description></item>
-                        /// <item><description><b>meaningless</b>: the image contains no content, such as a black or white screen</description></item>
+                        /// <item><description><b>meaningless</b>: no content in the image, such as a black or white screen</description></item>
                         /// <item><description><b>PIP</b>: Picture-in-Picture (PiP)</description></item>
                         /// <item><description><b>smoking</b>: smoking</description></item>
-                        /// <item><description><b>drivelive</b>: live streaming inside a vehicle</description></item>
+                        /// <item><description><b>drivelive</b>: in-car live streaming</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -805,11 +829,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string MaxScore { get; set; }
 
                         /// <summary>
-                        /// <para>The moderation suggestion. Valid values:</para>
+                        /// <para>The suggestion for the moderation result. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>block</b>: The content violates regulations.</description></item>
-                        /// <item><description><b>review</b>: The content is suspected of violating regulations.</description></item>
-                        /// <item><description><b>pass</b>: The content passes the moderation.</description></item>
+                        /// <item><description><b>review</b>: The content is suspected of a violation.</description></item>
+                        /// <item><description><b>pass</b>: The content passed the moderation.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -820,20 +844,20 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The information about the video snapshots with the highest scores for the hit label.</para>
+                        /// <para>The information about the video snapshots with the highest scores under the hit label.</para>
                         /// </summary>
                         [NameInMap("TopList")]
                         [Validation(Required=false)]
                         public List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList> TopList { get; set; }
                         public class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList : TeaModel {
                             /// <summary>
-                            /// <para>The moderation category. Valid values:</para>
+                            /// <para>The category of the moderation result. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description><b>normal</b>: normal</description></item>
-                            /// <item><description><b>meaningless</b>: the image contains no content, such as a black or white screen</description></item>
+                            /// <item><description><b>meaningless</b>: no content in the image, such as a black or white screen</description></item>
                             /// <item><description><b>PIP</b>: Picture-in-Picture (PiP)</description></item>
                             /// <item><description><b>smoking</b>: smoking</description></item>
-                            /// <item><description><b>drivelive</b>: live streaming inside a vehicle</description></item>
+                            /// <item><description><b>drivelive</b>: in-car live streaming</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -895,7 +919,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string AverageScore { get; set; }
 
                         /// <summary>
-                        /// <para>The moderation categories and the number of video snapshots for each category.</para>
+                        /// <para>The categories of the moderation result and the number of video snapshots for each category.</para>
                         /// </summary>
                         [NameInMap("CounterList")]
                         [Validation(Required=false)]
@@ -912,11 +936,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                             public int? Count { get; set; }
 
                             /// <summary>
-                            /// <para>The logo moderation category. Valid values:</para>
+                            /// <para>The category of the logo moderation result. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description><b>normal</b>: normal</description></item>
-                            /// <item><description><b>TV</b>: the image contains a regulated logo</description></item>
-                            /// <item><description><b>trademark</b>: the image contains a trademark</description></item>
+                            /// <item><description><b>TV</b>: contains a regulated logo</description></item>
+                            /// <item><description><b>trademark</b>: contains a trademark</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -929,11 +953,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         }
 
                         /// <summary>
-                        /// <para>The logo moderation category. Valid values:</para>
+                        /// <para>The category of the logo moderation result. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>normal</b>: normal</description></item>
-                        /// <item><description><b>TV</b>: the image contains a regulated logo</description></item>
-                        /// <item><description><b>trademark</b>: the image contains a trademark</description></item>
+                        /// <item><description><b>TV</b>: contains a regulated logo</description></item>
+                        /// <item><description><b>trademark</b>: contains a trademark</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -954,11 +978,11 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string MaxScore { get; set; }
 
                         /// <summary>
-                        /// <para>The logo moderation suggestion. Valid values:</para>
+                        /// <para>The suggestion for the logo moderation. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>block</b>: The content violates regulations.</description></item>
-                        /// <item><description><b>review</b>: The content is suspected of violating regulations.</description></item>
-                        /// <item><description><b>pass</b>: The content passes the moderation.</description></item>
+                        /// <item><description><b>review</b>: The content is suspected of a violation.</description></item>
+                        /// <item><description><b>pass</b>: The content passed the moderation.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -969,18 +993,18 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The information about the video snapshots with the highest scores for the hit label.</para>
+                        /// <para>The information about the video snapshots with the highest scores under the hit label.</para>
                         /// </summary>
                         [NameInMap("TopList")]
                         [Validation(Required=false)]
                         public List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList> TopList { get; set; }
                         public class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList : TeaModel {
                             /// <summary>
-                            /// <para>The logo moderation category. Valid values:</para>
+                            /// <para>The category of the logo moderation result. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description><b>normal</b>: normal</description></item>
-                            /// <item><description><b>TV</b>: the image contains a regulated logo</description></item>
-                            /// <item><description><b>trademark</b>: the image contains a trademark</description></item>
+                            /// <item><description><b>TV</b>: contains a regulated logo</description></item>
+                            /// <item><description><b>trademark</b>: contains a trademark</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -1025,7 +1049,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     }
 
                     /// <summary>
-                    /// <para>The pornography detection result.</para>
+                    /// <para>The pornography detection review result.</para>
                     /// </summary>
                     [NameInMap("PornResult")]
                     [Validation(Required=false)]
@@ -1059,7 +1083,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                             public int? Count { get; set; }
 
                             /// <summary>
-                            /// <para>The pornography detection result. Valid values:</para>
+                            /// <para>The pornography detection review result. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description><b>porn</b>: Pornographic.</description></item>
                             /// <item><description><b>sexy</b>: Sexy.</description></item>
@@ -1076,7 +1100,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         }
 
                         /// <summary>
-                        /// <para>The pornography detection result. Valid values:</para>
+                        /// <para>The pornography detection review result. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>porn</b>: Pornographic.</description></item>
                         /// <item><description><b>sexy</b>: Sexy.</description></item>
@@ -1101,10 +1125,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string MaxScore { get; set; }
 
                         /// <summary>
-                        /// <para>The pornography detection suggestion. Valid values:</para>
+                        /// <para>The pornography detection review suggestion. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>block</b>: Violation.</description></item>
-                        /// <item><description><b>review</b>: Suspected violation.</description></item>
+                        /// <item><description><b>review</b>: Suspected.</description></item>
                         /// <item><description><b>pass</b>: Passed.</description></item>
                         /// </list>
                         /// 
@@ -1116,14 +1140,14 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The information about the video snapshots with the highest scores for the hit label.</para>
+                        /// <para>The information about the video snapshots with the highest scores under the hit label.</para>
                         /// </summary>
                         [NameInMap("TopList")]
                         [Validation(Required=false)]
                         public List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList> TopList { get; set; }
                         public class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList : TeaModel {
                             /// <summary>
-                            /// <para>The pornography detection result. Valid values:</para>
+                            /// <para>The pornography detection review result. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description><b>porn</b>: Pornographic.</description></item>
                             /// <item><description><b>sexy</b>: Sexy.</description></item>
@@ -1172,10 +1196,10 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                     }
 
                     /// <summary>
-                    /// <para>The video review suggestion. Valid values:</para>
+                    /// <para>The video review result suggestion. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>block</b>: Violation.</description></item>
-                    /// <item><description><b>review</b>: Suspected violation.</description></item>
+                    /// <item><description><b>review</b>: Suspected.</description></item>
                     /// <item><description><b>pass</b>: Passed.</description></item>
                     /// </list>
                     /// 
@@ -1231,9 +1255,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                             /// <item><description><b>weapon</b>: Weapon.</description></item>
                             /// <item><description><b>politics</b>: Political content.</description></item>
                             /// <item><description><b>violence</b>: Violence.</description></item>
-                            /// <item><description><b>crowd</b>: Crowd.</description></item>
+                            /// <item><description><b>crowd</b>: Crowd gathering.</description></item>
                             /// <item><description><b>parade</b>: Parade.</description></item>
-                            /// <item><description><b>carcrash</b>: Car crash.</description></item>
+                            /// <item><description><b>carcrash</b>: Car crash scene.</description></item>
                             /// <item><description><b>flag</b>: Flag.</description></item>
                             /// <item><description><b>location</b>: Landmark.</description></item>
                             /// <item><description><b>others</b>: Others.</description></item>
@@ -1259,9 +1283,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         /// <item><description><b>weapon</b>: Weapon.</description></item>
                         /// <item><description><b>politics</b>: Political content.</description></item>
                         /// <item><description><b>violence</b>: Violence.</description></item>
-                        /// <item><description><b>crowd</b>: Crowd.</description></item>
+                        /// <item><description><b>crowd</b>: Crowd gathering.</description></item>
                         /// <item><description><b>parade</b>: Parade.</description></item>
-                        /// <item><description><b>carcrash</b>: Car crash.</description></item>
+                        /// <item><description><b>carcrash</b>: Car crash scene.</description></item>
                         /// <item><description><b>flag</b>: Flag.</description></item>
                         /// <item><description><b>location</b>: Landmark.</description></item>
                         /// <item><description><b>others</b>: Others.</description></item>
@@ -1288,7 +1312,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         /// <para>The terrorist and political content review suggestion. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description><b>block</b>: Violation.</description></item>
-                        /// <item><description><b>review</b>: Suspected violation.</description></item>
+                        /// <item><description><b>review</b>: Suspected.</description></item>
                         /// <item><description><b>pass</b>: Passed.</description></item>
                         /// </list>
                         /// 
@@ -1300,7 +1324,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                         public string Suggestion { get; set; }
 
                         /// <summary>
-                        /// <para>The information about the video snapshots with the highest scores for the hit label.</para>
+                        /// <para>The information about the video snapshots with the highest scores under the hit label.</para>
                         /// </summary>
                         [NameInMap("TopList")]
                         [Validation(Required=false)]
@@ -1317,9 +1341,9 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
                             /// <item><description><b>weapon</b>: Weapon.</description></item>
                             /// <item><description><b>politics</b>: Political content.</description></item>
                             /// <item><description><b>violence</b>: Violence.</description></item>
-                            /// <item><description><b>crowd</b>: Crowd.</description></item>
+                            /// <item><description><b>crowd</b>: Crowd gathering.</description></item>
                             /// <item><description><b>parade</b>: Parade.</description></item>
-                            /// <item><description><b>carcrash</b>: Car crash.</description></item>
+                            /// <item><description><b>carcrash</b>: Car crash scene.</description></item>
                             /// <item><description><b>flag</b>: Flag.</description></item>
                             /// <item><description><b>location</b>: Landmark.</description></item>
                             /// <item><description><b>others</b>: Others.</description></item>
@@ -1391,7 +1415,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public string MediaId { get; set; }
 
             /// <summary>
-            /// <para>The job error message. Check this field when the job status is fail.</para>
+            /// <para>The job error message. This field is applicable when the status is fail.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OK</para>
@@ -1403,8 +1427,8 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             /// <summary>
             /// <para>The job status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>success</b>: Succeeded.</description></item>
-            /// <item><description><b>fail</b>: Failed.</description></item>
+            /// <item><description><b>success</b>: Success.</description></item>
+            /// <item><description><b>fail</b>: Failure.</description></item>
             /// <item><description><b>init</b>: Initialized.</description></item>
             /// <item><description><b>processing</b>: Processing.</description></item>
             /// </list>

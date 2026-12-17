@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number. The start value is 1. Default value: 1.</para>
+            /// <para>The current page number. Pages start from 1. Default value: 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size. Valid values: any integer from 1 to 1000.</para>
+            /// <para>The number of entries per page. Valid values: any integer from 1 to 1000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

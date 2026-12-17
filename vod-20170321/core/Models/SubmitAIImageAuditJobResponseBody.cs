@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 {
     public class SubmitAIImageAuditJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The image review task ID.</para>
+        /// <para>The ID of the image review task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b1aa3024aee64*****6dc8ca20dbc328</para>

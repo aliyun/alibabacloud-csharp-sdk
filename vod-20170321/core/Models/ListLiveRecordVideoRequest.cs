@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
 {
     public class ListLiveRecordVideoRequest : TeaModel {
         /// <summary>
-        /// <para>The application name used for recording.</para>
+        /// <para>The application name used during recording.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testApp</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public string AppName { get; set; }
 
         /// <summary>
-        /// <para>The live streaming domain name used for recording.</para>
+        /// <para>The live domain name used during recording.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example.com</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The end time of the recording operation. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
+        /// <para>The end time of the recording operation, which is when the live program recording ends. The end time must be later than the start time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-01-11T13:00:00Z</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The start time of the recording operation, which is when the live program recording starts. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
+        /// <para>The start time of the recording operation, which is when the live program recording starts. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2017-01-11T12:00:00Z</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Vod20170321.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The name of the live stream used for recording.</para>
+        /// <para>The name of the live stream used during recording.</para>
         /// 
         /// <b>Example:</b>
         /// <para>live-test</para>
