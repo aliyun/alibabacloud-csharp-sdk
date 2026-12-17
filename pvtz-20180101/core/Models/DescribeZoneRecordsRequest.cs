@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeZoneRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword for the hostname. The search is not case-sensitive. Use the SearchMode parameter to switch between a fuzzy search and an exact search. The default is an exact search.</para>
+        /// <para>The keyword for the hostname record. The keyword is case-insensitive. You can set SearchMode to switch between fuzzy match and exact match. The default search mode is exact match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -22,9 +22,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh: Chinese.</para>
+        /// <item><description><para>zh: Chinese</para>
         /// </description></item>
-        /// <item><description><para>en: English.</para>
+        /// <item><description><para>en: English</para>
         /// </description></item>
         /// </list>
         /// <para>Default value: en.</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1. The default value is 1.</para>
+        /// <para>Settings for paging in a paged query: the page number. The starting value is 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. The maximum value is 100. The default value is 20.</para>
+        /// <para>Settings for paging in a paged query: the data volume per page. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -59,12 +59,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The search mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>LIKE</b>: fuzzy search</para>
-        /// </description></item>
-        /// <item><description><para><b>EXACT</b>: exact search (default)</para>
-        /// </description></item>
+        /// <item><description><b>LIKE</b>: fuzzy match</description></item>
+        /// <item><description><b>EXACT</b>: exact match (default)</description></item>
         /// </list>
-        /// <para>This parameter is used with the Keyword parameter.</para>
+        /// <para>This parameter takes effect only on the Keyword field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EXACT</para>
@@ -76,10 +74,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The tag. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ecs: Queries the hostnames that are synchronized from ECS instances to the zone.</para>
-        /// </description></item>
-        /// <item><description><para>If you do not specify this parameter, all DNS records in the zone are queried.</para>
-        /// </description></item>
+        /// <item><description>ecs: Queries the ECS hostname records synchronized to the current zone.</description></item>
+        /// <item><description>Empty: Queries the DNS records of the current zone.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,7 +86,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Tag { get; set; }
 
         /// <summary>
-        /// <para>The client IP address of the user.</para>
+        /// <para>The IP address of the client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.XX.XX</para>
@@ -100,7 +96,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the zone.</para>
+        /// <para>The zone ID, which is the unique identifier of the zone.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

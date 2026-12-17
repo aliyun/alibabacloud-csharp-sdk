@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeZonesRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword of the zone name. The search is not case-sensitive. You can set the SearchMode parameter to switch between exact search and fuzzy search. The default mode is fuzzy search.</para>
+        /// <para>The keyword of the zone name. The keyword is case-insensitive. You can set the SearchMode parameter to specify exact search or fuzzy search. By default, fuzzy search is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned values. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>zh: Chinese.</para>
         /// </description></item>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number Settings for paging in a paged query. The starting value is 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries per page Settings for paging in a paged query. Maximum value: <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the VPC that is associated with the zone.</para>
+        /// <para>The region ID of the VPC associated with the zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string QueryRegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC that is associated with the zone.</para>
+        /// <para>The ID of the VPC associated with the zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-f8zvrvr1payllgz38****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The resource tags that are added to the zone.</para>
+        /// <para>The resource tags associated with the zone.</para>
         /// </summary>
         [NameInMap("ResourceTag")]
         [Validation(Required=false)]
@@ -116,12 +116,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The search mode. This parameter takes effect only when the Keyword parameter is specified. Valid values:</para>
+        /// <para>The search mode that applies to the Keyword parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>LIKE</b>: fuzzy search (default)</para>
-        /// </description></item>
-        /// <item><description><para><b>EXACT</b>: exact search</para>
-        /// </description></item>
+        /// <item><description><b>LIKE</b>: fuzzy search (default).</description></item>
+        /// <item><description><b>EXACT</b>: exact search.</description></item>
         /// </list>
         /// <para>Default value: <b>LIKE</b>.</para>
         /// 
@@ -134,21 +132,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 
         /// <summary>
         /// <para>The list of cloud service types.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>BLINK</para>
         /// </summary>
         [NameInMap("ZoneTag")]
         [Validation(Required=false)]
         public List<string> ZoneTag { get; set; }
 
         /// <summary>
-        /// <para>The type of the zones to query. Valid values:</para>
+        /// <para>The type of zones to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>AUTH_ZONE</b>: authoritative zones.</para>
-        /// </description></item>
-        /// <item><description><para><b>CLOUD_PRODUCT_ZONE</b>: zones for cloud services.</para>
-        /// </description></item>
+        /// <item><description><b>AUTH_ZONE</b>: authoritative zones.</description></item>
+        /// <item><description><b>CLOUD_PRODUCT_ZONE</b>: zones used by cloud services.</description></item>
         /// </list>
         /// <para>Default value: <b>AUTH_ZONE</b>.</para>
         /// 

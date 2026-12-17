@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class AddZoneResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>54F10A2A-C3CF-59D4-810F-F18DDD93FE20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the zone.</para>
+        /// <para>The ID of the zone, which is the unique identifier of the zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6fc186295683a131f63bb8b0cddc****</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The end of the query time range. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time (timestamp).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1571673600000</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <para>The statistics module.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>AUTH</para>
+        /// <para>Statistics module (AUTH\FORWARD)</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC.</para>
+            /// <para>The VPC ID. The unique identifier of the VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1hneq5pcy2gv87op0uf</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC owner.</para>
+            /// <para>The VPC owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1634808626233933</para>
@@ -79,9 +79,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             /// <summary>
             /// <para>The VPC type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>STANDARD</c>: Standard VPC.</para>
+            /// <item><description><para>STANDARD: standard VPC.</para>
             /// </description></item>
-            /// <item><description><para><c>EDS</c>: Elastic Desktop Service VPC.</para>
+            /// <item><description><para>EDS: EDS workspace VPC.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string ServerRegion { get; set; }
 
         /// <summary>
-        /// <para>The start of the query time range. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time (timestamp).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1516779348000</para>
@@ -125,19 +125,17 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string StartTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The type of statistics to collect.</para>
+        /// <para>The collection statistics type.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description>PROTOCOL: DNS request statistics by UDP and TCP protocol (global domain statistics only).</description></item>
-        /// <item><description>FORWARD: Forwarding resolution volume, including successful resolutions, failed resolutions, and total resolutions.</description></item>
-        /// <item><description>RECURSION: Recursive resolution volume, including successful resolutions, failed resolutions, and total resolutions.</description></item>
-        /// <item><description>QTYPE: Distribution of DNS request record types, such as A, AAAA, CNAME, and MX.</description></item>
-        /// <item><description>RCODE: Negative DNS response statistics.</description></item>
-        /// <item><description>SUCCESS_RATIO: Average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).</description></item>
-        /// <item><description>LATENCY: Average DNS resolution latency (ms), which is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query to when it generates and returns a response.</description></item>
-        /// <item><description>REQUEST: DNS request volume statistics, showing QPS query trends.</description></item>
-        /// </list>
+        /// <para>PROTOCOL: statistics on DNS requests by UDP and TCP protocols (only for global domain name statistics).
+        /// FORWARD: forwarded resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+        /// RECURSION: recursive resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+        /// QTYPE: distribution of DNS request record types, such as A, AAAA, CNAME, and MX.
+        /// RCODE: statistics on DNS negative responses.
+        /// SUCCESS_RATIO: average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).
+        /// LATENCY: average DNS resolution latency (ms), which refers to the average time taken by Alibaba Cloud DNS servers from receiving a DNS query request to generating and returning a resolution response.
+        /// REQUEST: statistics on DNS request volume, showing the QPS query trend</para>
         /// </summary>
         [NameInMap("StatisticalType")]
         [Validation(Required=false)]

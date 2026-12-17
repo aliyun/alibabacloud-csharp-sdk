@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <item><description><para><b>en</b>: English.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default: <b>en</b></para>
+        /// <para>Default value: <b>en</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the zone.</para>
+        /// <para>The ID of the zone.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

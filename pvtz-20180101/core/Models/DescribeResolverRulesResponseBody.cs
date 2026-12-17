@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeResolverRulesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The current page number of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned on each page.</para>
+        /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -46,18 +46,39 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         [Validation(Required=false)]
         public List<DescribeResolverRulesResponseBodyRules> Rules { get; set; }
         public class DescribeResolverRulesResponseBodyRules : TeaModel {
+            /// <summary>
+            /// <para>The list of associated self-managed DNS clusters.</para>
+            /// </summary>
             [NameInMap("BindEdgeDnsClusters")]
             [Validation(Required=false)]
             public List<DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters> BindEdgeDnsClusters { get; set; }
             public class DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters : TeaModel {
+                /// <summary>
+                /// <para>The ID of the self-managed DNS cluster.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1344387</para>
+                /// </summary>
                 [NameInMap("ClusterId")]
                 [Validation(Required=false)]
                 public string ClusterId { get; set; }
 
+                /// <summary>
+                /// <para>The name of the self-managed DNS cluster.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Test1</para>
+                /// </summary>
                 [NameInMap("ClusterName")]
                 [Validation(Required=false)]
                 public string ClusterName { get; set; }
 
+                /// <summary>
+                /// <para>The user ID of the owner of the self-managed DNS cluster.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>52352345</para>
+                /// </summary>
                 [NameInMap("ClusterUserId")]
                 [Validation(Required=false)]
                 public long? ClusterUserId { get; set; }
@@ -72,7 +93,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public List<DescribeResolverRulesResponseBodyRulesBindVpcs> BindVpcs { get; set; }
             public class DescribeResolverRulesResponseBodyRulesBindVpcs : TeaModel {
                 /// <summary>
-                /// <para>The ID of the region where the VPC resides.</para>
+                /// <para>The ID of the region to which the VPC belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-wulanchabu</para>
@@ -82,7 +103,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the region where the VPC resides.</para>
+                /// <para>The name of the region to which the VPC belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>China (Ulanqab)</para>
@@ -92,7 +113,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 public string RegionName { get; set; }
 
                 /// <summary>
-                /// <para>The unique ID of the VPC.</para>
+                /// <para>The ID of the VPC, which is the unique identifier of the VPC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-0jl96awrjt75ezglc****</para>
@@ -114,9 +135,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 /// <summary>
                 /// <para>The type of the VPC. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>STANDARD: a standard VPC.</para>
+                /// <item><description><para>STANDARD: Standard VPC.</para>
                 /// </description></item>
-                /// <item><description><para>EDS: a workspace VPC of Elastic Desktop Service (EDS).</para>
+                /// <item><description><para>EDS: EDS workspace VPC.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -128,7 +149,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 public string VpcType { get; set; }
 
                 /// <summary>
-                /// <para>The user ID (UID) of the account to which the VPC belongs.</para>
+                /// <para>The UID of the Alibaba Cloud account to which the VPC actually belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>141339776561****</para>
@@ -140,7 +161,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             }
 
             /// <summary>
-            /// <para>The time when the rule was created.</para>
+            /// <para>The creation time. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-07-13 10:51:44</para>
@@ -150,7 +171,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The UNIX timestamp when the rule was created.</para>
+            /// <para>The creation timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1594608704000</para>
@@ -180,14 +201,14 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string EndpointName { get; set; }
 
             /// <summary>
-            /// <para>The IP addresses and ports of the destination servers in an external DNS system. DNS query traffic is forwarded to these servers.</para>
+            /// <para>The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded.</para>
             /// </summary>
             [NameInMap("ForwardIps")]
             [Validation(Required=false)]
             public List<DescribeResolverRulesResponseBodyRulesForwardIps> ForwardIps { get; set; }
             public class DescribeResolverRulesResponseBodyRulesForwardIps : TeaModel {
                 /// <summary>
-                /// <para>The destination IP address.</para>
+                /// <para>The destination IP address for forwarding.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>172.16.XX.XX</para>
@@ -197,7 +218,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 public string Ip { get; set; }
 
                 /// <summary>
-                /// <para>The port of the destination IP address.</para>
+                /// <para>The port number of the destination IP address for forwarding.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>80</para>
@@ -222,32 +243,59 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             /// <para>The name of the forwarding rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Forwarding rule-test</para>
+            /// <para>ForwardingRule-test</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
+            /// <summary>
+            /// <para>The list of priority forwarding configurations.</para>
+            /// </summary>
             [NameInMap("PriorityForwardConfigs")]
             [Validation(Required=false)]
             public List<DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs> PriorityForwardConfigs { get; set; }
             public class DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs : TeaModel {
+                /// <summary>
+                /// <para>The list of DoH service addresses provided by Alibaba Cloud DNS.</para>
+                /// </summary>
                 [NameInMap("AlidnsServiceAddresses")]
                 [Validation(Required=false)]
                 public List<string> AlidnsServiceAddresses { get; set; }
 
+                /// <summary>
+                /// <para>The list of custom DoH service addresses.</para>
+                /// </summary>
                 [NameInMap("CustomAddresses")]
                 [Validation(Required=false)]
                 public List<string> CustomAddresses { get; set; }
 
+                /// <summary>
+                /// <para>The enabling status of the priority forwarding configuration.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>enable</para>
+                /// </summary>
                 [NameInMap("EnableStatus")]
                 [Validation(Required=false)]
                 public string EnableStatus { get; set; }
 
+                /// <summary>
+                /// <para>The priority of the priority forwarding configuration.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
                 [NameInMap("Priority")]
                 [Validation(Required=false)]
                 public int? Priority { get; set; }
 
+                /// <summary>
+                /// <para>The protocol used for priority forwarding.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>doh</para>
+                /// </summary>
                 [NameInMap("Protocol")]
                 [Validation(Required=false)]
                 public string Protocol { get; set; }
@@ -255,8 +303,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             }
 
             /// <summary>
-            /// <para>The type of the forwarding rule. Currently, only forwarding to an external IP address is supported. Valid value:</para>
-            /// <para>OUTBOUND: Forwards DNS requests to an external IP address.</para>
+            /// <para>The type of the forwarding rule. Currently, only forwarding to external IP addresses is supported. Valid values:</para>
+            /// <para>OUTBOUND: Forward to external IP addresses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OUTBOUND</para>
@@ -266,7 +314,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The time when the rule was last updated.</para>
+            /// <para>The update time. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-07-13 10:51:44</para>
@@ -276,7 +324,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The UNIX timestamp when the rule was last updated.</para>
+            /// <para>The update timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1594608704000</para>
@@ -286,7 +334,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? UpdateTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The domain name (zone) for which DNS requests are forwarded.</para>
+            /// <para>The domain name (zone) for which resolution requests need to be forwarded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>

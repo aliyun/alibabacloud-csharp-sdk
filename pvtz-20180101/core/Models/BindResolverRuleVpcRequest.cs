@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The forwarding rule ID.</para>
+        /// <para>The ID of the forwarding rule.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RuleId { get; set; }
 
         /// <summary>
-        /// <para>The VPCs to associate.</para>
+        /// <para>The list of VPCs to associate.</para>
         /// </summary>
         [NameInMap("Vpc")]
         [Validation(Required=false)]

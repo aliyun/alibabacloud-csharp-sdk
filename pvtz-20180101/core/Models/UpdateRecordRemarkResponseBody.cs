@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class UpdateRecordRemarkResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the DNS record.</para>
+        /// <para>The DNS record ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>202991****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? RecordId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The unique request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0B7AD377-7E86-44A8-B9A8-53E8666E72FE</para>

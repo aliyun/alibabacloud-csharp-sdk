@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class UpdateSyncEcsHostTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-FC9A-4595-8D96-089D73D7A63D</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>True: The request succeeded.</para>
-        /// </description></item>
-        /// <item><description><para>False: The request failed.</para>
-        /// </description></item>
+        /// <item><description>True: Successful.</description></item>
+        /// <item><description>False: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

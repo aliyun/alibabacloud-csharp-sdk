@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeZoneRecordResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the record was created.</para>
+        /// <para>The creation time in UTC. Format: yyyy-MM-ddTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-01-23T03:15Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the record was created.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1516775741000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The DNS resolution line.</para>
+        /// <para>The DNS line.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Line { get; set; }
 
         /// <summary>
-        /// <para>The priority of the mail exchange (MX) record.</para>
+        /// <para>The priority of the MX record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? RecordId { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test record</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The host record.</para>
+        /// <para>The hostname record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>www</para>
@@ -92,10 +92,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The status of the DNS record. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ENABLE</b>: The DNS record is enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>DISABLE</b>: The DNS record is paused.</para>
-        /// </description></item>
+        /// <item><description><b>ENABLE</b>: Enabled.                                 </description></item>
+        /// <item><description><b>DISABLE</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -106,7 +104,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The time to live (TTL).</para>
+        /// <para>The time-to-live (TTL).</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>
@@ -126,7 +124,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The time when the record was last updated.</para>
+        /// <para>The update time in UTC. Format: yyyy-MM-ddTHH:mmZ.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-01-24T06:35Z</para>
@@ -136,7 +134,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the record was last updated.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1516775741000</para>

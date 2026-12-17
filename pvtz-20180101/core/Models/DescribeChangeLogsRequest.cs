@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeChangeLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time. This value is a UNIX timestamp.</para>
+        /// <para>The end time (UNIX timestamp).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2516779348000</para>
@@ -20,25 +20,18 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? EndTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The type of log to obtain. Valid values:</para>
+        /// <para>The log type to retrieve. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>PV_ZONE</b>: operation logs of built-in authoritative zones.</para>
-        /// </description></item>
-        /// <item><description><para><b>PV_RECORD</b>: operation logs of DNS records.</para>
-        /// </description></item>
-        /// <item><description><para><b>RESOLVER_RULE</b>: operation logs of forwarding rules.</para>
-        /// </description></item>
-        /// <item><description><para><b>CUSTOM_LINE</b>: operation logs of custom lines.</para>
-        /// </description></item>
-        /// <item><description><para><b>RESOLVER_ENDPOINT</b>: operation logs of outbound endpoints.</para>
-        /// </description></item>
-        /// <item><description><para><b>INBOUND_ENDPOINT</b>: operation logs of inbound endpoints.</para>
-        /// </description></item>
-        /// <item><description><para><b>CACHE_RESERVE_DOMAIN</b>: operation logs of domains for which cache is retained.</para>
-        /// </description></item>
+        /// <item><description><b>PV_ZONE</b>: Operation logs for built-in authoritative zones.</description></item>
+        /// <item><description><b>PV_RECORD</b>: Operation logs for DNS records.</description></item>
+        /// <item><description><b>RESOLVER_RULE</b>: Operation logs for forwarding rules.</description></item>
+        /// <item><description><b>CUSTOM_LINE</b>: Operation logs for custom lines.</description></item>
+        /// <item><description><b>RESOLVER_ENDPOINT</b>: Operation logs for outbound endpoints.</description></item>
+        /// <item><description><b>INBOUND_ENDPOINT</b>: Operation logs for inbound endpoints.</description></item>
+        /// <item><description><b>CACHE_RESERVE_DOMAIN</b>: Operation logs for cache-reserved domain names.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you specify another value, this parameter is ignored and logs of all types are returned.</para>
+        /// <para>Other values are ignored, and logs of all types are retrieved.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,7 +42,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string EntityType { get; set; }
 
         /// <summary>
-        /// <para>The keyword, such as a behavior or content. Fuzzy search is supported. The keyword is not case-sensitive.</para>
+        /// <para>The keyword, such as an action or content. Fuzzy match is supported and is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -66,7 +59,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <item><description><para>en: English.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -76,7 +69,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.</para>
+        /// <para>The page number for a paged query. The starting value is 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -86,7 +79,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Maximum value: 100. Default value: 20.</para>
+        /// <para>The number of entries per page for a paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -96,7 +89,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time. This value is a UNIX timestamp.</para>
+        /// <para>The start time (UNIX timestamp).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1516779348000</para>
@@ -116,12 +109,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the zone.</para>
+        /// <para>The zone ID. </para>
         /// <list type="bullet">
-        /// <item><description><para>If you specify this parameter, the operation returns the change logs of DNS records for the specified zone.<br></para>
-        /// </description></item>
-        /// <item><description><para>If you leave this parameter empty, the operation returns the change logs of all zones and DNS records that belong to the current account.</para>
-        /// </description></item>
+        /// <item><description>If ZoneId is not empty, the change logs of DNS records for the specified zone are retrieved.<br></description></item>
+        /// <item><description>If ZoneId is empty, the operation logs for all zones and the change logs of DNS records for all zones under the current account are retrieved.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeUserVpcAuthorizationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The page number of the returned data.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>46973D4C-E3E4-4ABA-9190-9A9DE406C7E</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? TotalPages { get; set; }
 
         /// <summary>
-        /// <para>The information about the Alibaba Cloud accounts that own the authorized resources.</para>
+        /// <para>The information about the Alibaba Cloud accounts to which the authorized resources belong.</para>
         /// </summary>
         [NameInMap("Users")]
         [Validation(Required=false)]
@@ -69,10 +69,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             /// <summary>
             /// <para>The authorization type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>NORMAL: A regular authorization.</para>
-            /// </description></item>
-            /// <item><description><para>CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.</para>
-            /// </description></item>
+            /// <item><description>NORMAL: Regular authorization.</description></item>
+            /// <item><description>CLOUD_PRODUCT: Cloud service authorization.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -83,7 +81,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string AuthType { get; set; }
 
             /// <summary>
-            /// <para>The name of the Alibaba Cloud account that owns the authorized resources.</para>
+            /// <para>The name of the Alibaba Cloud account to which the authorized resources belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alidn****@test.com</para>
@@ -93,7 +91,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string AuthorizedAliyunId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account that owns the authorized resources.</para>
+            /// <para>The ID of the Alibaba Cloud account to which the authorized resources belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>141339776561****</para>
@@ -103,7 +101,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? AuthorizedUserId { get; set; }
 
             /// <summary>
-            /// <para>The time when the authorization was created.</para>
+            /// <para>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-05-08T02:31Z</para>
@@ -113,7 +111,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates when the authorization was created.</para>
+            /// <para>The creation timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1672740294000</para>

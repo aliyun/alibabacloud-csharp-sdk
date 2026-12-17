@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string DnsCategory { get; set; }
 
         /// <summary>
-        /// <para>The list of IPv4 address segments.</para>
+        /// <para>The list of IPv4 CIDR blocks.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Ipv4s")]
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Custom Route-test</para>
+        /// <para>CustomLine-test</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]

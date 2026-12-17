@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeCustomLineInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The creation time.</para>
+        /// <para>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-01-23T03:15Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The creation timestamp in milliseconds.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1516775741000</para>
@@ -40,16 +40,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Creator { get; set; }
 
         /// <summary>
-        /// <para>The subtype of the creator. Valid values:</para>
+        /// <para>The type of the creator. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>CUSTOM</c>: Alibaba Cloud account</para>
-        /// </description></item>
-        /// <item><description><para><c>SUB</c>: RAM user</para>
-        /// </description></item>
-        /// <item><description><para><c>STS</c>: assumed role</para>
-        /// </description></item>
-        /// <item><description><para><c>OTHER</c>: other roles</para>
-        /// </description></item>
+        /// <item><description>CUSTOM: Alibaba Cloud account</description></item>
+        /// <item><description>SUB: RAM user</description></item>
+        /// <item><description>STS: role assumption</description></item>
+        /// <item><description>OTHER: other roles</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,12 +56,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string CreatorSubType { get; set; }
 
         /// <summary>
-        /// <para>The creator type. Valid values:</para>
+        /// <para>The role of the creator. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>USER</c>: user</para>
-        /// </description></item>
-        /// <item><description><para><c>SYSTEM</c>: system</para>
-        /// </description></item>
+        /// <item><description>USER: user</description></item>
+        /// <item><description>SYSTEM: system</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,12 +69,18 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         [Validation(Required=false)]
         public string CreatorType { get; set; }
 
+        /// <summary>
+        /// <para>The network type. Valid values: INTERNET (public network) and INTRANET (internal network).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>INTRANET</para>
+        /// </summary>
         [NameInMap("Dnscategory")]
         [Validation(Required=false)]
         public string Dnscategory { get; set; }
 
         /// <summary>
-        /// <para>A list of IPv4 address segments.</para>
+        /// <para>The list of IPv4 CIDR blocks.</para>
         /// </summary>
         [NameInMap("Ipv4s")]
         [Validation(Required=false)]
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string LineId { get; set; }
 
         /// <summary>
-        /// <para>The custom line name.</para>
+        /// <para>The name of the custom line.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The last update time.</para>
+        /// <para>The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2018-01-24T06:35Z</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The last update timestamp in milliseconds.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1516775741000</para>

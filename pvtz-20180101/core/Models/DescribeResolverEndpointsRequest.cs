@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeResolverEndpointsRequest : TeaModel {
         /// <summary>
-        /// <para>The keyword for the endpoint name. A fuzzy search is performed.</para>
+        /// <para>The keyword of the endpoint name. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Endpoint-test</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <item><description><para>en: English.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The page number for a paged query. The value starts from 1. The default value is 1.</para>
+        /// <para>The paging settings for the page number in a paged query. The starting value is 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The maximum value is 100. The default value is 20.</para>
+        /// <para>The paging settings for the data volume per page in a paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -59,21 +59,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The status of the endpoint. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>SUCCESS: The endpoint is working as expected.</para>
-        /// </description></item>
-        /// <item><description><para>INIT: The endpoint is being created.</para>
-        /// </description></item>
-        /// <item><description><para>FAILED: The endpoint failed to be created.</para>
-        /// </description></item>
-        /// <item><description><para>CHANGE_INIT: The endpoint is being modified.</para>
-        /// </description></item>
-        /// <item><description><para>CHANGE_FAILED: The endpoint failed to be modified.</para>
-        /// </description></item>
-        /// <item><description><para>EXCEPTION: The endpoint is not working as expected.</para>
-        /// </description></item>
+        /// <item><description>SUCCESS: Normal.</description></item>
+        /// <item><description>INIT: Creating.</description></item>
+        /// <item><description>FAILED: Creation failed.</description></item>
+        /// <item><description>CHANGE_INIT: Updating.</description></item>
+        /// <item><description>CHANGE_FAILED: Update failed.</description></item>
+        /// <item><description>EXCEPTION: Abnormal.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, endpoints in all states are returned. If you specify this parameter, only endpoints in the specified state are returned.</para>
+        /// <para>If this parameter is not specified, all endpoints are queried. If this parameter is specified, only endpoints in the specified status are queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -84,7 +78,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the outbound virtual private cloud (VPC) is located.</para>
+        /// <para>The region ID of the outbound VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-zhangjiakou</para>

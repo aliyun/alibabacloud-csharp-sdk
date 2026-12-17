@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public List<DescribeResolverEndpointsResponseBodyEndpoints> Endpoints { get; set; }
         public class DescribeResolverEndpointsResponseBodyEndpoints : TeaModel {
             /// <summary>
-            /// <para>The time when the endpoint was created.</para>
+            /// <para>The creation time. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-07-13 10:36:26</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was created. This is a UNIX timestamp.</para>
+            /// <para>The creation timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1594607786000</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public List<DescribeResolverEndpointsResponseBodyEndpointsIpConfigs> IpConfigs { get; set; }
             public class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs : TeaModel {
                 /// <summary>
-                /// <para>The ID of the zone where the vSwitch is located.</para>
+                /// <para>The zone ID of the vSwitch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-zhangjiakou-a</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 public string AzId { get; set; }
 
                 /// <summary>
-                /// <para>The subnet mask, which is the IPv4 CIDR block of the vSwitch.</para>
+                /// <para>The subnet mask and IPv4 CIDR block of the vSwitch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>172.16.XX.XX/24</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 public string CidrBlock { get; set; }
 
                 /// <summary>
-                /// <para>The IP address within the CIDR block.</para>
+                /// <para>The IP address within the subnet mask range.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>172.16.XX.XX</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
                 public string Ip { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the vSwitch.</para>
+                /// <para>The vSwitch ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-0jlgeyq4oazkh5xue****</para>
@@ -116,20 +116,14 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string SecurityGroupId { get; set; }
 
             /// <summary>
-            /// <para>The status of the endpoint. Description:</para>
+            /// <para>The status of the endpoint. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>SUCCESS: The endpoint is working as expected.</para>
-            /// </description></item>
-            /// <item><description><para>INIT: The endpoint is being created.</para>
-            /// </description></item>
-            /// <item><description><para>FAILED: The endpoint failed to be created.</para>
-            /// </description></item>
-            /// <item><description><para>CHANGE_INIT: The endpoint is being modified.</para>
-            /// </description></item>
-            /// <item><description><para>CHANGE_FAILED: The endpoint failed to be modified.</para>
-            /// </description></item>
-            /// <item><description><para>EXCEPTION: The endpoint is not working as expected.</para>
-            /// </description></item>
+            /// <item><description>SUCCESS: Normal.</description></item>
+            /// <item><description>INIT: Creating.</description></item>
+            /// <item><description>FAILED: Creation failed.</description></item>
+            /// <item><description>CHANGE_INIT: Updating.</description></item>
+            /// <item><description>CHANGE_FAILED: Update failed.</description></item>
+            /// <item><description>EXCEPTION: Abnormal.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -140,7 +134,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was last updated.</para>
+            /// <para>The update time. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-07-13 10:38:24</para>
@@ -150,7 +144,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was last updated. This is a UNIX timestamp.</para>
+            /// <para>The update timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1594607904000</para>
@@ -160,7 +154,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? UpdateTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The ID of the outbound VPC. All outbound DNS query traffic from the Resolver is forwarded through this VPC.</para>
+            /// <para>The ID of the outbound VPC. All outbound DNS query traffic of the Resolver is forwarded through this VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-0jlxhpfnj5bfu0bsd****</para>
@@ -180,7 +174,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region where the outbound VPC is located.</para>
+            /// <para>The region ID of the outbound VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-zhangjiakou</para>
@@ -190,7 +184,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcRegionId { get; set; }
 
             /// <summary>
-            /// <para>The name of the region where the outbound VPC is located.</para>
+            /// <para>The region name of the outbound VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hangzhou VPC test</para>
@@ -202,7 +196,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The page number of the returned data.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -222,7 +216,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>83D1682B-B69A-4060-9FA8-2907C2A35600</para>
@@ -242,7 +236,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? TotalItems { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages returned.</para>
+        /// <para>The total number of pages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

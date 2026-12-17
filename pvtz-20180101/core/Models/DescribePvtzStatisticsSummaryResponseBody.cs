@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? CurPage { get; set; }
 
         /// <summary>
-        /// <para>A list of statistical entries for the current page.</para>
+        /// <para>The pagination data.</para>
         /// </summary>
         [NameInMap("PageData")]
         [Validation(Required=false)]
         public List<DescribePvtzStatisticsSummaryResponseBodyPageData> PageData { get; set; }
         public class DescribePvtzStatisticsSummaryResponseBodyPageData : TeaModel {
             /// <summary>
-            /// <para>The UNIX timestamp for the start of the current statistical period, rounded down to the minute.</para>
+            /// <para>The start time of the current period (the 0th second of the minute).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1776774900000</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? AggrTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The total number of requests.</para>
+            /// <para>The total number of tasks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public int? FluctuationValue { get; set; }
 
             /// <summary>
-            /// <para>The average resolution latency, in milliseconds (ms).</para>
+            /// <para>The average resolution latency, in ms.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Module { get; set; }
 
             /// <summary>
-            /// <para>The value from the previous statistical period.</para>
+            /// <para>The value of the previous period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2227</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The DNS query type.</para>
+            /// <para>The request record type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>A</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Qtype { get; set; }
 
             /// <summary>
-            /// <para>The success rate.</para>
+            /// <para>The success rate or ratio.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Rcode { get; set; }
 
             /// <summary>
-            /// <para>The source IP address of the request.</para>
+            /// <para>The request source IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>110.19.60.72</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string SourceIp { get; set; }
 
             /// <summary>
-            /// <para>The source ISP of the request.</para>
+            /// <para>The ISP of the request source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>telecom</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string SourceIsp { get; set; }
 
             /// <summary>
-            /// <para>The source region of the request.</para>
+            /// <para>The source region of the product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string SourceRegion { get; set; }
 
             /// <summary>
-            /// <para>The VPC ID.</para>
+            /// <para>VPC ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1uvv79h1t8unnzdh3nq</para>
@@ -187,12 +187,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the zone. The operation\&quot;s behavior depends on whether you specify this parameter:</para>
+            /// <para>The zone ID. Whether this parameter is empty:<br></para>
             /// <list type="bullet">
-            /// <item><description><para>If you specify a ZoneId, the operation returns the change log of DNS records for that zone.<br></para>
-            /// </description></item>
-            /// <item><description><para>If you omit ZoneId, the operation returns the change log of all zone operations and DNS resolution changes for all zones in your account.</para>
-            /// </description></item>
+            /// <item><description>If ZoneId is not empty, the DNS record change logs of the current zone are returned.<br></description></item>
+            /// <item><description>If ZoneId is empty, the operation logs and DNS record change logs of all zones under the current account are returned.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -215,7 +213,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page. The maximum value is <b>100</b>. The default value is <b>10</b>.</para>
+        /// <para>The number of entries per page for paging. Maximum value: <b>100</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -225,7 +223,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>F0FCB52A-D512-41A0-8595-40234EDCFD8B</para>

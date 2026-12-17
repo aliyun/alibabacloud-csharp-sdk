@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? RecordId { get; set; }
 
         /// <summary>
-        /// <para>The host record. This is the prefix of a domain name. Common examples include www, @, \* (for wildcard DNS), and mail (for mailboxes).</para>
+        /// <para>The host record. This is the prefix of a domain name. Common examples include www, @, * (for wildcard DNS), and mail (for mailboxes).</para>
         /// <para>For example, to resolve @.example.com, set the host record to &quot;@&quot;, not an empty string.</para>
         /// <para>This parameter is required.</para>
         /// 

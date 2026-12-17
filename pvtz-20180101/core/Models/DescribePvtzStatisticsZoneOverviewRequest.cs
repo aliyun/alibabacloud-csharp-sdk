@@ -10,16 +10,14 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribePvtzStatisticsZoneOverviewRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The supported language. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>zh-CN</c>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><c>en-US</c>: English</para>
-        /// </description></item>
+        /// <item><description>zh-CN: Chinese</description></item>
+        /// <item><description>en-US: English</description></item>
         /// </list>
-        /// <para>Default value: <c>en-US</c>.</para>
+        /// <para>Default value: en-US.</para>
         /// <remarks>
-        /// <para>This parameter takes precedence over the <c>Lang</c> parameter.</para>
+        /// <para>This parameter takes precedence over Lang.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -30,7 +28,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>A client token to ensure request idempotence. Your client must generate a unique token for each request. The token can contain only ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>234534535432323...</para>
@@ -40,7 +38,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The statistical module.</para>
+        /// <para>The statistics module.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AUTHORITY</para>
@@ -67,7 +65,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC.</para>
+            /// <para>VPC ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-uf68l2l04nqoyg7ie1kaw</para>
@@ -77,7 +75,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account to which the VPC belongs.</para>
+            /// <para>The VPC owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5209821778041881</para>
@@ -87,11 +85,11 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcOwner { get; set; }
 
             /// <summary>
-            /// <para>The type of the VPC. Valid values:</para>
+            /// <para>The VPC type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>STANDARD</c>: standard VPC</para>
+            /// <item><description><para>STANDARD: standard VPC.</para>
             /// </description></item>
-            /// <item><description><para><c>EDS</c>: Elastic Desktop Service (EDS) VPC</para>
+            /// <item><description><para>EDS: Wuying Workspace VPC.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -108,14 +106,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <para>The statistical period.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>DAY</para>
+        /// <para>DAY
+        /// The statistical period (DAY, WEEK, MONTH)</para>
         /// </summary>
         [NameInMap("OverviewPeriod")]
         [Validation(Required=false)]
         public string OverviewPeriod { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>The service region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

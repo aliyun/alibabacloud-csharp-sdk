@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The forwarding rule ID.</para>
+        /// <para>The ID of the forwarding rule.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

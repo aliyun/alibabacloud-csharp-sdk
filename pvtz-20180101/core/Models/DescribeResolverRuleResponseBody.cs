@@ -9,18 +9,39 @@ using Tea;
 namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeResolverRuleResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The list of associated self-managed DNS clusters.</para>
+        /// </summary>
         [NameInMap("BindEdgeDnsClusters")]
         [Validation(Required=false)]
         public List<DescribeResolverRuleResponseBodyBindEdgeDnsClusters> BindEdgeDnsClusters { get; set; }
         public class DescribeResolverRuleResponseBodyBindEdgeDnsClusters : TeaModel {
+            /// <summary>
+            /// <para>The ID of the self-managed DNS cluster.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1344387</para>
+            /// </summary>
             [NameInMap("ClusterId")]
             [Validation(Required=false)]
             public string ClusterId { get; set; }
 
+            /// <summary>
+            /// <para>The name of the self-managed DNS cluster.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Test 1</para>
+            /// </summary>
             [NameInMap("ClusterName")]
             [Validation(Required=false)]
             public string ClusterName { get; set; }
 
+            /// <summary>
+            /// <para>The ID of the owner of the self-managed DNS cluster.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>52352345</para>
+            /// </summary>
             [NameInMap("ClusterUserId")]
             [Validation(Required=false)]
             public long? ClusterUserId { get; set; }
@@ -28,14 +49,14 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>A list of Virtual Private Clouds (VPCs) that are associated with the forwarding rule.</para>
+        /// <para>The list of VPCs associated with the forwarding rule.</para>
         /// </summary>
         [NameInMap("BindVpcs")]
         [Validation(Required=false)]
         public List<DescribeResolverRuleResponseBodyBindVpcs> BindVpcs { get; set; }
         public class DescribeResolverRuleResponseBodyBindVpcs : TeaModel {
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>The ID of the region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -65,7 +86,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The VPC name.</para>
+            /// <para>The name of the VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-name-test</para>
@@ -77,9 +98,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             /// <summary>
             /// <para>The type of the VPC. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>STANDARD: A standard VPC.</para>
+            /// <item><description><para>STANDARD: standard VPC.</para>
             /// </description></item>
-            /// <item><description><para>EDS: An Elastic Desktop Service (EDS) workspace VPC.</para>
+            /// <item><description><para>EDS: Elastic Desktop Service (EDS) workspace VPC.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -91,7 +112,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to which the VPC belongs.</para>
+            /// <para>The ID of the VPC owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32454****</para>
@@ -103,7 +124,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The time when the rule was created.</para>
+        /// <para>The creation time. The format is yyyy-MM-dd HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-07-13 10:51:44</para>
@@ -113,7 +134,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the rule was created.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1594608704000</para>
@@ -123,7 +144,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? CreateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The endpoint ID.</para>
+        /// <para>The ID of the endpoint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hr****</para>
@@ -143,7 +164,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string EndpointName { get; set; }
 
         /// <summary>
-        /// <para>A list of destination IP addresses.</para>
+        /// <para>The list of destination IP addresses.</para>
         /// </summary>
         [NameInMap("ForwardIps")]
         [Validation(Required=false)]
@@ -160,7 +181,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Ip { get; set; }
 
             /// <summary>
-            /// <para>The destination port.</para>
+            /// <para>The destination port number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -172,7 +193,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The forwarding rule ID.</para>
+        /// <para>The ID of the forwarding rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hr****</para>
@@ -192,7 +213,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>13D5113B-7E34-407F-A9C1-D96CD2B04277</para>
@@ -202,8 +223,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The type of the forwarding rule. The only valid value is OUTBOUND, which indicates that traffic is forwarded to an external IP address.</para>
-        /// <para>OUTBOUND: Forwards to an external IP.</para>
+        /// <para>The type of the forwarding rule. Only forwarding to external IP addresses is supported. Valid values:</para>
+        /// <para>OUTBOUND: forwards traffic to external IP addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OUTBOUND</para>
@@ -213,7 +234,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The time when the rule was last updated.</para>
+        /// <para>The update time. The format is yyyy-MM-dd HH:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-07-13 10:51:44</para>
@@ -223,7 +244,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the rule was last updated.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1594608704000</para>

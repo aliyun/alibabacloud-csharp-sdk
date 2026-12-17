@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string EndpointId { get; set; }
 
         /// <summary>
-        /// <para>The keyword for the name of the forwarding rule. The search is case-insensitive and supports fuzzy match.</para>
+        /// <para>The keyword for the forwarding rule name. Fuzzy match is supported and the search is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <item><description><para>en: English.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -47,12 +47,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the list of virtual private clouds (VPCs) that are associated with the forwarding rule. Valid values:</para>
+        /// <para>Specifies whether to return additional information, such as the list of VPCs associated with the forwarding rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: returns the list.</para>
-        /// </description></item>
-        /// <item><description><para>false: does not return the list.</para>
-        /// </description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -64,7 +62,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public bool? NeedDetailAttributes { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. The start value is 1. Default value: 1.</para>
+        /// <para>The paging settings for the page number in the paged query. The starting value is 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,7 +72,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Maximum value: 100. Default value: 20.</para>
+        /// <para>The paging settings for the data volume per page in the paged query. Maximum value: 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

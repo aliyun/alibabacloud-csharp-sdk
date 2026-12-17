@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <item><description><para>en: English.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The regions for synchronization.</para>
+        /// <para>The list of regions to synchronize.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Region")]
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who owns the region. This parameter is used for cross-account synchronization.</para>
+            /// <para>The ID of the user that owns the region. This parameter is used in cross-account synchronization scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>141339776561****</para>
@@ -57,12 +57,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The status of the ECS hostname sync task. Valid values:</para>
+        /// <para>The status of the hostname synchronization task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>ON: enables the task.</para>
-        /// </description></item>
-        /// <item><description><para>OFF: disables the task.</para>
-        /// </description></item>
+        /// <item><description>ON: Enabled.</description></item>
+        /// <item><description>OFF: Disabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -74,7 +72,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the zone.</para>
+        /// <para>The zone ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

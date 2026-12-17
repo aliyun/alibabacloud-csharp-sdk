@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The authorization type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>NORMAL: A regular authorization.</para>
-        /// </description></item>
-        /// <item><description><para>CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.</para>
-        /// </description></item>
+        /// <item><description>NORMAL: Regular authorization.</description></item>
+        /// <item><description>CLOUD_PRODUCT: Cloud service authorization.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string AuthType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account that owns the authorized resources.</para>
+        /// <para>The ID of the Alibaba Cloud account to which the authorized resources belong.</para>
         /// 
         /// <b>Example:</b>
         /// <para>141339776561****</para>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? AuthorizedUserId { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from 1. The default value is 1.</para>
+        /// <para>The page number for paging in a paged query. Settings: the starting value is 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. The maximum value is 100. The default value is 20.</para>
+        /// <para>The data volume per page for paging in a paged query. Settings: the maximum value is 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

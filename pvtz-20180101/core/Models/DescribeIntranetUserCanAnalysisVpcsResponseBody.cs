@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? CurPage { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of pages.</para>
+        /// <para>The total number of pages of the queried workspaces.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -59,9 +59,6 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         [Validation(Required=false)]
         public int? TotalSize { get; set; }
 
-        /// <summary>
-        /// <para>A list of VPCs that the user can analyze.</para>
-        /// </summary>
         [NameInMap("UserCanAnalysisVpcsPopResults")]
         [Validation(Required=false)]
         public DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResults UserCanAnalysisVpcsPopResults { get; set; }

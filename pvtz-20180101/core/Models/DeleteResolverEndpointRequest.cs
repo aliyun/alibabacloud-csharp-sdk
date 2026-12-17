@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DeleteResolverEndpointRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the endpoint.</para>
+        /// <para>The endpoint ID, which is the unique identifier of the endpoint.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string EndpointId { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>Specifies the language of the response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>zh: Chinese.</para>
         /// </description></item>

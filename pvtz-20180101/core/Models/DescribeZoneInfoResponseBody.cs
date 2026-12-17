@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The time when the zone was created.</para>
+        /// <para>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-15T09:40Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the zone was created.</para>
+        /// <para>The creation timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1721036404000</para>
@@ -110,12 +110,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string CreatorType { get; set; }
 
         /// <summary>
-        /// <para>The DNS group. Valid values:</para>
+        /// <para>The built-in authoritative zone group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>NORMAL_ZONE</b>: Regular group</para>
-        /// </description></item>
-        /// <item><description><para><b>FAST_ZONE</b>: Fast group</para>
-        /// </description></item>
+        /// <item><description><b>NORMAL_ZONE</b>: Standard zone group.</description></item>
+        /// <item><description><b>FAST_ZONE</b>: Fast zone group.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -126,12 +124,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string DnsGroup { get; set; }
 
         /// <summary>
-        /// <para>The status of switching the DNS group for the zone. You can switch a zone between the regular and fast groups. Valid values:</para>
+        /// <para>Indicates whether the zone is switching zone groups (between the standard zone group and the fast zone group). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The DNS group is being switched.</para>
-        /// </description></item>
-        /// <item><description><para>false: The DNS group is not being switched.</para>
-        /// </description></item>
+        /// <item><description>true: Switching.</description></item>
+        /// <item><description>false: Not switching.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -144,10 +140,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>Indicates whether the zone is a reverse lookup zone. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The zone is a reverse lookup zone.</para>
-        /// </description></item>
-        /// <item><description><para>false: The zone is not a reverse lookup zone.</para>
-        /// </description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -158,11 +152,11 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public bool? IsPtr { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the recursive proxy for subdomains is enabled.</para>
+        /// <para>Indicates whether recursive proxying for subdomains is enabled. Description:</para>
         /// <list type="bullet">
-        /// <item><description><para>ZONE: Disabled. If a non-existent subdomain is resolved, an NXDOMAIN response is returned to indicate that the subdomain does not exist.</para>
+        /// <item><description><para>ZONE: Disabled. If a query is made for a non-existent subdomain under the domain name, NXDOMAIN is returned to indicate that the subdomain does not exist.</para>
         /// </description></item>
-        /// <item><description><para>RECORD: Enabled. If a non-existent subdomain is resolved, the system queries the forwarding and recursion modules in sequence and uses the final result to respond to the DNS query.</para>
+        /// <item><description><para>RECORD: Enabled. If a query is made for a non-existent subdomain under the domain name, the system queries the forwarding and recursive modules in sequence and responds with the final resolution result.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -174,7 +168,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string ProxyPattern { get; set; }
 
         /// <summary>
-        /// <para>The total number of DNS records in the zone.</para>
+        /// <para>The total number of DNS records configured for the zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -184,7 +178,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? RecordCount { get; set; }
 
         /// <summary>
-        /// <para>The remarks.</para>
+        /// <para>The remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -194,7 +188,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F73F41A3-B6DD-42CA-A793-FFF93277835D</para>
@@ -214,12 +208,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether secondary DNS is enabled. Valid values:</para>
+        /// <para>Indicates whether Secondary DNS is enabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Enabled</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Disabled</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>false</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -230,7 +222,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public bool? SlaveDns { get; set; }
 
         /// <summary>
-        /// <para>The time when the zone was last updated.</para>
+        /// <para>The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-07-22T09:39Z</para>
@@ -240,7 +232,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UpdateTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates when the zone was last updated.</para>
+        /// <para>The update timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1721641148000</para>
@@ -250,7 +242,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? UpdateTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the zone.</para>
+        /// <para>The ID of the zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>df2d03865266bd9842306db586d3****</para>
@@ -280,12 +272,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string ZoneTag { get; set; }
 
         /// <summary>
-        /// <para>The type of the zone. Valid values:</para>
+        /// <para>The zone type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>AUTH_ZONE</b>: Authoritative zone.</para>
-        /// </description></item>
-        /// <item><description><para><b>CLOUD_PRODUCT_ZONE</b>: Authoritative zone for a cloud product.</para>
-        /// </description></item>
+        /// <item><description><b>AUTH_ZONE</b>: Authoritative zone.</description></item>
+        /// <item><description><b>CLOUD_PRODUCT_ZONE</b>: Cloud product authoritative zone.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

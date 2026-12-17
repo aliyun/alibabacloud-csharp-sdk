@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class AddResolverEndpointRequest : TeaModel {
         /// <summary>
-        /// <para>The list of source IP addresses for outbound traffic. You must add at least two IP addresses. You can add up to six IP addresses.</para>
+        /// <para>The list of source IP addresses for outbound traffic. You must add at least 2 and at most 6 IP addresses.</para>
         /// <remarks>
-        /// <para>To ensure high availability (HA), add at least two source IP addresses for the outbound endpoint. We recommend that you allocate these IP addresses in different zones. You can add a maximum of six source IP addresses.</para>
+        /// <para>To ensure high availability, an outbound endpoint requires at least two outbound source IP addresses. Assign these two IP addresses to different zones. You can add up to six outbound source IP addresses for an outbound endpoint.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public List<AddResolverEndpointRequestIpConfig> IpConfig { get; set; }
         public class AddResolverEndpointRequestIpConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the zone where the vSwitch resides.</para>
+            /// <para>The zone ID of the vSwitch.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string AzId { get; set; }
 
             /// <summary>
-            /// <para>The IPv4 CIDR block of the vSwitch.</para>
+            /// <para>The subnet mask, which is the IPv4 CIDR block of the vSwitch.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string CidrBlock { get; set; }
 
             /// <summary>
-            /// <para>The IP address. The IP address must be within the specified CIDR block. If you leave this parameter empty, the system automatically assigns an IP address.</para>
+            /// <para>The IP address within the range specified by the subnet mask. If left empty, the system automatically assigns an IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.16.XX.XX</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <item><description><para>en: English.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: en</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The name of the endpoint. The name can be up to 20 characters long. An error is reported if the limit is exceeded.</para>
+        /// <para>The name of the endpoint. The name can be up to 20 characters in length. An error is returned if the limit is exceeded.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The ID of the security group. The rules in the security group are applied to the outbound VPC.</para>
         /// <remarks>
-        /// <para>To prevent service interruptions, you cannot change this value after you create the outbound endpoint.</para>
+        /// <para>To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The ID of the outbound virtual private cloud (VPC). All outbound DNS query traffic from the Resolver is forwarded through this VPC.</para>
         /// <remarks>
-        /// <para>To prevent service interruptions, you cannot change this value after you create the outbound endpoint.</para>
+        /// <para>To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

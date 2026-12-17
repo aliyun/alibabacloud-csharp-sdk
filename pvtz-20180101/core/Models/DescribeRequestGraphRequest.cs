@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeRequestGraphRequest : TeaModel {
         /// <summary>
-        /// <para>The data ID. This parameter is used with BizType.</para>
+        /// <para>The data ID. This parameter is used together with BizType:</para>
         /// <list type="bullet">
-        /// <item><description><para>If BizType is set to AUTH_ZONE, set this parameter to the zone ID.</para>
-        /// </description></item>
-        /// <item><description><para>If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.</para>
-        /// </description></item>
+        /// <item><description>If BizType is set to AUTH_ZONE, set this parameter to the zone ID.</description></item>
+        /// <item><description>If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,10 +26,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The business type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>AUTH_ZONE: An authoritative zone.</para>
-        /// </description></item>
-        /// <item><description><para>RESOLVER_RULE: A forwarding rule.</para>
-        /// </description></item>
+        /// <item><description>AUTH_ZONE: Authoritative zone.</description></item>
+        /// <item><description>RESOLVER_RULE: Forwarding rule.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -42,7 +38,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. This is a UNIX timestamp.</para>
+        /// <para>The end time (timestamp).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +49,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? EndTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned values. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>zh: Chinese.</para>
         /// </description></item>
@@ -70,7 +66,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query. This is a UNIX timestamp.</para>
+        /// <para>The start time (timestamp).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -81,7 +77,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? StartTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The user\&quot;s IP address.</para>
+        /// <para>The IP address of the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX</para>
@@ -91,7 +87,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Virtual Private Cloud (VPC).</para>
+        /// <para>The VPC ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-f8zvrvr1payllgz38****</para>
@@ -103,7 +99,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The zone ID.</para>
         /// <remarks>
-        /// <para>To query the number of requests for a zone, specify either ZoneId or both BizType and BizId.</para>
+        /// <para>When querying the request volume data for a zone, you can specify either ZoneId or the combination of BizType and BizId.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

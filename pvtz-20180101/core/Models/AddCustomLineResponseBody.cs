@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <para>The name of the custom line.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Custom Route-test</para>
+        /// <para>CustomLine-test</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]

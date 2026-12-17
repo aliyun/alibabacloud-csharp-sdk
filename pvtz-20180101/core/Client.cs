@@ -18,24 +18,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
-            this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"ap-northeast-1", "pvtz.aliyuncs.com"},
-                {"cn-hangzhou", "pvtz.aliyuncs.com"},
-                {"cn-qingdao", "pvtz.aliyuncs.com"},
-                {"cn-zhangjiakou", "pvtz.aliyuncs.com"},
-                {"eu-west-1", "pvtz.aliyuncs.com"},
-                {"us-east-1", "pvtz.aliyuncs.com"},
-                {"us-west-1", "pvtz.aliyuncs.com"},
-                {"ap-south-1", "pvtz.aliyuncs.com"},
-                {"me-east-1", "pvtz.aliyuncs.com"},
-                {"cn-beijing-finance-1", "pvtz.aliyuncs.com"},
-                {"cn-hangzhou-finance", "pvtz.aliyuncs.com"},
-                {"cn-north-2-gov-1", "pvtz.aliyuncs.com"},
-                {"cn-shanghai-finance-1", "pvtz.aliyuncs.com"},
-                {"cn-shenzhen-finance-1", "pvtz.aliyuncs.com"},
-            };
+            this._productId = "pvtz";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
+            this._endpointRule = "central";
             CheckConfig(config);
             this._endpoint = GetEndpoint("pvtz", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -208,7 +194,203 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to add an endpoint.</para>
+        /// <para>Creates an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an inbound endpoint for PrivateZone.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddInboundEndpointResponse
+        /// </returns>
+        public AddInboundEndpointResponse AddInboundEndpointWithOptions(AddInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpConfig))
+            {
+                query["IpConfig"] = request.IpConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityGroupId))
+            {
+                query["SecurityGroupId"] = request.SecurityGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecVersion))
+            {
+                query["SpecVersion"] = request.SpecVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcRegionId))
+            {
+                query["VpcRegionId"] = request.VpcRegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddInboundEndpointResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an inbound endpoint for PrivateZone.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddInboundEndpointResponse
+        /// </returns>
+        public async Task<AddInboundEndpointResponse> AddInboundEndpointWithOptionsAsync(AddInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpConfig))
+            {
+                query["IpConfig"] = request.IpConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityGroupId))
+            {
+                query["SecurityGroupId"] = request.SecurityGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SpecVersion))
+            {
+                query["SpecVersion"] = request.SpecVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcRegionId))
+            {
+                query["VpcRegionId"] = request.VpcRegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddInboundEndpointResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an inbound endpoint for PrivateZone.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddInboundEndpointResponse
+        /// </returns>
+        public AddInboundEndpointResponse AddInboundEndpoint(AddInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AddInboundEndpointWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an inbound endpoint for PrivateZone.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddInboundEndpointResponse
+        /// </returns>
+        public async Task<AddInboundEndpointResponse> AddInboundEndpointAsync(AddInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AddInboundEndpointWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an outbound endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -270,7 +452,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to add an endpoint.</para>
+        /// <para>Creates an outbound endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -332,7 +514,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to add an endpoint.</para>
+        /// <para>Creates an outbound endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -350,7 +532,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call this operation to add an endpoint.</para>
+        /// <para>Creates an outbound endpoint.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -368,12 +550,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a forwarding rule.</para>
+        /// <para>Creates a forwarding rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -443,12 +626,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a forwarding rule.</para>
+        /// <para>Creates a forwarding rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -518,12 +702,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a forwarding rule.</para>
+        /// <para>Creates a forwarding rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -541,12 +726,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a forwarding rule.</para>
+        /// <para>Creates a forwarding rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -752,12 +938,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.</para>
+        /// <para>Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, <a href="https://help.aliyun.com/document_detail/2592999.html">enable NSCD for your ECS instances</a>.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in parse requests caused by the lack of local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -827,12 +1013,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.</para>
+        /// <para>Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, <a href="https://help.aliyun.com/document_detail/2592999.html">enable NSCD for your ECS instances</a>.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in parse requests caused by the lack of local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -902,12 +1088,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.</para>
+        /// <para>Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, <a href="https://help.aliyun.com/document_detail/2592999.html">enable NSCD for your ECS instances</a>.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in parse requests caused by the lack of local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -925,12 +1111,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.</para>
+        /// <para>Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, <a href="https://help.aliyun.com/document_detail/2592999.html">enable NSCD for your ECS instances</a>.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in parse requests caused by the lack of local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -948,7 +1134,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.</para>
+        /// <para>Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1034,7 +1220,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.</para>
+        /// <para>Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1120,7 +1306,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.</para>
+        /// <para>Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1138,7 +1324,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.</para>
+        /// <para>Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1156,14 +1342,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).</para>
+        /// <para>Associates a forwarding rule with a VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1214,14 +1399,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).</para>
+        /// <para>Associates a forwarding rule with a VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1272,14 +1456,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).</para>
+        /// <para>Associates a forwarding rule with a VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1298,14 +1481,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).</para>
+        /// <para>Associates a forwarding rule with a VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Notice: 
-        /// This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1324,15 +1506,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.</para>
+        /// <para>Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h5>Notes</h5>
-        /// <para>We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.</para>
+        /// <h5>Precautions:</h5>
+        /// <para>Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.</para>
         /// <remarks>
-        /// <para>Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1391,15 +1573,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.</para>
+        /// <para>Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h5>Notes</h5>
-        /// <para>We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.</para>
+        /// <h5>Precautions:</h5>
+        /// <para>Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.</para>
         /// <remarks>
-        /// <para>Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1458,15 +1640,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.</para>
+        /// <para>Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h5>Notes</h5>
-        /// <para>We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.</para>
+        /// <h5>Precautions:</h5>
+        /// <para>Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.</para>
         /// <remarks>
-        /// <para>Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1485,15 +1667,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.</para>
+        /// <para>Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h5>Notes</h5>
-        /// <para>We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.</para>
+        /// <h5>Precautions:</h5>
+        /// <para>Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.</para>
         /// <remarks>
-        /// <para>Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.</para>
+        /// <para>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1512,12 +1694,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the location of a ZONE.</para>
+        /// <para>Modifies the location zone of a zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. &lt;props=&quot;china&quot;&gt;Starting October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in DNS requests caused by the lack of a local cache.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. <a href="https://help.aliyun.com/document_detail/2592999.html">Enable NSCD for ECS</a> to reduce the increase in parse requests caused by the absence of a local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1567,12 +1749,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the location of a ZONE.</para>
+        /// <para>Modifies the location zone of a zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. &lt;props=&quot;china&quot;&gt;Starting October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in DNS requests caused by the lack of a local cache.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. <a href="https://help.aliyun.com/document_detail/2592999.html">Enable NSCD for ECS</a> to reduce the increase in parse requests caused by the absence of a local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1622,12 +1804,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the location of a ZONE.</para>
+        /// <para>Modifies the location zone of a zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. &lt;props=&quot;china&quot;&gt;Starting October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in DNS requests caused by the lack of a local cache.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. <a href="https://help.aliyun.com/document_detail/2592999.html">Enable NSCD for ECS</a> to reduce the increase in parse requests caused by the absence of a local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1645,12 +1827,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the location of a ZONE.</para>
+        /// <para>Modifies the location zone of a zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. &lt;props=&quot;china&quot;&gt;Starting October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in DNS requests caused by the lack of a local cache.</para>
+        /// <para>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. <a href="https://help.aliyun.com/document_detail/2592999.html">Enable NSCD for ECS</a> to reduce the increase in parse requests caused by the absence of a local cache.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1668,7 +1850,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CheckZoneName operation to check whether a zone name is available.</para>
+        /// <para>Checks whether a zone name can be added based on rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1718,7 +1900,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CheckZoneName operation to check whether a zone name is available.</para>
+        /// <para>Checks whether a zone name can be added based on rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1768,7 +1950,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CheckZoneName operation to check whether a zone name is available.</para>
+        /// <para>Checks whether a zone name can be added based on rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1786,7 +1968,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CheckZoneName operation to check whether a zone name is available.</para>
+        /// <para>Checks whether a zone name can be added based on rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1932,7 +2114,163 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.</para>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInboundEndpointResponse
+        /// </returns>
+        public DeleteInboundEndpointResponse DeleteInboundEndpointWithOptions(DeleteInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointId))
+            {
+                query["EndpointId"] = request.EndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteInboundEndpointResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInboundEndpointResponse
+        /// </returns>
+        public async Task<DeleteInboundEndpointResponse> DeleteInboundEndpointWithOptionsAsync(DeleteInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointId))
+            {
+                query["EndpointId"] = request.EndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteInboundEndpointResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInboundEndpointResponse
+        /// </returns>
+        public DeleteInboundEndpointResponse DeleteInboundEndpoint(DeleteInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteInboundEndpointWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes an inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInboundEndpointResponse
+        /// </returns>
+        public async Task<DeleteInboundEndpointResponse> DeleteInboundEndpointAsync(DeleteInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteInboundEndpointWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1978,7 +2316,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.</para>
+        /// <para>Deletes an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2024,7 +2362,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.</para>
+        /// <para>Deletes an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2042,7 +2380,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.</para>
+        /// <para>Deletes an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2188,7 +2526,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-account authorization based on a specified account ID and authorization type.</para>
+        /// <para>Deletes cross-account authorization based on the account ID and authorization type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2234,7 +2572,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-account authorization based on a specified account ID and authorization type.</para>
+        /// <para>Deletes cross-account authorization based on the account ID and authorization type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2280,7 +2618,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-account authorization based on a specified account ID and authorization type.</para>
+        /// <para>Deletes cross-account authorization based on the account ID and authorization type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2298,7 +2636,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-account authorization based on a specified account ID and authorization type.</para>
+        /// <para>Deletes cross-account authorization based on the account ID and authorization type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2316,13 +2654,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an idle zone (built-in authoritative domain name).</para>
+        /// <para>Deletes an idle built-in authoritative zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4>Notes</h4>
-        /// <para>You must dissociate a zone from its scope before you delete it.</para>
+        /// <h4>Precautions</h4>
+        /// <para>If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2376,13 +2714,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an idle zone (built-in authoritative domain name).</para>
+        /// <para>Deletes an idle built-in authoritative zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4>Notes</h4>
-        /// <para>You must dissociate a zone from its scope before you delete it.</para>
+        /// <h4>Precautions</h4>
+        /// <para>If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2436,13 +2774,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an idle zone (built-in authoritative domain name).</para>
+        /// <para>Deletes an idle built-in authoritative zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4>Notes</h4>
-        /// <para>You must dissociate a zone from its scope before you delete it.</para>
+        /// <h4>Precautions</h4>
+        /// <para>If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2460,13 +2798,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an idle zone (built-in authoritative domain name).</para>
+        /// <para>Deletes an idle built-in authoritative zone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4>Notes</h4>
-        /// <para>You must dissociate a zone from its scope before you delete it.</para>
+        /// <h4>Precautions</h4>
+        /// <para>If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2484,13 +2822,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteZoneRecord operation deletes a DNS record by its ID.</para>
+        /// <para>Deletes a DNS record based on the record ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Notes</b></h4>
-        /// <para>This operation is irreversible. Deleted records cannot be recovered.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Deleted records cannot be recovered. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2544,13 +2882,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteZoneRecord operation deletes a DNS record by its ID.</para>
+        /// <para>Deletes a DNS record based on the record ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Notes</b></h4>
-        /// <para>This operation is irreversible. Deleted records cannot be recovered.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Deleted records cannot be recovered. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2604,13 +2942,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteZoneRecord operation deletes a DNS record by its ID.</para>
+        /// <para>Deletes a DNS record based on the record ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Notes</b></h4>
-        /// <para>This operation is irreversible. Deleted records cannot be recovered.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Deleted records cannot be recovered. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2628,13 +2966,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteZoneRecord operation deletes a DNS record by its ID.</para>
+        /// <para>Deletes a DNS record based on the record ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Notes</b></h4>
-        /// <para>This operation is irreversible. Deleted records cannot be recovered.</para>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Deleted records cannot be recovered. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2652,13 +2990,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.</para>
+        /// <para>Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can query operation logs for a private zone generated within the last six months.</para>
+        /// <para>The time limit for querying internal DNS operation logs is 6 months.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2732,13 +3070,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.</para>
+        /// <para>Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can query operation logs for a private zone generated within the last six months.</para>
+        /// <para>The time limit for querying internal DNS operation logs is 6 months.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2812,13 +3150,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.</para>
+        /// <para>Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can query operation logs for a private zone generated within the last six months.</para>
+        /// <para>The time limit for querying internal DNS operation logs is 6 months.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2836,13 +3174,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.</para>
+        /// <para>Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can query operation logs for a private zone generated within the last six months.</para>
+        /// <para>The time limit for querying internal DNS operation logs is 6 months.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2860,7 +3198,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom line.</para>
+        /// <para>Queries the details of a custom line.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2906,7 +3244,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom line.</para>
+        /// <para>Queries the details of a custom line.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2952,7 +3290,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom line.</para>
+        /// <para>Queries the details of a custom line.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2970,7 +3308,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a custom line.</para>
+        /// <para>Queries the details of a custom line.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2988,7 +3326,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom lines.</para>
+        /// <para>Queries the list of custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3038,7 +3376,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom lines.</para>
+        /// <para>Queries the list of custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3088,7 +3426,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom lines.</para>
+        /// <para>Queries the list of custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3106,7 +3444,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of custom lines.</para>
+        /// <para>Queries the list of custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3124,12 +3462,316 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of VPCs that a user can analyze.</para>
+        /// <para>Retrieves the inbound endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended due to its low performance. To retrieve a list of zones, call the <c>DescribeZones</c> operation. To get details about a VPC in a specific zone, call <c>DescribeZoneInfo</c> and specify the <c>zoneId</c>.</para>
+        /// <para>Retrieves the inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointResponse
+        /// </returns>
+        public DescribeInboundEndpointResponse DescribeInboundEndpointWithOptions(DescribeInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointId))
+            {
+                query["EndpointId"] = request.EndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeInboundEndpointResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves the inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointResponse
+        /// </returns>
+        public async Task<DescribeInboundEndpointResponse> DescribeInboundEndpointWithOptionsAsync(DescribeInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointId))
+            {
+                query["EndpointId"] = request.EndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeInboundEndpointResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves the inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointResponse
+        /// </returns>
+        public DescribeInboundEndpointResponse DescribeInboundEndpoint(DescribeInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeInboundEndpointWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves the inbound endpoint.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointResponse
+        /// </returns>
+        public async Task<DescribeInboundEndpointResponse> DescribeInboundEndpointAsync(DescribeInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeInboundEndpointWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointsResponse
+        /// </returns>
+        public DescribeInboundEndpointsResponse DescribeInboundEndpointsWithOptions(DescribeInboundEndpointsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeInboundEndpoints",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeInboundEndpointsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointsResponse
+        /// </returns>
+        public async Task<DescribeInboundEndpointsResponse> DescribeInboundEndpointsWithOptionsAsync(DescribeInboundEndpointsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeInboundEndpoints",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeInboundEndpointsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointsResponse
+        /// </returns>
+        public DescribeInboundEndpointsResponse DescribeInboundEndpoints(DescribeInboundEndpointsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeInboundEndpointsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of inbound endpoints.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInboundEndpointsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeInboundEndpointsResponse
+        /// </returns>
+        public async Task<DescribeInboundEndpointsResponse> DescribeInboundEndpointsAsync(DescribeInboundEndpointsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeInboundEndpointsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the list of VPCs that the user can analyze.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3195,12 +3837,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of VPCs that a user can analyze.</para>
+        /// <para>Retrieves the list of VPCs that the user can analyze.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended due to its low performance. To retrieve a list of zones, call the <c>DescribeZones</c> operation. To get details about a VPC in a specific zone, call <c>DescribeZoneInfo</c> and specify the <c>zoneId</c>.</para>
+        /// <para>This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3266,12 +3908,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of VPCs that a user can analyze.</para>
+        /// <para>Retrieves the list of VPCs that the user can analyze.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended due to its low performance. To retrieve a list of zones, call the <c>DescribeZones</c> operation. To get details about a VPC in a specific zone, call <c>DescribeZoneInfo</c> and specify the <c>zoneId</c>.</para>
+        /// <para>This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3289,12 +3931,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of VPCs that a user can analyze.</para>
+        /// <para>Retrieves the list of VPCs that the user can analyze.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended due to its low performance. To retrieve a list of zones, call the <c>DescribeZones</c> operation. To get details about a VPC in a specific zone, call <c>DescribeZoneInfo</c> and specify the <c>zoneId</c>.</para>
+        /// <para>This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3312,13 +3954,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global DNS resolution statistics for PrivateZone.</para>
+        /// <para>Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Usage notes</b></h4>
-        /// <para>This operation queries tag information only for zone resources.</para>
+        /// <h4><b>Limits</b></h4>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3368,13 +4013,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global DNS resolution statistics for PrivateZone.</para>
+        /// <para>Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Usage notes</b></h4>
-        /// <para>This operation queries tag information only for zone resources.</para>
+        /// <h4><b>Limits</b></h4>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3424,13 +4072,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global DNS resolution statistics for PrivateZone.</para>
+        /// <para>Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Usage notes</b></h4>
-        /// <para>This operation queries tag information only for zone resources.</para>
+        /// <h4><b>Limits</b></h4>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3448,13 +4099,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global DNS resolution statistics for PrivateZone.</para>
+        /// <para>Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h4><b>Usage notes</b></h4>
-        /// <para>This operation queries tag information only for zone resources.</para>
+        /// <h4><b>Limits</b></h4>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3472,13 +4126,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Trends</para>
+        /// <para>Queries the trends of PrivateZone resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>Currently, you can only query tags for availability zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only the tag information of zone resources can be queried.</description></item>
+        /// <item><description>This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3552,13 +4209,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Trends</para>
+        /// <para>Queries the trends of PrivateZone resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>Currently, you can only query tags for availability zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only the tag information of zone resources can be queried.</description></item>
+        /// <item><description>This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3632,13 +4292,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Trends</para>
+        /// <para>Queries the trends of PrivateZone resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>Currently, you can only query tags for availability zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only the tag information of zone resources can be queried.</description></item>
+        /// <item><description>This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3656,13 +4319,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Trends</para>
+        /// <para>Queries the trends of PrivateZone resolution statistics.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>Currently, you can only query tags for availability zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only the tag information of zone resources can be queried.</description></item>
+        /// <item><description>This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3680,13 +4346,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Statistics Summary</para>
+        /// <para>Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can only query tags for zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of Zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or <a href="~~recent~~">submit a ticket</a> to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3784,13 +4453,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Statistics Summary</para>
+        /// <para>Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can only query tags for zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of Zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or <a href="~~recent~~">submit a ticket</a> to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3888,13 +4560,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Statistics Summary</para>
+        /// <para>Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can only query tags for zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of Zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or <a href="~~recent~~">submit a ticket</a> to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3912,13 +4587,16 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>PrivateZone Resolution Statistics Summary</para>
+        /// <para>Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4><b>Limits</b></h4>
-        /// <para>You can only query tags for zone resources.</para>
+        /// <list type="bullet">
+        /// <item><description>Currently, only label information of Zone resources can be queried.</description></item>
+        /// <item><description>This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or <a href="~~recent~~">submit a ticket</a> to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -3936,12 +4614,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides an overview of resolution statistics for zones in PrivateZone.</para>
+        /// <para>Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.</para>
+        /// <list type="bullet">
+        /// <item><description>This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.</description></item>
+        /// <item><description>This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -4003,12 +4684,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides an overview of resolution statistics for zones in PrivateZone.</para>
+        /// <para>Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.</para>
+        /// <list type="bullet">
+        /// <item><description>This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.</description></item>
+        /// <item><description>This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -4070,12 +4754,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides an overview of resolution statistics for zones in PrivateZone.</para>
+        /// <para>Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.</para>
+        /// <list type="bullet">
+        /// <item><description>This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.</description></item>
+        /// <item><description>This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -4093,12 +4780,15 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Provides an overview of resolution statistics for zones in PrivateZone.</para>
+        /// <para>Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.</para>
+        /// <list type="bullet">
+        /// <item><description>This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.</description></item>
+        /// <item><description>This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -4116,7 +4806,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.</para>
+        /// <para>Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4178,7 +4868,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.</para>
+        /// <para>Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4240,7 +4930,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.</para>
+        /// <para>Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4258,7 +4948,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.</para>
+        /// <para>Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4276,7 +4966,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the number of requests based on conditions such as a time range.</para>
+        /// <para>Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4346,7 +5036,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the number of requests based on conditions such as a time range.</para>
+        /// <para>Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4416,7 +5106,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the number of requests based on conditions such as a time range.</para>
+        /// <para>Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4434,7 +5124,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the number of requests based on conditions such as a time range.</para>
+        /// <para>Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4588,7 +5278,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.</para>
+        /// <para>Retrieves the details of an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4634,7 +5324,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.</para>
+        /// <para>Retrieves the details of an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4680,7 +5370,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.</para>
+        /// <para>Retrieves the details of an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4698,7 +5388,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.</para>
+        /// <para>Retrieves the details of an endpoint based on the endpoint ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4716,7 +5406,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoints to retrieve a list of endpoints.</para>
+        /// <para>Queries a list of endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4778,7 +5468,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoints to retrieve a list of endpoints.</para>
+        /// <para>Queries a list of endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4840,7 +5530,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoints to retrieve a list of endpoints.</para>
+        /// <para>Queries a list of endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4858,7 +5548,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeResolverEndpoints to retrieve a list of endpoints.</para>
+        /// <para>Queries a list of endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4876,7 +5566,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.</para>
+        /// <para>Queries the details of a forwarding rule by forwarding rule ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4922,7 +5612,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.</para>
+        /// <para>Queries the details of a forwarding rule by forwarding rule ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4968,7 +5658,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.</para>
+        /// <para>Queries the details of a forwarding rule by forwarding rule ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4986,7 +5676,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.</para>
+        /// <para>Queries the details of a forwarding rule by forwarding rule ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5004,7 +5694,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes one or more forwarding rules.</para>
+        /// <para>Queries a list of forwarding rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5066,7 +5756,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes one or more forwarding rules.</para>
+        /// <para>Queries a list of forwarding rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5128,7 +5818,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes one or more forwarding rules.</para>
+        /// <para>Queries a list of forwarding rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5146,7 +5836,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes one or more forwarding rules.</para>
+        /// <para>Queries a list of forwarding rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5708,7 +6398,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.</para>
+        /// <para>Queries the cross-account authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5762,7 +6452,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.</para>
+        /// <para>Queries the cross-account authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5816,7 +6506,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.</para>
+        /// <para>Queries the cross-account authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5834,7 +6524,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.</para>
+        /// <para>Queries the cross-account authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5852,7 +6542,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.</para>
+        /// <para>Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5898,7 +6588,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.</para>
+        /// <para>Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5944,7 +6634,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.</para>
+        /// <para>Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5962,7 +6652,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.</para>
+        /// <para>Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6100,7 +6790,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeZoneRecords to query DNS records for a zone.</para>
+        /// <para>Queries the DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6170,7 +6860,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeZoneRecords to query DNS records for a zone.</para>
+        /// <para>Queries the DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6240,7 +6930,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeZoneRecords to query DNS records for a zone.</para>
+        /// <para>Queries the DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6258,7 +6948,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call DescribeZoneRecords to query DNS records for a zone.</para>
+        /// <para>Queries the DNS records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6424,7 +7114,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeZones operation to query a list of zones available to your account.</para>
+        /// <para>Queries the zones of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6506,7 +7196,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeZones operation to query a list of zones available to your account.</para>
+        /// <para>Queries the zones of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6588,7 +7278,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeZones operation to query a list of zones available to your account.</para>
+        /// <para>Queries the zones of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6606,7 +7296,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeZones operation to query a list of zones available to your account.</para>
+        /// <para>Queries the zones of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6976,7 +7666,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for custom access control lists (ACLs).</para>
+        /// <para>Searches for custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7054,7 +7744,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for custom access control lists (ACLs).</para>
+        /// <para>Searches for custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7132,7 +7822,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for custom access control lists (ACLs).</para>
+        /// <para>Searches for custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7150,7 +7840,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Searches for custom access control lists (ACLs).</para>
+        /// <para>Searches for custom lines.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7320,13 +8010,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the weight enabling status.</para>
+        /// <para>Sets the weight enablement status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4>Precautions</h4>
-        /// <para>Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.</para>
+        /// <para>You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7396,13 +8086,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the weight enabling status.</para>
+        /// <para>Sets the weight enablement status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4>Precautions</h4>
-        /// <para>Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.</para>
+        /// <para>You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7472,13 +8162,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the weight enabling status.</para>
+        /// <para>Sets the weight enablement status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4>Precautions</h4>
-        /// <para>Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.</para>
+        /// <para>You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7496,13 +8186,13 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the weight enabling status.</para>
+        /// <para>Sets the weight enablement status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h4>Precautions</h4>
-        /// <para>Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.</para>
+        /// <para>You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8176,7 +8866,347 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.</para>
+        /// <para>Modifies an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateInboundEndpointResponse
+        /// </returns>
+        public UpdateInboundEndpointResponse UpdateInboundEndpointWithOptions(UpdateInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointId))
+            {
+                query["EndpointId"] = request.EndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpConfig))
+            {
+                query["IpConfig"] = request.IpConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateInboundEndpointResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateInboundEndpointRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateInboundEndpointResponse
+        /// </returns>
+        public async Task<UpdateInboundEndpointResponse> UpdateInboundEndpointWithOptionsAsync(UpdateInboundEndpointRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndpointId))
+            {
+                query["EndpointId"] = request.EndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpConfig))
+            {
+                query["IpConfig"] = request.IpConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                query["Name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateInboundEndpoint",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateInboundEndpointResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateInboundEndpointResponse
+        /// </returns>
+        public UpdateInboundEndpointResponse UpdateInboundEndpoint(UpdateInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateInboundEndpointWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies an inbound endpoint.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h4><b>Precautions</b></h4>
+        /// <para>Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateInboundEndpointRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateInboundEndpointResponse
+        /// </returns>
+        public async Task<UpdateInboundEndpointResponse> UpdateInboundEndpointAsync(UpdateInboundEndpointRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateInboundEndpointWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the global alert configuration for private DNS resolution.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdatePvtzGlobalAlertRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePvtzGlobalAlertResponse
+        /// </returns>
+        public UpdatePvtzGlobalAlertResponse UpdatePvtzGlobalAlertWithOptions(UpdatePvtzGlobalAlertRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePvtzGlobalAlertShrinkRequest request = new UpdatePvtzGlobalAlertShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlertConfig))
+            {
+                request.AlertConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlertConfig, "AlertConfig", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlertGroup))
+            {
+                request.AlertGroupShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlertGroup, "AlertGroup", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AcceptLanguage))
+            {
+                query["AcceptLanguage"] = request.AcceptLanguage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertConfigShrink))
+            {
+                query["AlertConfig"] = request.AlertConfigShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertGroupShrink))
+            {
+                query["AlertGroup"] = request.AlertGroupShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdatePvtzGlobalAlert",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdatePvtzGlobalAlertResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the global alert configuration for private DNS resolution.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdatePvtzGlobalAlertRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePvtzGlobalAlertResponse
+        /// </returns>
+        public async Task<UpdatePvtzGlobalAlertResponse> UpdatePvtzGlobalAlertWithOptionsAsync(UpdatePvtzGlobalAlertRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdatePvtzGlobalAlertShrinkRequest request = new UpdatePvtzGlobalAlertShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlertConfig))
+            {
+                request.AlertConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlertConfig, "AlertConfig", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlertGroup))
+            {
+                request.AlertGroupShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlertGroup, "AlertGroup", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AcceptLanguage))
+            {
+                query["AcceptLanguage"] = request.AcceptLanguage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertConfigShrink))
+            {
+                query["AlertConfig"] = request.AlertConfigShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlertGroupShrink))
+            {
+                query["AlertGroup"] = request.AlertGroupShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdatePvtzGlobalAlert",
+                Version = "2018-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdatePvtzGlobalAlertResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the global alert configuration for private DNS resolution.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdatePvtzGlobalAlertRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePvtzGlobalAlertResponse
+        /// </returns>
+        public UpdatePvtzGlobalAlertResponse UpdatePvtzGlobalAlert(UpdatePvtzGlobalAlertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdatePvtzGlobalAlertWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the global alert configuration for private DNS resolution.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdatePvtzGlobalAlertRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdatePvtzGlobalAlertResponse
+        /// </returns>
+        public async Task<UpdatePvtzGlobalAlertResponse> UpdatePvtzGlobalAlertAsync(UpdatePvtzGlobalAlertRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdatePvtzGlobalAlertWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the remark of a DNS record based on the DNS record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8230,7 +9260,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.</para>
+        /// <para>Updates the remark of a DNS record based on the DNS record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8284,7 +9314,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.</para>
+        /// <para>Updates the remark of a DNS record based on the DNS record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8302,7 +9332,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.</para>
+        /// <para>Updates the remark of a DNS record based on the DNS record ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8624,7 +9654,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.</para>
+        /// <para>Creates or updates a hostname synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8678,7 +9708,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.</para>
+        /// <para>Creates or updates a hostname synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8732,7 +9762,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.</para>
+        /// <para>Creates or updates a hostname synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8750,7 +9780,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.</para>
+        /// <para>Creates or updates a hostname synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8992,12 +10022,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9051,12 +10081,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9110,12 +10140,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9133,12 +10163,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
+        /// <para>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</para>
         /// </description>
         /// 
         /// <param name="request">

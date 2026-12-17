@@ -12,12 +12,10 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The authorization type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>NORMAL: Standard authorization.</para>
-        /// </description></item>
-        /// <item><description><para>CLOUD_PRODUCT: Cloud product authorization.</para>
-        /// </description></item>
+        /// <item><description>NORMAL: standard authorization.</description></item>
+        /// <item><description>CLOUD_PRODUCT: cloud service authorization.</description></item>
         /// </list>
-        /// <para>Default value: NORMAL</para>
+        /// <para>Default value: NORMAL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NORMAL</para>

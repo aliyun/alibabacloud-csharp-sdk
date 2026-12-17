@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribeIntranetUserCanAnalysisVpcsRequest : TeaModel {
         /// <summary>
-        /// <para>The network type.</para>
+        /// <para>The query type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CLOUD</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The current page number of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The level in the query hierarchy. For example, you can query for VPCs that belong to a specific cloud account.</para>
+        /// <para>The query level, such as a specific VPC under an account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? QueryTreeLevel { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>The region ID, returned when the query level is region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The owner of the VPC.</para>
+        /// <para>The VPC owner.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1204673843521685</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? VpcOwner { get; set; }
 
         /// <summary>
-        /// <para>The VPC type.</para>
+        /// <para>The VPC type, returned when the query level is VPC type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STANDARD</para>

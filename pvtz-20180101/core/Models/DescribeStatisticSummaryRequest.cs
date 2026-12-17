@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The user\&quot;s IP address.</para>
+        /// <para>The user&quot;s IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.XX.XX</para>

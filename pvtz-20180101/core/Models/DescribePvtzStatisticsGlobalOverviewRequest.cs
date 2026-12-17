@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The VPC ID.</para>
+            /// <para>VPC ID。</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1y5y4wk5810n50cx765</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Alibaba Cloud account to which the VPC belongs.</para>
+            /// <para>The VPC owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5924158341670144</para>
@@ -47,11 +47,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string VpcOwner { get; set; }
 
             /// <summary>
-            /// <para>The type of the VPC. Valid values:</para>
+            /// <para>The VPC type.</para>
+            /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>STANDARD</b>: standard VPC</para>
+            /// <item><description><para><b>STANDARD</b>: standard VPC.</para>
             /// </description></item>
-            /// <item><description><para><b>EDS</b>: Elastic Desktop Service (EDS) VPC</para>
+            /// <item><description><para><b>EDS</b>: Elastic Desktop Service workspace VPC.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -65,7 +66,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The statistical period. Valid values: <c>DAY</c>, <c>WEEK</c>, and <c>MONTH</c>.</para>
+        /// <para>The statistical period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DAY, WEEK, MONTH</para>
@@ -75,7 +76,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string OverviewPeriod { get; set; }
 
         /// <summary>
-        /// <para>The region.</para>
+        /// <para>The service region.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

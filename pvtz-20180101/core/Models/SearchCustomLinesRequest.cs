@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class SearchCustomLinesRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the creation time range. This value is a UNIX timestamp.</para>
+        /// <para>The end of the creation time range. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1672136518234</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? CreateTimestampEnd { get; set; }
 
         /// <summary>
-        /// <para>The start of the creation time range. This value is a UNIX timestamp.</para>
+        /// <para>The start of the creation time range. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1672136518123</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The name of the custom ACL.</para>
+        /// <para>The name of the custom line.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value starts from <b>1</b>. The default value is <b>1</b>.</para>
+        /// <para>The current page number. Pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query. The maximum value is <b>100</b>. The default value is <b>10</b>.</para>
+        /// <para>The settings for the number of entries to return on each page during paging in a paged query. Maximum value: <b>100</b>. Default value: <b>10</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The end of the update time range. This value is a UNIX timestamp.</para>
+        /// <para>The end of the update time range. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1672136518000</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public long? UpdateTimestampEnd { get; set; }
 
         /// <summary>
-        /// <para>The start of the update time range. This value is a UNIX timestamp.</para>
+        /// <para>The start of the update time range. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1672136515000</para>

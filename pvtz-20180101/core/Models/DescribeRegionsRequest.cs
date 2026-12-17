@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The supported language. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh-CN: Chinese</para>
-        /// </description></item>
-        /// <item><description><para>en-US: English</para>
-        /// </description></item>
+        /// <item><description>zh-CN: Chinese.</description></item>
+        /// <item><description>en-US: English.</description></item>
         /// </list>
         /// <para>Default value: en-US.</para>
         /// <remarks>
@@ -30,7 +28,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string AcceptLanguage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account to which the authorized resources belong.</para>
+        /// <para>The ID of the Alibaba Cloud account to which the authorized resource belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>141339776561****</para>
@@ -62,12 +60,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The scenario. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>AUTH: built-in authoritative server</para>
-        /// </description></item>
-        /// <item><description><para>FWD: forwarding management</para>
-        /// </description></item>
-        /// <item><description><para>RA: traffic analysis</para>
-        /// </description></item>
+        /// <item><description>AUTH: built-in authoritative DNS.</description></item>
+        /// <item><description>FWD: forwarding management.</description></item>
+        /// <item><description>RA: network traffic analysis.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -88,11 +83,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>The type of the VPC. Valid values:</para>
+        /// <para>The VPC type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>STANDARD: standard VPC.</para>
         /// </description></item>
-        /// <item><description><para>EDS: Elastic Desktop Service (EDS) VPC.</para>
+        /// <item><description><para>EDS: EDS workspace VPC.
+        /// Default value: STANDARD.</para>
         /// </description></item>
         /// </list>
         /// 

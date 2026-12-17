@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class UpdateCustomLineRequest : TeaModel {
+        /// <summary>
+        /// <para>The network category. Valid values: INTERNET (public network) and INTRANET (internal network).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>INTRANET</para>
+        /// </summary>
         [NameInMap("DnsCategory")]
         [Validation(Required=false)]
         public string DnsCategory { get; set; }
 
         /// <summary>
-        /// <para>An array of IPv4 address ranges for the custom line. Specify each range in the <c>StartIP-EndIP</c> format.</para>
+        /// <para>The list of IPv4 CIDR blocks.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Ipv4s")]
@@ -22,7 +28,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public List<string> Ipv4s { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values: <c>en</c> and <c>zh</c>. Default value: <c>en</c>.</para>
+        /// <para>The language.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>

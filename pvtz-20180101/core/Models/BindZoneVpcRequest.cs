@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class BindZoneVpcRequest : TeaModel {
         /// <summary>
-        /// <para>A client-generated token that is used to ensure the idempotence of the request. You can use the client to generate a unique token for the request. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>Ensures the idempotence of the request. Generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6447728c8578e66aacf062d2df4446dc</para>
@@ -22,12 +22,12 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         /// <summary>
         /// <para>The language of the response. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>zh</c>: Chinese.</para>
+        /// <item><description><para>zh: Chinese.</para>
         /// </description></item>
-        /// <item><description><para><c>en</c>: English.</para>
+        /// <item><description><para>en: English.</para>
         /// </description></item>
         /// </list>
-        /// <para>Default value: <c>en</c>.</para>
+        /// <para>Default value: en.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client.</para>
+        /// <para>The user IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.XX.XX</para>
@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public string UserClientIp { get; set; }
 
         /// <summary>
-        /// <para>The VPCs.</para>
+        /// <para>The list of VPCs.</para>
         /// <remarks>
-        /// <para>If you leave this parameter empty, all VPCs bound to the zone are unbound.</para>
+        /// <para>If this parameter is left empty, all VPCs are dissociated.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("Vpcs")]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         public List<BindZoneVpcRequestVpcs> Vpcs { get; set; }
         public class BindZoneVpcRequestVpcs : TeaModel {
             /// <summary>
-            /// <para>The ID of the region where the VPC is located.</para>
+            /// <para>The region ID of the VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC.</para>
+            /// <para>The ID of the VPC. If the zone is already associated with a VPC and this parameter is not specified, the zone is dissociated from the VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-f8zvrvr1payllgz38****</para>
@@ -79,9 +79,9 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             /// <summary>
             /// <para>The type of the VPC. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>STANDARD</b>: a standard VPC.</para>
+            /// <item><description><para><b>STANDARD</b>: standard VPC.</para>
             /// </description></item>
-            /// <item><description><para><b>EDS</b>: an Elastic Desktop Service VPC.</para>
+            /// <item><description><para><b>EDS</b>: EDS workspace VPC.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the zone.</para>
+        /// <para>The ID of the zone.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

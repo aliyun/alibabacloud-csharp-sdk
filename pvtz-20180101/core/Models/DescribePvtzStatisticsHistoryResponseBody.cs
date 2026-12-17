@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
 {
     public class DescribePvtzStatisticsHistoryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The statistical data.</para>
+        /// <para>The statistics results.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<DescribePvtzStatisticsHistoryResponseBodyData> Data { get; set; }
         public class DescribePvtzStatisticsHistoryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of requests.</para>
+            /// <para>The total number of tasks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>29</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string DomainName { get; set; }
 
             /// <summary>
-            /// <para>The number of failed requests.</para>
+            /// <para>The number of negative responses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? FailCount { get; set; }
 
             /// <summary>
-            /// <para>The protocol.</para>
+            /// <para>The protocol type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UDP、TCP</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>The query type.</para>
+            /// <para>The request record type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>A</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public string Qtype { get; set; }
 
             /// <summary>
-            /// <para>The success rate.</para>
+            /// <para>The success rate or proportion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>95</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? Ratio { get; set; }
 
             /// <summary>
-            /// <para>The number of successful requests.</para>
+            /// <para>The total number of successes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? SuccessCount { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the data point. Unit: milliseconds.</para>
+            /// <para>The statistics time (timestamp).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1687190400000</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
             public long? Timestamp { get; set; }
 
             /// <summary>
-            /// <para>The name of the zone.</para>
+            /// <para>The zone name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-zhangjiakou-share.log.aliyuncs.com</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Pvtz20180101.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>Id of the request</para>
         /// 
         /// <b>Example:</b>
         /// <para>46973D4C-E3E4-4ABA-9190-9A9DE406C7E</para>
