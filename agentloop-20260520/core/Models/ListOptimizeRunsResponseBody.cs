@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListOptimizeRunsResponseBody : TeaModel {
         /// <summary>
+        /// <para>The summary content is determined by the task type and is not affected by the filter conditions on the current page. For example, BenchmarkRegression can return the run ID and summary of the most recent valid full backtest.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;latestFullRunId&quot;:&quot;or-20261215-0001&quot;}</para>
+        /// </summary>
+        [NameInMap("extra")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> Extra { get; set; }
+
+        /// <summary>
         /// <para>The maximum number of entries per page.</para>
         /// 
         /// <b>Example:</b>
@@ -57,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The current execution stage.</para>
+            /// <para>The current run stage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>attribution</para>
@@ -87,7 +97,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.</para>
+            /// <para>The run overview and finite state information. Full result references, frozen outputs, and publish receipts are read by calling GetOptimizeRun.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -143,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string OptimizeTaskName { get; set; }
 
             /// <summary>
-            /// <para>The current execution progress. The fields are defined by the task type.</para>
+            /// <para>The current run progress. The fields are defined by the task type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -168,7 +178,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The execution status.</para>
+            /// <para>The run status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Succeeded</para>
@@ -178,7 +188,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The number of analyzed trajectories.</para>
+            /// <para>The number of analysis trajectories.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

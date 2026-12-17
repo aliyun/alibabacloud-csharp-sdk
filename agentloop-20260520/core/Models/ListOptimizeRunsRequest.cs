@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListOptimizeRunsRequest : TeaModel {
         /// <summary>
+        /// <para>The available filter keys are determined by the task type. For example, BenchmarkRegression supports runScope, businessStatus, and triggerSource.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;runScope&quot;:&quot;full&quot;}</para>
+        /// </summary>
+        [NameInMap("filters")]
+        [Validation(Required=false)]
+        public Dictionary<string, string> Filters { get; set; }
+
+        /// <summary>
         /// <para>The maximum number of entries to return. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
@@ -30,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The status used to filter results.</para>
+        /// <para>Filters the results by status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Succeeded</para>

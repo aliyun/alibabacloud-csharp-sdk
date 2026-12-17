@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DraftType { get; set; }
 
         /// <summary>
-        /// <para>The full JSON content of the draft used to restore the edit state. Maximum size: 2 MiB.</para>
+        /// <para>The full JSON content of the draft used to restore the editing state. Maximum size: 2 MiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;version&quot;:1,&quot;taskId&quot;:&quot;task-uuid-1&quot;,&quot;scope&quot;:{&quot;regionId&quot;:&quot;cn-hangzhou&quot;,&quot;agentSpaceName&quot;:&quot;my-agent-space&quot;,&quot;sourceProject&quot;:&quot;demo-project&quot;,&quot;sourceLogstore&quot;:&quot;demo-logstore&quot;,&quot;modeKey&quot;:&quot;create&quot;},&quot;rowModel&quot;:&quot;trace&quot;,&quot;fieldRecords&quot;:{},&quot;createdAt&quot;:1796868000000,&quot;updatedAt&quot;:1796868300000}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public object Payload { get; set; }
 
         /// <summary>
-        /// <para>The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or set to an empty string for DRAFT.</para>
+        /// <para>The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or left as an empty string for DRAFT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-pipeline</para>

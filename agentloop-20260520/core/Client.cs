@@ -2748,6 +2748,192 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateOptimizationProjectResponse
+        /// </returns>
+        public CreateOptimizationProjectResponse CreateOptimizationProjectWithOptions(string agentSpace, CreateOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["clientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Config))
+            {
+                body["config"] = request.Config;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectName))
+            {
+                body["projectName"] = request.ProjectName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateOptimizationProjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateOptimizationProjectResponse
+        /// </returns>
+        public async Task<CreateOptimizationProjectResponse> CreateOptimizationProjectWithOptionsAsync(string agentSpace, CreateOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["clientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Config))
+            {
+                body["config"] = request.Config;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectName))
+            {
+                body["projectName"] = request.ProjectName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateOptimizationProjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateOptimizationProjectResponse
+        /// </returns>
+        public CreateOptimizationProjectResponse CreateOptimizationProject(string agentSpace, CreateOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateOptimizationProjectWithOptions(agentSpace, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateOptimizationProjectResponse
+        /// </returns>
+        public async Task<CreateOptimizationProjectResponse> CreateOptimizationProjectAsync(string agentSpace, CreateOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateOptimizationProjectWithOptionsAsync(agentSpace, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.</para>
         /// </summary>
         /// 
@@ -3064,17 +3250,19 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pipeline.</para>
+        /// <para>Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>OSS import</h2>
         /// <list type="bullet">
-        /// <item><description>When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.</description></item>
-        /// <item><description>sink.type must be dataset, and sink.dataset must point to an existing dataset.</description></item>
-        /// <item><description>executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
-        /// <item><description>A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</description></item>
+        /// <item><description>Set <c>source.type</c> to <c>oss</c>, and specify <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c>. Omit <c>source.inputFields</c>. For <c>formatOptions</c>, you can only omit it or pass an empty object <c>{}</c>.</description></item>
+        /// <item><description>Valid values for <c>format</c>: <c>media</c> (audio and video), <c>mcap</c> (MCAP), and <c>lerobot</c> (LeRobot). To import data directly, set <c>pipeline.nodes</c> to <c>[]</c>. Audio and video (<c>media</c>) and MCAP (<c>mcap</c>) only support the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The <c>id</c> of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>Set <c>sink.type</c> to <c>dataset</c>, and specify an existing dataset in the same agent space by using <c>sink.dataset</c>. The destination dataset must contain all output fields, and the field types must be compatible. You can call <c>PreviewPipeline</c> to view the output fields first.</description></item>
+        /// <item><description>Set <c>executePolicy.mode</c> to <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS import ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.</description></item>
+        /// <item><description>A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call <c>ListPipelineRuns</c> to query the import progress and results.</description></item>
         /// </list>
         /// <h3>Sample OSS creation request</h3>
         /// <pre><code class="language-json">{
@@ -3160,17 +3348,19 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pipeline.</para>
+        /// <para>Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>OSS import</h2>
         /// <list type="bullet">
-        /// <item><description>When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.</description></item>
-        /// <item><description>sink.type must be dataset, and sink.dataset must point to an existing dataset.</description></item>
-        /// <item><description>executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
-        /// <item><description>A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</description></item>
+        /// <item><description>Set <c>source.type</c> to <c>oss</c>, and specify <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c>. Omit <c>source.inputFields</c>. For <c>formatOptions</c>, you can only omit it or pass an empty object <c>{}</c>.</description></item>
+        /// <item><description>Valid values for <c>format</c>: <c>media</c> (audio and video), <c>mcap</c> (MCAP), and <c>lerobot</c> (LeRobot). To import data directly, set <c>pipeline.nodes</c> to <c>[]</c>. Audio and video (<c>media</c>) and MCAP (<c>mcap</c>) only support the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The <c>id</c> of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>Set <c>sink.type</c> to <c>dataset</c>, and specify an existing dataset in the same agent space by using <c>sink.dataset</c>. The destination dataset must contain all output fields, and the field types must be compatible. You can call <c>PreviewPipeline</c> to view the output fields first.</description></item>
+        /// <item><description>Set <c>executePolicy.mode</c> to <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS import ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.</description></item>
+        /// <item><description>A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call <c>ListPipelineRuns</c> to query the import progress and results.</description></item>
         /// </list>
         /// <h3>Sample OSS creation request</h3>
         /// <pre><code class="language-json">{
@@ -3256,17 +3446,19 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pipeline.</para>
+        /// <para>Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>OSS import</h2>
         /// <list type="bullet">
-        /// <item><description>When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.</description></item>
-        /// <item><description>sink.type must be dataset, and sink.dataset must point to an existing dataset.</description></item>
-        /// <item><description>executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
-        /// <item><description>A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</description></item>
+        /// <item><description>Set <c>source.type</c> to <c>oss</c>, and specify <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c>. Omit <c>source.inputFields</c>. For <c>formatOptions</c>, you can only omit it or pass an empty object <c>{}</c>.</description></item>
+        /// <item><description>Valid values for <c>format</c>: <c>media</c> (audio and video), <c>mcap</c> (MCAP), and <c>lerobot</c> (LeRobot). To import data directly, set <c>pipeline.nodes</c> to <c>[]</c>. Audio and video (<c>media</c>) and MCAP (<c>mcap</c>) only support the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The <c>id</c> of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>Set <c>sink.type</c> to <c>dataset</c>, and specify an existing dataset in the same agent space by using <c>sink.dataset</c>. The destination dataset must contain all output fields, and the field types must be compatible. You can call <c>PreviewPipeline</c> to view the output fields first.</description></item>
+        /// <item><description>Set <c>executePolicy.mode</c> to <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS import ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.</description></item>
+        /// <item><description>A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call <c>ListPipelineRuns</c> to query the import progress and results.</description></item>
         /// </list>
         /// <h3>Sample OSS creation request</h3>
         /// <pre><code class="language-json">{
@@ -3295,17 +3487,19 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a pipeline.</para>
+        /// <para>Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>OSS import</h2>
         /// <list type="bullet">
-        /// <item><description>When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.</description></item>
-        /// <item><description>sink.type must be dataset, and sink.dataset must point to an existing dataset.</description></item>
-        /// <item><description>executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.</description></item>
-        /// <item><description>A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</description></item>
+        /// <item><description>Set <c>source.type</c> to <c>oss</c>, and specify <c>format</c>, <c>region</c>, <c>roleArn</c>, and <c>uri</c> in <c>source.oss</c>. Omit <c>source.inputFields</c>. For <c>formatOptions</c>, you can only omit it or pass an empty object <c>{}</c>.</description></item>
+        /// <item><description>Valid values for <c>format</c>: <c>media</c> (audio and video), <c>mcap</c> (MCAP), and <c>lerobot</c> (LeRobot). To import data directly, set <c>pipeline.nodes</c> to <c>[]</c>. Audio and video (<c>media</c>) and MCAP (<c>mcap</c>) only support the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The <c>id</c> of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>Set <c>sink.type</c> to <c>dataset</c>, and specify an existing dataset in the same agent space by using <c>sink.dataset</c>. The destination dataset must contain all output fields, and the field types must be compatible. You can call <c>PreviewPipeline</c> to view the output fields first.</description></item>
+        /// <item><description>Set <c>executePolicy.mode</c> to <c>RunOnce</c>. You can omit <c>runOnce</c>. OSS import ignores time windows. If a time field is passed, the value must be an integer.</description></item>
+        /// <item><description>The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.</description></item>
+        /// <item><description>A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call <c>ListPipelineRuns</c> to query the import progress and results.</description></item>
         /// </list>
         /// <h3>Sample OSS creation request</h3>
         /// <pre><code class="language-json">{
@@ -4874,6 +5068,156 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteOptimizationProjectResponse
+        /// </returns>
+        public DeleteOptimizationProjectResponse DeleteOptimizationProjectWithOptions(string agentSpace, string projectName, DeleteOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RetainData))
+            {
+                query["retainData"] = request.RetainData;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(projectName),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteOptimizationProjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteOptimizationProjectResponse
+        /// </returns>
+        public async Task<DeleteOptimizationProjectResponse> DeleteOptimizationProjectWithOptionsAsync(string agentSpace, string projectName, DeleteOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RetainData))
+            {
+                query["retainData"] = request.RetainData;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(projectName),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteOptimizationProjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteOptimizationProjectResponse
+        /// </returns>
+        public DeleteOptimizationProjectResponse DeleteOptimizationProject(string agentSpace, string projectName, DeleteOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteOptimizationProjectResponse
+        /// </returns>
+        public async Task<DeleteOptimizationProjectResponse> DeleteOptimizationProjectAsync(string agentSpace, string projectName, DeleteOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteOptimizationProjectWithOptionsAsync(agentSpace, projectName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes an optimization task in a specified AgentSpace.</para>
         /// </summary>
         /// 
@@ -5127,7 +5471,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.</para>
+        /// <para>Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5172,7 +5516,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.</para>
+        /// <para>Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5217,7 +5561,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.</para>
+        /// <para>Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5241,7 +5585,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.</para>
+        /// <para>Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7212,6 +7556,144 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOptimizationProjectResponse
+        /// </returns>
+        public GetOptimizationProjectResponse GetOptimizationProjectWithOptions(string agentSpace, string projectName, GetOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(projectName),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOptimizationProjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOptimizationProjectResponse
+        /// </returns>
+        public async Task<GetOptimizationProjectResponse> GetOptimizationProjectWithOptionsAsync(string agentSpace, string projectName, GetOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(projectName),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOptimizationProjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOptimizationProjectResponse
+        /// </returns>
+        public GetOptimizationProjectResponse GetOptimizationProject(string agentSpace, string projectName, GetOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOptimizationProjectResponse
+        /// </returns>
+        public async Task<GetOptimizationProjectResponse> GetOptimizationProjectAsync(string agentSpace, string projectName, GetOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetOptimizationProjectWithOptionsAsync(agentSpace, projectName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.</para>
         /// </summary>
         /// 
@@ -7571,7 +8053,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
+        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7616,7 +8098,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
+        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7661,7 +8143,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
+        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7685,7 +8167,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
+        /// <para>Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8004,7 +8486,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a gym action.</para>
+        /// <para>Invoke a gym action</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8064,7 +8546,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a gym action.</para>
+        /// <para>Invoke a gym action</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8124,7 +8606,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a gym action.</para>
+        /// <para>Invoke a gym action</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8143,7 +8625,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a gym action.</para>
+        /// <para>Invoke a gym action</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10210,10 +10692,168 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
+        /// <para>Lists optimization projects.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// </description>
+        /// 
         /// <param name="request">
+        /// ListOptimizationProjectsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOptimizationProjectsResponse
+        /// </returns>
+        public ListOptimizationProjectsResponse ListOptimizationProjectsWithOptions(string agentSpace, ListOptimizationProjectsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListOptimizationProjects",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListOptimizationProjectsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists optimization projects.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListOptimizationProjectsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOptimizationProjectsResponse
+        /// </returns>
+        public async Task<ListOptimizationProjectsResponse> ListOptimizationProjectsWithOptionsAsync(string agentSpace, ListOptimizationProjectsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListOptimizationProjects",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListOptimizationProjectsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists optimization projects.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListOptimizationProjectsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOptimizationProjectsResponse
+        /// </returns>
+        public ListOptimizationProjectsResponse ListOptimizationProjects(string agentSpace, ListOptimizationProjectsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListOptimizationProjectsWithOptions(agentSpace, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists optimization projects.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListOptimizationProjectsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOptimizationProjectsResponse
+        /// </returns>
+        public async Task<ListOptimizationProjectsResponse> ListOptimizationProjectsAsync(string agentSpace, ListOptimizationProjectsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListOptimizationProjectsWithOptionsAsync(agentSpace, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
         /// ListOptimizeRunsRequest
         /// </param>
         /// <param name="headers">
@@ -10226,10 +10866,20 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <returns>
         /// ListOptimizeRunsResponse
         /// </returns>
-        public ListOptimizeRunsResponse ListOptimizeRunsWithOptions(string agentSpace, string optimizeTaskName, ListOptimizeRunsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListOptimizeRunsResponse ListOptimizeRunsWithOptions(string agentSpace, string optimizeTaskName, ListOptimizeRunsRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListOptimizeRunsShrinkRequest request = new ListOptimizeRunsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "filters", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["filters"] = request.FiltersShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["maxResults"] = request.MaxResults;
@@ -10272,10 +10922,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
+        /// <para>Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.</para>
         /// </summary>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// ListOptimizeRunsRequest
         /// </param>
         /// <param name="headers">
@@ -10288,10 +10938,20 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <returns>
         /// ListOptimizeRunsResponse
         /// </returns>
-        public async Task<ListOptimizeRunsResponse> ListOptimizeRunsWithOptionsAsync(string agentSpace, string optimizeTaskName, ListOptimizeRunsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListOptimizeRunsResponse> ListOptimizeRunsWithOptionsAsync(string agentSpace, string optimizeTaskName, ListOptimizeRunsRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListOptimizeRunsShrinkRequest request = new ListOptimizeRunsShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Filters))
+            {
+                request.FiltersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, "filters", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FiltersShrink))
+            {
+                query["filters"] = request.FiltersShrink;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["maxResults"] = request.MaxResults;
@@ -10334,7 +10994,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
+        /// <para>Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10353,7 +11013,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
+        /// <para>Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10372,7 +11032,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10392,9 +11052,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HasActiveRun))
+            {
+                query["hasActiveRun"] = request.HasActiveRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamePrefix))
+            {
+                query["namePrefix"] = request.NamePrefix;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
@@ -10430,7 +11098,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10450,9 +11118,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HasActiveRun))
+            {
+                query["hasActiveRun"] = request.HasActiveRun;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NamePrefix))
+            {
+                query["namePrefix"] = request.NamePrefix;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
             {
@@ -10488,7 +11164,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10507,7 +11183,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10526,7 +11202,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.</para>
+        /// <para>Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10589,7 +11265,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.</para>
+        /// <para>Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10652,7 +11328,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.</para>
+        /// <para>Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -10676,7 +11352,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.</para>
+        /// <para>Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -11400,10 +12076,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
-        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
-        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
+        /// <item><description>source.type supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If you select <c>logstore</c>, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select <c>oss</c>, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to <c>[]</c>. Audio, video (<c>media</c>), and MCAP (<c>mcap</c>) support only the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11470,10 +12147,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
-        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
-        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
+        /// <item><description>source.type supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If you select <c>logstore</c>, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select <c>oss</c>, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to <c>[]</c>. Audio, video (<c>media</c>), and MCAP (<c>mcap</c>) support only the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11540,10 +12218,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
-        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
-        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
+        /// <item><description>source.type supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If you select <c>logstore</c>, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select <c>oss</c>, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to <c>[]</c>. Audio, video (<c>media</c>), and MCAP (<c>mcap</c>) support only the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11571,10 +12250,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
-        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
-        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
+        /// <item><description>source.type supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If you select <c>logstore</c>, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select <c>oss</c>, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to <c>[]</c>. Audio, video (<c>media</c>), and MCAP (<c>mcap</c>) support only the <c>where</c>, <c>extend</c>, and <c>project</c> row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.</description></item>
+        /// <item><description>When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.</description></item>
+        /// <item><description>The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14856,6 +15536,184 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Updates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOptimizationProjectResponse
+        /// </returns>
+        public UpdateOptimizationProjectResponse UpdateOptimizationProjectWithOptions(string agentSpace, string projectName, UpdateOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["clientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Config))
+            {
+                body["config"] = request.Config;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(projectName),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateOptimizationProjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOptimizationProjectRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOptimizationProjectResponse
+        /// </returns>
+        public async Task<UpdateOptimizationProjectResponse> UpdateOptimizationProjectWithOptionsAsync(string agentSpace, string projectName, UpdateOptimizationProjectRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["clientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Config))
+            {
+                body["config"] = request.Config;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DisplayName))
+            {
+                body["displayName"] = request.DisplayName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateOptimizationProject",
+                Version = "2026-05-20",
+                Protocol = "HTTPS",
+                Pathname = "/agentspace/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentSpace) + "/optimizationprojects/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(projectName),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateOptimizationProjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOptimizationProjectResponse
+        /// </returns>
+        public UpdateOptimizationProjectResponse UpdateOptimizationProject(string agentSpace, string projectName, UpdateOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates an optimization project.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateOptimizationProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateOptimizationProjectResponse
+        /// </returns>
+        public async Task<UpdateOptimizationProjectResponse> UpdateOptimizationProjectAsync(string agentSpace, string projectName, UpdateOptimizationProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateOptimizationProjectWithOptionsAsync(agentSpace, projectName, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.</para>
         /// </summary>
         /// 
@@ -15006,7 +15864,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status and type-related configurations of a specified optimization task.</para>
+        /// <para>Updates the status and type-specific configurations of a specified optimization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15035,6 +15893,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["config"] = request.Config;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedUpdateTime))
+            {
+                body["expectedUpdateTime"] = request.ExpectedUpdateTime;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
             {
                 body["status"] = request.Status;
@@ -15062,7 +15924,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status and type-related configurations of a specified optimization task.</para>
+        /// <para>Updates the status and type-specific configurations of a specified optimization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15091,6 +15953,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["config"] = request.Config;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedUpdateTime))
+            {
+                body["expectedUpdateTime"] = request.ExpectedUpdateTime;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
             {
                 body["status"] = request.Status;
@@ -15118,7 +15984,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status and type-related configurations of a specified optimization task.</para>
+        /// <para>Updates the status and type-specific configurations of a specified optimization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15137,7 +16003,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status and type-related configurations of a specified optimization task.</para>
+        /// <para>Updates the status and type-specific configurations of a specified optimization task.</para>
         /// </summary>
         /// 
         /// <param name="request">

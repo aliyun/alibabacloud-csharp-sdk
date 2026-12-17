@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<ListPipelineDraftsResponseBodyDrafts> Drafts { get; set; }
         public class ListPipelineDraftsResponseBodyDrafts : TeaModel {
             /// <summary>
-            /// <para>The time when the draft was created. The time is in the UTC RFC 3339 format.</para>
+            /// <para>The time when the draft was created. The time is in UTC RFC 3339 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-10T02:00:00Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the draft. For published snapshots, the value is in the published:<pipelineName> format.</para>
+            /// <para>The unique identifier of the draft. For published snapshots, the format is published:<pipelineName>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>published:my-pipeline</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public object Summary { get; set; }
 
             /// <summary>
-            /// <para>The time when the draft was last saved. The time is in the UTC RFC 3339 format.</para>
+            /// <para>The time when the draft was last saved. The time is in UTC RFC 3339 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-10T02:05:00Z</para>
