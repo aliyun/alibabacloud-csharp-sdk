@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class TestModelProviderConnectionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID of the connection test.</para>
+        /// <para>The request ID for this connection test.</para>
         /// 
         /// <b>Example:</b>
         /// <para>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</para>

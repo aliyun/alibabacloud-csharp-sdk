@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class CreateWuyingServerShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The number of workstations to create. Default value: <c>1</c>. Valid values: 1 to 100.</para>
+        /// <para>The number of workstations to create. Default value: 1. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,12 +20,12 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? Amount { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic payment. Default value: <c>false</c>.</para>
+        /// <para>Specifies whether to enable automatic payment. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: attempts to automatically pay when the order is placed.</description></item>
-        /// <item><description><c>false</c>: requires manual payment after the order is created.</description></item>
+        /// <item><description>true: The system attempts to automatically pay the order when it is placed.</description></item>
+        /// <item><description>false: You must manually pay the order after it is created.</description></item>
         /// </list>
-        /// <para>A returned workstation ID does not indicate that the resource has been created. You must still confirm that the order payment is completed and query the workstation status.</para>
+        /// <para>A returned workstation ID does not indicate that the resource has been created. You must still confirm that the order payment is complete and query the workstation status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -35,10 +35,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public bool? AutoPay { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable auto-renewal. Default value: <c>false</c>.</para>
+        /// <para>Specifies whether to enable auto-renewal. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enables auto-renewal.</description></item>
-        /// <item><description><c>false</c>: disables auto-renewal.</description></item>
+        /// <item><description>true: Auto-renewal is enabled.</description></item>
+        /// <item><description>false: Auto-renewal is not enabled.</description></item>
         /// </list>
         /// <para>Whether this parameter can be configured depends on the sales rules of the selected billing method.</para>
         /// 
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
         /// <summary>
         /// <para>The bandwidth. Unit: Mbit/s. If this parameter is specified, the value must be greater than 0 and cannot exceed 1000.</para>
-        /// <para>This parameter is required when <c>NetworkStrategyType</c> is set to <c>DirectIp</c>. The value must also meet the actual available configurations of the target region and office network.</para>
+        /// <para>This parameter is required when NetworkStrategyType is set to DirectIp. The value must also meet the actual available configurations of the target region and office network.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -71,10 +71,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string BizRegionId { get; set; }
 
         /// <summary>
-        /// <para>The billing method. <b>This parameter is required.</b> If this parameter is not specified or an unrecognized value is specified, <c>InvalidParameter.chargeType</c> is returned.</para>
+        /// <para>The billing method. <b>This parameter is required.</b> If this parameter is not specified or an unrecognized value is specified, InvalidParameter.chargeType is returned.</para>
         /// <list type="bullet">
-        /// <item><description><c>PrePaid</c>: subscription. You must specify both <c>Period</c> and <c>PeriodUnit</c>, and use the matching <c>SubPayType=prePaid</c>.</description></item>
-        /// <item><description><c>PostPaid</c>: pay-as-you-go. The sub-billing method and specification must support the corresponding sales method.</description></item>
+        /// <item><description>PrePaid: subscription. You must also specify Period and PeriodUnit, and use the matching SubPayType value prePaid.</description></item>
+        /// <item><description>PostPaid: pay-as-you-go. The sub-billing type and specification must support the corresponding sales method.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The list of data cloud disks. This parameter is optional. You can configure up to 16 data cloud disks, and the number cannot exceed the maximum number supported by the selected workstation specification. The data cloud disk types and performance levels in the same request must be the same. The capacity of each data cloud disk is verified separately.</para>
+        /// <para>The list of data cloud disks. This parameter is optional. You can specify up to 16 data cloud disks, and the number cannot exceed the maximum number supported by the selected workstation specification. The data cloud disk type and performance level in the same request must be the same. The capacity of each data cloud disk is verified separately.</para>
         /// </summary>
         [NameInMap("DataDisk")]
         [Validation(Required=false)]
@@ -94,13 +94,13 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             /// <summary>
             /// <para>The type of the data cloud disk.</para>
             /// <list type="bullet">
-            /// <item><description><c>cloud</c>: basic cloud disk.</description></item>
-            /// <item><description><c>cloud_efficiency</c>: ultra disk.</description></item>
-            /// <item><description><c>cloud_ssd</c>: standard SSD.</description></item>
-            /// <item><description><c>cloud_essd</c>: ESSD.</description></item>
-            /// <item><description><c>cloud_auto</c>: ESSD AutoPL disk.</description></item>
+            /// <item><description>cloud: basic cloud disk.</description></item>
+            /// <item><description>cloud_efficiency: ultra disk.</description></item>
+            /// <item><description>cloud_ssd: standard SSD.</description></item>
+            /// <item><description>cloud_essd: ESSD.</description></item>
+            /// <item><description>cloud_auto: ESSD AutoPL disk.</description></item>
             /// </list>
-            /// <para>If this parameter is not specified, <c>cloud</c> is used. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</para>
+            /// <para>If this parameter is not specified, cloud is used. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_auto</para>
@@ -110,12 +110,12 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string DataDiskCategory { get; set; }
 
             /// <summary>
-            /// <para>The performance level of the ESSD data cloud disk. This parameter takes effect when <c>cloud_essd</c> is used. Default value: <c>PL1</c>.</para>
+            /// <para>The performance level of the ESSD data cloud disk. This parameter takes effect when cloud_essd is used. If this parameter is not specified, the default value PL1 is used.</para>
             /// <list type="bullet">
-            /// <item><description><c>PL0</c>: ESSD performance level 0.</description></item>
-            /// <item><description><c>PL1</c>: ESSD performance level 1.</description></item>
-            /// <item><description><c>PL2</c>: ESSD performance level 2.</description></item>
-            /// <item><description><c>PL3</c>: ESSD performance level 3.</description></item>
+            /// <item><description>PL0: ESSD performance level 0.</description></item>
+            /// <item><description>PL1: ESSD performance level 1.</description></item>
+            /// <item><description>PL2: ESSD performance level 2.</description></item>
+            /// <item><description>PL3: ESSD performance level 3.</description></item>
             /// </list>
             /// <para>Based on the 10 GiB step size for data cloud disks, the minimum capacity is 10 GiB for PL0, 20 GiB for PL1, 470 GiB for PL2, and 1270 GiB for PL3.</para>
             /// 
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
             /// <summary>
             /// <para>The size of the data cloud disk. Unit: GiB. This parameter is required when you configure a data cloud disk. The value must be a positive integer and a multiple of 10, and cannot exceed 65536.</para>
-            /// <para>The value must also fall within the capacity range of the selected cloud disk type: up to 2000 GiB for basic cloud disks, 20 to 32768 GiB for standard SSDs and ultra disks. ESSDs must also meet the minimum capacity requirements of the performance level.</para>
+            /// <para>The value must also fall within the capacity range of the selected cloud disk type: a basic cloud disk cannot exceed 2000 GiB, a standard SSD or ultra disk must be 20 to 32768 GiB, and an ESSD must also meet the minimum capacity requirement of the performance level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -140,10 +140,10 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to enable the dedicated eRDMA NIC.</para>
+        /// <para>Specifies whether to enable the dedicated eRDMA network interface. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: enabled.</description></item>
-        /// <item><description><c>false</c>: disabled.</description></item>
+        /// <item><description><c>true</c>: Enabled.</description></item>
+        /// <item><description><c>false</c>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -166,31 +166,31 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <summary>
         /// <para>The hostname. The limits are as follows:</para>
         /// <list type="bullet">
-        /// <item><description><para>The hostname cannot start or end with a period (.) or a hyphen (-). Consecutive periods or hyphens are not allowed.</para>
+        /// <item><description><para>A half-width period (.) and a hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.</para>
         /// </description></item>
-        /// <item><description><para>Windows workstation: The hostname must be 2 to 15 characters in length. Periods (.) are not supported. Consecutive hyphens are not allowed. The hostname cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</para>
+        /// <item><description><para>Windows workstation: The hostname must be 2 to 15 characters in length. Half-width periods (.) are not supported. Hyphens cannot be used consecutively, and the hostname cannot contain only digits. The hostname can contain uppercase letters, lowercase letters, digits, and hyphens (-).</para>
         /// </description></item>
         /// <item><description><para>Linux workstation:</para>
         /// <list type="bullet">
-        /// <item><description><para>The hostname must be 2 to 64 characters in length. Multiple periods (.) are supported. The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</para>
+        /// <item><description><para>The hostname must be 2 to 64 characters in length. Multiple half-width periods (.) are supported. The hostname is divided into segments by periods, and each segment can contain uppercase letters, lowercase letters, digits, and hyphens (-).</para>
         /// </description></item>
-        /// <item><description><para>You can use the <c>${instance_id}</c> placeholder to write the instance ID into the <c>HostName</c> parameter. For example, if <c>HostName</c> is set to <c>k8s-${instance_id}</c> and the created ECS instance ID is <c>i-123abc****</c>, the hostname of the instance is <c>k8s-i-123abc****</c>.</para>
-        /// </description></item>
-        /// </list>
-        /// </description></item>
-        /// <item><description><para>When you create multiple workstation instances at a time, you can use the <c>name_prefix[begin_number,bits]name_suffix</c> naming format to uniformly name the workstations. For example, if <c>HostName</c> is set to <c>ecd-[1,4]-test</c>, the hostname of the first workstation is <c>ecd-0001-test</c>, the hostname of the second workstation is <c>ecd-0002-test</c>, and so on.</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>name_prefix</c>: the prefix of the hostname.</para>
-        /// </description></item>
-        /// <item><description><para><c>[begin_number,bits]</c>: the sequential number in the hostname.</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>begin_number</c>: the starting number. Valid values: 0 to 999999. Default value: 0. If the specified value is invalid, it is set to 0.</para>
-        /// </description></item>
-        /// <item><description><para><c>bits</c>: the number of digits. Valid values: 1 to 6. Default value: 6. If the specified value is invalid, it is set to 6.</para>
+        /// <item><description><para>You can use the ${instance_id} placeholder to write the instance ID into the HostName parameter. For example, if HostName is set to k8s-${instance_id} and the created ECS instance ID is i-123abc****, the hostname of the instance is k8s-i-123abc****.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><c>name_suffix</c>: the suffix of the hostname.</para>
+        /// <item><description><para>When you create multiple workstation instances at a time, you can use the name_prefix[begin_number,bits]name_suffix naming format to uniformly name the workstations. For example, if HostName is set to ecd-[1,4]-test, the hostname of the first workstation is ecd-0001-test, the hostname of the second workstation is ecd-0002-test, and so on.</para>
+        /// <list type="bullet">
+        /// <item><description><para>name_prefix: the prefix of the hostname.</para>
+        /// </description></item>
+        /// <item><description><para>[begin_number,bits]: the sequential number in the hostname.</para>
+        /// <list type="bullet">
+        /// <item><description><para>begin_number: the starting number. Valid values: 0 to 999999. Default value: 0. If the value is invalid, it is set to 0.</para>
+        /// </description></item>
+        /// <item><description><para>bits: the number of digits. Valid values: 1 to 6. Default value: 6. If the value is invalid, it is set to 6.</para>
+        /// </description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description><para>name_suffix: the suffix of the hostname.</para>
         /// </description></item>
         /// </list>
         /// </description></item>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string HostName { get; set; }
 
         /// <summary>
-        /// <para>The idempotence token that ensures the uniqueness of the operation.</para>
+        /// <para>The idempotency token that ensures the uniqueness of the operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6a1b8c3d</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string IdempotenceToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workstation image. <b>This parameter is required when you create a workstation by calling this operation.</b> If this parameter is not specified, <c>InvalidParameter.imageId</c> is returned.</para>
+        /// <para>The ID of the workstation image. <b>This parameter is required when you create a workstation by calling this operation.</b> If this parameter is not specified, InvalidParameter.imageId is returned.</para>
         /// <para>You can call <a href="~~ListImage~~">ListImage</a> to obtain the image ID applicable to the target workstation.</para>
         /// 
         /// <b>Example:</b>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The maximum bid for a preemptible workstation. This parameter is required when <c>ChargeType</c> is set to <c>PostPaid</c> and <c>SubPayType</c> is set to <c>spot</c>. If this parameter is not specified, <c>InvalidParameter.maxPrice</c> is returned. The final availability depends on the preemptible sales rules of the target specification.</para>
+        /// <para>The maximum price for a preemptible workstation. This parameter is required when ChargeType is set to PostPaid and SubPayType is set to spot. If this parameter is not specified, InvalidParameter.maxPrice is returned. The final availability for purchase depends on the preemptible sales rules of the target specification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.05</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public float? MaxPrice { get; set; }
 
         /// <summary>
-        /// <para>The model configuration of the model workstation. This parameter is required when <c>ProductType</c> is set to <c>WuyingModelServer</c>. It includes the model identifier, access method, and runtime configuration.</para>
+        /// <para>The model configuration for a model workstation. This parameter is required when ProductType is set to WuyingModelServer. It includes the model identifier, access method, and runtime configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ModelId&quot;:&quot;demo-model&quot;,&quot;ModelAccessMethod&quot;:&quot;Lan&quot;,&quot;ServerRunConfig&quot;:{&quot;SettingMode&quot;:&quot;Basic&quot;,&quot;MaxModelLen&quot;:16384,&quot;MaxNumSeqs&quot;:4}}</para>
@@ -267,11 +267,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string OfficeSiteId { get; set; }
 
         /// <summary>
-        /// <para>The logon password of the workstation. <b>This parameter is required when you create a workstation by calling this operation.</b> If this parameter is not specified, <c>InvalidParameter.password</c> is returned.</para>
+        /// <para>The logon password of the workstation. <b>This parameter is required when you create a workstation by calling this operation.</b> If this parameter is not specified, InvalidParameter.password is returned.</para>
         /// <para>The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Spaces, Chinese characters, backslashes, and double quotation marks are not supported. The supported special characters are:</para>
         /// <pre><code class="language-text">()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
         /// </c></pre>
-        /// <para>The password of a Windows workstation cannot start with a forward slash <c>/</c>.</para>
+        /// <para>The password of a Windows workstation cannot start with a forward slash /.</para>
         /// 
         /// <b>Example:</b>
         /// <para>YourPassword123</para>
@@ -281,9 +281,9 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string Password { get; set; }
 
         /// <summary>
-        /// <para>The numeric part of the subscription duration. This parameter is used together with <c>PeriodUnit</c>.</para>
-        /// <para><b>This parameter is required when <c>ChargeType</c> is set to <c>PrePaid</c>, and <c>PeriodUnit</c> must also be specified. This parameter has no default value.</b> If this parameter is not specified, <c>InvalidParameter.period</c> is returned (HTTP status code: 400). For example, <c>Period=1</c> and <c>PeriodUnit=Month</c> indicate a subscription duration of one month.</para>
-        /// <para>The numeric value and unit are verified based on the requested combination and are not automatically converted to other periods. The subscription duration must comply with the sales rules of the target workstation product. If the order verification determines that the combination exceeds the allowed range, <c>OrderPeriod.Invalid</c> is returned (HTTP status code: 400).</para>
+        /// <para>The numeric part of the subscription duration. This parameter is used together with PeriodUnit.</para>
+        /// <para><b>This parameter is required when ChargeType is set to PrePaid, and you must also specify PeriodUnit. This parameter does not have a default value.</b> If this parameter is not specified, InvalidParameter.period is returned (HTTP status code: 400). For example, Period=1 and PeriodUnit=Month indicate a subscription duration of one month.</para>
+        /// <para>The numeric value and unit are verified as a combination based on the request and are not automatically converted to other periods. The subscription duration must comply with the sales rules of the target workstation product. If the order verification determines that the combination exceeds the allowed range, OrderPeriod.Invalid is returned (HTTP status code: 400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -293,17 +293,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? Period { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration. This parameter is used together with <c>Period</c>.</para>
-        /// <para><b>This parameter is required when <c>ChargeType</c> is set to <c>PrePaid</c>, and <c>Period</c> must also be specified.</b> If this parameter is not specified or an unrecognized unit is specified, <c>InvalidParameter.periodUnit</c> is returned (HTTP status code: 400). The value is case-sensitive.</para>
+        /// <para>The unit of the subscription duration. This parameter is used together with Period.</para>
+        /// <para><b>This parameter is required when ChargeType is set to PrePaid, and you must also specify Period.</b> If this parameter is not specified or an unrecognized unit is specified, InvalidParameter.periodUnit is returned (HTTP status code: 400). The value is case-sensitive.</para>
         /// <para>The following units are recognized by this operation:</para>
         /// <list type="bullet">
-        /// <item><description><c>Hour</c>: hour.</description></item>
-        /// <item><description><c>Day</c>: day.</description></item>
-        /// <item><description><c>Week</c>: week.</description></item>
-        /// <item><description><c>Month</c>: month.</description></item>
-        /// <item><description><c>Year</c>: year.</description></item>
+        /// <item><description>Hour: hour.</description></item>
+        /// <item><description>Day: day.</description></item>
+        /// <item><description>Week: week.</description></item>
+        /// <item><description>Month: month.</description></item>
+        /// <item><description>Year: year.</description></item>
         /// </list>
-        /// <para>The actual combination of unit and numeric value that can be purchased must comply with the sales rules of the target workstation product. A recognized unit does not mean that the combination can definitely be purchased.</para>
+        /// <para>The actual combinations of units and numeric values that can be purchased must comply with the sales rules of the target workstation product. The fact that a unit is recognized does not mean that the combination can definitely be purchased.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -313,7 +313,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The product type. For a model creation workstation, set this parameter to <c>WuyingModelServer</c>.</para>
+        /// <para>The product type. For model creation workstations, set this parameter to WuyingModelServer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WuyingModelServer</para>
@@ -325,7 +325,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         /// <summary>
         /// <para>The ID of the discount.</para>
         /// <remarks>
-        /// <para>If <c>PromotionId</c> is specified, the system attempts to apply the corresponding discount.</para>
+        /// <para>If PromotionId is specified, the system attempts to apply the corresponding discount.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -346,7 +346,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string SavingPlanId { get; set; }
 
         /// <summary>
-        /// <para>The workstation specification. <b>This parameter is required.</b> If this parameter is not specified, <c>InvalidParameter.serverInstanceType</c> is returned.</para>
+        /// <para>The workstation specification. <b>This parameter is required.</b> If this parameter is not specified, InvalidParameter.serverInstanceType is returned.</para>
         /// <para>You can call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the specifications available for purchase in the target region and confirm that they support the selected billing method.</para>
         /// 
         /// <b>Example:</b>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ServerInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The range of service ports.</para>
+        /// <para>The service port range.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22/22</para>
@@ -367,21 +367,21 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ServerPortRange { get; set; }
 
         /// <summary>
-        /// <para>The sub-billing method. This parameter must match <c>ChargeType</c> and the sales method of the target specification.</para>
+        /// <para>The sub-billing type. This parameter must match ChargeType and the sales method of the target specification.</para>
         /// <para>Billing combinations for Enterprise Edition workstations:</para>
         /// <list type="bullet">
-        /// <item><description><c>ChargeType=PrePaid</c>: use <c>prePaid</c>, which indicates subscription. It cannot be used with <c>postPaid</c>.</description></item>
-        /// <item><description><c>ChargeType=PostPaid</c>: usually use <c>postPaid</c>, which indicates pay-as-you-go. If you use <c>spot</c> for preemptible billing, you must also specify <c>MaxPrice</c>, and the target specification must support this method.</description></item>
+        /// <item><description>ChargeType=PrePaid: Use prePaid to indicate subscription. You cannot use postPaid.</description></item>
+        /// <item><description>ChargeType=PostPaid: Use postPaid to indicate pay-as-you-go. To use spot for preemptible billing, you must also specify MaxPrice, and the target specification must support this method.</description></item>
         /// </list>
-        /// <para>If this parameter is not specified, the default value is <c>prePaid</c> for <c>PrePaid</c> and <c>postPaid</c> for <c>PostPaid</c>. Incompatible combinations may return <c>InvalidOrder.CommodityCodeNotMatch</c>.</para>
-        /// <para>The enum values are as follows. The actual availability depends on the sales method of the target resource. You cannot arbitrarily combine different billing methods.</para>
+        /// <para>If this parameter is not specified, the default value for PrePaid is prePaid, and the default value for PostPaid is postPaid. Incompatible combinations may return InvalidOrder.CommodityCodeNotMatch.</para>
+        /// <para>The enum values are as follows. The actual availability is subject to the sales method of the target resource. You cannot arbitrarily combine different billing types.</para>
         /// <list type="bullet">
-        /// <item><description><c>prePaid</c>: subscription.</description></item>
-        /// <item><description><c>postPaid</c>: pay-as-you-go.</description></item>
-        /// <item><description><c>spot</c>: preemptible billing.</description></item>
-        /// <item><description><c>duration</c>: duration package.</description></item>
-        /// <item><description><c>mau</c>: pay-as-you-go based on monthly active users.</description></item>
-        /// <item><description><c>monthPackage</c>: monthly subscription.</description></item>
+        /// <item><description>prePaid: subscription.</description></item>
+        /// <item><description>postPaid: pay-as-you-go.</description></item>
+        /// <item><description>spot: preemptible billing.</description></item>
+        /// <item><description>duration: duration package.</description></item>
+        /// <item><description>mau: pay-as-you-go based on monthly active users.</description></item>
+        /// <item><description>monthPackage: monthly package.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -392,15 +392,15 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string SubPayType { get; set; }
 
         /// <summary>
-        /// <para>The type of the system cloud disk. Default value: <c>cloud_auto</c>.</para>
+        /// <para>The type of the system cloud disk. Default value: cloud_auto.</para>
         /// <list type="bullet">
-        /// <item><description><c>cloud</c>: basic cloud disk.</description></item>
-        /// <item><description><c>cloud_efficiency</c>: ultra disk.</description></item>
-        /// <item><description><c>cloud_ssd</c>: standard SSD.</description></item>
-        /// <item><description><c>cloud_essd</c>: ESSD.</description></item>
-        /// <item><description><c>cloud_auto</c>: ESSD AutoPL disk.</description></item>
+        /// <item><description>cloud: basic cloud disk.</description></item>
+        /// <item><description>cloud_efficiency: ultra disk.</description></item>
+        /// <item><description>cloud_ssd: standard SSD.</description></item>
+        /// <item><description>cloud_essd: ESSD.</description></item>
+        /// <item><description>cloud_auto: ESSD AutoPL disk.</description></item>
         /// </list>
-        /// <para>If you set this parameter to <c>cloud_essd</c>, you must specify <c>SystemDiskPerformanceLevel</c>. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</para>
+        /// <para>When you use cloud_essd, you must specify SystemDiskPerformanceLevel. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cloud_auto</para>
@@ -410,14 +410,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string SystemDiskCategory { get; set; }
 
         /// <summary>
-        /// <para>The performance level of the ESSD system cloud disk. This parameter is required when <c>SystemDiskCategory</c> is set to <c>cloud_essd</c>.</para>
+        /// <para>The performance level of the ESSD system cloud disk. This parameter is required when SystemDiskCategory is set to cloud_essd.</para>
         /// <list type="bullet">
-        /// <item><description><c>PL0</c>: ESSD performance level 0.</description></item>
-        /// <item><description><c>PL1</c>: ESSD performance level 1.</description></item>
-        /// <item><description><c>PL2</c>: ESSD performance level 2.</description></item>
-        /// <item><description><c>PL3</c>: ESSD performance level 3.</description></item>
+        /// <item><description>PL0: ESSD performance level 0.</description></item>
+        /// <item><description>PL1: ESSD performance level 1.</description></item>
+        /// <item><description>PL2: ESSD performance level 2.</description></item>
+        /// <item><description>PL3: ESSD performance level 3.</description></item>
         /// </list>
-        /// <para>The capacity must also meet the 10 GiB step size for system cloud disks: at least 20 GiB for PL0 and PL1, at least 470 GiB for PL2, and at least 1270 GiB for PL3.</para>
+        /// <para>The capacity must also meet the 10 GiB step size for the system cloud disk: at least 20 GiB for PL0 and PL1, at least 470 GiB for PL2, and at least 1270 GiB for PL3.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PL0</para>
@@ -427,8 +427,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string SystemDiskPerformanceLevel { get; set; }
 
         /// <summary>
-        /// <para>The size of the system cloud disk. Unit: GiB. Default value: <c>200</c>. The value must be a multiple of 10. The general valid range is 20 to 65536. The value must also meet the capacity limits of the selected cloud disk type and performance level.</para>
-        /// <para>The maximum size of a basic cloud disk is 2000 GiB. The maximum size of a standard SSD or ultra disk is 32768 GiB. If the system cloud disk capacity required by the selected image is greater than the requested value, the capacity required by the image is used during creation.</para>
+        /// <para>The size of the system cloud disk. Unit: GiB. Default value: 200. The value must be a multiple of 10. The general valid range is 20 to 65536. The value must also meet the capacity limits of the selected cloud disk type and performance level.</para>
+        /// <para>The size of a basic cloud disk cannot exceed 2000 GiB. The size of a standard SSD or ultra disk cannot exceed 32768 GiB. If the system cloud disk capacity required by the selected image is greater than the requested value, the capacity required by the image is used during creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -438,7 +438,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public int? SystemDiskSize { get; set; }
 
         /// <summary>
-        /// <para>The list of vSwitches in the office network.</para>
+        /// <para>The list of office network vSwitches.</para>
         /// </summary>
         [NameInMap("VSwitchIds")]
         [Validation(Required=false)]
@@ -446,7 +446,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 
         /// <summary>
         /// <para>The ID of the existing virtual node pool. This parameter is optional. If this parameter is specified, the node pool must exist and belong to the current account.</para>
-        /// <para>This operation associates the workstation with an existing node pool and does not create a node pool. If this parameter is not specified, no association is established.</para>
+        /// <para>This operation associates the workstation with an existing node pool and does not create a node pool. If this parameter is not specified, this association is not established.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vnp-0b************gyw</para>
@@ -456,7 +456,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string VirtualNodePoolId { get; set; }
 
         /// <summary>
-        /// <para>The name of the workstation. A numeric suffix is automatically added when multiple workstations are created.</para>
+        /// <para>The name of the workstation. If you create multiple workstations, a numeric suffix is automatically added.</para>
         /// 
         /// <b>Example:</b>
         /// <para>exampleServerName</para>

@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ChargeType { get; set; }
 
             /// <summary>
-            /// <para>The creation time in the US English date and time format, using the 12-hour clock.</para>
+            /// <para>The creation time, in the 12-hour US English date and time format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sep 2, 2026 1:46:41 PM</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public int? EniPrivateIpAddressQuantity { get; set; }
 
             /// <summary>
-            /// <para>The expiration time in the US English date and time format, using the 12-hour clock.</para>
+            /// <para>The expiration time, in the 12-hour US English date and time format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Oct 3, 2026 12:00:00 AM</para>
@@ -154,7 +154,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public List<DescribeWuyingServerResponseBodyDataPrivateIpSets> PrivateIpSets { get; set; }
             public class DescribeWuyingServerResponseBodyDataPrivateIpSets : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.</para>
+                /// <para>Indicates whether the IP address is the primary private IP address. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>true: The IP address is the primary private IP address.</description></item>
+                /// <item><description>false: The IP address is a secondary private IP address.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -203,7 +207,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string Gpu { get; set; }
 
                 /// <summary>
-                /// <para>The GPU memory size of the instance type, in MB.</para>
+                /// <para>The GPU memory size in MB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16384</para>
@@ -223,7 +227,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string GpuSpec { get; set; }
 
                 /// <summary>
-                /// <para>The memory size. Unit: MB.</para>
+                /// <para>The memory size in MB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8192</para>
@@ -292,7 +296,11 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? MaxNumSeqs { get; set; }
 
                 /// <summary>
-                /// <para>The model access method. Valid values: Normal (standard access) and Lan (LAN access).</para>
+                /// <para>The model access method. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>Normal: Standard access.</description></item>
+                /// <item><description>Lan: Local area network (LAN) access.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Lan</para>
@@ -342,7 +350,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> OutputModalities { get; set; }
 
                 /// <summary>
-                /// <para>The custom model ID used when integrating with the model service.</para>
+                /// <para>The model runtime parameters saved when the workstation is created. The key names and JSON value types are returned based on the purchased specifications.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;serviceType&quot;:&quot;ref2va&quot;,&quot;steps&quot;:20}</para>
+                /// </summary>
+                [NameInMap("RunConfig")]
+                [Validation(Required=false)]
+                public Dictionary<string, object> RunConfig { get; set; }
+
+                /// <summary>
+                /// <para>The custom model ID used when connecting to the model service.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>demo-model</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public List<BatchCreateLlmTemplatesRequestLlmTemplateItems> LlmTemplateItems { get; set; }
         public class BatchCreateLlmTemplatesRequestLlmTemplateItems : TeaModel {
             /// <summary>
-            /// <para>The JSON object for the model configuration.</para>
+            /// <para>The JSON object for model configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public bool? IsDefaultModel { get; set; }
 
             /// <summary>
-            /// <para>The model code, which must be unique under the same provider.</para>
+            /// <para>The model code. The code must be unique under the same provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen3.6-plus</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ModelTemplateId { get; set; }
 
         /// <summary>
-        /// <para>To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.</para>
+        /// <para>To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing (the LlmCode of each item is RouterModelId). In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>wuying-routing</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ProviderName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the associated model provider template.</para>
+        /// <para>The ID of the model provider template.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mpt-xxxx</para>

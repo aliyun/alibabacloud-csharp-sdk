@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Cpu { get; set; }
 
             /// <summary>
-            /// <para>The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.</para>
+            /// <para>The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>49152</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public long? GpuMemory { get; set; }
 
             /// <summary>
-            /// <para>The GPU model for model configuration specifications.</para>
+            /// <para>The GPU model for specifications with optional models.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RTX 5880</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string GpuSpec { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:</para>
+            /// <para>The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:</para>
             /// <list type="bullet">
             /// <item><description>appstreaming.general.2c4g: 1.</description></item>
             /// <item><description>appstreaming.general.4c8g: 1 to 2.</description></item>
@@ -145,14 +145,14 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.</para>
+            /// <para>The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.</para>
             /// </summary>
             [NameInMap("WuyingServerModelMetaInfo")]
             [Validation(Required=false)]
             public ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo WuyingServerModelMetaInfo { get; set; }
             public class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo : TeaModel {
                 /// <summary>
-                /// <para>The default inference engine of the model for the current specification. This parameter is empty if it is not configured.</para>
+                /// <para>The default inference engine for the model under the current specification. This parameter is empty if not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vLLM</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string DefaultInferenceEngine { get; set; }
 
                 /// <summary>
-                /// <para>The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.</para>
+                /// <para>The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Supports text generation</para>
@@ -172,7 +172,17 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The reference first token latency, in seconds. This parameter is empty if it is not evaluated.</para>
+                /// <para>The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;outputResolution&quot;:&quot;768P&quot;,&quot;evaluationTimes&quot;:&quot;65–70&quot;}</para>
+                /// </summary>
+                [NameInMap("DisplayProperties")]
+                [Validation(Required=false)]
+                public Dictionary<string, object> DisplayProperties { get; set; }
+
+                /// <summary>
+                /// <para>The reference first token latency, in seconds. This parameter is empty if not evaluated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.5</para>
@@ -202,7 +212,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> InputModalities { get; set; }
 
                 /// <summary>
-                /// <para>The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.</para>
+                /// <para>The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>500</para>
@@ -212,7 +222,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MachineInputTokensPerSecond { get; set; }
 
                 /// <summary>
-                /// <para>The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.</para>
+                /// <para>The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>70</para>
@@ -232,7 +242,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MaxModelLen { get; set; }
 
                 /// <summary>
-                /// <para>The upper limit of the configurable maximum contextual length, in tokens, including the border.</para>
+                /// <para>The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>65536</para>
@@ -242,7 +252,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public long? MaxModelLenMax { get; set; }
 
                 /// <summary>
-                /// <para>The lower limit of the configurable maximum contextual length, in tokens, including the border.</para>
+                /// <para>The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1024</para>
@@ -302,7 +312,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> OutputModalities { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.</para>
+                /// <para>Specifies whether the current specification is recommended for the model. The default value is false if not configured.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -321,12 +331,32 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 [Validation(Required=false)]
                 public int? RecommendedMaxNumSeqs { get; set; }
 
+                /// <summary>
+                /// <para>The model runtime parameters and their default values for the current specification.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;serviceType&quot;:&quot;fl2va&quot;,&quot;steps&quot;:4}</para>
+                /// </summary>
+                [NameInMap("RunConfigDefaults")]
+                [Validation(Required=false)]
+                public Dictionary<string, object> RunConfigDefaults { get; set; }
+
+                /// <summary>
+                /// <para>The list of available values for each runtime parameter. Only parameters configured with enumerations are returned, and the JSON value types of the options are preserved.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;serviceType&quot;:[&quot;fl2va&quot;,&quot;ref2va&quot;],&quot;steps&quot;:[4,20,50]}</para>
+                /// </summary>
+                [NameInMap("RunConfigOptions")]
+                [Validation(Required=false)]
+                public Dictionary<string, List<object>> RunConfigOptions { get; set; }
+
             }
 
         }
 
         /// <summary>
-        /// <para>The page number of the current query results.</para>
+        /// <para>The current page number of the query results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

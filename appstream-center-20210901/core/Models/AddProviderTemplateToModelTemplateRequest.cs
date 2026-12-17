@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class AddProviderTemplateToModelTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the target model group. If the configuration has already been added, repeated calls return a success response.</para>
+        /// <para>The ID of the target model group. If the configuration is already added, repeated calls return a success response.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

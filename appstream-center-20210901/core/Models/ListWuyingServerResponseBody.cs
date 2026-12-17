@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public List<ListWuyingServerResponseBodyWuyingServerList> WuyingServerList { get; set; }
         public class ListWuyingServerResponseBodyWuyingServerList : TeaModel {
             /// <summary>
-            /// <para>The status of joining a virtual node pool.</para>
+            /// <para>The status of adding the instance to a virtual node pool.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Added</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The bandwidth in Mbit/s.</para>
+            /// <para>The bandwidth in Mbps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public int? Bandwidth { get; set; }
 
             /// <summary>
-            /// <para>The region.</para>
+            /// <para>The region ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public List<ListWuyingServerResponseBodyWuyingServerListDataDisk> DataDisk { get; set; }
             public class ListWuyingServerResponseBodyWuyingServerListDataDisk : TeaModel {
                 /// <summary>
-                /// <para>The data cloud disk type.</para>
+                /// <para>The data cloud disk category.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_auto</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string ImageName { get; set; }
 
             /// <summary>
-            /// <para>The list of workspace instance information.</para>
+            /// <para>The list of workspace instances.</para>
             /// </summary>
             [NameInMap("InstanceInfoList")]
             [Validation(Required=false)]
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the elastic network interface.</para>
+                /// <para>The ID of the elastic network interface (ENI).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eni-uf65b****dfnt3wb</para>
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             }
 
             /// <summary>
-            /// <para>The maximum price of a spot instance.</para>
+            /// <para>The maximum price for a spot instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.5</para>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public List<ListWuyingServerResponseBodyWuyingServerListPrivateIpSets> PrivateIpSets { get; set; }
             public class ListWuyingServerResponseBodyWuyingServerListPrivateIpSets : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.</para>
+                /// <para>Indicates whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public List<string> SecurityGroupIds { get; set; }
 
             /// <summary>
-            /// <para>The instance type information.</para>
+            /// <para>The instance specifications.</para>
             /// </summary>
             [NameInMap("ServerInstanceTypeInfo")]
             [Validation(Required=false)]
@@ -415,7 +415,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? GpuMemory { get; set; }
 
                 /// <summary>
-                /// <para>The GPU specification description.</para>
+                /// <para>The GPU specifications.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NVIDIA T4</para>
@@ -435,7 +435,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? Memory { get; set; }
 
                 /// <summary>
-                /// <para>The workstation specifications.</para>
+                /// <para>The workstation specification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eds.proworkstation_flagship_elite_ne.96c384g.192g4x</para>
@@ -474,7 +474,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public List<string> InputModalities { get; set; }
 
                 /// <summary>
-                /// <para>The maximum context length in the runtime configuration, in tokens.</para>
+                /// <para>The maximum context length in the runtime configuration, measured in tokens.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16384</para>
@@ -494,7 +494,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public int? MaxNumSeqs { get; set; }
 
                 /// <summary>
-                /// <para>The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.</para>
+                /// <para>The model access method. Valid values: Normal for standard access and Lan for LAN access.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Lan</para>
@@ -524,7 +524,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.</para>
+                /// <para>The model service inference status reported by the unique persistent session of the workspace. This field is omitted when no status is available.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Running</para>
@@ -542,6 +542,16 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 [NameInMap("OutputModalities")]
                 [Validation(Required=false)]
                 public List<string> OutputModalities { get; set; }
+
+                /// <summary>
+                /// <para>The model runtime parameters saved during workspace creation. The key names and JSON value types are returned based on the purchased specifications.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;serviceType&quot;:&quot;ref2va&quot;,&quot;steps&quot;:20}</para>
+                /// </summary>
+                [NameInMap("RunConfig")]
+                [Validation(Required=false)]
+                public Dictionary<string, object> RunConfig { get; set; }
 
                 /// <summary>
                 /// <para>The custom model ID used when accessing the model service.</para>
@@ -573,7 +583,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string ResourceSessionStartTime { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the user.</para>
+                /// <para>The user ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user1</para>
@@ -595,7 +605,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The sub-payment type.</para>
+            /// <para>The sub-payment method.</para>
             /// 
             /// <b>Example:</b>
             /// <para>spot</para>
@@ -615,7 +625,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public bool? SupportASP { get; set; }
 
             /// <summary>
-            /// <para>The system cloud disk type.</para>
+            /// <para>The system cloud disk category.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_auto</para>
@@ -692,7 +702,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string VirtualNodePoolId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether a Virtual Kubelet upgrade is required.</para>
+            /// <para>Indicates whether a Virtual Kubelet upgrade is required.</para>
             /// </summary>
             [NameInMap("VkUpgradeNeeded")]
             [Validation(Required=false)]

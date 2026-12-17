@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The end time of the creation time range in ISO 8601 format, exclusive.</para>
+        /// <para>The end time of the creation time range, in ISO 8601 format. This time is excluded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-01T00:00:00Z</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string CreateTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the creation time range in ISO 8601 format, inclusive.</para>
+        /// <para>The start time of the creation time range, in ISO 8601 format. This time is included.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-07-01T00:00:00Z</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string CreateTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The end time of the expiration time range in ISO 8601 format, exclusive.</para>
+        /// <para>The end time of the expiration time range, in ISO 8601 format. This time is excluded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-01T00:00:00Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ExpiredTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the expiration time range in ISO 8601 format, inclusive.</para>
+        /// <para>The start time of the expiration time range, in ISO 8601 format. This time is included.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-07-01T00:00:00Z</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The workstation specifications.</para>
+        /// <para>The workstation specification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eds.proworkstation_flagship_elite.32c64g.48g1x</para>

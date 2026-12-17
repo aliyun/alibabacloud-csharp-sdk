@@ -27,8 +27,8 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
             public string OrderId { get; set; }
 
             /// <summary>
-            /// <para>The list of WUYING server IDs.</para>
-            /// <para><b>When AutoPay is set to false and the order is unpaid, these IDs are pre-allocated for the order. The actual WUYING servers are not yet created, and you cannot perform deletion or other resource operations based on these IDs.</b> Pay the order corresponding to the returned OrderId first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to confirm that the WUYING servers are created and check their current status.</para>
+            /// <para>The list of workspace IDs.</para>
+            /// <para><b>If <c>AutoPay</c> is set to <c>false</c> and the order is unpaid, these IDs are pre-allocated for the order. The actual workspaces are not yet created, and you cannot perform deletion or other resource operations based on these IDs.</b> Pay the order corresponding to the returned <c>OrderId</c> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to confirm that the workspaces are created and check their current status.</para>
             /// </summary>
             [NameInMap("WuyingServerIdList")]
             [Validation(Required=false)]

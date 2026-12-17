@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class RemoveProviderTemplateFromModelTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the target model group. If both resources are valid and the association has been removed, repeated calls return a success response. The provider configuration and models are retained after the removal.</para>
+        /// <para>The ID of the target model group. If both resources are valid and already dissociated, repeated calls return a success response. The provider configuration and models are retained after the removal.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         public string ModelTemplateId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the third-party provider configuration selected by the current tenant. You can obtain this value from ListModelProviderTemplates.</para>
+        /// <para>The ID of the third-party provider configuration selected by the current tenant. You can obtain this ID by calling the ListModelProviderTemplates operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

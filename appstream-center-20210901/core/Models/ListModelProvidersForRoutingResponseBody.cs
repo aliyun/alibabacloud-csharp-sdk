@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
 {
     public class ListModelProvidersForRoutingResponseBody : TeaModel {
         /// <summary>
-        /// <para>The candidate results of the current query.</para>
+        /// <para>The candidate results for this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;ProviderList&quot;:[{&quot;ProviderName&quot;:&quot;seedance&quot;,&quot;Name&quot;:&quot;Seedance&quot;,&quot;ProviderType&quot;:&quot;Managed&quot;}]}</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The provider code used to query candidate models.</para>
+                /// <para>The provider code, which is used to query candidate models.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>seedance</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Appstream_center20210901.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which uniquely identifies the request.</para>
+        /// <para>The unique ID that identifies the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</para>
