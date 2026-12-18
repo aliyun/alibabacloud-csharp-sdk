@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateGatewayRequest : TeaModel {
         /// <summary>
-        /// <para>The billing method. This parameter is required for the Serverless edition and must be set to POSTPAY.</para>
+        /// <para>The billing method. This parameter is required for Serverless instances and must be set to POSTPAY.</para>
         /// 
         /// <b>Example:</b>
         /// <para>POSTPAY</para>
@@ -20,15 +20,15 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The gateway instance edition:</para>
+        /// <para>The gateway instance edition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Standard instance: Professional</para>
+        /// <item><description><para>Professional: Standard instance.</para>
         /// </description></item>
-        /// <item><description><para>Serverless: Serverless</para>
+        /// <item><description><para>Serverless: Serverless instance.</para>
         /// </description></item>
-        /// <item><description><para>Multi-tenant Serverless: MultiTenantServerless</para>
+        /// <item><description><para>MultiTenantServerless: Multi-tenant Serverless instance.</para>
         /// </description></item>
-        /// <item><description><para>Unknown: Unknown</para>
+        /// <item><description><para>Unknown: Unknown.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayEdition { get; set; }
 
         /// <summary>
-        /// <para>The operation mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless.</para>
+        /// <para>The running mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless gateways.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ENTERPRISE</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayType { get; set; }
 
         /// <summary>
-        /// <para>The log configuration for the gateway.</para>
+        /// <para>The log configuration of the gateway.</para>
         /// </summary>
         [NameInMap("logConfig")]
         [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public CreateGatewayRequestLogConfigSls Sls { get; set; }
             public class CreateGatewayRequestLogConfigSls : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable SLS.</para>
+                /// <para>Specifies whether to enable SLS log collection.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The name of the gateway. This parameter is required for all editions.</para>
+        /// <para>The name of the gateway. This parameter is required for all instance types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-ceshi</para>
@@ -98,14 +98,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The network access configuration. This parameter is actually required. If it is not provided, the service returns InvalidParameter.IsEmpty (400).</para>
+        /// <para>The network access configuration. This parameter is required. If it is not provided, the service returns an InvalidParameter.IsEmpty (400) error.</para>
         /// </summary>
         [NameInMap("networkAccessConfig")]
         [Validation(Required=false)]
         public CreateGatewayRequestNetworkAccessConfig NetworkAccessConfig { get; set; }
         public class CreateGatewayRequestNetworkAccessConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the endpoint security group. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition selects private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.</para>
+            /// <para>The endpoint security group ID. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition uses private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sg-bp1example123456789</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string EndpointSecurityGroupId { get; set; }
 
             /// <summary>
-            /// <para>The network access type.</para>
+            /// <para>The network access type, such as Internet.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Internet</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The ID of the resource group to which the gateway belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-ahr5uil8raz0rq3b</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The node specifications. This parameter is required for the Serverless edition.</para>
+        /// <para>The node specifications. This parameter is required for Serverless instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apigw.dev.x1</para>
@@ -147,14 +147,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Spec { get; set; }
 
         /// <summary>
-        /// <para>The list of tags.</para>
+        /// <para>The list of tags for the gateway.</para>
         /// </summary>
         [NameInMap("tag")]
         [Validation(Required=false)]
         public List<CreateGatewayRequestTag> Tag { get; set; }
         public class CreateGatewayRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key.</para>
+            /// <para>The key of the tag.</para>
             /// 
             /// <b>Example:</b>
             /// <para>key</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value.</para>
+            /// <para>The value of the tag.</para>
             /// 
             /// <b>Example:</b>
             /// <para>value</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The ID of the VPC. This parameter is required for all editions.</para>
+        /// <para>The VPC ID. This parameter is required for all instance types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-zm0x16tomfiat1mk9f6rs</para>
@@ -186,14 +186,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The zone configuration. This parameter is required for all editions.</para>
+        /// <para>The zone configuration. This parameter is required for all instance types.</para>
         /// </summary>
         [NameInMap("zoneConfig")]
         [Validation(Required=false)]
         public CreateGatewayRequestZoneConfig ZoneConfig { get; set; }
         public class CreateGatewayRequestZoneConfig : TeaModel {
             /// <summary>
-            /// <para>The zone option.</para>
+            /// <para>The zone selection method, such as Manual.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Manual</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string SelectOption { get; set; }
 
             /// <summary>
-            /// <para>The ID of the vSwitch.</para>
+            /// <para>The vSwitch ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-xxx</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<CreateGatewayRequestZoneConfigZones> Zones { get; set; }
             public class CreateGatewayRequestZoneConfigZones : TeaModel {
                 /// <summary>
-                /// <para>The ID of the vSwitch.</para>
+                /// <para>The vSwitch ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-xx</para>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string VSwitchId { get; set; }
 
                 /// <summary>
-                /// <para>The zone ID.</para>
+                /// <para>The zone ID, such as cn-hangzhou-j.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou-j</para>

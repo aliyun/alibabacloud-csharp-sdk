@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListHttpApiOperationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code.</para>
+        /// <para>The response status code. Ok is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The API list.</para>
+        /// <para>The list of API operations, including pagination information and API operation entries.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListHttpApiOperationsResponseBodyData Data { get; set; }
         public class ListHttpApiOperationsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The API list.</para>
+            /// <para>The list of API operations on the current page.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
             public List<HttpApiOperationInfo> Items { get; set; }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The current page number. Pages start from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The page size.</para>
+            /// <para>The number of API operations returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total count.</para>
+            /// <para>The total number of API operations that meet the filter conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The response message, which describes the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID, which is used to track the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>585657D2-1C20-5B8A-AF17-D727C6490BE4</para>

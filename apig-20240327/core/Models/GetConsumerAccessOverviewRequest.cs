@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class GetConsumerAccessOverviewRequest : TeaModel {
         /// <summary>
-        /// <para>The target AI gateway instance ID. Quotas and resources are isolated by instance.</para>
+        /// <para>The instance ID of the target AI gateway. Quotas and resources are isolated by instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to also query the model RPM limits. Default value: false. When set to true, modelRpmLimits is returned for dedicated instances.</para>
+        /// <para>Specifies whether to also query the model RPM limits. Default value: false. If set to true, modelRpmLimits is returned for dedicated instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? IncludeModelRpm { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to also query the model TPM limits. Default value: false. When set to true, modelTpmLimits is returned for dedicated instances.</para>
+        /// <para>Specifies whether to also query the model TPM limits. Default value: false. If set to true, modelTpmLimits is returned for dedicated instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

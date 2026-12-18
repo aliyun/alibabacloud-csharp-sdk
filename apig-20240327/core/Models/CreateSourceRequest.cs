@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class CreateSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The gateway ID. Note: This parameter is required. If it is not provided, the API returns a 400 InvalidParameter.IsEmpty error.</para>
+        /// <para>The gateway ID. Note: This parameter is required. If you do not provide this parameter, the API returns a 400 InvalidParameter.IsEmpty error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cq7l5s5lhtgi6q***</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<CreateSourceRequestK8sSourceConfigAuthorizeSecurityGroupRules> AuthorizeSecurityGroupRules { get; set; }
             public class CreateSourceRequestK8sSourceConfigAuthorizeSecurityGroupRules : TeaModel {
                 /// <summary>
-                /// <para>The rule description.</para>
+                /// <para>The description of the security group authorization rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Staging gateway access security group</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The list of port ranges.</para>
+                /// <para>The list of port ranges for the security group rule.</para>
                 /// </summary>
                 [NameInMap("portRanges")]
                 [Validation(Required=false)]
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group to which the source belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-xxx</para>

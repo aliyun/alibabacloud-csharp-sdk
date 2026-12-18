@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Returned when the order ID can be determined, and contains the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.</para>
+        /// <para>Returned when the order ID can be determined, containing the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;orderId&quot;:&quot;2000000000000001&quot;}</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The specific cause returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.</para>
+        /// <para>The specific reason returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified gateway is not found.</para>

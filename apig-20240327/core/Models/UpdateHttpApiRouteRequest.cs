@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateHttpApiRouteRequest : TeaModel {
         /// <summary>
-        /// <para>The backend service configuration of the route.</para>
+        /// <para>The backend service configurations of the route.</para>
         /// </summary>
         [NameInMap("backendConfig")]
         [Validation(Required=false)]
         public UpdateHttpApiRouteRequestBackendConfig BackendConfig { get; set; }
         public class UpdateHttpApiRouteRequestBackendConfig : TeaModel {
             /// <summary>
-            /// <para>The backend service scenario.</para>
+            /// <para>The backend service scenario, such as SingleService.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SingleService</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Scene { get; set; }
 
             /// <summary>
-            /// <para>The list of backend services.</para>
+            /// <para>The list of backend services for the route.</para>
             /// </summary>
             [NameInMap("services")]
             [Validation(Required=false)]
             public List<UpdateHttpApiRouteRequestBackendConfigServices> Services { get; set; }
             public class UpdateHttpApiRouteRequestBackendConfigServices : TeaModel {
                 /// <summary>
-                /// <para>The service group. Used for HTTP-to-Dubbo conversion scenarios.</para>
+                /// <para>The group of the service. This is used for HTTP-to-Dubbo conversion scenarios.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DEFAULT_GROUP</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string GroupName { get; set; }
 
                 /// <summary>
-                /// <para>The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.</para>
+                /// <para>The HTTP-to-Dubbo protocol conversion configuration. This is only supported for SingleService MSE_NACOS DUBBO backends of HTTP APIs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;dubboServiceName&quot;:&quot;com.alibaba.nacos.example.dubbo.service.DemoService&quot;,&quot;dubboServiceVersion&quot;:&quot;1.0.0&quot;,&quot;dubboServiceGroup&quot;:&quot;DEV&quot;,&quot;methodMapList&quot;:[{&quot;dubboMethodName&quot;:&quot;sayName&quot;,&quot;httpMethod&quot;:&quot;ALL_GET&quot;,&quot;methodPath&quot;:&quot;/dubbo/sayName&quot;,&quot;passThroughAllHeaders&quot;:&quot;PASS_ALL&quot;}]}</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public HttpDubboTranscoder HttpDubboTranscoder { get; set; }
 
                 /// <summary>
-                /// <para>The target model name. This field is shared by multiple existing model backend scenarios, and the specific routing or model rewriting semantics are determined by backendConfig.scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.</para>
+                /// <para>The name of the target model. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not specified for the AiAutoRouter scenario, the default model of the AI service is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen-plus</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>The service namespace. Used for HTTP-to-Dubbo conversion scenarios.</para>
+                /// <para>The namespace of the service. This is used for HTTP-to-Dubbo conversion scenarios.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>public</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public int? Port { get; set; }
 
                 /// <summary>
-                /// <para>The service protocol. Valid values:</para>
+                /// <para>The service protocol:</para>
                 /// <list type="bullet">
                 /// <item><description>HTTP.</description></item>
                 /// <item><description>HTTPS.</description></item>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Protocol { get; set; }
 
                 /// <summary>
-                /// <para>The service ID.</para>
+                /// <para>The ID of the backend service.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>svc-cr6pk4tlhtgm58e***</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ServiceId { get; set; }
 
                 /// <summary>
-                /// <para>The service source type. Use MSE_NACOS for HTTP-to-Dubbo conversion scenarios.</para>
+                /// <para>The source type of the service. MSE_NACOS is used for HTTP-to-Dubbo conversion scenarios.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MSE_NACOS</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The service version.</para>
+                /// <para>The version of the backend service, such as v1.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>v1</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The route description.</para>
+        /// <para>The description of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Product center service route</para>
@@ -152,14 +152,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The current ExtProc service selection for fixed DFP routes. Only edit mounted routes. It cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.</para>
+        /// <para>The current ExtProc service selection for fixed DFP routes. Only mounted routes can be edited. This parameter cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.</para>
         /// </summary>
         [NameInMap("dfpConfig")]
         [Validation(Required=false)]
         public UpdateHttpApiRouteRequestDfpConfig DfpConfig { get; set; }
         public class UpdateHttpApiRouteRequestDfpConfig : TeaModel {
             /// <summary>
-            /// <para>The ExtProc service ID currently mounted to the route. It must match the existing service when updating a fixed DFP route. Service switching is not supported.</para>
+            /// <para>The ID of the ExtProc service mounted to the current route. When you update a fixed DFP route, this value must be consistent with the existing service. Service switching is not supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>svc-cr8k0udlhtgt80sh7png</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The list of domain name IDs.</para>
+        /// <para>The list of domain name IDs bound to the route.</para>
         /// </summary>
         [NameInMap("domainIds")]
         [Validation(Required=false)]
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The environment ID.</para>
+        /// <para>The deprecated ID of the release environment. Use gatewayId to verify or maintain route ownership. This parameter is retained for compatibility with legacy calls. If only the environment ID is specified and it belongs to another gateway, the historical explicit rebinding semantics are still applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-cquqsollhtgid***</para>
@@ -191,7 +191,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string EnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The gateway ID. Used to replace the deprecated environment ID to verify the gateway to which the route belongs. The request is rejected if it does not match the gateway of the route record. If the environment ID is omitted, the route ownership remains unchanged.</para>
+        /// <para>The conditional update version of the route policy. This parameter is optional. If it is not specified, compatibility with legacy calls is maintained. If you specify the policyRevision returned by GetHttpApiRoute and the policy has changed, Conflict.RoutePolicyChanged is returned.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</para>
+        /// </summary>
+        [NameInMap("expectedPolicyRevision")]
+        [Validation(Required=false)]
+        public string ExpectedPolicyRevision { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the gateway. This parameter replaces the deprecated environment ID to verify the gateway to which the route belongs. If the gateway ID does not match the gateway to which the route record belongs, the request is rejected. If the environment ID is omitted, the route ownership remains unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-xxx</para>
@@ -201,7 +211,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The route match rule.</para>
+        /// <para>The match rules of the route.</para>
         /// </summary>
         [NameInMap("match")]
         [Validation(Required=false)]
@@ -235,7 +245,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? McpStatisticsEnable { get; set; }
 
             /// <summary>
-            /// <para>The MCP protocol.</para>
+            /// <para>The MCP routing protocol, such as SSE.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SSE</para>
@@ -247,7 +257,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The route-level policy configuration.</para>
+        /// <para>The route-level policy configurations.</para>
         /// </summary>
         [NameInMap("policyConfigs")]
         [Validation(Required=false)]

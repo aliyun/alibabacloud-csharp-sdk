@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public CreateHttpApiRouteRequestBackendConfig BackendConfig { get; set; }
         public class CreateHttpApiRouteRequestBackendConfig : TeaModel {
             /// <summary>
-            /// <para>The backend service scenario. Valid values:</para>
+            /// <para>The backend service scenario.</para>
             /// <list type="bullet">
             /// <item><description>SingleService: Single service.</description></item>
-            /// <item><description>MultiServiceByRatio: Canary release of multiple services by ratio.</description></item>
+            /// <item><description>MultiServiceByRatio: Canary release for multiple services by ratio.</description></item>
             /// <item><description>Mock: Mock service.</description></item>
             /// <item><description>Redirect: Redirect service.</description></item>
             /// </list>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public int? Port { get; set; }
 
                 /// <summary>
-                /// <para>The service protocol. Valid values:</para>
+                /// <para>The Terms of Service. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>HTTP.</description></item>
                 /// <item><description>HTTPS.</description></item>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The match rule of the route.</para>
+        /// <para>The match rules of the route.</para>
         /// </summary>
         [NameInMap("match")]
         [Validation(Required=false)]
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? McpStatisticsEnable { get; set; }
 
             /// <summary>
-            /// <para>The service protocol. Valid values:</para>
+            /// <para>The Terms of Service. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>TCP.</description></item>
             /// <item><description>HTTP.</description></item>

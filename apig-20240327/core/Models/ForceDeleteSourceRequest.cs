@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ForceDeleteSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The short-term confirmation token returned by the preview. This parameter is required when dryRun is set to false.</para>
+        /// <para>The short-lived confirmation token returned by the preview. This parameter is required when dryRun is set to false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Zm9yY2UgZGVsZXRlIGRvY3VtZW50YXRpb24gdG9rZW4</para>
@@ -20,11 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ConfirmationToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: Preview only.</description></item>
-        /// <item><description>false: The user has verified and confirmed the deletion.</description></item>
-        /// </list>
+        /// <para>Specifies whether to run in preview mode. A value of true indicates preview only. A value of false indicates that the user has verified and confirmed the deletion.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("dryRun")]

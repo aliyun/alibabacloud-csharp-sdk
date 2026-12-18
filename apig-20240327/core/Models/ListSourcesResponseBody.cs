@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListSourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code.</para>
+        /// <para>The response status code. Ok is returned when the request succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The response data, which includes pagination information and the list of sources.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListSourcesResponseBodyData Data { get; set; }
         public class ListSourcesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of sources.</para>
+            /// <para>The list of sources on the current page.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
             public List<ListSourcesResponseBodyDataItems> Items { get; set; }
             public class ListSourcesResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The reason for the association status</para>
+                /// <para>The reason for the association status of the source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Association completed</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string AssociationReason { get; set; }
 
                 /// <summary>
-                /// <para>The association status of the source</para>
+                /// <para>The association status of the source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ASSOCIATED</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public bool? ForceDeleteSupported { get; set; }
 
                 /// <summary>
-                /// <para>The Container Service source information.</para>
+                /// <para>The information about the Container Service source.</para>
                 /// </summary>
                 [NameInMap("k8sSourceInfo")]
                 [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The MSE Nacos source information.</para>
+                /// <para>The information about the MSE Nacos source.</para>
                 /// </summary>
                 [NameInMap("nacosSourceInfo")]
                 [Validation(Required=false)]
@@ -139,17 +139,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the resource group.</para>
+                /// <para>The ID of the resource group to which the source belongs.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>rg-xxxx</para>
+                /// <para>rg-aekzq6bzz5uyg2q</para>
                 /// </summary>
                 [NameInMap("resourceGroupId")]
                 [Validation(Required=false)]
                 public string ResourceGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The source ID.</para>
+                /// <para>The ID of the source, which uniquely identifies the source in the gateway.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>src-crdddallhtgtria***</para>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The current page number. Pages start from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of sources returned per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of sources that meet the query conditions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The response message that describes the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request used to track the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8FA9BB94-915B-5299-A694-49FCC7F5DD00</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class UpdateAndAttachPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The list of mount point IDs.</para>
+        /// <para>The IDs of the attachment points.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("attachResourceIds")]
@@ -18,15 +18,15 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> AttachResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The mount point types supported by the policy. Valid values:</para>
+        /// <para>The types of attachment points supported by the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>HttpApi: HTTP API</description></item>
-        /// <item><description>Operation: operation of the HTTP API</description></item>
-        /// <item><description>GatewayRoute: gateway route</description></item>
-        /// <item><description>GatewayService: gateway service</description></item>
-        /// <item><description>GatewayServicePort: gateway service port</description></item>
-        /// <item><description>Domain: gateway domain name</description></item>
-        /// <item><description>Gateway: gateway</description></item>
+        /// <item><description>HttpApi: HTTP API.</description></item>
+        /// <item><description>Operation: Operation of an HTTP API.</description></item>
+        /// <item><description>GatewayRoute: Gateway route.</description></item>
+        /// <item><description>GatewayService: Gateway service.</description></item>
+        /// <item><description>GatewayServicePort: Gateway service port.</description></item>
+        /// <item><description>Domain: Gateway domain name.</description></item>
+        /// <item><description>Gateway: Gateway.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -38,8 +38,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string AttachResourceType { get; set; }
 
         /// <summary>
-        /// <para>The configuration information.
-        /// JSON string.</para>
+        /// <para>The configuration information. The value is a JSON string.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +49,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The policy description.</para>
+        /// <para>The description of the policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is a policy description</para>
@@ -60,7 +59,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The environment ID.</para>
+        /// <para>The ID of the environment to which the attachment point belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-cq2avtllhtgja4dk5djg</para>
@@ -70,7 +69,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string EnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The gateway ID.</para>
+        /// <para>The ID of the gateway to which the attachment point belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cq2avtllhtgja4dk5djg</para>
@@ -80,7 +79,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The policy name.</para>
+        /// <para>The name of the policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

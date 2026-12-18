@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListPluginRepositoriesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code.</para>
+        /// <para>The response status code. The value Ok is returned if the request succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The list of Codeup organizations and repositories.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string OrganizationId { get; set; }
 
             /// <summary>
-            /// <para>The organization name.</para>
+            /// <para>The Codeup organization name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-org</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string OrganizationName { get; set; }
 
             /// <summary>
-            /// <para>The list of repositories under the organization.</para>
+            /// <para>The repositories under the organization.</para>
             /// </summary>
             [NameInMap("repositories")]
             [Validation(Required=false)]
             public List<ListPluginRepositoriesResponseBodyDataRepositories> Repositories { get; set; }
             public class ListPluginRepositoriesResponseBodyDataRepositories : TeaModel {
                 /// <summary>
-                /// <para>The Codeup repository ID, which is a numeric string.</para>
+                /// <para>The Codeup repository ID, represented as a numeric string.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345678</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string RepositoryId { get; set; }
 
                 /// <summary>
-                /// <para>The repository name.</para>
+                /// <para>The Codeup repository name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>my-custom-plugin</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The response message that describes the result of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID used to track this API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>019FCA83-0416-588D-9763-2474980495F1</para>

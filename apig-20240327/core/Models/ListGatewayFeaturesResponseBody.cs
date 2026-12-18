@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListGatewayFeaturesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response status code.</para>
+        /// <para>The response status code. A value of Ok indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,28 +20,28 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The response data, which contains the list of feature parameter configurations for the gateway.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListGatewayFeaturesResponseBodyData Data { get; set; }
         public class ListGatewayFeaturesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of parameter settings.</para>
+            /// <para>The list of feature parameter configurations for the gateway.</para>
             /// </summary>
             [NameInMap("items")]
             [Validation(Required=false)]
             public List<ListGatewayFeaturesResponseBodyDataItems> Items { get; set; }
             public class ListGatewayFeaturesResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.</para>
+                /// <para>The runtime constraints calculated based on the current gateway deployment mode. This field is returned only for specific features.</para>
                 /// </summary>
                 [NameInMap("constraints")]
                 [Validation(Required=false)]
                 public ListGatewayFeaturesResponseBodyDataItemsConstraints Constraints { get; set; }
                 public class ListGatewayFeaturesResponseBodyDataItemsConstraints : TeaModel {
                     /// <summary>
-                    /// <para>The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.</para>
+                    /// <para>The maximum size limit for a single body collection, in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5120</para>
@@ -53,14 +53,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The parameter definition.</para>
+                /// <para>The definition of the feature parameter, including the name, type, and value constraints.</para>
                 /// </summary>
                 [NameInMap("definition")]
                 [Validation(Required=false)]
                 public ListGatewayFeaturesResponseBodyDataItemsDefinition Definition { get; set; }
                 public class ListGatewayFeaturesResponseBodyDataItemsDefinition : TeaModel {
                     /// <summary>
-                    /// <para>The default value.</para>
+                    /// <para>The default value of the parameter.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;true&quot;</para>
@@ -70,17 +70,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string DefaultValue { get; set; }
 
                     /// <summary>
-                    /// <para>The parameter description.</para>
+                    /// <para>The functional description of the parameter.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Applies to the request and response phases. Enabling gzip compresses requests and responses, which reduces gateway traffic but increases gateway CPU consumption</para>
+                    /// <para>Applies to requests and responses. Enabling gzip compresses requests and responses, which reduces gateway traffic but increases gateway CPU consumption</para>
                     /// </summary>
                     [NameInMap("description")]
                     [Validation(Required=false)]
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The display name of the parameter.</para>
+                    /// <para>The display name of the parameter, such as EnableGzip.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>EnableGzip</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     /// <para>The input type of the parameter. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>Trigger: Switch.</description></item>
-                    /// <item><description>Input: Input field.</description></item>
+                    /// <item><description>Input: Text input.</description></item>
                     /// <item><description>SingleSelect: Single selection.</description></item>
                     /// <item><description>MultiSelect: Multiple selection.</description></item>
                     /// </list>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string InputType { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum length supported for the parameter value. This parameter is valid only when the value type is string.</para>
+                    /// <para>The maximum length supported for the parameter value. This field is valid only when the value type is string.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>64</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public int? MaxLength { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.</para>
+                    /// <para>The maximum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>65535</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string MaxValue { get; set; }
 
                     /// <summary>
-                    /// <para>The minimum length supported for the parameter value. This parameter is valid only when the value type is string.</para>
+                    /// <para>The minimum length supported for the parameter value. This field is valid only when the value type is string.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public int? MinLength { get; set; }
 
                     /// <summary>
-                    /// <para>The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.</para>
+                    /// <para>The minimum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string MinValue { get; set; }
 
                     /// <summary>
-                    /// <para>The parameter name.</para>
+                    /// <para>The name of the parameter, such as enable-gzip.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>enable-gzip</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the parameter is read-only.</para>
+                    /// <para>Specifies whether the parameter is read-only.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public bool? ReadOnly { get; set; }
 
                     /// <summary>
-                    /// <para>The regular expression that the parameter value must match. This parameter is valid only when the value type is string.</para>
+                    /// <para>The regular expression that the parameter value must match. This field is valid only when the value type is string.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[a-z].*</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public List<ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions> ValueOptions { get; set; }
                     public class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions : TeaModel {
                         /// <summary>
-                        /// <para>The key used to pass the parameter.</para>
+                        /// <para>The value passed for the option, which is the actual submitted value.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>KEEP_UNCHANGED</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         public string Key { get; set; }
 
                         /// <summary>
-                        /// <para>The display value.</para>
+                        /// <para>The display name of the option.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Keep unchanged</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ValueType { get; set; }
 
                     /// <summary>
-                    /// <para>The unit.</para>
+                    /// <para>The unit of the parameter value, such as byte.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>byte</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The parameter value.</para>
+                /// <para>The current configuration value of the parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;true&quot;</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Value { get; set; }
 
                 /// <summary>
-                /// <para>The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.</para>
+                /// <para>The current value state. This field is returned only for the client address preservation parameter of a managed Internet-facing NLB. A value of Determined indicates that the value is true or false. A value of Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Determined</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The response message, which describes the result of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID, which is used to track the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>393E2630-DBE7-5221-AB35-9E740675491A</para>

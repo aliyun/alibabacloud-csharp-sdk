@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class GetGatewayWebsocketUsageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business response code.</para>
+        /// <para>The business response code. Ok is returned when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The query result.</para>
+        /// <para>The query result that contains the WebSocket usage records for the current period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public GetGatewayWebsocketUsageResponseBodyData Data { get; set; }
         public class GetGatewayWebsocketUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The data basis.</para>
+            /// <para>The statistical basis for the usage data, such as redis_period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>redis_period</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Basis { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether there is a next page.</para>
+            /// <para>Indicates whether a next page of data exists.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? HasMore { get; set; }
 
             /// <summary>
-            /// <para>The cycle usage.</para>
+            /// <para>The list of WebSocket usage records within the current metering period.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The error message.</para>
+        /// <para>The error message. It can be omitted if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified gateway does not exist.</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D0A6A1A0-8793-4C10-AB1A-2C03E770A912</para>

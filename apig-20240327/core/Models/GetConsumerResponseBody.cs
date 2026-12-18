@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class GetConsumerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The response code. Ok is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ok</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The response data, which contains the details of the consumer.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public List<GetConsumerResponseBodyDataConsumerGroups> ConsumerGroups { get; set; }
             public class GetConsumerResponseBodyDataConsumerGroups : TeaModel {
                 /// <summary>
-                /// <para>The consumer group ID.</para>
+                /// <para>The ID of the consumer group to which the consumer belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>csg-8c13d2b4f8a1</para>
@@ -58,17 +58,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ConsumerGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The consumer group description.</para>
+                /// <para>The description of the consumer group to which the consumer belongs.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Used to group consumers that invoke production APIs</para>
+                /// <para>Used for grouping production API callers</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The time when the consumer joined the consumer group, in Unix milliseconds.</para>
+                /// <para>The time when the consumer joined the consumer group, in UNIX milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1715769600000</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? JoinTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The consumer group name.</para>
+                /// <para>The name of the consumer group to which the consumer belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>api-consumer-group</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The consumer ID.</para>
+            /// <para>The unique ID of the consumer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cs-cvgbtk6m1hkji5sb8dr0</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ConsumerId { get; set; }
 
             /// <summary>
-            /// <para>The creation timestamp.</para>
+            /// <para>The creation timestamp of the consumer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1719386834548</para>
@@ -120,17 +120,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string DeployStatus { get; set; }
 
             /// <summary>
-            /// <para>The description.</para>
+            /// <para>The description of the consumer.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Test consumer</para>
+            /// <para>Dedicated test consumer</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the consumer is enabled.</para>
+            /// <para>Indicates whether the consumer is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? Enable { get; set; }
 
             /// <summary>
-            /// <para>The consumer expiration time in UTC Unix seconds. A null value indicates that the consumer is permanently valid and does not change the start or stop semantics of the enable parameter.</para>
+            /// <para>The expiration time of the consumer, in UTC UNIX seconds. A null value indicates permanent validity and does not change the enable/disable semantics of the enable parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1893456000</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             /// <list type="bullet">
             /// <item><description>Permanent: Permanently valid.</description></item>
             /// <item><description>InEffect: More than seven days remaining.</description></item>
-            /// <item><description>AboutToExpire: More than zero but no more than seven days remaining.</description></item>
+            /// <item><description>AboutToExpire: More than zero and no more than seven days remaining.</description></item>
             /// <item><description>Expired: The expiration time has been reached.</description></item>
             /// </list>
             /// 
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ExpireStatus { get; set; }
 
             /// <summary>
-            /// <para>The saved consumer extension information.</para>
+            /// <para>The saved extension information of the consumer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>partner-a</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public JwtIdentityConfig JwtIdentityConfig { get; set; }
 
             /// <summary>
-            /// <para>The consumer name.</para>
+            /// <para>The name of the consumer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>consumer-1</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The update timestamp.</para>
+            /// <para>The last update timestamp of the consumer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1719386834548</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The response message, which describes the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID generated by the system to trace the call.</para>
+        /// <para>The request ID, which is generated by the system to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>880C61B3-7B90-5570-A3F7-D6D92C0E2D36</para>

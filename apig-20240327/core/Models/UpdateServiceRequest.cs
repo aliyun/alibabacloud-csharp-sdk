@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public AgentServiceConfig AgentServiceConfig { get; set; }
 
         /// <summary>
-        /// <para>The AI service configuration.</para>
+        /// <para>The configuration information of the AI service.</para>
         /// </summary>
         [NameInMap("aiServiceConfig")]
         [Validation(Required=false)]
         public AiServiceConfig AiServiceConfig { get; set; }
 
         /// <summary>
-        /// <para>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.</para>
+        /// <para>The index of the custom upstream API key to remove from the current configuration. The index starts from 1. You must pass expectedConfigRevision. The order of the remaining keys is retained, and at least one key must be retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? ApiKeyIndexToRemove { get; set; }
 
         /// <summary>
-        /// <para>The list of KMS reference names to append. This parameter is only available in Reference mode. KMS content is not read.</para>
+        /// <para>The list of Key Management Service (KMS) reference names to append. This parameter is only available in Reference mode. The KMS content is not read.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;my-kms-ref&quot;]</para>
@@ -51,10 +51,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> ApiKeyReferencesToAdd { get; set; }
 
         /// <summary>
-        /// <para>The list of API keys to append. This parameter is only available in Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.</para>
+        /// <para>The list of API keys to append. This parameter is only available in the Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[&quot;sk-xxxxxxxx&quot;]</para>
+        /// <para>[&quot;sk-example-for-documentation&quot;]</para>
         /// </summary>
         [NameInMap("apiKeysToAdd")]
         [Validation(Required=false)]
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<string> DnsServers { get; set; }
 
         /// <summary>
-        /// <para>The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</para>
+        /// <para>The conditional update version for AI services. If this parameter is not passed, it is compatible with legacy calls. If the version changes, Conflict.ServiceConfigurationChanged is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7e4f52a9b0c34d16a268e913f5c2087b</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public bool? Enable { get; set; }
 
             /// <summary>
-            /// <para>The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.</para>
+            /// <para>The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.</para>
             /// </summary>
             [NameInMap("expectedStatuses")]
             [Validation(Required=false)]
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? Interval { get; set; }
 
             /// <summary>
-            /// <para>The protocol for health checks.</para>
+            /// <para>The protocol used for health checks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTP</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The health check threshold.</para>
+        /// <para>The panic threshold for health checks. When the proportion of healthy nodes is higher than this threshold, requests are sent only to healthy nodes. When the proportion is lower than or equal to this threshold, health checks are effectively disabled, and requests are sent to all nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public float? HealthyPanicThreshold { get; set; }
 
         /// <summary>
-        /// <para>The model provider ID.</para>
+        /// <para>The ID of the model provider.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mp-xxx****</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public UpdateServiceRequestOutlierDetectionConfig OutlierDetectionConfig { get; set; }
         public class UpdateServiceRequestOutlierDetectionConfig : TeaModel {
             /// <summary>
-            /// <para>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).</para>
+            /// <para>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k * base_ejection_time, where the initial value of k is 1. The isolation time is extended each time the node is ejected by incrementing k by 1. If consecutive health checks are normal, the isolation time is gradually reduced by decrementing k by 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -222,8 +222,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 
             /// <summary>
             /// <para>The panic threshold.</para>
-            /// <para>When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally. Requests are sent only to healthy nodes and not to ejected nodes.
-            /// When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled. Requests are sent to all nodes, including ejected nodes.</para>
+            /// <para>When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally, and requests are sent only to healthy nodes, not to ejected nodes.
+            /// When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled, and requests are sent to all nodes, including ejected nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? FailurePercentageMinimumHosts { get; set; }
 
             /// <summary>
-            /// <para>The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</para>
+            /// <para>The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? FailurePercentageThreshold { get; set; }
 
             /// <summary>
-            /// <para>The detection interval.</para>
+            /// <para>The interval for outlier detection. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -255,14 +255,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The port information.</para>
+        /// <para>The list of ports listened to by the service.</para>
         /// </summary>
         [NameInMap("ports")]
         [Validation(Required=false)]
         public List<UpdateServiceRequestPorts> Ports { get; set; }
         public class UpdateServiceRequestPorts : TeaModel {
             /// <summary>
-            /// <para>The port name.</para>
+            /// <para>The name of the service port.</para>
             /// 
             /// <b>Example:</b>
             /// <para>catalog</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The port number.</para>
+            /// <para>The port number listened to by the service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? Port { get; set; }
 
             /// <summary>
-            /// <para>The protocol.</para>
+            /// <para>The protocol used by the port, such as TCP or UDP.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TCP|UDP</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The protocol of the service.</para>
+        /// <para>The protocol type of the service, such as HTTP.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HTTP</para>

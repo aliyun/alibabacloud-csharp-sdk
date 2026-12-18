@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public AuthConfig AuthConfig { get; set; }
 
         /// <summary>
-        /// <para>The base path of the API.</para>
+        /// <para>The API base path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/v1</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string BasePath { get; set; }
 
         /// <summary>
-        /// <para>The publish status of the API operation.</para>
+        /// <para>The deployment status of API operations.</para>
         /// </summary>
         [NameInMap("deployCntMap")]
         [Validation(Required=false)]
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<HttpApiDeployConfig> DeployConfigs { get; set; }
 
         /// <summary>
-        /// <para>The description of the API.</para>
+        /// <para>The API description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test API</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The release scenario.</para>
+            /// <para>The deployment scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SingleService</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string BackendType { get; set; }
 
             /// <summary>
-            /// <para>The published domain name information.</para>
+            /// <para>The custom domain name information.</para>
             /// </summary>
             [NameInMap("customDomains")]
             [Validation(Required=false)]
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string EnvironmentId { get; set; }
 
             /// <summary>
-            /// <para>The gateway instance information for the current environment.</para>
+            /// <para>The information about the gateway instance to which the current environment belongs.</para>
             /// </summary>
             [NameInMap("gatewayInfo")]
             [Validation(Required=false)]
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The existing service configuration.</para>
+            /// <para>The existing service configurations.</para>
             /// </summary>
             [NameInMap("serviceConfigs")]
             [Validation(Required=false)]
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The default domain names for the environment.</para>
+            /// <para>The list of default domain names for the environment.</para>
             /// </summary>
             [NameInMap("subDomains")]
             [Validation(Required=false)]
@@ -322,6 +322,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 
             }
 
+            /// <summary>
+            /// <para>Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("subDomainsPublished")]
+            [Validation(Required=false)]
+            public bool? SubDomainsPublished { get; set; }
+
         }
 
         /// <summary>
@@ -345,7 +355,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string HttpApiId { get; set; }
 
         /// <summary>
-        /// <para>The information of the HTTP Ingress API.</para>
+        /// <para>The HTTP Ingress API information.</para>
         /// </summary>
         [NameInMap("ingressInfo")]
         [Validation(Required=false)]
@@ -371,7 +381,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The Ingress class to listen on.</para>
+            /// <para>The Ingress class to listen to.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mse</para>
@@ -400,7 +410,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to update the IP address in the Ingress status.</para>
+            /// <para>Specifies whether to update the address in the Ingress status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -420,7 +430,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string SourceId { get; set; }
 
             /// <summary>
-            /// <para>The namespace to watch.</para>
+            /// <para>The watched namespace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -479,7 +489,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The versioning information of the API.</para>
+        /// <para>The API versioning information.</para>
         /// </summary>
         [NameInMap("versionInfo")]
         [Validation(Required=false)]

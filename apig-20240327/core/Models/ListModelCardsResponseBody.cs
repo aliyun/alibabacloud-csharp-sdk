@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<ListModelCardsResponseBodyData> Data { get; set; }
         public class ListModelCardsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of available paths for the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.</para>
+            /// <para>The availablePaths list of the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.</para>
             /// </summary>
             [NameInMap("availablePaths")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Path { get; set; }
 
                 /// <summary>
-                /// <para>The type identifier of the available path record. The set of valid values is not declared in the API definition.</para>
+                /// <para>The type identifier of the availablePaths record. The set of valid values is not declared in the API definition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>type-xxxxxxxx</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The feature configuration of the model card as a key-value map. The set of keys is not declared in the API definition.</para>
+            /// <para>The feature configuration (features) of the model card, which is a map (key-value pair) structure. The set of keys is not declared in the API definition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;functionCall&quot;:true}</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public Dictionary<string, object> Features { get; set; }
 
             /// <summary>
-            /// <para>The metadata container of the model card. Only the description member is declared in the API definition.</para>
+            /// <para>The metadata container (meta) of the model card. Only the description member is declared in the API definition.</para>
             /// </summary>
             [NameInMap("meta")]
             [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ModelName { get; set; }
 
             /// <summary>
-            /// <para>The pricing information of the model card as a key-value map. The set of keys and the billing criteria are not declared in the API definition.</para>
+            /// <para>The pricing information (pricing) of the model card, which is a map (key-value pair) structure. The set of keys and billing criteria are not declared in the API definition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Provider { get; set; }
 
             /// <summary>
-            /// <para>The list of snapshots for the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.</para>
+            /// <para>The snapshots list of the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.</para>
             /// </summary>
             [NameInMap("snapshots")]
             [Validation(Required=false)]

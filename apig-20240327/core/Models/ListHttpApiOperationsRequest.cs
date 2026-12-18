@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListHttpApiOperationsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters the API list by a specific consumer authorization rule ID. The API list in the response includes only authorized APIs.</para>
+        /// <para>The ID of the consumer authorization rule used to filter API operations. The response only includes authorized API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cas-xxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? ForDeploy { get; set; }
 
         /// <summary>
-        /// <para>The gateway ID filter.</para>
+        /// <para>The ID of the gateway used as a filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>Filters APIs by HTTP method.</para>
+        /// <para>The HTTP request method used to filter API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GET</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>Searches for APIs by exact name match.</para>
+        /// <para>The exact name of the API operation used for the search.</para>
         /// 
         /// <b>Example:</b>
         /// <para>getUserInfo</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Searches for APIs by API name prefix.</para>
+        /// <para>The API operation name prefix used to search for API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GetUser</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Searches for APIs by matching the path prefix.</para>
+        /// <para>The path prefix used to search for API operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/v1</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The environment ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInfoById field.</para>
+        /// <para>The ID of the environment. The response includes the list of authorization rules for a specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-xxx</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInEnvironmentId { get; set; }
 
         /// <summary>
-        /// <para>The consumer ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInEnvironmentId field.</para>
+        /// <para>Specifies whether to include the list of authorization rules for a specified consumer in a specified environment for each API operation in the response. You must also specify the withConsumerInEnvironmentId parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-xxx</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInfoById { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plug-in. Retrieves the plug-in publishing information based on the plug-in ID.</para>
+        /// <para>The ID of the plugin used to retrieve plugin release information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-xxx</para>

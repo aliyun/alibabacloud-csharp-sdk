@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The route details.</para>
+        /// <para>The route details data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

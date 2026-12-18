@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Builtin { get; set; }
 
         /// <summary>
-        /// <para>The creation time, in milliseconds.</para>
+        /// <para>The creation time. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1726649310593</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ExtProc service selection mounted for fixed dynamic forwarding routes. This field is not returned when no matching binding exists.</para>
+        /// <para>The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.</para>
         /// </summary>
         [NameInMap("dfpConfig")]
         [Validation(Required=false)]
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         }
 
         /// <summary>
-        /// <para>The domain name information list.</para>
+        /// <para>The list of domain name information.</para>
         /// </summary>
         [NameInMap("domainInfos")]
         [Validation(Required=false)]
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The list of default second-level domain names of the environment.</para>
+            /// <para>The list of default second-level domain names for the environment.</para>
             /// </summary>
             [NameInMap("subDomains")]
             [Validation(Required=false)]
@@ -239,6 +239,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 
             }
 
+            /// <summary>
+            /// <para>Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("subDomainsPublished")]
+            [Validation(Required=false)]
+            public bool? SubDomainsPublished { get; set; }
+
         }
 
         /// <summary>
@@ -249,7 +259,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public Dictionary<string, string> GatewayStatus { get; set; }
 
         /// <summary>
-        /// <para>The route matching rules.</para>
+        /// <para>The matching rules for the route.</para>
         /// </summary>
         [NameInMap("match")]
         [Validation(Required=false)]
@@ -354,6 +364,23 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// <para>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.</para>
+        /// </summary>
+        [NameInMap("policyConfigs")]
+        [Validation(Required=false)]
+        public List<HttpApiPolicyConfigs> PolicyConfigs { get; set; }
+
+        /// <summary>
+        /// <para>The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</para>
+        /// </summary>
+        [NameInMap("policyRevision")]
+        [Validation(Required=false)]
+        public string PolicyRevision { get; set; }
+
+        /// <summary>
         /// <para>The HTTP API route ID.</para>
         /// 
         /// <b>Example:</b>
@@ -364,7 +391,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string RouteId { get; set; }
 
         /// <summary>
-        /// <para>The update time, in milliseconds.</para>
+        /// <para>The update time. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1726819895636</para>

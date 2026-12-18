@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<CreateConsumerAuthorizationRulesRequestAuthorizationRules> AuthorizationRules { get; set; }
         public class CreateConsumerAuthorizationRulesRequestAuthorizationRules : TeaModel {
             /// <summary>
-            /// <para>The ID of the consumer group.</para>
+            /// <para>The ID of the consumer group. The ID must have the csg- prefix. This parameter is required when principalType is set to ConsumerGroup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>csg-8c13d2b4f8a1</para>
@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ConsumerGroupId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the consumer.</para>
+            /// <para>The ID of the authorized consumer. The ID must have the cs- prefix. Specify either this parameter or consumerGroupId.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>cs-******</para>
+            /// <para>cs-example01</para>
             /// </summary>
             [NameInMap("consumerId")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public long? ExpireTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The type of the authorized principal.</para>
+            /// <para>The type of the authorization principal. Valid values: Consumer and ConsumerGroup. If this parameter is left empty, the default value Consumer is used for compatibility.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ConsumerGroup</para>
@@ -76,10 +76,10 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>The ID of the environment.</para>
+                /// <para>The ID of the environment to which the target resource belongs.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>env-******</para>
+                /// <para>env-d00000000000000000000</para>
                 /// </summary>
                 [NameInMap("environmentId")]
                 [Validation(Required=false)]
@@ -87,20 +87,20 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string EnvironmentId { get; set; }
 
                 /// <summary>
-                /// <para>The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</para>
+                /// <para>The ID of the gateway. If this field is provided, the server verifies the ownership and resolves the unique active default environment of the gateway. If this field and environmentId are provided at the same time, both must belong to the same gateway.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>gw-xxxxxxxx</para>
+                /// <para>gw-example01</para>
                 /// </summary>
                 [NameInMap("gatewayId")]
                 [Validation(Required=false)]
                 public string GatewayId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the parent resource.</para>
+                /// <para>The ID of the parent resource of the target resource. For example, if resourceType is set to HttpApiRoute, this parameter specifies the ID of the HTTP API to which the route belongs.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>api-******</para>
+                /// <para>api-example01</para>
                 /// </summary>
                 [NameInMap("parentResourceId")]
                 [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ResourceId { get; set; }
 
                 /// <summary>
-                /// <para>The resource information.</para>
+                /// <para>The list of resource information attached to the resource identifier.</para>
                 /// </summary>
                 [NameInMap("resources")]
                 [Validation(Required=false)]
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The type of the resource.</para>
+            /// <para>The type of the target resource to be authorized. This parameter determines the ID type of resourceId in resourceIdentifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HttpApiRoute</para>

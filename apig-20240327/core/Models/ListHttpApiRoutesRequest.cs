@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListHttpApiRoutesRequest : TeaModel {
         /// <summary>
-        /// <para>The backend service name. You can use this service name to filter routing.</para>
+        /// <para>The backend service name. You can filter routing based on this name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-svc</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string BackendServiceName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the consumer authorization rule used to filter the API list. The API list in the response includes only authorized APIs.</para>
+        /// <para>The ID of the consumer authorization rule used to filter the API list. The API list in the response contains only authorized APIs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cas-xxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ConsumerAuthorizationRuleId { get; set; }
 
         /// <summary>
-        /// <para>The deployment statuses of the routes.</para>
+        /// <para>The deployment status of the route.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NotDeployed</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The keyword used to perform a fuzzy search by route name.</para>
+        /// <para>The keyword used to perform a fuzzy match on the route name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>item</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The keyword used to perform a fuzzy search by route path.</para>
+        /// <para>The keyword used to perform a fuzzy match on the route path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/v1</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? WithAuthPolicyInfo { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the authorization rules of a specified consumer ID in each route entry in the response.</para>
+        /// <para>Specifies whether to include the authorization rules for a specified consumer ID in the information of each route in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-xxx</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithConsumerInfoById { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the mount information of a specified plug-in ID in each route entry in the response.</para>
+        /// <para>Specifies whether to include the attachment information for a specified plugin ID in the information of each route in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-xxx</para>

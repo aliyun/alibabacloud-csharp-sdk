@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ForceDeleteSourceResponseBodyData Data { get; set; }
         public class ForceDeleteSourceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The business reason that blocks a force delete. The confirmation token is not returned when a blocker exists.</para>
+            /// <para>The business reason that prevents a force delete. The confirmation token is not returned when a blocker exists.</para>
             /// 
             /// <b>Example:</b>
             /// <para>LastMountedACKSource</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string Blocker { get; set; }
 
             /// <summary>
-            /// <para>The short-term confirmation token for the user, source, and impact list.</para>
+            /// <para>The short-lived confirmation token for the user, source, and impact list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Zm9yY2UgZGVsZXRlIGRvY3VtZW50YXRpb24gdG9rZW4</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public string ConfirmationToken { get; set; }
 
             /// <summary>
-            /// <para>The other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.</para>
+            /// <para>Other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;sourceId&quot;:&quot;src-dc000000000000000002&quot;,&quot;name&quot;:&quot;ack-source-b&quot;,&quot;clusterId&quot;:&quot;c00000000000000000000000000000002&quot;}]</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The routes or HTTP API deployment environments that reference the affected services, including saved or deployed backend references. serviceIds lists the IDs of the associated affected services.</para>
+            /// <para>The routes or HTTP API publishing environments that reference the affected services, including saved or published backend references. The serviceIds field lists the IDs of the associated affected services.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;routeId&quot;:&quot;gr-dc000000000000000001&quot;,&quot;name&quot;:&quot;httpbin&quot;,&quot;kind&quot;:&quot;GatewayRoute&quot;,&quot;serviceIds&quot;:[&quot;svc-dc000000000000000001&quot;]}]</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string DeployStatus { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the environment where the route resides. This field is not returned when Kind is GatewayRoute.</para>
+                /// <para>The ID of the environment where the route resides. This field is not returned when kind is GatewayRoute.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>env-xxx</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string EnvironmentId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the HTTP API to which the route belongs. This field is not returned when Kind is GatewayRoute.</para>
+                /// <para>The ID of the HTTP API to which the route belongs. This field is not returned when kind is GatewayRoute.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>api-xxx</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string HttpApiId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the route. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.</para>
+                /// <para>The route type. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GatewayRoute</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Kind { get; set; }
 
                 /// <summary>
-                /// <para>The name of the route.</para>
+                /// <para>The name of the affected route.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>httpbin</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the route.</para>
+                /// <para>The ID of the affected route or HTTP API published route. The specific type is indicated by the kind field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gr-dc000000000000000001</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services in the same gateway that may be affected. referencesSource indicates whether a reference to the target source has been recorded.</para>
+            /// <para>The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services that may be affected in the same gateway. The referencesSource field indicates whether a reference to the target source is recorded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;serviceId&quot;:&quot;svc-dc000000000000000001&quot;,&quot;name&quot;:&quot;httpbin&quot;,&quot;namespace&quot;:&quot;default&quot;,&quot;ports&quot;:[{&quot;name&quot;:&quot;http&quot;,&quot;port&quot;:80,&quot;protocol&quot;:&quot;HTTP&quot;}],&quot;referencesSource&quot;:true}]</para>
@@ -198,14 +198,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Namespace { get; set; }
 
                 /// <summary>
-                /// <para>The list of service ports.</para>
+                /// <para>The list of ports listened to by the service.</para>
                 /// </summary>
                 [NameInMap("ports")]
                 [Validation(Required=false)]
                 public List<ForceDeleteSourceResponseBodyDataServicesPorts> Ports { get; set; }
                 public class ForceDeleteSourceResponseBodyDataServicesPorts : TeaModel {
                     /// <summary>
-                    /// <para>The name of the port.</para>
+                    /// <para>The name of the service port, such as http.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>http</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The service port.</para>
+                    /// <para>The port number listened to by the service.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>80</para>
@@ -237,14 +237,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>Indicates whether a reference to the target source has been recorded. A value of false indicates that the service may be affected.</para>
+                /// <para>Indicates whether a reference to the target source is recorded. A value of false indicates that the service may be affected.</para>
                 /// </summary>
                 [NameInMap("referencesSource")]
                 [Validation(Required=false)]
                 public bool? ReferencesSource { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the gateway service.</para>
+                /// <para>The ID of the gateway service, which corresponds to the affected service to be verified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>svc-dc000000000000000001</para>
@@ -295,7 +295,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
-            /// <para>The traffic interruption risks and items that you need to verify.</para>
+            /// <para>The traffic interruption risks and the items to be verified by the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The gateway services and routes will be retained. Verify the remaining ACK clusters provide Services with the same names, namespaces, and ports and have available backends. Affected routes may lose traffic or return 503.</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A28C95D0-073A-4E5E-A601-82283F4DB922</para>

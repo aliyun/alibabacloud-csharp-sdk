@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public ImportHttpApiResponseBodyData Data { get; set; }
         public class ImportHttpApiResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The dry run results.</para>
+            /// <para>The dry run result.</para>
             /// </summary>
             [NameInMap("dryRunInfo")]
             [Validation(Required=false)]
             public ImportHttpApiResponseBodyDataDryRunInfo DryRunInfo { get; set; }
             public class ImportHttpApiResponseBodyDataDryRunInfo : TeaModel {
                 /// <summary>
-                /// <para>The error messages. If this field is not empty, the API cannot be imported successfully.</para>
+                /// <para>The error messages. If the error messages are not empty, the API cannot be imported successfully.</para>
                 /// </summary>
                 [NameInMap("errorMessages")]
                 [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     /// <para>The error message.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Incorrect data structure definition</para>
+                    /// <para>The data structure definition is incorrect</para>
                     /// </summary>
                     [NameInMap("errorMessage")]
                     [Validation(Required=false)]
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The warning messages. If this field is not empty, some operations or data structures may fail to import.</para>
+                /// <para>The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.</para>
                 /// </summary>
                 [NameInMap("warningMessages")]
                 [Validation(Required=false)]

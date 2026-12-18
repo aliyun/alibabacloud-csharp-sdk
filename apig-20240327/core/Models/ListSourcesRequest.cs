@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
 {
     public class ListSourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The gateway ID.</para>
+        /// <para>The ID of the gateway used to query the list of sources under the gateway.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-cpv4sqdl****</para>
@@ -40,17 +40,17 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group used for filtering and RAM authentication.</para>
+        /// <para>The ID of the resource group used for filtering. This parameter is also used for RAM authentication.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>rg-xxxx</para>
+        /// <para>rg-aekzq6bzz5uyg2q</para>
         /// </summary>
         [NameInMap("resourceGroupId")]
         [Validation(Required=false)]
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The source type.</para>
+        /// <para>The source type used for querying.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MSE_NACOS</para>

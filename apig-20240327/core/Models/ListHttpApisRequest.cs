@@ -20,7 +20,11 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
-        /// <para>The type of the gateway associated with the HTTP API. Valid values: API (cloud-native API gateway) and AI (AI gateway).</para>
+        /// <para>The type of the gateway associated with the HTTP API. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>API: cloud-native API gateway.</description></item>
+        /// <item><description>AI: AI gateway.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>API</para>
@@ -30,7 +34,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayType { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. Fuzzy search by API name or exact search by API ID is supported.</para>
+        /// <para>The search keyword. Fuzzy match by API name and exact match by API ID are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test-</para>
@@ -60,7 +64,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 500. Default value: 10.</para>
+        /// <para>The page size. Valid values: 1 to 500. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -70,7 +74,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group.</para>
+        /// <para>The resource group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-ahr5uil8raz0rq3b</para>
@@ -80,7 +84,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The types of the HTTP APIs. Multiple types can be specified and separated by commas (,). Valid values:</para>
+        /// <para>The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Http</description></item>
         /// <item><description>Rest</description></item>
@@ -96,7 +100,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string Types { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the API information published to the specified environment.</para>
+        /// <para>Specifies whether to return the APIs published to the specified environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -108,7 +112,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The consumer authentication policy information for the specified environment ID included in each API entry in the response.</para>
+        /// <para>The environment ID. If specified, the response includes the consumer authentication policy information for the specified environment ID in each API detail.</para>
         /// 
         /// <b>Example:</b>
         /// <para>env-xxx</para>
@@ -129,7 +133,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? WithAuthPolicyList { get; set; }
 
         /// <summary>
-        /// <para>The list of authorization rules for the specified consumer ID included in each API entry in the response.</para>
+        /// <para>The consumer ID. If specified, the response includes the list of authorization rules for the specified consumer ID in each API detail.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cs-xxx</para>
@@ -162,7 +166,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithEnvironmentInfoById { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the Ingress information.</para>
+        /// <para>Specifies whether to include ingress information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -172,7 +176,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public bool? WithIngressInfo { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plugin. The plugin release information is retrieved based on this plugin ID.</para>
+        /// <para>The plugin ID. Used to retrieve the plugin release information based on this plugin ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pl-ct9qn3um1hktue8dqol0</para>
@@ -182,7 +186,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string WithPluginAttachmentByPluginId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include the policy information.</para>
+        /// <para>Specifies whether to include policy information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
