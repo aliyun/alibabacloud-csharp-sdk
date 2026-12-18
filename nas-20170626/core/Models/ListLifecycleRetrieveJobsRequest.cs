@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class ListLifecycleRetrieveJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the file system.</para>
+        /// <para>The file system ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>31a8e4****</para>
@@ -62,11 +62,11 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <para>The tiered storage type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>InfrequentAccess: IA storage class.</description></item>
-        /// <item><description>Archive: Archive storage class.</description></item>
-        /// </list>
-        /// <remarks>
+        /// <item><description>Archive: Archive storage class.<remarks>
         /// <para>If StorageType is not specified, data retrieval tasks of all storage types are returned.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>InfrequentAccess</para>

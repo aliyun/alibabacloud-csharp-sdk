@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class ListLifecycleRetrieveJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The collection of data retrieval task information.</para>
+        /// <para>The collection of data retrieval tasks.</para>
         /// </summary>
         [NameInMap("LifecycleRetrieveJobs")]
         [Validation(Required=false)]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs : TeaModel {
             /// <summary>
             /// <para>The time when the task was created.</para>
-            /// <para>The time follows the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format.</para>
+            /// <para>The time is displayed in the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-02-30T10:08:08Z</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             public long? DiscoveredFileCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the file system.</para>
+            /// <para>The file system ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>31a8e4****</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 
             /// <summary>
             /// <para>The time when the task was updated.</para>
-            /// <para>The time follows the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format.</para>
+            /// <para>The time is displayed in the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-02-30T11:08:08Z</para>

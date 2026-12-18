@@ -2158,7 +2158,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only general-purpose NAS file systems support this feature.</para>
+        /// <para>Only General-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2209,7 +2209,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only general-purpose NAS file systems support this feature.</para>
+        /// <para>Only General-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2260,7 +2260,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only general-purpose NAS file systems support this feature.</para>
+        /// <para>Only General-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2283,7 +2283,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only general-purpose NAS file systems support this feature.</para>
+        /// <para>Only General-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10153,6 +10153,134 @@ namespace AlibabaCloud.SDK.NAS20170626
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteLifecyclePolicyWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a data retrieval task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteLifecycleRetrieveJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteLifecycleRetrieveJobResponse
+        /// </returns>
+        public DeleteLifecycleRetrieveJobResponse DeleteLifecycleRetrieveJobWithOptions(DeleteLifecycleRetrieveJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteLifecycleRetrieveJob",
+                Version = "2017-06-26",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteLifecycleRetrieveJobResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a data retrieval task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteLifecycleRetrieveJobRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteLifecycleRetrieveJobResponse
+        /// </returns>
+        public async Task<DeleteLifecycleRetrieveJobResponse> DeleteLifecycleRetrieveJobWithOptionsAsync(DeleteLifecycleRetrieveJobRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteLifecycleRetrieveJob",
+                Version = "2017-06-26",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteLifecycleRetrieveJobResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a data retrieval task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteLifecycleRetrieveJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteLifecycleRetrieveJobResponse
+        /// </returns>
+        public DeleteLifecycleRetrieveJobResponse DeleteLifecycleRetrieveJob(DeleteLifecycleRetrieveJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteLifecycleRetrieveJobWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a data retrieval task.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteLifecycleRetrieveJobRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteLifecycleRetrieveJobResponse
+        /// </returns>
+        public async Task<DeleteLifecycleRetrieveJobResponse> DeleteLifecycleRetrieveJobAsync(DeleteLifecycleRetrieveJobRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteLifecycleRetrieveJobWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -19601,7 +19729,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of created data retrieval tasks.</para>
+        /// <para>Queries a list of created data retrieval tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19664,7 +19792,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of created data retrieval tasks.</para>
+        /// <para>Queries a list of created data retrieval tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19727,7 +19855,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of created data retrieval tasks.</para>
+        /// <para>Queries a list of created data retrieval tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -19750,7 +19878,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of created data retrieval tasks.</para>
+        /// <para>Queries a list of created data retrieval tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -25557,7 +25685,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified resource tags.</para>
+        /// <para>Deletes the tags of a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25611,7 +25739,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified resource tags.</para>
+        /// <para>Deletes the tags of a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25665,7 +25793,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified resource tags.</para>
+        /// <para>Deletes the tags of a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25683,7 +25811,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the specified resource tags.</para>
+        /// <para>Deletes the tags of a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
