@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeClusterUsedUtilizationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The internal error code. The value is incremented.</para>
+        /// <para>The backend error code, which increments numerically.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public float? CpuTotal { get; set; }
 
         /// <summary>
-        /// <para>The cluster ID.</para>
+        /// <para>The ID of the cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtscluster_h3fl1cs217sx952</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public float? DiskTotal { get; set; }
 
         /// <summary>
-        /// <para>The disk usage of the cluster. Unit: GB.</para>
+        /// <para>The used disk space of the cluster. Unit: GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>96</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? DuUsed { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message. This parameter is used to replace the %s placeholder in the ErrMessage response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace %s in the error message returned in the ErrMessage parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Type</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The total memory. The value 0 is returned.</para>
+        /// <para>The total memory. This parameter temporarily returns 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public float? MemoryTotal { get; set; }
 
         /// <summary>
-        /// <para>The memory usage. The value 0 is returned.</para>
+        /// <para>The amount of used memory. This parameter temporarily returns 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public float? MemoryUsedPercentage { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>621BB4F8-3016-4FAA-8D5A-5D3163CC****</para>

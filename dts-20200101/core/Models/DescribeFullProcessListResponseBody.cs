@@ -20,20 +20,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>This parameter does not return a value. The following parameters describe the rate limiting configurations:</para>
+        /// <para>This parameter does not return a value. It specifies the following bandwidth throttling configurations:</para>
         /// <list type="bullet">
-        /// <item><description><b>dts.datamove.blaster.qps.max</b>: the rate of queries per second to the source database.</description></item>
-        /// <item><description><b>dts.datamove.source.rps.max</b>: the number of rows per second for full data synchronization or migration (RPS).</description></item>
-        /// <item><description><b>dts.datamove.source.bps.max</b>: the amount of data per second for full data synchronization or migration, in bytes per second.</description></item>
+        /// <item><description><b>dts.datamove.blaster.qps.max</b>: the maximum number of queries per second (QPS) for the source database.</description></item>
+        /// <item><description><b>dts.datamove.source.rps.max</b>: the maximum number of rows per second (RPS) for full data synchronization or migration.</description></item>
+        /// <item><description><b>dts.datamove.source.bps.max</b>: the maximum amount of data per second for full data synchronization or migration, in bytes per second.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When <b>JobCode</b> is set to <b>03</b>, you must set <b>EnableLimit</b> to <b>true</b> for the three parameters to take effect.</description></item>
+        /// <item><description>If <b>JobCode</b> is set to <b>03</b>, you must set <b>EnableLimit</b> to <b>true</b> for the configurations of the three parameters to take effect.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When <b>JobCode</b> is set to <b>04</b> or <b>07</b>, you only need to configure <b>dts.datamove.source.rps.max</b> and <b>dts.datamove.source.bps.max</b>.</description></item>
-        /// <item><description>A value of <b>-1</b> indicates that rate limiting is disabled.</description></item>
+        /// <item><description>If <b>JobCode</b> is set to <b>04</b> or <b>07</b>, you only need to configure <b>dts.datamove.source.rps.max</b> and <b>dts.datamove.source.bps.max</b>.</description></item>
+        /// <item><description>A value of <b>-1</b> indicates that no bandwidth throttling is applied.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public Dictionary<string, object> ConfigList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the migration, synchronization, or change tracking task.</para>
+        /// <para>The ID of the data migration, data synchronization, or change tracking task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i03e3zty16i****</para>
@@ -57,9 +57,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <b>%s</b> variable in the <b>ErrMessage</b> parameter.</para>
+        /// <para>The dynamic error message, which is used to replace <b>%s</b> in the <b>ErrMessage</b> parameter.</para>
         /// <remarks>
-        /// <para>For example, if <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, it indicates that the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the call fails.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the call fails.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -107,7 +107,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Detail { get; set; }
 
             /// <summary>
-            /// <para>The exception status of the task. Valid values: - <b>notstarted</b>: not started. - <b>checking</b>: being checked. - <b>failed</b>: failed. - <b>finished</b>: completed.</para>
+            /// <para>The exception status of the task. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>notstarted</b>: The task is not started.</description></item>
+            /// <item><description><b>checking</b>: The task is being checked.</description></item>
+            /// <item><description><b>failed</b>: The task fails.</description></item>
+            /// <item><description><b>finished</b>: The task is completed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>notstarted</para>
@@ -131,7 +137,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <list type="bullet">
             /// <item><description><b>1</b>: trusted</description></item>
             /// <item><description><b>2</b>: suspicious</description></item>
-            /// <item><description><b>3</b>: malicious.</description></item>
+            /// <item><description><b>3</b>: malicious</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -142,7 +148,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ProcessType { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement that is being executed.</para>
+            /// <para>The running SQL statements.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -172,7 +178,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string TaskID { get; set; }
 
             /// <summary>
-            /// <para>The time when the log was collected, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+            /// <para>The log collection time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1729650129452</para>
@@ -194,7 +200,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C166D79D-436B-45F0-B5A5-25E1959F****</para>
@@ -204,11 +210,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The request was successful.</para>
+        /// <item><description><para><b>true</b>: The request is successful.</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: The request failed.</para>
+        /// <item><description><para><b>false</b>: The request fails.</para>
         /// </description></item>
         /// </list>
         /// 

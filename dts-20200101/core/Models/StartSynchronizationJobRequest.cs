@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class StartSynchronizationJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because this parameter is about to be discontinued.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1689726061829****</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -46,13 +46,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>Default value: <b>Forward</b>.</description></item>
-        /// <item><description>You can set this parameter to <b>Reverse</b> to start the reverse synchronization link only if the topology of the data synchronization instance is two-way synchronization.</description></item>
+        /// <item><description>You can set this parameter to <b>Reverse</b> to start the reverse synchronization link only when the topology of the data synchronization instance is two-way.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data synchronization instance. You can call the <b>DescribeSynchronizationJobs</b> operation to query the instance ID.</para>
+        /// <para>Instance ID of the data synchronization instance. You can call the <b>DescribeSynchronizationJobs</b> operation to query instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

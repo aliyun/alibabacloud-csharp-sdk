@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeSubscriptionMetaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The Value of Input Parameter %s is not valid.</para>
@@ -50,16 +50,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The data information about the change tracking subtasks.</para>
+        /// <para>The data information of the change tracking subtasks.</para>
         /// </summary>
         [NameInMap("SubscriptionMetaList")]
         [Validation(Required=false)]
         public List<DescribeSubscriptionMetaResponseBodySubscriptionMetaList> SubscriptionMetaList { get; set; }
         public class DescribeSubscriptionMetaResponseBodySubscriptionMetaList : TeaModel {
             /// <summary>
-            /// <para>The consumption checkpoint of the subtask, which is the timestamp of the first data record consumed by the client. The value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The consumption checkpoint of the subtask, which is the timestamp when the client consumes the first data record. The value is a UNIX timestamp in seconds.</para>
             /// <remarks>
-            /// <para>You can use a search engine to find a UNIX timestamp converter.</para>
+            /// <para>You can use a search engine to obtain a UNIX timestamp converter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -70,10 +70,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? Checkpoint { get; set; }
 
             /// <summary>
-            /// <para>The objects of the subtask. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+            /// <para>The change tracking objects of the subtask. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, synchronization, and change tracking</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;dtstestdata\&quot;:{\&quot;name\&quot;:\&quot;dtstestdata\&quot;,\&quot;all\&quot;:false,\&quot;Table\&quot;:{\&quot;order\&quot;:{\&quot;name\&quot;:\&quot;order\&quot;,\&quot;all\&quot;:true}}}}</para>
+            /// <para>{&quot;dtstestdata&quot;:{&quot;name&quot;:&quot;dtstestdata&quot;,&quot;all&quot;:false,&quot;Table&quot;:{&quot;order&quot;:{&quot;name&quot;:&quot;order&quot;,&quot;all&quot;:true}}}}</para>
             /// </summary>
             [NameInMap("DBList")]
             [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Sid { get; set; }
 
             /// <summary>
-            /// <para>The topic of the subtask.</para>
+            /// <para>The change tracking topic of the subtask.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn_hangzhou_rm_bp1n0x0x5tz******_dtstestdata_version2</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

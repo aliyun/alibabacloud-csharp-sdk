@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ConfigureMigrationJobAlertRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string AccountId { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone numbers of contacts for latency alerts. Separate multiple mobile phone numbers with commas (,).</para>
-        /// <para>This parameter is supported only on the China site (aliyun.com) and supports only Chinese mainland mobile phone numbers. You can specify up to 10 mobile phone numbers.
-        /// The China site does not support phone alerts. You can configure alert rules for DTS tasks only in the CloudMonitor console.</para>
+        /// <para>The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).</para>
+        /// <para>This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        /// The international site does not support SMS alerts. You can only set alert rules for DTS tasks through CloudMonitor.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1361234****,1371234****</para>
@@ -34,8 +34,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether to monitor the latency status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enable</b>: yes.</description></item>
-        /// <item><description><b>disable</b>: no.</description></item>
+        /// <item><description><b>enable</b>: Yes.</description></item>
+        /// <item><description><b>disable</b>: No.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You must specify at least one of this parameter and the <b>ErrorAlertStatus</b> parameter.</description></item>
+        /// <item><description>You must specify at least one of the <b>DelayAlertStatus</b> and <b>ErrorAlertStatus</b> parameters.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DelayAlertStatus { get; set; }
 
         /// <summary>
-        /// <para>The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. Set the threshold based on your business requirements. To avoid latency fluctuations caused by network conditions or database loads, set the threshold to 10 seconds or more.</para>
+        /// <para>The threshold that triggers a latency alert. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.</para>
         /// <remarks>
-        /// <para>This parameter is required when <b>DelayAlertStatus</b> is set to <b>enable</b>.</para>
+        /// <para>This parameter is required when the <b>DelayAlertStatus</b> parameter is set to <b>enable</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DelayOverSeconds { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone numbers of contacts for exception alerts. Separate multiple mobile phone numbers with commas (,).</para>
-        /// <para>This parameter is supported only on the China site (aliyun.com) and supports only Chinese mainland mobile phone numbers. You can specify up to 10 mobile phone numbers.
-        /// The international site does not support phone alerts. You can configure alert rules for DTS tasks only in the CloudMonitor console.</para>
+        /// <para>The mobile phone numbers of the contacts to receive abnormal status alerts. Separate multiple mobile phone numbers with commas (,).</para>
+        /// <para>This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        /// The international site does not support SMS alerts. You can only set alert rules for DTS tasks through CloudMonitor.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1361234****,1371234****</para>
@@ -79,10 +79,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrorAlertPhone { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to monitor the exception status. Valid values:</para>
+        /// <para>Specifies whether to monitor the abnormal status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enable</b>: yes.</description></item>
-        /// <item><description><b>disable</b>: no.</description></item>
+        /// <item><description><b>enable</b>: Yes.</description></item>
+        /// <item><description><b>disable</b>: No.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -90,8 +90,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You must specify at least one of this parameter and the <b>DelayAlertStatus</b> parameter.</description></item>
-        /// <item><description>After you enable the exception status monitoring feature, an alert is triggered when an exception is detected.</description></item>
+        /// <item><description>You must specify at least one of the <b>ErrorAlertStatus</b> and <b>DelayAlertStatus</b> parameters.</description></item>
+        /// <item><description>After you enable the abnormal status monitoring feature, an alert is triggered if an exception is detected.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the data migration instance resides. For more information, see the supported region list.</para>
+        /// <para>The ID of the region where the data migration instance resides. For more information, see the list of supported regions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>

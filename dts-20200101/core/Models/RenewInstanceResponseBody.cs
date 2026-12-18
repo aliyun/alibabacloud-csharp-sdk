@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The error code.</para>
         /// <remarks>
-        /// <para>This parameter will be deprecated.</para>
+        /// <para>This parameter is scheduled for deprecation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data synchronization or change tracking task.</para>
+        /// <para>The ID of the synchronization or change tracking task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qi0r643lc31****</para>
@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the %<b>s</b> variable in the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message. This parameter is used to replace the <b>%s</b> placeholder in the error message returned by the <b>ErrMessage</b> parameter.</para>
         /// <remarks>
-        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -56,9 +56,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The time when the renewal instance expires. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ssZZZ</i> (UTC).</para>
+        /// <para>The time when the renewed instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ssZZZ</i> format in UTC.</para>
         /// <remarks>
-        /// <para><b>ZZZ</b> indicates the full time zone offset (&quot;+&quot; or &quot;-&quot; followed by hours and minutes), for example, <b>+00:00</b>.</para>
+        /// <para><b>ZZZ</b> indicates the full time zone offset, which consists of a plus sign (+) or a minus sign (-) followed by hours and minutes. Example: <b>+00:00</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the call fails.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the call fails.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -119,10 +119,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -23,12 +23,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The new name of the task.</para>
         /// <remarks>
-        /// <para>Configure a descriptive name that has business meaning (uniqueness is not required) for easy identification.</para>
+        /// <para>Specify a meaningful name for your business to facilitate identification. The name does not need to be unique.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>RDS间迁移</para>
+        /// <para>Migration between RDS instances</para>
         /// </summary>
         [NameInMap("DtsJobName")]
         [Validation(Required=false)]
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aekzfkjjb5gyy6i</para>
@@ -55,10 +55,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a seamless integration (zero-ETL) node. Valid values:</para>
+        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The node is a seamless integration (zero-ETL) node.</description></item>
-        /// <item><description><b>false</b>: The node is not a seamless integration (zero-ETL) node.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

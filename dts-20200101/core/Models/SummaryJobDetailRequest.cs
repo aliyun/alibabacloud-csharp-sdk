@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration or synchronization task.</para>
+        /// <para>The ID of the migration or synchronization task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string JobCode { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aek2mjc4qlnog6q</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The type of schema definition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>before</b>: schema migration or initial schema synchronization.</description></item>
+        /// <item><description><b>before</b>: schema migration or initial schema synchronization for databases and tables.</description></item>
         /// <item><description><b>after</b>: DDL operations during incremental data migration or synchronization.</description></item>
         /// </list>
         /// 
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string StructType { get; set; }
 
         /// <summary>
-        /// <para>The synchronization direction. Valid values:</para>
+        /// <para>The direction of the synchronization link. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Forward</b>: forward.</description></item>
         /// <item><description><b>Reverse</b>: reverse.</description></item>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can set this parameter to <b>Reverse</b> to release the reverse synchronization link only when the topology of the data synchronization instance is two-way synchronization.</description></item>
+        /// <item><description>You can set this parameter to <b>Reverse</b> to release the reverse synchronization link only when the synchronization topology of the data synchronization instance is two-way.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -102,10 +102,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a seamless integration (zero-ETL) node. Valid values:</para>
+        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The node is a seamless integration node.</description></item>
-        /// <item><description><b>false</b>: The node is not a seamless integration node.</description></item>
+        /// <item><description><b>true</b>: yes.</description></item>
+        /// <item><description><b>false</b>: no.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

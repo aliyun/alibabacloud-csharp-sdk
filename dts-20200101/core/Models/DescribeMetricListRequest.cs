@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string AccountId { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotency of the request. Generate a parameter value from your client to make sure that the value is unique among different requests. <b>ClientToken</b> supports only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>Ensures the idempotency of the request. Generate a value on your client and ensure that the value is unique across different requests. <b>ClientToken</b> supports only ASCII characters and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe63****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration or data synchronization task.</para>
+        /// <para>The ID of the migration or synchronization task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>k2gm967v16f****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp, in milliseconds.</para>
+        /// <para>The end timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1642476194000</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>Default value: <b>ALIYUN</b>.</para>
+        /// <para>The environment. Default value: <b>ALIYUN</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ALIYUN</para>
@@ -60,13 +60,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Env { get; set; }
 
         /// <summary>
+        /// <para>Specifies the metric name. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>InternetOut</b>: outbound Internet traffic, in bytes.</description></item>
         /// <item><description><b>diskusage_utilization</b>: disk usage.</description></item>
         /// <item><description><b>IntranetInRate</b>: inbound internal network traffic, in bytes.</description></item>
         /// <item><description><b>InternetIn</b>: inbound Internet traffic, in bytes.</description></item>
-        /// <item><description><b>cpu_total</b>: CPU utilization.</description></item>
-        /// <item><description><b>memory_usedutilization</b>: memory utilization.</description></item>
+        /// <item><description><b>cpu_total</b>: CPU usage.</description></item>
+        /// <item><description><b>memory_usedutilization</b>: memory usage.</description></item>
         /// <item><description><b>IntranetOutRate</b>: outbound internal network traffic, in bytes.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -79,7 +80,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query a cluster or a node. Valid values:</para>
+        /// <para>Specifies the query target. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>CLUSTER</b>: cluster.</description></item>
         /// <item><description><b>NODE</b>: node.</description></item>
@@ -97,7 +98,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OwnerID { get; set; }
 
         /// <summary>
-        /// <para>The observation value. If <b>MetricType</b> is set to <b>NODE</b>, the value is <b>nodeid</b>.</para>
+        /// <para>The observation value. If <b>MetricType</b> is <b>NODE</b>, the value is the <b>nodeid</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -118,7 +119,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public long? Period { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -128,7 +129,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp, in milliseconds.</para>
+        /// <para>The start timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1642476144000</para>

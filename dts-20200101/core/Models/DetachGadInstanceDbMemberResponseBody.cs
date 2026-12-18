@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DetachGadInstanceDbMemberResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the task was created, in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2021-06-28 17:34:53.0</para>
+        /// <para>1609459200000</para>
         /// </summary>
         [NameInMap("CreateTime")]
         [Validation(Required=false)]
         public long? CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error code associated with this request.</para>
+        /// <para>The dynamic error code associated with the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -30,20 +30,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <b>%s</b> placeholder in the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace <b>%s</b> in the <b>ErrMessage</b> response parameter.</para>
         /// <remarks>
-        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>DtsJobId</para>
         /// </summary>
         [NameInMap("DynamicMessage")]
         [Validation(Required=false)]
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the active geo-redundancy instance group.</para>
+        /// <para>The instance ID of the global active geo-redundancy instance group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gad-bp1i99e8l7913****</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the active geo-redundancy instance group.</para>
+        /// <para>The name of the global active geo-redundancy instance group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the secondary role.</para>
+        /// <para>The instance ID of the secondary instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-bp1i99e8l7913****</para>
@@ -133,9 +133,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SlaveDbInstanceId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
         /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 

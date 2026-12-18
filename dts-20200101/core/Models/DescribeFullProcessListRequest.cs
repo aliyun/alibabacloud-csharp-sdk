@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeFullProcessListRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the migration, synchronization, or change tracking task.</para>
+        /// <para>The ID of the data migration, data synchronization, or change tracking task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a zero-ETL seamless integration node. Valid values:</para>
+        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The node is a zero-ETL seamless integration node.</description></item>
-        /// <item><description><b>false</b>: The node is not a zero-ETL seamless integration node.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

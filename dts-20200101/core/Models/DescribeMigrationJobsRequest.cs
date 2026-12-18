@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeMigrationJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -20,13 +20,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string AccountId { get; set; }
 
         /// <summary>
-        /// <para>The name of the migration instance.</para>
+        /// <para>The name of the data migration instance.</para>
         /// <remarks>
         /// <para>Fuzzy match is supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>MySQL迁移</para>
+        /// <para>MySQL migration</para>
         /// </summary>
         [NameInMap("MigrationJobName")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be greater than <b>0</b> and must not exceed the maximum value of the Integer data type. Default value: <b>1</b>.</para>
+        /// <para>The page number. Valid values: an integer greater than <b>0</b> and up to the maximum value of the Integer data type. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of data migration instances to display per page. Valid values: <b>10</b>, <b>20</b>, and <b>30</b>. Default value: <b>30</b>. Maximum value: <b>30</b>.</para>
+        /// <para>The number of data migration instances to return on each page. Valid values: <b>30</b>, <b>50</b>, and <b>100</b>. Default value: <b>30</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the data migration instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The ID of the region where the data migration instances reside. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -77,21 +77,21 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The tags of the data migration instance, used as filter conditions. When this parameter is not empty, only instance tasks that have the specified tags are returned.</para>
+        /// <para>The tags of the data migration instances. This parameter is used as a filter. If this parameter is specified, only instances that have the specified tags are returned.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<DescribeMigrationJobsRequestTag> Tag { get; set; }
         public class DescribeMigrationJobsRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. You can call the <a href="https://help.aliyun.com/document_detail/191187.html">ListTagResources</a> operation to query tag keys.</para>
+            /// <para>The tag key. You can call the <a href="https://help.aliyun.com/document_detail/191187.html">ListTagResources</a> operation to query the tag key.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>N specifies the serial number of the tag key. For example, Tag.1.Key specifies the key of the first tag, and Tag.2.Key specifies the key of the second tag. You can specify 1 to 20 tag keys at a time.</description></item>
+            /// <item><description>N indicates the sequence number of the tag key. For example, Tag.1.Key indicates the key of the first tag, and Tag.2.Key indicates the key of the second tag. You can specify 1 to 20 tag keys at a time.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>This parameter cannot be set to an empty string.</description></item>
+            /// <item><description>You cannot specify an empty string as the value of this parameter.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -103,14 +103,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. You can call the <a href="https://help.aliyun.com/document_detail/191187.html">ListTagResources</a> operation to query tag values.</para>
+            /// <para>The tag value. You can call the <a href="https://help.aliyun.com/document_detail/191187.html">ListTagResources</a> operation to query the tag value.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>N specifies the serial number of the tag value. For example, Tag.1.Value specifies the value of the first tag, and Tag.2.Value specifies the value of the second tag. You can specify 1 to 20 tag values at a time.</description></item>
+            /// <item><description>N indicates the sequence number of the tag value. For example, Tag.1.Value indicates the value of the first tag, and Tag.2.Value indicates the value of the second tag. You can specify 1 to 20 tag values at a time.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>An empty string is allowed.</description></item>
+            /// <item><description>You can specify an empty string as the value of this parameter.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

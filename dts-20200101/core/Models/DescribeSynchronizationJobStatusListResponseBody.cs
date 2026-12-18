@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeSynchronizationJobStatusListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of synchronization instances displayed on one page.</para>
+        /// <para>The number of synchronization instances returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageRecordCount { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1413460B-138A-48D1-836C-B24EDDC1****</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -84,9 +84,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public List<DescribeSynchronizationJobStatusListResponseBodySynchronizationJobListStatusListSynchronizationDirectionInfoList> SynchronizationDirectionInfoList { get; set; }
             public class DescribeSynchronizationJobStatusListResponseBodySynchronizationJobListStatusListSynchronizationDirectionInfoList : TeaModel {
                 /// <summary>
-                /// <para>The timestamp of the latest synchronized data, in UNIX timestamp format.</para>
+                /// <para>The timestamp when the latest data record is synchronized. The value is a UNIX timestamp.</para>
                 /// <remarks>
-                /// <para>You can use a search engine to find a UNIX timestamp converter.</para>
+                /// <para>You can use a search engine to obtain a UNIX timestamp converter.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -97,18 +97,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Checkpoint { get; set; }
 
                 /// <summary>
-                /// <para>The synchronization status of the synchronization instance in this direction. Valid values:</para>
+                /// <para>The synchronization status of the instance in the specified direction. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>NotStarted</b>: not started.</description></item>
-                /// <item><description><b>Prechecking</b>: running a precheck.</description></item>
-                /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
-                /// <item><description><b>Initializing</b>: performing initial synchronization.</description></item>
-                /// <item><description><b>InitializeFailed</b>: initial synchronization failed.</description></item>
-                /// <item><description><b>Synchronizing</b>: synchronizing.</description></item>
-                /// <item><description><b>Failed</b>: synchronization failed.</description></item>
-                /// <item><description><b>Suspending</b>: paused.</description></item>
-                /// <item><description><b>Modifying</b>: modifying synchronization objects.</description></item>
-                /// <item><description><b>Finished</b>: completed.</description></item>
+                /// <item><description><b>NotStarted</b>: not started</description></item>
+                /// <item><description><b>Prechecking</b>: prechecking</description></item>
+                /// <item><description><b>PrecheckFailed</b>: precheck failed</description></item>
+                /// <item><description><b>Initializing</b>: initial synchronization</description></item>
+                /// <item><description><b>InitializeFailed</b>: initial synchronization failed</description></item>
+                /// <item><description><b>Synchronizing</b>: synchronizing</description></item>
+                /// <item><description><b>Failed</b>: failed</description></item>
+                /// <item><description><b>Suspending</b>: paused</description></item>
+                /// <item><description><b>Modifying</b>: modifying synchronization objects</description></item>
+                /// <item><description><b>Finished</b>: completed</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -121,8 +121,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The synchronization direction. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Forward</b>: forward.</description></item>
-                /// <item><description><b>Reverse</b>: reverse.</description></item>
+                /// <item><description><b>Forward</b>: forward</description></item>
+                /// <item><description><b>Reverse</b>: reverse</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The total number of synchronization instances that were queried.</para>
+        /// <para>The total number of queried synchronization instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

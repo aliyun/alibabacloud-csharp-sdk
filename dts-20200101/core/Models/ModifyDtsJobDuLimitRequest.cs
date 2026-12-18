@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ModifyDtsJobDuLimitRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the DTS migration, synchronization, or change tracking task.</para>
+        /// <para>The ID of the DTS data migration, data synchronization, or change tracking task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The DU upper limit of the task.</para>
+        /// <para>The DU limit for the task.</para>
         /// <remarks>
         /// <para>The minimum value is <b>1</b>.</para>
         /// </remarks>

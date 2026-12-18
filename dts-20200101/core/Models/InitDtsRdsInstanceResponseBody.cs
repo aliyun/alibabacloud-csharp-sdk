@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class InitDtsRdsInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The built-in account that DTS uses to connect to the unit node.</para>
+        /// <para>The built-in account used by DTS to connect to the unit node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rdsdt_dtsacct</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

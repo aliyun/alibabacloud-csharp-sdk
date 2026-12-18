@@ -14,9 +14,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public SwitchSynchronizationEndpointRequestEndpoint Endpoint { get; set; }
         public class SwitchSynchronizationEndpointRequestEndpoint : TeaModel {
             /// <summary>
-            /// <para>新数据库的IP地址。</para>
+            /// <para>The IP address of the new database.</para>
             /// <remarks>
-            /// <para>当<b>Endpoint.InstanceType</b>取值为<b>Express</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is required and available only when <b>Endpoint.InstanceType</b> is set to <b>Express</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string IP { get; set; }
 
             /// <summary>
-            /// <para>ECS或专有网络的实例ID。</para>
+            /// <para>The ID of the ECS instance or virtual private cloud (VPC).</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>Endpoint.InstanceType</b>取值为<b>ECS</b>时，本参数需传入ECS实例的ID。</description></item>
+            /// <item><description>If <b>Endpoint.InstanceType</b> is set to <b>ECS</b>, specify the ID of the ECS instance.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>Endpoint.InstanceType</b>取值为<b>Express</b>时，本参数需传入专有网络ID。</description></item>
+            /// <item><description>If <b>Endpoint.InstanceType</b> is set to <b>Express</b>, specify the ID of the VPC.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>新数据库所属的实例类型，取值：</para>
+            /// <para>The type of the instance on which the new database is deployed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>LocalInstance</b>：有公网IP的自建数据库；</description></item>
-            /// <item><description><b>ECS</b>：ECS上的自建数据库。</description></item>
-            /// <item><description><b>Express</b>：通过专线接入的自建数据库。</description></item>
+            /// <item><description><b>LocalInstance</b>: a self-managed database with a public IP address.</description></item>
+            /// <item><description><b>ECS</b>: a self-managed database hosted on an ECS instance.</description></item>
+            /// <item><description><b>Express</b>: a self-managed database connected over an Express Connect circuit.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>新的数据库服务端口。</para>
+            /// <para>The port that is used to access the new database.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -73,10 +73,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>待调整连接信息的实例，取值：</para>
+            /// <para>The instance whose connection information is to be changed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Source</b>：源实例。</description></item>
-            /// <item><description><b>Destination</b>：目标实例。</description></item>
+            /// <item><description><b>Source</b>: the source instance.</description></item>
+            /// <item><description><b>Destination</b>: the destination instance.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public SwitchSynchronizationEndpointRequestSourceEndpoint SourceEndpoint { get; set; }
         public class SwitchSynchronizationEndpointRequestSourceEndpoint : TeaModel {
             /// <summary>
-            /// <para>当源实例与目标实例所属阿里云账号不同时，您需要传入该参数指定源实例的所属阿里云账号的ID。</para>
+            /// <para>If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to indicate the ID of the Alibaba Cloud account to which the source instance belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>14069264****</para>
@@ -104,9 +104,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string OwnerID { get; set; }
 
             /// <summary>
-            /// <para>当源实例与目标实例所属阿里云账号不同时，需传入该参数，来指定源实例的授权角色，以允许目标实例阿里云账号访问源实例的实例信息。</para>
+            /// <para>If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to specify the authorization role of the source instance. This way, the Alibaba Cloud account to which the destination instance belongs can access the information about the source instance.</para>
             /// <remarks>
-            /// <para>角色所需的权限及授权方式，请参见<a href="https://help.aliyun.com/document_detail/48468.html">跨阿里云账号数据迁移或同步时如何配置RAM授权</a>。</para>
+            /// <para>For more information about the permissions required by the role and how to grant the permissions, see <a href="https://help.aliyun.com/document_detail/48468.html">How to configure RAM authorization for data migration or synchronization across Alibaba Cloud accounts</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

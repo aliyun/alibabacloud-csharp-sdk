@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeClusterUsedUtilizationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string AccountId { get; set; }
 
         /// <summary>
-        /// <para>Ensures the idempotency of the request. Generate a parameter value from your client to make sure that the value is unique among different requests. <b>ClientToken</b> supports only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe63****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The dedicated cluster ID if <b>MetricType</b> is set to <b>CLUSTER</b>. Otherwise, set this parameter to the <b>nodeid</b>.</para>
+        /// <para>The ID of the dedicated cluster. Specify this parameter when <b>MetricType</b> is set to <b>CLUSTER</b>. Otherwise, specify the node ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DedicatedClusterId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration or data synchronization task.</para>
+        /// <para>The ID of the migration or synchronization task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>k2gm967v16f****</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Env { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query a cluster or a node. Valid values:</para>
+        /// <para>The type of the resource to query. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>CLUSTER</b> (default): cluster.</description></item>
         /// <item><description><b>NODE</b>: node.</description></item>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>

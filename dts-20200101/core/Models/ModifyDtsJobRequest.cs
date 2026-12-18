@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ModifyDtsJobRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. <b>ClientToken</b> can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. <b>ClientToken</b> supports only ASCII characters and can be up to 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe63****</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether to perform full data migration or initial full data synchronization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes.</description></item>
-        /// <item><description><b>false</b>: no.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,8 +36,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether to perform incremental data migration or synchronization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b>: no.</description></item>
-        /// <item><description><b>true</b>: yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,13 +48,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? DataSynchronization { get; set; }
 
         /// <summary>
-        /// <para>The modified synchronization objects, in JSON format. For more information about the definition, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+        /// <para>The modified synchronization objects. The value is a JSON string. For more information about the definition, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, synchronization, and change tracking</a>.</para>
         /// <list type="bullet">
-        /// <item><description>The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects that need to be synchronized. Otherwise, synchronization objects may be lost. Modify this parameter with caution.</description></item>
-        /// <item><description>Call <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> to query the current synchronization objects before you modify them based on your business requirements. For example, if the current objects are tables A and B, and you want to add table C, specify tables A, B, and C in this parameter.</description></item>
-        /// <item><description>The maximum size of DbList is 1 MB.</description></item>
-        /// <item><description>If DbList contains filter conditions, the total length of DbList (including filter conditions) cannot exceed 1 MB.</description></item>
-        /// <item><description>For distributed tasks (such as migration or synchronization tasks whose source is PolarDB-X 1.0), DbList is split based on physical shards and multiple subtasks are generated. The maximum size of DbList for each subtask is 1 MB.</description></item>
+        /// <item><description>The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects to be synchronized. Otherwise, synchronization objects may be lost. Proceed with caution.</description></item>
+        /// <item><description>We recommend that you call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation to query the current synchronization objects in advance, and then specify the modified synchronization objects based on your business requirements. For example, if the current objects are Table A and Table B, and you want to add Table C, you must specify Table A, Table B, and Table C in this parameter.</description></item>
+        /// <item><description>The DbList parameter supports up to 1 MB of data.</description></item>
+        /// <item><description>If the DbList contains filter conditions, the total length of the DbList, including the filter conditions, can be up to 1 MB.</description></item>
+        /// <item><description>For distributed tasks, such as data migration or synchronization tasks whose source is PolarDB-X 1.0, the DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the synchronization task. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to query the task ID.</para>
+        /// <para>The ID of the synchronization task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fpx1149rw7p***</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>A field dedicated to T+1 business scenarios. This is an ETL operator and a business-specific field.</para>
+        /// <para>The ETL operator column reference. This is a dedicated field for T+1 business scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string FilterTableName { get; set; }
 
         /// <summary>
-        /// <para>The method used to modify the synchronization task. If this parameter is not specified, the synchronization objects are modified by default. Set this parameter to UPDATE_RESERVED to modify reserved parameters.</para>
+        /// <para>Specifies the method to modify the synchronization task. If you do not specify this parameter, the synchronization objects are modified by default. If you set this parameter to UPDATE_RESERVED, the reserved parameters are modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UPDATE_RESERVED</para>
@@ -164,7 +164,37 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ModifyTypeEnum { get; set; }
 
         /// <summary>
-        /// <para>The region in which the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>Specifies whether to restart the task immediately after the modification. Default value: false. A value of true indicates that the task is restarted immediately after the modification. This is allowed only when the task is in the running state.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("NeedRestart")]
+        [Validation(Required=false)]
+        public bool? NeedRestart { get; set; }
+
+        /// <summary>
+        /// <para>The regular expression used to identify shadow temporary tables. The value must be a valid Java regular expression, cannot be empty, and can be up to 256 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>^#[a-zA-Z0-9_]+$</para>
+        /// </summary>
+        [NameInMap("OnlineDdlShadowTableRule")]
+        [Validation(Required=false)]
+        public string OnlineDdlShadowTableRule { get; set; }
+
+        /// <summary>
+        /// <para>The regular expression used to identify trash temporary tables. The validation rules are the same as those for the OnlineDdlShadowTableRule parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>^#[a-zA-Z0-9_]+$</para>
+        /// </summary>
+        [NameInMap("OnlineDdlTrashTableRule")]
+        [Validation(Required=false)]
+        public string OnlineDdlTrashTableRule { get; set; }
+
+        /// <summary>
+        /// <para>The region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -174,7 +204,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameters of DTS. The update method is append rather than overwrite. The value is in the MAP JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. The usage is similar to that of the Reserve parameter. For details, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve parameter description</a>.</para>
+        /// <para>The reserved parameters of DTS. The update method is addition rather than overwrite. The format is a MAP JSON string. You can specify this parameter to implement special requirements, such as whether to automatically start the precheck. The usage is similar to the Reserve parameter. For more information, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;definer&quot;: false,&quot;syncArchitecture&quot;: &quot;oneway&quot;,&quot;whitelist.dms.online.ddl.enable&quot;: false,&quot;destSSL&quot;: &quot;0&quot;,&quot;triggerMode&quot;: &quot;manual&quot;,&quot;sqlparser.dms.original.ddl&quot;: true,&quot;whitelist.ghost.online.ddl.enable&quot;: false,&quot;privilegeMigration&quot;: false,&quot;maxRetryTime&quot;: 43200,&quot;srcSSL&quot;: &quot;0&quot;,&quot;autoStartModulesAfterConfig&quot;: &quot;none&quot;}</para>
@@ -184,7 +214,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Reserved { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -194,10 +224,30 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable the parsing of original DDL statements for DMS online DDL.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("SqlparserDmsOriginalDdl")]
+        [Validation(Required=false)]
+        public bool? SqlparserDmsOriginalDdl { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to enable the parsing of original DDL statements for gh-ost online DDL.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("SqlparserGhostOriginalDdl")]
+        [Validation(Required=false)]
+        public bool? SqlparserGhostOriginalDdl { get; set; }
+
+        /// <summary>
         /// <para>Specifies whether to perform schema migration or initial schema synchronization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes.</description></item>
-        /// <item><description><b>false</b>: no.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -208,10 +258,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? StructureInitialization { get; set; }
 
         /// <summary>
-        /// <para>The synchronization direction. Valid values:</para>
+        /// <para>Specifies the synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward synchronization.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse synchronization.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -230,10 +280,30 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether this is a seamless integration (zero-ETL) node. Valid values:</para>
+        /// <para>Specifies whether to enable the whitelist for DMS online DDL.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("WhitelistDmsOnlineDdlEnable")]
+        [Validation(Required=false)]
+        public bool? WhitelistDmsOnlineDdlEnable { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to enable the whitelist for gh-ost online DDL.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("WhitelistGhostOnlineDdlEnable")]
+        [Validation(Required=false)]
+        public bool? WhitelistGhostOnlineDdlEnable { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes.</description></item>
-        /// <item><description><b>false</b>: no.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

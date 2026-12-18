@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeDataCheckTableDiffDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the database in the source instance that contains the table with inconsistent data.</para>
+        /// <para>The name of the source database to which the table with inconsistent data belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>db_dtstest</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<DescribeDataCheckTableDiffDetailsResponseBodyDiffDetails> DiffDetails { get; set; }
         public class DescribeDataCheckTableDiffDetailsResponseBodyDiffDetails : TeaModel {
             /// <summary>
-            /// <para>The specific inconsistency details, which is a JSON string.</para>
+            /// <para>The specific inconsistency details in JSON string format.</para>
             /// <list type="bullet">
             /// <item><description>column: the field name.</description></item>
             /// <item><description>source: the value in the source database.</description></item>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string GmtCreated { get; set; }
 
             /// <summary>
-            /// <para>The auto-increment primary key that identifies a verification result record.</para>
+            /// <para>The auto-increment primary key used to identify a verification result record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>13058****</para>
@@ -75,9 +75,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the <b>%s</b> placeholder in the <b>ErrMessage</b> response element.</para>
+        /// <para>The dynamic error message, which is used to replace <b>%s</b> in the <b>ErrMessage</b> response parameter.</para>
         /// <remarks>
-        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>Type</b>, the request parameter <b>Type</b> that you specified is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>Type</b>, the specified request parameter <b>Type</b> is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The value of the parameter tbName is invalid.</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>621BB4F8-3016-4FAA-8D5A-5D3163CC****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeDataCheckReportUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The data verification method. Currently, only the value <b>1</b> is supported, which indicates full verification.</para>
+        /// <para>The data validation method. Valid values: <b>1</b>: full validation. Currently, only <b>1</b> is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DTS task. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to obtain the ID.</para>
+        /// <para>The ID of the DTS task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to obtain the task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the table in the source database to be verified.</para>
+        /// <para>The name of the table to be verified in the source database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

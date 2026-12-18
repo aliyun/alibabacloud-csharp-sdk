@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ResetSynchronizationJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because this parameter is about to be discontinued.</para>
+        /// <para>The Alibaba Cloud account ID. You do not need to specify this parameter. This parameter is scheduled for deprecation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID. You can set this parameter to specify the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -46,8 +46,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward synchronization.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse synchronization.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can set this parameter to <b>Reverse</b> to reset the reverse synchronization link only if the topology of the data synchronization instance is two-way synchronization.</description></item>
+        /// <item><description>You can set this parameter to <b>Reverse</b> to clear the reverse synchronization link only when the synchronization topology of the data synchronization instance is two-way.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data synchronization instance. You can call the <b>DescribeSynchronizationJobs</b> operation to query the instance ID.</para>
+        /// <para>Instance ID of the data synchronization instance. You can call the <b>DescribeSynchronizationJobs</b> operation to query instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

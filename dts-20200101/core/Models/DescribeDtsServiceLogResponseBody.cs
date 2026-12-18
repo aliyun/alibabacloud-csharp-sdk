@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <b>%s</b> variable in the <b>ErrMessage</b> parameter.</para>
+        /// <para>The dynamic error message, which is used to replace <b>%s</b> in the <b>ErrMessage</b> response parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DtsJobId</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The Value of Input Parameter %s is not valid.</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of log entries per page.</para>
+        /// <para>The number of log entries returned on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -90,14 +90,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task logs details of the node.</para>
+        /// <para>The details of the task logs.</para>
         /// </summary>
         [NameInMap("ServiceLogContexts")]
         [Validation(Required=false)]
         public List<DescribeDtsServiceLogResponseBodyServiceLogContexts> ServiceLogContexts { get; set; }
         public class DescribeDtsServiceLogResponseBodyServiceLogContexts : TeaModel {
             /// <summary>
-            /// <para>The specific log information.</para>
+            /// <para>The log content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Statistics: generator = 369173; collector = 470109; replicator = 2470; ping = 2/2/2; execute = 29/29/29; rt = 29/29/29; state = IDLE; queries = -1; exceptions = {connects = 0, replicates = 0}; infos = {}</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Context { get; set; }
 
             /// <summary>
-            /// <para>The status of the log entry.</para>
+            /// <para>The state of the log.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NORMAL</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The time when the log was collected, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+            /// <para>The time when the log was collected. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-05-13T09:13:39.443+00:00</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of log entries that meet the specified conditions.</para>
+        /// <para>The total number of log entries that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>35</para>

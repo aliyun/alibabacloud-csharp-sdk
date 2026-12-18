@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class CreateJobMonitorRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The threshold for triggering an alert.</para>
+        /// <para>The threshold that triggers the alert.</para>
         /// <list type="bullet">
-        /// <item><description><para>If <b>Type</b> is set to <b>delay</b>, the unit is seconds and the value must be an integer. Set the threshold based on your business requirements. A value of 10 or greater is recommended to avoid alert fluctuations caused by network issues or database loads.</para>
+        /// <item><description><para>If <b>Type</b> is set to <b>delay</b>, the unit is seconds and the value must be an integer. You can set the threshold based on your business requirements. We recommend that you set the value to 10 or greater to avoid alerts triggered by latency fluctuations caused by network issues or database loads.</para>
         /// </description></item>
         /// <item><description><para>If <b>Type</b> is set to <b>full_timeout</b>, the unit is hours and the value must be an integer.</para>
         /// </description></item>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public long? DelayRuleTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration, data synchronization, or change tracking task. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to obtain the task ID.</para>
+        /// <para>The ID of the data migration, data synchronization, or change tracking task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? NoticeValue { get; set; }
 
         /// <summary>
-        /// <para>The statistical period of the incremental verification task. Unit: minutes.</para>
+        /// <para>The statistical period of the incremental data verification task. Unit: minutes.</para>
         /// <remarks>
         /// <para>Valid values: 1, 5, 10, and 30.</para>
         /// </remarks>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? Period { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone numbers of alert contacts, separated by commas (,).</para>
+        /// <para>The mobile phone numbers of the alert contacts. Separate multiple mobile phone numbers with commas (,).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is supported only on the China site (aliyun.com) and only for the Chinese mainland mobile phone numbers. A maximum of 10 mobile phone numbers can be specified.</description></item>
+        /// <item><description>This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The international site does not support SMS-based alerting. You can only <a href="https://help.aliyun.com/document_detail/175876.html">set alert rules for DTS tasks through the CloudMonitor monitoring platform</a>.</description></item>
+        /// <item><description>The Alibaba Cloud International site does not support SMS alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks by using CloudMonitor</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Phone { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -103,8 +103,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether to enable the alert rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Y</b>: Enable the alert rule.</description></item>
-        /// <item><description><b>N</b>: Disable the alert rule.</description></item>
+        /// <item><description><b>Y</b>: Enabled.</description></item>
+        /// <item><description><b>N</b>: Disabled.</description></item>
         /// </list>
         /// <para>Default value: <b>Y</b>.</para>
         /// 
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The number of statistical periods for the incremental verification task.</para>
+        /// <para>The number of periods for the incremental data verification task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -126,13 +126,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? Times { get; set; }
 
         /// <summary>
-        /// <para>The type of the alert metric. Valid values:</para>
+        /// <para>The type of the monitoring metric. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>delay</b>: the <b>Latency</b> metric.</description></item>
-        /// <item><description><b>error</b>: the <b>Migration Status</b> metric.</description></item>
-        /// <item><description><b>full_timeout</b>: the <b>Full Migration Duration</b> metric.</description></item>
+        /// <item><description><b>delay</b>: the <b>latency</b> metric.</description></item>
+        /// <item><description><b>error</b>: the <b>migration status</b> metric.</description></item>
+        /// <item><description><b>full_timeout</b>: the <b>full migration duration</b> metric.</description></item>
         /// </list>
-        /// <para>Default value: <b>error</b>. This parameter must be manually specified.</para>
+        /// <para>Default value: <b>error</b>. You must manually specify this value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>delay</para>

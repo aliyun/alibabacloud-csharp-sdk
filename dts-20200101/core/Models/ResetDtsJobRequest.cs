@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ResetDtsJobRequest : TeaModel {
         /// <summary>
-        /// <para>The synchronization or subscribe instance ID.</para>
+        /// <para>The ID of the data synchronization or subscribe instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtsl3m1213ye7l****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the DTS instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aekzn4iqlbsm7hy</para>
@@ -52,8 +52,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can set this parameter to <b>Reverse</b> to reset the reverse synchronization task only if the topology of the data synchronization instance is two-way synchronization.</description></item>
+        /// <item><description>You can set this parameter to <b>Reverse</b> to reset the reverse synchronization link only when the data synchronization instance uses a two-way synchronization topology.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DedicatedClusterId { get; set; }
 
         /// <summary>
-        /// <para>The type of the source database instance.</para>
+        /// <para>The type of the destination database instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RDS</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestProductType { get; set; }
 
         /// <summary>
-        /// <para>The environment label of the DTS instance. Valid values:</para>
+        /// <para>The environment tag of the DTS instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>normal</b>: normal</description></item>
-        /// <item><description><b>online</b>: online</description></item>
+        /// <item><description><b>normal</b>: Normal.</description></item>
+        /// <item><description><b>online</b>: Online.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,8 +59,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The ID of the data migration, data synchronization, or change tracking task.</para>
         /// <remarks>
-        /// <para>Separate multiple task IDs with commas (,). Make sure that the <b>JobType</b> parameter is set as expected.</para>
+        /// <list type="bullet">
+        /// <item><description>Separate multiple task IDs with commas (,). Make sure that the <b>JobType</b> parameter is set as expected.</description></item>
+        /// </list>
         /// </remarks>
+        /// <list type="bullet">
+        /// <item><description>This parameter does not fully support exact filtering by DtsJobId. To query the details of a single task by DtsJobId, call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>qa110wq5r93hb49</para>
@@ -70,9 +75,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The DTS task ID.</para>
+        /// <para>The ID of the DTS task.</para>
         /// <remarks>
-        /// <para>In most cases, you do not need to set this parameter.</para>
+        /// <para>Generally, you do not need to specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -83,7 +88,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source or destination database instance that corresponds to the <b>InstanceType</b> request parameter.</para>
+        /// <para>The ID of the source or destination database instance corresponding to the <b>InstanceType</b> request parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-bp1966yuut4w3****</para>
@@ -105,9 +110,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The task type of the DTS instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>MIGRATION</b>: data migration (default).</description></item>
-        /// <item><description><b>SYNC</b>: data synchronization.</description></item>
-        /// <item><description><b>SUBSCRIBE</b>: change tracking.</description></item>
+        /// <item><description><b>MIGRATION</b>: Data migration (default).</description></item>
+        /// <item><description><b>SYNC</b>: Data synchronization.</description></item>
+        /// <item><description><b>SUBSCRIBE</b>: Change tracking.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -118,14 +123,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The sort criterion when the response contains multiple DTS instances. Valid values:</para>
+        /// <para>Specifies the sorting basis for the instances when the response contains multiple DTS instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>CreateTime</b>: sorts by task creation time.</description></item>
-        /// <item><description><b>FinishTime</b>: sorts by task completion time.</description></item>
-        /// <item><description><b>duLimit</b> (dedicated cluster tasks): sorts by the upper limit of DU usage for DTS tasks. This value is supported only for dedicated clusters.</description></item>
+        /// <item><description><b>CreateTime</b>: Sorts by the creation time of the tasks.</description></item>
+        /// <item><description><b>FinishTime</b>: Sorts by the completion time of the tasks.</description></item>
+        /// <item><description><b>duLimit</b> (dedicated cluster tasks): Sorts by the upper limit of DUs used by the DTS tasks. This value is supported only for dedicated clusters.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>You can also specify <b>OrderDirection</b> to set the sort order to ascending or descending.</para>
+        /// <para>You can also specify the <b>OrderDirection</b> parameter to set the sort order to ascending or descending.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -136,10 +141,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OrderColumn { get; set; }
 
         /// <summary>
-        /// <para>The sort order of instances. Valid values:</para>
+        /// <para>Specifies the sort order of the instances. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ASC</b>: ascending order. This is the default value.</description></item>
-        /// <item><description><b>DESC</b>: descending order.</description></item>
+        /// <item><description><b>ASC</b>: Ascending order.</description></item>
+        /// <item><description><b>DESC</b>: Descending order (default).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,7 +159,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <b>1</b>.</para>
+        /// <para>The page number. The value must be greater than <b>0</b> and cannot exceed the maximum value of the Integer data type. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -164,7 +169,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Valid values: <b>10</b>, <b>20</b>, and <b>30</b>. Default value: <b>20</b>. Maximum value: <b>30</b>.</para>
+        /// <para>The number of entries per page. Valid values: <b>10</b>, <b>20</b>, and <b>30</b>. Default value: <b>20</b>. Maximum value: <b>30</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -176,7 +181,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The specific content of the query condition.</para>
         /// <remarks>
-        /// <para>Specify <b>Type</b> in advance to define the query condition.</para>
+        /// <para>You must specify the <b>Type</b> parameter in advance to define the query condition.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -187,7 +192,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Params { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -197,17 +202,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>Deprecated parameter.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>无</para>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("RegionId")]
         [Validation(Required=false)]
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -217,7 +222,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The type of the destination database instance.</para>
+        /// <para>The type of the source database instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RDS</para>
@@ -227,56 +232,56 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SrcProductType { get; set; }
 
         /// <summary>
-        /// <para>The instance status of the DTS instance. Valid values:</para>
-        /// <para>Data migration task statuses:</para>
+        /// <para>The status of the DTS instance. Valid values:</para>
+        /// <para>Status of a data migration task:</para>
         /// <list type="bullet">
-        /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Prechecking</b>: running a precheck.</description></item>
-        /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
-        /// <item><description><b>PreCheckPass</b>: precheck passed.</description></item>
-        /// <item><description><b>NotConfigured</b>: not configured.</description></item>
-        /// <item><description><b>Migrating</b>: migrating.</description></item>
-        /// <item><description><b>Suspending</b>: paused.</description></item>
-        /// <item><description><b>MigrationFailed</b>: migration failed.</description></item>
-        /// <item><description><b>Finished</b>: completed.</description></item>
-        /// <item><description><b>Retrying</b>: retrying.</description></item>
-        /// <item><description><b>Upgrade</b>: upgrading.</description></item>
-        /// <item><description><b>Locked</b>: locked.</description></item>
-        /// <item><description><b>Downgrade</b>: downgrading.</description></item>
+        /// <item><description><b>NotStarted</b>: Not started.</description></item>
+        /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
+        /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
+        /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
+        /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
+        /// <item><description><b>Migrating</b>: Migrating.</description></item>
+        /// <item><description><b>Suspending</b>: Suspending.</description></item>
+        /// <item><description><b>MigrationFailed</b>: Migration failed.</description></item>
+        /// <item><description><b>Finished</b>: Completed.</description></item>
+        /// <item><description><b>Retrying</b>: Retrying.</description></item>
+        /// <item><description><b>Upgrade</b>: Upgrading.</description></item>
+        /// <item><description><b>Locked</b>: Locked.</description></item>
+        /// <item><description><b>Downgrade</b>: Downgrading.</description></item>
         /// </list>
-        /// <para>Data synchronization task statuses:</para>
+        /// <para>Status of a data synchronization task:</para>
         /// <list type="bullet">
-        /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Prechecking</b>: running a precheck.</description></item>
-        /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
-        /// <item><description><b>PreCheckPass</b>: precheck passed.</description></item>
-        /// <item><description><b>NotConfigured</b>: not configured.</description></item>
-        /// <item><description><b>Initializing</b>: performing initial synchronization.</description></item>
-        /// <item><description><b>InitializeFailed</b>: initial synchronization failed.</description></item>
-        /// <item><description><b>Synchronizing</b>: synchronizing.</description></item>
-        /// <item><description><b>Failed</b>: synchronization failed.</description></item>
-        /// <item><description><b>Suspending</b>: paused.</description></item>
-        /// <item><description><b>Modifying</b>: modifying synchronization objects.</description></item>
-        /// <item><description><b>Finished</b>: completed.</description></item>
-        /// <item><description><b>Retrying</b>: retrying.</description></item>
-        /// <item><description><b>Upgrade</b>: upgrading.</description></item>
-        /// <item><description><b>Locked</b>: locked.</description></item>
-        /// <item><description><b>Downgrade</b>: downgrading.</description></item>
+        /// <item><description><b>NotStarted</b>: Not started.</description></item>
+        /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
+        /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
+        /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
+        /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
+        /// <item><description><b>Initializing</b>: Initial synchronization in progress.</description></item>
+        /// <item><description><b>InitializeFailed</b>: Initial synchronization failed.</description></item>
+        /// <item><description><b>Synchronizing</b>: Synchronizing.</description></item>
+        /// <item><description><b>Failed</b>: Synchronization failed.</description></item>
+        /// <item><description><b>Suspending</b>: Suspending.</description></item>
+        /// <item><description><b>Modifying</b>: Modifying synchronization objects.</description></item>
+        /// <item><description><b>Finished</b>: Completed.</description></item>
+        /// <item><description><b>Retrying</b>: Retrying.</description></item>
+        /// <item><description><b>Upgrade</b>: Upgrading.</description></item>
+        /// <item><description><b>Locked</b>: Locked.</description></item>
+        /// <item><description><b>Downgrade</b>: Downgrading.</description></item>
         /// </list>
-        /// <para>Change tracking task statuses:</para>
+        /// <para>Status of a change tracking task:</para>
         /// <list type="bullet">
-        /// <item><description><b>NotConfigured</b>: not configured.</description></item>
-        /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Prechecking</b>: running a precheck.</description></item>
-        /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
-        /// <item><description><b>PreCheckPass</b>: precheck passed.</description></item>
-        /// <item><description><b>Starting</b>: starting.</description></item>
-        /// <item><description><b>Normal</b>: normal.</description></item>
-        /// <item><description><b>Retrying</b>: retrying.</description></item>
-        /// <item><description><b>Abnormal</b>: abnormal.</description></item>
-        /// <item><description><b>Upgrade</b>: upgrading.</description></item>
-        /// <item><description><b>Locked</b>: locked.</description></item>
-        /// <item><description><b>Downgrade</b>: downgrading.</description></item>
+        /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
+        /// <item><description><b>NotStarted</b>: Not started.</description></item>
+        /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
+        /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
+        /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
+        /// <item><description><b>Starting</b>: Starting.</description></item>
+        /// <item><description><b>Normal</b>: Normal.</description></item>
+        /// <item><description><b>Retrying</b>: Retrying.</description></item>
+        /// <item><description><b>Abnormal</b>: Abnormal.</description></item>
+        /// <item><description><b>Upgrade</b>: Upgrading.</description></item>
+        /// <item><description><b>Locked</b>: Locked.</description></item>
+        /// <item><description><b>Downgrade</b>: Downgrading.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -287,28 +292,28 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tag-based search condition in JSON format.</para>
+        /// <para>The tag search condition in JSON format.</para>
         /// <remarks>
-        /// <para>You can call the <b>ListTagResources</b> operation to query tag keys and values.</para>
+        /// <para>You can call the <b>ListTagResources</b> operation to query the keys and values of tags.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>[     {         \&quot;key\&quot;: \&quot;testK\&quot;,         \&quot;value\&quot;: \&quot;testV\&quot;     }  ]</para>
+        /// <para>[     {         &quot;key&quot;: &quot;testK&quot;,         &quot;value&quot;: &quot;testV&quot;     }  ]</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]
         public string Tags { get; set; }
 
         /// <summary>
-        /// <para>The conditional query parameter. Valid values:</para>
+        /// <para>Specifies the query condition. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>instance</b>: queries by DTS instance ID.</description></item>
         /// <item><description><b>name</b>: queries by DTS instance name. Fuzzy match is supported.</description></item>
-        /// <item><description><b>srcRds</b>: queries by the ID of the source instance (ApsaraDB RDS).</description></item>
-        /// <item><description><b>rds</b>: queries by the ID of the destination instance (ApsaraDB RDS).</description></item>
+        /// <item><description><b>srcRds</b>: queries by the ID of the source RDS instance.</description></item>
+        /// <item><description><b>rds</b>: queries by the ID of the destination RDS instance.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Specify the <b>Params</b> parameter to provide the specific content of the query condition.</para>
+        /// <para>You must specify the <b>Params</b> parameter to define the specific content of the query condition.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -319,10 +324,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to exclude task objects from the response (not return the <b>DbObject</b> parameter). Valid values:</para>
+        /// <para>Specifies whether to exclude task objects from the response parameters (the <b>DbObject</b> parameter is not returned). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: excludes <b>DbObject</b> from the response.</description></item>
-        /// <item><description><b>false</b>: includes <b>DbObject</b> in the response, which can improve the response speed.</description></item>
+        /// <item><description><b>true</b>: Yes. The <b>DbObject</b> parameter is not included in the response.</description></item>
+        /// <item><description><b>false</b>: No. The <b>DbObject</b> parameter is included in the response, which can improve the response speed of the operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -333,7 +338,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? WithoutDbList { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
+        /// <para>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>false</b>: No.</description></item>
         /// <item><description><b>true</b>: Yes.</description></item>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeDedicatedClusterMonitorRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The CPU alert threshold, in percentage.</para>
+        /// <para>The CPU alert threshold. Unit: percentage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DedicatedClusterId { get; set; }
 
         /// <summary>
-        /// <para>The disk alert threshold, in percentage.</para>
+        /// <para>The disk alert threshold. Unit: percentage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DiskAlarmThreshold { get; set; }
 
         /// <summary>
-        /// <para>The DU alert threshold, in percentage.</para>
+        /// <para>The DU alert threshold. Unit: percentage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>46</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DuAlarmThreshold { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call fails.</para>
+        /// <para>The error code returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call fails.</para>
+        /// <para>The error message returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The Value of Input Parameter %s is not valid.</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The memory alert threshold, in percentage.</para>
+        /// <para>The memory alert threshold. Unit: percentage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>80</para>
@@ -92,8 +92,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The alert switch. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: enabled.</description></item>
-        /// <item><description><b>0</b>: disabled.</description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string NoticeSwitch { get; set; }
 
         /// <summary>
-        /// <para>The phone numbers that receive alerts. If there are multiple phone numbers, they are separated by commas (,).</para>
+        /// <para>The phone numbers that receive alert notifications. If multiple phone numbers are specified, separate them with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>186****7653</para>

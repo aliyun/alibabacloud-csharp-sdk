@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class TransferPayTypeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The billing method after conversion. Valid values:</para>
+        /// <para>The new billing method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>PrePaid</b>: subscription.</description></item>
         /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The error code. This parameter will be deprecated.</para>
+        /// <para>The error code. This parameter is about to be deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The task ID.</para>
+        /// <para>The ID of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>o4nh3g7jg56****</para>
@@ -44,9 +44,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <b>%s</b> variable in the <b>ErrMessage</b> parameter.</para>
+        /// <para>The dynamic error message. This parameter is used to replace <b>%s</b> in the <b>ErrMessage</b> parameter.</para>
         /// <remarks>
-        /// <para>For example, if <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The time when the subscription instance expires, in UNIX timestamp format.</para>
+        /// <para>The expiration time of the subscription instance. The value is a UNIX timestamp.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the instance is converted to pay-as-you-go, this value is empty.</description></item>
+        /// <item><description>If the modified instance is a pay-as-you-go instance, this value is empty.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can use a search engine to find a UNIX timestamp conversion tool.</description></item>
+        /// <item><description>You can use a search engine to obtain a UNIX timestamp conversion tool.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The Value of Input Parameter %s is not valid.</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>601B6F25-21E7-4484-99D5-3EF2625C****</para>

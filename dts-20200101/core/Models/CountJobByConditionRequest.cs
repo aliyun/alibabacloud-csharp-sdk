@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestDbType { get; set; }
 
         /// <summary>
-        /// <para>The parent task ID of a distributed synchronization task.</para>
+        /// <para>The ID of the parent task for a distributed synchronization task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pk13r731m****</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The query value that corresponds to JobType.</para>
+        /// <para>The query value, which corresponds to JobType.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtspk3f13r731m****</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Params { get; set; }
 
         /// <summary>
-        /// <para>The region ID used as a filter condition. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID, which is one of the filter conditions. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -77,10 +77,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID. This is a global parameter and does not need to be passed for this API operation.</para>
+        /// <para>The resource group ID. This is a global parameter and is not required for this operation.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>资源组ID，全局参数，当前API无需传入。</para>
+        /// <para>The resource group ID. This is a global parameter and is not required for this operation</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]
@@ -97,56 +97,56 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SrcDbType { get; set; }
 
         /// <summary>
-        /// <para>The instance status of the DTS instance. Valid values:</para>
-        /// <para>Data migration node statuses:</para>
+        /// <para>The DTS instance status. Valid values:</para>
+        /// <para>Status of a data migration task:</para>
         /// <list type="bullet">
         /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Prechecking</b>: running a dry run.</description></item>
-        /// <item><description><b>PrecheckFailed</b>: dry run failed.</description></item>
-        /// <item><description><b>PreCheckPass</b>: dry run passed.</description></item>
+        /// <item><description><b>Prechecking</b>: performing a precheck.</description></item>
+        /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
+        /// <item><description><b>PreCheckPass</b>: precheck passed.</description></item>
         /// <item><description><b>NotConfigured</b>: not configured.</description></item>
-        /// <item><description><b>Migrating</b>: migrating.</description></item>
-        /// <item><description><b>Suspending</b>: paused.</description></item>
+        /// <item><description><b>Migrating</b>: migrating data.</description></item>
+        /// <item><description><b>Suspending</b>: being paused.</description></item>
         /// <item><description><b>MigrationFailed</b>: migration failed.</description></item>
-        /// <item><description><b>Finished</b>: finished.</description></item>
-        /// <item><description><b>Retrying</b>: retrying.</description></item>
-        /// <item><description><b>Upgrade</b>: upgrading.</description></item>
+        /// <item><description><b>Finished</b>: completed.</description></item>
+        /// <item><description><b>Retrying</b>: being retried.</description></item>
+        /// <item><description><b>Upgrade</b>: being upgraded.</description></item>
         /// <item><description><b>Locked</b>: locked.</description></item>
-        /// <item><description><b>Downgrade</b>: downgrading.</description></item>
+        /// <item><description><b>Downgrade</b>: being downgraded.</description></item>
         /// </list>
-        /// <para>Data synchronization node statuses:</para>
+        /// <para>Status of a data synchronization task:</para>
         /// <list type="bullet">
         /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Prechecking</b>: running a dry run.</description></item>
-        /// <item><description><b>PrecheckFailed</b>: dry run failed.</description></item>
-        /// <item><description><b>PreCheckPass</b>: dry run passed.</description></item>
+        /// <item><description><b>Prechecking</b>: performing a precheck.</description></item>
+        /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
+        /// <item><description><b>PreCheckPass</b>: precheck passed.</description></item>
         /// <item><description><b>NotConfigured</b>: not configured.</description></item>
         /// <item><description><b>Initializing</b>: performing initial synchronization.</description></item>
         /// <item><description><b>InitializeFailed</b>: initial synchronization failed.</description></item>
-        /// <item><description><b>Synchronizing</b>: synchronizing.</description></item>
+        /// <item><description><b>Synchronizing</b>: synchronizing data.</description></item>
         /// <item><description><b>Failed</b>: synchronization failed.</description></item>
-        /// <item><description><b>Suspending</b>: paused.</description></item>
+        /// <item><description><b>Suspending</b>: being paused.</description></item>
         /// <item><description><b>Modifying</b>: modifying sub-objects.</description></item>
-        /// <item><description><b>Finished</b>: finished.</description></item>
-        /// <item><description><b>Retrying</b>: retrying.</description></item>
-        /// <item><description><b>Upgrade</b>: upgrading.</description></item>
+        /// <item><description><b>Finished</b>: completed.</description></item>
+        /// <item><description><b>Retrying</b>: being retried.</description></item>
+        /// <item><description><b>Upgrade</b>: being upgraded.</description></item>
         /// <item><description><b>Locked</b>: locked.</description></item>
-        /// <item><description><b>Downgrade</b>: downgrading.</description></item>
+        /// <item><description><b>Downgrade</b>: being downgraded.</description></item>
         /// </list>
-        /// <para>Subscribe node statuses:</para>
+        /// <para>Status of a change tracking task:</para>
         /// <list type="bullet">
         /// <item><description><b>NotConfigured</b>: not configured.</description></item>
         /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Prechecking</b>: running a dry run.</description></item>
-        /// <item><description><b>PrecheckFailed</b>: dry run failed.</description></item>
-        /// <item><description><b>PreCheckPass</b>: dry run passed.</description></item>
-        /// <item><description><b>Starting</b>: starting.</description></item>
-        /// <item><description><b>Normal</b>: Normal.</description></item>
-        /// <item><description><b>Retrying</b>: retrying.</description></item>
+        /// <item><description><b>Prechecking</b>: performing a precheck.</description></item>
+        /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
+        /// <item><description><b>PreCheckPass</b>: precheck passed.</description></item>
+        /// <item><description><b>Starting</b>: being started.</description></item>
+        /// <item><description><b>Normal</b>: normal.</description></item>
+        /// <item><description><b>Retrying</b>: being retried.</description></item>
         /// <item><description><b>Abnormal</b>: abnormal.</description></item>
-        /// <item><description><b>Upgrade</b>: upgrading.</description></item>
+        /// <item><description><b>Upgrade</b>: being upgraded.</description></item>
         /// <item><description><b>Locked</b>: locked.</description></item>
-        /// <item><description><b>Downgrade</b>: downgrading.</description></item>
+        /// <item><description><b>Downgrade</b>: being downgraded.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The query type. Valid values:  </para>
+        /// <para>Specifies the query type. Valid values:  </para>
         /// <list type="bullet">
         /// <item><description><b>name</b>: queries by job name.  </description></item>
         /// <item><description><b>rds</b>: queries by destination instance ID.  </description></item>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <item><description><b>srcRds</b>: queries by source instance ID.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter corresponds to the <b>JobType</b> parameter.</para>
+        /// <para>This parameter corresponds to the query value and <b>JobType</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

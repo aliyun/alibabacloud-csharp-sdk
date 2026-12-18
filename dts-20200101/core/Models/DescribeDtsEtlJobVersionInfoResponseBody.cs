@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The creator ID.</para>
+            /// <para>The ID of the creator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000000</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DtsInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ETL task ID.</para>
+            /// <para>The ID of the ETL task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>l5512es7w15****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>The safe checkpoint, which indicates the current position of the ETL task.</para>
+            /// <para>The security checkpoint, which is the current checkpoint of the ETL task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1637230117000</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The dynamic error code associated with this request.</para>
+        /// <para>The dynamic error code associated with the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message associated with this request.</para>
+        /// <para>The dynamic error message associated with the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>present environment is not support,so skip</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the specified ETL task ID is invalid and the corresponding task cannot be found.</para>
+        /// <para>The error code returned when the specified ETL task ID is incorrect and the corresponding task cannot be found.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidJobId</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the specified ETL task ID is invalid and the corresponding task cannot be found. The task may have been deleted.</para>
+        /// <para>The error message returned when the specified ETL task ID is incorrect and the corresponding task cannot be found. The task may have been deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified dts job id %s is not exists.</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records on the current page.</para>
+        /// <para>The number of entries returned on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. A value of false indicates a failure.</para>
+        /// <para>Indicates whether the request was successful. If the request fails, false is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

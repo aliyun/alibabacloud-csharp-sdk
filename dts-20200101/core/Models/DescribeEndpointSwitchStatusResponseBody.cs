@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeEndpointSwitchStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned when the call fails.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the call fails.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>This parameter is discontinued.</para>
+        /// <para>This parameter is deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>400</para>
@@ -52,11 +52,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The execution status of the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Initializing</b>: initializing.</description></item>
-        /// <item><description><b>Switching</b>: switching.</description></item>
-        /// <item><description><b>Failed</b>: failed.</description></item>
-        /// <item><description><b>Finished</b>: succeeded.</description></item>
+        /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+        /// <item><description><b>Initializing</b>: The task is being initialized.</description></item>
+        /// <item><description><b>Switching</b>: The task is being switched.</description></item>
+        /// <item><description><b>Failed</b>: The task failed.</description></item>
+        /// <item><description><b>Finished</b>: The task is completed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeJobMonitorRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. This parameter will be deprecated.</para>
+        /// <para>The error code. This parameter will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,9 +30,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <b>%s</b> placeholder in the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace <b>%s</b> in the <b>ErrMessage</b> parameter.</para>
         /// <remarks>
-        /// <para>For example, if <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -73,14 +73,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The monitoring rule information of the DTS task.</para>
+        /// <para>The monitoring rules of the DTS task.</para>
         /// </summary>
         [NameInMap("MonitorRules")]
         [Validation(Required=false)]
         public List<DescribeJobMonitorRuleResponseBodyMonitorRules> MonitorRules { get; set; }
         public class DescribeJobMonitorRuleResponseBodyMonitorRules : TeaModel {
             /// <summary>
-            /// <para>The threshold that triggers a latency alert. Unit: seconds.</para>
+            /// <para>The threshold that triggers a latency alert, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -102,9 +102,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The task type of the DTS instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>normal</b>: data migration or data synchronization task.</description></item>
-            /// <item><description><b>full_check</b>: associated full data validation task.</description></item>
-            /// <item><description><b>etl_check</b>: associated incremental data validation task.</description></item>
+            /// <item><description><b>normal</b>: Data migration or data synchronization task.</description></item>
+            /// <item><description><b>full_check</b>: Associated full data check task.</description></item>
+            /// <item><description><b>etl_check</b>: Associated incremental data check task.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -125,9 +125,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? NoticeValue { get; set; }
 
             /// <summary>
-            /// <para>The statistical period of the incremental data validation task. Unit: minutes.</para>
+            /// <para>The statistical period of the incremental data check task, in minutes.</para>
             /// <remarks>
-            /// <para>Valid values: 1, 5, 10, and 30 minutes.</para>
+            /// <para>Valid values are 1, 5, 10, and 30.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? Period { get; set; }
 
             /// <summary>
-            /// <para>The phone numbers of the contacts to be notified when an alert is triggered. Multiple phone numbers are separated by commas (,).</para>
+            /// <para>The mobile phone numbers of the contacts to be notified after an alert is triggered. Separate multiple mobile phone numbers with commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>1361234****,1371234****</para>
@@ -150,8 +150,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>Indicates whether the monitoring rule is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Y</b>: enabled.</description></item>
-            /// <item><description><b>N</b>: disabled.</description></item>
+            /// <item><description><b>Y</b>: The monitoring rule is enabled.</description></item>
+            /// <item><description><b>N</b>: The monitoring rule is disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The number of periods for the incremental data validation task.</para>
+            /// <para>The number of periods for the incremental data check task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -174,10 +174,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The type of the monitoring rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>delay</b>: latency alert.</description></item>
-            /// <item><description><b>error</b>: anomaly alert.</description></item>
-            /// <item><description><b>full_timeout</b>: alert for the runtime of the full data module.</description></item>
-            /// <item><description><b>warn</b>: notification alert (the task succeeded but the result did not meet expectations).</description></item>
+            /// <item><description><b>delay</b>: Latency alerting.</description></item>
+            /// <item><description><b>error</b>: Anomaly alert.</description></item>
+            /// <item><description><b>full_timeout</b>: Full module execution duration alerting.</description></item>
+            /// <item><description><b>warn</b>: Notification alerting (the node is executed successfully, but the result does not meet expectations).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -200,10 +200,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

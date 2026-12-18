@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <para>The resource group ID. This is a global parameter and does not need to be passed in for this operation.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>资源组ID，全局参数，当前API无需传入。</para>
+        /// <para>The ID of the resource group. This is a global parameter and does not need to be specified for the current API.</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]

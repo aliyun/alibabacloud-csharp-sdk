@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The data validation method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: full data validation.</description></item>
-        /// <item><description><b>2</b>: incremental data validation.</description></item>
+        /// <item><description><b>1</b>: full verification.</description></item>
+        /// <item><description><b>2</b>: incremental verification.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? CheckType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration or data synchronization task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
+        /// <para>The ID of the data migration or synchronization task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <b>1</b>.</para>
+        /// <para>The page number. The value must be greater than <b>0</b> and less than or equal to the maximum value of the Integer data type. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aekz4us4iruleja</para>
@@ -78,8 +78,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The status of the verification result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>-1</b> (default): all statuses.</description></item>
-        /// <item><description><b>6</b>: tables with inconsistent data.</description></item>
+        /// <item><description><b>-1</b>: all statuses. This is the default value.</description></item>
+        /// <item><description><b>6</b>: tables that contain inconsistent data.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

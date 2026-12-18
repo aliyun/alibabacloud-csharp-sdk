@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the precheck task. You can call <b>DescribePreCheckStatus</b> to query the ID.</para>
+        /// <para>The ID of the precheck task. You can call the <b>DescribePreCheckStatus</b> operation to query the task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b4my3zg929a****</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -51,10 +51,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to suppress the precheck item. Valid values:</para>
+        /// <para>Specifies whether to skip the precheck item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Suppress the precheck item.</description></item>
-        /// <item><description><b>false</b>: Unsuppress the precheck item.</description></item>
+        /// <item><description><b>true</b>: Skips the precheck item.</description></item>
+        /// <item><description><b>false</b>: Does not skip the precheck item.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -66,15 +66,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? Skip { get; set; }
 
         /// <summary>
-        /// <para>The abbreviated names of the precheck items to suppress or unsuppress. Valid values:</para>
+        /// <para>The abbreviations of the precheck items to skip or unskip. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>[&quot;CHECK_SAME_OBJ&quot;]</b>: check for objects with the same name.</description></item>
-        /// <item><description><b>[&quot;CHECK_SAME_USER&quot;]</b>: check for accounts with different names.</description></item>
-        /// <item><description><b>[&quot;CHECK_SRC&quot;]</b>: source database version check.</description></item>
-        /// <item><description><b>[&quot;CHECK_TOPOLOGY&quot;]</b>: topology version check. For the topology versions supported by DTS, see <a href="https://help.aliyun.com/document_detail/124115.html">Topology overview</a>.</description></item>
-        /// <item><description><b>[&quot;CHECK_SERVER_ID&quot;]</b>: source database server_id check.</description></item>
-        /// <item><description><b>[&quot;CHECK_DEST_TABLE_EMPTY&quot;]</b>: destination database object existence check.</description></item>
-        /// <item><description><b>[&quot;CHECK_SUPER_AUTH_DEST&quot;]</b>: destination database super account permission check.</description></item>
+        /// <item><description><b>[&quot;CHECK_SAME_OBJ&quot;]</b>: Checks for the existence of objects with the same name.</description></item>
+        /// <item><description><b>[&quot;CHECK_SAME_USER&quot;]</b>: Checks for the existence of accounts with different names.</description></item>
+        /// <item><description><b>[&quot;CHECK_SRC&quot;]</b>: Checks the version of the source database.</description></item>
+        /// <item><description><b>[&quot;CHECK_TOPOLOGY&quot;]</b>: Checks the topology version. For more information about the topology versions supported by DTS, see <a href="https://help.aliyun.com/document_detail/124115.html">Topology overview</a>.</description></item>
+        /// <item><description><b>[&quot;CHECK_SERVER_ID&quot;]</b>: Checks the server_id of the source database.</description></item>
+        /// <item><description><b>[&quot;CHECK_DEST_TABLE_EMPTY&quot;]</b>: Checks for the existence of objects in the destination database.</description></item>
+        /// <item><description><b>[&quot;CHECK_SUPER_AUTH_DEST&quot;]</b>: Checks the permissions of the super account in the destination database.</description></item>
         /// </list>
         /// <remarks>
         /// <para>Separate multiple item names with commas (,), for example, <b>[&quot;CHECK_SRC&quot;,&quot;CHECK_SAME_OBJ&quot;]</b>.</para>
@@ -88,15 +88,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SkipPreCheckItems { get; set; }
 
         /// <summary>
-        /// <para>The full names of the precheck items to suppress or unsuppress. This parameter corresponds to the <b>SkipPreCheckItems</b> parameter. Valid values:</para>
+        /// <para>The names of the precheck items to skip or unskip. This parameter corresponds to the <b>SkipPreCheckItems</b> parameter. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>[&quot;CHECK_SAME_OBJ_DETAIL&quot;]</b>: check for objects with the same name.</description></item>
-        /// <item><description><b>[&quot;CHECK_SAME_USER_DETAIL&quot;]</b>: check for accounts with different names.</description></item>
-        /// <item><description><b>[&quot;CHECK_SRC_DETAIL&quot;]</b>: source database version check.</description></item>
-        /// <item><description><b>[&quot;CHECK_TOPOLOGY_DETAIL&quot;]</b>: topology version check. For the topology versions supported by DTS, see <a href="https://help.aliyun.com/document_detail/124115.html">Topology overview</a>.</description></item>
-        /// <item><description><b>[&quot;CHECK_SERVER_ID_DETAIL&quot;]</b>: source database server_id check.</description></item>
-        /// <item><description><b>[&quot;CHECK_DEST_TABLE_EMPTY_DETAIL&quot;]</b>: check whether the destination database tables are empty.</description></item>
-        /// <item><description><b>[&quot;CHECK_SUPER_AUTH_DEST_DETAIL&quot;]</b>: check the super account permissions of the destination database.</description></item>
+        /// <item><description><b>[&quot;CHECK_SAME_OBJ_DETAIL&quot;]</b>: Checks for the existence of objects with the same name.</description></item>
+        /// <item><description><b>[&quot;CHECK_SAME_USER_DETAIL&quot;]</b>: Checks for the existence of accounts with different names.</description></item>
+        /// <item><description><b>[&quot;CHECK_SRC_DETAIL&quot;]</b>: Checks the version of the source database.</description></item>
+        /// <item><description><b>[&quot;CHECK_TOPOLOGY_DETAIL&quot;]</b>: Checks the topology version. For more information about the topology versions supported by DTS, see <a href="https://help.aliyun.com/document_detail/124115.html">Topology overview</a>.</description></item>
+        /// <item><description><b>[&quot;CHECK_SERVER_ID_DETAIL&quot;]</b>: Checks the server_id of the source database.</description></item>
+        /// <item><description><b>[&quot;CHECK_DEST_TABLE_EMPTY_DETAIL&quot;]</b>: Checks whether the tables in the destination database are empty.</description></item>
+        /// <item><description><b>[&quot;CHECK_SUPER_AUTH_DEST_DETAIL&quot;]</b>: Checks the permissions of the super account in the destination database.</description></item>
         /// </list>
         /// <remarks>
         /// <para>Separate multiple item names with commas (,), for example, <b>[&quot;CHECK_SRC_DETAIL&quot;,&quot;CHECK_SAME_OBJ_DETAIL&quot;]</b>.</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeGadInstanceDtsMembersRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID of the active-active instance group.</para>
+        /// <para>The instance ID of the GAD instance group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-bp1i99e8l7913****</para>

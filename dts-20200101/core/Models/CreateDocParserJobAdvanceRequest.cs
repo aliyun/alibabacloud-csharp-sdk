@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The name of the document to be parsed.</para>
         /// <remarks>
-        /// <para>The name must include the file name extension. Currently, only .pdf is supported.</para>
+        /// <para>The name must include the file name extension. Only the .pdf extension is supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The OSS URL of the document to be parsed.</para>
         /// <remarks>
-        /// <para>This parameter is automatically populated when you call this operation by using an SDK.</para>
+        /// <para>This parameter is automatically populated when you use an SDK to call the operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,12 +35,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public Stream FileUrlObject { get; set; }
 
+        /// <summary>
+        /// <para>The instance ID of DTS RagFlow.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>dts-example-rag</para>
+        /// </summary>
         [NameInMap("RagInstanceId")]
         [Validation(Required=false)]
         public string RagInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the document parsing task. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The ID of the region where the document parsing task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -50,7 +56,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -60,10 +66,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The output format of the parsing result after the task is complete. Valid values:</para>
+        /// <para>The format of the output result after the parsing task is completed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zip</b>: a ZIP compressed file.</description></item>
-        /// <item><description><b>content</b>: plain text.</description></item>
+        /// <item><description><b>zip</b>: ZIP archive.</description></item>
+        /// <item><description><b>content</b>: Plain text.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

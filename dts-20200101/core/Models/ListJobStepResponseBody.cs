@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ListJobStepResponseBody : TeaModel {
         /// <summary>
-        /// <para>Error code.</para>
+        /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Status code.</para>
+        /// <para>The HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<ListJobStepResponseBodyJobSteps> JobSteps { get; set; }
         public class ListJobStepResponseBodyJobSteps : TeaModel {
             /// <summary>
-            /// <para>The job start time, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-04-11T09:33:23Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string BootTime { get; set; }
 
             /// <summary>
-            /// <para>Task step identity.</para>
+            /// <para>The identifier of the task step.</para>
             /// 
             /// <b>Example:</b>
             /// <para>01</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The job creation time, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-11-28T17:13:51Z</para>
@@ -65,6 +65,25 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             [NameInMap("CreateTime")]
             [Validation(Required=false)]
             public string CreateTime { get; set; }
+
+            /// <summary>
+            /// <para>The destination connection information.</para>
+            /// </summary>
+            [NameInMap("DestConnForUser")]
+            [Validation(Required=false)]
+            public List<ListJobStepResponseBodyJobStepsDestConnForUser> DestConnForUser { get; set; }
+            public class ListJobStepResponseBodyJobStepsDestConnForUser : TeaModel {
+                /// <summary>
+                /// <para>The IP address of the elastic network interface controller (NIC) used for the destination connection.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>192.168.5.20</para>
+                /// </summary>
+                [NameInMap("EniIp")]
+                [Validation(Required=false)]
+                public string EniIp { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The error message.</para>
@@ -77,14 +96,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ErrMsg { get; set; }
 
             /// <summary>
-            /// <para>The error message.</para>
+            /// <para>The fault information.</para>
             /// </summary>
             [NameInMap("ErrorDetails")]
             [Validation(Required=false)]
             public List<ListJobStepResponseBodyJobStepsErrorDetails> ErrorDetails { get; set; }
             public class ListJobStepResponseBodyJobStepsErrorDetails : TeaModel {
                 /// <summary>
-                /// <para>Error code.</para>
+                /// <para>The error code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -94,10 +113,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>URL of the help document.</para>
+                /// <para>The URL of the help document.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <hr>
+                /// <para><a href="https://www.alibabacloud.com/help/en/dts/">https://www.alibabacloud.com/help/en/dts/</a></para>
                 /// </summary>
                 [NameInMap("HelpUrl")]
                 [Validation(Required=false)]
@@ -106,7 +125,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>Task end time, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-03-15T02:15:14Z</para>
@@ -116,7 +135,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>Incremental data latency, in milliseconds.</para>
+            /// <para>The latency of incremental data, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -126,7 +145,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? IncLatencyMilliseconds { get; set; }
 
             /// <summary>
-            /// <para>Incremental data latency, in seconds.</para>
+            /// <para>The latency of incremental data, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>-1</para>
@@ -136,7 +155,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? IncLatencySeconds { get; set; }
 
             /// <summary>
-            /// <para>The task step ID.</para>
+            /// <para>The ID of the task step.</para>
             /// 
             /// <b>Example:</b>
             /// <para>l02c1f7h179****</para>
@@ -146,26 +165,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string JobStepId { get; set; }
 
             /// <summary>
-            /// <para>Task step information. Valid values:</para>
+            /// <para>The name of the task step. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Precheck: precheck phase</description></item>
-            /// <item><description>Incremental data service: incremental data collection phase</description></item>
-            /// <item><description>dts.step.struct.load: schema migration phase</description></item>
-            /// <item><description>dts.step.data.load: full migration phase</description></item>
-            /// <item><description>etl-check: extract, transform, and load phase</description></item>
-            /// <item><description>Consistency validation: data verification phase</description></item>
-            /// <item><description>Synchronization: incremental synchronization phase</description></item>
+            /// <item><description>Precheck: the precheck phase.</description></item>
+            /// <item><description>Incremental data service: the incremental data collection phase.</description></item>
+            /// <item><description>dts.step.struct.load: the schema migration phase.</description></item>
+            /// <item><description>dts.step.data.load: the full data migration phase.</description></item>
+            /// <item><description>etl-check: the ETL phase.</description></item>
+            /// <item><description>Consistency check: the data validation phase.</description></item>
+            /// <item><description>Synchronization: the incremental data synchronization phase.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>预检查</para>
+            /// <para>Precheck</para>
             /// </summary>
             [NameInMap("JobStepName")]
             [Validation(Required=false)]
             public string JobStepName { get; set; }
 
             /// <summary>
-            /// <para>The time when the job was updated, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-01-03T02:26:14Z</para>
@@ -175,7 +194,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the acceleration feature should be provided.</para>
+            /// <para>Indicates whether the acceleration feature is required.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -195,7 +214,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? Progress { get; set; }
 
             /// <summary>
-            /// <para>Task step serial number. Indicates the task execution order. A smaller value indicates an earlier execution order.</para>
+            /// <para>The sequence number of the task step. A smaller value indicates an earlier execution order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -205,7 +224,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? Serial { get; set; }
 
             /// <summary>
-            /// <para>Task step status.</para>
+            /// <para>The source connection information.</para>
+            /// </summary>
+            [NameInMap("SrcConnForUser")]
+            [Validation(Required=false)]
+            public List<ListJobStepResponseBodyJobStepsSrcConnForUser> SrcConnForUser { get; set; }
+            public class ListJobStepResponseBodyJobStepsSrcConnForUser : TeaModel {
+                /// <summary>
+                /// <para>The IP address of the elastic network interface controller (NIC) used for the source connection.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>192.168.5.10</para>
+                /// </summary>
+                [NameInMap("EniIp")]
+                [Validation(Required=false)]
+                public string EniIp { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The status of the task step.</para>
             /// 
             /// <b>Example:</b>
             /// <para>○ Finished</para>
@@ -215,7 +253,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The number of sub-jobs.</para>
+            /// <para>The number of subtasks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -225,14 +263,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? SubJobCount { get; set; }
 
             /// <summary>
-            /// <para>Step information of the sub-job.</para>
+            /// <para>The step information of the subtask.</para>
             /// </summary>
             [NameInMap("SubJobSteps")]
             [Validation(Required=false)]
             public List<ListJobStepResponseBodyJobStepsSubJobSteps> SubJobSteps { get; set; }
             public class ListJobStepResponseBodyJobStepsSubJobSteps : TeaModel {
                 /// <summary>
-                /// <para>The time when the sub-job was started, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-01-02T02:00:21Z</para>
@@ -242,7 +280,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string BootTime { get; set; }
 
                 /// <summary>
-                /// <para>Sub-task step identity.</para>
+                /// <para>The identifier of the subtask step.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>03</para>
@@ -252,7 +290,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The time when the sub-job was created, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-09-20T02:13:12Z</para>
@@ -262,7 +300,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>Error message.</para>
+                /// <para>The error message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>UncaughtException:java.lang.NullPointerException</para>
@@ -272,14 +310,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrMsg { get; set; }
 
                 /// <summary>
-                /// <para>Error message.</para>
+                /// <para>The fault information.</para>
                 /// </summary>
                 [NameInMap("ErrorDetails")]
                 [Validation(Required=false)]
                 public List<ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails> ErrorDetails { get; set; }
                 public class ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails : TeaModel {
                     /// <summary>
-                    /// <para>Error code.</para>
+                    /// <para>The error code.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Success</para>
@@ -289,10 +327,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorCode { get; set; }
 
                     /// <summary>
-                    /// <para>URL of the help document.</para>
+                    /// <para>The URL of the help document.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <hr>
+                    /// <para><a href="https://www.alibabacloud.com/help/en/dts/">https://www.alibabacloud.com/help/en/dts/</a></para>
                     /// </summary>
                     [NameInMap("HelpUrl")]
                     [Validation(Required=false)]
@@ -301,7 +339,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>End time of the sub-task, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-03-15T02:15:14Z</para>
@@ -311,7 +349,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string FinishTime { get; set; }
 
                 /// <summary>
-                /// <para>Incremental data latency, in milliseconds.</para>
+                /// <para>The latency of incremental data, in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -321,7 +359,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string IncLatencyMilliseconds { get; set; }
 
                 /// <summary>
-                /// <para>Incremental data latency, in seconds.</para>
+                /// <para>The latency of incremental data, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -331,7 +369,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public long? IncLatencySeconds { get; set; }
 
                 /// <summary>
-                /// <para>Job ID.</para>
+                /// <para>The ID of the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mj3z9w9s10am68o_0004_0000</para>
@@ -341,15 +379,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string JobStepId { get; set; }
 
                 /// <summary>
-                /// <para>Sub-job step information. Valid values are as follows:</para>
+                /// <para>The name of the subtask step. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Precheck: precheck phase</description></item>
-                /// <item><description>Incremental data service: incremental data collection phase</description></item>
-                /// <item><description>dts.step.struct.load: schema migration phase</description></item>
-                /// <item><description>dts.step.data.load: full migration phase</description></item>
-                /// <item><description>etl-check: extract, transform, and load (ETL) phase</description></item>
-                /// <item><description>Consistency validation: data verification phase</description></item>
-                /// <item><description>Synchronization: incremental synchronization phase</description></item>
+                /// <item><description>Precheck: the precheck phase.</description></item>
+                /// <item><description>Incremental data service: the incremental data collection phase.</description></item>
+                /// <item><description>dts.step.struct.load: the schema migration phase.</description></item>
+                /// <item><description>dts.step.data.load: the full data migration phase.</description></item>
+                /// <item><description>etl-check: the ETL phase.</description></item>
+                /// <item><description>Consistency check: the data validation phase.</description></item>
+                /// <item><description>Synchronization: the incremental data synchronization phase.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -360,7 +398,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string JobStepName { get; set; }
 
                 /// <summary>
-                /// <para>The time when the sub-job was updated, in the format <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-08-22T02:04:35Z</para>
@@ -380,7 +418,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? NeedAcceleration { get; set; }
 
                 /// <summary>
-                /// <para>Progress of the sub-job step.</para>
+                /// <para>The progress of the subtask step.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -390,7 +428,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public int? Progress { get; set; }
 
                 /// <summary>
-                /// <para>Serial number of the sub-task step. Indicates the task execution order; the smaller the numeric value, the earlier the execution order.</para>
+                /// <para>The sequence number of the subtask step. A smaller value indicates an earlier execution order.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -400,15 +438,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public int? Serial { get; set; }
 
                 /// <summary>
-                /// <para>Status of the sub-task step. Valid values:</para>
+                /// <para>The status of the subtask step. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Failed: failed.</description></item>
-                /// <item><description>Pause: paused.</description></item>
-                /// <item><description>Schedule: scheduled.</description></item>
-                /// <item><description>Init: initialization.</description></item>
-                /// <item><description>Running: synchronizing.</description></item>
-                /// <item><description>Catched: waiting for synchronization.</description></item>
-                /// <item><description>Finished: ended.</description></item>
+                /// <item><description>Failed: The subtask failed.</description></item>
+                /// <item><description>Pause: The subtask is paused.</description></item>
+                /// <item><description>Schedule: The subtask is scheduled.</description></item>
+                /// <item><description>Init: The subtask is initialized.</description></item>
+                /// <item><description>Running: The subtask is running.</description></item>
+                /// <item><description>Catched: The subtask is waiting for synchronization.</description></item>
+                /// <item><description>Finished: The subtask is finished.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -421,10 +459,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>Used to distinguish between the Redis full and incremental phases. Valid values:</para>
+            /// <para>The phase type used to distinguish between the full data and incremental data phases for Redis. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>full: Full phase</description></item>
-            /// <item><description>inc: Incremental phase</description></item>
+            /// <item><description>full: the full data phase.</description></item>
+            /// <item><description>inc: the incremental data phase.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -447,7 +485,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded.</para>
+        /// <para>Indicates whether the request was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

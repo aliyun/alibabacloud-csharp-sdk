@@ -12,11 +12,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>This parameter is required only when <b>SourceEndpointEngineName</b> is set to <b>Oracle</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SID</b>: non-cluster architecture.</description></item>
-        /// <item><description><b>RAC</b>: Real Application Cluster architecture.</description></item>
+        /// <item><description><b>SID</b>: Non-cluster architecture.</description></item>
+        /// <item><description><b>RAC</b>: Cluster architecture.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>The type of this parameter is String, and this parameter is optional.</para>
+        /// <para>The value must be of the String type. This parameter is optional.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -27,15 +27,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointArchitecture { get; set; }
 
         /// <summary>
-        /// <para>The name of the database to be migrated to or the name of the authentication database.</para>
+        /// <para>The name of the destination database or the authentication database.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is available and required only when <b>DestinationEndpointEngineName</b> is set to <b>PostgreSQL</b>, <b>DRDS</b>, or <b>MongoDB</b>, or when <b>DestinationEndpointInstanceType</b> is set to <b>PolarDB_o</b>.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When <b>DestinationEndpointEngineName</b> is set to <b>PostgreSQL</b> or <b>DRDS</b>, specify the name of the database to be migrated. When the value is <b>MongoDB</b>, specify the name of the authentication database for the database account.</description></item>
-        /// <item><description>When <b>DestinationEndpointInstanceType</b> is set to <b>PolarDB_o</b>, specify the name of the database to be migrated.</description></item>
+        /// <item><description>If <b>DestinationEndpointEngineName</b> is set to <b>PostgreSQL</b> or <b>DRDS</b>, specify the name of the database to be migrated. If it is set to <b>MongoDB</b>, specify the name of the authentication database for the database account.</description></item>
+        /// <item><description>If <b>DestinationEndpointInstanceType</b> is set to <b>PolarDB_o</b>, specify the name of the database to be migrated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointDatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The database type of the destination database. Valid values: <b>MySQL</b>, <b>DRDS</b>, <b>SQLServer</b>, <b>PostgreSQL</b>, <b>PPAS</b>, <b>MongoDB</b>, and <b>Redis</b>.</para>
+        /// <para>The database engine type of the destination database. Valid values: <b>MySQL</b>, <b>DRDS</b>, <b>SQLServer</b>, <b>PostgreSQL</b>, <b>PPAS</b>, <b>MongoDB</b>, and <b>Redis</b>.</para>
         /// <remarks>
         /// <para>This parameter is available and required only when <b>DestinationEndpointInstanceType</b> is set to <b>RDS</b>, <b>DRDS</b>, <b>ECS</b>, <b>LocalInstance</b>, or <b>Express</b>.</para>
         /// </remarks>
@@ -82,23 +82,23 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointInstanceID { get; set; }
 
         /// <summary>
-        /// <para>The type of the destination instance. Valid values:</para>
+        /// <para>The instance type of the destination database. Valid values:</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><b>ECS</b>: self-managed database hosted on an ECS instance.</description></item>
+        /// <item><description><b>ECS</b>: Self-managed database hosted on ECS.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>LocalInstance</b>: self-managed database with a public IP address.</description></item>
+        /// <item><description><b>LocalInstance</b>: Self-managed database with a public IP address.</description></item>
         /// <item><description><b>RDS</b>: ApsaraDB RDS instance.</description></item>
         /// <item><description><b>DRDS</b>: PolarDB-X instance.</description></item>
         /// <item><description><b>MongoDB</b>: ApsaraDB for MongoDB instance.</description></item>
         /// <item><description><b>Redis</b>: ApsaraDB for Redis instance.</description></item>
         /// <item><description><b>PetaData</b>: HybridDB for MySQL instance.</description></item>
         /// <item><description><b>POLARDB</b>: PolarDB for MySQL cluster.</description></item>
-        /// <item><description><b>PolarDB_o</b>: PolarDB for PostgreSQL (Oracle-Compatible) cluster.</description></item>
-        /// <item><description><b>AnalyticDB</b>: AnalyticDB for MySQL V3.0 or V2.0.</description></item>
-        /// <item><description><b>Greenplum</b>: AnalyticDB for PostgreSQL.</description></item>
+        /// <item><description><b>PolarDB_o</b>: PolarDB for Oracle cluster.</description></item>
+        /// <item><description><b>AnalyticDB</b>: AnalyticDB for MySQL cluster of version 3.0 or 2.0.</description></item>
+        /// <item><description><b>Greenplum</b>: AnalyticDB for PostgreSQL instance.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -112,11 +112,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>This parameter is required only when <b>DestinationEndpointEngineName</b> is set to <b>Oracle</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SID</b>: non-cluster architecture.</description></item>
-        /// <item><description><b>RAC</b>: Real Application Cluster architecture.</description></item>
+        /// <item><description><b>SID</b>: Non-cluster architecture.</description></item>
+        /// <item><description><b>RAC</b>: Cluster architecture.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>The type of this parameter is String, and this parameter is optional.</para>
+        /// <para>The value must be of the String type. This parameter is optional.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointOracleSID { get; set; }
 
         /// <summary>
-        /// <para>The password of the destination database account.</para>
+        /// <para>The password of the database account for the destination database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test123456</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointPassword { get; set; }
 
         /// <summary>
-        /// <para>The service port of the source database.</para>
+        /// <para>The service port of the destination database.</para>
         /// <remarks>
         /// <para>This parameter is available and required only when <b>SourceEndpointInstanceType</b> is set to <b>ECS</b>, <b>LocalInstance</b>, or <b>Express</b>.</para>
         /// </remarks>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointPort { get; set; }
 
         /// <summary>
-        /// <para>The region in which the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointUserName { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For details, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -192,8 +192,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>This parameter is required only when <b>SourceEndpointEngineName</b> is set to <b>Oracle</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SID</b>: non-cluster architecture.</description></item>
-        /// <item><description><b>RAC</b>: Real Application Cluster architecture.</description></item>
+        /// <item><description><b>SID</b>: Non-cluster architecture.</description></item>
+        /// <item><description><b>RAC</b>: Cluster architecture.</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter is optional.</para>
@@ -207,15 +207,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointArchitecture { get; set; }
 
         /// <summary>
-        /// <para>The name of the database to be migrated or the name of the authentication database.</para>
+        /// <para>The name of the database to be migrated or the authentication database.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This parameter is available and required only when <b>SourceEndpointEngineName</b> is set to <b>PostgreSQL</b> or <b>MongoDB</b>, or when <b>SourceEndpointInstanceType</b> is set to <b>PolarDB_o</b>.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>When <b>SourceEndpointEngineName</b> is set to <b>PostgreSQL</b> or <b>DRDS</b>, specify the name of the database to be migrated. When the value is <b>MongoDB</b>, specify the name of the authentication database for the database account.</description></item>
-        /// <item><description>When <b>SourceEndpointInstanceType</b> is set to <b>PolarDB_o</b>, specify the name of the database to be migrated.</description></item>
+        /// <item><description>If <b>SourceEndpointEngineName</b> is set to <b>PostgreSQL</b> or <b>DRDS</b>, specify the name of the database to be migrated. If it is set to <b>MongoDB</b>, specify the name of the authentication database for the database account.</description></item>
+        /// <item><description>If <b>SourceEndpointInstanceType</b> is set to <b>PolarDB_o</b>, specify the name of the database to be migrated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -265,13 +265,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <para>The type of the source instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>RDS</b>: ApsaraDB RDS instance.</description></item>
-        /// <item><description><b>LocalInstance</b>: self-managed database with a public IP address.</description></item>
-        /// <item><description><b>ECS</b>: self-managed database hosted on an ECS instance.</description></item>
-        /// <item><description><b>Express</b>: self-managed database connected over Express Connect.</description></item>
-        /// <item><description><b>dg</b>: self-managed database connected over Database Gateway.</description></item>
+        /// <item><description><b>LocalInstance</b>: Self-managed database.</description></item>
+        /// <item><description><b>ECS</b>: Self-managed database hosted on Elastic Compute Service (ECS).</description></item>
+        /// <item><description><b>Express</b>: Self-managed database connected over Express Connect.</description></item>
+        /// <item><description><b>dg</b>: Self-managed database connected over Database Gateway.</description></item>
         /// <item><description><b>MongoDB</b>: ApsaraDB for MongoDB instance.</description></item>
         /// <item><description><b>POLARDB</b>: PolarDB for MySQL cluster.</description></item>
-        /// <item><description><b>PolarDB_o</b>: PolarDB for PostgreSQL (Oracle-Compatible) cluster.</description></item>
+        /// <item><description><b>PolarDB_o</b>: PolarDB for Oracle cluster.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The SID of the Oracle database.</para>
+        /// <para>The system ID (SID) of the Oracle database.</para>
         /// <remarks>
         /// <para>This parameter is available and required only when <b>SourceEndpointEngineName</b> is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
         /// </remarks>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointOracleSID { get; set; }
 
         /// <summary>
-        /// <para>The password of the source database account.</para>
+        /// <para>The password of the database account for the source database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Test123456</para>
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointPort { get; set; }
 
         /// <summary>
-        /// <para>The region in which the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

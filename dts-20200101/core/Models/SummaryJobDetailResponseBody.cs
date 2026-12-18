@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration or synchronization task.</para>
+        /// <para>The ID of the migration or synchronization task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>l3m1213ye7l****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The array of migration object information.</para>
+        /// <para>The returned information about the array of migrated objects.</para>
         /// <remarks>
         /// <para>The array is returned in the following format: [{&quot;key&quot;:&quot;Function&quot;,&quot;state&quot;:5,&quot;totalCount&quot;:22},{&quot;key&quot;:&quot;Procedure&quot;,&quot;state&quot;:5,&quot;totalCount&quot;:26},{&quot;key&quot;:&quot;Table&quot;,&quot;state&quot;:0,&quot;totalCount&quot;:68},{&quot;key&quot;:&quot;View&quot;,&quot;state&quot;:5,&quot;totalCount&quot;:100}].</para>
         /// </remarks>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<SummaryJobDetailResponseBodyProgressSummaryDetails> ProgressSummaryDetails { get; set; }
         public class SummaryJobDetailResponseBodyProgressSummaryDetails : TeaModel {
             /// <summary>
-            /// <para>The object type of the migration object. Valid values: <b>Table</b>, <b>Constraint</b>, <b>Index</b>, <b>View</b>, <b>Materialize View</b>, <b>Type</b> (user-defined type), <b>Synonym</b>, <b>Trigger</b>, <b>Function</b>, <b>Procedure</b> (stored procedure), <b>Package</b>, <b>Default</b>, <b>Rule</b>, <b>PlanGuide</b> (execute plan), and <b>Sequence</b>.</para>
+            /// <para>The migrated object type. Valid values: <b>Table</b> (table), <b>Constraint</b> (constraint), <b>Index</b> (index), <b>View</b> (view), <b>Materialize View</b> (materialized view), <b>Type</b> (custom type), <b>Synonym</b> (synonym), <b>Trigger</b> (trigger), <b>Function</b> (function), <b>Procedure</b> (stored procedure), <b>Package</b> (package), <b>Default</b> (default value), <b>Rule</b> (rule), <b>PlanGuide</b> (execute plan), and <b>Sequence</b> (sequence).</para>
             /// 
             /// <b>Example:</b>
             /// <para>Table</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? State { get; set; }
 
             /// <summary>
-            /// <para>The total number of migration objects.</para>
+            /// <para>The total number of migrated objects.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

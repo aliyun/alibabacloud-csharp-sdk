@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ModifyDtsJobPasswordRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID of the data migration, synchronization, or subscribe instance.</para>
+        /// <para>The instance ID of the data migration, data synchronization, or subscribe instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtsl3m1213ye7l****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration, synchronization, or change tracking task.</para>
+        /// <para>The ID of the data migration, data synchronization, or change tracking task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>l3m1213ye7l****</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The database to which the account belongs. Valid values:</para>
+        /// <para>The database to which the account and password to be modified belong. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>src</b>: the source database.</description></item>
-        /// <item><description><b>dest</b>: the destination database.</description></item>
+        /// <item><description><b>src</b>: The source database.</description></item>
+        /// <item><description><b>dest</b>: The destination database.</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter is required.</para>
@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Endpoint { get; set; }
 
         /// <summary>
-        /// <para>The new password for the database account.</para>
+        /// <para>The new password of the database account.</para>
         /// <remarks>
-        /// <para>This parameter is required and must be different from the current password.</para>
+        /// <para>This parameter is required and cannot be the same as the current password.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -80,10 +80,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The synchronization direction. Valid values:</para>
+        /// <para>Specifies the synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>The username of the database account to modify.</para>
+        /// <para>The name of the database account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtstest</para>
@@ -114,8 +114,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b>.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

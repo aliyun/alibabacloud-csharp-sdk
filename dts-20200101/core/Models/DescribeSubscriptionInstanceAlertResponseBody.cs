@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DelayAlertPhone { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether latency alerting is enabled. Valid values:</para>
+        /// <para>Indicates whether the latency status is monitored. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enable</b>: Enabled.</description></item>
-        /// <item><description><b>disable</b>: Disabled.</description></item>
+        /// <item><description><b>enable</b>: Yes.</description></item>
+        /// <item><description><b>disable</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DelayAlertStatus { get; set; }
 
         /// <summary>
-        /// <para>The threshold for triggering latency alerts. Unit: seconds. The value must be an integer. A value of 10 seconds is recommended.</para>
+        /// <para>The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. The recommended value is 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DelayOverSeconds { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone number of the contact for error alerts.</para>
+        /// <para>The mobile phone number of the contact for exception alerts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>13555*****</para>
@@ -74,10 +74,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrorAlertPhone { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether error alerting is enabled. Valid values:</para>
+        /// <para>Indicates whether the exception status is monitored. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enable</b>: Enabled.</description></item>
-        /// <item><description><b>disable</b>: Disabled.</description></item>
+        /// <item><description><b>enable</b>: Yes.</description></item>
+        /// <item><description><b>disable</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrorAlertStatus { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>210ec2e116055198849072222d****</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SubscriptionInstanceName { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

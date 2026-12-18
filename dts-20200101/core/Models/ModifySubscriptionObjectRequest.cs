@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ModifySubscriptionObjectRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because this parameter is about to be deprecated.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SubscriptionInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The subscription objects. The value is a JSON string that supports regular expressions. For more information, see <a href="https://help.aliyun.com/document_detail/141902.html">Subscription object configuration</a>.</para>
+        /// <para>The change tracking objects. The value must be a JSON string and supports specific regular expressions. For more information, see <a href="https://help.aliyun.com/document_detail/141902.html">Configure change tracking objects</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

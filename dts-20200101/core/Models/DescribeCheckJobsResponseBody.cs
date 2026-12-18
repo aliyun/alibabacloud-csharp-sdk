@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeCheckJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the data validation tasks.</para>
+        /// <para>The verification task information.</para>
         /// </summary>
         [NameInMap("CheckJobs")]
         [Validation(Required=false)]
@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The billing method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>POSTPAY</b>: pay-as-you-go.</description></item>
-            /// <item><description><b>PREPAY</b>: subscription.</description></item>
+            /// <item><description><b>POSTPAY</b>: pay-as-you-go</description></item>
+            /// <item><description><b>PREPAY</b>: subscription</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The data validation method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: full data validation.</description></item>
-            /// <item><description><b>2</b>: incremental data validation.</description></item>
+            /// <item><description><b>1</b>: full validation</description></item>
+            /// <item><description><b>2</b>: incremental validation</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? DiffSum { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data migration, data synchronization, or change tracking instance.</para>
+            /// <para>The ID of the migration, synchronization, or change tracking instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtsz8tc99sy2158b36</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DtsInstanceID { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data migration, data synchronization, or change tracking task.</para>
+            /// <para>The ID of the migration, synchronization, or change tracking task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>n08o6si4q338b1x</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DtsJobId { get; set; }
 
             /// <summary>
-            /// <para>The number of rows that have been validated in the table.</para>
+            /// <para>The number of verified data rows in the table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>15094</para>
@@ -105,7 +105,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? FinishCount { get; set; }
 
             /// <summary>
-            /// <para>The DTS task ID. &gt; In most cases, you do not need to specify this parameter.</para>
+            /// <para>The ID of the DTS task.</para>
+            /// <remarks>
+            /// <para>In most cases, you do not need to specify this parameter.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>c3d12dii27t632g</para>
@@ -115,7 +118,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string GroupId { get; set; }
 
             /// <summary>
-            /// <para>The instance specifications.</para>
+            /// <para>The instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SMALL</para>
@@ -125,7 +128,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceClass { get; set; }
 
             /// <summary>
-            /// <para>The name of the data validation task.</para>
+            /// <para>The name of the verification task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstest</para>
@@ -135,7 +138,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string JobName { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The ID of the task step.</para>
             /// 
             /// <b>Example:</b>
             /// <para>as0e1ks426bq3z0</para>
@@ -145,10 +148,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string JobStepId { get; set; }
 
             /// <summary>
-            /// <para>This parameter will be deprecated.</para>
+            /// <para>This parameter will be deprecated soon.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>migrate</para>
             /// </summary>
             [NameInMap("ParentJobType")]
             [Validation(Required=false)]
@@ -165,7 +168,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The validation result. Valid values: - <b>0</b>: passed. - <b>1</b>: failed.</para>
+            /// <para>The verification result. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>0</b>: The verification passed.</description></item>
+            /// <item><description><b>1</b>: The verification failed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -175,7 +182,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The total number of rows to be validated.</para>
+            /// <para>The total number of verified data rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>159</para>
@@ -187,7 +194,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The dynamic error code. This parameter will be deprecated.</para>
+        /// <para>The dynamic error code. This parameter will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -197,7 +204,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <b>%s</b> variable in the <b>ErrMessage</b> parameter. &gt; If <b>ErrMessage</b> returns <b>The value of input parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>[1,2,3]</b>, the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>The dynamic error message, which is used to replace <b>%s</b> in the error message of the <b>ErrMessage</b> parameter. &gt; If <b>ErrMessage</b> returns <b>thevalueofinputparameter%sisnotvalid</b> and <b>DynamicMessage</b> returns <b>[1,2,3]</b>, it indicates that the <b>DtsJobId</b> request parameter is invalid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>present environment is not support,so skip.</para>
@@ -207,7 +214,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -217,7 +224,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -247,7 +254,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records that can be displayed on the current page.</para>
+        /// <para>The maximum number of entries that can be displayed on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -277,7 +284,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

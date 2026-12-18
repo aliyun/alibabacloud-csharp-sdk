@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeSynchronizationJobStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The timestamp of the latest synchronized data, in UNIX timestamp format.</para>
+        /// <para>The timestamp when the latest data record is synchronized. The value is a UNIX timestamp.</para>
         /// <remarks>
-        /// <para>You can use a search engine to find a UNIX timestamp converter.</para>
+        /// <para>You can use a search engine to obtain a UNIX timestamp converter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,10 +23,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Checkpoint { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether initial full data synchronization was performed. Valid values:</para>
+        /// <para>Specifies whether to perform initial full data synchronization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.</description></item>
-        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeSynchronizationJobStatusResponseBodyDataInitializationStatus DataInitializationStatus { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodyDataInitializationStatus : TeaModel {
             /// <summary>
-            /// <para>The error message returned when initial full data synchronization failed.</para>
+            /// <para>The error message returned when initial full data synchronization fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>java.lang.NumberFormatException: For input string: &quot;&quot;</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Percent { get; set; }
 
             /// <summary>
-            /// <para>The number of records that have been synchronized during initial full data synchronization.</para>
+            /// <para>The number of data records that have been synchronized during initial full data synchronization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200001</para>
@@ -76,10 +76,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The status of initial full data synchronization. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NotStarted</b>: not started.</description></item>
-            /// <item><description><b>Migrating</b>: in progress.</description></item>
-            /// <item><description><b>Failed</b>: failed.</description></item>
-            /// <item><description><b>Finished</b>: completed.</description></item>
+            /// <item><description><b>NotStarted</b>: not started</description></item>
+            /// <item><description><b>Migrating</b>: initializing</description></item>
+            /// <item><description><b>Failed</b>: initialization failed</description></item>
+            /// <item><description><b>Finished</b>: initialization completed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeSynchronizationJobStatusResponseBodyDataSynchronizationStatus DataSynchronizationStatus { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodyDataSynchronizationStatus : TeaModel {
             /// <summary>
-            /// <para>The timestamp of the latest synchronized data, in UNIX timestamp format.</para>
+            /// <para>The timestamp when the latest data record is synchronized. The value is a UNIX timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1610709865</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Checkpoint { get; set; }
 
             /// <summary>
-            /// <para>The synchronization latency of incremental data synchronization, in seconds.</para>
+            /// <para>The incremental data synchronization latency, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Delay { get; set; }
 
             /// <summary>
-            /// <para>The synchronization latency of incremental data synchronization, in milliseconds.</para>
+            /// <para>The incremental data synchronization latency, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>856</para>
@@ -129,10 +129,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? DelayMillis { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when incremental data synchronization failed.</para>
+            /// <para>The error message returned when incremental data synchronization fails.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>任务失败太久无法恢复</para>
+            /// <para>The task has failed for too long and cannot be recovered</para>
             /// </summary>
             [NameInMap("ErrorMessage")]
             [Validation(Required=false)]
@@ -151,10 +151,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The status of incremental data synchronization. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NotStarted</b>: not started.</description></item>
-            /// <item><description><b>Migrating</b>: synchronizing.</description></item>
-            /// <item><description><b>Failed</b>: failed.</description></item>
-            /// <item><description><b>Finished</b>: completed.</description></item>
+            /// <item><description><b>NotStarted</b>: not started</description></item>
+            /// <item><description><b>Migrating</b>: synchronizing</description></item>
+            /// <item><description><b>Failed</b>: synchronization failed</description></item>
+            /// <item><description><b>Finished</b>: synchronization completed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeSynchronizationJobStatusResponseBodyDestinationEndpoint DestinationEndpoint { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodyDestinationEndpoint : TeaModel {
             /// <summary>
-            /// <para>The database type of the destination instance.</para>
+            /// <para>The database engine of the destination instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MySQL</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the destination instance.</para>
+            /// <para>The destination instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RDS</para>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The error code returned when the call failed.</para>
+        /// <para>The error code returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the call failed.</para>
+        /// <para>The error message returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when data synchronization failed.</para>
+        /// <para>The error message returned when data synchronization fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [<a href="https://yq.aliyun.com/articles/499178%5D">https://yq.aliyun.com/articles/499178]</a>.</para>
@@ -286,9 +286,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the synchronization instance, in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The expiration time of the data synchronization instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
         /// <remarks>
-        /// <para>This parameter is returned only when the value of the <b>PayType</b> parameter is <b>PrePaid</b>.</para>
+        /// <para>This parameter is returned only when the <b>PayType</b> parameter is set to <b>PrePaid</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -299,10 +299,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the synchronization instance. Valid values:</para>
+        /// <para>The billing method of the data synchronization instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PrePaid</b>: subscription.</description></item>
-        /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
+        /// <item><description><b>PrePaid</b>: subscription</description></item>
+        /// <item><description><b>PostPaid</b>: pay-as-you-go</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -313,14 +313,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The overview of the synchronization link.</para>
+        /// <para>The performance overview of the synchronization task.</para>
         /// </summary>
         [NameInMap("Performance")]
         [Validation(Required=false)]
         public DescribeSynchronizationJobStatusResponseBodyPerformance Performance { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodyPerformance : TeaModel {
             /// <summary>
-            /// <para>The data flow rate of synchronization per second, in MB/s.</para>
+            /// <para>The amount of data synchronized per second, in MB/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string FLOW { get; set; }
 
             /// <summary>
-            /// <para>The number of SQL statements synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.</para>
+            /// <para>The number of SQL statements synchronized per second, including BEGIN, COMMIT, DML (INSERT, DELETE, and UPDATE), and DDL statements.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeSynchronizationJobStatusResponseBodyPrecheckStatus PrecheckStatus { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodyPrecheckStatus : TeaModel {
             /// <summary>
-            /// <para>The details of each precheck item.</para>
+            /// <para>The execution details of each precheck item.</para>
             /// </summary>
             [NameInMap("Detail")]
             [Validation(Required=false)]
@@ -358,8 +358,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The check result. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Success</b>: passed.</description></item>
-                /// <item><description><b>Failed</b>: failed.</description></item>
+                /// <item><description><b>Success</b>: The check item passed.</description></item>
+                /// <item><description><b>Failed</b>: The check item failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -370,20 +370,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string CheckStatus { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when the precheck failed.</para>
+                /// <para>The error message returned when a precheck item fails.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the value of the <b>CheckStatus</b> parameter is <b>Failed</b>.</para>
+                /// <para>This parameter is returned only when the <b>CheckStatus</b> parameter is set to <b>Failed</b>.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Original error: Access denied for user \&quot;dtstest\&quot;@\&quot;100.104.***.**\&quot; (using password: YES)</para>
+                /// <para>Original error: Access denied for user &quot;dtstest&quot;@&quot;100.104.***.**&quot; (using password: YES)</para>
                 /// </summary>
                 [NameInMap("ErrorMessage")]
                 [Validation(Required=false)]
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The precheck item.</para>
+                /// <para>The name of the precheck item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CHECK_CONN_SRC</para>
@@ -393,9 +393,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ItemName { get; set; }
 
                 /// <summary>
-                /// <para>The repair method when the precheck failed.</para>
+                /// <para>The solution for a failed precheck item.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the value of the <b>CheckStatus</b> parameter is <b>Failed</b>.</para>
+                /// <para>This parameter is returned only when the <b>CheckStatus</b> parameter is set to <b>Failed</b>.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -420,8 +420,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The precheck result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Success</b>: passed.</description></item>
-            /// <item><description><b>Failed</b>: failed.</description></item>
+            /// <item><description><b>Success</b>: The check item passed.</description></item>
+            /// <item><description><b>Failed</b>: The check item failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -451,7 +451,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeSynchronizationJobStatusResponseBodySourceEndpoint SourceEndpoint { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodySourceEndpoint : TeaModel {
             /// <summary>
-            /// <para>The database type of the source instance.</para>
+            /// <para>The database engine of the source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MySQL</para>
@@ -513,18 +513,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The status of the synchronization instance. Valid values:</para>
+        /// <para>The status of the data synchronization instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>notStarted</b>: not started.</description></item>
-        /// <item><description><b>prechecking</b>: running a precheck.</description></item>
+        /// <item><description><b>prechecking</b>: precheck in progress.</description></item>
         /// <item><description><b>precheckFailed</b>: precheck failed.</description></item>
-        /// <item><description><b>initializating</b>: performing initial synchronization.</description></item>
-        /// <item><description><b>initializeFailed</b>: initial synchronization failed.</description></item>
+        /// <item><description><b>initializating</b>: synchronization initialization in progress.</description></item>
+        /// <item><description><b>initializeFailed</b>: synchronization initialization failed.</description></item>
         /// <item><description><b>synchronizing</b>: synchronizing.</description></item>
         /// <item><description><b>failed</b>: synchronization failed.</description></item>
-        /// <item><description><b>suspending</b>: paused.</description></item>
+        /// <item><description><b>suspending</b>: pausing.</description></item>
         /// <item><description><b>modifying</b>: modifying synchronization objects.</description></item>
-        /// <item><description><b>finished</b>: completed.</description></item>
+        /// <item><description><b>finished</b>: finished.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -535,10 +535,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether initial schema synchronization was performed. Valid values:</para>
+        /// <para>Specifies whether to perform initial schema synchronization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.</description></item>
-        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -556,7 +556,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeSynchronizationJobStatusResponseBodyStructureInitializationStatus StructureInitializationStatus { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodyStructureInitializationStatus : TeaModel {
             /// <summary>
-            /// <para>The error message returned when initial schema synchronization encountered an exception.</para>
+            /// <para>The error message returned when an exception occurs during initial schema synchronization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DTS-1020042 Execute sql error sql: ERROR: type &quot;geometry&quot; does not exist;</para>
@@ -576,7 +576,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Percent { get; set; }
 
             /// <summary>
-            /// <para>The number of tables that have completed initial schema synchronization.</para>
+            /// <para>The number of tables that have been synchronized during initial schema synchronization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -588,10 +588,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The status of initial schema synchronization. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NotStarted</b>: not started.</description></item>
-            /// <item><description><b>Migrating</b>: in progress.</description></item>
-            /// <item><description><b>Failed</b>: failed.</description></item>
-            /// <item><description><b>Finished</b>: completed.</description></item>
+            /// <item><description><b>NotStarted</b>: not started</description></item>
+            /// <item><description><b>Migrating</b>: initializing</description></item>
+            /// <item><description><b>Failed</b>: initialization failed</description></item>
+            /// <item><description><b>Finished</b>: initialization completed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -604,7 +604,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -616,8 +616,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: forward</description></item>
+        /// <item><description><b>Reverse</b>: reverse</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -628,7 +628,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>The specification of the synchronization link.</para>
+        /// <para>The specifications of the synchronization task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>large</para>
@@ -648,10 +648,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationJobId { get; set; }
 
         /// <summary>
-        /// <para>The name of the synchronization instance.</para>
+        /// <para>The name of the data synchronization instance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>MySQL同步</para>
+        /// <para>MySQL synchronization</para>
         /// </summary>
         [NameInMap("SynchronizationJobName")]
         [Validation(Required=false)]
@@ -665,7 +665,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<DescribeSynchronizationJobStatusResponseBodySynchronizationObjects> SynchronizationObjects { get; set; }
         public class DescribeSynchronizationJobStatusResponseBodySynchronizationObjects : TeaModel {
             /// <summary>
-            /// <para>The name mapped to the database to be synchronized in the destination database.</para>
+            /// <para>The mapped name of the database to be synchronized in the destination database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>newdtstestdatabase</para>
@@ -685,7 +685,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string SchemaName { get; set; }
 
             /// <summary>
-            /// <para>The tables excluded from the database to be synchronized. These tables will not be synchronized.</para>
+            /// <para>The tables excluded from the database to be synchronized. These tables are not synchronized.</para>
             /// </summary>
             [NameInMap("TableExcludes")]
             [Validation(Required=false)]

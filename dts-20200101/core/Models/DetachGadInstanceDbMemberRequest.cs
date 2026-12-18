@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the secondary role.</para>
+        /// <para>The instance ID of the secondary instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-sdfghjk****</para>

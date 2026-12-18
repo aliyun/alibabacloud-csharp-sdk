@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? DbListMode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error code. This parameter will be deprecated soon.</para>
+        /// <para>The dynamic error code. This parameter will be deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when an error occurs during the call.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when an error occurs during the call.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the global active instance group.</para>
+        /// <para>The ID of the GAD instance group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-bp162d4tp0500****</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the global active instance group.</para>
+        /// <para>The name of the GAD instance group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The GAD instance type.</para>
+        /// <para>The type of the GAD instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RDS</para>
@@ -150,10 +150,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string MasterDblnstanceZoneld { get; set; }
 
         /// <summary>
-        /// <para>The architecture type of the primary MongoDB instance. This parameter is specific to MongoDB. Valid values:</para>
+        /// <para>The architecture type of the primary MongoDB database. This parameter is specific to MongoDB. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: replica set</description></item>
-        /// <item><description>2: sharded cluster</description></item>
+        /// <item><description>1: Replica set.</description></item>
+        /// <item><description>2: Sharded cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? MasterEngineArchType { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C166D79D-436B-45F0-B5A5-25E1959F****</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The status of the global active instance group.</para>
+        /// <para>The status of the GAD instance group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Finished</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

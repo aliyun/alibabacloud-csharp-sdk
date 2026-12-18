@@ -9,6 +9,13 @@ using Tea;
 namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class TransferPayTypeRequest : TeaModel {
+        /// <summary>
+        /// <para>Specifies whether to enable auto-renewal upon expiration. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>false</b>: no. This is the default value.</description></item>
+        /// <item><description><b>true</b>: yes.</description></item>
+        /// </list>
+        /// </summary>
         [NameInMap("AutoPay")]
         [Validation(Required=false)]
         public bool? AutoPay { get; set; }
@@ -16,11 +23,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The subscription duration of the instance.</para>
         /// <list type="bullet">
-        /// <item><description>If Period is set to <b>Year</b>, valid values are <b>1</b> to <b>5</b>.</description></item>
-        /// <item><description>If Period is set to <b>Month</b>, valid values are <b>1</b> to <b>60</b>.</description></item>
+        /// <item><description>If <b>Period</b> is set to <b>Year</b>, valid values are <b>1</b> to <b>5</b>.</description></item>
+        /// <item><description>If <b>Period</b> is set to <b>Month</b>, valid values are <b>1</b> to <b>60</b>.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is valid and required only when ChargeType is set to <b>Prepaid</b>.</para>
+        /// <para>This parameter is valid and required only when <b>ChargeType</b> is set to <b>Prepaid</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -31,12 +38,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string BuyCount { get; set; }
 
         /// <summary>
-        /// <para>The billing method after conversion. Valid values:</para>
+        /// <para>The new billing method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>PrePaid</b>: subscription.</description></item>
         /// <item><description><b>PostPaid</b>: pay-as-you-go.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description><b>sync_serverless</b>: pay-as-you-go Serverless..</description></item>
+        /// <item><description><b>sync_serverless</b>: pay-as-you-go Serverless.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -48,7 +55,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data synchronization or change tracking task. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to query the task ID.</para>
+        /// <para>The ID of the data synchronization or change tracking task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,6 +65,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public string DtsJobId { get; set; }
 
+        /// <summary>
+        /// <para>The instance type. Valid values: <b>large</b>, <b>medium</b>, <b>micro</b>, and <b>small</b>.</para>
+        /// <remarks>
+        /// <para>For more information about the performance of different instance types, see <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization links</a>.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>large</para>
+        /// </summary>
         [NameInMap("InstanceClass")]
         [Validation(Required=false)]
         public string InstanceClass { get; set; }
@@ -66,9 +82,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <para>The maximum number of DUs for the Serverless instance. Valid values: 2, 4, 8, and 16.
         /// &lt;props=&quot;intl&quot;&gt;</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter.
+        /// <para>This feature is not supported. Do not specify this parameter.
         /// &lt;props=&quot;china&quot;&gt;
-        /// This parameter is valid and required only when ChargeType is set to <b>sync_serverless</b>..</para>
+        /// This parameter is valid and required only when <b>ChargeType</b> is set to <b>sync_serverless</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -79,12 +95,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? MaxDu { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of DTS Units (DUs) for the Serverless instance. Valid values: 1, 2, 4, 8, and 16.</para>
+        /// <para>The minimum number of DUs for the Serverless instance. Valid values: 1, 2, 4, 8, and 16.</para>
         /// <para>&lt;props=&quot;intl&quot;&gt;</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter.
+        /// <para>This feature is not supported. Do not specify this parameter.
         /// &lt;props=&quot;china&quot;&gt;
-        /// This parameter is valid and required only when ChargeType is set to <b>sync_serverless</b>..</para>
+        /// This parameter is valid and required only when <b>ChargeType</b> is set to <b>sync_serverless</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -97,11 +113,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The billing method of the subscription instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Year</b>: annual subscription.</description></item>
-        /// <item><description><b>Month</b>: monthly subscription.</description></item>
+        /// <item><description><b>Year</b>: yearly.</description></item>
+        /// <item><description><b>Month</b>: monthly.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is valid and required only when ChargeType is set to <b>PrePaid</b> (subscription).</para>
+        /// <para>This parameter is valid and required only when <b>ChargeType</b> is set to <b>PrePaid</b> (subscription).</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -112,7 +128,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Period { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -122,7 +138,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeClusterOperateLogsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The backend error code, which is incrementally numeric.</para>
+        /// <para>The backend error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<DescribeClusterOperateLogsResponseBodyDataPoints> DataPoints { get; set; }
         public class DescribeClusterOperateLogsResponseBodyDataPoints : TeaModel {
             /// <summary>
-            /// <para>The additional remarks.</para>
+            /// <para>Additional remarks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The primary key of the log record table.</para>
+            /// <para>The primary key of the log record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>237827</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? LogDatetime { get; set; }
 
             /// <summary>
-            /// <para>The new parameter value when the operation type is update.</para>
+            /// <para>The new parameter value if the operation type is modification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>105</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string NewValue { get; set; }
 
             /// <summary>
-            /// <para>The old parameter value when the operation type is update.</para>
+            /// <para>The original parameter value if the operation type is modification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string OperationUser { get; set; }
 
             /// <summary>
-            /// <para>The call result. Indicates whether the call was successful. A value of <b>1</b> indicates success.</para>
+            /// <para>The call result. A value of <b>1</b> indicates success.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the %s placeholder in the ErrMessage response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace the %s placeholder in the ErrMessage parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Type</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries displayed on the current page.</para>
+        /// <para>The number of entries returned on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Dts";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -310,8 +313,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
-        /// <item><description>Tasks on dedicated clusters support only the configure-before-purchase mode and do not support cross-region tasks.</description></item>
+        /// <item><description>You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
+        /// <item><description>Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -618,8 +621,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
-        /// <item><description>Tasks on dedicated clusters support only the configure-before-purchase mode and do not support cross-region tasks.</description></item>
+        /// <item><description>You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
+        /// <item><description>Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -926,8 +929,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
-        /// <item><description>Tasks on dedicated clusters support only the configure-before-purchase mode and do not support cross-region tasks.</description></item>
+        /// <item><description>You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
+        /// <item><description>Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -952,8 +955,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
-        /// <item><description>Tasks on dedicated clusters support only the configure-before-purchase mode and do not support cross-region tasks.</description></item>
+        /// <item><description>You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</description></item>
+        /// <item><description>Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1051,7 +1054,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1059,7 +1062,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 configureDtsJobReq.FileOssUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             ConfigureDtsJobResponse configureDtsJobResp = ConfigureDtsJobWithOptions(configureDtsJobReq, runtime);
@@ -1147,7 +1150,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1155,7 +1158,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 configureDtsJobReq.FileOssUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             ConfigureDtsJobResponse configureDtsJobResp = await ConfigureDtsJobWithOptionsAsync(configureDtsJobReq, runtime);
@@ -1376,7 +1379,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring alerts to monitor the latency and exception status of a data migration task.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal status of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1454,7 +1457,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring alerts to monitor the latency and exception status of a data migration task.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal status of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1532,7 +1535,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring alerts to monitor the latency and exception status of a data migration task.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal status of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1550,7 +1553,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring alerts to monitor the latency and exception status of a data migration task.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal status of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1568,13 +1571,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a DTS change tracking task.</para>
+        /// <para>Configures a Data Transmission Service (DTS) change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1769,13 +1772,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a DTS change tracking task.</para>
+        /// <para>Configures a Data Transmission Service (DTS) change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1970,13 +1973,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a DTS change tracking task.</para>
+        /// <para>Configures a Data Transmission Service (DTS) change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1995,13 +1998,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a DTS change tracking task.</para>
+        /// <para>Configures a Data Transmission Service (DTS) change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required pre-configurations in the console and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2020,14 +2023,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a change tracking channel. This is a legacy operation.</para>
+        /// <para>Configures a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49436.html">CreateSubscriptionInstance</a> operation to create a change tracking instance.</para>
         /// <remarks>
-        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Next: Save the task and perform a precheck</b> button, and then click <b>Preview OpenAPI parameters</b> in the tooltip to view the parameter information for configuring this instance by using API operations.</para>
+        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Save Task and Precheck</b> button, and then click <b>Preview OpenAPI Call</b> in the tooltip to view the parameter settings for configuring the instance by using API operations.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2112,14 +2115,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a change tracking channel. This is a legacy operation.</para>
+        /// <para>Configures a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49436.html">CreateSubscriptionInstance</a> operation to create a change tracking instance.</para>
         /// <remarks>
-        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Next: Save the task and perform a precheck</b> button, and then click <b>Preview OpenAPI parameters</b> in the tooltip to view the parameter information for configuring this instance by using API operations.</para>
+        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Save Task and Precheck</b> button, and then click <b>Preview OpenAPI Call</b> in the tooltip to view the parameter settings for configuring the instance by using API operations.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2204,14 +2207,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a change tracking channel. This is a legacy operation.</para>
+        /// <para>Configures a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49436.html">CreateSubscriptionInstance</a> operation to create a change tracking instance.</para>
         /// <remarks>
-        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Next: Save the task and perform a precheck</b> button, and then click <b>Preview OpenAPI parameters</b> in the tooltip to view the parameter information for configuring this instance by using API operations.</para>
+        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Save Task and Precheck</b> button, and then click <b>Preview OpenAPI Call</b> in the tooltip to view the parameter settings for configuring the instance by using API operations.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2230,14 +2233,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a change tracking channel. This is a legacy operation.</para>
+        /// <para>Configures a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49436.html">CreateSubscriptionInstance</a> operation to create a change tracking instance.</para>
         /// <remarks>
-        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Next: Save the task and perform a precheck</b> button, and then click <b>Preview OpenAPI parameters</b> in the tooltip to view the parameter information for configuring this instance by using API operations.</para>
+        /// <para>In the <b>Advanced Settings</b> step of the console, move the pointer over the <b>Save Task and Precheck</b> button, and then click <b>Preview OpenAPI Call</b> in the tooltip to view the parameter settings for configuring the instance by using API operations.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2256,7 +2259,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a change tracking channel.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal states of a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2334,7 +2337,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a change tracking channel.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal states of a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2412,7 +2415,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a change tracking channel.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal states of a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2430,7 +2433,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a change tracking channel.</para>
+        /// <para>Configures alert rules to monitor the latency and abnormal states of a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2448,7 +2451,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a data synchronization task by using the previous version.</para>
+        /// <para>Configures a legacy data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2456,11 +2459,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49446.html">CreateSynchronizationJob</a> operation to create a data synchronization instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>After this operation is called, the data synchronization instance automatically starts and performs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
+        /// <item><description>After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message of the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
+        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2561,7 +2564,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a data synchronization task by using the previous version.</para>
+        /// <para>Configures a legacy data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2569,11 +2572,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49446.html">CreateSynchronizationJob</a> operation to create a data synchronization instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>After this operation is called, the data synchronization instance automatically starts and performs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
+        /// <item><description>After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message of the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
+        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2674,7 +2677,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a data synchronization task by using the previous version.</para>
+        /// <para>Configures a legacy data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2682,11 +2685,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49446.html">CreateSynchronizationJob</a> operation to create a data synchronization instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>After this operation is called, the data synchronization instance automatically starts and performs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
+        /// <item><description>After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message of the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
+        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2705,7 +2708,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures a data synchronization task by using the previous version.</para>
+        /// <para>Configures a legacy data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -2713,11 +2716,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49446.html">CreateSynchronizationJob</a> operation to create a data synchronization instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>After this operation is called, the data synchronization instance automatically starts and performs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
+        /// <item><description>After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message of the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
+        /// <item><description>If the data synchronization instance fails to start, the precheck may have failed. You can call the <a href="https://help.aliyun.com/document_detail/49453.html">DescribeSynchronizationJobStatus</a> operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to restart the data synchronization instance.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2736,7 +2739,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a synchronization task.</para>
+        /// <para>Configures monitoring alerts for the latency and abnormal status of a synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2818,7 +2821,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a synchronization task.</para>
+        /// <para>Configures monitoring alerts for the latency and abnormal status of a synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2900,7 +2903,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a synchronization task.</para>
+        /// <para>Configures monitoring alerts for the latency and abnormal status of a synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2918,7 +2921,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures monitoring and alerting to monitor the latency and exception status of a synchronization task.</para>
+        /// <para>Configures monitoring alerts for the latency and abnormal status of a synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2936,7 +2939,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the full image matching switch for a data synchronization instance.</para>
+        /// <para>Configures the full-image matching switch for synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3006,7 +3009,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the full image matching switch for a data synchronization instance.</para>
+        /// <para>Configures the full-image matching switch for synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3076,7 +3079,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the full image matching switch for a data synchronization instance.</para>
+        /// <para>Configures the full-image matching switch for synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3094,7 +3097,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the full image matching switch for a data synchronization instance.</para>
+        /// <para>Configures the full-image matching switch for synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3112,7 +3115,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers a DTS instance to a different resource group.</para>
+        /// <para>Changes the resource group of a DTS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3174,7 +3177,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers a DTS instance to a different resource group.</para>
+        /// <para>Changes the resource group of a DTS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3236,7 +3239,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers a DTS instance to a different resource group.</para>
+        /// <para>Changes the resource group of a DTS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3254,7 +3257,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transfers a DTS instance to a different resource group.</para>
+        /// <para>Changes the resource group of a DTS instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3272,7 +3275,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the count of tasks by conditions.</para>
+        /// <para>Queries task statistics based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3350,7 +3353,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the count of tasks by conditions.</para>
+        /// <para>Queries task statistics based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3428,7 +3431,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the count of tasks by conditions.</para>
+        /// <para>Queries task statistics based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3446,7 +3449,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the count of tasks by conditions.</para>
+        /// <para>Queries task statistics based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3464,7 +3467,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group for a change tracking task (new version).</para>
+        /// <para>Creates a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3530,7 +3533,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group for a change tracking task (new version).</para>
+        /// <para>Creates a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3596,7 +3599,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group for a change tracking task (new version).</para>
+        /// <para>Creates a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3614,7 +3617,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group for a change tracking task (new version).</para>
+        /// <para>Creates a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4016,8 +4019,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Calling this operation creates a document parsing task and returns a task ID (DtsJobId).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. We recommend that you call this operation by using an SDK. The CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
-        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task, and call the DescribeDocParserJobResult operation to obtain the output of the document parsing task.</description></item>
+        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
+        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -4089,8 +4092,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Calling this operation creates a document parsing task and returns a task ID (DtsJobId).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. We recommend that you call this operation by using an SDK. The CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
-        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task, and call the DescribeDocParserJobResult operation to obtain the output of the document parsing task.</description></item>
+        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
+        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -4162,8 +4165,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Calling this operation creates a document parsing task and returns a task ID (DtsJobId).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. We recommend that you call this operation by using an SDK. The CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
-        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task, and call the DescribeDocParserJobResult operation to obtain the output of the document parsing task.</description></item>
+        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
+        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -4191,8 +4194,8 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <para>Calling this operation creates a document parsing task and returns a task ID (DtsJobId).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. We recommend that you call this operation by using an SDK. The CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
-        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task, and call the DescribeDocParserJobResult operation to obtain the output of the document parsing task.</description></item>
+        /// <item><description>This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</description></item>
+        /// <item><description>After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -4291,7 +4294,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -4299,7 +4302,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 createDocParserJobReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             CreateDocParserJobResponse createDocParserJobResp = CreateDocParserJobWithOptions(createDocParserJobReq, runtime);
@@ -4387,7 +4390,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -4395,7 +4398,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 createDocParserJobReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             CreateDocParserJobResponse createDocParserJobResp = await CreateDocParserJobWithOptionsAsync(createDocParserJobReq, runtime);
@@ -4404,17 +4407,17 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a DTS instance by calling the CreateDtsInstance operation.</para>
+        /// <para>Purchases a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the Data Transmission Service (DTS) database.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</description></item>
-        /// <item><description>Nodes on a dedicated cluster support only the workflow of configuring a node before purchasing an instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure a node.</description></item>
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the Data Transmission Service (DTS) database.</description></item>
+        /// <item><description>For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure the node.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4549,17 +4552,17 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a DTS instance by calling the CreateDtsInstance operation.</para>
+        /// <para>Purchases a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the Data Transmission Service (DTS) database.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</description></item>
-        /// <item><description>Nodes on a dedicated cluster support only the workflow of configuring a node before purchasing an instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure a node.</description></item>
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the Data Transmission Service (DTS) database.</description></item>
+        /// <item><description>For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure the node.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4694,17 +4697,17 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a DTS instance by calling the CreateDtsInstance operation.</para>
+        /// <para>Purchases a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the Data Transmission Service (DTS) database.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</description></item>
-        /// <item><description>Nodes on a dedicated cluster support only the workflow of configuring a node before purchasing an instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure a node.</description></item>
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the Data Transmission Service (DTS) database.</description></item>
+        /// <item><description>For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure the node.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4723,17 +4726,17 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a DTS instance by calling the CreateDtsInstance operation.</para>
+        /// <para>Purchases a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the Data Transmission Service (DTS) database.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Before invoking this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</description></item>
-        /// <item><description>Nodes on a dedicated cluster support only the workflow of configuring a node before purchasing an instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure a node.</description></item>
+        /// <item><description>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the Data Transmission Service (DTS) database.</description></item>
+        /// <item><description>For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure the node.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4752,16 +4755,992 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Creates a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGadInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadInstanceResponse
+        /// </returns>
+        public CreateGadInstanceResponse CreateGadInstanceWithOptions(CreateGadInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceName))
+            {
+                query["InstanceName"] = request.InstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceType))
+            {
+                query["InstanceType"] = request.InstanceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbEngineType))
+            {
+                query["MasterDbEngineType"] = request.MasterDbEngineType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbInstanceId))
+            {
+                query["MasterDbInstanceId"] = request.MasterDbInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbInstanceRegion))
+            {
+                query["MasterDbInstanceRegion"] = request.MasterDbInstanceRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbZoneId))
+            {
+                query["MasterDbZoneId"] = request.MasterDbZoneId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateGadInstance",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateGadInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGadInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadInstanceResponse
+        /// </returns>
+        public async Task<CreateGadInstanceResponse> CreateGadInstanceWithOptionsAsync(CreateGadInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceName))
+            {
+                query["InstanceName"] = request.InstanceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceType))
+            {
+                query["InstanceType"] = request.InstanceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbEngineType))
+            {
+                query["MasterDbEngineType"] = request.MasterDbEngineType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbInstanceId))
+            {
+                query["MasterDbInstanceId"] = request.MasterDbInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbInstanceRegion))
+            {
+                query["MasterDbInstanceRegion"] = request.MasterDbInstanceRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDbZoneId))
+            {
+                query["MasterDbZoneId"] = request.MasterDbZoneId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateGadInstance",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateGadInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGadInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadInstanceResponse
+        /// </returns>
+        public CreateGadInstanceResponse CreateGadInstance(CreateGadInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateGadInstanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateGadInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadInstanceResponse
+        /// </returns>
+        public async Task<CreateGadInstanceResponse> CreateGadInstanceAsync(CreateGadInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateGadInstanceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an ApsaraDB RDS globally active database (GAD) instance group.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateGadOrderRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadOrderResponse
+        /// </returns>
+        public CreateGadOrderResponse CreateGadOrderWithOptions(CreateGadOrderRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateGadOrderShrinkRequest request = new CreateGadOrderShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ServerlessConfig))
+            {
+                request.ServerlessConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ServerlessConfig, "ServerlessConfig", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Amount))
+            {
+                query["Amount"] = request.Amount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoCreateProxy))
+            {
+                query["AutoCreateProxy"] = request.AutoCreateProxy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPay))
+            {
+                query["AutoPay"] = request.AutoPay;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoRenew))
+            {
+                query["AutoRenew"] = request.AutoRenew;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BabelfishConfig))
+            {
+                query["BabelfishConfig"] = request.BabelfishConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BpeEnabled))
+            {
+                query["BpeEnabled"] = request.BpeEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BurstingEnabled))
+            {
+                query["BurstingEnabled"] = request.BurstingEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessInfo))
+            {
+                query["BusinessInfo"] = request.BusinessInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
+            {
+                query["Category"] = request.Category;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ColdDataEnabled))
+            {
+                query["ColdDataEnabled"] = request.ColdDataEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionMode))
+            {
+                query["ConnectionMode"] = request.ConnectionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionString))
+            {
+                query["ConnectionString"] = request.ConnectionString;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateStrategy))
+            {
+                query["CreateStrategy"] = request.CreateStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceClass))
+            {
+                query["DBInstanceClass"] = request.DBInstanceClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceDescription))
+            {
+                query["DBInstanceDescription"] = request.DBInstanceDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceNetType))
+            {
+                query["DBInstanceNetType"] = request.DBInstanceNetType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorage))
+            {
+                query["DBInstanceStorage"] = request.DBInstanceStorage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorageType))
+            {
+                query["DBInstanceStorageType"] = request.DBInstanceStorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBIsIgnoreCase))
+            {
+                query["DBIsIgnoreCase"] = request.DBIsIgnoreCase;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBParamGroupId))
+            {
+                query["DBParamGroupId"] = request.DBParamGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBTimeZone))
+            {
+                query["DBTimeZone"] = request.DBTimeZone;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbList))
+            {
+                query["DbList"] = request.DbList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbListMode))
+            {
+                query["DbListMode"] = request.DbListMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DedicatedHostGroupId))
+            {
+                query["DedicatedHostGroupId"] = request.DedicatedHostGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeletionProtection))
+            {
+                query["DeletionProtection"] = request.DeletionProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EncryptionKey))
+            {
+                query["EncryptionKey"] = request.EncryptionKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Engine))
+            {
+                query["Engine"] = request.Engine;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EngineVersion))
+            {
+                query["EngineVersion"] = request.EngineVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceNetworkType))
+            {
+                query["InstanceNetworkType"] = request.InstanceNetworkType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IoAccelerationEnabled))
+            {
+                query["IoAccelerationEnabled"] = request.IoAccelerationEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterAccountExist))
+            {
+                query["MasterAccountExist"] = request.MasterAccountExist;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterAccountName))
+            {
+                query["MasterAccountName"] = request.MasterAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterAccountPassword))
+            {
+                query["MasterAccountPassword"] = request.MasterAccountPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDatabaseName))
+            {
+                query["MasterDatabaseName"] = request.MasterDatabaseName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterEngineArchType))
+            {
+                query["MasterEngineArchType"] = request.MasterEngineArchType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterInstanceId))
+            {
+                query["MasterInstanceId"] = request.MasterInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterRegion))
+            {
+                query["MasterRegion"] = request.MasterRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterShardAccountName))
+            {
+                query["MasterShardAccountName"] = request.MasterShardAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterShardAccountPassword))
+            {
+                query["MasterShardAccountPassword"] = request.MasterShardAccountPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedCreateSlave))
+            {
+                query["NeedCreateSlave"] = request.NeedCreateSlave;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PayType))
+            {
+                query["PayType"] = request.PayType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Period))
+            {
+                query["Period"] = request.Period;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Port))
+            {
+                query["Port"] = request.Port;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrivateIpAddress))
+            {
+                query["PrivateIpAddress"] = request.PrivateIpAddress;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleARN))
+            {
+                query["RoleARN"] = request.RoleARN;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityIPList))
+            {
+                query["SecurityIPList"] = request.SecurityIPList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessConfigShrink))
+            {
+                query["ServerlessConfig"] = request.ServerlessConfigShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveAccountExist))
+            {
+                query["SlaveAccountExist"] = request.SlaveAccountExist;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveAccountName))
+            {
+                query["SlaveAccountName"] = request.SlaveAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveAccountPassword))
+            {
+                query["SlaveAccountPassword"] = request.SlaveAccountPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveDatabaseName))
+            {
+                query["SlaveDatabaseName"] = request.SlaveDatabaseName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveEngineArchType))
+            {
+                query["SlaveEngineArchType"] = request.SlaveEngineArchType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveInstanceId))
+            {
+                query["SlaveInstanceId"] = request.SlaveInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveReadOnly))
+            {
+                query["SlaveReadOnly"] = request.SlaveReadOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveRegion))
+            {
+                query["SlaveRegion"] = request.SlaveRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageAutoScale))
+            {
+                query["StorageAutoScale"] = request.StorageAutoScale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageThreshold))
+            {
+                query["StorageThreshold"] = request.StorageThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageUpperBound))
+            {
+                query["StorageUpperBound"] = request.StorageUpperBound;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncAccountType))
+            {
+                query["SyncAccountType"] = request.SyncAccountType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncArchitecture))
+            {
+                query["SyncArchitecture"] = request.SyncArchitecture;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncConflict))
+            {
+                query["SyncConflict"] = request.SyncConflict;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDBCharset))
+            {
+                query["SystemDBCharset"] = request.SystemDBCharset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
+            {
+                query["Tag"] = request.Tag;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDedicatedHostIdForLog))
+            {
+                query["TargetDedicatedHostIdForLog"] = request.TargetDedicatedHostIdForLog;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDedicatedHostIdForMaster))
+            {
+                query["TargetDedicatedHostIdForMaster"] = request.TargetDedicatedHostIdForMaster;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDedicatedHostIdForSlave))
+            {
+                query["TargetDedicatedHostIdForSlave"] = request.TargetDedicatedHostIdForSlave;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetMinorVersion))
+            {
+                query["TargetMinorVersion"] = request.TargetMinorVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsedTime))
+            {
+                query["UsedTime"] = request.UsedTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserBackupId))
+            {
+                query["UserBackupId"] = request.UserBackupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchId))
+            {
+                query["VSwitchId"] = request.VSwitchId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WhitelistTemplateList))
+            {
+                query["WhitelistTemplateList"] = request.WhitelistTemplateList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneId))
+            {
+                query["ZoneId"] = request.ZoneId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneIdSlave1))
+            {
+                query["ZoneIdSlave1"] = request.ZoneIdSlave1;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneIdSlave2))
+            {
+                query["ZoneIdSlave2"] = request.ZoneIdSlave2;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateGadOrder",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateGadOrderResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an ApsaraDB RDS globally active database (GAD) instance group.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateGadOrderRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadOrderResponse
+        /// </returns>
+        public async Task<CreateGadOrderResponse> CreateGadOrderWithOptionsAsync(CreateGadOrderRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateGadOrderShrinkRequest request = new CreateGadOrderShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.ServerlessConfig))
+            {
+                request.ServerlessConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.ServerlessConfig, "ServerlessConfig", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Amount))
+            {
+                query["Amount"] = request.Amount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoCreateProxy))
+            {
+                query["AutoCreateProxy"] = request.AutoCreateProxy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPay))
+            {
+                query["AutoPay"] = request.AutoPay;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoRenew))
+            {
+                query["AutoRenew"] = request.AutoRenew;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BabelfishConfig))
+            {
+                query["BabelfishConfig"] = request.BabelfishConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BpeEnabled))
+            {
+                query["BpeEnabled"] = request.BpeEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BurstingEnabled))
+            {
+                query["BurstingEnabled"] = request.BurstingEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessInfo))
+            {
+                query["BusinessInfo"] = request.BusinessInfo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
+            {
+                query["Category"] = request.Category;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ColdDataEnabled))
+            {
+                query["ColdDataEnabled"] = request.ColdDataEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionMode))
+            {
+                query["ConnectionMode"] = request.ConnectionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConnectionString))
+            {
+                query["ConnectionString"] = request.ConnectionString;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreateStrategy))
+            {
+                query["CreateStrategy"] = request.CreateStrategy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceClass))
+            {
+                query["DBInstanceClass"] = request.DBInstanceClass;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceDescription))
+            {
+                query["DBInstanceDescription"] = request.DBInstanceDescription;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceNetType))
+            {
+                query["DBInstanceNetType"] = request.DBInstanceNetType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorage))
+            {
+                query["DBInstanceStorage"] = request.DBInstanceStorage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceStorageType))
+            {
+                query["DBInstanceStorageType"] = request.DBInstanceStorageType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBIsIgnoreCase))
+            {
+                query["DBIsIgnoreCase"] = request.DBIsIgnoreCase;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBParamGroupId))
+            {
+                query["DBParamGroupId"] = request.DBParamGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBTimeZone))
+            {
+                query["DBTimeZone"] = request.DBTimeZone;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbList))
+            {
+                query["DbList"] = request.DbList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DbListMode))
+            {
+                query["DbListMode"] = request.DbListMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DedicatedHostGroupId))
+            {
+                query["DedicatedHostGroupId"] = request.DedicatedHostGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeletionProtection))
+            {
+                query["DeletionProtection"] = request.DeletionProtection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EncryptionKey))
+            {
+                query["EncryptionKey"] = request.EncryptionKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Engine))
+            {
+                query["Engine"] = request.Engine;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EngineVersion))
+            {
+                query["EngineVersion"] = request.EngineVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceNetworkType))
+            {
+                query["InstanceNetworkType"] = request.InstanceNetworkType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IoAccelerationEnabled))
+            {
+                query["IoAccelerationEnabled"] = request.IoAccelerationEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterAccountExist))
+            {
+                query["MasterAccountExist"] = request.MasterAccountExist;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterAccountName))
+            {
+                query["MasterAccountName"] = request.MasterAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterAccountPassword))
+            {
+                query["MasterAccountPassword"] = request.MasterAccountPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterDatabaseName))
+            {
+                query["MasterDatabaseName"] = request.MasterDatabaseName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterEngineArchType))
+            {
+                query["MasterEngineArchType"] = request.MasterEngineArchType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterInstanceId))
+            {
+                query["MasterInstanceId"] = request.MasterInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterRegion))
+            {
+                query["MasterRegion"] = request.MasterRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterShardAccountName))
+            {
+                query["MasterShardAccountName"] = request.MasterShardAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MasterShardAccountPassword))
+            {
+                query["MasterShardAccountPassword"] = request.MasterShardAccountPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedCreateSlave))
+            {
+                query["NeedCreateSlave"] = request.NeedCreateSlave;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PayType))
+            {
+                query["PayType"] = request.PayType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Period))
+            {
+                query["Period"] = request.Period;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Port))
+            {
+                query["Port"] = request.Port;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PrivateIpAddress))
+            {
+                query["PrivateIpAddress"] = request.PrivateIpAddress;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleARN))
+            {
+                query["RoleARN"] = request.RoleARN;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityIPList))
+            {
+                query["SecurityIPList"] = request.SecurityIPList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServerlessConfigShrink))
+            {
+                query["ServerlessConfig"] = request.ServerlessConfigShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveAccountExist))
+            {
+                query["SlaveAccountExist"] = request.SlaveAccountExist;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveAccountName))
+            {
+                query["SlaveAccountName"] = request.SlaveAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveAccountPassword))
+            {
+                query["SlaveAccountPassword"] = request.SlaveAccountPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveDatabaseName))
+            {
+                query["SlaveDatabaseName"] = request.SlaveDatabaseName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveEngineArchType))
+            {
+                query["SlaveEngineArchType"] = request.SlaveEngineArchType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveInstanceId))
+            {
+                query["SlaveInstanceId"] = request.SlaveInstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveReadOnly))
+            {
+                query["SlaveReadOnly"] = request.SlaveReadOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SlaveRegion))
+            {
+                query["SlaveRegion"] = request.SlaveRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageAutoScale))
+            {
+                query["StorageAutoScale"] = request.StorageAutoScale;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageThreshold))
+            {
+                query["StorageThreshold"] = request.StorageThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StorageUpperBound))
+            {
+                query["StorageUpperBound"] = request.StorageUpperBound;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncAccountType))
+            {
+                query["SyncAccountType"] = request.SyncAccountType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncArchitecture))
+            {
+                query["SyncArchitecture"] = request.SyncArchitecture;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SyncConflict))
+            {
+                query["SyncConflict"] = request.SyncConflict;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDBCharset))
+            {
+                query["SystemDBCharset"] = request.SystemDBCharset;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
+            {
+                query["Tag"] = request.Tag;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDedicatedHostIdForLog))
+            {
+                query["TargetDedicatedHostIdForLog"] = request.TargetDedicatedHostIdForLog;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDedicatedHostIdForMaster))
+            {
+                query["TargetDedicatedHostIdForMaster"] = request.TargetDedicatedHostIdForMaster;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDedicatedHostIdForSlave))
+            {
+                query["TargetDedicatedHostIdForSlave"] = request.TargetDedicatedHostIdForSlave;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetMinorVersion))
+            {
+                query["TargetMinorVersion"] = request.TargetMinorVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsedTime))
+            {
+                query["UsedTime"] = request.UsedTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserBackupId))
+            {
+                query["UserBackupId"] = request.UserBackupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchId))
+            {
+                query["VSwitchId"] = request.VSwitchId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WhitelistTemplateList))
+            {
+                query["WhitelistTemplateList"] = request.WhitelistTemplateList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneId))
+            {
+                query["ZoneId"] = request.ZoneId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneIdSlave1))
+            {
+                query["ZoneIdSlave1"] = request.ZoneIdSlave1;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneIdSlave2))
+            {
+                query["ZoneIdSlave2"] = request.ZoneIdSlave2;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateGadOrder",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateGadOrderResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an ApsaraDB RDS globally active database (GAD) instance group.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateGadOrderRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadOrderResponse
+        /// </returns>
+        public CreateGadOrderResponse CreateGadOrder(CreateGadOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateGadOrderWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an ApsaraDB RDS globally active database (GAD) instance group.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateGadOrderRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateGadOrderResponse
+        /// </returns>
+        public async Task<CreateGadOrderResponse> CreateGadOrderAsync(CreateGadOrderRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateGadOrderWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates or modifies an alert rule for a DTS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DTS currently supports the following alert metrics: <b>Latency</b>, <b>Migration Status</b>, and <b>Full Migration Duration</b>:</para>
+        /// <para>DTS currently supports the following monitoring metrics: <b>latency</b>, <b>migration status</b>, and <b>full migration duration</b>:</para>
         /// <list type="bullet">
-        /// <item><description><b>Latency</b>: Monitors incremental data migration latency. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold (in seconds).</description></item>
-        /// <item><description><b>Migration Status</b>: Monitors the task status. An alert is triggered when the task status is <b>Error</b> or <b>Recovered</b>.</description></item>
-        /// <item><description><b>Full Migration Duration</b>: Monitors the duration of full data migration. An alert is triggered when the duration exceeds the specified threshold (in hours).</description></item>
+        /// <item><description><b>Latency</b>: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.</description></item>
+        /// <item><description><b>Migration status</b>: Monitors the status of the task. If the task status is <b>Abnormal</b> or <b>Recovered</b>, the alert rule is triggered.</description></item>
+        /// <item><description><b>Full migration duration</b>: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4845,11 +5824,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DTS currently supports the following alert metrics: <b>Latency</b>, <b>Migration Status</b>, and <b>Full Migration Duration</b>:</para>
+        /// <para>DTS currently supports the following monitoring metrics: <b>latency</b>, <b>migration status</b>, and <b>full migration duration</b>:</para>
         /// <list type="bullet">
-        /// <item><description><b>Latency</b>: Monitors incremental data migration latency. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold (in seconds).</description></item>
-        /// <item><description><b>Migration Status</b>: Monitors the task status. An alert is triggered when the task status is <b>Error</b> or <b>Recovered</b>.</description></item>
-        /// <item><description><b>Full Migration Duration</b>: Monitors the duration of full data migration. An alert is triggered when the duration exceeds the specified threshold (in hours).</description></item>
+        /// <item><description><b>Latency</b>: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.</description></item>
+        /// <item><description><b>Migration status</b>: Monitors the status of the task. If the task status is <b>Abnormal</b> or <b>Recovered</b>, the alert rule is triggered.</description></item>
+        /// <item><description><b>Full migration duration</b>: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4933,11 +5912,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DTS currently supports the following alert metrics: <b>Latency</b>, <b>Migration Status</b>, and <b>Full Migration Duration</b>:</para>
+        /// <para>DTS currently supports the following monitoring metrics: <b>latency</b>, <b>migration status</b>, and <b>full migration duration</b>:</para>
         /// <list type="bullet">
-        /// <item><description><b>Latency</b>: Monitors incremental data migration latency. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold (in seconds).</description></item>
-        /// <item><description><b>Migration Status</b>: Monitors the task status. An alert is triggered when the task status is <b>Error</b> or <b>Recovered</b>.</description></item>
-        /// <item><description><b>Full Migration Duration</b>: Monitors the duration of full data migration. An alert is triggered when the duration exceeds the specified threshold (in hours).</description></item>
+        /// <item><description><b>Latency</b>: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.</description></item>
+        /// <item><description><b>Migration status</b>: Monitors the status of the task. If the task status is <b>Abnormal</b> or <b>Recovered</b>, the alert rule is triggered.</description></item>
+        /// <item><description><b>Full migration duration</b>: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4961,11 +5940,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>DTS currently supports the following alert metrics: <b>Latency</b>, <b>Migration Status</b>, and <b>Full Migration Duration</b>:</para>
+        /// <para>DTS currently supports the following monitoring metrics: <b>latency</b>, <b>migration status</b>, and <b>full migration duration</b>:</para>
         /// <list type="bullet">
-        /// <item><description><b>Latency</b>: Monitors incremental data migration latency. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold (in seconds).</description></item>
-        /// <item><description><b>Migration Status</b>: Monitors the task status. An alert is triggered when the task status is <b>Error</b> or <b>Recovered</b>.</description></item>
-        /// <item><description><b>Full Migration Duration</b>: Monitors the duration of full data migration. An alert is triggered when the duration exceeds the specified threshold (in hours).</description></item>
+        /// <item><description><b>Latency</b>: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.</description></item>
+        /// <item><description><b>Migration status</b>: Monitors the status of the task. If the task status is <b>Abnormal</b> or <b>Recovered</b>, the alert rule is triggered.</description></item>
+        /// <item><description><b>Full migration duration</b>: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5152,14 +6131,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reverse task for a specified synchronization or migration task by calling the CreateReverseDtsJob operation.</para>
+        /// <para>Creates a reverse task for a specified synchronization or migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The reverse task created by calling this operation immediately starts a precheck. After the precheck is passed, incremental data collection begins, but the incremental data write module does not run. You must call the <b>StartReverseWriter</b> operation to start it.</para>
+        /// <para>A reverse task created by calling this operation immediately undergoes a precheck. After the precheck is passed, incremental data collection starts, but the incremental data writer does not run. You must call the <b>StartReverseWriter</b> operation to start the incremental data writer.</para>
         /// <remarks>
-        /// <para>The created reverse task is a synchronization task that contains only the incremental write module.</para>
+        /// <para>A created reverse task is always a synchronization task and includes only the incremental data writer.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5214,14 +6193,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reverse task for a specified synchronization or migration task by calling the CreateReverseDtsJob operation.</para>
+        /// <para>Creates a reverse task for a specified synchronization or migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The reverse task created by calling this operation immediately starts a precheck. After the precheck is passed, incremental data collection begins, but the incremental data write module does not run. You must call the <b>StartReverseWriter</b> operation to start it.</para>
+        /// <para>A reverse task created by calling this operation immediately undergoes a precheck. After the precheck is passed, incremental data collection starts, but the incremental data writer does not run. You must call the <b>StartReverseWriter</b> operation to start the incremental data writer.</para>
         /// <remarks>
-        /// <para>The created reverse task is a synchronization task that contains only the incremental write module.</para>
+        /// <para>A created reverse task is always a synchronization task and includes only the incremental data writer.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5276,14 +6255,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reverse task for a specified synchronization or migration task by calling the CreateReverseDtsJob operation.</para>
+        /// <para>Creates a reverse task for a specified synchronization or migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The reverse task created by calling this operation immediately starts a precheck. After the precheck is passed, incremental data collection begins, but the incremental data write module does not run. You must call the <b>StartReverseWriter</b> operation to start it.</para>
+        /// <para>A reverse task created by calling this operation immediately undergoes a precheck. After the precheck is passed, incremental data collection starts, but the incremental data writer does not run. You must call the <b>StartReverseWriter</b> operation to start the incremental data writer.</para>
         /// <remarks>
-        /// <para>The created reverse task is a synchronization task that contains only the incremental write module.</para>
+        /// <para>A created reverse task is always a synchronization task and includes only the incremental data writer.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5302,14 +6281,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reverse task for a specified synchronization or migration task by calling the CreateReverseDtsJob operation.</para>
+        /// <para>Creates a reverse task for a specified synchronization or migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The reverse task created by calling this operation immediately starts a precheck. After the precheck is passed, incremental data collection begins, but the incremental data write module does not run. You must call the <b>StartReverseWriter</b> operation to start it.</para>
+        /// <para>A reverse task created by calling this operation immediately undergoes a precheck. After the precheck is passed, incremental data collection starts, but the incremental data writer does not run. You must call the <b>StartReverseWriter</b> operation to start the incremental data writer.</para>
         /// <remarks>
-        /// <para>The created reverse task is a synchronization task that contains only the incremental write module.</para>
+        /// <para>A created reverse task is always a synchronization task and includes only the incremental data writer.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5328,7 +6307,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a change tracking channel. This is a legacy operation.</para>
+        /// <para>Creates a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5406,7 +6385,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a change tracking channel. This is a legacy operation.</para>
+        /// <para>Creates a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5484,7 +6463,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a change tracking channel. This is a legacy operation.</para>
+        /// <para>Creates a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5502,7 +6481,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a change tracking channel. This is a legacy operation.</para>
+        /// <para>Creates a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5520,7 +6499,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data synchronization job instance. This is a legacy API operation.</para>
+        /// <para>Creates a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5622,7 +6601,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data synchronization job instance. This is a legacy API operation.</para>
+        /// <para>Creates a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5724,7 +6703,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data synchronization job instance. This is a legacy API operation.</para>
+        /// <para>Creates a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5742,7 +6721,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data synchronization job instance. This is a legacy API operation.</para>
+        /// <para>Creates a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5760,7 +6739,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group of a change tracking task (new version).</para>
+        /// <para>Deletes a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5818,7 +6797,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group of a change tracking task (new version).</para>
+        /// <para>Deletes a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5876,7 +6855,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group of a change tracking task (new version).</para>
+        /// <para>Deletes a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5894,7 +6873,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group of a change tracking task (new version).</para>
+        /// <para>Deletes a consumer group for a change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5912,7 +6891,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group from a change tracking channel.</para>
+        /// <para>Deletes a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5974,7 +6953,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group from a change tracking channel.</para>
+        /// <para>Deletes a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6036,7 +7015,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group from a change tracking channel.</para>
+        /// <para>Deletes a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6054,7 +7033,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group from a change tracking channel.</para>
+        /// <para>Deletes a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6072,13 +7051,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data migration, synchronization, or change tracking instance.</para>
+        /// <para>Releases a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling this API operation. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>You cannot release subscription DTS instances by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6145,13 +7124,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data migration, synchronization, or change tracking instance.</para>
+        /// <para>Releases a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling this API operation. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>You cannot release subscription DTS instances by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6218,13 +7197,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data migration, synchronization, or change tracking instance.</para>
+        /// <para>Releases a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling this API operation. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>You cannot release subscription DTS instances by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6243,13 +7222,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data migration, synchronization, or change tracking instance.</para>
+        /// <para>Releases a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling this API operation. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>You cannot release subscription DTS instances by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6268,13 +7247,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases data migration, data synchronization, or change tracking tasks in batches by calling the DeleteDtsJobs operation.</para>
+        /// <para>Releases multiple data migration, data synchronization, or change tracking tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release DTS instances</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6329,13 +7308,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases data migration, data synchronization, or change tracking tasks in batches by calling the DeleteDtsJobs operation.</para>
+        /// <para>Releases multiple data migration, data synchronization, or change tracking tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release DTS instances</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6390,13 +7369,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases data migration, data synchronization, or change tracking tasks in batches by calling the DeleteDtsJobs operation.</para>
+        /// <para>Releases multiple data migration, data synchronization, or change tracking tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release DTS instances</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6415,13 +7394,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases data migration, data synchronization, or change tracking tasks in batches by calling the DeleteDtsJobs operation.</para>
+        /// <para>Releases multiple data migration, data synchronization, or change tracking tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release a DTS instance</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;<ph>Subscription DTS instances cannot be released by calling API operations. You can release them by unsubscribing from the instances. For more information, see <a href="https://help.aliyun.com/document_detail/289054.html">Release DTS instances</a>.</ph>&lt;props=&quot;intl&quot;&gt;<ph>Subscription DTS instances cannot be released.</ph></para>
         /// </remarks>
         /// </description>
         /// 
@@ -6436,6 +7415,150 @@ namespace AlibabaCloud.SDK.Dts20200101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteDtsJobsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGadInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGadInstanceResponse
+        /// </returns>
+        public DeleteGadInstanceResponse DeleteGadInstanceWithOptions(DeleteGadInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteGadInstance",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteGadInstanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGadInstanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGadInstanceResponse
+        /// </returns>
+        public async Task<DeleteGadInstanceResponse> DeleteGadInstanceWithOptionsAsync(DeleteGadInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteGadInstance",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteGadInstanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGadInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGadInstanceResponse
+        /// </returns>
+        public DeleteGadInstanceResponse DeleteGadInstance(DeleteGadInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteGadInstanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteGadInstanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteGadInstanceResponse
+        /// </returns>
+        public async Task<DeleteGadInstanceResponse> DeleteGadInstanceAsync(DeleteGadInstanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteGadInstanceWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -6744,7 +7867,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data synchronization instance.</para>
+        /// <para>Releases a data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6802,7 +7925,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data synchronization instance.</para>
+        /// <para>Releases a data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6860,7 +7983,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data synchronization instance.</para>
+        /// <para>Releases a data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6878,7 +8001,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a data synchronization instance.</para>
+        /// <para>Releases a data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7064,7 +8187,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Contains data validation tasks associated with data migration tasks and data synchronization tasks.</para>
+        /// <para>Queries the verification tasks associated with migration tasks and synchronization tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7130,7 +8253,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Contains data validation tasks associated with data migration tasks and data synchronization tasks.</para>
+        /// <para>Queries the verification tasks associated with migration tasks and synchronization tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7196,7 +8319,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Contains data validation tasks associated with data migration tasks and data synchronization tasks.</para>
+        /// <para>Queries the verification tasks associated with migration tasks and synchronization tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7214,7 +8337,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Contains data validation tasks associated with data migration tasks and data synchronization tasks.</para>
+        /// <para>Queries the verification tasks associated with migration tasks and synchronization tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7232,7 +8355,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log information of a DTS cluster by calling the DescribeClusterOperateLogs operation.</para>
+        /// <para>Queries the operation logs of a DTS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7312,7 +8435,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log information of a DTS cluster by calling the DescribeClusterOperateLogs operation.</para>
+        /// <para>Queries the operation logs of a DTS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7392,7 +8515,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log information of a DTS cluster by calling the DescribeClusterOperateLogs operation.</para>
+        /// <para>Queries the operation logs of a DTS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7410,7 +8533,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log information of a DTS cluster by calling the DescribeClusterOperateLogs operation.</para>
+        /// <para>Queries the operation logs of a DTS cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7428,7 +8551,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current usage of a cluster by calling the DescribeClusterUsedUtilization operation.</para>
+        /// <para>Queries the current usage of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7508,7 +8631,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current usage of a cluster by calling the DescribeClusterUsedUtilization operation.</para>
+        /// <para>Queries the current usage of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7588,7 +8711,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current usage of a cluster by calling the DescribeClusterUsedUtilization operation.</para>
+        /// <para>Queries the current usage of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7606,7 +8729,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the current usage of a cluster by calling the DescribeClusterUsedUtilization operation.</para>
+        /// <para>Queries the current usage of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8264,7 +9387,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of both the source and destination databases.</para>
+        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8318,7 +9441,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of both the source and destination databases.</para>
+        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8372,7 +9495,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of both the source and destination databases.</para>
+        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8390,7 +9513,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of both the source and destination databases.</para>
+        /// <para>Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8408,7 +9531,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL for the list data of inconsistent data.</para>
+        /// <para>Retrieves the download link for the list of inconsistent data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8466,7 +9589,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL for the list data of inconsistent data.</para>
+        /// <para>Retrieves the download link for the list of inconsistent data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8524,7 +9647,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL for the list data of inconsistent data.</para>
+        /// <para>Retrieves the download link for the list of inconsistent data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8542,7 +9665,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the download URL for the list data of inconsistent data.</para>
+        /// <para>Retrieves the download link for the list of inconsistent data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8560,7 +9683,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data consistency verification results at the table level.</para>
+        /// <para>Lists the verification results by table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8630,7 +9753,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data consistency verification results at the table level.</para>
+        /// <para>Lists the verification results by table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8700,7 +9823,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data consistency verification results at the table level.</para>
+        /// <para>Lists the verification results by table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8718,7 +9841,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data consistency verification results at the table level.</para>
+        /// <para>Lists the verification results by table.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8736,7 +9859,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists data inconsistency results grouped by inconsistent data.</para>
+        /// <para>Lists the data inconsistency check results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8802,7 +9925,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists data inconsistency results grouped by inconsistent data.</para>
+        /// <para>Lists the data inconsistency check results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8868,7 +9991,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists data inconsistency results grouped by inconsistent data.</para>
+        /// <para>Lists the data inconsistency check results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8886,7 +10009,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists data inconsistency results grouped by inconsistent data.</para>
+        /// <para>Lists the data inconsistency check results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8904,7 +10027,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified cluster by calling the DescribeDedicatedCluster operation.</para>
+        /// <para>Queries the details of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8958,7 +10081,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified cluster by calling the DescribeDedicatedCluster operation.</para>
+        /// <para>Queries the details of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9012,7 +10135,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified cluster by calling the DescribeDedicatedCluster operation.</para>
+        /// <para>Queries the details of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9030,7 +10153,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified cluster by calling the DescribeDedicatedCluster operation.</para>
+        /// <para>Queries the details of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9048,7 +10171,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries alert rules by calling the DescribeDedicatedClusterMonitorRule operation.</para>
+        /// <para>Queries the alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9102,7 +10225,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries alert rules by calling the DescribeDedicatedClusterMonitorRule operation.</para>
+        /// <para>Queries the alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9156,7 +10279,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries alert rules by calling the DescribeDedicatedClusterMonitorRule operation.</para>
+        /// <para>Queries the alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9174,7 +10297,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries alert rules by calling the DescribeDedicatedClusterMonitorRule operation.</para>
+        /// <para>Queries the alert rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9192,15 +10315,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a document parsing task.</para>
+        /// <para>Retrieves the results of a document parsing task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has call limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative call threshold per region is 100 calls per second.</description></item>
-        /// <item><description>The call threshold per account per region is 5 calls per second.</description></item>
+        /// <item><description>The cumulative call limit per region is 100 calls per second.</description></item>
+        /// <item><description>The call limit per account per region is 5 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9255,15 +10378,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a document parsing task.</para>
+        /// <para>Retrieves the results of a document parsing task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has call limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative call threshold per region is 100 calls per second.</description></item>
-        /// <item><description>The call threshold per account per region is 5 calls per second.</description></item>
+        /// <item><description>The cumulative call limit per region is 100 calls per second.</description></item>
+        /// <item><description>The call limit per account per region is 5 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9318,15 +10441,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a document parsing task.</para>
+        /// <para>Retrieves the results of a document parsing task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has call limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative call threshold per region is 100 calls per second.</description></item>
-        /// <item><description>The call threshold per account per region is 5 calls per second.</description></item>
+        /// <item><description>The cumulative call limit per region is 100 calls per second.</description></item>
+        /// <item><description>The call limit per account per region is 5 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9345,15 +10468,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the result of a document parsing task.</para>
+        /// <para>Retrieves the results of a document parsing task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has call limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative call threshold per region is 100 calls per second.</description></item>
-        /// <item><description>The call threshold per account per region is 5 calls per second.</description></item>
+        /// <item><description>The cumulative call limit per region is 100 calls per second.</description></item>
+        /// <item><description>The call limit per account per region is 5 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9377,7 +10500,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has call frequency limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
         /// <item><description>The cumulative call threshold for a single region is 200 calls per second.</description></item>
         /// <item><description>The call threshold for a single account in a single region is 20 calls per second.</description></item>
@@ -9440,7 +10563,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has call frequency limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
         /// <item><description>The cumulative call threshold for a single region is 200 calls per second.</description></item>
         /// <item><description>The call threshold for a single account in a single region is 20 calls per second.</description></item>
@@ -9503,7 +10626,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has call frequency limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
         /// <item><description>The cumulative call threshold for a single region is 200 calls per second.</description></item>
         /// <item><description>The call threshold for a single account in a single region is 20 calls per second.</description></item>
@@ -9530,7 +10653,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has call frequency limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
         /// <item><description>The cumulative call threshold for a single region is 200 calls per second.</description></item>
         /// <item><description>The call threshold for a single account in a single region is 20 calls per second.</description></item>
@@ -9872,15 +10995,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a DTS task by calling DescribeDtsJobDetail.</para>
+        /// <para>Queries the details of a DTS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation is subject to rate limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 160 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 40 calls per second.</description></item>
+        /// <item><description>The overall rate limit for a single region is 160 calls per second.</description></item>
+        /// <item><description>The rate limit for a single account in a single region is 40 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9951,15 +11074,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a DTS task by calling DescribeDtsJobDetail.</para>
+        /// <para>Queries the details of a DTS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation is subject to rate limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 160 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 40 calls per second.</description></item>
+        /// <item><description>The overall rate limit for a single region is 160 calls per second.</description></item>
+        /// <item><description>The rate limit for a single account in a single region is 40 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10030,15 +11153,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a DTS task by calling DescribeDtsJobDetail.</para>
+        /// <para>Queries the details of a DTS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation is subject to rate limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 160 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 40 calls per second.</description></item>
+        /// <item><description>The overall rate limit for a single region is 160 calls per second.</description></item>
+        /// <item><description>The rate limit for a single account in a single region is 40 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10057,15 +11180,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a DTS task by calling DescribeDtsJobDetail.</para>
+        /// <para>Queries the details of a DTS task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation is subject to rate limits. Calls that exceed the limits are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 160 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 40 calls per second.</description></item>
+        /// <item><description>The overall rate limit for a single region is 160 calls per second.</description></item>
+        /// <item><description>The rate limit for a single account in a single region is 40 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10089,10 +11212,10 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 200 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 20 calls per second.</description></item>
+        /// <item><description>The cumulative threshold for a single region is 200 calls per second.</description></item>
+        /// <item><description>The threshold for a single account in a single region is 20 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10232,10 +11355,10 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 200 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 20 calls per second.</description></item>
+        /// <item><description>The cumulative threshold for a single region is 200 calls per second.</description></item>
+        /// <item><description>The threshold for a single account in a single region is 20 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10375,10 +11498,10 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 200 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 20 calls per second.</description></item>
+        /// <item><description>The cumulative threshold for a single region is 200 calls per second.</description></item>
+        /// <item><description>The threshold for a single account in a single region is 20 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10402,10 +11525,10 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has rate limits. Calls that exceed the limits are rejected.</para>
+        /// <para>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</para>
         /// <list type="bullet">
-        /// <item><description>The cumulative threshold for calls in a single region is 200 calls per second.</description></item>
-        /// <item><description>The threshold for calls by a single account in a single region is 20 calls per second.</description></item>
+        /// <item><description>The cumulative threshold for a single region is 200 calls per second.</description></item>
+        /// <item><description>The threshold for a single account in a single region is 20 calls per second.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10920,7 +12043,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running details of a full data migration task.</para>
+        /// <para>Queries the execution details of a full data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10974,7 +12097,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running details of a full data migration task.</para>
+        /// <para>Queries the execution details of a full data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11028,7 +12151,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running details of a full data migration task.</para>
+        /// <para>Queries the execution details of a full data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11046,7 +12169,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running details of a full data migration task.</para>
+        /// <para>Queries the execution details of a full data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11064,7 +12187,439 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Global Active Database (GAD) instances.</para>
+        /// <para>Queries the list of database instances in a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDbMembersRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDbMembersResponse
+        /// </returns>
+        public DescribeGadInstanceDbMembersResponse DescribeGadInstanceDbMembersWithOptions(DescribeGadInstanceDbMembersRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeGadInstanceDbMembers",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeGadInstanceDbMembersResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of database instances in a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDbMembersRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDbMembersResponse
+        /// </returns>
+        public async Task<DescribeGadInstanceDbMembersResponse> DescribeGadInstanceDbMembersWithOptionsAsync(DescribeGadInstanceDbMembersRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeGadInstanceDbMembers",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeGadInstanceDbMembersResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of database instances in a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDbMembersRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDbMembersResponse
+        /// </returns>
+        public DescribeGadInstanceDbMembersResponse DescribeGadInstanceDbMembers(DescribeGadInstanceDbMembersRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeGadInstanceDbMembersWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of database instances in a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDbMembersRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDbMembersResponse
+        /// </returns>
+        public async Task<DescribeGadInstanceDbMembersResponse> DescribeGadInstanceDbMembersAsync(DescribeGadInstanceDbMembersRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeGadInstanceDbMembersWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDetailResponse
+        /// </returns>
+        public DescribeGadInstanceDetailResponse DescribeGadInstanceDetailWithOptions(DescribeGadInstanceDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeGadInstanceDetail",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeGadInstanceDetailResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDetailRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDetailResponse
+        /// </returns>
+        public async Task<DescribeGadInstanceDetailResponse> DescribeGadInstanceDetailWithOptionsAsync(DescribeGadInstanceDetailRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeGadInstanceDetail",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeGadInstanceDetailResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDetailResponse
+        /// </returns>
+        public DescribeGadInstanceDetailResponse DescribeGadInstanceDetail(DescribeGadInstanceDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeGadInstanceDetailWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDetailRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDetailResponse
+        /// </returns>
+        public async Task<DescribeGadInstanceDetailResponse> DescribeGadInstanceDetailAsync(DescribeGadInstanceDetailRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeGadInstanceDetailWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the DTS tasks for a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDtsMembersRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDtsMembersResponse
+        /// </returns>
+        public DescribeGadInstanceDtsMembersResponse DescribeGadInstanceDtsMembersWithOptions(DescribeGadInstanceDtsMembersRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeGadInstanceDtsMembers",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeGadInstanceDtsMembersResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the DTS tasks for a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDtsMembersRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDtsMembersResponse
+        /// </returns>
+        public async Task<DescribeGadInstanceDtsMembersResponse> DescribeGadInstanceDtsMembersWithOptionsAsync(DescribeGadInstanceDtsMembersRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeGadInstanceDtsMembers",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeGadInstanceDtsMembersResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the DTS tasks for a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDtsMembersRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDtsMembersResponse
+        /// </returns>
+        public DescribeGadInstanceDtsMembersResponse DescribeGadInstanceDtsMembers(DescribeGadInstanceDtsMembersRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeGadInstanceDtsMembersWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the DTS tasks for a GAD instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeGadInstanceDtsMembersRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeGadInstanceDtsMembersResponse
+        /// </returns>
+        public async Task<DescribeGadInstanceDtsMembersResponse> DescribeGadInstanceDtsMembersAsync(DescribeGadInstanceDtsMembersRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeGadInstanceDtsMembersWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries GAD instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11138,7 +12693,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Global Active Database (GAD) instances.</para>
+        /// <para>Queries GAD instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11212,7 +12767,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Global Active Database (GAD) instances.</para>
+        /// <para>Queries GAD instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11230,7 +12785,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Global Active Database (GAD) instances.</para>
+        /// <para>Queries GAD instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11248,7 +12803,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the initialization status. This is an earlier version of the operation.</para>
+        /// <para>Retrieves the initialization status of the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11314,7 +12869,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the initialization status. This is an earlier version of the operation.</para>
+        /// <para>Retrieves the initialization status of the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11380,7 +12935,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the initialization status. This is an earlier version of the operation.</para>
+        /// <para>Retrieves the initialization status of the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11398,7 +12953,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the initialization status. This is an earlier version of the operation.</para>
+        /// <para>Retrieves the initialization status of the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11416,7 +12971,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert rules of a DTS task by calling DescribeJobMonitorRule.</para>
+        /// <para>Queries the alert rules of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11466,7 +13021,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert rules of a DTS task by calling DescribeJobMonitorRule.</para>
+        /// <para>Queries the alert rules of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11516,7 +13071,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert rules of a DTS task by calling DescribeJobMonitorRule.</para>
+        /// <para>Queries the alert rules of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11534,7 +13089,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert rules of a DTS task by calling DescribeJobMonitorRule.</para>
+        /// <para>Queries the alert rules of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11552,7 +13107,183 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cluster monitoring information by calling the DescribeMetricList operation.</para>
+        /// <para>Queries the performance charts for full and incremental data.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeJobPerformanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeJobPerformanceResponse
+        /// </returns>
+        public DescribeJobPerformanceResponse DescribeJobPerformanceWithOptions(DescribeJobPerformanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DtsJobId))
+            {
+                query["DtsJobId"] = request.DtsJobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Fields))
+            {
+                query["Fields"] = request.Fields;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZeroEtlJob))
+            {
+                query["ZeroEtlJob"] = request.ZeroEtlJob;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeJobPerformance",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeJobPerformanceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the performance charts for full and incremental data.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeJobPerformanceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeJobPerformanceResponse
+        /// </returns>
+        public async Task<DescribeJobPerformanceResponse> DescribeJobPerformanceWithOptionsAsync(DescribeJobPerformanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DtsJobId))
+            {
+                query["DtsJobId"] = request.DtsJobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Fields))
+            {
+                query["Fields"] = request.Fields;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZeroEtlJob))
+            {
+                query["ZeroEtlJob"] = request.ZeroEtlJob;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeJobPerformance",
+                Version = "2020-01-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeJobPerformanceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the performance charts for full and incremental data.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeJobPerformanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeJobPerformanceResponse
+        /// </returns>
+        public DescribeJobPerformanceResponse DescribeJobPerformance(DescribeJobPerformanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeJobPerformanceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the performance charts for full and incremental data.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeJobPerformanceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeJobPerformanceResponse
+        /// </returns>
+        public async Task<DescribeJobPerformanceResponse> DescribeJobPerformanceAsync(DescribeJobPerformanceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeJobPerformanceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the monitoring information of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11640,7 +13371,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cluster monitoring information by calling the DescribeMetricList operation.</para>
+        /// <para>Queries the monitoring information of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11728,7 +13459,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cluster monitoring information by calling the DescribeMetricList operation.</para>
+        /// <para>Queries the monitoring information of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11746,7 +13477,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cluster monitoring information by calling the DescribeMetricList operation.</para>
+        /// <para>Queries the monitoring information of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11764,7 +13495,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alert settings of a data migration task.</para>
+        /// <para>Queries the monitoring and alerting settings of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11826,7 +13557,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alert settings of a data migration task.</para>
+        /// <para>Queries the monitoring and alerting settings of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11888,7 +13619,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alert settings of a data migration task.</para>
+        /// <para>Queries the monitoring and alerting settings of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11906,7 +13637,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alert settings of a data migration task.</para>
+        /// <para>Queries the monitoring and alerting settings of a data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11924,7 +13655,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of a data migration task. This is a legacy operation.</para>
+        /// <para>Retrieves the execution details of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11998,7 +13729,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of a data migration task. This is a legacy operation.</para>
+        /// <para>Retrieves the execution details of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12072,7 +13803,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of a data migration task. This is a legacy operation.</para>
+        /// <para>Retrieves the execution details of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12090,7 +13821,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of a data migration task. This is a legacy operation.</para>
+        /// <para>Retrieves the execution details of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12108,7 +13839,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a data migration task. This is a legacy operation.</para>
+        /// <para>Queries the status of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12170,7 +13901,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a data migration task. This is a legacy operation.</para>
+        /// <para>Queries the status of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12232,7 +13963,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a data migration task. This is a legacy operation.</para>
+        /// <para>Queries the status of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12250,7 +13981,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of a data migration task. This is a legacy operation.</para>
+        /// <para>Queries the status of a legacy data migration task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12268,7 +13999,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data migration instances and details of each migration instance.</para>
+        /// <para>Queries a list of data migration instances and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12338,7 +14069,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data migration instances and details of each migration instance.</para>
+        /// <para>Queries a list of data migration instances and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12408,7 +14139,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data migration instances and details of each migration instance.</para>
+        /// <para>Queries a list of data migration instances and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12426,7 +14157,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of data migration instances and details of each migration instance.</para>
+        /// <para>Queries a list of data migration instances and their details.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12444,7 +14175,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a precheck for creating a Global Active Database (GAD) order node.</para>
+        /// <para>Queries the result of the precheck task for creating a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12502,7 +14233,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a precheck for creating a Global Active Database (GAD) order node.</para>
+        /// <para>Queries the result of the precheck task for creating a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12560,7 +14291,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a precheck for creating a Global Active Database (GAD) order node.</para>
+        /// <para>Queries the result of the precheck task for creating a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12578,7 +14309,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a precheck for creating a Global Active Database (GAD) order node.</para>
+        /// <para>Queries the result of the precheck task for creating a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12596,7 +14327,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of subtasks of a DTS task, including precheck, schema migration or synchronization, full data migration or synchronization, and incremental data migration or synchronization.</para>
+        /// <para>Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12674,7 +14405,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of subtasks of a DTS task, including precheck, schema migration or synchronization, full data migration or synchronization, and incremental data migration or synchronization.</para>
+        /// <para>Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12752,7 +14483,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of subtasks of a DTS task, including precheck, schema migration or synchronization, full data migration or synchronization, and incremental data migration or synchronization.</para>
+        /// <para>Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12770,7 +14501,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution details of subtasks of a DTS task, including precheck, schema migration or synchronization, full data migration or synchronization, and incremental data migration or synchronization.</para>
+        /// <para>Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12788,7 +14519,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a change tracking instance.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12850,7 +14581,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a change tracking instance.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12912,7 +14643,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a change tracking instance.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12930,7 +14661,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a change tracking instance.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12948,7 +14679,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance status details of a change tracking channel. This is a legacy operation.</para>
+        /// <para>Queries the instance status details of a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13006,7 +14737,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance status details of a change tracking channel. This is a legacy operation.</para>
+        /// <para>Queries the instance status details of a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13064,7 +14795,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance status details of a change tracking channel. This is a legacy operation.</para>
+        /// <para>Queries the instance status details of a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13082,7 +14813,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the instance status details of a change tracking channel. This is a legacy operation.</para>
+        /// <para>Queries the instance status details of a legacy change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13291,12 +15022,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a PolarDB-X 1.0 change tracking task.
+        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the PolarDB-X 1.0 change tracking task.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a DRDS change tracking task.
-        /// .</description></item>
+        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the DRDS change tracking task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13376,12 +15106,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a PolarDB-X 1.0 change tracking task.
+        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the PolarDB-X 1.0 change tracking task.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a DRDS change tracking task.
-        /// .</description></item>
+        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the DRDS change tracking task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13461,12 +15190,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a PolarDB-X 1.0 change tracking task.
+        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the PolarDB-X 1.0 change tracking task.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a DRDS change tracking task.
-        /// .</description></item>
+        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the DRDS change tracking task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13492,12 +15220,11 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <description>
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a PolarDB-X 1.0 change tracking task.
+        /// <item><description>Because a PolarDB-X 1.0 change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the PolarDB-X 1.0 change tracking task.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each ApsaraDB RDS for MySQL instance associated with the task corresponds to a change tracking subtask. You can call this operation to query the information about change tracking subtasks.</description></item>
-        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID, consumer group ID, and other information about a DRDS change tracking task.
-        /// .</description></item>
+        /// <item><description>Because a DRDS change tracking task is a distributed change tracking task, each attached ApsaraDB RDS for MySQL instance corresponds to a change tracking subtask. You can call this operation to query the information about the change tracking subtasks.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query information such as the instance ID and consumer group ID of the DRDS change tracking task.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13668,7 +15395,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a synchronization task.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a data synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13734,7 +15461,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a synchronization task.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a data synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13800,7 +15527,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a synchronization task.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a data synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13818,7 +15545,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring and alerting settings of a synchronization task.</para>
+        /// <para>Queries the details of the monitoring and alerting settings for a data synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13836,7 +15563,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current image matching switch configuration. This is a legacy operation.</para>
+        /// <para>Retrieves the current image matching switch configuration in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13902,7 +15629,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current image matching switch configuration. This is a legacy operation.</para>
+        /// <para>Retrieves the current image matching switch configuration in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13968,7 +15695,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current image matching switch configuration. This is a legacy operation.</para>
+        /// <para>Retrieves the current image matching switch configuration in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13986,7 +15713,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the current image matching switch configuration. This is a legacy operation.</para>
+        /// <para>Retrieves the current image matching switch configuration in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14004,7 +15731,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of a data synchronization task. This is a legacy API operation.</para>
+        /// <para>Queries the running status of a legacy synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14070,7 +15797,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of a data synchronization task. This is a legacy API operation.</para>
+        /// <para>Queries the running status of a legacy synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14136,7 +15863,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of a data synchronization task. This is a legacy API operation.</para>
+        /// <para>Queries the running status of a legacy synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14154,7 +15881,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the running status of a data synchronization task. This is a legacy API operation.</para>
+        /// <para>Queries the running status of a legacy synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14172,7 +15899,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status list of synchronization jobs. This is a legacy operation.</para>
+        /// <para>Queries the status list of synchronization jobs in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14234,7 +15961,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status list of synchronization jobs. This is a legacy operation.</para>
+        /// <para>Queries the status list of synchronization jobs in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14296,7 +16023,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status list of synchronization jobs. This is a legacy operation.</para>
+        /// <para>Queries the status list of synchronization jobs in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14314,7 +16041,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status list of synchronization jobs. This is a legacy operation.</para>
+        /// <para>Queries the status list of synchronization jobs in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14332,7 +16059,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data synchronization instances and the details of each instance by calling DescribeSynchronizationJobs.</para>
+        /// <para>Queries the list of data synchronization instances and the details of each synchronization instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14406,7 +16133,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data synchronization instances and the details of each instance by calling DescribeSynchronizationJobs.</para>
+        /// <para>Queries the list of data synchronization instances and the details of each synchronization instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14480,7 +16207,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data synchronization instances and the details of each instance by calling DescribeSynchronizationJobs.</para>
+        /// <para>Queries the list of data synchronization instances and the details of each synchronization instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14498,7 +16225,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data synchronization instances and the details of each instance by calling DescribeSynchronizationJobs.</para>
+        /// <para>Queries the list of data synchronization instances and the details of each synchronization instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14516,7 +16243,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.</para>
+        /// <para>Queries the execution status of a legacy task that modifies synchronization objects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14578,7 +16305,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.</para>
+        /// <para>Queries the execution status of a legacy task that modifies synchronization objects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14640,7 +16367,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.</para>
+        /// <para>Queries the execution status of a legacy task that modifies synchronization objects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14658,7 +16385,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.</para>
+        /// <para>Queries the execution status of a legacy task that modifies synchronization objects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14676,7 +16403,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags that are bound to a data migration, data synchronization, or change tracking instance.</para>
+        /// <para>Queries all tags bound to a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14742,7 +16469,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags that are bound to a data migration, data synchronization, or change tracking instance.</para>
+        /// <para>Queries all tags bound to a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14808,7 +16535,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags that are bound to a data migration, data synchronization, or change tracking instance.</para>
+        /// <para>Queries all tags bound to a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14826,7 +16553,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all tags that are bound to a data migration, data synchronization, or change tracking instance.</para>
+        /// <para>Queries all tags bound to a data migration, data synchronization, or change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15020,7 +16747,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a secondary role.</para>
+        /// <para>Removes the secondary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15078,7 +16805,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a secondary role.</para>
+        /// <para>Removes the secondary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15136,7 +16863,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a secondary role.</para>
+        /// <para>Removes the secondary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15154,7 +16881,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a secondary role.</para>
+        /// <para>Removes the secondary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15172,14 +16899,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initializes a built-in account in a node of an active geo-redundancy database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
+        /// <para>Initializes a built-in account in a node of a global active-active database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The unit node must be an ApsaraDB RDS for MySQL instance or a self-managed MySQL database connected through Cloud Enterprise Network (CEN).</description></item>
-        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of an active geo-redundancy database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
+        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of a global active-active database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15246,14 +16973,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initializes a built-in account in a node of an active geo-redundancy database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
+        /// <para>Initializes a built-in account in a node of a global active-active database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The unit node must be an ApsaraDB RDS for MySQL instance or a self-managed MySQL database connected through Cloud Enterprise Network (CEN).</description></item>
-        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of an active geo-redundancy database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
+        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of a global active-active database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15320,14 +17047,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initializes a built-in account in a node of an active geo-redundancy database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
+        /// <para>Initializes a built-in account in a node of a global active-active database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The unit node must be an ApsaraDB RDS for MySQL instance or a self-managed MySQL database connected through Cloud Enterprise Network (CEN).</description></item>
-        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of an active geo-redundancy database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
+        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of a global active-active database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15346,14 +17073,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initializes a built-in account in a node of an active geo-redundancy database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
+        /// <para>Initializes a built-in account in a node of a global active-active database cluster. Data Transmission Service (DTS) uses this account to connect to the node and perform synchronization tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
         /// <item><description>The unit node must be an ApsaraDB RDS for MySQL instance or a self-managed MySQL database connected through Cloud Enterprise Network (CEN).</description></item>
-        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of an active geo-redundancy database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
+        /// <item><description>This operation initializes a built-in account named rdsdt_dtsacct in a unit node of a global active-active database cluster. DTS uses this account to connect to the node and perform synchronization tasks.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15372,7 +17099,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all clusters created by the current user. You can also filter specific clusters based on specified conditions.</para>
+        /// <para>Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15450,7 +17177,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all clusters created by the current user. You can also filter specific clusters based on specified conditions.</para>
+        /// <para>Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15528,7 +17255,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all clusters created by the current user. You can also filter specific clusters based on specified conditions.</para>
+        /// <para>Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15546,7 +17273,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all clusters created by the current user. You can also filter specific clusters based on specified conditions.</para>
+        /// <para>Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15564,7 +17291,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the JobStep list</para>
+        /// <para>Queries the list of task steps for a DTS migration or synchronization node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15618,7 +17345,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the JobStep list</para>
+        /// <para>Queries the list of task steps for a DTS migration or synchronization node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15672,7 +17399,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the JobStep list</para>
+        /// <para>Queries the list of task steps for a DTS migration or synchronization node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15690,7 +17417,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query the JobStep list</para>
+        /// <para>Queries the list of task steps for a DTS migration or synchronization node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15708,12 +17435,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances. You can also query the instances bound to specific tags.</para>
+        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances, or queries the instances bound to specific tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>***.</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -15775,12 +17502,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances. You can also query the instances bound to specific tags.</para>
+        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances, or queries the instances bound to specific tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>***.</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -15842,12 +17569,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances. You can also query the instances bound to specific tags.</para>
+        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances, or queries the instances bound to specific tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>***.</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -15865,12 +17592,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances. You can also query the instances bound to specific tags.</para>
+        /// <para>Queries the tags bound to data migration, data synchronization, and change tracking instances, or queries the instances bound to specific tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>***.</para>
+        /// <hr>
         /// </description>
         /// 
         /// <param name="request">
@@ -15888,7 +17615,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of a consumer group in a change tracking channel (new version).</para>
+        /// <para>Modifies the information about a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15958,7 +17685,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of a consumer group in a change tracking channel (new version).</para>
+        /// <para>Modifies the information about a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16028,7 +17755,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of a consumer group in a change tracking channel (new version).</para>
+        /// <para>Modifies the information about a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16046,7 +17773,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the information of a consumer group in a change tracking channel (new version).</para>
+        /// <para>Modifies the information about a consumer group in a change tracking channel.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16064,7 +17791,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a consumer group. This is a legacy operation.</para>
+        /// <para>Modifies the password of a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16142,7 +17869,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a consumer group. This is a legacy operation.</para>
+        /// <para>Modifies the password of a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16220,7 +17947,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a consumer group. This is a legacy operation.</para>
+        /// <para>Modifies the password of a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16238,7 +17965,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a consumer group. This is a legacy operation.</para>
+        /// <para>Modifies the password of a consumer group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16256,7 +17983,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the consumption checkpoint of a change tracking instance channel.</para>
+        /// <para>Modifies the consumption checkpoint of a channel for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16318,7 +18045,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the consumption checkpoint of a change tracking instance channel.</para>
+        /// <para>Modifies the consumption checkpoint of a channel for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16380,7 +18107,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the consumption checkpoint of a change tracking instance channel.</para>
+        /// <para>Modifies the consumption checkpoint of a channel for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16398,7 +18125,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the consumption checkpoint of a change tracking instance channel.</para>
+        /// <para>Modifies the consumption checkpoint of a channel for a change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16416,12 +18143,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a dedicated cluster by calling the ModifyDedicatedCluster operation.</para>
+        /// <para>Modifies the configuration of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only the overcommit ratio can be modified.</para>
+        /// <para>Currently, only the oversubscription ratio can be modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16487,12 +18214,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a dedicated cluster by calling the ModifyDedicatedCluster operation.</para>
+        /// <para>Modifies the configuration of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only the overcommit ratio can be modified.</para>
+        /// <para>Currently, only the oversubscription ratio can be modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16558,12 +18285,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a dedicated cluster by calling the ModifyDedicatedCluster operation.</para>
+        /// <para>Modifies the configuration of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only the overcommit ratio can be modified.</para>
+        /// <para>Currently, only the oversubscription ratio can be modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16581,12 +18308,12 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a dedicated cluster by calling the ModifyDedicatedCluster operation.</para>
+        /// <para>Modifies the configuration of a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only the overcommit ratio can be modified.</para>
+        /// <para>Currently, only the oversubscription ratio can be modified.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16604,13 +18331,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a data synchronization task by calling the ModifyDtsJob operation.</para>
+        /// <para>Modifies a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can preconfigure settings in the console as needed, and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can perform the corresponding preconfigurations in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -16658,6 +18385,18 @@ namespace AlibabaCloud.SDK.Dts20200101
             {
                 query["FileOssUrl"] = request.FileOssUrl;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedRestart))
+            {
+                query["NeedRestart"] = request.NeedRestart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OnlineDdlShadowTableRule))
+            {
+                query["OnlineDdlShadowTableRule"] = request.OnlineDdlShadowTableRule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OnlineDdlTrashTableRule))
+            {
+                query["OnlineDdlTrashTableRule"] = request.OnlineDdlTrashTableRule;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -16666,6 +18405,14 @@ namespace AlibabaCloud.SDK.Dts20200101
             {
                 query["ResourceGroupId"] = request.ResourceGroupId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SqlparserDmsOriginalDdl))
+            {
+                query["SqlparserDmsOriginalDdl"] = request.SqlparserDmsOriginalDdl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SqlparserGhostOriginalDdl))
+            {
+                query["SqlparserGhostOriginalDdl"] = request.SqlparserGhostOriginalDdl;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StructureInitialization))
             {
                 query["StructureInitialization"] = request.StructureInitialization;
@@ -16673,6 +18420,14 @@ namespace AlibabaCloud.SDK.Dts20200101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SynchronizationDirection))
             {
                 query["SynchronizationDirection"] = request.SynchronizationDirection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WhitelistDmsOnlineDdlEnable))
+            {
+                query["WhitelistDmsOnlineDdlEnable"] = request.WhitelistDmsOnlineDdlEnable;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WhitelistGhostOnlineDdlEnable))
+            {
+                query["WhitelistGhostOnlineDdlEnable"] = request.WhitelistGhostOnlineDdlEnable;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZeroEtlJob))
             {
@@ -16721,13 +18476,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a data synchronization task by calling the ModifyDtsJob operation.</para>
+        /// <para>Modifies a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can preconfigure settings in the console as needed, and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can perform the corresponding preconfigurations in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -16775,6 +18530,18 @@ namespace AlibabaCloud.SDK.Dts20200101
             {
                 query["FileOssUrl"] = request.FileOssUrl;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NeedRestart))
+            {
+                query["NeedRestart"] = request.NeedRestart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OnlineDdlShadowTableRule))
+            {
+                query["OnlineDdlShadowTableRule"] = request.OnlineDdlShadowTableRule;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OnlineDdlTrashTableRule))
+            {
+                query["OnlineDdlTrashTableRule"] = request.OnlineDdlTrashTableRule;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -16783,6 +18550,14 @@ namespace AlibabaCloud.SDK.Dts20200101
             {
                 query["ResourceGroupId"] = request.ResourceGroupId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SqlparserDmsOriginalDdl))
+            {
+                query["SqlparserDmsOriginalDdl"] = request.SqlparserDmsOriginalDdl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SqlparserGhostOriginalDdl))
+            {
+                query["SqlparserGhostOriginalDdl"] = request.SqlparserGhostOriginalDdl;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StructureInitialization))
             {
                 query["StructureInitialization"] = request.StructureInitialization;
@@ -16790,6 +18565,14 @@ namespace AlibabaCloud.SDK.Dts20200101
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SynchronizationDirection))
             {
                 query["SynchronizationDirection"] = request.SynchronizationDirection;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WhitelistDmsOnlineDdlEnable))
+            {
+                query["WhitelistDmsOnlineDdlEnable"] = request.WhitelistDmsOnlineDdlEnable;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WhitelistGhostOnlineDdlEnable))
+            {
+                query["WhitelistGhostOnlineDdlEnable"] = request.WhitelistGhostOnlineDdlEnable;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZeroEtlJob))
             {
@@ -16838,13 +18621,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a data synchronization task by calling the ModifyDtsJob operation.</para>
+        /// <para>Modifies a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can preconfigure settings in the console as needed, and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can perform the corresponding preconfigurations in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -16863,13 +18646,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a data synchronization task by calling the ModifyDtsJob operation.</para>
+        /// <para>Modifies a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can preconfigure settings in the console as needed, and then preview the corresponding OpenAPI parameter information to help you specify request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can perform the corresponding preconfigurations in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -16967,7 +18750,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -16975,7 +18758,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 modifyDtsJobReq.FileOssUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             ModifyDtsJobResponse modifyDtsJobResp = ModifyDtsJobWithOptions(modifyDtsJobReq, runtime);
@@ -17063,7 +18846,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -17071,7 +18854,7 @@ namespace AlibabaCloud.SDK.Dts20200101
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 modifyDtsJobReq.FileOssUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             ModifyDtsJobResponse modifyDtsJobResp = await ModifyDtsJobWithOptionsAsync(modifyDtsJobReq, runtime);
@@ -17080,7 +18863,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a DTS task by calling the ModifyDtsJobConfig operation.</para>
+        /// <para>Modifies the parameters of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17138,7 +18921,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a DTS task by calling the ModifyDtsJobConfig operation.</para>
+        /// <para>Modifies the parameters of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17196,7 +18979,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a DTS task by calling the ModifyDtsJobConfig operation.</para>
+        /// <para>Modifies the parameters of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17214,7 +18997,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the parameters of a DTS task by calling the ModifyDtsJobConfig operation.</para>
+        /// <para>Modifies the parameters of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17238,7 +19021,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a migration task is changed from a dedicated cluster to a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
+        /// <para>After a data migration task is changed from running in a dedicated cluster to running in a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17303,7 +19086,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a migration task is changed from a dedicated cluster to a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
+        /// <para>After a data migration task is changed from running in a dedicated cluster to running in a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17368,7 +19151,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a migration task is changed from a dedicated cluster to a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
+        /// <para>After a data migration task is changed from running in a dedicated cluster to running in a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17393,7 +19176,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a migration task is changed from a dedicated cluster to a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
+        /// <para>After a data migration task is changed from running in a dedicated cluster to running in a public cluster, the billing method of the task changes to pay-as-you-go, and billing starts.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17412,14 +19195,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the DU upper limit of a DTS task by calling the ModifyDtsJobDuLimit operation.</para>
+        /// <para>Modifies the DU limit for a task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>DTS instances in a dedicated cluster must support specification changes. By changing the resources consumed by a task at runtime, you can dynamically adjust the number of schedulable tasks in the current cluster, thereby deducting or releasing the total number of DUs in the cluster.</description></item>
-        /// <item><description>Before modifying the DU upper limit of a task, ensure that sufficient resources are available.</description></item>
+        /// <item><description>DTS instances in dedicated clusters support specification upgrades and downgrades. By changing the resources consumed during task execution, you can dynamically adjust the number of schedulable tasks in the cluster, which deducts or releases the total DUs of the cluster.</description></item>
+        /// <item><description>Before modifying the DU limit for a task, ensure that sufficient resources are available.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17478,14 +19261,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the DU upper limit of a DTS task by calling the ModifyDtsJobDuLimit operation.</para>
+        /// <para>Modifies the DU limit for a task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>DTS instances in a dedicated cluster must support specification changes. By changing the resources consumed by a task at runtime, you can dynamically adjust the number of schedulable tasks in the current cluster, thereby deducting or releasing the total number of DUs in the cluster.</description></item>
-        /// <item><description>Before modifying the DU upper limit of a task, ensure that sufficient resources are available.</description></item>
+        /// <item><description>DTS instances in dedicated clusters support specification upgrades and downgrades. By changing the resources consumed during task execution, you can dynamically adjust the number of schedulable tasks in the cluster, which deducts or releases the total DUs of the cluster.</description></item>
+        /// <item><description>Before modifying the DU limit for a task, ensure that sufficient resources are available.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17544,14 +19327,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the DU upper limit of a DTS task by calling the ModifyDtsJobDuLimit operation.</para>
+        /// <para>Modifies the DU limit for a task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>DTS instances in a dedicated cluster must support specification changes. By changing the resources consumed by a task at runtime, you can dynamically adjust the number of schedulable tasks in the current cluster, thereby deducting or releasing the total number of DUs in the cluster.</description></item>
-        /// <item><description>Before modifying the DU upper limit of a task, ensure that sufficient resources are available.</description></item>
+        /// <item><description>DTS instances in dedicated clusters support specification upgrades and downgrades. By changing the resources consumed during task execution, you can dynamically adjust the number of schedulable tasks in the cluster, which deducts or releases the total DUs of the cluster.</description></item>
+        /// <item><description>Before modifying the DU limit for a task, ensure that sufficient resources are available.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17570,14 +19353,14 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the DU upper limit of a DTS task by calling the ModifyDtsJobDuLimit operation.</para>
+        /// <para>Modifies the DU limit for a task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>DTS instances in a dedicated cluster must support specification changes. By changing the resources consumed by a task at runtime, you can dynamically adjust the number of schedulable tasks in the current cluster, thereby deducting or releasing the total number of DUs in the cluster.</description></item>
-        /// <item><description>Before modifying the DU upper limit of a task, ensure that sufficient resources are available.</description></item>
+        /// <item><description>DTS instances in dedicated clusters support specification upgrades and downgrades. By changing the resources consumed during task execution, you can dynamically adjust the number of schedulable tasks in the cluster, which deducts or releases the total DUs of the cluster.</description></item>
+        /// <item><description>Before modifying the DU limit for a task, ensure that sufficient resources are available.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17928,7 +19711,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a DTS task by calling ModifyDtsJobName.</para>
+        /// <para>Modifies the name of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17986,7 +19769,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a DTS task by calling ModifyDtsJobName.</para>
+        /// <para>Modifies the name of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18044,7 +19827,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a DTS task by calling ModifyDtsJobName.</para>
+        /// <para>Modifies the name of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18062,7 +19845,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a DTS task by calling ModifyDtsJobName.</para>
+        /// <para>Modifies the name of a DTS task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18080,7 +19863,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a DTS task (new version).</para>
+        /// <para>Modifies the password of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18154,7 +19937,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a DTS task (new version).</para>
+        /// <para>Modifies the password of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18228,7 +20011,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a DTS task (new version).</para>
+        /// <para>Modifies the password of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18246,7 +20029,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the password of a DTS task (new version).</para>
+        /// <para>Modifies the password of a job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18264,7 +20047,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the migration rate of a data synchronization or migration instance.</para>
+        /// <para>Adjusts the migration rate of a synchronization or migration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18326,7 +20109,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the migration rate of a data synchronization or migration instance.</para>
+        /// <para>Adjusts the migration rate of a synchronization or migration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18388,7 +20171,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the migration rate of a data synchronization or migration instance.</para>
+        /// <para>Adjusts the migration rate of a synchronization or migration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18406,7 +20189,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the migration rate of a data synchronization or migration instance.</para>
+        /// <para>Adjusts the migration rate of a synchronization or migration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18424,7 +20207,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Global Active Database (GAD) instance.</para>
+        /// <para>Modifies the name of a GAD instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18482,7 +20265,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Global Active Database (GAD) instance.</para>
+        /// <para>Modifies the name of a GAD instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18540,7 +20323,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Global Active Database (GAD) instance.</para>
+        /// <para>Modifies the name of a GAD instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18558,7 +20341,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name of a Global Active Database (GAD) instance.</para>
+        /// <para>Modifies the name of a GAD instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18576,7 +20359,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the offset for incremental data writing.</para>
+        /// <para>Modifies the checkpoint for incremental writes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18634,7 +20417,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the offset for incremental data writing.</para>
+        /// <para>Modifies the checkpoint for incremental writes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18692,7 +20475,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the offset for incremental data writing.</para>
+        /// <para>Modifies the checkpoint for incremental writes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18710,7 +20493,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modify the offset for incremental data writing.</para>
+        /// <para>Modifies the checkpoint for incremental writes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18728,13 +20511,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a change tracking task (new version).</para>
+        /// <para>Modifies the subscription objects and data types of a DTS change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required preconfigurations in the console and then preview the corresponding OpenAPI parameter information to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -18809,13 +20592,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a change tracking task (new version).</para>
+        /// <para>Modifies the subscription objects and data types of a DTS change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required preconfigurations in the console and then preview the corresponding OpenAPI parameter information to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -18890,13 +20673,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a change tracking task (new version).</para>
+        /// <para>Modifies the subscription objects and data types of a DTS change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required preconfigurations in the console and then preview the corresponding OpenAPI parameter information to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -18915,13 +20698,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a change tracking task (new version).</para>
+        /// <para>Modifies the subscription objects and data types of a DTS change tracking task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>You can perform the required preconfigurations in the console and then preview the corresponding OpenAPI parameter information to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
+        /// <para>You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -18940,7 +20723,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the subscription objects of a change tracking task. This is a legacy operation.</para>
+        /// <para>Modifies the change tracking objects of a legacy change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19002,7 +20785,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the subscription objects of a change tracking task. This is a legacy operation.</para>
+        /// <para>Modifies the change tracking objects of a legacy change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19064,7 +20847,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the subscription objects of a change tracking task. This is a legacy operation.</para>
+        /// <para>Modifies the change tracking objects of a legacy change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19082,7 +20865,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the subscription objects of a change tracking task. This is a legacy operation.</para>
+        /// <para>Modifies the change tracking objects of a legacy change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19100,7 +20883,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the synchronization objects in a data synchronization job instance. This is a legacy operation.</para>
+        /// <para>Modifies the synchronization objects in a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19168,7 +20951,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the synchronization objects in a data synchronization job instance. This is a legacy operation.</para>
+        /// <para>Modifies the synchronization objects in a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19236,7 +21019,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the synchronization objects in a data synchronization job instance. This is a legacy operation.</para>
+        /// <para>Modifies the synchronization objects in a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19254,7 +21037,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the synchronization objects in a data synchronization job instance. This is a legacy operation.</para>
+        /// <para>Modifies the synchronization objects in a legacy data synchronization job instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19272,7 +21055,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Prechecks an order for creating a Global Active Database (GAD) instance group.</para>
+        /// <para>Prechecks the creation of a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19358,7 +21141,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Prechecks an order for creating a Global Active Database (GAD) instance group.</para>
+        /// <para>Prechecks the creation of a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19444,7 +21227,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Prechecks an order for creating a Global Active Database (GAD) instance group.</para>
+        /// <para>Prechecks the creation of a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19462,7 +21245,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Prechecks an order for creating a Global Active Database (GAD) instance group.</para>
+        /// <para>Prechecks the creation of a GAD order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19480,7 +21263,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Promote a geo-disaster recovery instance from the secondary role to the primary role</para>
+        /// <para>Promotes a secondary geo-disaster recovery instance to the primary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19538,7 +21321,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Promote a geo-disaster recovery instance from the secondary role to the primary role</para>
+        /// <para>Promotes a secondary geo-disaster recovery instance to the primary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19596,7 +21379,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Promote a geo-disaster recovery instance from the secondary role to the primary role</para>
+        /// <para>Promotes a secondary geo-disaster recovery instance to the primary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19614,7 +21397,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Promote a geo-disaster recovery instance from the secondary role to the primary role</para>
+        /// <para>Promotes a secondary geo-disaster recovery instance to the primary role.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19632,7 +21415,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a DTS instance. This operation is applicable only to subscription DTS instances.</para>
+        /// <para>Renews a Data Transmission Service (DTS) instance. This operation is applicable only to subscription DTS instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19694,7 +21477,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a DTS instance. This operation is applicable only to subscription DTS instances.</para>
+        /// <para>Renews a Data Transmission Service (DTS) instance. This operation is applicable only to subscription DTS instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19756,7 +21539,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a DTS instance. This operation is applicable only to subscription DTS instances.</para>
+        /// <para>Renews a Data Transmission Service (DTS) instance. This operation is applicable only to subscription DTS instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19774,7 +21557,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Renews a DTS instance. This operation is applicable only to subscription DTS instances.</para>
+        /// <para>Renews a Data Transmission Service (DTS) instance. This operation is applicable only to subscription DTS instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19798,7 +21581,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After the configuration of a data synchronization or change tracking task is cleared, the original task is deleted. DTS creates a new unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
+        /// <para>After you clear the configurations of a data synchronization or change tracking task, the original task is deleted and DTS creates an unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -19863,7 +21646,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After the configuration of a data synchronization or change tracking task is cleared, the original task is deleted. DTS creates a new unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
+        /// <para>After you clear the configurations of a data synchronization or change tracking task, the original task is deleted and DTS creates an unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -19928,7 +21711,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After the configuration of a data synchronization or change tracking task is cleared, the original task is deleted. DTS creates a new unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
+        /// <para>After you clear the configurations of a data synchronization or change tracking task, the original task is deleted and DTS creates an unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -19953,7 +21736,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After the configuration of a data synchronization or change tracking task is cleared, the original task is deleted. DTS creates a new unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
+        /// <para>After you clear the configurations of a data synchronization or change tracking task, the original task is deleted and DTS creates an unconfigured task. You must call the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to reconfigure the task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -19972,13 +21755,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the configuration of a data synchronization task.</para>
+        /// <para>Clears the configurations of a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you reset the configuration of a data synchronization task, the original synchronization task is released. You must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task before you can start the task.</para>
+        /// <para>After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -20041,13 +21824,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the configuration of a data synchronization task.</para>
+        /// <para>Clears the configurations of a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you reset the configuration of a data synchronization task, the original synchronization task is released. You must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task before you can start the task.</para>
+        /// <para>After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -20110,13 +21893,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the configuration of a data synchronization task.</para>
+        /// <para>Clears the configurations of a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you reset the configuration of a data synchronization task, the original synchronization task is released. You must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task before you can start the task.</para>
+        /// <para>After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -20135,13 +21918,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the configuration of a data synchronization task.</para>
+        /// <para>Clears the configurations of a data synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you reset the configuration of a data synchronization task, the original synchronization task is released. You must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task before you can start the task.</para>
+        /// <para>After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <b>ConfigureSynchronizationJob</b> operation to reconfigure the synchronization task.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -20304,7 +22087,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the precheck for a legacy data migration or synchronization task.</para>
+        /// <para>Skips precheck items in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20358,7 +22141,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the precheck for a legacy data migration or synchronization task.</para>
+        /// <para>Skips precheck items in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20412,7 +22195,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the precheck for a legacy data migration or synchronization task.</para>
+        /// <para>Skips precheck items in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20430,7 +22213,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips the precheck for a legacy data migration or synchronization task.</para>
+        /// <para>Skips precheck items in the legacy version.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20448,7 +22231,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips tables that do not need to be synchronized during the full data synchronization phase.</para>
+        /// <para>Skips tables that do not need to be synchronized during the full data phase.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20506,7 +22289,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips tables that do not need to be synchronized during the full data synchronization phase.</para>
+        /// <para>Skips tables that do not need to be synchronized during the full data phase.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20564,7 +22347,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips tables that do not need to be synchronized during the full data synchronization phase.</para>
+        /// <para>Skips tables that do not need to be synchronized during the full data phase.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20582,7 +22365,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Skips tables that do not need to be synchronized during the full data synchronization phase.</para>
+        /// <para>Skips tables that do not need to be synchronized during the full data phase.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20600,7 +22383,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suppresses or unsuppresses precheck alert items.</para>
+        /// <para>Skips or unskips precheck alert items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20666,7 +22449,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suppresses or unsuppresses precheck alert items.</para>
+        /// <para>Skips or unskips precheck alert items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20732,7 +22515,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suppresses or unsuppresses precheck alert items.</para>
+        /// <para>Skips or unskips precheck alert items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20750,7 +22533,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suppresses or unsuppresses precheck alert items.</para>
+        /// <para>Skips or unskips precheck alert items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20768,7 +22551,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a data migration, data synchronization, or change tracking task by calling the StartDtsJob operation.</para>
+        /// <para>Starts a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20830,7 +22613,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a data migration, data synchronization, or change tracking task by calling the StartDtsJob operation.</para>
+        /// <para>Starts a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20892,7 +22675,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a data migration, data synchronization, or change tracking task by calling the StartDtsJob operation.</para>
+        /// <para>Starts a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20910,7 +22693,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a data migration, data synchronization, or change tracking task by calling the StartDtsJob operation.</para>
+        /// <para>Starts a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21380,7 +23163,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts the channel of a change tracking instance. This is a legacy operation.</para>
+        /// <para>Starts the channel for a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21438,7 +23221,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts the channel of a change tracking instance. This is a legacy operation.</para>
+        /// <para>Starts the channel for a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21496,7 +23279,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts the channel of a change tracking instance. This is a legacy operation.</para>
+        /// <para>Starts the channel for a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21514,7 +23297,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts the channel of a change tracking instance. This is a legacy operation.</para>
+        /// <para>Starts the channel for a legacy change tracking instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21692,7 +23475,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a cluster by calling the StopDedicatedCluster operation.</para>
+        /// <para>Releases a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21754,7 +23537,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a cluster by calling the StopDedicatedCluster operation.</para>
+        /// <para>Releases a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21816,7 +23599,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a cluster by calling the StopDedicatedCluster operation.</para>
+        /// <para>Releases a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21834,7 +23617,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Releases a cluster by calling the StopDedicatedCluster operation.</para>
+        /// <para>Releases a dedicated cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21852,7 +23635,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a data migration, data synchronization, or change tracking task by calling StopDtsJob.</para>
+        /// <para>Stops a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21914,7 +23697,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a data migration, data synchronization, or change tracking task by calling StopDtsJob.</para>
+        /// <para>Stops a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21976,7 +23759,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a data migration, data synchronization, or change tracking task by calling StopDtsJob.</para>
+        /// <para>Stops a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21994,7 +23777,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a data migration, data synchronization, or change tracking task by calling StopDtsJob.</para>
+        /// <para>Stops a data migration, data synchronization, or change tracking task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22012,7 +23795,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops multiple DTS tasks at a time.</para>
+        /// <para>Stops multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22066,7 +23849,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops multiple DTS tasks at a time.</para>
+        /// <para>Stops multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22120,7 +23903,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops multiple DTS tasks at a time.</para>
+        /// <para>Stops multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22138,7 +23921,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops multiple DTS tasks at a time.</para>
+        /// <para>Stops multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22156,7 +23939,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Ends a data migration task that is in a migration state.</para>
+        /// <para>Ends a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22218,7 +24001,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Ends a data migration task that is in a migration state.</para>
+        /// <para>Ends a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22280,7 +24063,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Ends a data migration task that is in a migration state.</para>
+        /// <para>Ends a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22298,7 +24081,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Ends a data migration task that is in a migration state.</para>
+        /// <para>Ends a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22316,7 +24099,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of tables migrated in a Data Transmission Service (DTS) data migration or synchronization task.</para>
+        /// <para>Queries the number of migrated tables in a Data Transmission Service (DTS) data migration or synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22386,7 +24169,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of tables migrated in a Data Transmission Service (DTS) data migration or synchronization task.</para>
+        /// <para>Queries the number of migrated tables in a Data Transmission Service (DTS) data migration or synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22456,7 +24239,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of tables migrated in a Data Transmission Service (DTS) data migration or synchronization task.</para>
+        /// <para>Queries the number of migrated tables in a Data Transmission Service (DTS) data migration or synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22474,7 +24257,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of tables migrated in a Data Transmission Service (DTS) data migration or synchronization task.</para>
+        /// <para>Queries the number of migrated tables in a Data Transmission Service (DTS) data migration or synchronization task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22492,7 +24275,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support the suspend capability. Do not call this operation on change tracking instances.</para>
+        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support suspension. Do not call this operation on change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22559,7 +24342,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support the suspend capability. Do not call this operation on change tracking instances.</para>
+        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support suspension. Do not call this operation on change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22626,7 +24409,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support the suspend capability. Do not call this operation on change tracking instances.</para>
+        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support suspension. Do not call this operation on change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22649,7 +24432,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support the suspend capability. Do not call this operation on change tracking instances.</para>
+        /// <para>Suspends a data migration or synchronization task. Change tracking tasks are not supported. Change tracking instances do not support suspension. Do not call this operation on change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -22672,7 +24455,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends multiple DTS tasks at a time.</para>
+        /// <para>Pauses multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22726,7 +24509,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends multiple DTS tasks at a time.</para>
+        /// <para>Pauses multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22780,7 +24563,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends multiple DTS tasks at a time.</para>
+        /// <para>Pauses multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22798,7 +24581,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends multiple DTS tasks at a time.</para>
+        /// <para>Pauses multiple DTS tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22816,7 +24599,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration task that is in progress.</para>
+        /// <para>Pauses a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22878,7 +24661,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration task that is in progress.</para>
+        /// <para>Pauses a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22940,7 +24723,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration task that is in progress.</para>
+        /// <para>Pauses a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22958,7 +24741,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Suspends a data migration task that is in progress.</para>
+        /// <para>Pauses a data migration task that is in the migrating state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22976,19 +24759,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a data synchronization task that is in the Synchronizing state.</para>
+        /// <para>Suspends a data synchronization task that is in the synchronizing state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When you call this operation, the synchronization task must be in the Synchronizing state.</description></item>
+        /// <item><description>When you call this operation, the data synchronization task must be in the Synchronizing state.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A synchronization task cannot be paused for more than 6 hours. Otherwise, the task cannot be restarted.</description></item>
-        /// <item><description>DTS continues to charge fees for a pay-as-you-go synchronization task even if the task is paused. This is because DTS only pauses writing data to the destination instance but continues to pull logs from the source instance to ensure quick resumption when the task is restarted. Therefore, the task still consumes resources such as bandwidth of the source database.</description></item>
+        /// <item><description>You can suspend a data synchronization task for up to 6 hours. If the suspension exceeds 6 hours, the task cannot be restarted.</description></item>
+        /// <item><description>You are still charged for a pay-as-you-go data synchronization task even when it is suspended. This is because DTS only stops writing data to the destination database but continues to pull logs from the source database to ensure fast recovery after the task is restarted. As a result, the task still consumes resources such as the bandwidth of the source database.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23051,19 +24834,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a data synchronization task that is in the Synchronizing state.</para>
+        /// <para>Suspends a data synchronization task that is in the synchronizing state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When you call this operation, the synchronization task must be in the Synchronizing state.</description></item>
+        /// <item><description>When you call this operation, the data synchronization task must be in the Synchronizing state.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A synchronization task cannot be paused for more than 6 hours. Otherwise, the task cannot be restarted.</description></item>
-        /// <item><description>DTS continues to charge fees for a pay-as-you-go synchronization task even if the task is paused. This is because DTS only pauses writing data to the destination instance but continues to pull logs from the source instance to ensure quick resumption when the task is restarted. Therefore, the task still consumes resources such as bandwidth of the source database.</description></item>
+        /// <item><description>You can suspend a data synchronization task for up to 6 hours. If the suspension exceeds 6 hours, the task cannot be restarted.</description></item>
+        /// <item><description>You are still charged for a pay-as-you-go data synchronization task even when it is suspended. This is because DTS only stops writing data to the destination database but continues to pull logs from the source database to ensure fast recovery after the task is restarted. As a result, the task still consumes resources such as the bandwidth of the source database.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23126,19 +24909,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a data synchronization task that is in the Synchronizing state.</para>
+        /// <para>Suspends a data synchronization task that is in the synchronizing state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When you call this operation, the synchronization task must be in the Synchronizing state.</description></item>
+        /// <item><description>When you call this operation, the data synchronization task must be in the Synchronizing state.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A synchronization task cannot be paused for more than 6 hours. Otherwise, the task cannot be restarted.</description></item>
-        /// <item><description>DTS continues to charge fees for a pay-as-you-go synchronization task even if the task is paused. This is because DTS only pauses writing data to the destination instance but continues to pull logs from the source instance to ensure quick resumption when the task is restarted. Therefore, the task still consumes resources such as bandwidth of the source database.</description></item>
+        /// <item><description>You can suspend a data synchronization task for up to 6 hours. If the suspension exceeds 6 hours, the task cannot be restarted.</description></item>
+        /// <item><description>You are still charged for a pay-as-you-go data synchronization task even when it is suspended. This is because DTS only stops writing data to the destination database but continues to pull logs from the source database to ensure fast recovery after the task is restarted. As a result, the task still consumes resources such as the bandwidth of the source database.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23157,19 +24940,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a data synchronization task that is in the Synchronizing state.</para>
+        /// <para>Suspends a data synchronization task that is in the synchronizing state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>When you call this operation, the synchronization task must be in the Synchronizing state.</description></item>
+        /// <item><description>When you call this operation, the data synchronization task must be in the Synchronizing state.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A synchronization task cannot be paused for more than 6 hours. Otherwise, the task cannot be restarted.</description></item>
-        /// <item><description>DTS continues to charge fees for a pay-as-you-go synchronization task even if the task is paused. This is because DTS only pauses writing data to the destination instance but continues to pull logs from the source instance to ensure quick resumption when the task is restarted. Therefore, the task still consumes resources such as bandwidth of the source database.</description></item>
+        /// <item><description>You can suspend a data synchronization task for up to 6 hours. If the suspension exceeds 6 hours, the task cannot be restarted.</description></item>
+        /// <item><description>You are still charged for a pay-as-you-go data synchronization task even when it is suspended. This is because DTS only stops writing data to the destination database but continues to pull logs from the source database to ensure fast recovery after the task is restarted. As a result, the task still consumes resources such as the bandwidth of the source database.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23188,7 +24971,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs physical migration of an MSSQL database to Alibaba Cloud.</para>
+        /// <para>Migrates an SQL Server database to the cloud by using physical migration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23246,7 +25029,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs physical migration of an MSSQL database to Alibaba Cloud.</para>
+        /// <para>Migrates an SQL Server database to the cloud by using physical migration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23304,7 +25087,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs physical migration of an MSSQL database to Alibaba Cloud.</para>
+        /// <para>Migrates an SQL Server database to the cloud by using physical migration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23322,7 +25105,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs physical migration of an MSSQL database to Alibaba Cloud.</para>
+        /// <para>Migrates an SQL Server database to the cloud by using physical migration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23716,7 +25499,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a DTS instance.</para>
+        /// <para>Upgrades the specifications of a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -23727,7 +25510,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.</description></item>
+        /// <item><description>If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23790,7 +25573,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a DTS instance.</para>
+        /// <para>Upgrades the specifications of a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -23801,7 +25584,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.</description></item>
+        /// <item><description>If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23864,7 +25647,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a DTS instance.</para>
+        /// <para>Upgrades the specifications of a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -23875,7 +25658,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.</description></item>
+        /// <item><description>If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23894,7 +25677,7 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades or downgrades the specifications of a DTS instance.</para>
+        /// <para>Upgrades the specifications of a DTS instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -23905,7 +25688,7 @@ namespace AlibabaCloud.SDK.Dts20200101
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.</description></item>
+        /// <item><description>If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23924,18 +25707,18 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the payment method of a DTS instance.</para>
+        /// <para>Modifies the billing method of a Data Transmission Service (DTS) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
-        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS) before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS) before you call this operation.</para>
         /// <list type="bullet">
-        /// <item><description>To avoid resource waste, confirm the payment method transformation before you perform the operation.</description></item>
-        /// <item><description>Data migration instances support only the pay-as-you-go billing method. No transformation is required.
+        /// <item><description>To avoid resource waste, confirm the operation before you change the billing method of an instance.</description></item>
+        /// <item><description>Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>Serverless instances do not support payment method transformation.</description></item>
+        /// <item><description>You cannot change the billing method of serverless instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24014,18 +25797,18 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the payment method of a DTS instance.</para>
+        /// <para>Modifies the billing method of a Data Transmission Service (DTS) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
-        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS) before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS) before you call this operation.</para>
         /// <list type="bullet">
-        /// <item><description>To avoid resource waste, confirm the payment method transformation before you perform the operation.</description></item>
-        /// <item><description>Data migration instances support only the pay-as-you-go billing method. No transformation is required.
+        /// <item><description>To avoid resource waste, confirm the operation before you change the billing method of an instance.</description></item>
+        /// <item><description>Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>Serverless instances do not support payment method transformation.</description></item>
+        /// <item><description>You cannot change the billing method of serverless instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24104,18 +25887,18 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the payment method of a DTS instance.</para>
+        /// <para>Modifies the billing method of a Data Transmission Service (DTS) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
-        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS) before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS) before you call this operation.</para>
         /// <list type="bullet">
-        /// <item><description>To avoid resource waste, confirm the payment method transformation before you perform the operation.</description></item>
-        /// <item><description>Data migration instances support only the pay-as-you-go billing method. No transformation is required.
+        /// <item><description>To avoid resource waste, confirm the operation before you change the billing method of an instance.</description></item>
+        /// <item><description>Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>Serverless instances do not support payment method transformation.</description></item>
+        /// <item><description>You cannot change the billing method of serverless instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24134,18 +25917,18 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the payment method of a DTS instance.</para>
+        /// <para>Modifies the billing method of a Data Transmission Service (DTS) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
-        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS) before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS) before you call this operation.</para>
         /// <list type="bullet">
-        /// <item><description>To avoid resource waste, confirm the payment method transformation before you perform the operation.</description></item>
-        /// <item><description>Data migration instances support only the pay-as-you-go billing method. No transformation is required.
+        /// <item><description>To avoid resource waste, confirm the operation before you change the billing method of an instance.</description></item>
+        /// <item><description>Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>Serverless instances do not support payment method transformation.</description></item>
+        /// <item><description>You cannot change the billing method of serverless instances.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24164,13 +25947,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from data migration, synchronization, and change tracking instances.</para>
+        /// <para>Removes tags from data migration, data synchronization, and change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a tag is unbound from an instance, the tag is automatically deleted if it is not bound to any other instance.</para>
+        /// <para>If a tag is removed from an instance and is not attached to any other instances, the tag is automatically deleted.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24233,13 +26016,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from data migration, synchronization, and change tracking instances.</para>
+        /// <para>Removes tags from data migration, data synchronization, and change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a tag is unbound from an instance, the tag is automatically deleted if it is not bound to any other instance.</para>
+        /// <para>If a tag is removed from an instance and is not attached to any other instances, the tag is automatically deleted.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24302,13 +26085,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from data migration, synchronization, and change tracking instances.</para>
+        /// <para>Removes tags from data migration, data synchronization, and change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a tag is unbound from an instance, the tag is automatically deleted if it is not bound to any other instance.</para>
+        /// <para>If a tag is removed from an instance and is not attached to any other instances, the tag is automatically deleted.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24327,13 +26110,13 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from data migration, synchronization, and change tracking instances.</para>
+        /// <para>Removes tags from data migration, data synchronization, and change tracking instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After a tag is unbound from an instance, the tag is automatically deleted if it is not bound to any other instance.</para>
+        /// <para>If a tag is removed from an instance and is not attached to any other instances, the tag is automatically deleted.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24352,19 +26135,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the synchronization topology of a DTS data synchronization instance from one-way synchronization to two-way synchronization.</para>
+        /// <para>Upgrades the synchronization topology of a data synchronization instance from one-way synchronization to two-way synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS.
-        /// &lt;props=&quot;intl&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS.
-        /// Before you begin:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The database type of both the source instance and the destination instance of the data synchronization node must be <b>MySQL</b>.</description></item>
+        /// <item><description>The database engines of the source instance and destination instance for the data synchronization node must be <b>MySQL</b>.</description></item>
         /// <item><description>The synchronization topology of the data synchronization node must be <b>one-way synchronization</b>.</description></item>
-        /// <item><description>The data synchronization node must be in the <b>Synchronizing</b> state.</description></item>
-        /// <item><description>During the upgrade, data synchronization may experience a latency of approximately 5 seconds. Perform this operation during off-peak hours.</description></item>
+        /// <item><description>The status of the data synchronization node must be <b>Synchronizing</b>.</description></item>
+        /// <item><description>Data synchronization may be delayed by about 5 seconds while the upgrade takes effect. Perform this operation during off-peak hours.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24419,19 +26202,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the synchronization topology of a DTS data synchronization instance from one-way synchronization to two-way synchronization.</para>
+        /// <para>Upgrades the synchronization topology of a data synchronization instance from one-way synchronization to two-way synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS.
-        /// &lt;props=&quot;intl&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS.
-        /// Before you begin:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The database type of both the source instance and the destination instance of the data synchronization node must be <b>MySQL</b>.</description></item>
+        /// <item><description>The database engines of the source instance and destination instance for the data synchronization node must be <b>MySQL</b>.</description></item>
         /// <item><description>The synchronization topology of the data synchronization node must be <b>one-way synchronization</b>.</description></item>
-        /// <item><description>The data synchronization node must be in the <b>Synchronizing</b> state.</description></item>
-        /// <item><description>During the upgrade, data synchronization may experience a latency of approximately 5 seconds. Perform this operation during off-peak hours.</description></item>
+        /// <item><description>The status of the data synchronization node must be <b>Synchronizing</b>.</description></item>
+        /// <item><description>Data synchronization may be delayed by about 5 seconds while the upgrade takes effect. Perform this operation during off-peak hours.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24486,19 +26269,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the synchronization topology of a DTS data synchronization instance from one-way synchronization to two-way synchronization.</para>
+        /// <para>Upgrades the synchronization topology of a data synchronization instance from one-way synchronization to two-way synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS.
-        /// &lt;props=&quot;intl&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS.
-        /// Before you begin:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The database type of both the source instance and the destination instance of the data synchronization node must be <b>MySQL</b>.</description></item>
+        /// <item><description>The database engines of the source instance and destination instance for the data synchronization node must be <b>MySQL</b>.</description></item>
         /// <item><description>The synchronization topology of the data synchronization node must be <b>one-way synchronization</b>.</description></item>
-        /// <item><description>The data synchronization node must be in the <b>Synchronizing</b> state.</description></item>
-        /// <item><description>During the upgrade, data synchronization may experience a latency of approximately 5 seconds. Perform this operation during off-peak hours.</description></item>
+        /// <item><description>The status of the data synchronization node must be <b>Synchronizing</b>.</description></item>
+        /// <item><description>Data synchronization may be delayed by about 5 seconds while the upgrade takes effect. Perform this operation during off-peak hours.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24517,19 +26300,19 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the synchronization topology of a DTS data synchronization instance from one-way synchronization to two-way synchronization.</para>
+        /// <para>Upgrades the synchronization topology of a data synchronization instance from one-way synchronization to two-way synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS.
-        /// &lt;props=&quot;intl&quot;&gt;Before you use this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS.
-        /// Before you begin:</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of ApsaraDB DTS before you call this operation.
+        /// When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>The database type of both the source instance and the destination instance of the data synchronization node must be <b>MySQL</b>.</description></item>
+        /// <item><description>The database engines of the source instance and destination instance for the data synchronization node must be <b>MySQL</b>.</description></item>
         /// <item><description>The synchronization topology of the data synchronization node must be <b>one-way synchronization</b>.</description></item>
-        /// <item><description>The data synchronization node must be in the <b>Synchronizing</b> state.</description></item>
-        /// <item><description>During the upgrade, data synchronization may experience a latency of approximately 5 seconds. Perform this operation during off-peak hours.</description></item>
+        /// <item><description>The status of the data synchronization node must be <b>Synchronizing</b>.</description></item>
+        /// <item><description>Data synchronization may be delayed by about 5 seconds while the upgrade takes effect. Perform this operation during off-peak hours.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24548,15 +26331,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IP addresses of DTS servers by calling the WhiteIpList operation.</para>
+        /// <para>Queries the IP addresses of Data Transmission Service (DTS) servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database for migration, synchronization, or subscribe</a>.
-        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database</a>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database</a>.
+        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database</a>.</para>
         /// <remarks>
-        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or ApsaraDB for MongoDB) or a <b>self-managed database hosted on ECS</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you click <b>Authorize Whitelist and Proceed to Next Step</b> during the configuration of the source or destination instance. You do not need to manually add the IP addresses.</para>
+        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or MongoDB) or a <b>self-managed database on an ECS instance</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click <b>Authorize Whitelist and Proceed to Next Step</b>. You do not need to manually add the IP addresses.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24659,15 +26442,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IP addresses of DTS servers by calling the WhiteIpList operation.</para>
+        /// <para>Queries the IP addresses of Data Transmission Service (DTS) servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database for migration, synchronization, or subscribe</a>.
-        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database</a>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database</a>.
+        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database</a>.</para>
         /// <remarks>
-        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or ApsaraDB for MongoDB) or a <b>self-managed database hosted on ECS</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you click <b>Authorize Whitelist and Proceed to Next Step</b> during the configuration of the source or destination instance. You do not need to manually add the IP addresses.</para>
+        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or MongoDB) or a <b>self-managed database on an ECS instance</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click <b>Authorize Whitelist and Proceed to Next Step</b>. You do not need to manually add the IP addresses.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24770,15 +26553,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IP addresses of DTS servers by calling the WhiteIpList operation.</para>
+        /// <para>Queries the IP addresses of Data Transmission Service (DTS) servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database for migration, synchronization, or subscribe</a>.
-        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database</a>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database</a>.
+        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database</a>.</para>
         /// <remarks>
-        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or ApsaraDB for MongoDB) or a <b>self-managed database hosted on ECS</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you click <b>Authorize Whitelist and Proceed to Next Step</b> during the configuration of the source or destination instance. You do not need to manually add the IP addresses.</para>
+        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or MongoDB) or a <b>self-managed database on an ECS instance</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click <b>Authorize Whitelist and Proceed to Next Step</b>. You do not need to manually add the IP addresses.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24797,15 +26580,15 @@ namespace AlibabaCloud.SDK.Dts20200101
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the IP addresses of DTS servers by calling the WhiteIpList operation.</para>
+        /// <para>Queries the IP addresses of Data Transmission Service (DTS) servers.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database for migration, synchronization, or subscribe</a>.
-        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB database</b>, you need to invoke this operation to query the IP addresses of DTS servers, and then add the returned IP addresses to the security settings (typically the firewall) of the source or destination instance. For more information about how to add IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the whitelist of a self-managed database</a>.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database</a>.
+        /// &lt;props=&quot;intl&quot;&gt;If the <b>source or destination instance</b> is a <b>self-managed database</b> or a <b>third-party ApsaraDB</b>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database</a>.</para>
         /// <remarks>
-        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or ApsaraDB for MongoDB) or a <b>self-managed database hosted on ECS</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you click <b>Authorize Whitelist and Proceed to Next Step</b> during the configuration of the source or destination instance. You do not need to manually add the IP addresses.</para>
+        /// <para>If the <b>source or destination database</b> is an <b>Alibaba Cloud database instance</b> (such as ApsaraDB RDS or MongoDB) or a <b>self-managed database on an ECS instance</b>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click <b>Authorize Whitelist and Proceed to Next Step</b>. You do not need to manually add the IP addresses.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24820,6 +26603,30 @@ namespace AlibabaCloud.SDK.Dts20200101
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await WhiteIpListWithOptionsAsync(request, runtime);
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }

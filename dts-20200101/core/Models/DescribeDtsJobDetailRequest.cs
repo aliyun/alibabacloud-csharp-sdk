@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeDtsJobDetailRequest : TeaModel {
+        /// <summary>
+        /// <para>The output type of the migration object information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>NONE</para>
+        /// </summary>
         [NameInMap("DbObjectOutputType")]
         [Validation(Required=false)]
         public string DbObjectOutputType { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the data migration, data synchronization, or subscribe instance.</para>
+        /// <para>The migration, synchronization, or subscribe instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtsta7w132u12h****</para>
@@ -24,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceID { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration, data synchronization, or change tracking task.</para>
+        /// <para>The ID of the migration, synchronization, or change tracking task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ta7w132u12h****</para>
@@ -34,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region in which the task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID of the task. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -44,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -54,7 +60,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return information about all synchronization subtasks. Default value: <b>false</b>, which returns only the synchronization subtask that is in progress or the most recently executed synchronization subtask.</para>
+        /// <para>Specifies whether to return the information about all synchronization subtasks. Default value: <b>false</b>. If this parameter is set to false, only the ongoing or most recently executed synchronization subtasks are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -86,10 +92,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the task is a zero-ETL task. Valid values:</para>
+        /// <para>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The task is a zero-ETL task.</description></item>
-        /// <item><description><b>false</b>: The task is not a zero-ETL task.</description></item>
+        /// <item><description><b>true</b>: yes.</description></item>
+        /// <item><description><b>false</b>: no.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

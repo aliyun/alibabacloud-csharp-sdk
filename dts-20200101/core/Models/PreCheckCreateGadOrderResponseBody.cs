@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class PreCheckCreateGadOrderResponseBody : TeaModel {
         /// <summary>
-        /// <para>The dynamic error code. This parameter will be deprecated.</para>
+        /// <para>The dynamic error code. This parameter is deprecated and will be removed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the %s placeholder in the ErrMessage response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace the %s placeholder in the error message returned by the ErrMessage parameter.</para>
         /// <remarks>
-        /// <para>If ErrMessage returns The Value of Input Parameter %s is not valid and DynamicMessage returns JobId, the value of the JobId request parameter is invalid.</para>
+        /// <para>If the ErrMessage parameter returns &quot;The Value of Input Parameter %s is not valid&quot; and the DynamicMessage parameter returns &quot;JobId&quot;, it indicates that the JobId request parameter is invalid.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("DynamicMessage")]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the active geo-redundancy instance group.</para>
+        /// <para>The ID of the global active instance group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-bp162d4tp0500****</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region in which the instance resides. For more information, see Supported regions.</para>
+        /// <para>The ID of the region where the instance resides. For more information, see the list of supported regions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -92,8 +92,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The call was successful.</description></item>
-        /// <item><description>false: The call failed.</description></item>
+        /// <item><description>true: successful</description></item>
+        /// <item><description>false: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Success { get; set; }
 
         /// <summary>
-        /// <para>The precheck task ID.</para>
+        /// <para>The ID of the precheck task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>z2v12jfo309****</para>

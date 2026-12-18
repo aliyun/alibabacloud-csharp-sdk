@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ModifySubscriptionRequest : TeaModel {
         /// <summary>
-        /// <para>The modified subscription objects, in JSON format. For more information about the definition, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+        /// <para>The modified subscription objects. The value is a JSON string. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects to migrate, synchronize, or track</a>.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The new DbList value overwrites the original DbList value. Make sure that the new DbList value contains all the objects that you want to track. Otherwise, objects may be lost. Modify this parameter with caution.</description></item>
+        /// <item><description>The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects that you want to track. Otherwise, subscription objects may be lost. Proceed with caution.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> to query the original subscription objects.</description></item>
+        /// <item><description>To query the original subscription objects, you can call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DbList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the change tracking instance. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to query the instance ID.</para>
+        /// <para>The ID of the change tracking instance. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtsboss6pn1w******</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the change tracking task. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to query the task ID.</para>
+        /// <para>The ID of the change tracking task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>boss6pn1w******</para>
@@ -47,12 +47,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public string DtsJobId { get; set; }
 
+        /// <summary>
+        /// <para>The modification type. A value of update_dbList indicates that the subscription objects are modified. A value of update_reserved indicates that the extended configuration of the change tracking task is updated.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>update_dbList</para>
+        /// </summary>
         [NameInMap("ModifyType")]
         [Validation(Required=false)]
         public string ModifyType { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -61,6 +67,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public string RegionId { get; set; }
 
+        /// <summary>
+        /// <para>The extended configuration of the change tracking task. The value is a JSON object string. This parameter is used to update the extended configuration when ModifyType is set to update_reserved.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;publicSbeSwitch&quot;:&quot;off&quot;}</para>
+        /// </summary>
         [NameInMap("Reserved")]
         [Validation(Required=false)]
         public string Reserved { get; set; }
@@ -76,10 +88,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the modified task subscribes to DDL data. Valid values:</para>
+        /// <para>Specifies whether the modified task tracks DDL statements. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The task subscribes to DDL data.</description></item>
-        /// <item><description><b>false</b>: The task does not subscribe to DDL data.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,10 +102,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? SubscriptionDataTypeDDL { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the modified task subscribes to DML data. Valid values:</para>
+        /// <para>Specifies whether the modified task tracks DML statements. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The task subscribes to DML data.</description></item>
-        /// <item><description><b>false</b>: The task does not subscribe to DML data.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

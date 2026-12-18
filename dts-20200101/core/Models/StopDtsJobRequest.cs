@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class StopDtsJobRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID of the data migration, data synchronization, or subscribe instance.</para>
+        /// <para>The ID of the data migration, data synchronization, or subscribe instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtsl3m1213ye7l****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm2jr35xnjh7i</para>
@@ -52,8 +52,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward synchronization.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse synchronization.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can set this parameter to <b>Reverse</b> to stop the reverse synchronization link only if the topology of the data synchronization instance is two-way synchronization.</description></item>
+        /// <item><description>You can specify <b>Reverse</b> to stop the reverse synchronization link only when the topology of the data synchronization instance is two-way.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a seamless integration (zero-ETL) node. Valid values:</para>
+        /// <para>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>false</b>: No.</description></item>
         /// <item><description><b>true</b>: Yes.</description></item>

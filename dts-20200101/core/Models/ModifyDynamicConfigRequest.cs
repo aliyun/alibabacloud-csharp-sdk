@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ModifyDynamicConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The rate limit configurations.</para>
+        /// <para>The specific rate limiting configurations.</para>
         /// <list type="bullet">
-        /// <item><description><b>dts.datamove.blaster.qps.max</b>: the queries per second (QPS) for querying the source database.</description></item>
-        /// <item><description><b>dts.datamove.source.rps.max</b>: the records per second (RPS) for full data synchronization or migration.</description></item>
-        /// <item><description><b>dts.datamove.source.bps.max</b>: the data volume per second for full data synchronization or migration. Unit: bytes per second.</description></item>
+        /// <item><description><b>dts.datamove.blaster.qps.max</b>: the maximum number of queries per second (QPS) for the source database.</description></item>
+        /// <item><description><b>dts.datamove.source.rps.max</b>: the maximum number of rows per second (RPS) for full data synchronization or migration.</description></item>
+        /// <item><description><b>dts.datamove.source.bps.max</b>: the maximum amount of data per second for full data synchronization or migration, in bytes per second.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -37,9 +37,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ConfigList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data synchronization or migration task.</para>
+        /// <para>The ID of the synchronization or migration task.</para>
         /// <remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to obtain the task ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string JobCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The ID of the region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aekz6zsi7ce5rpy</para>

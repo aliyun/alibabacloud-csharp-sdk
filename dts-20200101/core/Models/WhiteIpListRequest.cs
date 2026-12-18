@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class WhiteIpListRequest : TeaModel {
         /// <summary>
-        /// <para>The UID of the destination Alibaba Cloud account.</para>
+        /// <para>The Alibaba Cloud account ID of the destination.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>1234567890123456</para>
         /// </summary>
         [NameInMap("DestAliyunUid")]
         [Validation(Required=false)]
         public string DestAliyunUid { get; set; }
 
         /// <summary>
-        /// <para>The primary vSwitch of the destination for VPC NAT.</para>
+        /// <para>The ID of the primary vSwitch for the destination VPC NAT gateway.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>vsw-example1234567890</para>
         /// </summary>
         [NameInMap("DestPrimaryVswId")]
         [Validation(Required=false)]
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestRoleName { get; set; }
 
         /// <summary>
-        /// <para>The secondary vSwitch of the destination for VPC NAT.</para>
+        /// <para>The ID of the secondary vSwitch for the destination VPC NAT gateway.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>vsw-example1234567890</para>
         /// </summary>
         [NameInMap("DestSecondaryVswId")]
         [Validation(Required=false)]
@@ -53,21 +53,21 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <para>The ID of the destination VPC.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>vpc-example1234567890</para>
         /// </summary>
         [NameInMap("DestVpcId")]
         [Validation(Required=false)]
         public string DestVpcId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the destination instance. For details, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID of the destination instance. For more details, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the destination instance is a self-managed database with a public IP address or a third-party ApsaraDB database, you can set this parameter to <b>ap-southeast-1</b> or the area ID that is geographically closest to the database.</description></item>
+        /// <item><description>If the destination instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to <b>cn-hangzhou</b> or the ID of the area that is geographically closest to the database.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is required when the DTS task is a data migration or data synchronization task.</description></item>
+        /// <item><description>This parameter is required when the DTS task is a migration or synchronization task.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -78,9 +78,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationRegion { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the source instance. For details, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID of the source instance. For more details, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <remarks>
-        /// <para>If the source instance is a self-managed database with a public IP address or a third-party ApsaraDB database, you can set this parameter to <b>ap-southeast-1</b> or the area ID that is geographically closest to the database.</para>
+        /// <para>If the source instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to <b>cn-hangzhou</b> or the ID of the area that is geographically closest to the database.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The region to which the DTS instance belongs. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID of the DTS instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aek26mat2ldb4oy</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The UID of the source Alibaba Cloud account.</para>
+        /// <para>The Alibaba Cloud account ID of the source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1971721963139419</para>
@@ -122,10 +122,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SrcAliyunUid { get; set; }
 
         /// <summary>
-        /// <para>The primary vSwitch of the source for VPC NAT.</para>
+        /// <para>The ID of the primary vSwitch for the source VPC NAT gateway.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>vsw-example1234567890</para>
         /// </summary>
         [NameInMap("SrcPrimaryVswId")]
         [Validation(Required=false)]
@@ -142,10 +142,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SrcRoleName { get; set; }
 
         /// <summary>
-        /// <para>The secondary vSwitch of the source for VPC NAT.</para>
+        /// <para>The ID of the secondary vSwitch for the source VPC NAT gateway.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>vsw-example1234567890</para>
         /// </summary>
         [NameInMap("SrcSecondaryVswId")]
         [Validation(Required=false)]
@@ -155,17 +155,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <para>The ID of the source VPC.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>vpc-example1234567890</para>
         /// </summary>
         [NameInMap("SrcVpcId")]
         [Validation(Required=false)]
         public string SrcVpcId { get; set; }
 
         /// <summary>
-        /// <para>The connection method of the self-managed database or third-party ApsaraDB database. Valid values:</para>
+        /// <para>The connection method of the self-managed database or third-party ApsaraDB. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>internet</b>: connected over the Internet.</description></item>
-        /// <item><description><b>vpc</b>: connected over Express Connect, VPN Gateway, or Smart Access Gateway.</description></item>
+        /// <item><description><b>internet</b>: Internet.</description></item>
+        /// <item><description><b>vpc</b>: Express Connect, VPN gateway, or Smart Access Gateway.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -177,10 +177,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
+        /// <para>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The node is a seamless integration (Zero-ETL) node.</description></item>
-        /// <item><description><b>false</b>: The node is not a seamless integration (Zero-ETL) node.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

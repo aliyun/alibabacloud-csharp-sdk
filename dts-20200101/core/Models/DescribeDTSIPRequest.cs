@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The region ID of the destination instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <remarks>
-        /// <para>If the destination instance is a self-managed database that has a public IP address, you can specify <b>ap-southeast-1</b> or the region ID that is geographically closest to the self-managed database.</para>
+        /// <para>If the destination instance is a self-managed database with a public IP address, you can specify <b>cn-hangzhou</b> or the region ID that is geographically closest to the self-managed database.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DestinationEndpointRegion { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS task instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the DTS task instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The region ID of the source instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <remarks>
-        /// <para>If the source instance is a self-managed database that has a public IP address, you can specify <b>ap-southeast-1</b> or the region ID that is geographically closest to the self-managed database.</para>
+        /// <para>If the source instance is a self-managed database with a public IP address, you can specify <b>cn-hangzhou</b> or the region ID that is geographically closest to the self-managed database.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

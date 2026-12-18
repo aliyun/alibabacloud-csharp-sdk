@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ModifyDtsJobDedicatedClusterResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code returned by the backend. The value is incremental.</para>
+        /// <para>The backend error code, which is an incrementing number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>500</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the %s variable in the ErrMessage parameter.</para>
+        /// <para>The dynamic error message, which is used to replace the %s placeholder in the error message returned in the <b>ErrMessage</b> response parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Type</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

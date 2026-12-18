@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public ConfigureSynchronizationJobRequestDestinationEndpoint DestinationEndpoint { get; set; }
         public class ConfigureSynchronizationJobRequestDestinationEndpoint : TeaModel {
             /// <summary>
-            /// <para>目标实例中的同步对象所属数据库名称。</para>
+            /// <para>The name of the database to which the synchronization objects in the destination instance belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestdata</para>
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DataBaseName { get; set; }
 
             /// <summary>
-            /// <para>目标库的IP地址。</para>
+            /// <para>The IP address of the destination database.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数必须传入本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.InstanceType</b> is set to <b>Express</b>, <b>dg</b>, or <b>cen</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string IP { get; set; }
 
             /// <summary>
-            /// <para>同步目标实例的实例ID</para>
+            /// <para>The instance ID of the destination instance.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>MaxCompute</b>或<b>DataHub</b>时，本参数传入MaxCompute实例或DataHub的Project名称。
-            /// 当目标实例为阿里云分析型数据库MySQL版时，传入分析型数据库MySQL版的集群ID。</para>
+            /// <para>When <b>DestinationEndpoint.InstanceType</b> is set to <b>MaxCompute</b> or <b>DataHub</b>, set this parameter to the name of the MaxCompute project or DataHub project.
+            /// When the destination instance is an AnalyticDB for MySQL database, set this parameter to the cluster ID of the AnalyticDB for MySQL database.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -51,20 +51,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>目标实例类型，取值为：</para>
+            /// <para>The destination instance type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Redis</b>：阿里云Redis实例。</description></item>
-            /// <item><description><b>RDS</b>：阿里云RDS实例。</description></item>
-            /// <item><description><b>PolarDB</b>：阿里云PolarDB集群（仅支持MySQL或兼容Oracle语法的引擎）。</description></item>
-            /// <item><description><b>ECS</b>：ECS上的自建数据库。</description></item>
-            /// <item><description><b>Express</b>：通过专线接入的本地数据库。</description></item>
-            /// <item><description><b>DataHub</b>：阿里云DataHub实例。</description></item>
-            /// <item><description><b>MaxCompute</b>：阿里云MaxCompute实例。</description></item>
-            /// <item><description><b>AnalyticDB</b>：云原生数据仓库AnalyticDB MySQL  3.0和2.0版本。</description></item>
-            /// <item><description><b>Greenplum</b>：云原生数据仓库ADB PostgreSQL版（原分析型数据库PostgreSQL版）。</description></item>
+            /// <item><description><b>Redis</b>: ApsaraDB for Redis instance</description></item>
+            /// <item><description><b>RDS</b>: ApsaraDB RDS instance</description></item>
+            /// <item><description><b>PolarDB</b>: PolarDB cluster. Only PolarDB for MySQL and PolarDB for PostgreSQL (Oracle-Compatible) are supported.</description></item>
+            /// <item><description><b>ECS</b>: self-managed database hosted on ECS</description></item>
+            /// <item><description><b>Express</b>: self-managed local database connected over Express Connect</description></item>
+            /// <item><description><b>DataHub</b>: DataHub instance</description></item>
+            /// <item><description><b>MaxCompute</b>: MaxCompute instance</description></item>
+            /// <item><description><b>AnalyticDB</b>: AnalyticDB for MySQL 3.0 and 2.0</description></item>
+            /// <item><description><b>Greenplum</b>: AnalyticDB for PostgreSQL</description></item>
             /// </list>
             /// <remarks>
-            /// <para>默认取值为<b>RDS</b>。</para>
+            /// <para>Default value: <b>RDS</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -75,10 +75,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>目标库数据库账号密码。</para>
+            /// <para>The password of the database account for the destination database.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>DestinationEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数必须传入。</description></item>
+            /// <item><description>This parameter is required when <b>DestinationEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>Express</b>, <b>dg</b>, or <b>cen</b>.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -90,9 +90,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>目标库的数据库服务端口。</para>
+            /// <para>The service port number of the destination database.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>Express</b>, <b>dg</b>, or <b>cen</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -103,16 +103,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>目标库的数据库账号。</para>
+            /// <para>The database account of the destination database.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>同步不同的数据库所需的权限有所差异，详情请参见<a href="https://help.aliyun.com/document_detail/140954.html">DTS数据同步方案概览</a>中对应的配置案例。</description></item>
+            /// <item><description>The required permissions vary based on the databases to be synchronized. For more information, see the corresponding configuration cases in <a href="https://help.aliyun.com/document_detail/140954.html">Overview of DTS data synchronization scenarios</a>.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>DestinationEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数必须传入。</description></item>
-            /// <item><description>当<b>DestinationEndpoint.InstanceType</b>取值为RDS且数据库版本为MySQL 5.5或MySQL 5.6，无需传入本参数和<b>DestinationEndpoint.Password</b>参数。</description></item>
-            /// <item><description>当<b>DestinationEndpoint.InstanceType</b>取值为<b>Redis</b>时，无需传入本参数。</description></item>
+            /// <item><description>This parameter is required when <b>DestinationEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>Express</b>, <b>dg</b>, or <b>cen</b>.</description></item>
+            /// <item><description>You do not need to specify this parameter or the <b>DestinationEndpoint.Password</b> parameter when <b>DestinationEndpoint.InstanceType</b> is set to <b>RDS</b> and the database engine version is MySQL 5.5 or MySQL 5.6.</description></item>
+            /// <item><description>You do not need to specify this parameter when <b>DestinationEndpoint.InstanceType</b> is set to <b>Redis</b>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -129,9 +129,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public ConfigureSynchronizationJobRequestPartitionKey PartitionKey { get; set; }
         public class ConfigureSynchronizationJobRequestPartitionKey : TeaModel {
             /// <summary>
-            /// <para>设置增量日志表是否包含以增量更新时间对应日期信息定义的分区，取值：<b>true</b>或<b>false</b>。</para>
+            /// <para>Specifies whether the incremental log table contains partitions defined by the day of the incremental update time. Valid values: <b>true</b> and <b>false</b>.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>参数取值为<b>Maxcompute</b>时，本参数才可用。</para>
+            /// <para>This parameter is available only when <b>DestinationEndpoint.InstanceType</b> is set to <b>MaxCompute</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -142,9 +142,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? ModifyTimeDay { get; set; }
 
             /// <summary>
-            /// <para>设置增量日志表是否包含以增量更新时间对应小时信息定义的分区，取值：<b>true</b>或<b>false</b>。</para>
+            /// <para>Specifies whether the incremental log table contains partitions defined by the hour of the incremental update time. Valid values: <b>true</b> and <b>false</b>.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>参数取值为<b>Maxcompute</b>时，本参数才可用。</para>
+            /// <para>This parameter is available only when <b>DestinationEndpoint.InstanceType</b> is set to <b>MaxCompute</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -155,9 +155,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? ModifyTimeHour { get; set; }
 
             /// <summary>
-            /// <para>设置增量日志表是否包含以增量更新时间对应分钟信息定义的分区，取值：<b>true</b>或<b>false</b>。</para>
+            /// <para>Specifies whether the incremental log table contains partitions defined by the minute of the incremental update time. Valid values: <b>true</b> and <b>false</b>.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>参数取值为<b>Maxcompute</b>时，本参数才可用。</para>
+            /// <para>This parameter is available only when <b>DestinationEndpoint.InstanceType</b> is set to <b>MaxCompute</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -168,9 +168,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? ModifyTimeMinute { get; set; }
 
             /// <summary>
-            /// <para>设置增量日志表是否包含以增量更新时间对应月份信息定义的分区，取值：<b>true</b>或<b>false</b>。</para>
+            /// <para>Specifies whether the incremental log table contains partitions defined by the month of the incremental update time. Valid values: <b>true</b> and <b>false</b>.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>参数取值为<b>Maxcompute</b>时，本参数才可用。</para>
+            /// <para>This parameter is available only when <b>DestinationEndpoint.InstanceType</b> is set to <b>MaxCompute</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -181,9 +181,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? ModifyTimeMonth { get; set; }
 
             /// <summary>
-            /// <para>设置增量日志表是否包含以增量更新时间对应年份信息定义的分区，取值：<b>true</b>或<b>false</b>。</para>
+            /// <para>Specifies whether the incremental log table contains partitions defined by the year of the incremental update time. Valid values: <b>true</b> and <b>false</b>.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>参数取值为<b>Maxcompute</b>时，本参数才可用。</para>
+            /// <para>This parameter is available only when <b>DestinationEndpoint.InstanceType</b> is set to <b>MaxCompute</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public ConfigureSynchronizationJobRequestSourceEndpoint SourceEndpoint { get; set; }
         public class ConfigureSynchronizationJobRequestSourceEndpoint : TeaModel {
             /// <summary>
-            /// <para>源实例中的同步对象所属数据库名称。</para>
+            /// <para>The name of the database to which the synchronization objects in the source instance belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestdata</para>
@@ -210,9 +210,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DatabaseName { get; set; }
 
             /// <summary>
-            /// <para>源库的IP地址。</para>
+            /// <para>The IP address of the source database.</para>
             /// <remarks>
-            /// <para>当<b>SourceEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>SourceEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>Express</b>, <b>dg</b>, or <b>cen</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string IP { get; set; }
 
             /// <summary>
-            /// <para>源实例ID。</para>
+            /// <para>The instance ID of the source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rm-bp1i99e8l7913****</para>
@@ -233,18 +233,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>源实例类型，取值为：</para>
+            /// <para>The type of the source instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RDS</b>：阿里云RDS实例。</description></item>
-            /// <item><description><b>Redis</b>：阿里云Redis实例。</description></item>
-            /// <item><description><b>PolarDB</b>：阿里云PolarDB集群（仅支持MySQL或兼容Oracle语法的引擎）。</description></item>
-            /// <item><description><b>ECS</b>：ECS上的自建数据库。</description></item>
-            /// <item><description><b>Express</b>：通过专线接入的自建数据库。</description></item>
-            /// <item><description><b>dg</b>：通过数据库网关DG接入的自建数据库。</description></item>
-            /// <item><description><b>cen</b>：通过云企业网CEN接入的自建数据库。</description></item>
+            /// <item><description><b>RDS</b>: ApsaraDB RDS instance</description></item>
+            /// <item><description><b>Redis</b>: ApsaraDB for Redis instance</description></item>
+            /// <item><description><b>PolarDB</b>: PolarDB cluster. Only PolarDB for MySQL and PolarDB for PostgreSQL (Oracle-Compatible) are supported.</description></item>
+            /// <item><description><b>ECS</b>: self-managed database hosted on ECS</description></item>
+            /// <item><description><b>Express</b>: self-managed database connected over Express Connect</description></item>
+            /// <item><description><b>dg</b>: self-managed database connected over Database Gateway</description></item>
+            /// <item><description><b>cen</b>: self-managed database connected over Cloud Enterprise Network (CEN)</description></item>
             /// </list>
             /// <remarks>
-            /// <para>默认取值为<b>RDS</b>。</para>
+            /// <para>Default value: <b>RDS</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -255,9 +255,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>源RDS实例所属的阿里云账号ID。</para>
+            /// <para>The Alibaba Cloud account ID of the source ApsaraDB RDS instance.</para>
             /// <remarks>
-            /// <para>传入本参数即代表执行跨阿里云账号的数据同步，同时您还需要传入<b>SourceEndpoint.Role</b>参数。</para>
+            /// <para>Specifying this parameter indicates that you execute cross-account data synchronization. You must also specify the <b>SourceEndpoint.Role</b> parameter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -268,9 +268,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string OwnerID { get; set; }
 
             /// <summary>
-            /// <para>源库数据库账号密码。</para>
+            /// <para>The password of the database account for the source database.</para>
             /// <remarks>
-            /// <para>当<b>SourceEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数必须传入。</para>
+            /// <para>This parameter is required only when <b>SourceEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>Express</b>, <b>dg</b>, or <b>cen</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -281,9 +281,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>源库的数据库服务端口。</para>
+            /// <para>The service port number of the source database.</para>
             /// <remarks>
-            /// <para>当<b>SourceEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>SourceEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>Express</b>, <b>dg</b>, or <b>cen</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -294,9 +294,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>源实例所属云账号配置的角色名称。</para>
+            /// <para>The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.</para>
             /// <remarks>
-            /// <para>执行跨阿里云账号的数据同步时须传入本参数，该角色所需的权限及授权方式请参见<a href="https://help.aliyun.com/document_detail/48468.html">跨阿里云账号数据迁移或同步时如何配置RAM授权</a>。</para>
+            /// <para>This parameter is required for cross-account data synchronization. For more information about the required permissions and authorization methods for this role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -307,15 +307,15 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>源库的数据库账号。</para>
+            /// <para>The database account of the source database.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>SourceEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>Express</b>、<b>dg</b>或<b>cen</b>时，本参数才可用且必须传入。</description></item>
+            /// <item><description>This parameter is available and required only when <b>SourceEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>Express</b>, <b>dg</b>, or <b>cen</b>.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>SourceEndpoint.InstanceType</b>取值为<b>Redis</b>时，本参数无需传入。</description></item>
-            /// <item><description>同步不同的数据库所需的权限有所差异，详情请参见<a href="https://help.aliyun.com/document_detail/140954.html">DTS数据同步方案概览</a>中对应的配置案例。</description></item>
+            /// <item><description>You do not need to specify this parameter when <b>SourceEndpoint.InstanceType</b> is set to <b>Redis</b>.</description></item>
+            /// <item><description>The required permissions vary based on the databases to be synchronized. For more information, see the corresponding configuration cases in <a href="https://help.aliyun.com/document_detail/140954.html">Overview of DTS data synchronization scenarios</a>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be discontinued.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is deprecated and will be removed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -350,8 +350,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether to perform initial full data synchronization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes.</description></item>
-        /// <item><description><b>false</b>: no.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// <remarks>
         /// <para>Default value: <b>true</b>.</para>
@@ -366,9 +366,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? DataInitialization { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
+        /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
         /// <remarks>
-        /// <para>For example, you can use this parameter for data synchronization between ApsaraDB for Redis Enhanced Edition (Tair) instances. For more information, see <a href="https://help.aliyun.com/document_detail/155967.html">Use OpenAPI to configure one-way or bidirectional data synchronization between ApsaraDB for Redis Enhanced Edition instances</a>.</para>
+        /// <para>For example, you can use this parameter for data synchronization between ApsaraDB for Redis Enterprise instances. For more information, see <a href="https://help.aliyun.com/document_detail/155967.html">Invoke OpenAPI operations to configure one-way or bidirectional data synchronization between ApsaraDB for Redis Enterprise instances</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -393,7 +393,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -405,8 +405,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether to perform initial schema synchronization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: yes.</description></item>
-        /// <item><description><b>false</b>: no.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// <remarks>
         /// <para>Default value: <b>true</b>.</para>
@@ -423,8 +423,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: forward</description></item>
+        /// <item><description><b>Reverse</b>: reverse</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -432,7 +432,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter takes effect only if you set it to <b>Reverse</b> and the synchronization topology of the data synchronization instance is two-way synchronization.</description></item>
+        /// <item><description>This parameter takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization and the value is set to <b>Reverse</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -443,7 +443,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data synchronization instance. You can call the <a href="https://help.aliyun.com/document_detail/49454.html">DescribeSynchronizationJobs</a> operation to query the instance ID.</para>
+        /// <para>Instance ID of the data synchronization instance. You can call the <a href="https://help.aliyun.com/document_detail/49454.html">DescribeSynchronizationJobs</a> operation to query instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -456,18 +456,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The name of the synchronization task.</para>
         /// <remarks>
-        /// <para>Specify a descriptive name that makes it easy to identify the task. It does not need to be unique.</para>
+        /// <para>Specify a name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>MySQL同步</para>
+        /// <para>MySQL synchronization</para>
         /// </summary>
         [NameInMap("SynchronizationJobName")]
         [Validation(Required=false)]
         public string SynchronizationJobName { get; set; }
 
         /// <summary>
-        /// <para>The objects to be synchronized. The value is a JSON string and supports certain regular expressions. For more information, see <a href="https://help.aliyun.com/document_detail/141901.html">Synchronization object configuration</a>.</para>
+        /// <para>The objects to be synchronized. The value is a JSON string and supports specific regular expressions. For more information, see <a href="https://help.aliyun.com/document_detail/141901.html">Configure synchronization objects</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

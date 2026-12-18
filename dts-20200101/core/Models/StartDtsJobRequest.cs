@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class StartDtsJobRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the data migration, data synchronization, or change tracking instance.</para>
+        /// <para>Instance ID of the data migration, data synchronization, or change tracking instance.</para>
         /// <remarks>
-        /// <para>You can query the instance ID by invoking <a href="https://help.aliyun.com/document_detail/208139.html">Query the list of data migration instances and details of each instance</a>, <a href="https://help.aliyun.com/document_detail/49442.html">Query the list of change tracking instances and details of each instance</a>, or <a href="https://help.aliyun.com/document_detail/49454.html">Query the list of data synchronization instances and details of each instance</a>.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/208139.html">Query data migration instances and their details</a>, <a href="https://help.aliyun.com/document_detail/49442.html">Query change tracking instances and their details</a>, or <a href="https://help.aliyun.com/document_detail/49454.html">Query data synchronization instances and their details</a> operations to query instance ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aek2ilvoxlrdcby</para>
@@ -55,9 +55,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward. This is the default value.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.<remarks>
-        /// <para>You can set this parameter to <b>Reverse</b> to start the reverse synchronization link only when the topology of the data synchronization instance is two-way synchronization.</para>
+        /// <item><description><b>Forward</b>: Forward synchronization. This is the default value.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse synchronization.<remarks>
+        /// <para>You can set this parameter to <b>Reverse</b> to start the reverse synchronization link only when the topology of the data synchronization instance is two-way.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -70,10 +70,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a zero-ETL node. Valid values:</para>
+        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>false</b>: no.</description></item>
-        /// <item><description><b>true</b>: yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

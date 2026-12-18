@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the <b>%s</b> variable in the <b>ErrMessage</b> parameter. &gt; For example, if <b>ErrMessage</b> returns <b>The value of input parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>[timeout]</b>, the request parameter <b>timeout</b> is invalid.</para>
+        /// <para>The dynamic error message, which is used to replace <b>%s</b> in the error message returned in the <b>ErrMessage</b> parameter. &gt; If <b>ErrMessage</b> returns <b>the value of input parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>[timeout]</b>, it indicates that the <b>timeout</b> request parameter is invalid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DtsJobId</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

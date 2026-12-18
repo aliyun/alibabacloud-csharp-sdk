@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeTagKeysResponseBody : TeaModel {
         /// <summary>
-        /// <para>The tag type.</para>
+        /// <para>The tag category.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Custom</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned page.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class SuspendDtsJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the migration or synchronization tasks.</para>
+        /// <para>The IDs of the data migration and synchronization tasks.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Separate multiple task IDs with commas (,).</description></item>
+        /// <item><description>If you specify multiple task IDs, separate them with commas (,).</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to obtain the DTS task IDs.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the DTS task IDs.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobIds { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</para>
+        /// <para>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</para>
+        /// <para>Specifies whether the node is a seamless integration (zero-ETL) node. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>false</b>: No.</description></item>
         /// <item><description><b>true</b>: Yes.</description></item>

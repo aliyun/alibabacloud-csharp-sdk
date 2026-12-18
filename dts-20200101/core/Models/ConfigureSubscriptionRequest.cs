@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class ConfigureSubscriptionRequest : TeaModel {
         /// <summary>
-        /// <para>The start time of change tracking, in the format of a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The start time of the change tracking task. The value is a UNIX timestamp in seconds.</para>
         /// <remarks>
-        /// <para>You can use a search engine to find a UNIX timestamp converter.</para>
+        /// <para>You can use a search engine to obtain a UNIX timestamp converter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Checkpoint { get; set; }
 
         /// <summary>
-        /// <para>The objects to be tracked, in JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+        /// <para>The objects to track, in JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, synchronization, and change tracking</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DbList { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DTS dedicated cluster. This parameter is used to schedule the change tracking task to the specified DTS dedicated cluster.</para>
+        /// <para>The ID of the DTS dedicated cluster. This parameter is used to schedule the change tracking task to a specified DTS dedicated cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtscluster_atyl3b5214uk***</para>
@@ -46,8 +46,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>Specifies whether to monitor the latency status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: monitors the latency status.</description></item>
-        /// <item><description><b>false</b>: does not monitor the latency status.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,14 +58,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? DelayNotice { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone numbers for receiving latency alerts. Separate multiple phone numbers with commas (,).</para>
+        /// <para>The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is supported only on the China site (aliyun.com). Only Chinese mainland phone numbers are supported, and you can specify up to 10 phone numbers.</description></item>
+        /// <item><description>This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The China site (Chinese mainland) does not support phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks in CloudMonitor</a>.</description></item>
+        /// <item><description>The Alibaba Cloud International site does not support SMS alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks by using CloudMonitor</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,9 +76,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DelayPhone { get; set; }
 
         /// <summary>
-        /// <para>The threshold for triggering latency alerts. Unit: seconds. The value must be an integer. Set the threshold based on your business requirements. To avoid alert fluctuations caused by network conditions or database loads, set the threshold to 10 seconds or more.</para>
+        /// <para>The threshold that triggers latency alerts. The value must be an integer in seconds. Set the threshold based on your business requirements. Set the threshold to 10 seconds or more to prevent false alerts caused by latency fluctuations due to network or database loads.</para>
         /// <remarks>
-        /// <para>This parameter is required when <b>DelayNotice</b> is set to <b>true</b>.</para>
+        /// <para>This parameter is required if the <b>DelayNotice</b> parameter is set to <b>true</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -91,8 +91,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The environment tag of the DTS instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>normal</b>: normal</description></item>
-        /// <item><description><b>online</b>: online.</description></item>
+        /// <item><description><b>normal</b>: Normal</description></item>
+        /// <item><description><b>online</b>: Online</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsBisLabel { get; set; }
 
         /// <summary>
-        /// <para>The ID of the change tracking instance. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to query the instance ID.</para>
+        /// <para>The ID of the change tracking instance. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtsy0zz3t13h7d****</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the change tracking task. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to query the task ID.</para>
+        /// <para>The ID of the change tracking task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>y0zz3t13h7d****</para>
@@ -125,22 +125,22 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The name of the change tracking task.</para>
         /// <remarks>
-        /// <para>Specify a descriptive name that makes it easy to identify the task. The name does not need to be unique.</para>
+        /// <para>Specify a descriptive name that reflects the business purpose for easier identification. The name does not need to be unique.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>MySQL订阅</para>
+        /// <para>MySQL change tracking</para>
         /// </summary>
         [NameInMap("DtsJobName")]
         [Validation(Required=false)]
         public string DtsJobName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to monitor the error status. Valid values:</para>
+        /// <para>Specifies whether to monitor the exception status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: monitors the error status.</description></item>
-        /// <item><description><b>false</b>: does not monitor the error status.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -151,14 +151,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? ErrorNotice { get; set; }
 
         /// <summary>
-        /// <para>The mobile phone numbers for receiving error alerts. Separate multiple phone numbers with commas (,).</para>
+        /// <para>The mobile phone numbers of the contacts to receive exception alerts. Separate multiple mobile phone numbers with commas (,).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is supported only on the China site (aliyun.com). Only Chinese mainland phone numbers are supported, and you can specify up to 10 phone numbers.</description></item>
+        /// <item><description>This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The China site (Chinese mainland) does not support phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks in CloudMonitor</a>.</description></item>
+        /// <item><description>The Alibaba Cloud International site does not support SMS alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks by using CloudMonitor</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -169,10 +169,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrorPhone { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of DUs for a serverless instance. Valid values: 2, 4, 8, and 16.
+        /// <para>The maximum number of DUs for the serverless instance. Valid values: 2, 4, 8, and 16.
         /// &lt;props=&quot;intl&quot;&gt;</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter..</para>
+        /// <para>This feature is not supported. Do not specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -183,10 +183,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public double? MaxDu { get; set; }
 
         /// <summary>
-        /// <para>The minimum number of DTS Units (DUs) for a serverless instance. Valid values: 1, 2, 4, 8, and 16.
+        /// <para>The minimum number of DUs for the serverless instance. Valid values: 1, 2, 4, 8, and 16.
         /// &lt;props=&quot;intl&quot;&gt;</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter..</para>
+        /// <para>This feature is not supported. Do not specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public double? MinDu { get; set; }
 
         /// <summary>
-        /// <para>The region in which the change tracking instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the change tracking instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter of DTS, in JSON format. You can specify this parameter to add information about the source and destination databases, such as the data storage format of the destination Kafka database or the CEN instance ID. For more information, see the <a href="https://help.aliyun.com/document_detail/176470.html">Reserve metric description</a>.</para>
+        /// <para>The reserved parameters of DTS, in JSON format. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database and the CEN instance ID. For more information, see the <a href="https://help.aliyun.com/document_detail/176470.html">Reserve metric description</a> metric description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{      &quot;srcInstanceId&quot;: &quot;cen-9kqshqum*******&quot;  }</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Reserve { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database to be tracked.</para>
+        /// <para>The name of the database to track.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtstestdata</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The endpoint of the source database.</para>
         /// <remarks>
-        /// <para>This parameter is available and required only when the source database is a self-managed database.</para>
+        /// <para>This parameter is available and required only if the source database is a self-managed database.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -264,9 +264,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointIP { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the source instance.</para>
+        /// <para>The source instance ID.</para>
         /// <remarks>
-        /// <para>This parameter is active and required only when the source database is an ApsaraDB RDS for MySQL instance, a PolarDB-X 1.0 instance, or a PolarDB for MySQL cluster.</para>
+        /// <para>This parameter is active and required only if the instance type of the source database is ApsaraDB RDS for MySQL, PolarDB-X 1.0, or PolarDB for MySQL.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -279,14 +279,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The instance type of the source database. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>RDS</b>: ApsaraDB RDS instance.</description></item>
-        /// <item><description><b>PolarDB</b>: PolarDB for MySQL cluster.</description></item>
-        /// <item><description><b>DRDS</b>: PolarDB-X 1.0 instance.</description></item>
-        /// <item><description><b>LocalInstance</b>: self-managed database with a public IP address.</description></item>
-        /// <item><description><b>ECS</b>: self-managed database hosted on an ECS instance.</description></item>
-        /// <item><description><b>Express</b>: self-managed database connected over Express Connect.</description></item>
-        /// <item><description><b>CEN</b>: self-managed database connected over Cloud Enterprise Network (CEN).</description></item>
-        /// <item><description><b>dg</b>: self-managed database connected over Database Gateway.</description></item>
+        /// <item><description><b>RDS</b>: ApsaraDB RDS.</description></item>
+        /// <item><description><b>PolarDB</b>: PolarDB for MySQL.</description></item>
+        /// <item><description><b>DRDS</b>: PolarDB-X 1.0.</description></item>
+        /// <item><description><b>LocalInstance</b>: A self-managed database with a public IP address.</description></item>
+        /// <item><description><b>ECS</b>: A self-managed database hosted on an ECS instance.</description></item>
+        /// <item><description><b>Express</b>: A self-managed database connected over an Express Connect circuit.</description></item>
+        /// <item><description><b>CEN</b>: A self-managed database connected over a Cloud Enterprise Network (CEN) instance.</description></item>
+        /// <item><description><b>dg</b>: A self-managed database connected over a database gateway.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -297,9 +297,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The SID of the Oracle database.</para>
+        /// <para>The system ID (SID) of the Oracle database.</para>
         /// <remarks>
-        /// <para>This parameter is available and required only when the source database is a self-managed Oracle database that is not a Real Application Cluster (RAC) instance.</para>
+        /// <para>This parameter is available and required only if the source database is a self-managed Oracle database and the Oracle database is not a Real Application Cluster (RAC) instance.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -310,9 +310,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointOracleSID { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the account to which the source instance belongs.</para>
+        /// <para>The Alibaba Cloud account ID to which the source instance belongs.</para>
         /// <remarks>
-        /// <para>This parameter is active and required only when you configure cross-Alibaba Cloud account change tracking. You must subscribe to the task.</para>
+        /// <para>This parameter is available and required only when you configure change tracking across Alibaba Cloud accounts.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -333,9 +333,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointPassword { get; set; }
 
         /// <summary>
-        /// <para>The service port of the source database.</para>
+        /// <para>The service port number of the source database.</para>
         /// <remarks>
-        /// <para>This parameter is available and required only when the source database is a self-managed database.</para>
+        /// <para>This parameter is available and required only if the source database is a self-managed database.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -346,9 +346,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointPort { get; set; }
 
         /// <summary>
-        /// <para>The region of the source instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region where the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <remarks>
-        /// <para>If the source instance is a self-managed database with a public IP address, you can set this parameter to <b>cn-hangzhou</b> or the region ID closest to the self-managed database.</para>
+        /// <para>If the source instance is a self-managed database with a public IP address, you can set this parameter to <b>cn-hangzhou</b> or the ID of the region that is closest to the self-managed database.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -359,9 +359,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointRegion { get; set; }
 
         /// <summary>
-        /// <para>The authorized role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, specify this parameter to allow the Alibaba Cloud account that owns the change tracking task to access the source instance.</para>
+        /// <para>The authorized RAM role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.</para>
         /// <remarks>
-        /// <para>For more information about the permissions and authorization methods required for the role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</para>
+        /// <para>For more information about the required permissions and authorization methods, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The database account of the source instance.</para>
         /// <remarks>
-        /// <para>The permissions required for change tracking vary depending on the database type. For more information, see the account permissions section in <a href="https://help.aliyun.com/document_detail/212653.html">Prepare database accounts for change tracking</a>.</para>
+        /// <para>The required permissions vary based on the database to track. For more information, see the &quot;Permissions&quot; section in <a href="https://help.aliyun.com/document_detail/212653.html">Prepare the database accounts for change tracking</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -385,75 +385,75 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SourceEndpointUserName { get; set; }
 
         /// <summary>
-        /// <para>The path of the CA certificate when the source database uses an SSL connection.</para>
+        /// <para>The path of the CA certificate when the source database is connected over SSL.</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter.</para>
+        /// <para>This feature is not supported. Do not specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem</a></para>
         /// </summary>
         [NameInMap("SrcCaCertificateOssUrl")]
         [Validation(Required=false)]
         public string SrcCaCertificateOssUrl { get; set; }
 
         /// <summary>
-        /// <para>The key of the CA certificate when the source database uses an SSL connection.</para>
+        /// <para>The password of the CA certificate when the source database is connected over SSL.</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter.</para>
+        /// <para>This feature is not supported. Do not specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>DtsCert****2026</para>
         /// </summary>
         [NameInMap("SrcCaCertificatePassword")]
         [Validation(Required=false)]
         public string SrcCaCertificatePassword { get; set; }
 
         /// <summary>
-        /// <para>The path of the client certificate when the source database uses an SSL connection.</para>
+        /// <para>The path of the client certificate when the source database is connected over SSL.</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter.</para>
+        /// <para>This feature is not supported. Do not specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem</a></para>
         /// </summary>
         [NameInMap("SrcClientCertOssUrl")]
         [Validation(Required=false)]
         public string SrcClientCertOssUrl { get; set; }
 
         /// <summary>
-        /// <para>The path of the client certificate private key when the source database uses an SSL connection.</para>
+        /// <para>The path of the private key of the client certificate when the source database is connected over SSL.</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter.</para>
+        /// <para>This feature is not supported. Do not specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem</a></para>
         /// </summary>
         [NameInMap("SrcClientKeyOssUrl")]
         [Validation(Required=false)]
         public string SrcClientKeyOssUrl { get; set; }
 
         /// <summary>
-        /// <para>The password of the client certificate private key when the source database uses an SSL connection.</para>
+        /// <para>The password of the private key of the client certificate when the source database is connected over SSL.</para>
         /// <remarks>
-        /// <para>This feature is currently not supported. Do not specify this parameter.</para>
+        /// <para>This feature is not supported. Do not specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>DtsCert****2026</para>
         /// </summary>
         [NameInMap("SrcClientPassword")]
         [Validation(Required=false)]
         public string SrcClientPassword { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to track DDL data. Valid values:</para>
+        /// <para>Specifies whether to track data definition language (DDL) operations. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): tracks DDL data.</description></item>
-        /// <item><description><b>false</b>: does not track DDL data.</description></item>
+        /// <item><description><b>true</b>: Yes. This is the default value.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -464,10 +464,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? SubscriptionDataTypeDDL { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to track DML data. Valid values:</para>
+        /// <para>Specifies whether to track data manipulation language (DML) operations. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): tracks DML data.</description></item>
-        /// <item><description><b>false</b>: does not track DML data.</description></item>
+        /// <item><description><b>true</b>: Yes. This is the default value.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -478,14 +478,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public bool? SubscriptionDataTypeDML { get; set; }
 
         /// <summary>
-        /// <para>The network type of the change tracking task. The only valid value is <b>vpc</b>, which indicates virtual private cloud (VPC).</para>
+        /// <para>The network type of the change tracking task. Set the value to <b>vpc</b>, which specifies a virtual private cloud (VPC).</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you specify this parameter, the change tracking task is defined as the new version. You must also correctly set the <b>SubscriptionInstanceVPCId</b> and <b>SubscriptionInstanceVSwitchID</b> parameters. If you do not specify this parameter, the change tracking task is defined as the legacy version.</description></item>
+        /// <item><description>If you specify this parameter, the change tracking task is defined as a new-version task. You must also correctly set the <b>SubscriptionInstanceVPCId</b> and <b>SubscriptionInstanceVSwitchID</b> parameters. If you do not specify this parameter, the change tracking task is defined as a legacy task.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Legacy change tracking tasks support tracking data from self-managed MySQL, ApsaraDB RDS for MySQL, and PolarDB-X 1.0. New-version change tracking tasks support tracking data from self-managed MySQL, ApsaraDB RDS for MySQL, PolarDB for MySQL, and Oracle.</description></item>
+        /// <item><description>Legacy change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and PolarDB-X 1.0 instances. New-version change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -497,9 +497,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SubscriptionInstanceNetworkType { get; set; }
 
         /// <summary>
-        /// <para>The VPC ID of the change tracking instance.</para>
+        /// <para>The ID of the VPC where the change tracking instance resides.</para>
         /// <remarks>
-        /// <para>This parameter is available and required only when <b>SubscriptionInstanceNetworkType</b> is set to <b>vpc</b>.</para>
+        /// <para>This parameter is available and required only if the <b>SubscriptionInstanceNetworkType</b> parameter is set to <b>vpc</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -510,9 +510,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SubscriptionInstanceVPCId { get; set; }
 
         /// <summary>
-        /// <para>The vSwitch ID of the change tracking instance.</para>
+        /// <para>The ID of the vSwitch where the change tracking instance resides.</para>
         /// <remarks>
-        /// <para>This parameter is available and required only when <b>SubscriptionInstanceNetworkType</b> is set to <b>vpc</b>.</para>
+        /// <para>This parameter is available and required only if the <b>SubscriptionInstanceNetworkType</b> parameter is set to <b>vpc</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

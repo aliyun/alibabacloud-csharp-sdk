@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeDocParserJobStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The task ID (DtsJobId) returned when the document parsing task was created.</para>
+        /// <para>The task ID (DtsJobId) returned when the document parsing task is created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dts-20250729-l3m1213ye7l****</para>
@@ -19,6 +19,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public string DtsJobId { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the RAGFlow instance used to process the document.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>dts-example-rag</para>
+        /// </summary>
         [NameInMap("RagInstanceId")]
         [Validation(Required=false)]
         public string RagInstanceId { get; set; }

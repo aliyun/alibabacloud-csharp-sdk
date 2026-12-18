@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region in which the change tracking instance resides.</para>
+        /// <para>The region where the change tracking instance resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Sid { get; set; }
 
         /// <summary>
-        /// <para>The IDs of all change tracking subtasks in the distributed change tracking task. Separate multiple IDs with commas (,).</para>
+        /// <para>The IDs of all change tracking subtasks under the distributed change tracking task. Separate multiple subtask IDs with commas (,).</para>
         /// <remarks>
-        /// <para>You must specify at least one of this parameter and <b>Topics</b>. We recommend that you specify this parameter.</para>
+        /// <para>You must specify at least one of this parameter and the <b>Topics</b> parameter. We recommend that you specify this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -67,9 +67,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SubMigrationJobIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>All topics of the distributed change tracking task. Separate multiple topics with commas (,).</para>
+        /// <para>All change tracking topics under the distributed change tracking task. Separate multiple topics with commas (,).</para>
         /// <remarks>
-        /// <para>You must specify at least one of this parameter and <b>SubMigrationJobIds</b>. We recommend that you specify <b>SubMigrationJobIds</b>.</para>
+        /// <para>You must specify at least one of this parameter and the <b>SubMigrationJobIds</b> parameter. We recommend that you specify the <b>SubMigrationJobIds</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

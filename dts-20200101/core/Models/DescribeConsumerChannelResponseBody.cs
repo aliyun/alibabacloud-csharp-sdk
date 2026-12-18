@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<DescribeConsumerChannelResponseBodyConsumerChannels> ConsumerChannels { get; set; }
         public class DescribeConsumerChannelResponseBodyConsumerChannels : TeaModel {
             /// <summary>
-            /// <para>The consumer group ID.</para>
+            /// <para>The ID of the consumer group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtsor2y66j4219****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <para>The name of the consumer group.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>订阅组A</para>
+            /// <para>Consumer group A</para>
             /// </summary>
             [NameInMap("ConsumerGroupName")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ConsumerGroupUserName { get; set; }
 
             /// <summary>
-            /// <para>The consumption checkpoint, which is the point in time when the client consumed the last message in the subscription channel. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</para>
+            /// <para>The consumption checkpoint, which is the time when the client consumed the last message in the change tracking channel. The time is in the yyyy-MM-ddTHH:mm:ssZ format (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-20T12:00:00Z</para>
@@ -57,10 +57,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ConsumptionCheckpoint { get; set; }
 
             /// <summary>
-            /// <para>The message delay. This value is calculated as the timestamp of the latest data consumed by the downstream client minus the timestamp of the latest data in the change tracking task. The value is a UNIX timestamp. Unit: seconds.
-            /// For example, if the latest data in the source database was generated at 10:00, the DTS change tracking task has read data up to 09:55, and the downstream client has consumed data up to 09:30, the message delay is the difference in UNIX timestamps between 09:55 and 09:30.</para>
+            /// <para>The message delay, which is the difference between the timestamp of the latest data tracked in the change tracking task and the timestamp of the latest data consumed by the downstream client. The value is a UNIX timestamp in seconds.
+            /// For example, if the latest data in the source database is generated at 10:00, the DTS change tracking task has tracked data up to 09:55, and the downstream client has consumed data up to 09:30, the message delay is the difference between the UNIX timestamps of 09:55 and 09:30.</para>
             /// <remarks>
-            /// <para>If this parameter returns <b>-1</b>, no client is connected to the consumer group.</para>
+            /// <para>If this parameter returns <b>-1</b>, it indicates that no client is connected to the consumer group.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -71,9 +71,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public long? MessageDelay { get; set; }
 
             /// <summary>
-            /// <para>The total number of unconsumed messages, which is the sum of unconsumed subscription data and heartbeat messages.</para>
+            /// <para>The total number of unconsumed messages, which is the sum of the number of unconsumed tracked data records and the number of heartbeat messages.</para>
             /// <remarks>
-            /// <para>If this parameter returns -1, no client is connected to the consumer group.</para>
+            /// <para>If this parameter returns -1, it indicates that no client is connected to the consumer group.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of consumer groups that can be displayed on one page.</para>
+        /// <para>The maximum number of consumer groups that can be displayed on a single page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeDtsJobDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the instance uses the new version of change tracking. The value &quot;new&quot; indicates the new version.</para>
+        /// <para>Specifies whether the change tracking task is of the new version. A value of new indicates a new version change tracking task.</para>
+        /// <remarks>
+        /// <para>This parameter is returned only for new version change tracking instances.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>new</para>
@@ -19,16 +22,28 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public string AppName { get; set; }
 
+        /// <summary>
+        /// <para>The status of the approval process.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
+        /// </summary>
         [NameInMap("ApprovalProcessStatus")]
         [Validation(Required=false)]
         public long? ApprovalProcessStatus { get; set; }
 
+        /// <summary>
+        /// <para>The URL for the approval process details.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="https://example.com/approval/detail?orderId=1000">https://example.com/approval/detail?orderId=1000</a></para>
+        /// </summary>
         [NameInMap("ApprovalProcessUrl")]
         [Validation(Required=false)]
         public string ApprovalProcessUrl { get; set; }
 
         /// <summary>
-        /// <para>The start of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-03-15T08:25:34Z</para>
@@ -38,37 +53,37 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string BeginTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The binlog information.</para>
+        /// <para>The binary log information.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>binlog.17806</para>
         /// </summary>
         [NameInMap("Binlog")]
         [Validation(Required=false)]
         public string Binlog { get; set; }
 
         /// <summary>
-        /// <para>The current position.</para>
+        /// <para>The current checkpoint.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>156629109****</para>
+        /// <para>cn-hangzhou</para>
         /// </summary>
         [NameInMap("BinlogSite")]
         [Validation(Required=false)]
         public string BinlogSite { get; set; }
 
         /// <summary>
-        /// <para>The position range.</para>
+        /// <para>The checkpoint range.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>2026-12-01 10:30:00</para>
         /// </summary>
         [NameInMap("BinlogTime")]
         [Validation(Required=false)]
         public string BinlogTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the specific project, in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The start time of the specific project. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-03-30T03:36:11.000</para>
@@ -78,7 +93,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string BootTime { get; set; }
 
         /// <summary>
-        /// <para>The start offset or synchronization offset of incremental data migration. The value is a UNIX timestamp in seconds.</para>
+        /// <para>The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1616405159</para>
@@ -98,7 +113,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-03-23T07:30:31Z</para>
@@ -108,7 +123,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ConsumptionCheckpoint { get; set; }
 
         /// <summary>
-        /// <para>The information about the downstream consumer client, which consists of an IP address and a random number generated by DTS.</para>
+        /// <para>The information about the downstream consumer client. The value consists of an IP address and a random number generated by DTS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>114.<em><b>.</b></em>.<b>:dts</b>******</para>
@@ -118,7 +133,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ConsumptionClient { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was created. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-03-16T08:01:19Z</para>
@@ -135,7 +150,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo DataDeliveryChannelInfo { get; set; }
         public class DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo : TeaModel {
             /// <summary>
-            /// <para>The number of partitions for the delivery topic.</para>
+            /// <para>The number of partitions in the delivery topic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -155,7 +170,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string PublicDproxyUrl { get; set; }
 
             /// <summary>
-            /// <para>The region where the delivery channel resides.</para>
+            /// <para>The region where the delivery channel is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -187,7 +202,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The status of incremental data migration or synchronization.</para>
+        /// <para>The status of incremental data migration or incremental data synchronization.</para>
         /// </summary>
         [NameInMap("DataSynchronizationStatus")]
         [Validation(Required=false)]
@@ -197,14 +212,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <para>The error message returned when incremental data migration or synchronization fails.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The task has failed for too long to recover</para>
+            /// <para>The task has failed for too long to be recovered</para>
             /// </summary>
             [NameInMap("ErrorMessage")]
             [Validation(Required=false)]
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether to display the option to upgrade the instance type. Valid values:</para>
+            /// <para>Indicates whether an instance type upgrade is required. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Required.</description></item>
+            /// <item><description><b>false</b>: Not required.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -224,7 +243,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Percent { get; set; }
 
             /// <summary>
-            /// <para>The number of data rows and data volume migrated or synchronized to the destination table per second.</para>
+            /// <para>The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.00RPS/(0.000MB/s)</para>
@@ -234,7 +253,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Progress { get; set; }
 
             /// <summary>
-            /// <para>The status of incremental data migration or synchronization. Valid values:</para>
+            /// <para>The status of incremental data migration or incremental data synchronization. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+            /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+            /// <item><description><b>Suspending</b>: The task is being suspended.</description></item>
+            /// <item><description><b>Checking</b>: The task is being checked.</description></item>
+            /// <item><description><b>Failed</b>: The task failed.</description></item>
+            /// <item><description><b>Finished</b>: The task is completed.</description></item>
+            /// <item><description><b>Catched</b>: No latency.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Catched</para>
@@ -246,7 +274,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>If the source instance is a PolarDB-X 1.0 instance, specify the number of ApsaraDB RDS for MySQL instances attached to it.</para>
+        /// <para>The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -256,23 +284,41 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? DatabaseCount { get; set; }
 
         /// <summary>
-        /// <para>The objects for migration, synchronization, or change tracking. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+        /// <para>The migration, synchronization, or change tracking objects. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for migration, synchronization, or change tracking</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;dtstestdata\&quot;:{\&quot;all\&quot;:true,\&quot;name\&quot;:\&quot;dtstestdata\&quot;,\&quot;state\&quot;:\&quot;normal\&quot;}}</para>
+        /// <para>{&quot;dtstestdata&quot;:{&quot;all&quot;:true,&quot;name&quot;:&quot;dtstestdata&quot;,&quot;state&quot;:&quot;normal&quot;}}</para>
         /// </summary>
         [NameInMap("DbObject")]
         [Validation(Required=false)]
         public string DbObject { get; set; }
 
+        /// <summary>
+        /// <para>The short-term signed download URL of the database object configuration file in a private OSS bucket.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22">https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&amp;Expires=1767229200&amp;Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&amp;response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22</a></para>
+        /// </summary>
         [NameInMap("DbObjectOssUrl")]
         [Validation(Required=false)]
         public string DbObjectOssUrl { get; set; }
 
+        /// <summary>
+        /// <para>The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-01-01T01:00:00Z</para>
+        /// </summary>
         [NameInMap("DbObjectOssUrlExpireTime")]
         [Validation(Required=false)]
         public string DbObjectOssUrlExpireTime { get; set; }
 
+        /// <summary>
+        /// <para>The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>505</para>
+        /// </summary>
         [NameInMap("DbObjectSize")]
         [Validation(Required=false)]
         public long? DbObjectSize { get; set; }
@@ -288,7 +334,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DedicatedClusterId { get; set; }
 
         /// <summary>
-        /// <para>The latency of incremental data migration or synchronization, in milliseconds.</para>
+        /// <para>The latency of incremental data migration or synchronization. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -299,6 +345,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
         /// <summary>
         /// <para>Indicates whether the task is a subtask. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -309,6 +359,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
         /// <summary>
         /// <para>The network type of the consumer client. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>CLASSIC</b>: Classic network.</description></item>
+        /// <item><description><b>VPC</b>: VPC.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>VPC</para>
@@ -324,12 +378,22 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public DescribeDtsJobDetailResponseBodyDestinationEndpoint DestinationEndpoint { get; set; }
         public class DescribeDtsJobDetailResponseBodyDestinationEndpoint : TeaModel {
+            /// <summary>
+            /// <para>The ID of the Alibaba Cloud account to which the destination instance belongs.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
+            /// </summary>
             [NameInMap("AliyunUid")]
             [Validation(Required=false)]
             public string AliyunUid { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the password can be modified. Valid values:</para>
+            /// <para>Specifies whether the password can be modified. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -339,7 +403,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? CanModifyPassword { get; set; }
 
             /// <summary>
-            /// <para>The name of the database to which the migration objects belong in the destination instance.</para>
+            /// <para>The name of the database to which the migration objects in the destination instance belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestdata</para>
@@ -359,7 +423,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string EngineName { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the destination instance.</para>
+            /// <para>The destination instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rm-bp1imrtn6fq7h****</para>
@@ -391,7 +455,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The SID of the Oracle database.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+            /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -412,7 +476,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>The region in which the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+            /// <para>The region where the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -421,17 +485,23 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             [Validation(Required=false)]
             public string Region { get; set; }
 
+            /// <summary>
+            /// <para>The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>dts-ram-role</para>
+            /// </summary>
             [NameInMap("RoleName")]
             [Validation(Required=false)]
             public string RoleName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether an SSL connection is used. Valid values:</para>
+            /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>DISABLE</b>: SSL connection is not used.</description></item>
-            /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: SSL connection is used, and a CA certificate is uploaded.</description></item>
-            /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: SSL connection is used to connect to AWS MongoDB Atlas.</description></item>
-            /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: SCRAM-SHA-256 is used to connect to Kafka.</description></item>
+            /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+            /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+            /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+            /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -456,8 +526,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The environment label of the DTS instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>normal</b>: normal</description></item>
-        /// <item><description><b>online</b>: online</description></item>
+        /// <item><description><b>normal</b>: <b>Normal</b></description></item>
+        /// <item><description><b>online</b>: <b>Online</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -468,7 +538,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsBisLabel { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the migration, synchronization, or subscribe instance.</para>
+        /// <para>The migration, synchronization, or subscribe instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtsi03e3zty16i****</para>
@@ -478,9 +548,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceID { get; set; }
 
         /// <summary>
-        /// <para>The specification of the DTS task link.</para>
+        /// <para>The link specification.</para>
         /// <remarks>
-        /// <para>For more information about the specifications and performance test results of each link specification, see <a href="https://help.aliyun.com/document_detail/26606.html">Data migration link specifications</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Data synchronization link specifications</a>.</para>
+        /// <para>For more information about link specifications and performance test results, see <a href="https://help.aliyun.com/document_detail/26606.html">Data migration link specifications</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Data synchronization link specifications</a>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -493,11 +563,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.</para>
+        /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -508,7 +578,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobDirection { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration, data synchronization, or change tracking task.</para>
+        /// <para>The ID of the migration, synchronization, or change tracking task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i03e3zty16i****</para>
@@ -528,9 +598,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobName { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message that is used to replace the <b>%s</b> variable in the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace the <b>%s</b> placeholder in the <b>ErrMessage</b> parameter.</para>
         /// <remarks>
-        /// <para>For example, if the <b>ErrMessage</b> parameter returns <b>The Value of Input Parameter %s is not valid</b> and the <b>DynamicMessage</b> parameter returns <b>DtsJobId</b>, the request parameter <b>DtsJobId</b> that you specify is invalid.</para>
+        /// <para>For example, if <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -541,7 +611,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The end of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-03-26T14:03:21Z</para>
@@ -571,7 +641,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the task failed.</para>
+        /// <para>The error message returned when the task fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [<a href="https://yq.aliyun.com/articles/499178%5D">https://yq.aliyun.com/articles/499178]</a>.</para>
@@ -582,18 +652,21 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
         /// <summary>
         /// <para>The operator information of the ETL task.</para>
+        /// <remarks>
+        /// <para>This parameter is returned only when the task is an ETL task.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{ 	&quot;cells &quot;: [{\&quot;shape\&quot;:\&quot;edge\&quot;,\&quot;attrs\&quot;:{\&quot;line\&quot;:{\&quot;stroke\&quot;:\&quot;#b1b1b1\&quot;,\&quot;strokeWidth\&quot;:1,\&quot;targetMarker\&quot;:{\&quot;name\&quot;:\&quot;block\&quot;,\&quot;args\&quot;:{\&quot;size\&quot;:\&quot;8\&quot;}},\&quot;strokeDasharray\&quot;:\&quot;\&quot;}},\&quot;id\&quot;:\&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****\&quot;,\&quot;source\&quot;:{\&quot;cell\&quot;:\&quot;8b261182-bfab-4803-ad8e-6bb08e3e****\&quot;,\&quot;port\&quot;:\&quot;out1\&quot;},\&quot;target\&quot;:{\&quot;cell\&quot;:\&quot;b36770df-f48c-4d6b-9644-54c5e924****\&quot;,\&quot;port\&quot;:\&quot;in1\&quot;},\&quot;zIndex\&quot;:7 	}] }</para>
+        /// <para>{ 	&quot;cells &quot;: [{&quot;shape&quot;:&quot;edge&quot;,&quot;attrs&quot;:{&quot;line&quot;:{&quot;stroke&quot;:&quot;#b1b1b1&quot;,&quot;strokeWidth&quot;:1,&quot;targetMarker&quot;:{&quot;name&quot;:&quot;block&quot;,&quot;args&quot;:{&quot;size&quot;:&quot;8&quot;}},&quot;strokeDasharray&quot;:&quot;&quot;}},&quot;id&quot;:&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****&quot;,&quot;source&quot;:{&quot;cell&quot;:&quot;8b261182-bfab-4803-ad8e-6bb08e3e****&quot;,&quot;port&quot;:&quot;out1&quot;},&quot;target&quot;:{&quot;cell&quot;:&quot;b36770df-f48c-4d6b-9644-54c5e924****&quot;,&quot;port&quot;:&quot;in1&quot;},&quot;zIndex&quot;:7 	}] }</para>
         /// </summary>
         [NameInMap("EtlCalculator")]
         [Validation(Required=false)]
         public string EtlCalculator { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the instance. The time follows the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
         /// <remarks>
-        /// <para>This parameter is returned only when the value of <b>PayType</b> is <b>PrePaid</b>.</para>
+        /// <para>This parameter is returned only when the <b>PayType</b> parameter is set to <b>PrePaid</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -604,7 +677,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ExpireTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was completed. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+        /// <para>The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-16T10:34:17Z</para>
@@ -614,7 +687,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string FinishTime { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -633,22 +706,31 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public int? HttpStatusCode { get; set; }
 
+        /// <summary>
+        /// <para>The initial checkpoint of the task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1761955200</para>
+        /// </summary>
         [NameInMap("InitCheckpoint")]
         [Validation(Required=false)]
         public string InitCheckpoint { get; set; }
 
+        /// <summary>
+        /// <para>Indicates whether the Insight feature is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled.</para>
+        /// </summary>
         [NameInMap("InsightModule")]
         [Validation(Required=false)]
         public bool? InsightModule { get; set; }
 
         /// <summary>
-        /// <para>The type of the task. Valid values:</para>
+        /// <para>Indicates the type of the task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>sync</b>: synchronization task.</description></item>
-        /// <item><description><b>subSync</b>: subtask generated by modifying synchronization objects.</description></item>
+        /// <item><description><b>sync</b>: Synchronization task.</description></item>
+        /// <item><description><b>subSync</b>: Subtask generated by modifying synchronization objects.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Generally used together with <b>TaskType</b>.</para>
+        /// <para>Typically used in combination with <b>TaskType</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -670,6 +752,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
         /// <summary>
         /// <para>The maximum number of DUs.</para>
+        /// <remarks>
+        /// <para>Supported only for serverless instances.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>16</para>
@@ -679,14 +764,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public double? MaxDu { get; set; }
 
         /// <summary>
-        /// <para>The migration type or synchronization initialization type.</para>
+        /// <para>The migration type or initial synchronization type.</para>
         /// </summary>
         [NameInMap("MigrationMode")]
         [Validation(Required=false)]
         public DescribeDtsJobDetailResponseBodyMigrationMode MigrationMode { get; set; }
         public class DescribeDtsJobDetailResponseBodyMigrationMode : TeaModel {
             /// <summary>
-            /// <para>Indicates whether data transformation is performed. Valid values:</para>
+            /// <para>Specifies whether to perform data transformation. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -696,7 +785,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? DataExtractTransformLoad { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether full data migration or initial full data synchronization is performed. Valid values:</para>
+            /// <para>Specifies whether to perform full data migration or initial full data synchronization. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -706,7 +799,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? DataInitialization { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether incremental data migration or synchronization is performed. Valid values:</para>
+            /// <para>Specifies whether to perform incremental data migration or synchronization. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -716,7 +813,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? DataSynchronization { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether schema migration or initial schema synchronization is performed. Valid values:</para>
+            /// <para>Specifies whether to perform schema migration or initial schema synchronization. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -729,6 +830,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
         /// <summary>
         /// <para>The minimum number of DUs.</para>
+        /// <remarks>
+        /// <para>Supported only for serverless instances.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -739,6 +843,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
         /// <summary>
         /// <para>The billing method of the instance. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>PrePaid</b>: Subscription.</description></item>
+        /// <item><description><b>PostPaid</b>: Pay-as-you-go.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>PrePaid</para>
@@ -758,17 +866,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved metric description</a>.</para>
+        /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved metric description</a>.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;srcHostPorts\&quot;:\&quot;\&quot;,\&quot;whitelist.dms.online.ddl.enable\&quot;:false,\&quot;filterDDL\&quot;:false,\&quot;sqlparser.dms.original.ddl\&quot;:true,\&quot;srcOracleType\&quot;:\&quot;sid\&quot;,\&quot;maxRetryTime\&quot;:43200,\&quot;destSSL\&quot;:\&quot;0\&quot;,\&quot;destOracleType\&quot;:\&quot;sid\&quot;,\&quot;srcSSL\&quot;:\&quot;0\&quot;,\&quot;dbListCaseChangeMode\&quot;:\&quot;default\&quot;,\&quot;SourceEngineVersion\&quot;:\&quot;8.0.18\&quot;,\&quot;srcNetType\&quot;:\&quot;VPC\&quot;,\&quot;destNetType\&quot;:\&quot;VPC\&quot;,\&quot;srcVpcNetMappingInst\&quot;:\&quot;172.16.1**.<b>:10803\&quot;,\&quot;destVpcNetMappingInst\&quot;:\&quot;172.16.1</b>.**:11077\&quot;,\&quot;useJobTask\&quot;:\&quot;1\&quot;}</para>
+        /// <para>{&quot;srcHostPorts&quot;:&quot;&quot;,&quot;whitelist.dms.online.ddl.enable&quot;:false,&quot;filterDDL&quot;:false,&quot;sqlparser.dms.original.ddl&quot;:true,&quot;srcOracleType&quot;:&quot;sid&quot;,&quot;maxRetryTime&quot;:43200,&quot;destSSL&quot;:&quot;0&quot;,&quot;destOracleType&quot;:&quot;sid&quot;,&quot;srcSSL&quot;:&quot;0&quot;,&quot;dbListCaseChangeMode&quot;:&quot;default&quot;,&quot;SourceEngineVersion&quot;:&quot;8.0.18&quot;,&quot;srcNetType&quot;:&quot;VPC&quot;,&quot;destNetType&quot;:&quot;VPC&quot;,&quot;srcVpcNetMappingInst&quot;:&quot;172.16.1**.<b>:10803&quot;,&quot;destVpcNetMappingInst&quot;:&quot;172.16.1</b>.**:11077&quot;,&quot;useJobTask&quot;:&quot;1&quot;}</para>
         /// </summary>
         [NameInMap("Reserved")]
         [Validation(Required=false)]
         public string Reserved { get; set; }
 
         /// <summary>
-        /// <para>The name of the resource group.</para>
+        /// <para>The display name of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default resource group</para>
@@ -778,7 +886,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupDisplayName { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -788,14 +896,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>DTS is retrying the task due to a task exception.</para>
+        /// <para>The retry state of DTS due to a task exception.</para>
         /// </summary>
         [NameInMap("RetryState")]
         [Validation(Required=false)]
         public DescribeDtsJobDetailResponseBodyRetryState RetryState { get; set; }
         public class DescribeDtsJobDetailResponseBodyRetryState : TeaModel {
             /// <summary>
-            /// <para>The error message returned when the retry fails.</para>
+            /// <para>The error message returned when a retry fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Unexpected error</para>
@@ -815,7 +923,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string JobId { get; set; }
 
             /// <summary>
-            /// <para>The maximum retry time. Unit: seconds.</para>
+            /// <para>The maximum retry time, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7200</para>
@@ -847,9 +955,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The retry target. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>srcDB</b>: source database.</description></item>
-            /// <item><description><b>destDB</b>: destination database.</description></item>
-            /// <item><description><b>inner_module</b>: DTS internal module.</description></item>
+            /// <item><description><b>srcDB</b>: The source database.</description></item>
+            /// <item><description><b>destDB</b>: The destination database.</description></item>
+            /// <item><description><b>inner_module</b>: The internal DTS module.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -860,7 +968,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string RetryTarget { get; set; }
 
             /// <summary>
-            /// <para>The elapsed retry time. Unit: seconds.</para>
+            /// <para>The elapsed retry time, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3600</para>
@@ -871,6 +979,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>Indicates whether the task is being retried. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -899,7 +1011,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string AliyunUid { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the password can be modified. Valid values:</para>
+            /// <para>Specifies whether the password can be modified. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -909,7 +1025,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? CanModifyPassword { get; set; }
 
             /// <summary>
-            /// <para>The name of the database to which the migration objects belong in the source instance.</para>
+            /// <para>The name of the database to which the migration objects in the source instance belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestdata</para>
@@ -929,7 +1045,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string EngineName { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the source instance.</para>
+            /// <para>The source instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rm-bp1162kryivb8****</para>
@@ -961,7 +1077,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The SID of the Oracle database.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the <b>EngineName</b> of the source instance is set to <b>Oracle</b> and the Oracle database is a non-Real Application Cluster instance.</para>
+            /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the source instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -982,7 +1098,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>The region in which the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+            /// <para>The region where the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -1002,12 +1118,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string RoleName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether an SSL connection is used. Valid values:</para>
+            /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>DISABLE</b>: SSL connection is not used.</description></item>
-            /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: SSL connection is used, and the CA certificate is uploaded.</description></item>
-            /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: SSL connection is used to connect to AWS MongoDB Atlas.</description></item>
-            /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: SCRAM-SHA-256 is used to connect to Kafka.</description></item>
+            /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+            /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+            /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+            /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1034,10 +1150,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <list type="bullet">
         /// <item><description><b>NotStarted</b>: Not started.</description></item>
         /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
-        /// <item><description><b>Prechecking</b>: Running the precheck.</description></item>
+        /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
         /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
         /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
-        /// <item><description><b>Initializing</b>: Running initial synchronization.</description></item>
+        /// <item><description><b>Initializing</b>: Initial synchronization in progress.</description></item>
         /// <item><description><b>InitializeFailed</b>: Initial synchronization failed.</description></item>
         /// <item><description><b>synchronizing</b>: Synchronizing.</description></item>
         /// <item><description><b>Migrating</b>: Migrating.</description></item>
@@ -1060,9 +1176,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The information about the distributed subtask. This parameter is null if the parent task is not a distributed task.</para>
+        /// <para>The information about the distributed subtasks. If the main task is not a distributed task, this value is null.</para>
         /// <remarks>
-        /// <para>Currently, this parameter is available only when the parent task is a data synchronization task. Other task types are not supported.</para>
+        /// <para>This parameter is returned only when the main task is a synchronization task. Other tasks are not supported.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("SubDistributedJob")]
@@ -1070,7 +1186,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<DescribeDtsJobDetailResponseBodySubDistributedJob> SubDistributedJob { get; set; }
         public class DescribeDtsJobDetailResponseBodySubDistributedJob : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the instance uses the new version of change tracking. The value &quot;new&quot; indicates the new version.</para>
+            /// <para>Indicates whether the change tracking task uses the new version. A value of new indicates the new version.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only for new-version change tracking instances.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>new</para>
@@ -1080,7 +1199,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string AppName { get; set; }
 
             /// <summary>
-            /// <para>The start of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-03-15T08:25:34Z</para>
@@ -1090,7 +1209,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string BeginTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The start offset or synchronization offset of incremental data migration. The value is a UNIX timestamp in seconds.</para>
+            /// <para>The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1616405159</para>
@@ -1100,7 +1219,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Checkpoint { get; set; }
 
             /// <summary>
-            /// <para>The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-03-23T07:30:31Z</para>
@@ -1110,7 +1229,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ConsumptionCheckpoint { get; set; }
 
             /// <summary>
-            /// <para>The information about the downstream consumer client, which consists of an IP address and a random number generated by DTS.</para>
+            /// <para>The information about the downstream consumer client. The value consists of an IP address and a random number generated by DTS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>114.<em><b>.</b></em>.<b>:dts</b>******</para>
@@ -1120,7 +1239,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ConsumptionClient { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-12T08:34:11Z</para>
@@ -1131,13 +1250,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The status of the ETL task.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only after an ETL task is configured.</para>
+            /// </remarks>
             /// </summary>
             [NameInMap("DataEtlStatus")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus DataEtlStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -1147,7 +1269,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -1167,7 +1293,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16</para>
@@ -1179,10 +1305,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The status of the ETL task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>NotStarted</b>: Not started.</description></item>
-                /// <item><description><b>Migrating</b>: Running.</description></item>
-                /// <item><description><b>Failed</b>: Failed.</description></item>
-                /// <item><description><b>Finished</b>: Completed.</description></item>
+                /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                /// <item><description><b>Failed</b>: The task failed.</description></item>
+                /// <item><description><b>Finished</b>: The task is completed.</description></item>
                 /// <item><description><b>Catched</b>: No latency.</description></item>
                 /// </list>
                 /// 
@@ -1203,7 +1329,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStatus DataInitializationStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when full data migration or initial full data synchronization failed.</para>
+                /// <para>The error message returned when full data migration or initial full data synchronization fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -1213,7 +1339,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -1233,7 +1363,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16</para>
@@ -1244,6 +1374,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The status of full data migration or initial full data synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                /// <item><description><b>Failed</b>: The task failed.</description></item>
+                /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -1255,14 +1391,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>The status of incremental data migration or synchronization.</para>
+            /// <para>The status of incremental data migration or incremental data synchronization.</para>
             /// </summary>
             [NameInMap("DataSynchronizationStatus")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizationStatus DataSynchronizationStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizationStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -1272,7 +1408,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -1282,7 +1422,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? NeedUpgrade { get; set; }
 
                 /// <summary>
-                /// <para>The progress of incremental data migration or synchronization.</para>
+                /// <para>The progress of incremental data migration or incremental data synchronization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>95</para>
@@ -1292,7 +1432,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of data rows and data volume migrated or synchronized to the destination table per second.</para>
+                /// <para>The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.00RPS/(0.000MB/s)</para>
@@ -1302,7 +1442,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Progress { get; set; }
 
                 /// <summary>
-                /// <para>The status of incremental data migration or synchronization. Valid values:</para>
+                /// <para>The status of incremental data migration or incremental data synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                /// <item><description><b>Suspending</b>: The task is being suspended.</description></item>
+                /// <item><description><b>Checking</b>: The task is being checked.</description></item>
+                /// <item><description><b>Failed</b>: The task failed.</description></item>
+                /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                /// <item><description><b>Catched</b>: No latency.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Catched</para>
@@ -1314,7 +1463,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>If the source instance is a PolarDB-X 1.0 instance, specify the number of ApsaraDB RDS for MySQL instances attached to it.</para>
+            /// <para>The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -1324,29 +1473,47 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? DatabaseCount { get; set; }
 
             /// <summary>
-            /// <para>The objects for migration, synchronization, or change tracking. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+            /// <para>The migration, synchronization, or change tracking objects. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for migration, synchronization, or change tracking</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;dtstestdata\&quot;:{\&quot;all\&quot;:true,\&quot;name\&quot;:\&quot;dtstestdata\&quot;,\&quot;state\&quot;:\&quot;normal\&quot;}}</para>
+            /// <para>{&quot;dtstestdata&quot;:{&quot;all&quot;:true,&quot;name&quot;:&quot;dtstestdata&quot;,&quot;state&quot;:&quot;normal&quot;}}</para>
             /// </summary>
             [NameInMap("DbObject")]
             [Validation(Required=false)]
             public string DbObject { get; set; }
 
+            /// <summary>
+            /// <para>The short-term signed download URL of the database object configuration file in a private OSS bucket.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22">https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&amp;Expires=1767229200&amp;Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&amp;response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22</a></para>
+            /// </summary>
             [NameInMap("DbObjectOssUrl")]
             [Validation(Required=false)]
             public string DbObjectOssUrl { get; set; }
 
+            /// <summary>
+            /// <para>The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-01-01T01:00:00Z</para>
+            /// </summary>
             [NameInMap("DbObjectOssUrlExpireTime")]
             [Validation(Required=false)]
             public string DbObjectOssUrlExpireTime { get; set; }
 
+            /// <summary>
+            /// <para>The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>190</para>
+            /// </summary>
             [NameInMap("DbObjectSize")]
             [Validation(Required=false)]
             public long? DbObjectSize { get; set; }
 
             /// <summary>
-            /// <para>The latency of incremental data migration or synchronization, in milliseconds.</para>
+            /// <para>The latency of incremental data migration or synchronization. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1357,6 +1524,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The network type of the consumer client. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>CLASSIC</b>: Classic network.</description></item>
+            /// <item><description><b>VPC</b>: VPC.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>VPC</para>
@@ -1383,7 +1554,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string AliyunUid { get; set; }
 
                 /// <summary>
-                /// <para>The name of the database to which the migration objects belong in the destination instance.</para>
+                /// <para>The name of the database to which the migration objects in the destination instance belong.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dtstestdata</para>
@@ -1403,7 +1574,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string EngineName { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the destination instance.</para>
+                /// <para>The destination instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rm-bp1f9guj5rhzq****</para>
@@ -1413,7 +1584,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string InstanceID { get; set; }
 
                 /// <summary>
-                /// <para>The type of the destination instance.</para>
+                /// <para>The destination instance type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RDS</para>
@@ -1435,7 +1606,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The SID of the Oracle database.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is <b>Oracle</b> and the Oracle database is a non-Real Application Cluster (RAC) instance.</para>
+                /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -1456,7 +1627,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Port { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                /// <para>The region where the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -1476,12 +1647,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RoleName { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether an SSL connection is used. Valid values:</para>
+                /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>DISABLE</b>: An SSL connection is not used.</description></item>
-                /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: An SSL connection is used, and a CA certificate is uploaded.</description></item>
-                /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: An SSL connection is used to connect to AWS MongoDB Atlas.</description></item>
-                /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: A SCRAM-SHA-256 connection is used to connect to Kafka.</description></item>
+                /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1514,7 +1685,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DtsInstanceID { get; set; }
 
             /// <summary>
-            /// <para>The specification of the data transmission link.</para>
+            /// <para>The link specification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xlarge</para>
@@ -1526,11 +1697,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The synchronization direction. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Forward</b>: forward.</description></item>
-            /// <item><description><b>Reverse</b>: reverse.</description></item>
+            /// <item><description><b>Forward</b>: Forward.</description></item>
+            /// <item><description><b>Reverse</b>: Reverse.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.</para>
+            /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -1561,7 +1732,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DtsJobName { get; set; }
 
             /// <summary>
-            /// <para>The end of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-03-26T14:03:21Z</para>
@@ -1571,7 +1742,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string EndTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when the task failed.</para>
+            /// <para>The error message returned when the task fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -1582,18 +1753,21 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The operator information of the ETL task.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only when the task is an ETL task.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>{ &quot;cells &quot;: [{\&quot;shape\&quot;:\&quot;edge\&quot;,\&quot;attrs\&quot;:{\&quot;line\&quot;:{\&quot;stroke\&quot;:\&quot;#b1b1b1\&quot;,\&quot;strokeWidth\&quot;:1,\&quot;targetMarker\&quot;:{\&quot;name\&quot;:\&quot;block\&quot;,\&quot;args\&quot;:{\&quot;size\&quot;:\&quot;8\&quot;}},\&quot;strokeDasharray\&quot;:\&quot;\&quot;}},\&quot;id\&quot;:\&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****\&quot;,\&quot;source\&quot;:{\&quot;cell\&quot;:\&quot;8b261182-bfab-4803-ad8e-6bb08e3e****\&quot;,\&quot;port\&quot;:\&quot;out1\&quot;},\&quot;target\&quot;:{\&quot;cell\&quot;:\&quot;b36770df-f48c-4d6b-9644-54c5e924****\&quot;,\&quot;port\&quot;:\&quot;in1\&quot;},\&quot;zIndex\&quot;:7 }] }</para>
+            /// <para>{ &quot;cells &quot;: [{&quot;shape&quot;:&quot;edge&quot;,&quot;attrs&quot;:{&quot;line&quot;:{&quot;stroke&quot;:&quot;#b1b1b1&quot;,&quot;strokeWidth&quot;:1,&quot;targetMarker&quot;:{&quot;name&quot;:&quot;block&quot;,&quot;args&quot;:{&quot;size&quot;:&quot;8&quot;}},&quot;strokeDasharray&quot;:&quot;&quot;}},&quot;id&quot;:&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****&quot;,&quot;source&quot;:{&quot;cell&quot;:&quot;8b261182-bfab-4803-ad8e-6bb08e3e****&quot;,&quot;port&quot;:&quot;out1&quot;},&quot;target&quot;:{&quot;cell&quot;:&quot;b36770df-f48c-4d6b-9644-54c5e924****&quot;,&quot;port&quot;:&quot;in1&quot;},&quot;zIndex&quot;:7 }] }</para>
             /// </summary>
             [NameInMap("EtlCalculator")]
             [Validation(Required=false)]
             public string EtlCalculator { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</para>
+            /// <para>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the value of the <b>PayType</b> parameter is <b>PrePaid</b>.</para>
+            /// <para>This parameter is returned only when the <b>PayType</b> parameter is set to <b>PrePaid</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -1604,7 +1778,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was completed. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-16T10:34:17Z</para>
@@ -1614,7 +1788,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID.</para>
+            /// <para>The ID of the resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfmzawhxxc****</para>
@@ -1625,6 +1799,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>Indicates whether the task is a subtask. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -1636,8 +1814,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The task type of the DTS instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>online</b>: data migration.</description></item>
-            /// <item><description><b>SYNC</b>: data synchronization.</description></item>
+            /// <item><description><b>online</b>: migration.</description></item>
+            /// <item><description><b>SYNC</b>: synchronization.</description></item>
             /// <item><description><b>SUBSCRIBE</b>: change tracking.</description></item>
             /// </list>
             /// 
@@ -1650,6 +1828,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The maximum number of DUs.</para>
+            /// <remarks>
+            /// <para>Supported only for serverless instances.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>16</para>
@@ -1659,14 +1840,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public double? MaxDu { get; set; }
 
             /// <summary>
-            /// <para>The migration type or synchronization initialization type.</para>
+            /// <para>The migration type or initial synchronization type.</para>
             /// </summary>
             [NameInMap("MigrationMode")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode MigrationMode { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether data transformation is performed. Valid values:</para>
+                /// <para>Specifies whether to perform data transformation. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1676,7 +1861,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? DataExtractTransformLoad { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether full data migration or initial full data synchronization is performed. Valid values:</para>
+                /// <para>Specifies whether to perform full data migration or initial full data synchronization. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Yes.</description></item>
                 /// <item><description><b>false</b>: No.</description></item>
@@ -1690,7 +1875,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? DataInitialization { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether incremental data migration or synchronization is performed. Valid values:</para>
+                /// <para>Specifies whether to perform incremental data migration or synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -1700,7 +1889,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? DataSynchronization { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether schema migration or initial schema synchronization is performed. Valid values:</para>
+                /// <para>Specifies whether to perform schema migration or initial schema synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -1713,6 +1906,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The minimum number of DUs.</para>
+            /// <remarks>
+            /// <para>Supported only for serverless instances.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -1722,17 +1918,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public double? MinDu { get; set; }
 
             /// <summary>
-            /// <para>The task source:</para>
+            /// <para>The source of the task. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>PTS task</b></description></item>
+            /// <item><description><b>DMS task</b></description></item>
+            /// <item><description><b>DTS task</b></description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>DTS node</para>
+            /// <para>DTS task</para>
             /// </summary>
             [NameInMap("OriginType")]
             [Validation(Required=false)]
             public string OriginType { get; set; }
 
             /// <summary>
-            /// <para>The payment type:</para>
+            /// <para>The billing method. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>PrePaid</b>: subscription.</description></item>
+            /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>PrePaid</para>
@@ -1742,14 +1947,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string PayType { get; set; }
 
             /// <summary>
-            /// <para>The performance information of the migration or synchronization task.</para>
+            /// <para>The performance metrics of the data migration or synchronization task.</para>
             /// </summary>
             [NameInMap("Performance")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubDistributedJobPerformance Performance { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobPerformance : TeaModel {
                 /// <summary>
-                /// <para>The volume of data migrated or synchronized per second, in MB/s.</para>
+                /// <para>The volume of data that is migrated or synchronized per second, in MB/s.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -1759,7 +1964,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Flow { get; set; }
 
                 /// <summary>
-                /// <para>The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.</para>
+                /// <para>The number of SQL statements that are migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, and UPDATE), and DDL statements.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -1778,7 +1983,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus PrecheckStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus : TeaModel {
                 /// <summary>
-                /// <para>The execution details of each precheck item.</para>
+                /// <para>The execution status of each precheck item.</para>
                 /// </summary>
                 [NameInMap("Detail")]
                 [Validation(Required=false)]
@@ -1807,8 +2012,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The precheck result. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>Success</b>: The check item is passed.</description></item>
-                    /// <item><description><b>Failed</b>: The check item is not passed.</description></item>
+                    /// <item><description><b>Success</b>: The item passed the check.</description></item>
+                    /// <item><description><b>Failed</b>: The item failed the check.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -1821,20 +2026,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The error message returned when the precheck fails.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                    /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Original error: Access denied for user \&quot;dtstest\&quot;@\&quot;100.104.***.**\&quot; (using password: YES)</para>
+                    /// <para>Original error: Access denied for user &quot;dtstest&quot;@&quot;100.104.***.**&quot; (using password: YES)</para>
                     /// </summary>
                     [NameInMap("FailedReason")]
                     [Validation(Required=false)]
                     public string FailedReason { get; set; }
 
                     /// <summary>
-                    /// <para>The method to fix the precheck failure.</para>
+                    /// <para>The solution provided when the precheck fails.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                    /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -1847,7 +2052,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -1857,7 +2062,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The overall precheck progress, in percentage.</para>
+                /// <para>The overall progress of the precheck, in percentage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -1869,10 +2074,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The precheck status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>NotStarted</b>: Not started.</description></item>
-                /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
-                /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
-                /// <item><description><b>Finished</b>: Finished.</description></item>
+                /// <item><description><b>NotStarted</b>: The precheck is not started.</description></item>
+                /// <item><description><b>Prechecking</b>: The precheck is in progress.</description></item>
+                /// <item><description><b>PrecheckFailed</b>: The precheck failed.</description></item>
+                /// <item><description><b>Finished</b>: The precheck is completed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1885,17 +2090,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved metric description</a>.</para>
+            /// <para>The reserved parameter for DTS, in JSON string format. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;srcHostPorts\&quot;:\&quot;\&quot;,\&quot;whitelist.dms.online.ddl.enable\&quot;:false,\&quot;filterDDL\&quot;:false,\&quot;sqlparser.dms.original.ddl\&quot;:true,\&quot;srcOracleType\&quot;:\&quot;sid\&quot;,\&quot;maxRetryTime\&quot;:43200,\&quot;destSSL\&quot;:\&quot;0\&quot;,\&quot;destOracleType\&quot;:\&quot;sid\&quot;,\&quot;srcSSL\&quot;:\&quot;0\&quot;,\&quot;dbListCaseChangeMode\&quot;:\&quot;default\&quot;,\&quot;SourceEngineVersion\&quot;:\&quot;8.0.18\&quot;,\&quot;srcNetType\&quot;:\&quot;VPC\&quot;,\&quot;destNetType\&quot;:\&quot;VPC\&quot;,\&quot;srcVpcNetMappingInst\&quot;:\&quot;172.16.1**.<b>:10803\&quot;,\&quot;destVpcNetMappingInst\&quot;:\&quot;172.16.1</b>.**:11077\&quot;,\&quot;useJobTask\&quot;:\&quot;1\&quot;}</para>
+            /// <para>{&quot;srcHostPorts&quot;:&quot;&quot;,&quot;whitelist.dms.online.ddl.enable&quot;:false,&quot;filterDDL&quot;:false,&quot;sqlparser.dms.original.ddl&quot;:true,&quot;srcOracleType&quot;:&quot;sid&quot;,&quot;maxRetryTime&quot;:43200,&quot;destSSL&quot;:&quot;0&quot;,&quot;destOracleType&quot;:&quot;sid&quot;,&quot;srcSSL&quot;:&quot;0&quot;,&quot;dbListCaseChangeMode&quot;:&quot;default&quot;,&quot;SourceEngineVersion&quot;:&quot;8.0.18&quot;,&quot;srcNetType&quot;:&quot;VPC&quot;,&quot;destNetType&quot;:&quot;VPC&quot;,&quot;srcVpcNetMappingInst&quot;:&quot;172.16.1**.<b>:10803&quot;,&quot;destVpcNetMappingInst&quot;:&quot;172.16.1</b>.**:11077&quot;,&quot;useJobTask&quot;:&quot;1&quot;}</para>
             /// </summary>
             [NameInMap("Reserved")]
             [Validation(Required=false)]
             public string Reserved { get; set; }
 
             /// <summary>
-            /// <para>DTS is retrying the task due to a task exception.</para>
+            /// <para>The retry state of DTS due to a task exception.</para>
             /// </summary>
             [NameInMap("RetryState")]
             [Validation(Required=false)]
@@ -1922,7 +2127,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string JobId { get; set; }
 
                 /// <summary>
-                /// <para>The maximum retry time. Unit: seconds.</para>
+                /// <para>The maximum retry time, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7200</para>
@@ -1954,9 +2159,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The retry target. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>srcDB</b>: source database.</description></item>
-                /// <item><description><b>destDB</b>: destination database.</description></item>
-                /// <item><description><b>inner_module</b>: DTS internal module.</description></item>
+                /// <item><description><b>srcDB</b>: The source database.</description></item>
+                /// <item><description><b>destDB</b>: The destination database.</description></item>
+                /// <item><description><b>inner_module</b>: The internal DTS module.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1967,7 +2172,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RetryTarget { get; set; }
 
                 /// <summary>
-                /// <para>The elapsed retry time. Unit: seconds.</para>
+                /// <para>The elapsed retry time, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3600</para>
@@ -1978,6 +2183,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>Indicates whether the task is being retried. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: The task is being retried.</description></item>
+                /// <item><description><b>false</b>: The task is not being retried.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -1989,14 +2198,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>The details of the reverse synchronization task.</para>
+            /// <para>The execution details of the reverse synchronization task.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.</para>
+            /// </remarks>
             /// </summary>
             [NameInMap("ReverseJob")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob ReverseJob { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the instance uses the new version of change tracking. The value &quot;new&quot; indicates the new version.</para>
+                /// <para>Indicates whether the change tracking task uses the new version. A value of new indicates the new version.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only for new-version change tracking instances.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>new</para>
@@ -2006,7 +2221,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string AppName { get; set; }
 
                 /// <summary>
-                /// <para>The start of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-03-15T08:25:34Z</para>
@@ -2016,7 +2231,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string BeginTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The start offset or synchronization offset of incremental data migration. The value is a UNIX timestamp in seconds.</para>
+                /// <para>The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1616405159</para>
@@ -2026,7 +2241,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Checkpoint { get; set; }
 
                 /// <summary>
-                /// <para>The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-03-23T07:30:31Z</para>
@@ -2036,7 +2251,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ConsumptionCheckpoint { get; set; }
 
                 /// <summary>
-                /// <para>The information about the downstream consumer client, which consists of an IP address and a random number generated by DTS.</para>
+                /// <para>The information about the downstream consumer client. The value consists of an IP address and a random number generated by DTS.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>114.<em><b>.</b></em>.<b>:dts</b>******</para>
@@ -2046,7 +2261,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ConsumptionClient { get; set; }
 
                 /// <summary>
-                /// <para>The time when the task was created. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-01-12T08:34:11Z</para>
@@ -2057,13 +2272,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The status of the ETL task.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only after an ETL task is configured.</para>
+                /// </remarks>
                 /// </summary>
                 [NameInMap("DataEtlStatus")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlStatus DataEtlStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -2073,7 +2291,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                    /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -2093,7 +2315,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                    /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>16</para>
@@ -2105,10 +2327,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The status of the ETL task. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>NotStarted</b>: Not started.</description></item>
-                    /// <item><description><b>Migrating</b>: Running.</description></item>
-                    /// <item><description><b>Failed</b>: Failed.</description></item>
-                    /// <item><description><b>Finished</b>: Completed.</description></item>
+                    /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                    /// <item><description><b>Failed</b>: The task failed.</description></item>
+                    /// <item><description><b>Finished</b>: The task is completed.</description></item>
                     /// <item><description><b>Catched</b>: No latency.</description></item>
                     /// </list>
                     /// 
@@ -2129,7 +2351,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitializationStatus DataInitializationStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitializationStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when full data migration or initial full data synchronization failed.</para>
+                    /// <para>The error message returned when full data migration or initial full data synchronization fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -2139,7 +2361,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                    /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -2159,7 +2385,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                    /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>16</para>
@@ -2170,6 +2396,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The status of full data migration or initial full data synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                    /// <item><description><b>Failed</b>: The task failed.</description></item>
+                    /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Finished</para>
@@ -2181,14 +2413,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The status of incremental data migration or synchronization.</para>
+                /// <para>The status of incremental data migration or incremental data synchronization.</para>
                 /// </summary>
                 [NameInMap("DataSynchronizationStatus")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSynchronizationStatus DataSynchronizationStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSynchronizationStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -2198,7 +2430,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                    /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -2208,7 +2444,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? NeedUpgrade { get; set; }
 
                     /// <summary>
-                    /// <para>The progress of incremental data migration or synchronization.</para>
+                    /// <para>The progress of incremental data migration or incremental data synchronization.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>95</para>
@@ -2218,7 +2454,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of data rows and data volume migrated or synchronized to the destination table per second.</para>
+                    /// <para>The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.00RPS/(0.000MB/s)</para>
@@ -2228,7 +2464,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Progress { get; set; }
 
                     /// <summary>
-                    /// <para>The status of incremental data migration or synchronization. Valid values:</para>
+                    /// <para>The status of incremental data migration or incremental data synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                    /// <item><description><b>Suspending</b>: The task is being suspended.</description></item>
+                    /// <item><description><b>Checking</b>: The task is being checked.</description></item>
+                    /// <item><description><b>Failed</b>: The task failed.</description></item>
+                    /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                    /// <item><description><b>Catched</b>: No latency.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Catched</para>
@@ -2240,7 +2485,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>If the source instance is a PolarDB-X 1.0 instance, specify the number of ApsaraDB RDS for MySQL instances attached to it.</para>
+                /// <para>The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -2250,29 +2495,47 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public int? DatabaseCount { get; set; }
 
                 /// <summary>
-                /// <para>The objects for migration, synchronization, or change tracking. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+                /// <para>The migration, synchronization, or change tracking objects. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for migration, synchronization, or change tracking</a>.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;dtstestdata\&quot;:{\&quot;all\&quot;:true,\&quot;name\&quot;:\&quot;dtstestdata\&quot;,\&quot;state\&quot;:\&quot;normal\&quot;}}</para>
+                /// <para>{&quot;dtstestdata&quot;:{&quot;all&quot;:true,&quot;name&quot;:&quot;dtstestdata&quot;,&quot;state&quot;:&quot;normal&quot;}}</para>
                 /// </summary>
                 [NameInMap("DbObject")]
                 [Validation(Required=false)]
                 public string DbObject { get; set; }
 
+                /// <summary>
+                /// <para>The short-term signed download URL of the database object configuration file in a private OSS bucket.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22">https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&amp;Expires=1767229200&amp;Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&amp;response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22</a></para>
+                /// </summary>
                 [NameInMap("DbObjectOssUrl")]
                 [Validation(Required=false)]
                 public string DbObjectOssUrl { get; set; }
 
+                /// <summary>
+                /// <para>The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-01-01T01:00:00Z</para>
+                /// </summary>
                 [NameInMap("DbObjectOssUrlExpireTime")]
                 [Validation(Required=false)]
                 public string DbObjectOssUrlExpireTime { get; set; }
 
+                /// <summary>
+                /// <para>The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>190</para>
+                /// </summary>
                 [NameInMap("DbObjectSize")]
                 [Validation(Required=false)]
                 public long? DbObjectSize { get; set; }
 
                 /// <summary>
-                /// <para>The latency of incremental data migration or synchronization, in milliseconds.</para>
+                /// <para>The latency of incremental data migration or synchronization. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -2283,6 +2546,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The network type of the consumer client. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>CLASSIC</b>: Classic network.</description></item>
+                /// <item><description><b>VPC</b>: VPC.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>VPC</para>
@@ -2309,7 +2576,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string AliyunUid { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the database to which the migration objects belong in the destination instance.</para>
+                    /// <para>The name of the database to which the migration objects in the destination instance belong.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dtstestdata</para>
@@ -2329,7 +2596,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string EngineName { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the destination instance.</para>
+                    /// <para>The instance ID of the destination instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rm-bp1f9guj5rhzq****</para>
@@ -2339,7 +2606,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string InstanceID { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the destination instance.</para>
+                    /// <para>The destination instance type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>RDS</para>
@@ -2361,7 +2628,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The SID of the Oracle database.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+                    /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -2382,7 +2649,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Port { get; set; }
 
                     /// <summary>
-                    /// <para>The region in which the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                    /// <para>The region where the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -2402,7 +2669,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RoleName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether SSL is used for the connection. Valid values:</para>
+                    /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                    /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DISABLE</para>
@@ -2434,7 +2707,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string DtsInstanceID { get; set; }
 
                 /// <summary>
-                /// <para>The specification of the data transmission link.</para>
+                /// <para>The link specification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>xlarge</para>
@@ -2446,11 +2719,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The synchronization direction. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Forward</b>: forward.</description></item>
-                /// <item><description><b>Reverse</b>: reverse.</description></item>
+                /// <item><description><b>Forward</b>: Forward.</description></item>
+                /// <item><description><b>Reverse</b>: Reverse.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.</para>
+                /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -2481,7 +2754,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string DtsJobName { get; set; }
 
                 /// <summary>
-                /// <para>The end of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-03-26T14:03:21Z</para>
@@ -2491,7 +2764,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string EndTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -2502,9 +2775,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The operator information of the ETL task.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only when the task is an ETL task.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{ &quot;cells &quot;: [{\&quot;shape\&quot;:\&quot;edge\&quot;,\&quot;attrs\&quot;:{\&quot;line\&quot;:{\&quot;stroke\&quot;:\&quot;#b1b1b1\&quot;,\&quot;strokeWidth\&quot;:1,\&quot;targetMarker\&quot;:{\&quot;name\&quot;:\&quot;block\&quot;,\&quot;args\&quot;:{\&quot;size\&quot;:\&quot;8\&quot;}},\&quot;strokeDasharray\&quot;:\&quot;\&quot;}},\&quot;id\&quot;:\&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****\&quot;,\&quot;source\&quot;:{\&quot;cell\&quot;:\&quot;8b261182-bfab-4803-ad8e-6bb08e3e****\&quot;,\&quot;port\&quot;:\&quot;out1\&quot;},\&quot;target\&quot;:{\&quot;cell\&quot;:\&quot;b36770df-f48c-4d6b-9644-54c5e924****\&quot;,\&quot;port\&quot;:\&quot;in1\&quot;},\&quot;zIndex\&quot;:7 }] }</para>
+                /// <para>{ &quot;cells &quot;: [{&quot;shape&quot;:&quot;edge&quot;,&quot;attrs&quot;:{&quot;line&quot;:{&quot;stroke&quot;:&quot;#b1b1b1&quot;,&quot;strokeWidth&quot;:1,&quot;targetMarker&quot;:{&quot;name&quot;:&quot;block&quot;,&quot;args&quot;:{&quot;size&quot;:&quot;8&quot;}},&quot;strokeDasharray&quot;:&quot;&quot;}},&quot;id&quot;:&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****&quot;,&quot;source&quot;:{&quot;cell&quot;:&quot;8b261182-bfab-4803-ad8e-6bb08e3e****&quot;,&quot;port&quot;:&quot;out1&quot;},&quot;target&quot;:{&quot;cell&quot;:&quot;b36770df-f48c-4d6b-9644-54c5e924****&quot;,&quot;port&quot;:&quot;in1&quot;},&quot;zIndex&quot;:7 }] }</para>
                 /// </summary>
                 [NameInMap("EtlCalculator")]
                 [Validation(Required=false)]
@@ -2513,7 +2789,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the value of the <b>PayType</b> parameter is <b>PrePaid</b>.</para>
+                /// <para>This parameter is returned only when the <b>PayType</b> parameter is set to <b>PrePaid</b>.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -2524,7 +2800,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ExpireTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the task was completed. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-06-16T10:34:17Z</para>
@@ -2534,7 +2810,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string FinishTime { get; set; }
 
                 /// <summary>
-                /// <para>The resource group ID.</para>
+                /// <para>The ID of the resource group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rg-acfmzawhxxc****</para>
@@ -2545,6 +2821,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>Indicates whether the task is a subtask. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -2555,6 +2835,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The task type of the DTS instance. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>online</b>: migration.</description></item>
+                /// <item><description><b>SYNC</b>: synchronization.</description></item>
+                /// <item><description><b>SUBSCRIBE</b>: change tracking.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SYNC</para>
@@ -2565,6 +2850,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The maximum number of DUs.</para>
+                /// <remarks>
+                /// <para>Supported only for serverless instances.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16</para>
@@ -2574,14 +2862,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public double? MaxDu { get; set; }
 
                 /// <summary>
-                /// <para>The migration type or synchronization initialization type.</para>
+                /// <para>The migration type or initial synchronization type.</para>
                 /// </summary>
                 [NameInMap("MigrationMode")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigrationMode MigrationMode { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigrationMode : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether data transformation is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform data transformation. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -2591,7 +2883,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? DataExtractTransformLoad { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether full data migration or initial full data synchronization is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform full data migration or initial full data synchronization. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>true</b>: Yes.</description></item>
                     /// <item><description><b>false</b>: No.</description></item>
@@ -2605,7 +2897,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? DataInitialization { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether incremental data migration or synchronization is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform incremental data migration or synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -2615,7 +2911,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? DataSynchronization { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether schema migration or initial schema synchronization is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform schema migration or initial schema synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -2628,6 +2928,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The minimum number of DUs.</para>
+                /// <remarks>
+                /// <para>Supported only for serverless instances.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -2637,17 +2940,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public double? MinDu { get; set; }
 
                 /// <summary>
-                /// <para>The task source:</para>
+                /// <para>The source of the task. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>PTS task</b></description></item>
+                /// <item><description><b>DMS task</b></description></item>
+                /// <item><description><b>DTS task</b></description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>DTS node</para>
+                /// <para>DTS task</para>
                 /// </summary>
                 [NameInMap("OriginType")]
                 [Validation(Required=false)]
                 public string OriginType { get; set; }
 
                 /// <summary>
-                /// <para>The payment type:</para>
+                /// <para>The billing method. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>PrePaid</b>: subscription.</description></item>
+                /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PrePaid</para>
@@ -2657,14 +2969,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string PayType { get; set; }
 
                 /// <summary>
-                /// <para>The performance information of the migration or synchronization task.</para>
+                /// <para>The performance metrics of the data migration or synchronization task.</para>
                 /// </summary>
                 [NameInMap("Performance")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPerformance Performance { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPerformance : TeaModel {
                     /// <summary>
-                    /// <para>The volume of data migrated or synchronized per second, in MB/s.</para>
+                    /// <para>The volume of data that is migrated or synchronized per second, in MB/s.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -2674,7 +2986,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Flow { get; set; }
 
                     /// <summary>
-                    /// <para>The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.</para>
+                    /// <para>The number of SQL statements that are migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, and UPDATE), and DDL statements.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -2693,7 +3005,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatus PrecheckStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatus : TeaModel {
                     /// <summary>
-                    /// <para>The execution details of each precheck item.</para>
+                    /// <para>The execution status of each precheck item.</para>
                     /// </summary>
                     [NameInMap("Detail")]
                     [Validation(Required=false)]
@@ -2722,8 +3034,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                         /// <summary>
                         /// <para>The check result. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><b>Success</b>: The check is passed.</description></item>
-                        /// <item><description><b>Failed</b>: The check is not passed.</description></item>
+                        /// <item><description><b>Success</b>: The item passed the check.</description></item>
+                        /// <item><description><b>Failed</b>: The item failed the check.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -2736,20 +3048,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                         /// <summary>
                         /// <para>The error message returned when the precheck fails.</para>
                         /// <remarks>
-                        /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                        /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Original error: Access denied for user \&quot;dtstest\&quot;@\&quot;100.104.***.**\&quot; (using password: YES)</para>
+                        /// <para>Original error: Access denied for user &quot;dtstest&quot;@&quot;100.104.***.**&quot; (using password: YES)</para>
                         /// </summary>
                         [NameInMap("FailedReason")]
                         [Validation(Required=false)]
                         public string FailedReason { get; set; }
 
                         /// <summary>
-                        /// <para>The repair method for the failed precheck item.</para>
+                        /// <para>The solution provided when the precheck fails.</para>
                         /// <remarks>
-                        /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                        /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -2762,7 +3074,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     }
 
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -2772,7 +3084,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>The overall precheck progress, in percentage.</para>
+                    /// <para>The overall progress of the precheck, in percentage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -2783,6 +3095,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The precheck status. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>NotStarted</b>: The precheck is not started.</description></item>
+                    /// <item><description><b>Prechecking</b>: The precheck is in progress.</description></item>
+                    /// <item><description><b>PrecheckFailed</b>: The precheck failed.</description></item>
+                    /// <item><description><b>Finished</b>: The precheck is completed.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Finished</para>
@@ -2794,17 +3112,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved metric description</a>.</para>
+                /// <para>The reserved parameter for DTS, in JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;srcHostPorts\&quot;:\&quot;\&quot;,\&quot;whitelist.dms.online.ddl.enable\&quot;:false,\&quot;filterDDL\&quot;:false,\&quot;sqlparser.dms.original.ddl\&quot;:true,\&quot;srcOracleType\&quot;:\&quot;sid\&quot;,\&quot;maxRetryTime\&quot;:43200,\&quot;destSSL\&quot;:\&quot;0\&quot;,\&quot;destOracleType\&quot;:\&quot;sid\&quot;,\&quot;srcSSL\&quot;:\&quot;0\&quot;,\&quot;dbListCaseChangeMode\&quot;:\&quot;default\&quot;,\&quot;SourceEngineVersion\&quot;:\&quot;8.0.18\&quot;,\&quot;srcNetType\&quot;:\&quot;VPC\&quot;,\&quot;destNetType\&quot;:\&quot;VPC\&quot;,\&quot;srcVpcNetMappingInst\&quot;:\&quot;172.16.1**.<b>:10803\&quot;,\&quot;destVpcNetMappingInst\&quot;:\&quot;172.16.1</b>.**:11077\&quot;,\&quot;useJobTask\&quot;:\&quot;1\&quot;}</para>
+                /// <para>{&quot;srcHostPorts&quot;:&quot;&quot;,&quot;whitelist.dms.online.ddl.enable&quot;:false,&quot;filterDDL&quot;:false,&quot;sqlparser.dms.original.ddl&quot;:true,&quot;srcOracleType&quot;:&quot;sid&quot;,&quot;maxRetryTime&quot;:43200,&quot;destSSL&quot;:&quot;0&quot;,&quot;destOracleType&quot;:&quot;sid&quot;,&quot;srcSSL&quot;:&quot;0&quot;,&quot;dbListCaseChangeMode&quot;:&quot;default&quot;,&quot;SourceEngineVersion&quot;:&quot;8.0.18&quot;,&quot;srcNetType&quot;:&quot;VPC&quot;,&quot;destNetType&quot;:&quot;VPC&quot;,&quot;srcVpcNetMappingInst&quot;:&quot;172.16.1**.<b>:10803&quot;,&quot;destVpcNetMappingInst&quot;:&quot;172.16.1</b>.**:11077&quot;,&quot;useJobTask&quot;:&quot;1&quot;}</para>
                 /// </summary>
                 [NameInMap("Reserved")]
                 [Validation(Required=false)]
                 public string Reserved { get; set; }
 
                 /// <summary>
-                /// <para>DTS is retrying the task due to a task exception.</para>
+                /// <para>The retry state of DTS due to a task exception.</para>
                 /// </summary>
                 [NameInMap("RetryState")]
                 [Validation(Required=false)]
@@ -2831,7 +3149,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string JobId { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum retry time. Unit: seconds.</para>
+                    /// <para>The maximum retry time, in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>7200</para>
@@ -2863,9 +3181,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The retry target. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>srcDB</b>: source database.</description></item>
-                    /// <item><description><b>destDB</b>: destination database.</description></item>
-                    /// <item><description><b>inner_module</b>: DTS internal module.</description></item>
+                    /// <item><description><b>srcDB</b>: The source database.</description></item>
+                    /// <item><description><b>destDB</b>: The destination database.</description></item>
+                    /// <item><description><b>inner_module</b>: The internal DTS module.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -2876,7 +3194,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RetryTarget { get; set; }
 
                     /// <summary>
-                    /// <para>The elapsed retry time. Unit: seconds.</para>
+                    /// <para>The elapsed retry time, in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3600</para>
@@ -2887,6 +3205,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>Indicates whether the task is being retried. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: The task is being retried.</description></item>
+                    /// <item><description><b>false</b>: The task is not being retried.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -2898,7 +3220,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The details of the reverse synchronization task.</para>
+                /// <para>The execution details of the reverse synchronization task.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <hr>
@@ -2925,7 +3250,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string AliyunUid { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the database to which the migration objects belong in the source instance.</para>
+                    /// <para>The name of the database to which the migration objects in the source instance belong.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dtstestdata</para>
@@ -2945,7 +3270,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string EngineName { get; set; }
 
                     /// <summary>
-                    /// <para>The instance ID of the source instance.</para>
+                    /// <para>The source instance ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rm-bp2f3huj5rhzq****</para>
@@ -2977,7 +3302,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The SID of the Oracle database.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+                    /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -2998,7 +3323,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Port { get; set; }
 
                     /// <summary>
-                    /// <para>The region in which the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                    /// <para>The region where the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -3018,7 +3343,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RoleName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether SSL is used for the connection. Valid values:</para>
+                    /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                    /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DISABLE</para>
@@ -3041,6 +3372,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The status of the migration or synchronization task. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: Not started.</description></item>
+                /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
+                /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
+                /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
+                /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
+                /// <item><description><b>Initializing</b>: Initial synchronization in progress.</description></item>
+                /// <item><description><b>InitializeFailed</b>: Initial synchronization failed.</description></item>
+                /// <item><description><b>synchronizing</b>: Synchronizing.</description></item>
+                /// <item><description><b>Migrating</b>: Migrating.</description></item>
+                /// <item><description><b>Failed</b>: Synchronization failed.</description></item>
+                /// <item><description><b>MigrationFailed</b>: Migration failed.</description></item>
+                /// <item><description><b>Suspending</b>: Suspending.</description></item>
+                /// <item><description><b>Modifying</b>: Modifying synchronization objects.</description></item>
+                /// <item><description><b>Retrying</b>: Retrying.</description></item>
+                /// <item><description><b>Upgrade</b>: Upgrading.</description></item>
+                /// <item><description><b>Downgrade</b>: Downgrading.</description></item>
+                /// <item><description><b>Locked</b>: Locked.</description></item>
+                /// <item><description><b>Finished</b>: Completed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -3050,14 +3401,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The status of initial schema synchronization.</para>
+                /// <para>The initial schema synchronization status.</para>
                 /// </summary>
                 [NameInMap("StructureInitializationStatus")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitializationStatus StructureInitializationStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitializationStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -3067,7 +3418,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                    /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -3077,7 +3432,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? NeedUpgrade { get; set; }
 
                     /// <summary>
-                    /// <para>The progress of initial schema synchronization, in percentage.</para>
+                    /// <para>The progress of the initial schema synchronization, in percentage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -3087,7 +3442,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of tables that have completed initial schema synchronization.</para>
+                    /// <para>The number of tables for which the initial schema synchronization is completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -3097,12 +3452,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Progress { get; set; }
 
                     /// <summary>
-                    /// <para>The status of initial schema synchronization. Valid values:</para>
+                    /// <para>The initial schema synchronization status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>NotStarted</b>: Not started.</description></item>
-                    /// <item><description><b>Migrating</b>: In progress.</description></item>
-                    /// <item><description><b>Failed</b>: Failed.</description></item>
-                    /// <item><description><b>Finished</b>: Completed.</description></item>
+                    /// <item><description><b>NotStarted</b>: The initial schema synchronization is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The initial schema synchronization is in progress.</description></item>
+                    /// <item><description><b>Failed</b>: The initial schema synchronization failed.</description></item>
+                    /// <item><description><b>Finished</b>: The initial schema synchronization is completed.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -3115,9 +3470,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The subscription topic.</para>
+                /// <para>The change tracking topic.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group has been created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
+                /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -3128,14 +3483,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string SubscribeTopic { get; set; }
 
                 /// <summary>
-                /// <para>The type of the subscription data.</para>
+                /// <para>The type of the change tracking data.</para>
                 /// </summary>
                 [NameInMap("SubscriptionDataType")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionDataType SubscriptionDataType { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionDataType : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether the subscription data includes DDL statements. Valid values:</para>
+                    /// <para>Specifies whether the change tracking data includes DDL statements. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -3145,7 +3504,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? Ddl { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the subscription data includes DML statements. Valid values:</para>
+                    /// <para>Specifies whether the change tracking data includes DML statements. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -3164,7 +3527,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionHost SubscriptionHost { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionHost : TeaModel {
                     /// <summary>
-                    /// <para>The private endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                    /// <para>The private endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dts-cn-****-internal.aliyuncs.com:18002</para>
@@ -3174,7 +3537,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string PrivateHost { get; set; }
 
                     /// <summary>
-                    /// <para>The public network connection information of the subscribe node. The format is <c>Address:Port number</c>.</para>
+                    /// <para>The public network connection information of the change tracking task, in the format of <c>Address:Port number</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -3184,7 +3547,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string PublicHost { get; set; }
 
                     /// <summary>
-                    /// <para>The VPC (Virtual Private Cloud) endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                    /// <para>The VPC endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -3218,7 +3581,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string SynchronizationDirection { get; set; }
 
                 /// <summary>
-                /// <para>The tag collection.</para>
+                /// <para>The list of tags.</para>
                 /// </summary>
                 [NameInMap("TagList")]
                 [Validation(Required=false)]
@@ -3275,7 +3638,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public long? Id { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the region in which the task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                    /// <para>The region ID of the task. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -3285,7 +3648,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>The instance ID of the data migration, synchronization, or change tracking task.</para>
+                    /// <para>The instance ID for data migration, data synchronization, or change tracking.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dtsnjuc14kp12u****</para>
@@ -3306,6 +3669,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The visibility of the tag. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>0</b>: public</description></item>
+                    /// <item><description><b>1</b>: private</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -3316,6 +3683,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The region where the task resides.</para>
+                    /// <remarks>
+                    /// <para>This typically refers to the destination region.</para>
+                    /// </remarks>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -3325,13 +3695,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string SrcRegion { get; set; }
 
                     /// <summary>
-                    /// <para>The tag type. Valid values:</para>
+                    /// <para>The tag category. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>System</b>: A tag created by the system.</description></item>
-                    /// <item><description><b>Custom</b>: A tag added by the user.</description></item>
+                    /// <item><description><b>System</b>: tags created by the system.</description></item>
+                    /// <item><description><b>Custom</b>: tags added by users.</description></item>
                     /// </list>
                     /// <remarks>
-                    /// <para>If this parameter is empty, tags that can be publicly displayed are returned by default.</para>
+                    /// <para>If the value is empty, publicly visible tags are returned by default.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -3393,7 +3763,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string AliyunUid { get; set; }
 
                 /// <summary>
-                /// <para>The name of the database to which the migration objects belong in the source instance.</para>
+                /// <para>The name of the database to which the migration objects in the source instance belong.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dtstestdata</para>
@@ -3413,7 +3783,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string EngineName { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the source instance.</para>
+                /// <para>The source instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dtsnjuc14kp12u****</para>
@@ -3445,7 +3815,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The SID of the Oracle database.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+                /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -3466,7 +3836,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Port { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                /// <para>The region where the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -3486,12 +3856,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RoleName { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether an SSL connection is used. Valid values:</para>
+                /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>DISABLE</b>: An SSL connection is not used.</description></item>
-                /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: An SSL connection is used, and the CA certificate is uploaded.</description></item>
-                /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: An SSL connection is used to connect to AWS MongoDB Atlas.</description></item>
-                /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: A SCRAM-SHA-256 connection is used to connect to Kafka.</description></item>
+                /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -3515,6 +3885,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The status of the migration or synchronization task. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>NotStarted</b>: Not started.</description></item>
+            /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
+            /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
+            /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
+            /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
+            /// <item><description><b>Initializing</b>: Initial synchronization in progress.</description></item>
+            /// <item><description><b>InitializeFailed</b>: Initial synchronization failed.</description></item>
+            /// <item><description><b>synchronizing</b>: Synchronizing.</description></item>
+            /// <item><description><b>Migrating</b>: Migrating.</description></item>
+            /// <item><description><b>Failed</b>: Synchronization failed.</description></item>
+            /// <item><description><b>MigrationFailed</b>: Migration failed.</description></item>
+            /// <item><description><b>Suspending</b>: Suspending.</description></item>
+            /// <item><description><b>Modifying</b>: Modifying synchronization objects.</description></item>
+            /// <item><description><b>Retrying</b>: Retrying.</description></item>
+            /// <item><description><b>Upgrade</b>: Upgrading.</description></item>
+            /// <item><description><b>Downgrade</b>: Downgrading.</description></item>
+            /// <item><description><b>Locked</b>: Locked.</description></item>
+            /// <item><description><b>Finished</b>: Completed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Finished</para>
@@ -3524,14 +3914,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The status of initial schema synchronization.</para>
+            /// <para>The initial schema synchronization status.</para>
             /// </summary>
             [NameInMap("StructureInitializationStatus")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializationStatus StructureInitializationStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializationStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -3541,7 +3931,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -3551,7 +3945,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? NeedUpgrade { get; set; }
 
                 /// <summary>
-                /// <para>The progress of initial schema synchronization, in percentage.</para>
+                /// <para>The progress of the initial schema synchronization, in percentage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -3561,7 +3955,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of tables that have completed initial schema synchronization.</para>
+                /// <para>The number of tables for which the initial schema synchronization is completed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -3571,12 +3965,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Progress { get; set; }
 
                 /// <summary>
-                /// <para>The status of initial schema synchronization. Valid values:</para>
+                /// <para>The initial schema synchronization status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>NotStarted</b>: Not started.</description></item>
-                /// <item><description><b>Migrating</b>: In progress.</description></item>
-                /// <item><description><b>Failed</b>: Failed.</description></item>
-                /// <item><description><b>Finished</b>: Completed.</description></item>
+                /// <item><description><b>NotStarted</b>: The initial schema synchronization is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The initial schema synchronization is in progress.</description></item>
+                /// <item><description><b>Failed</b>: The initial schema synchronization failed.</description></item>
+                /// <item><description><b>Finished</b>: The initial schema synchronization is completed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -3596,9 +3990,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public List<object> SubSyncJob { get; set; }
 
             /// <summary>
-            /// <para>The subscribed topics.</para>
+            /// <para>The change tracking topic.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group has been created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
+            /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -3609,14 +4003,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string SubscribeTopic { get; set; }
 
             /// <summary>
-            /// <para>The type of the subscription data.</para>
+            /// <para>The type of the change tracking data.</para>
             /// </summary>
             [NameInMap("SubscriptionDataType")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataType SubscriptionDataType { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataType : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the subscription data includes DDL statements. Valid values:</para>
+                /// <para>Specifies whether the change tracking data includes DDL statements. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -3626,7 +4024,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? Ddl { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the subscription data includes DML statements. Valid values:</para>
+                /// <para>Specifies whether the change tracking data includes DML statements. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -3645,7 +4047,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionHost SubscriptionHost { get; set; }
             public class DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionHost : TeaModel {
                 /// <summary>
-                /// <para>The private endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                /// <para>The private endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dts-cn-****-internal.aliyuncs.com:18002</para>
@@ -3655,7 +4057,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string PrivateHost { get; set; }
 
                 /// <summary>
-                /// <para>The public network connection information of the subscribe node. The format is <c>Address:Port number</c>.</para>
+                /// <para>The public network connection information of the change tracking task, in the format of <c>Address:Port number</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -3665,7 +4067,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string PublicHost { get; set; }
 
                 /// <summary>
-                /// <para>The VPC (Virtual Private Cloud) endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                /// <para>The VPC endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -3679,8 +4081,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The synchronization direction. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Forward</b>: Forward.</description></item>
-            /// <item><description><b>Reverse</b>: Reverse.</description></item>
+            /// <item><description><b>Forward</b>: forward.</description></item>
+            /// <item><description><b>Reverse</b>: reverse.</description></item>
             /// </list>
             /// <remarks>
             /// <list type="bullet">
@@ -3699,7 +4101,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string SynchronizationDirection { get; set; }
 
             /// <summary>
-            /// <para>The tag collection.</para>
+            /// <para>The list of tags.</para>
             /// </summary>
             [NameInMap("TagList")]
             [Validation(Required=false)]
@@ -3756,7 +4158,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                /// <para>The region where the task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -3766,7 +4168,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the data migration, synchronization, or change tracking task.</para>
+                /// <para>The instance ID of the data migration, data synchronization, or subscribe.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dtsnjuc14kp12u****</para>
@@ -3787,6 +4189,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The visibility of the tag. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>0</b>: public</description></item>
+                /// <item><description><b>1</b>: private</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -3797,6 +4203,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The region where the task resides.</para>
+                /// <remarks>
+                /// <para>This typically refers to the destination region.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -3806,13 +4215,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string SrcRegion { get; set; }
 
                 /// <summary>
-                /// <para>The tag type. Valid values:</para>
+                /// <para>The tag category. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>System</b>: A tag created by the system.</description></item>
-                /// <item><description><b>Custom</b>: A tag added by the user.</description></item>
+                /// <item><description><b>System</b>: tags created by the system.</description></item>
+                /// <item><description><b>Custom</b>: tags added by users.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>If this value is empty, publicly visible tags are returned by default.</para>
+                /// <para>If the value is empty, publicly visible tags are returned by default.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -3864,7 +4273,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<DescribeDtsJobDetailResponseBodySubSyncJob> SubSyncJob { get; set; }
         public class DescribeDtsJobDetailResponseBodySubSyncJob : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the instance uses the new version of change tracking. The value &quot;new&quot; indicates the new version.</para>
+            /// <para>Indicates whether the change tracking task uses the new version. A value of new indicates the new version.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only for new-version change tracking instances.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>new</para>
@@ -3874,7 +4286,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string AppName { get; set; }
 
             /// <summary>
-            /// <para>The start of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-03-15T08:25:34Z</para>
@@ -3884,7 +4296,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string BeginTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The start offset or synchronization offset of incremental data migration. The value is a UNIX timestamp in seconds.</para>
+            /// <para>The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1616405159</para>
@@ -3894,7 +4306,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Checkpoint { get; set; }
 
             /// <summary>
-            /// <para>The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-03-23T07:30:31Z</para>
@@ -3904,7 +4316,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ConsumptionCheckpoint { get; set; }
 
             /// <summary>
-            /// <para>The information about the downstream consumer client, which consists of an IP address and a random number generated by DTS.</para>
+            /// <para>The information about the downstream consumer client. The value consists of an IP address and a random number generated by DTS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>114.<em><b>.</b></em>.<b>:dts</b>******</para>
@@ -3914,7 +4326,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ConsumptionClient { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-01-12T08:34:11Z</para>
@@ -3925,13 +4337,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The status of the ETL task.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only after an ETL task is configured.</para>
+            /// </remarks>
             /// </summary>
             [NameInMap("DataEtlStatus")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus DataEtlStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -3941,7 +4356,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -3961,7 +4380,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16</para>
@@ -3971,12 +4390,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Progress { get; set; }
 
                 /// <summary>
-                /// <para>The ETL task status. Valid values:</para>
+                /// <para>The status of the ETL task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>NotStarted</b>: Not started.</description></item>
-                /// <item><description><b>Migrating</b>: Running.</description></item>
-                /// <item><description><b>Failed</b>: Failed.</description></item>
-                /// <item><description><b>Finished</b>: Completed.</description></item>
+                /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                /// <item><description><b>Failed</b>: The task failed.</description></item>
+                /// <item><description><b>Finished</b>: The task is completed.</description></item>
                 /// <item><description><b>Catched</b>: No latency.</description></item>
                 /// </list>
                 /// 
@@ -3997,7 +4416,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus DataInitializationStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when full data migration or initial full data synchronization failed.</para>
+                /// <para>The error message returned when full data migration or initial full data synchronization fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -4007,7 +4426,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -4027,7 +4450,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16</para>
@@ -4038,6 +4461,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The status of full data migration or initial full data synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                /// <item><description><b>Failed</b>: The task failed.</description></item>
+                /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -4049,14 +4478,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>The status of incremental data migration or synchronization.</para>
+            /// <para>The status of incremental data migration or incremental data synchronization.</para>
             /// </summary>
             [NameInMap("DataSynchronizationStatus")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus DataSynchronizationStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -4066,7 +4495,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -4076,7 +4509,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? NeedUpgrade { get; set; }
 
                 /// <summary>
-                /// <para>The progress of incremental data migration or synchronization.</para>
+                /// <para>The progress of incremental data migration or incremental data synchronization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>95</para>
@@ -4086,7 +4519,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of data rows and data volume migrated or synchronized to the destination table per second.</para>
+                /// <para>The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.00RPS/(0.000MB/s)</para>
@@ -4096,7 +4529,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Progress { get; set; }
 
                 /// <summary>
-                /// <para>The status of incremental data migration or synchronization. Valid values:</para>
+                /// <para>The status of incremental data migration or incremental data synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                /// <item><description><b>Suspending</b>: The task is being suspended.</description></item>
+                /// <item><description><b>Checking</b>: The task is being checked.</description></item>
+                /// <item><description><b>Failed</b>: The task failed.</description></item>
+                /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                /// <item><description><b>Catched</b>: No latency.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Catched</para>
@@ -4108,7 +4550,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>If the source instance is a PolarDB-X 1.0 instance, specify the number of ApsaraDB RDS for MySQL instances attached to it.</para>
+            /// <para>The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -4118,29 +4560,47 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public int? DatabaseCount { get; set; }
 
             /// <summary>
-            /// <para>The objects for migration, synchronization, or change tracking. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+            /// <para>The migration, synchronization, or change tracking objects. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for migration, synchronization, or change tracking</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;dtstestdata\&quot;:{\&quot;all\&quot;:true,\&quot;name\&quot;:\&quot;dtstestdata\&quot;,\&quot;state\&quot;:\&quot;normal\&quot;}}</para>
+            /// <para>{&quot;dtstestdata&quot;:{&quot;all&quot;:true,&quot;name&quot;:&quot;dtstestdata&quot;,&quot;state&quot;:&quot;normal&quot;}}</para>
             /// </summary>
             [NameInMap("DbObject")]
             [Validation(Required=false)]
             public string DbObject { get; set; }
 
+            /// <summary>
+            /// <para>The short-term signed download URL of the database object configuration file in a private OSS bucket.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22">https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&amp;Expires=1767229200&amp;Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&amp;response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22</a></para>
+            /// </summary>
             [NameInMap("DbObjectOssUrl")]
             [Validation(Required=false)]
             public string DbObjectOssUrl { get; set; }
 
+            /// <summary>
+            /// <para>The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-01-01T01:00:00Z</para>
+            /// </summary>
             [NameInMap("DbObjectOssUrlExpireTime")]
             [Validation(Required=false)]
             public string DbObjectOssUrlExpireTime { get; set; }
 
+            /// <summary>
+            /// <para>The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>190</para>
+            /// </summary>
             [NameInMap("DbObjectSize")]
             [Validation(Required=false)]
             public long? DbObjectSize { get; set; }
 
             /// <summary>
-            /// <para>The latency of incremental data migration or synchronization, in milliseconds.</para>
+            /// <para>The latency of incremental data migration or synchronization. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -4151,6 +4611,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The network type of the consumer client. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>CLASSIC</b>: Classic network.</description></item>
+            /// <item><description><b>VPC</b>: VPC.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>VPC</para>
@@ -4167,7 +4631,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubSyncJobDestinationEndpoint DestinationEndpoint { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobDestinationEndpoint : TeaModel {
                 /// <summary>
-                /// <para>The Alibaba Cloud account ID to which the destination instance belongs.</para>
+                /// <para>The Alibaba Cloud account ID of the destination instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>140692647406****</para>
@@ -4177,7 +4641,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string AliyunUid { get; set; }
 
                 /// <summary>
-                /// <para>The name of the database to which the migration objects belong in the destination instance.</para>
+                /// <para>The name of the database to which the migration objects in the destination instance belong.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dtstestdata</para>
@@ -4197,7 +4661,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string EngineName { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the destination instance.</para>
+                /// <para>The destination instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rm-bp1f9guj5rhzq****</para>
@@ -4207,7 +4671,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string InstanceID { get; set; }
 
                 /// <summary>
-                /// <para>The type of the destination instance.</para>
+                /// <para>The destination instance type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RDS</para>
@@ -4229,7 +4693,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The SID of the Oracle database.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+                /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -4250,7 +4714,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Port { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                /// <para>The region where the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -4270,7 +4734,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RoleName { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether SSL is used for the connection. Valid values:</para>
+                /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DISABLE</para>
@@ -4302,7 +4772,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DtsInstanceID { get; set; }
 
             /// <summary>
-            /// <para>The specification of the data transmission link.</para>
+            /// <para>The link specification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xlarge</para>
@@ -4314,11 +4784,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The synchronization direction. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Forward</b>: forward.</description></item>
-            /// <item><description><b>Reverse</b>: reverse.</description></item>
+            /// <item><description><b>Forward</b>: Forward.</description></item>
+            /// <item><description><b>Reverse</b>: Reverse.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.</para>
+            /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -4349,7 +4819,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DtsJobName { get; set; }
 
             /// <summary>
-            /// <para>The end of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-03-26T14:03:21Z</para>
@@ -4359,7 +4829,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string EndTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when the task failed.</para>
+            /// <para>The error message returned when the task fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -4370,9 +4840,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The operator information of the ETL task.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only when the task is an ETL task.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>{ &quot;cells &quot;: [{\&quot;shape\&quot;:\&quot;edge\&quot;,\&quot;attrs\&quot;:{\&quot;line\&quot;:{\&quot;stroke\&quot;:\&quot;#b1b1b1\&quot;,\&quot;strokeWidth\&quot;:1,\&quot;targetMarker\&quot;:{\&quot;name\&quot;:\&quot;block\&quot;,\&quot;args\&quot;:{\&quot;size\&quot;:\&quot;8\&quot;}},\&quot;strokeDasharray\&quot;:\&quot;\&quot;}},\&quot;id\&quot;:\&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****\&quot;,\&quot;source\&quot;:{\&quot;cell\&quot;:\&quot;8b261182-bfab-4803-ad8e-6bb08e3e****\&quot;,\&quot;port\&quot;:\&quot;out1\&quot;},\&quot;target\&quot;:{\&quot;cell\&quot;:\&quot;b36770df-f48c-4d6b-9644-54c5e924****\&quot;,\&quot;port\&quot;:\&quot;in1\&quot;},\&quot;zIndex\&quot;:7 }] }</para>
+            /// <para>{ &quot;cells &quot;: [{&quot;shape&quot;:&quot;edge&quot;,&quot;attrs&quot;:{&quot;line&quot;:{&quot;stroke&quot;:&quot;#b1b1b1&quot;,&quot;strokeWidth&quot;:1,&quot;targetMarker&quot;:{&quot;name&quot;:&quot;block&quot;,&quot;args&quot;:{&quot;size&quot;:&quot;8&quot;}},&quot;strokeDasharray&quot;:&quot;&quot;}},&quot;id&quot;:&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****&quot;,&quot;source&quot;:{&quot;cell&quot;:&quot;8b261182-bfab-4803-ad8e-6bb08e3e****&quot;,&quot;port&quot;:&quot;out1&quot;},&quot;target&quot;:{&quot;cell&quot;:&quot;b36770df-f48c-4d6b-9644-54c5e924****&quot;,&quot;port&quot;:&quot;in1&quot;},&quot;zIndex&quot;:7 }] }</para>
             /// </summary>
             [NameInMap("EtlCalculator")]
             [Validation(Required=false)]
@@ -4381,7 +4854,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the value of the <b>PayType</b> parameter is <b>PrePaid</b>.</para>
+            /// <para>This parameter is returned only when the <b>PayType</b> parameter is set to <b>PrePaid</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -4392,7 +4865,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was completed. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+            /// <para>The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-16T10:34:17Z</para>
@@ -4402,7 +4875,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The resource group ID.</para>
+            /// <para>The ID of the resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-acfmzawhxxc****</para>
@@ -4413,6 +4886,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>Indicates whether the task is a subtask. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -4424,8 +4901,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The task type of the DTS instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>online</b>: data migration.</description></item>
-            /// <item><description><b>SYNC</b>: data synchronization.</description></item>
+            /// <item><description><b>online</b>: migration.</description></item>
+            /// <item><description><b>SYNC</b>: synchronization.</description></item>
             /// <item><description><b>SUBSCRIBE</b>: change tracking.</description></item>
             /// </list>
             /// 
@@ -4438,6 +4915,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The maximum number of DUs.</para>
+            /// <remarks>
+            /// <para>Supported only for serverless instances.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>16</para>
@@ -4454,7 +4934,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode MigrationMode { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether data transformation is performed. Valid values:</para>
+                /// <para>Specifies whether to perform data transformation. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -4464,7 +4948,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? DataExtractTransformLoad { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether full data migration or initial full data synchronization is performed. Valid values:</para>
+                /// <para>Specifies whether to perform full data migration or initial full data synchronization. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Yes.</description></item>
                 /// <item><description><b>false</b>: No.</description></item>
@@ -4478,7 +4962,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? DataInitialization { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether incremental data migration or synchronization is performed. Valid values:</para>
+                /// <para>Specifies whether to perform incremental data migration or synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -4488,7 +4976,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? DataSynchronization { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether schema migration or initial schema synchronization is performed. Valid values:</para>
+                /// <para>Specifies whether to perform schema migration or initial schema synchronization. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -4501,6 +4993,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The minimum number of DUs.</para>
+            /// <remarks>
+            /// <para>Supported only for serverless instances.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -4510,17 +5005,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public double? MinDu { get; set; }
 
             /// <summary>
-            /// <para>The task source:</para>
+            /// <para>The source of the task. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>PTS task</b></description></item>
+            /// <item><description><b>DMS task</b></description></item>
+            /// <item><description><b>DTS task</b></description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>DTS node</para>
+            /// <para>DTS task</para>
             /// </summary>
             [NameInMap("OriginType")]
             [Validation(Required=false)]
             public string OriginType { get; set; }
 
             /// <summary>
-            /// <para>The payment type:</para>
+            /// <para>The billing method. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>PrePaid</b>: subscription.</description></item>
+            /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>PrePaid</para>
@@ -4530,14 +5034,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string PayType { get; set; }
 
             /// <summary>
-            /// <para>The performance information of the migration or synchronization task.</para>
+            /// <para>The performance metrics of the data migration or synchronization task.</para>
             /// </summary>
             [NameInMap("Performance")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubSyncJobPerformance Performance { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobPerformance : TeaModel {
                 /// <summary>
-                /// <para>The volume of data migrated or synchronized per second, in MB/s.</para>
+                /// <para>The volume of data that is migrated or synchronized per second, in MB/s.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -4547,7 +5051,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Flow { get; set; }
 
                 /// <summary>
-                /// <para>The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.</para>
+                /// <para>The number of SQL statements that are migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, and UPDATE), and DDL statements.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -4566,7 +5070,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus PrecheckStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus : TeaModel {
                 /// <summary>
-                /// <para>The execution details of each precheck item.</para>
+                /// <para>The execution status of each precheck item.</para>
                 /// </summary>
                 [NameInMap("Detail")]
                 [Validation(Required=false)]
@@ -4595,8 +5099,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The check result. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>Success</b>: The check is passed.</description></item>
-                    /// <item><description><b>Failed</b>: The check is not passed.</description></item>
+                    /// <item><description><b>Success</b>: The item passed the check.</description></item>
+                    /// <item><description><b>Failed</b>: The item failed the check.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -4609,20 +5113,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The error message returned when the precheck fails.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                    /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Original error: Access denied for user \&quot;dtstest\&quot;@\&quot;100.104.***.**\&quot; (using password: YES)</para>
+                    /// <para>Original error: Access denied for user &quot;dtstest&quot;@&quot;100.104.***.**&quot; (using password: YES)</para>
                     /// </summary>
                     [NameInMap("FailedReason")]
                     [Validation(Required=false)]
                     public string FailedReason { get; set; }
 
                     /// <summary>
-                    /// <para>The repair method for a failed precheck item.</para>
+                    /// <para>The solution provided when the precheck fails.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                    /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -4635,7 +5139,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -4645,7 +5149,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The overall precheck progress, in percentage.</para>
+                /// <para>The overall progress of the precheck, in percentage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -4656,6 +5160,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The precheck status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: The precheck is not started.</description></item>
+                /// <item><description><b>Prechecking</b>: The precheck is in progress.</description></item>
+                /// <item><description><b>PrecheckFailed</b>: The precheck failed.</description></item>
+                /// <item><description><b>Finished</b>: The precheck is completed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -4667,17 +5177,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
+            /// <para>The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;srcHostPorts\&quot;:\&quot;\&quot;,\&quot;whitelist.dms.online.ddl.enable\&quot;:false,\&quot;filterDDL\&quot;:false,\&quot;sqlparser.dms.original.ddl\&quot;:true,\&quot;srcOracleType\&quot;:\&quot;sid\&quot;,\&quot;maxRetryTime\&quot;:43200,\&quot;destSSL\&quot;:\&quot;0\&quot;,\&quot;destOracleType\&quot;:\&quot;sid\&quot;,\&quot;srcSSL\&quot;:\&quot;0\&quot;,\&quot;dbListCaseChangeMode\&quot;:\&quot;default\&quot;,\&quot;SourceEngineVersion\&quot;:\&quot;8.0.18\&quot;,\&quot;srcNetType\&quot;:\&quot;VPC\&quot;,\&quot;destNetType\&quot;:\&quot;VPC\&quot;,\&quot;srcVpcNetMappingInst\&quot;:\&quot;172.16.1**.<b>:10803\&quot;,\&quot;destVpcNetMappingInst\&quot;:\&quot;172.16.1</b>.**:11077\&quot;,\&quot;useJobTask\&quot;:\&quot;1\&quot;}</para>
+            /// <para>{&quot;srcHostPorts&quot;:&quot;&quot;,&quot;whitelist.dms.online.ddl.enable&quot;:false,&quot;filterDDL&quot;:false,&quot;sqlparser.dms.original.ddl&quot;:true,&quot;srcOracleType&quot;:&quot;sid&quot;,&quot;maxRetryTime&quot;:43200,&quot;destSSL&quot;:&quot;0&quot;,&quot;destOracleType&quot;:&quot;sid&quot;,&quot;srcSSL&quot;:&quot;0&quot;,&quot;dbListCaseChangeMode&quot;:&quot;default&quot;,&quot;SourceEngineVersion&quot;:&quot;8.0.18&quot;,&quot;srcNetType&quot;:&quot;VPC&quot;,&quot;destNetType&quot;:&quot;VPC&quot;,&quot;srcVpcNetMappingInst&quot;:&quot;172.16.1**.<b>:10803&quot;,&quot;destVpcNetMappingInst&quot;:&quot;172.16.1</b>.**:11077&quot;,&quot;useJobTask&quot;:&quot;1&quot;}</para>
             /// </summary>
             [NameInMap("Reserved")]
             [Validation(Required=false)]
             public string Reserved { get; set; }
 
             /// <summary>
-            /// <para>DTS is retrying the task due to a task exception.</para>
+            /// <para>The retry state of DTS due to a task exception.</para>
             /// </summary>
             [NameInMap("RetryState")]
             [Validation(Required=false)]
@@ -4704,7 +5214,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string JobId { get; set; }
 
                 /// <summary>
-                /// <para>The maximum retry time. Unit: seconds.</para>
+                /// <para>The maximum retry time, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7200</para>
@@ -4736,9 +5246,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The retry target. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>srcDB</b>: source database.</description></item>
-                /// <item><description><b>destDB</b>: destination database.</description></item>
-                /// <item><description><b>inner_module</b>: DTS internal module.</description></item>
+                /// <item><description><b>srcDB</b>: The source database.</description></item>
+                /// <item><description><b>destDB</b>: The destination database.</description></item>
+                /// <item><description><b>inner_module</b>: The internal DTS module.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -4749,7 +5259,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RetryTarget { get; set; }
 
                 /// <summary>
-                /// <para>The elapsed retry time. Unit: seconds.</para>
+                /// <para>The elapsed retry time, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3600</para>
@@ -4760,6 +5270,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>Indicates whether the task is being retried. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: The task is being retried.</description></item>
+                /// <item><description><b>false</b>: The task is not being retried.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -4771,14 +5285,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>The details of the reverse synchronization task.</para>
+            /// <para>The execution details of the reverse synchronization task.</para>
+            /// <remarks>
+            /// <para>This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.</para>
+            /// </remarks>
             /// </summary>
             [NameInMap("ReverseJob")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubSyncJobReverseJob ReverseJob { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJob : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the instance uses the new version of change tracking. The value &quot;new&quot; indicates the new version.</para>
+                /// <para>Indicates whether the change tracking task uses the new version. A value of new indicates the new version.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only for new-version change tracking instances.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>new</para>
@@ -4788,7 +5308,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string AppName { get; set; }
 
                 /// <summary>
-                /// <para>The start of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-03-15T08:25:34Z</para>
@@ -4798,7 +5318,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string BeginTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The start offset or synchronization offset of incremental data migration. The value is a UNIX timestamp in seconds.</para>
+                /// <para>The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1616405159</para>
@@ -4808,7 +5328,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Checkpoint { get; set; }
 
                 /// <summary>
-                /// <para>The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-03-23T07:30:31Z</para>
@@ -4818,7 +5338,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ConsumptionCheckpoint { get; set; }
 
                 /// <summary>
-                /// <para>The information about the downstream consumer client, which consists of an IP address and a random number generated by DTS.</para>
+                /// <para>The information about the downstream consumer client. The value consists of an IP address and a random number generated by DTS.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>114.<em><b>.</b></em>.<b>:dts</b>******</para>
@@ -4828,7 +5348,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ConsumptionClient { get; set; }
 
                 /// <summary>
-                /// <para>The time when the task was created. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-01-12T08:34:11Z</para>
@@ -4839,13 +5359,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The status of the ETL task.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only after an ETL task is configured.</para>
+                /// </remarks>
                 /// </summary>
                 [NameInMap("DataEtlStatus")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus DataEtlStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -4855,7 +5378,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether to display the option to upgrade the instance type. Valid values:</para>
+                    /// <para>Indicates whether an instance type upgrade is required. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Required.</description></item>
+                    /// <item><description><b>false</b>: Not required.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -4875,7 +5402,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                    /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>16</para>
@@ -4886,6 +5413,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The status of the ETL task. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                    /// <item><description><b>Failed</b>: The task failed.</description></item>
+                    /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                    /// <item><description><b>Catched</b>: No latency.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Finished</para>
@@ -4904,7 +5438,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationStatus DataInitializationStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when full data migration or initial full data synchronization failed.</para>
+                    /// <para>The error message returned when full data migration or initial full data synchronization fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -4914,7 +5448,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                    /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -4934,7 +5472,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of records that have completed full data migration or initial full data synchronization.</para>
+                    /// <para>The number of records for which full data migration or initial full data synchronization is completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>16</para>
@@ -4945,6 +5483,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The status of full data migration or initial full data synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                    /// <item><description><b>Failed</b>: The task failed.</description></item>
+                    /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Finished</para>
@@ -4956,14 +5500,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The status of incremental data migration or synchronization.</para>
+                /// <para>The status of incremental data migration or incremental data synchronization.</para>
                 /// </summary>
                 [NameInMap("DataSynchronizationStatus")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronizationStatus DataSynchronizationStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronizationStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -4973,7 +5517,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                    /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -4983,7 +5531,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? NeedUpgrade { get; set; }
 
                     /// <summary>
-                    /// <para>The progress of incremental data migration or synchronization.</para>
+                    /// <para>The progress of incremental data migration or incremental data synchronization.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>95</para>
@@ -4993,7 +5541,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of data rows and data volume migrated or synchronized to the destination table per second.</para>
+                    /// <para>The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.00RPS/(0.000MB/s)</para>
@@ -5003,7 +5551,16 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Progress { get; set; }
 
                     /// <summary>
-                    /// <para>The status of incremental data migration or synchronization. Valid values:</para>
+                    /// <para>The status of incremental data migration or incremental data synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The task is in progress.</description></item>
+                    /// <item><description><b>Suspending</b>: The task is being suspended.</description></item>
+                    /// <item><description><b>Checking</b>: The task is being checked.</description></item>
+                    /// <item><description><b>Failed</b>: The task failed.</description></item>
+                    /// <item><description><b>Finished</b>: The task is completed.</description></item>
+                    /// <item><description><b>Catched</b>: No latency.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Finished</para>
@@ -5015,7 +5572,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>If the source instance is a PolarDB-X 1.0 instance, specify the number of ApsaraDB RDS for MySQL instances attached to it.</para>
+                /// <para>The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -5025,29 +5582,47 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public int? DatabaseCount { get; set; }
 
                 /// <summary>
-                /// <para>The objects for migration, synchronization, or change tracking. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects of DTS tasks</a>.</para>
+                /// <para>The migration, synchronization, or change tracking objects. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for migration, synchronization, or change tracking</a>.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;dtstestdata\&quot;:{\&quot;all\&quot;:true,\&quot;name\&quot;:\&quot;dtstestdata\&quot;,\&quot;state\&quot;:\&quot;normal\&quot;}}</para>
+                /// <para>{&quot;dtstestdata&quot;:{&quot;all&quot;:true,&quot;name&quot;:&quot;dtstestdata&quot;,&quot;state&quot;:&quot;normal&quot;}}</para>
                 /// </summary>
                 [NameInMap("DbObject")]
                 [Validation(Required=false)]
                 public string DbObject { get; set; }
 
+                /// <summary>
+                /// <para>The short-term signed download URL of the database object configuration file in a private OSS bucket.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22">https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&amp;Expires=1767229200&amp;Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&amp;response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22</a></para>
+                /// </summary>
                 [NameInMap("DbObjectOssUrl")]
                 [Validation(Required=false)]
                 public string DbObjectOssUrl { get; set; }
 
+                /// <summary>
+                /// <para>The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-01-01T01:00:00Z</para>
+                /// </summary>
                 [NameInMap("DbObjectOssUrlExpireTime")]
                 [Validation(Required=false)]
                 public string DbObjectOssUrlExpireTime { get; set; }
 
+                /// <summary>
+                /// <para>The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>190</para>
+                /// </summary>
                 [NameInMap("DbObjectSize")]
                 [Validation(Required=false)]
                 public long? DbObjectSize { get; set; }
 
                 /// <summary>
-                /// <para>The latency of incremental data migration or synchronization, in milliseconds.</para>
+                /// <para>The latency of incremental data migration or synchronization. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -5058,6 +5633,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The network type of the consumer client. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>CLASSIC</b>: Classic network.</description></item>
+                /// <item><description><b>VPC</b>: VPC.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>VPC</para>
@@ -5074,7 +5653,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndpoint DestinationEndpoint { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndpoint : TeaModel {
                     /// <summary>
-                    /// <para>The Alibaba Cloud account ID to which the destination instance belongs.</para>
+                    /// <para>The Alibaba Cloud account ID of the destination instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>140692647406****</para>
@@ -5084,7 +5663,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string AliyunUid { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the database to which the migration objects belong in the destination instance.</para>
+                    /// <para>The name of the database to which the migration objects in the destination instance belong.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dtstestdata</para>
@@ -5114,7 +5693,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string InstanceID { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the destination instance.</para>
+                    /// <para>The destination instance type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>RDS</para>
@@ -5136,7 +5715,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The SID of the Oracle database.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when <b>EngineName</b> of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+                    /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -5157,7 +5736,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Port { get; set; }
 
                     /// <summary>
-                    /// <para>The region in which the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                    /// <para>The region where the destination instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -5177,7 +5756,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RoleName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether SSL is used for the connection. Valid values:</para>
+                    /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                    /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DISABLE</para>
@@ -5209,7 +5794,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string DtsInstanceID { get; set; }
 
                 /// <summary>
-                /// <para>The specification of the data transmission link.</para>
+                /// <para>The link specification.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>xlarge</para>
@@ -5221,11 +5806,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The synchronization direction. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>Forward</b>: forward.</description></item>
-                /// <item><description><b>Reverse</b>: reverse.</description></item>
+                /// <item><description><b>Forward</b>: Forward.</description></item>
+                /// <item><description><b>Reverse</b>: Reverse.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.</para>
+                /// <para>This parameter is returned only when the topology of the data synchronization instance is two-way.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -5256,7 +5841,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string DtsJobName { get; set; }
 
                 /// <summary>
-                /// <para>The end of the timestamp range of data retained in the change tracking instance. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-03-26T14:03:21Z</para>
@@ -5266,7 +5851,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string EndTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -5277,9 +5862,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The operator information of the ETL task.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only when the task is an ETL task.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{ &quot;cells &quot;: [{\&quot;shape\&quot;:\&quot;edge\&quot;,\&quot;attrs\&quot;:{\&quot;line\&quot;:{\&quot;stroke\&quot;:\&quot;#b1b1b1\&quot;,\&quot;strokeWidth\&quot;:1,\&quot;targetMarker\&quot;:{\&quot;name\&quot;:\&quot;block\&quot;,\&quot;args\&quot;:{\&quot;size\&quot;:\&quot;8\&quot;}},\&quot;strokeDasharray\&quot;:\&quot;\&quot;}},\&quot;id\&quot;:\&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****\&quot;,\&quot;source\&quot;:{\&quot;cell\&quot;:\&quot;8b261182-bfab-4803-ad8e-6bb08e3e****\&quot;,\&quot;port\&quot;:\&quot;out1\&quot;},\&quot;target\&quot;:{\&quot;cell\&quot;:\&quot;b36770df-f48c-4d6b-9644-54c5e924****\&quot;,\&quot;port\&quot;:\&quot;in1\&quot;},\&quot;zIndex\&quot;:7 }] }</para>
+                /// <para>{ &quot;cells &quot;: [{&quot;shape&quot;:&quot;edge&quot;,&quot;attrs&quot;:{&quot;line&quot;:{&quot;stroke&quot;:&quot;#b1b1b1&quot;,&quot;strokeWidth&quot;:1,&quot;targetMarker&quot;:{&quot;name&quot;:&quot;block&quot;,&quot;args&quot;:{&quot;size&quot;:&quot;8&quot;}},&quot;strokeDasharray&quot;:&quot;&quot;}},&quot;id&quot;:&quot;cd1ec473-f9b9-4e9b-a742-ac23f442****&quot;,&quot;source&quot;:{&quot;cell&quot;:&quot;8b261182-bfab-4803-ad8e-6bb08e3e****&quot;,&quot;port&quot;:&quot;out1&quot;},&quot;target&quot;:{&quot;cell&quot;:&quot;b36770df-f48c-4d6b-9644-54c5e924****&quot;,&quot;port&quot;:&quot;in1&quot;},&quot;zIndex&quot;:7 }] }</para>
                 /// </summary>
                 [NameInMap("EtlCalculator")]
                 [Validation(Required=false)]
@@ -5288,7 +5876,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the value of <b>PayType</b> is <b>PrePaid</b>.</para>
+                /// <para>This parameter is returned only when the <b>PayType</b> parameter is set to <b>PrePaid</b>.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -5299,7 +5887,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ExpireTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the task was completed. The time is displayed in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</para>
+                /// <para>The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-06-16T10:34:17Z</para>
@@ -5309,7 +5897,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string FinishTime { get; set; }
 
                 /// <summary>
-                /// <para>The resource group ID.</para>
+                /// <para>The ID of the resource group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rg-acfmzawhxxc****</para>
@@ -5320,6 +5908,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>Indicates whether the task is a subtask. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -5351,7 +5943,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobMigrationMode MigrationMode { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobMigrationMode : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether data transformation is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform data transformation. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -5361,7 +5957,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? DataExtractTransformLoad { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether full data migration or initial full data synchronization is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform full data migration or initial full data synchronization. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>true</b>: Yes.</description></item>
                     /// <item><description><b>false</b>: No.</description></item>
@@ -5375,7 +5971,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? DataInitialization { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether incremental data migration or synchronization is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform incremental data migration or synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -5385,7 +5985,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? DataSynchronization { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether schema migration or initial schema synchronization is performed. Valid values:</para>
+                    /// <para>Specifies whether to perform schema migration or initial schema synchronization. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -5397,17 +6001,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The task source:</para>
+                /// <para>The source of the task. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>PTS task</b></description></item>
+                /// <item><description><b>DMS task</b></description></item>
+                /// <item><description><b>DTS task</b></description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>DTS node</para>
+                /// <para>DTS task</para>
                 /// </summary>
                 [NameInMap("OriginType")]
                 [Validation(Required=false)]
                 public string OriginType { get; set; }
 
                 /// <summary>
-                /// <para>The payment type:</para>
+                /// <para>The billing method. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>PrePaid</b>: subscription.</description></item>
+                /// <item><description><b>PostPaid</b>: pay-as-you-go.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PrePaid</para>
@@ -5417,14 +6030,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string PayType { get; set; }
 
                 /// <summary>
-                /// <para>The performance information of the migration or synchronization task.</para>
+                /// <para>The performance metrics of the data migration or synchronization task.</para>
                 /// </summary>
                 [NameInMap("Performance")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPerformance Performance { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPerformance : TeaModel {
                     /// <summary>
-                    /// <para>The volume of data migrated or synchronized per second, in MB/s.</para>
+                    /// <para>The volume of data that is migrated or synchronized per second, in MB/s.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -5434,7 +6047,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Flow { get; set; }
 
                     /// <summary>
-                    /// <para>The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.</para>
+                    /// <para>The number of SQL statements that are migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, and UPDATE), and DDL statements.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -5453,7 +6066,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus PrecheckStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus : TeaModel {
                     /// <summary>
-                    /// <para>The execution details of each precheck item.</para>
+                    /// <para>The execution status of each precheck item.</para>
                     /// </summary>
                     [NameInMap("Detail")]
                     [Validation(Required=false)]
@@ -5482,8 +6095,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                         /// <summary>
                         /// <para>The check result. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><b>Success</b>: The check is passed.</description></item>
-                        /// <item><description><b>Failed</b>: The check is not passed.</description></item>
+                        /// <item><description><b>Success</b>: The item passed the check.</description></item>
+                        /// <item><description><b>Failed</b>: The item failed the check.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -5496,20 +6109,20 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                         /// <summary>
                         /// <para>The error message returned when the precheck fails.</para>
                         /// <remarks>
-                        /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                        /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Original error: Access denied for user \&quot;dtstest\&quot;@\&quot;100.104.***.**\&quot; (using password: YES)</para>
+                        /// <para>Original error: Access denied for user &quot;dtstest&quot;@&quot;100.104.***.**&quot; (using password: YES)</para>
                         /// </summary>
                         [NameInMap("FailedReason")]
                         [Validation(Required=false)]
                         public string FailedReason { get; set; }
 
                         /// <summary>
-                        /// <para>The method to fix the precheck failure.</para>
+                        /// <para>The solution provided when the precheck fails.</para>
                         /// <remarks>
-                        /// <para>This parameter is returned only when the value of <b>CheckResult</b> is <b>Failed</b>.</para>
+                        /// <para>This parameter is returned only when the <b>CheckResult</b> parameter is set to <b>Failed</b>.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -5522,7 +6135,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     }
 
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -5532,7 +6145,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>The overall precheck progress, in percentage.</para>
+                    /// <para>The overall progress of the precheck, in percentage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -5543,6 +6156,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The precheck status. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>NotStarted</b>: The precheck is not started.</description></item>
+                    /// <item><description><b>Prechecking</b>: The precheck is in progress.</description></item>
+                    /// <item><description><b>PrecheckFailed</b>: The precheck failed.</description></item>
+                    /// <item><description><b>Finished</b>: The precheck is completed.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Finished</para>
@@ -5554,17 +6173,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
+                /// <para>The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;srcHostPorts\&quot;:\&quot;\&quot;,\&quot;whitelist.dms.online.ddl.enable\&quot;:false,\&quot;filterDDL\&quot;:false,\&quot;sqlparser.dms.original.ddl\&quot;:true,\&quot;srcOracleType\&quot;:\&quot;sid\&quot;,\&quot;maxRetryTime\&quot;:43200,\&quot;destSSL\&quot;:\&quot;0\&quot;,\&quot;destOracleType\&quot;:\&quot;sid\&quot;,\&quot;srcSSL\&quot;:\&quot;0\&quot;,\&quot;dbListCaseChangeMode\&quot;:\&quot;default\&quot;,\&quot;SourceEngineVersion\&quot;:\&quot;8.0.18\&quot;,\&quot;srcNetType\&quot;:\&quot;VPC\&quot;,\&quot;destNetType\&quot;:\&quot;VPC\&quot;,\&quot;srcVpcNetMappingInst\&quot;:\&quot;172.16.1**.<b>:10803\&quot;,\&quot;destVpcNetMappingInst\&quot;:\&quot;172.16.1</b>.**:11077\&quot;,\&quot;useJobTask\&quot;:\&quot;1\&quot;}</para>
+                /// <para>{&quot;srcHostPorts&quot;:&quot;&quot;,&quot;whitelist.dms.online.ddl.enable&quot;:false,&quot;filterDDL&quot;:false,&quot;sqlparser.dms.original.ddl&quot;:true,&quot;srcOracleType&quot;:&quot;sid&quot;,&quot;maxRetryTime&quot;:43200,&quot;destSSL&quot;:&quot;0&quot;,&quot;destOracleType&quot;:&quot;sid&quot;,&quot;srcSSL&quot;:&quot;0&quot;,&quot;dbListCaseChangeMode&quot;:&quot;default&quot;,&quot;SourceEngineVersion&quot;:&quot;8.0.18&quot;,&quot;srcNetType&quot;:&quot;VPC&quot;,&quot;destNetType&quot;:&quot;VPC&quot;,&quot;srcVpcNetMappingInst&quot;:&quot;172.16.1**.<b>:10803&quot;,&quot;destVpcNetMappingInst&quot;:&quot;172.16.1</b>.**:11077&quot;,&quot;useJobTask&quot;:&quot;1&quot;}</para>
                 /// </summary>
                 [NameInMap("Reserved")]
                 [Validation(Required=false)]
                 public string Reserved { get; set; }
 
                 /// <summary>
-                /// <para>DTS is retrying the task due to a task exception.</para>
+                /// <para>The retry state of DTS due to a task exception.</para>
                 /// </summary>
                 [NameInMap("RetryState")]
                 [Validation(Required=false)]
@@ -5591,7 +6210,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string JobId { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum retry time. Unit: seconds.</para>
+                    /// <para>The maximum retry time, in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>7200</para>
@@ -5623,9 +6242,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The retry target. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>srcDB</b>: source database.</description></item>
-                    /// <item><description><b>destDB</b>: destination database.</description></item>
-                    /// <item><description><b>inner_module</b>: DTS internal module.</description></item>
+                    /// <item><description><b>srcDB</b>: The source database.</description></item>
+                    /// <item><description><b>destDB</b>: The destination database.</description></item>
+                    /// <item><description><b>inner_module</b>: The internal DTS module.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -5636,7 +6255,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RetryTarget { get; set; }
 
                     /// <summary>
-                    /// <para>The elapsed retry time. Unit: seconds.</para>
+                    /// <para>The elapsed retry time, in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3600</para>
@@ -5647,6 +6266,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>Indicates whether the task is being retried. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: The task is being retried.</description></item>
+                    /// <item><description><b>false</b>: The task is not being retried.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -5658,7 +6281,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The details of the reverse synchronization task.</para>
+                /// <para>The execution details of the reverse synchronization task.</para>
+                /// <remarks>
+                /// <para>This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <hr>
@@ -5685,7 +6311,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string AliyunUid { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the database to which the migration objects belong in the source instance.</para>
+                    /// <para>The name of the database to which the migration objects in the source instance belong.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dtstestdata</para>
@@ -5737,7 +6363,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     /// <summary>
                     /// <para>The SID of the Oracle database.</para>
                     /// <remarks>
-                    /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+                    /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -5758,7 +6384,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Port { get; set; }
 
                     /// <summary>
-                    /// <para>The region in which the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                    /// <para>The region where the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -5778,7 +6404,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RoleName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether SSL is used for the connection. Valid values:</para>
+                    /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                    /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                    /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DISABLE</para>
@@ -5801,6 +6433,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The status of the migration or synchronization task. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: Not started.</description></item>
+                /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
+                /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
+                /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
+                /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
+                /// <item><description><b>Initializing</b>: Initial synchronization in progress.</description></item>
+                /// <item><description><b>InitializeFailed</b>: Initial synchronization failed.</description></item>
+                /// <item><description><b>synchronizing</b>: Synchronizing.</description></item>
+                /// <item><description><b>Migrating</b>: Migrating.</description></item>
+                /// <item><description><b>Failed</b>: Synchronization failed.</description></item>
+                /// <item><description><b>MigrationFailed</b>: Migration failed.</description></item>
+                /// <item><description><b>Suspending</b>: Suspending.</description></item>
+                /// <item><description><b>Modifying</b>: Modifying synchronization objects.</description></item>
+                /// <item><description><b>Retrying</b>: Retrying.</description></item>
+                /// <item><description><b>Upgrade</b>: Upgrading.</description></item>
+                /// <item><description><b>Downgrade</b>: Downgrading.</description></item>
+                /// <item><description><b>Locked</b>: Locked.</description></item>
+                /// <item><description><b>Finished</b>: Completed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -5810,14 +6462,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The status of initial schema synchronization.</para>
+                /// <para>The initial schema synchronization status.</para>
                 /// </summary>
                 [NameInMap("StructureInitializationStatus")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitializationStatus StructureInitializationStatus { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitializationStatus : TeaModel {
                     /// <summary>
-                    /// <para>The error message returned when the task failed.</para>
+                    /// <para>The error message returned when the task fails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -5827,7 +6479,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string ErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                    /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -5837,7 +6493,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? NeedUpgrade { get; set; }
 
                     /// <summary>
-                    /// <para>The progress of initial schema synchronization, in percentage.</para>
+                    /// <para>The progress of the initial schema synchronization, in percentage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -5847,7 +6503,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Percent { get; set; }
 
                     /// <summary>
-                    /// <para>The number of tables that have completed initial schema synchronization.</para>
+                    /// <para>The number of tables for which the initial schema synchronization is completed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -5857,12 +6513,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string Progress { get; set; }
 
                     /// <summary>
-                    /// <para>The status of initial schema synchronization. Valid values:</para>
+                    /// <para>The initial schema synchronization status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>NotStarted</b>: Not started.</description></item>
-                    /// <item><description><b>Migrating</b>: In progress.</description></item>
-                    /// <item><description><b>Failed</b>: Failed.</description></item>
-                    /// <item><description><b>Finished</b>: Completed.</description></item>
+                    /// <item><description><b>NotStarted</b>: The initial schema synchronization is not started.</description></item>
+                    /// <item><description><b>Migrating</b>: The initial schema synchronization is in progress.</description></item>
+                    /// <item><description><b>Failed</b>: The initial schema synchronization failed.</description></item>
+                    /// <item><description><b>Finished</b>: The initial schema synchronization is completed.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -5875,9 +6531,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 }
 
                 /// <summary>
-                /// <para>The subscribed topic.</para>
+                /// <para>The change tracking topic.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group has been created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
+                /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -5888,14 +6544,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string SubscribeTopic { get; set; }
 
                 /// <summary>
-                /// <para>The type of the subscription data.</para>
+                /// <para>The type of the change tracking data.</para>
                 /// </summary>
                 [NameInMap("SubscriptionDataType")]
                 [Validation(Required=false)]
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDataType SubscriptionDataType { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDataType : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether the subscription data includes DDL statements. Valid values:</para>
+                    /// <para>Specifies whether the change tracking data includes DDL statements. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -5905,7 +6565,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public bool? Ddl { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the subscription data includes DML statements. Valid values:</para>
+                    /// <para>Specifies whether the change tracking data includes DML statements. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>true</b>: Yes.</description></item>
+                    /// <item><description><b>false</b>: No.</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -5924,7 +6588,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionHost SubscriptionHost { get; set; }
                 public class DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionHost : TeaModel {
                     /// <summary>
-                    /// <para>The private endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                    /// <para>The private endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dts-cn-****-internal.aliyuncs.com:18002</para>
@@ -5934,7 +6598,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string PrivateHost { get; set; }
 
                     /// <summary>
-                    /// <para>The public network connection information of the change tracking task, in the format of <c>address:port</c>.</para>
+                    /// <para>The public network connection information of the change tracking task, in the format of <c>Address:Port number</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -5944,7 +6608,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string PublicHost { get; set; }
 
                     /// <summary>
-                    /// <para>The VPC (Virtual Private Cloud) endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                    /// <para>The VPC endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -5978,7 +6642,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string SynchronizationDirection { get; set; }
 
                 /// <summary>
-                /// <para>The tag collection.</para>
+                /// <para>The list of tags.</para>
                 /// </summary>
                 [NameInMap("TagList")]
                 [Validation(Required=false)]
@@ -6035,7 +6699,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public long? Id { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the region in which the task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                    /// <para>The region ID of the task. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -6045,7 +6709,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>The instance ID of the data migration, synchronization, or change tracking task.</para>
+                    /// <para>The instance ID of the data migration, data synchronization, or subscribe.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dtsnjuc14kp12u****</para>
@@ -6066,6 +6730,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The visibility of the tag. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><b>0</b>: public</description></item>
+                    /// <item><description><b>1</b>: private</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -6076,6 +6744,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                     /// <summary>
                     /// <para>The region where the task resides.</para>
+                    /// <remarks>
+                    /// <para>This typically refers to the destination region.</para>
+                    /// </remarks>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -6085,13 +6756,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                     public string SrcRegion { get; set; }
 
                     /// <summary>
-                    /// <para>The tag type. Valid values:</para>
+                    /// <para>The tag category. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>System</b>: A tag created by the system.</description></item>
-                    /// <item><description><b>Custom</b>: A tag added by the user.</description></item>
+                    /// <item><description><b>System</b>: tags created by the system.</description></item>
+                    /// <item><description><b>Custom</b>: tags added by users.</description></item>
                     /// </list>
                     /// <remarks>
-                    /// <para>If this value is empty, publicly visible tags are returned by default.</para>
+                    /// <para>If the value is empty, publicly visible tags are returned by default.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -6153,7 +6824,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string AliyunUid { get; set; }
 
                 /// <summary>
-                /// <para>The name of the database to which the migration objects belong in the source instance.</para>
+                /// <para>The name of the database to which the migration objects in the source instance belong.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dtstestdata</para>
@@ -6173,7 +6844,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string EngineName { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the source instance.</para>
+                /// <para>The source instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rm-bp2f3huj5rhzq****</para>
@@ -6205,7 +6876,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 /// <summary>
                 /// <para>The SID of the Oracle database.</para>
                 /// <remarks>
-                /// <para>This parameter is returned only when the <b>EngineName</b> of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
+                /// <para>This parameter is returned only when the <b>EngineName</b> parameter of the destination instance is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -6226,7 +6897,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Port { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                /// <para>The region where the source instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -6246,7 +6917,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RoleName { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether SSL is used for the connection. Valid values:</para>
+                /// <para>Specifies whether to use an SSL secure connection. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>DISABLE</b>: Does not use an SSL secure connection.</description></item>
+                /// <item><description><b>ENABLE_WITH_CERTIFICATE</b>: Uses an SSL secure connection and uploads a CA certificate.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_MONGODB_ALTAS</b>: Uses an SSL secure connection for AWS MongoDB Atlas.</description></item>
+                /// <item><description><b>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</b>: Uses SCRAM-SHA-256 to connect to Kafka.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DISABLE</para>
@@ -6269,6 +6946,26 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
             /// <summary>
             /// <para>The status of the migration or synchronization task. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>NotStarted</b>: Not started.</description></item>
+            /// <item><description><b>NotConfigured</b>: Not configured.</description></item>
+            /// <item><description><b>Prechecking</b>: Prechecking.</description></item>
+            /// <item><description><b>PrecheckFailed</b>: Precheck failed.</description></item>
+            /// <item><description><b>PreCheckPass</b>: Precheck passed.</description></item>
+            /// <item><description><b>Initializing</b>: Initial synchronization in progress.</description></item>
+            /// <item><description><b>InitializeFailed</b>: Initial synchronization failed.</description></item>
+            /// <item><description><b>synchronizing</b>: Synchronizing.</description></item>
+            /// <item><description><b>Migrating</b>: Migrating.</description></item>
+            /// <item><description><b>Failed</b>: Synchronization failed.</description></item>
+            /// <item><description><b>MigrationFailed</b>: Migration failed.</description></item>
+            /// <item><description><b>Suspending</b>: Suspending.</description></item>
+            /// <item><description><b>Modifying</b>: Modifying synchronization objects.</description></item>
+            /// <item><description><b>Retrying</b>: Retrying.</description></item>
+            /// <item><description><b>Upgrade</b>: Upgrading.</description></item>
+            /// <item><description><b>Downgrade</b>: Downgrading.</description></item>
+            /// <item><description><b>Locked</b>: Locked.</description></item>
+            /// <item><description><b>Finished</b>: Completed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>Finished</para>
@@ -6278,14 +6975,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The status of initial schema synchronization.</para>
+            /// <para>The initial schema synchronization status.</para>
             /// </summary>
             [NameInMap("StructureInitializationStatus")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus StructureInitializationStatus { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus : TeaModel {
                 /// <summary>
-                /// <para>The error message returned when the task failed.</para>
+                /// <para>The error message returned when the task fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DTS-070211: Connect Source DB failed. cause by ****</para>
@@ -6295,7 +6992,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the upgrade prompt is displayed. Valid values:</para>
+                /// <para>Specifies whether to prompt for a specification upgrade. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -6305,7 +7006,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? NeedUpgrade { get; set; }
 
                 /// <summary>
-                /// <para>The progress of initial schema synchronization, in percentage.</para>
+                /// <para>The progress of the initial schema synchronization, in percentage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -6315,7 +7016,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Percent { get; set; }
 
                 /// <summary>
-                /// <para>The number of tables that have completed initial schema synchronization.</para>
+                /// <para>The number of tables for which the initial schema synchronization is completed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -6325,7 +7026,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string Progress { get; set; }
 
                 /// <summary>
-                /// <para>The status of initial schema synchronization. Valid values:</para>
+                /// <para>The initial schema synchronization status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>NotStarted</b>: The initial schema synchronization is not started.</description></item>
+                /// <item><description><b>Migrating</b>: The initial schema synchronization is in progress.</description></item>
+                /// <item><description><b>Failed</b>: The initial schema synchronization failed.</description></item>
+                /// <item><description><b>Finished</b>: The initial schema synchronization is completed.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Finished</para>
@@ -6344,9 +7051,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public List<object> SubSyncJob { get; set; }
 
             /// <summary>
-            /// <para>The subscribed topic.</para>
+            /// <para>The change tracking topic.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group has been created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
+            /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -6357,14 +7064,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string SubscribeTopic { get; set; }
 
             /// <summary>
-            /// <para>The type of the subscription data.</para>
+            /// <para>The type of the change tracking data.</para>
             /// </summary>
             [NameInMap("SubscriptionDataType")]
             [Validation(Required=false)]
             public DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType SubscriptionDataType { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the subscription data includes DDL statements. Valid values:</para>
+                /// <para>Specifies whether the change tracking data includes DDL statements. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -6374,7 +7085,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public bool? Ddl { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the subscription data includes DML statements. Valid values:</para>
+                /// <para>Specifies whether the change tracking data includes DML statements. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -6393,7 +7108,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionHost SubscriptionHost { get; set; }
             public class DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionHost : TeaModel {
                 /// <summary>
-                /// <para>The private endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                /// <para>The private endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dts-cn-****-internal.aliyuncs.com:18002</para>
@@ -6403,7 +7118,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string PrivateHost { get; set; }
 
                 /// <summary>
-                /// <para>The public network connection information of the change tracking task. The format is <c>address:port</c>.</para>
+                /// <para>The public network connection information of the change tracking task, in the format of <c>Address:Port number</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -6413,7 +7128,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string PublicHost { get; set; }
 
                 /// <summary>
-                /// <para>The VPC (Virtual Private Cloud) endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+                /// <para>The VPC endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -6447,7 +7162,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string SynchronizationDirection { get; set; }
 
             /// <summary>
-            /// <para>The tag collection.</para>
+            /// <para>The list of tags.</para>
             /// </summary>
             [NameInMap("TagList")]
             [Validation(Required=false)]
@@ -6504,7 +7219,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region in which the task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+                /// <para>The region ID of the task. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -6514,7 +7229,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of the data migration, synchronization, or change tracking task.</para>
+                /// <para>The instance ID of the data migration, data synchronization, or subscribe.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dtsnjuc14kp12u****</para>
@@ -6535,6 +7250,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The visibility of the tag. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><b>0</b>: public</description></item>
+                /// <item><description><b>1</b>: private</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -6545,6 +7264,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 
                 /// <summary>
                 /// <para>The region where the task resides.</para>
+                /// <remarks>
+                /// <para>This typically refers to the destination region.</para>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -6554,13 +7276,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
                 public string SrcRegion { get; set; }
 
                 /// <summary>
-                /// <para>The tag type. Valid values:</para>
+                /// <para>The tag category. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>System</b>: A tag created by the system.</description></item>
-                /// <item><description><b>Custom</b>: A tag added by the user.</description></item>
+                /// <item><description><b>System</b>: tags created by the system.</description></item>
+                /// <item><description><b>Custom</b>: tags added by users.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para>If this value is empty, publicly visible tags are returned by default.</para>
+                /// <para>If the value is empty, publicly visible tags are returned by default.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -6605,9 +7327,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The subscribed topic.</para>
+        /// <para>The change tracking topic.</para>
         /// <remarks>
-        /// <para>This parameter is returned only when the subscription instance is of the new version and a consumer group has been created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
+        /// <para>This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the <a href="https://help.aliyun.com/document_detail/122863.html">CreateConsumerGroup</a> operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -6618,14 +7340,18 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SubscribeTopic { get; set; }
 
         /// <summary>
-        /// <para>The type of the subscription data.</para>
+        /// <para>The type of the change tracking data.</para>
         /// </summary>
         [NameInMap("SubscriptionDataType")]
         [Validation(Required=false)]
         public DescribeDtsJobDetailResponseBodySubscriptionDataType SubscriptionDataType { get; set; }
         public class DescribeDtsJobDetailResponseBodySubscriptionDataType : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the subscription data includes DDL statements. Valid values:</para>
+            /// <para>Specifies whether the change tracking data includes DDL statements. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -6635,7 +7361,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? Ddl { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the subscription data includes DML statements. Valid values:</para>
+            /// <para>Specifies whether the change tracking data includes DML statements. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -6654,7 +7384,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeDtsJobDetailResponseBodySubscriptionHost SubscriptionHost { get; set; }
         public class DescribeDtsJobDetailResponseBodySubscriptionHost : TeaModel {
             /// <summary>
-            /// <para>The private endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+            /// <para>The private endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dts-cn-****-internal.aliyuncs.com:18002</para>
@@ -6664,7 +7394,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string PrivateHost { get; set; }
 
             /// <summary>
-            /// <para>The public network connection information of the subscribe node, in the format of <c>address:port</c>.</para>
+            /// <para>The public network connection information of the subscribe node, in the format of <c>Address:Port number</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dts-cn-****.aliyuncs.com:18001</para>
@@ -6674,7 +7404,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string PublicHost { get; set; }
 
             /// <summary>
-            /// <para>The VPC (Virtual Private Cloud) endpoint of the change tracking task, in the format of <c>address:port</c>.</para>
+            /// <para>The VPC endpoint of the change tracking task, in the format of <c>Endpoint:Port number</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dts-cn-****-vpc.aliyuncs.com:18003</para>
@@ -6686,7 +7416,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -6718,7 +7448,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SynchronizationDirection { get; set; }
 
         /// <summary>
-        /// <para>The business type of the task.</para>
+        /// <para>Indicates the business type of the task.</para>
+        /// <remarks>
+        /// <para>Typically used in combination with <b>JobType</b>.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>Distributed_xxx</para>

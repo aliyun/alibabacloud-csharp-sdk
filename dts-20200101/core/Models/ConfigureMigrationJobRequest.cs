@@ -14,14 +14,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public ConfigureMigrationJobRequestDestinationEndpoint DestinationEndpoint { get; set; }
         public class ConfigureMigrationJobRequestDestinationEndpoint : TeaModel {
             /// <summary>
-            /// <para>待迁入的数据库名称或鉴权数据库名称。 </para>
+            /// <para>The name of the destination database or the name of the authentication database. </para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>DestinationEndpoint.EngineName</b>取值为<b>PostgreSQL</b>、<b>DRDS</b>或<b>MongoDB</b>时，本参数才可用且必须传入。</description></item>
+            /// <item><description>This parameter is available and required only when <b>DestinationEndpoint.EngineName</b> is set to <b>PostgreSQL</b>, <b>DRDS</b>, or <b>MongoDB</b>.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>DestinationEndpoint.EngineName</b>取值为<b>PostgreSQL</b>或<b>DRDS</b>时，传入待迁移的数据库名称；取值为<b>MongoDB</b>时，传入数据库账号的鉴权数据库名称。</description></item>
+            /// <item><description>If <b>DestinationEndpoint.EngineName</b> is set to <b>PostgreSQL</b> or <b>DRDS</b>, specify the name of the database to be migrated. If the value is <b>MongoDB</b>, specify the name of the authentication database for the database account.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -32,9 +32,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DataBaseName { get; set; }
 
             /// <summary>
-            /// <para>目标库的数据库类型。取值：<b>MySQL</b>、<b>DRDS</b>、<b>SQLServer</b>、<b>PostgreSQL</b>、<b>PPAS</b>、<b>MongoDB</b>、<b>Redis</b>、<b>POLARDB</b>、<b>polardb_pg</b></para>
+            /// <para>The database engine of the destination database. Valid values: <b>MySQL</b>, <b>DRDS</b>, <b>SQLServer</b>, <b>PostgreSQL</b>, <b>PPAS</b>, <b>MongoDB</b>, <b>Redis</b>, <b>POLARDB</b>, and <b>polardb_pg</b>.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>RDS</b>、<b>POLARDB</b>、<b>ECS</b>、<b>LocalInstance</b>或<b>Express</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.InstanceType</b> is set to <b>RDS</b>, <b>POLARDB</b>, <b>ECS</b>, <b>LocalInstance</b>, or <b>Express</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -45,9 +45,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string EngineName { get; set; }
 
             /// <summary>
-            /// <para>目标库的连接地址。</para>
+            /// <para>The endpoint of the destination database.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>LocalInstance</b>或<b>Express</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.InstanceType</b> is set to <b>LocalInstance</b> or <b>Express</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -58,9 +58,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string IP { get; set; }
 
             /// <summary>
-            /// <para>目标实例ID。</para>
+            /// <para>The destination instance ID.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>RDS</b>、<b>ECS</b>、<b>MongoDB</b>、<b>Redis</b>、<b>DRDS</b>、<b>PetaData</b>、<b>OceanBase</b>、<b>POLARDB</b>、<b>PolarDB_o</b>、<b>AnalyticDB</b>或<b>Greenplum</b>时，本参数才可用且必须传入对应的实例ID（例如取值为<b>ECS</b>，则需要传入ECS实例ID）。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.InstanceType</b> is set to <b>RDS</b>, <b>ECS</b>, <b>MongoDB</b>, <b>Redis</b>, <b>DRDS</b>, <b>PetaData</b>, <b>OceanBase</b>, <b>POLARDB</b>, <b>PolarDB_o</b>, <b>AnalyticDB</b>, or <b>Greenplum</b>. You must specify the corresponding instance ID. For example, if the value is <b>ECS</b>, specify the ID of the ECS instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -71,19 +71,19 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceID { get; set; }
 
             /// <summary>
-            /// <para>目标库的实例类型，取值：</para>
+            /// <para>The instance type of the destination database. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ECS</b>：ECS上的自建数据库。</description></item>
-            /// <item><description><b>LocalInstance</b>：有公网IP的自建数据库。</description></item>
-            /// <item><description><b>RDS</b>：阿里云RDS实例。</description></item>
-            /// <item><description><b>DRDS</b>：阿里云PolarDB-X实例。</description></item>
-            /// <item><description><b>MongoDB</b>：阿里云MongoDB实例。</description></item>
-            /// <item><description><b>Redis</b>：阿里云Redis实例。</description></item>
-            /// <item><description><b>PetaData</b>：阿里云HybridDB for MySQL实例。</description></item>
-            /// <item><description><b>POLARDB</b>：阿里云PolarDB MySQL、PolarDB PostgreSQL。</description></item>
-            /// <item><description><b>PolarDB_o</b>：阿里云PolarDB O引擎集群。</description></item>
-            /// <item><description><b>AnalyticDB</b>：阿里云云原生数据仓库AnalyticDB MySQL 3.0和2.0版本。</description></item>
-            /// <item><description><b>Greenplum</b>：阿里云云原生数据仓库AnalyticDB PostgreSQL。</description></item>
+            /// <item><description><b>ECS</b>: self-managed database hosted on ECS.</description></item>
+            /// <item><description><b>LocalInstance</b>: self-managed database with a public IP address.</description></item>
+            /// <item><description><b>RDS</b>: ApsaraDB RDS instance.</description></item>
+            /// <item><description><b>DRDS</b>: PolarDB-X instance.</description></item>
+            /// <item><description><b>MongoDB</b>: ApsaraDB for MongoDB instance.</description></item>
+            /// <item><description><b>Redis</b>: ApsaraDB for Redis instance.</description></item>
+            /// <item><description><b>PetaData</b>: HybridDB for MySQL instance.</description></item>
+            /// <item><description><b>POLARDB</b>: PolarDB for MySQL or PolarDB for PostgreSQL cluster.</description></item>
+            /// <item><description><b>PolarDB_o</b>: PolarDB for Oracle cluster.</description></item>
+            /// <item><description><b>AnalyticDB</b>: AnalyticDB for MySQL V3.0 or V2.0 cluster.</description></item>
+            /// <item><description><b>Greenplum</b>: AnalyticDB for PostgreSQL instance.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -95,9 +95,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>Oracle数据库的SID信息。</para>
+            /// <para>The system ID (SID) of the Oracle database.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.EngineName</b>取值为<b>Oracle</b>，且<b>Oracle</b>数据库为非RAC实例时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.EngineName</b> is set to <b>Oracle</b> and the Oracle database is a non-RAC instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string OracleSID { get; set; }
 
             /// <summary>
-            /// <para>目标库数据库账号的密码。</para>
+            /// <para>The password of the database account of the destination database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test123456</para>
@@ -118,9 +118,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>目标库的服务端口。</para>
+            /// <para>The service port number of the destination database.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>LocalInstance</b>或<b>Express</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>LocalInstance</b>, or <b>Express</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -131,9 +131,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>目标库所属的地域ID。</para>
+            /// <para>The region ID of the destination database.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>LocalInstance</b>时，您可以传入<b>cn-hangzhou</b>或者离自建数据库地物理距离最近的地域ID，详情请参见<a href="https://help.aliyun.com/document_detail/141033.html">支持的地域列表</a>。</para>
+            /// <para>If <b>DestinationEndpoint.InstanceType</b> is set to <b>LocalInstance</b>, you can set this parameter to <b>cn-hangzhou</b> or the region ID that is geographically closest to the self-managed database. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -144,8 +144,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>目标库的数据库账号。</para>
-            /// <para>说明 迁移不同的数据库所需的权限有所差异，详情请参见迁移方案概览中对应的配置案例。</para>
+            /// <para>The database account of the destination database.</para>
+            /// <para>Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestaccount</para>
@@ -161,13 +161,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public ConfigureMigrationJobRequestMigrationMode MigrationMode { get; set; }
         public class ConfigureMigrationJobRequestMigrationMode : TeaModel {
             /// <summary>
-            /// <para>是否进行全量数据迁移，取值：</para>
+            /// <para>Specifies whether to perform full data migration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>：是。</description></item>
-            /// <item><description><b>false</b>：否。</description></item>
+            /// <item><description><b>true</b>: yes.</description></item>
+            /// <item><description><b>false</b>: no.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>DTS对全量数据迁移的支持情况因数据库类型不同而有所差异，详情请参见<a href="https://help.aliyun.com/document_detail/26618.html">支持的数据库和迁移类型</a>。</para>
+            /// <para>The support for full data migration varies based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -179,13 +179,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? DataIntialization { get; set; }
 
             /// <summary>
-            /// <para>是否进行增量数据迁移，取值：</para>
+            /// <para>Specifies whether to perform incremental data migration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>：是。</description></item>
-            /// <item><description><b>false</b>：否。</description></item>
+            /// <item><description><b>true</b>: yes.</description></item>
+            /// <item><description><b>false</b>: no.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>DTS对增量数据迁移的支持情况因数据库类型不同而有所差异，详情请参见<a href="https://help.aliyun.com/document_detail/26618.html">支持的数据库和迁移类型</a>。</para>
+            /// <para>The support for incremental data migration varies based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -197,13 +197,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? DataSynchronization { get; set; }
 
             /// <summary>
-            /// <para>是否进行结构迁移，取值：</para>
+            /// <para>Specifies whether to perform schema migration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>：是。</description></item>
-            /// <item><description><b>false</b>：否。</description></item>
+            /// <item><description><b>true</b>: yes.</description></item>
+            /// <item><description><b>false</b>: no.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>DTS对结构迁移的支持情况因数据库类型不同而有所差异，详情请参见<a href="https://help.aliyun.com/document_detail/26618.html">支持的数据库和迁移类型</a>。</para>
+            /// <para>The support for schema migration varies based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -221,14 +221,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public ConfigureMigrationJobRequestSourceEndpoint SourceEndpoint { get; set; }
         public class ConfigureMigrationJobRequestSourceEndpoint : TeaModel {
             /// <summary>
-            /// <para>待迁移的数据库名称或鉴权数据库名称。</para>
+            /// <para>The name of the database to be migrated or the name of the authentication database.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>SourceEndpoint.EngineName</b>取值为<b>PostgreSQL</b>或<b>MongoDB</b>时，本参数才可用且必须传入。</description></item>
+            /// <item><description>This parameter is available and required only when <b>SourceEndpoint.EngineName</b> is set to <b>PostgreSQL</b> or <b>MongoDB</b>.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>SourceEndpoint.EngineName</b>取值为<b>PostgreSQL</b>时，传入待迁移的数据库名称；取值为<b>MongoDB</b>时，传入数据库账号的鉴权数据库名称。</description></item>
+            /// <item><description>If <b>SourceEndpoint.EngineName</b> is set to <b>PostgreSQL</b>, specify the name of the database to be migrated. If the value is <b>MongoDB</b>, specify the name of the authentication database for the database account.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -239,9 +239,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string DatabaseName { get; set; }
 
             /// <summary>
-            /// <para>源库的数据库类型，取值：<b>MySQL</b>、<b>TiDB</b>、<b>SQLServer</b>、<b>PostgreSQL</b>、<b>Oracle</b>、<b>MongoDB</b>、<b>Redis</b>、<b>POLARDB</b>、<b>polardb_pg</b>。</para>
+            /// <para>The database engine of the source database. Valid values: <b>MySQL</b>, <b>TiDB</b>, <b>SQLServer</b>, <b>PostgreSQL</b>, <b>Oracle</b>, <b>MongoDB</b>, <b>Redis</b>, <b>POLARDB</b>, and <b>polardb_pg</b>.</para>
             /// <remarks>
-            /// <para>当<b>DestinationEndpoint.InstanceType</b>取值为<b>RDS</b>、<b>POLARDB</b>、<b>ECS</b>、<b>LocalInstance</b>或<b>Express</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>DestinationEndpoint.InstanceType</b> is set to <b>RDS</b>, <b>POLARDB</b>, <b>ECS</b>, <b>LocalInstance</b>, or <b>Express</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -252,9 +252,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string EngineName { get; set; }
 
             /// <summary>
-            /// <para>源库的连接地址。</para>
+            /// <para>The endpoint of the source database.</para>
             /// <remarks>
-            /// <para>当<b>SourceEndpoint.InstanceType</b>取值为<b>LocalInstance</b>或<b>Express</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>SourceEndpoint.InstanceType</b> is set to <b>LocalInstance</b> or <b>Express</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -265,14 +265,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string IP { get; set; }
 
             /// <summary>
-            /// <para>源库的实例ID。</para>
+            /// <para>The instance ID of the source database.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>SourceEndpoint.InstanceType</b>取值为<b>RDS</b>、<b>ECS</b>、<b>Express</b>、<b>MongoDB</b>、<b>POLARDB</b>或<b>PolarDB_o</b>时，本参数才可用且必须传入对应的实例ID（例如取值为<b>ECS</b>，则本参数传入ECS实例的ID）。</description></item>
+            /// <item><description>This parameter is available and required only when <b>SourceEndpoint.InstanceType</b> is set to <b>RDS</b>, <b>ECS</b>, <b>Express</b>, <b>MongoDB</b>, <b>POLARDB</b>, or <b>PolarDB_o</b>. You must specify the corresponding instance ID. For example, if the value is <b>ECS</b>, specify the ID of the ECS instance.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>当<b>SourceEndpoint.InstanceType</b>取值为<b>Express</b>时，本参数传入VPC ID（即专有网络ID）。</description></item>
+            /// <item><description>If <b>SourceEndpoint.InstanceType</b> is set to <b>Express</b>, specify the VPC ID.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -283,17 +283,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceID { get; set; }
 
             /// <summary>
-            /// <para>源库的实例类型，取值：</para>
+            /// <para>The instance type of the source database. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RDS</b>：阿里云RDS实例。</description></item>
-            /// <item><description><b>ECS</b>：ECS上的自建数据库。</description></item>
-            /// <item><description><b>LocalInstance</b>：有公网IP的自建数据库。</description></item>
-            /// <item><description><b>Express</b>：通过专线/VPN网关/智能接入网关接入的自建数据库。</description></item>
-            /// <item><description><b>dg</b>：通过数据库网关DG接入的自建数据库。</description></item>
-            /// <item><description><b>cen</b>：通过云企业网CEN接入的自建数据库。</description></item>
-            /// <item><description><b>MongoDB</b>：阿里云MongoDB实例。</description></item>
-            /// <item><description><b>POLARDB</b>：阿里云PolarDB MySQL、PolarDB PostgreSQL。</description></item>
-            /// <item><description><b>PolarDB_o</b>：阿里云PolarDB O引擎集群。</description></item>
+            /// <item><description><b>RDS</b>: ApsaraDB RDS instance.</description></item>
+            /// <item><description><b>ECS</b>: self-managed database hosted on ECS.</description></item>
+            /// <item><description><b>LocalInstance</b>: self-managed database with a public IP address.</description></item>
+            /// <item><description><b>Express</b>: self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.</description></item>
+            /// <item><description><b>dg</b>: self-managed database connected over Database Gateway.</description></item>
+            /// <item><description><b>cen</b>: self-managed database connected over Cloud Enterprise Network (CEN).</description></item>
+            /// <item><description><b>MongoDB</b>: ApsaraDB for MongoDB instance.</description></item>
+            /// <item><description><b>POLARDB</b>: PolarDB for MySQL or PolarDB for PostgreSQL cluster.</description></item>
+            /// <item><description><b>PolarDB_o</b>: PolarDB for Oracle cluster.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -305,9 +305,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>Oracle数据库的SID信息。</para>
+            /// <para>The system ID (SID) of the Oracle database.</para>
             /// <remarks>
-            /// <para>当<b>SourceEndpoint.EngineName</b>取值为<b>Oracle</b>，且Oracle数据库为非RAC实例时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>SourceEndpoint.EngineName</b> is set to <b>Oracle</b> and the Oracle database is a non-Real Application Cluster (non-RAC) instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -318,9 +318,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string OracleSID { get; set; }
 
             /// <summary>
-            /// <para>源实例所属的阿里云账号ID。</para>
+            /// <para>The Alibaba Cloud account ID of the source instance.</para>
             /// <remarks>
-            /// <para>仅在配置跨阿里云账号的数据迁移时本参数才可用，且必须传入。</para>
+            /// <para>This parameter is available and required only when you configure a cross-account data migration task.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -331,7 +331,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string OwnerID { get; set; }
 
             /// <summary>
-            /// <para>源库数据库账号对应的密码。</para>
+            /// <para>The password of the database account of the source database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test123456</para>
@@ -341,9 +341,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Password { get; set; }
 
             /// <summary>
-            /// <para>源库的服务端口。</para>
+            /// <para>The service port number of the source database.</para>
             /// <remarks>
-            /// <para>当<b>SourceEndpoint.InstanceType</b>取值为<b>ECS</b>、<b>LocalInstance</b>或<b>Express</b>时，本参数才可用且必须传入。</para>
+            /// <para>This parameter is available and required only when <b>SourceEndpoint.InstanceType</b> is set to <b>ECS</b>, <b>LocalInstance</b>, or <b>Express</b>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -354,9 +354,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>源库所属的地域ID。</para>
+            /// <para>The region ID of the source database.</para>
             /// <remarks>
-            /// <para>当<b>SourceEndpoint.InstanceType</b>取值为<b>LocalInstance</b>时，您可以传入<b>cn-hangzhou</b>或者离自建数据库地物理距离最近的地域ID，详情请参见<a href="https://help.aliyun.com/document_detail/141033.html">支持的地域列表</a>。</para>
+            /// <para>If <b>SourceEndpoint.InstanceType</b> is set to <b>LocalInstance</b>, you can set this parameter to <b>cn-hangzhou</b> or the region ID that is geographically closest to the self-managed database. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -367,9 +367,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>当源实例与目标实例所属阿里云账号不同时，需传入该参数，来指定源实例的授权角色，以允许目标实例阿里云账号访问源实例的实例信息。</para>
+            /// <para>The RAM role that is authorized to the destination Alibaba Cloud account to access the source instance. This parameter is required when the source and destination instances belong to different Alibaba Cloud accounts.</para>
             /// <remarks>
-            /// <para>角色所需的权限及授权方式，请参见<a href="https://help.aliyun.com/document_detail/48468.html">跨阿里云账号数据迁移或同步时如何配置RAM授权</a>。</para>
+            /// <para>For more information about the required permissions and authorization methods for the RAM role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -380,8 +380,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Role { get; set; }
 
             /// <summary>
-            /// <para>源库的数据库账号。</para>
-            /// <para>说明 迁移不同的数据库所需的权限有所差异，详情请参见迁移方案概览中对应的配置案例。</para>
+            /// <para>The database account of the source database.</para>
+            /// <para>Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestaccount</para>
@@ -393,7 +393,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID. You do not need to specify this parameter because it will be deprecated.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -403,7 +403,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string AccountId { get; set; }
 
         /// <summary>
-        /// <para>The start position of incremental data migration. The value is a UNIX timestamp in seconds.</para>
+        /// <para>The start checkpoint for incremental data migration. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>111</para>
@@ -413,7 +413,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Checkpoint { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration instance. You can call the <b>DescribeMigrationJobs</b> operation to query the instance ID.</para>
+        /// <para>Instance ID of the data migration instance. You can call the <b>DescribeMigrationJobs</b> operation to query instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -424,7 +424,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string MigrationJobId { get; set; }
 
         /// <summary>
-        /// <para>The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name for easy identification. Uniqueness is not required.</para>
+        /// <para>The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name that is easy to identify. Uniqueness is not required.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -435,7 +435,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string MigrationJobName { get; set; }
 
         /// <summary>
-        /// <para>The objects to be migrated. The value is a JSON string that supports regular expressions. For more information, see <a href="~141901~">Migration object configuration</a>.</para>
+        /// <para>The objects to be migrated. The value is a JSON string and supports regular expressions. For more information, see <a href="https://www.alibabacloud.com/help/en/dts/developer-reference/migrationobject">Migration object configuration</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -446,7 +446,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string MigrationObject { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
+        /// <para>The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{     &quot;autoStartModulesAfterConfig&quot;: &quot;none&quot;,     &quot;targetTableMode&quot;: 2 }</para>
@@ -462,7 +462,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The region ID of the data migration instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// <remarks>
-        /// <para>The region ID must be the same as the region ID of the destination database.</para>
+        /// <para>The value must be the same as the region ID of the destination database.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -473,7 +473,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data migration or synchronization task. You can call the <b>DescribeDtsJobs</b> operation to query the ID.</para>
+        /// <para>The ID of the data migration or synchronization instance. You can call the <b>describedtsjobs</b> operation to query the instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>l5512es7w15****</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aekz4us4iruleja</para>
@@ -52,8 +52,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The synchronization direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Forward</b>: forward.</description></item>
-        /// <item><description><b>Reverse</b>: reverse.</description></item>
+        /// <item><description><b>Forward</b>: Forward.</description></item>
+        /// <item><description><b>Reverse</b>: Reverse.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can set this parameter to <b>Reverse</b> to release the reverse synchronization link only when the topology of the data synchronization instance is two-way synchronization.</description></item>
+        /// <item><description>You can specify <b>Reverse</b> to release the reverse synchronization link only when the topology of the data synchronization instance is two-way.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

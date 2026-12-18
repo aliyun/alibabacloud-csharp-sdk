@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeMigrationJobStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The execution status of full data migration.</para>
+        /// <para>The status of the full data migration.</para>
         /// </summary>
         [NameInMap("DataInitializationStatus")]
         [Validation(Required=false)]
         public DescribeMigrationJobStatusResponseBodyDataInitializationStatus DataInitializationStatus { get; set; }
         public class DescribeMigrationJobStatusResponseBodyDataInitializationStatus : TeaModel {
             /// <summary>
-            /// <para>The error message returned when full data migration failed.</para>
+            /// <para>The error message returned if the full data migration fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>java.lang.NumberFormatException: For input string: &quot;&quot;</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The progress of full data migration, in percentage.</para>
+            /// <para>The progress of the full data migration. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Percent { get; set; }
 
             /// <summary>
-            /// <para>The number of records that have been migrated during initial full data synchronization.</para>
+            /// <para>The number of records for which the initial full data synchronization is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200001</para>
@@ -47,12 +47,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Progress { get; set; }
 
             /// <summary>
-            /// <para>The status of full data migration. Valid values:</para>
+            /// <para>The status of the full data migration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NotStarted</b>: not started.</description></item>
-            /// <item><description><b>Migrating</b>: migrating.</description></item>
-            /// <item><description><b>Failed</b>: migration failed.</description></item>
-            /// <item><description><b>Finished</b>: migration completed.</description></item>
+            /// <item><description><b>NotStarted</b>: The migration is not started.</description></item>
+            /// <item><description><b>Migrating</b>: The migration is in progress.</description></item>
+            /// <item><description><b>Failed</b>: The migration failed.</description></item>
+            /// <item><description><b>Finished</b>: The migration is complete.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -65,14 +65,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The execution status of incremental data migration.</para>
+        /// <para>The status of the incremental data migration.</para>
         /// </summary>
         [NameInMap("DataSynchronizationStatus")]
         [Validation(Required=false)]
         public DescribeMigrationJobStatusResponseBodyDataSynchronizationStatus DataSynchronizationStatus { get; set; }
         public class DescribeMigrationJobStatusResponseBodyDataSynchronizationStatus : TeaModel {
             /// <summary>
-            /// <para>The timestamp of the latest incremental data that has been migrated. The value is a UNIX timestamp, in seconds.</para>
+            /// <para>The timestamp of the latest incremental data record migrated. The value is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1571040679</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Checkpoint { get; set; }
 
             /// <summary>
-            /// <para>The migration latency of incremental data migration, in seconds.</para>
+            /// <para>The migration latency of the incremental data migration. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -92,17 +92,17 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Delay { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when incremental data migration failed.</para>
+            /// <para>The error message returned if the incremental data migration fails.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>任务失败太久 无法恢复</para>
+            /// <para>The task has failed for too long and cannot be recovered</para>
             /// </summary>
             [NameInMap("ErrorMessage")]
             [Validation(Required=false)]
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The progress of incremental data migration, in percentage.</para>
+            /// <para>The progress of the incremental data migration. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>95</para>
@@ -112,13 +112,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Percent { get; set; }
 
             /// <summary>
-            /// <para>The status of incremental data migration. Valid values:</para>
+            /// <para>The status of the incremental data migration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NotStarted</b>: not started.</description></item>
-            /// <item><description><b>Migrating</b>: migrating.</description></item>
-            /// <item><description><b>Failed</b>: migration failed.</description></item>
-            /// <item><description><b>Finished</b>: migration completed.</description></item>
-            /// <item><description><b>Catched</b>: no latency.</description></item>
+            /// <item><description><b>NotStarted</b>: The migration is not started.</description></item>
+            /// <item><description><b>Migrating</b>: The migration is in progress.</description></item>
+            /// <item><description><b>Failed</b>: The migration failed.</description></item>
+            /// <item><description><b>Finished</b>: The migration is complete.</description></item>
+            /// <item><description><b>Catched</b>: No latency.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeMigrationJobStatusResponseBodyDestinationEndpoint DestinationEndpoint { get; set; }
         public class DescribeMigrationJobStatusResponseBodyDestinationEndpoint : TeaModel {
             /// <summary>
-            /// <para>The name of the database to which the objects to be migrated belong in the destination instance.</para>
+            /// <para>The name of the database to which the migration objects in the destination instance belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestdata</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the destination instance.</para>
+            /// <para>The destination instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RDS</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string UserName { get; set; }
 
             /// <summary>
-            /// <para>The SID of the Oracle database.</para>
+            /// <para>The system ID (SID) of the Oracle database.</para>
             /// <remarks>
             /// <para>This parameter is returned only when the database type of the destination instance is <b>Oracle</b>.</para>
             /// </remarks>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The specification of the data migration instance. Valid values: <b>small</b>, <b>medium</b>, <b>large</b>, <b>xlarge</b>, and <b>2xlarge</b>. For more information, see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications of data migration instances</a>.</para>
+        /// <para>The specifications of the data migration instance. Valid values: <b>small</b>, <b>medium</b>, <b>large</b>, <b>xlarge</b>, and <b>2xlarge</b>. For more information, see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications of data migration links</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2xlarge</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <para>The name of the data migration instance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>MySQL迁移</para>
+        /// <para>MySQL migration</para>
         /// </summary>
         [NameInMap("MigrationJobName")]
         [Validation(Required=false)]
@@ -275,13 +275,13 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The status of the data migration task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>NotStarted</b>: not started.</description></item>
-        /// <item><description><b>Prechecking</b>: running the precheck.</description></item>
-        /// <item><description><b>PrecheckFailed</b>: precheck failed.</description></item>
-        /// <item><description><b>Migrating</b>: migrating.</description></item>
-        /// <item><description><b>Suspending</b>: paused.</description></item>
-        /// <item><description><b>MigrationFailed</b>: migration failed.</description></item>
-        /// <item><description><b>Finished</b>: migration completed.</description></item>
+        /// <item><description><b>NotStarted</b>: The task is not started.</description></item>
+        /// <item><description><b>Prechecking</b>: The precheck is in progress.</description></item>
+        /// <item><description><b>PrecheckFailed</b>: The precheck failed.</description></item>
+        /// <item><description><b>Migrating</b>: The migration is in progress.</description></item>
+        /// <item><description><b>Suspending</b>: The task is being suspended.</description></item>
+        /// <item><description><b>MigrationFailed</b>: The migration failed.</description></item>
+        /// <item><description><b>Finished</b>: The migration is complete.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -299,10 +299,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeMigrationJobStatusResponseBodyMigrationMode MigrationMode { get; set; }
         public class DescribeMigrationJobStatusResponseBodyMigrationMode : TeaModel {
             /// <summary>
-            /// <para>Indicates whether full data migration is performed. Valid values:</para>
+            /// <para>Specifies whether to migrate full data. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes.</description></item>
-            /// <item><description><b>false</b>: no.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -313,10 +313,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? DataInitialization { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether incremental data migration is performed. Valid values:</para>
+            /// <para>Specifies whether to migrate incremental data. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes.</description></item>
-            /// <item><description><b>false</b>: no.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -327,10 +327,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public bool? DataSynchronization { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether schema migration is performed. Valid values:</para>
+            /// <para>Specifies whether to perform schema migration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: yes.</description></item>
-            /// <item><description><b>false</b>: no.</description></item>
+            /// <item><description><b>true</b>: Yes.</description></item>
+            /// <item><description><b>false</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -346,14 +346,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <para>The migration objects.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;DBName\&quot;:\&quot;dtstestdata\&quot;,\&quot;TableIncludes\&quot;:[{\&quot;TableName\&quot;:\&quot;customer\&quot;}]}]</para>
+        /// <para>[{&quot;DBName&quot;:&quot;dtstestdata&quot;,&quot;TableIncludes&quot;:[{&quot;TableName&quot;:&quot;customer&quot;}]}]</para>
         /// </summary>
         [NameInMap("MigrationObject")]
         [Validation(Required=false)]
         public string MigrationObject { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the data migration task. The return value is fixed as <b>PostPaid</b> (pay-as-you-go).</para>
+        /// <para>The billing method of the data migration task. The value is fixed to <b>PostPaid</b> (pay-as-you-go).</para>
         /// 
         /// <b>Example:</b>
         /// <para>PostPaid</para>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             }
 
             /// <summary>
-            /// <para>The overall progress of the precheck, in percentage.</para>
+            /// <para>The overall progress of the precheck. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -408,12 +408,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Percent { get; set; }
 
             /// <summary>
-            /// <para>The precheck status. Valid values:</para>
+            /// <para>The status of the precheck. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NotStarted</b>: not started.</description></item>
-            /// <item><description><b>Checking</b>: running the precheck.</description></item>
-            /// <item><description><b>Failed</b>: precheck failed.</description></item>
-            /// <item><description><b>Finished</b>: precheck completed.</description></item>
+            /// <item><description><b>NotStarted</b>: The precheck is not started.</description></item>
+            /// <item><description><b>Checking</b>: The precheck is in progress.</description></item>
+            /// <item><description><b>Failed</b>: The precheck failed.</description></item>
+            /// <item><description><b>Finished</b>: The precheck is complete.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -426,7 +426,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A032E3B4-929B-48E9-97B9-37587CBF****</para>
@@ -443,7 +443,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public DescribeMigrationJobStatusResponseBodySourceEndpoint SourceEndpoint { get; set; }
         public class DescribeMigrationJobStatusResponseBodySourceEndpoint : TeaModel {
             /// <summary>
-            /// <para>The name of the database to which the objects to be migrated belong in the source instance.</para>
+            /// <para>The name of the database to which the migration objects in the source instance belong.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dtstestdatabase</para>
@@ -485,12 +485,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             /// <summary>
             /// <para>The type of the source instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RDS</b>: ApsaraDB RDS instance.</description></item>
-            /// <item><description><b>ECS</b>: self-managed database hosted on ECS.</description></item>
-            /// <item><description><b>LocalInstance</b>: self-managed database with a public IP address.</description></item>
-            /// <item><description><b>Express</b>: self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.</description></item>
-            /// <item><description><b>MongoDB</b>: ApsaraDB for MongoDB instance.</description></item>
-            /// <item><description><b>POLARDB</b>: PolarDB for MySQL cluster (this value is applicable only to the China site).</description></item>
+            /// <item><description><b>RDS</b>: An ApsaraDB RDS instance.</description></item>
+            /// <item><description><b>ECS</b>: A self-managed database hosted on an ECS instance.</description></item>
+            /// <item><description><b>LocalInstance</b>: A self-managed database with a public IP address.</description></item>
+            /// <item><description><b>Express</b>: A self-managed database connected over an Express Connect circuit, a VPN gateway, or a Smart Access Gateway (SAG).</description></item>
+            /// <item><description><b>MongoDB</b>: An ApsaraDB for MongoDB instance.</description></item>
+            /// <item><description><b>POLARDB</b>: A PolarDB for MySQL cluster. This value is available only on the Alibaba Cloud China site.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -536,14 +536,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The execution status of schema migration.</para>
+        /// <para>The status of the schema migration.</para>
         /// </summary>
         [NameInMap("StructureInitializationStatus")]
         [Validation(Required=false)]
         public DescribeMigrationJobStatusResponseBodyStructureInitializationStatus StructureInitializationStatus { get; set; }
         public class DescribeMigrationJobStatusResponseBodyStructureInitializationStatus : TeaModel {
             /// <summary>
-            /// <para>The error message returned when schema migration failed.</para>
+            /// <para>The error message returned if the schema migration fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DTS-1020042 Execute sql error sql: ERROR: type &quot;geometry&quot; does not exist;</para>
@@ -553,7 +553,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The progress of schema migration, in percentage.</para>
+            /// <para>The progress of the schema migration. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -563,7 +563,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Percent { get; set; }
 
             /// <summary>
-            /// <para>The number of tables for which schema migration has been completed.</para>
+            /// <para>The number of tables for which the schema migration is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -573,12 +573,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Progress { get; set; }
 
             /// <summary>
-            /// <para>The status of schema migration. Valid values:</para>
+            /// <para>The status of the schema migration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NotStarted</b>: not started.</description></item>
-            /// <item><description><b>Migrating</b>: migrating.</description></item>
-            /// <item><description><b>Failed</b>: migration failed.</description></item>
-            /// <item><description><b>Finished</b>: migration completed.</description></item>
+            /// <item><description><b>NotStarted</b>: The migration is not started.</description></item>
+            /// <item><description><b>Migrating</b>: The migration is in progress.</description></item>
+            /// <item><description><b>Failed</b>: The migration failed.</description></item>
+            /// <item><description><b>Finished</b>: The migration is complete.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -591,7 +591,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

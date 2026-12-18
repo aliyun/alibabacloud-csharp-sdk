@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeMetricListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The backend error code, which is an incrementing number.</para>
+        /// <para>The backend error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public float? Statistics { get; set; }
 
             /// <summary>
-            /// <para>The record timestamp, in milliseconds.</para>
+            /// <para>The record timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1650872310000</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the %s placeholder in the <b>ErrMessage</b> error message.</para>
+        /// <para>The dynamic error message, which is used to replace the %s placeholder in the <b>ErrMessage</b> parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Type</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code corresponding to the exception.</para>
+        /// <para>The HTTP status code for the exception.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -89,13 +89,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
+        /// <para>Specifies the metric name. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>InternetOut</b>: outbound Internet traffic, in bytes.</description></item>
         /// <item><description><b>diskusage_utilization</b>: disk usage.</description></item>
         /// <item><description><b>IntranetInRate</b>: inbound internal network traffic, in bytes.</description></item>
         /// <item><description><b>InternetIn</b>: inbound Internet traffic, in bytes.</description></item>
-        /// <item><description><b>cpu_total</b>: CPU utilization.</description></item>
-        /// <item><description><b>memory_usedutilization</b>: memory utilization.</description></item>
+        /// <item><description><b>cpu_total</b>: CPU usage.</description></item>
+        /// <item><description><b>memory_usedutilization</b>: memory usage.</description></item>
         /// <item><description><b>IntranetOutRate</b>: outbound internal network traffic, in bytes.</description></item>
         /// </list>
         /// 
@@ -107,7 +108,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query a cluster or a node. Valid values:</para>
+        /// <para>Specifies the query target. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>CLUSTER</b>: cluster.</description></item>
         /// <item><description><b>NODE</b>: node.</description></item>
@@ -123,8 +124,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The observation value.</para>
         /// <list type="bullet">
-        /// <item><description>If <b>MetricType</b> is set to <b>NODE</b>, the value is <b>nodeid</b>.</description></item>
-        /// <item><description>If <b>MetricType</b> is set to <b>CLUSTER</b>, the value is the ID of the dedicated cluster, which can be obtained by calling the ListDedicatedCluster operation.</description></item>
+        /// <item><description>If <b>MetricType</b> is <b>NODE</b>, the value is the <b>nodeid</b>.</description></item>
+        /// <item><description>If <b>MetricType</b> is <b>CLUSTER</b>, the value is the dedicated cluster ID, which can be obtained by calling the ListDedicatedCluster operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -145,7 +146,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public long? Period { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>621BB4F8-3016-4FAA-8D5A-5D3163CC****</para>

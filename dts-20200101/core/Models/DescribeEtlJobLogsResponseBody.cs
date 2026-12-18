@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeEtlJobLogsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The dynamic error code associated with this request.</para>
+        /// <para>The dynamic error code related to the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message associated with this request.</para>
+        /// <para>The dynamic error message related to the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>present environment is not support,so skip.</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the specified ETL task ID is invalid and the corresponding task cannot be found.</para>
+        /// <para>The error code returned if the specified ETL task ID is invalid and the corresponding task cannot be found.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidJobId</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the specified ETL task ID is invalid and the corresponding task cannot be found. The task may have been deleted.</para>
+        /// <para>The error message returned if the specified ETL task ID is invalid and the corresponding task cannot be found. The task may have been deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified dts job id %s is not exists.</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrMessage { get; set; }
 
         /// <summary>
-        /// <para>The array of ETL task running log objects.</para>
+        /// <para>The array of running log objects for the ETL task.</para>
         /// </summary>
         [NameInMap("EtlRunningLogs")]
         [Validation(Required=false)]
         public List<DescribeEtlJobLogsResponseBodyEtlRunningLogs> EtlRunningLogs { get; set; }
         public class DescribeEtlJobLogsResponseBodyEtlRunningLogs : TeaModel {
             /// <summary>
-            /// <para>The description of the ETL task running status.</para>
+            /// <para>The description of the running status of the ETL task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Starting DTS-ETL...</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The status, which indicates the name of the module that generated the log, such as the transformation module of the ETL task.</para>
+            /// <para>The status, which indicates the name of the module that generates the log, such as the transformation module of the ETL task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DTS-ETL</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The user ID.</para>
+            /// <para>The ID of the user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123123******12131</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. A value of false indicates a failure.</para>
+        /// <para>Indicates whether the request was successful. false is returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

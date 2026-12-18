@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class StopDedicatedClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The cluster ID.</para>
+        /// <para>The dedicated cluster ID.</para>
         /// <remarks>
-        /// <para>You must specify either <b>InstanceId</b> or <b>DedicatedClusterId</b>.</para>
+        /// <para>You must specify either the <b>InstanceId</b> or <b>DedicatedClusterId</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DedicatedClusterId { get; set; }
 
         /// <summary>
-        /// <para>The cluster name.</para>
+        /// <para>The dedicated cluster name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dtscluster_test_001</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para>You must specify either <b>InstanceId</b> or <b>DedicatedClusterId</b>.</para>
+        /// <para>You must specify either the <b>InstanceId</b> or <b>DedicatedClusterId</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region in which the instance resides.</para>
+        /// <para>The region where the instance resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID. This is a global parameter that does not need to be specified for this operation.</para>
+        /// <para>The resource group ID. This is a global parameter and is not required for this API operation.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>资源组ID，全局参数，当前API无需传入。</para>
+        /// <para>The resource group ID. This is a global parameter and is not required for this API operation</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]

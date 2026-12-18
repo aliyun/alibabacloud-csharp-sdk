@@ -9,6 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeGadInstancesRequest : TeaModel {
+        /// <summary>
+        /// <para>The database engine types. Separate multiple types with commas (,).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>MySQL,PostgreSQL,SQLServer</para>
+        /// </summary>
         [NameInMap("DbEngineTypes")]
         [Validation(Required=false)]
         public string DbEngineTypes { get; set; }
@@ -23,6 +29,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public string InstanceName { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the primary database instance. This parameter is used to filter global active instances by the primary instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rm-example1234567890</para>
+        /// </summary>
         [NameInMap("MasterDbInstanceId")]
         [Validation(Required=false)]
         public string MasterDbInstanceId { get; set; }
@@ -52,7 +64,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID. Specify this parameter to query instances in a specific region. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -71,6 +83,12 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         [Validation(Required=false)]
         public string ResourceGroupId { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the secondary database instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rm-a1b2c3d4e5f6g7h8i</para>
+        /// </summary>
         [NameInMap("SlaveDbInstanceId")]
         [Validation(Required=false)]
         public string SlaveDbInstanceId { get; set; }

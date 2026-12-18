@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The complete text parsing content.</para>
         /// <remarks>
-        /// <para>If the task type is content, ContentList splits the original document by page. Each page has a separate Markdown text entry.</para>
+        /// <para>For a content task, ContentList splits the original document by page. Each page has a separate Markdown text block.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("ContentList")]
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public List<DescribeDocParserJobResultResponseBodyContentList> ContentList { get; set; }
         public class DescribeDocParserJobResultResponseBodyContentList : TeaModel {
             /// <summary>
-            /// <para>The text content of the corresponding page, which is the complete Markdown text after parsing.</para>
+            /// <para>The text content of the corresponding page, which is the complete parsed Markdown text.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         }
 
         /// <summary>
-        /// <para>The dynamic error code. This parameter will be deprecated.</para>
+        /// <para>The dynamic error code. This parameter will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>403</para>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <b>%s</b> variable in the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message. It is used to replace the <b>%s</b> placeholder in the <b>ErrMessage</b> error message.</para>
         /// <remarks>
-        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the request parameter <b>DtsJobId</b> is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the call fails.</para>
+        /// <para>The error code returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the call fails.</para>
+        /// <para>The error message returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request processing has failed due to some unknown error.</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The OSS download URL of the file.</para>
         /// <remarks>
-        /// <para>If the task type is zip, this field returns the download URL of the zip package. The URL is valid for 30 minutes.</para>
+        /// <para>For a ZIP task, this field returns the download URL of the ZIP package. The URL is valid for 30 minutes.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

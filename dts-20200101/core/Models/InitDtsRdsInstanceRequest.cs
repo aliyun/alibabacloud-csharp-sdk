@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the CEN instance. This parameter is required if the unit node is a self-managed MySQL database connected through CEN.</para>
+        /// <para>The CEN instance ID. This parameter is required if the unit node is a self-managed MySQL database connected through CEN.</para>
         /// <remarks>
         /// <para>You must specify either this parameter or the ApsaraDB RDS for MySQL-related parameters (<b>EndpointRegion</b> and <b>EndpointInstanceId</b>).</para>
         /// </remarks>
@@ -53,8 +53,8 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The instance type of the unit node. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>RDS</b>: ApsaraDB RDS for MySQL instance.</description></item>
-        /// <item><description><b>CEN</b>: self-managed MySQL database connected through CEN.</description></item>
+        /// <item><description><b>RDS</b>: ApsaraDB RDS for MySQL instance</description></item>
+        /// <item><description><b>CEN</b>: self-managed MySQL database connected through CEN</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string EndpointInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The region in which the ApsaraDB RDS for MySQL instance resides. This parameter is required if the unit node is an ApsaraDB RDS for MySQL instance.</para>
+        /// <para>The region where the ApsaraDB RDS for MySQL instance resides. This parameter is required if the unit node is an ApsaraDB RDS for MySQL instance.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>You must also specify the <b>EndpointInstanceId</b> parameter.</description></item>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string EndpointRegion { get; set; }
 
         /// <summary>
-        /// <para>The region in which the active geo-redundancy database cluster resides.</para>
+        /// <para>The region where the global active-active database cluster resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -93,10 +93,10 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group. This is a global parameter and does not need to be specified for this operation.</para>
+        /// <para>The ID of the resource group. This is a global parameter and is not required for this operation.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>资源组ID，全局参数，当前API无需传入。</para>
+        /// <para>The ID of the resource group. This is a global parameter and is not required for this operation</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class CreateConsumerGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.</para>
+        /// <para>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12323344****</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string AccountId { get; set; }
 
         /// <summary>
-        /// <para>The name of the consumer group. The name can be up to 128 characters in length. We recommend that you use a descriptive name for easy identification.</para>
+        /// <para>The name of the consumer group. The name can be up to 128 characters in length. Specify a descriptive name for easy identification.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>测试订阅组</para>
+        /// <para>Test subscription group</para>
         /// </summary>
         [NameInMap("ConsumerGroupName")]
         [Validation(Required=false)]
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The password of the consumer group account.</para>
         /// <list type="bullet">
-        /// <item><description>The password must contain characters from at least two of the following categories: uppercase letters, lowercase letters, digits, and special characters.</description></item>
+        /// <item><description>The password must contain at least two of the following character types: uppercase letters, lowercase letters, digits, and special characters.</description></item>
         /// <item><description>The password must be 8 to 32 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -46,8 +46,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ConsumerGroupPassword { get; set; }
 
         /// <summary>
-        /// <para>The account of the consumer group.</para>
-        /// <para>The account can contain uppercase letters, lowercase letters, digits, and underscores (_). The account can be up to 16 characters in length.</para>
+        /// <para>The username of the consumer group.</para>
+        /// <para>The username can contain uppercase letters, lowercase letters, digits, and underscores.
+        /// The username can be up to 16 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -72,7 +73,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>

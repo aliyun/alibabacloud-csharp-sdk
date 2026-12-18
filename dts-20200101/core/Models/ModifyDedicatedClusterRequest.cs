@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The ID of the dedicated cluster.</para>
         /// <remarks>
-        /// <para>Either <b>InstanceId</b> or <b>DedicatedClusterId</b> must be specified.</para>
+        /// <para>You must specify either the <b>InstanceId</b> or <b>DedicatedClusterId</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         /// <summary>
         /// <para>The instance ID of the cluster.</para>
         /// <remarks>
-        /// <para>Either the <b>InstanceId</b> or <b>DedicatedClusterId</b> parameter must be specified.</para>
+        /// <para>You must specify either the <b>InstanceId</b> or <b>DedicatedClusterId</b> parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The overcommit ratio. Unit: %.</para>
+        /// <para>The oversubscription ratio. Unit: %.</para>
         /// 
         /// <b>Example:</b>
         /// <para>150</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region in which the DTS instance resides.</para>
+        /// <para>The region where the DTS instance resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>

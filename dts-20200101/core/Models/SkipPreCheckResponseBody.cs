@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the %s variable in the ErrMessage parameter.</para>
+        /// <para>The dynamic error message, which is used to replace the %s variable in the error message returned by the ErrMessage parameter.</para>
         /// <remarks>
-        /// <para>For example, if ErrMessage returns The Value of Input Parameter %s is not valid and DynamicMessage returns JobId, the JobId request parameter is invalid.</para>
+        /// <para>If the ErrMessage parameter returns The Value of Input Parameter %s is not valid and the DynamicMessage parameter returns JobId, the specified JobId request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The error code returned if the call failed.</para>
+        /// <para>The error code returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ErrCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the call failed.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The Value of Input Parameter %s is not valid.</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ScheduleJobId { get; set; }
 
         /// <summary>
-        /// <para>The abbreviated names of the precheck items to suppress or unsuppress.</para>
+        /// <para>The abbreviations of the precheck items to skip or unskip.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CHECK_SAME_OBJ</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string SkipItems { get; set; }
 
         /// <summary>
-        /// <para>The full names of the precheck items to suppress or unsuppress.</para>
+        /// <para>The names of the precheck items to skip or unskip.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CHECK_SAME_OBJ_DETAIL</para>

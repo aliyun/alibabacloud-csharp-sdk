@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
 {
     public class DescribeDtsServiceLogRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the data migration or synchronization task.</para>
+        /// <para>The ID of the migration or synchronization task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c1yr56py103****</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string DtsJobId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the log information. You can call <a href="https://help.aliyun.com/document_detail/209718.html">DescribePreCheckStatus</a> to query the end time.</para>
+        /// <para>The end time of the logs. You can call the <a href="https://help.aliyun.com/document_detail/209718.html">DescribePreCheckStatus</a> operation to query the time.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>To query the log information of a DTS subtask within a specific time range, call <a href="https://help.aliyun.com/document_detail/209718.html">DescribePreCheckStatus</a> to query the execution time of the DTS subtask.</description></item>
+        /// <item><description>To query the logs of a DTS subtask within a specific time range, call the <a href="https://help.aliyun.com/document_detail/209718.html">DescribePreCheckStatus</a> operation to obtain the execution time of the DTS subtask.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The time is a 13-digit UNIX timestamp in milliseconds. You can use a search engine to find a UNIX timestamp converter.</description></item>
+        /// <item><description>Specify the time as a 13-digit UNIX timestamp in milliseconds. You can use a search engine to find a UNIX timestamp converter.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,9 +38,9 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The keyword used to filter query results.</para>
+        /// <para>The keyword used to filter the logs.</para>
         /// <remarks>
-        /// <para>Fuzzy match is used and the keyword is case-sensitive.</para>
+        /// <para>Fuzzy matching is supported and the keyword is case-sensitive.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <b>1</b>.</para>
+        /// <para>The page number. The value must be a positive integer. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of log entries per page. Valid values: <b>20</b>, <b>50</b>, <b>100</b>, <b>500</b>, and <b>1000</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of log entries to return on each page. Valid values: <b>20</b>, <b>50</b>, <b>100</b>, <b>500</b>, and <b>1000</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
+        /// <para>The ID of the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmzawhxxc****</para>
@@ -91,14 +91,14 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the log information.</para>
+        /// <para>The start time of the logs.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>To query the log information of a DTS subtask within a specific time range, call <a href="https://help.aliyun.com/document_detail/209718.html">DescribePreCheckStatus</a> to query the execution time of the DTS subtask.</description></item>
+        /// <item><description>To query the logs of a DTS subtask within a specific time range, call the <a href="https://help.aliyun.com/document_detail/209718.html">DescribePreCheckStatus</a> operation to obtain the execution time of the DTS subtask.</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The start time is a 13-digit UNIX timestamp in milliseconds. You can use a search engine to find a UNIX timestamp converter.</description></item>
+        /// <item><description>Specify the time as a 13-digit UNIX timestamp in milliseconds. You can use a search engine to find a UNIX timestamp converter.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The log level of the log information. Separate multiple values with commas (,). Valid values:</para>
+        /// <para>The log level. Separate multiple log levels with commas (,). Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>NORMAL</b>: Normal.</description></item>
         /// <item><description><b>WARN</b>: Warning.</description></item>
@@ -124,11 +124,11 @@ namespace AlibabaCloud.SDK.Dts20200101.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The type of the DTS task subnode. Valid values:</para>
+        /// <para>The specific sub-node type of the DTS task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DATA_LOAD</b>: full data migration or initial full data synchronization.</description></item>
-        /// <item><description><b>ONLINE_WRITER</b>: incremental data migration.</description></item>
-        /// <item><description><b>SYNC_WRITER</b>: incremental data synchronization.</description></item>
+        /// <item><description><b>DATA_LOAD</b>: Full data migration or full data synchronization.</description></item>
+        /// <item><description><b>ONLINE_WRITER</b>: Incremental data migration.</description></item>
+        /// <item><description><b>SYNC_WRITER</b>: Incremental data synchronization.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
