@@ -27,7 +27,21 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The source instance name.</para>
+            /// <para>The channel status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>Active: Available.</description></item>
+            /// <item><description>NeedRebuild: The channel is currently unavailable and needs to be rebuilt. Solution: Call CreateNetworkChannel with the same name and set RebuildIfExists to true to rebuild the channel in place. If the channel cannot be rebuilt in place, delete the channel and recreate it with all parameters.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Active</para>
+            /// </summary>
+            [NameInMap("ChannelStatus")]
+            [Validation(Required=false)]
+            public string ChannelStatus { get; set; }
+
+            /// <summary>
+            /// <para>The name of the source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pc-*************</para>
@@ -37,7 +51,17 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the elastic network interfaces (ENIs) used by the reverse access link of the network channel. The network interface controller (NIC) is used for the connection.</para>
+            /// <para>The ID of the reverse endpoint anchored by the reverse access link of the network channel.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ep-2z********</para>
+            /// </summary>
+            [NameInMap("EndpointId")]
+            [Validation(Required=false)]
+            public string EndpointId { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the elastic network interface controller (NIC) used by the reverse access link of the network channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eni-2z******</para>
@@ -67,7 +91,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The target instance name.</para>
+            /// <para>The name of the target instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pc-*************</para>
