@@ -210,6 +210,206 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Cancels a running dashboard query job.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Cancellation results:<list type="bullet">
+        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelDashboardExecutionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelDashboardExecutionResponse
+        /// </returns>
+        public CancelDashboardExecutionResponse CancelDashboardExecutionWithOptions(CancelDashboardExecutionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionId))
+            {
+                body["ExecutionId"] = request.ExecutionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelDashboardExecution",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelDashboardExecutionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels a running dashboard query job.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Cancellation results:<list type="bullet">
+        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelDashboardExecutionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelDashboardExecutionResponse
+        /// </returns>
+        public async Task<CancelDashboardExecutionResponse> CancelDashboardExecutionWithOptionsAsync(CancelDashboardExecutionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionId))
+            {
+                body["ExecutionId"] = request.ExecutionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelDashboardExecution",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelDashboardExecutionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels a running dashboard query job.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Cancellation results:<list type="bullet">
+        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelDashboardExecutionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelDashboardExecutionResponse
+        /// </returns>
+        public CancelDashboardExecutionResponse CancelDashboardExecution(CancelDashboardExecutionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CancelDashboardExecutionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels a running dashboard query job.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Cancellation results:<list type="bullet">
+        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// </list>
+        /// </description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelDashboardExecutionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelDashboardExecutionResponse
+        /// </returns>
+        public async Task<CancelDashboardExecutionResponse> CancelDashboardExecutionAsync(CancelDashboardExecutionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CancelDashboardExecutionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Creates an agent.</para>
         /// </summary>
         /// 
@@ -586,6 +786,386 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateAgentSessionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a dashboard and saves the initial version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardResponse
+        /// </returns>
+        public CreateDashboardResponse CreateDashboardWithOptions(CreateDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMessage))
+            {
+                body["CommitMessage"] = request.CommitMessage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterValues))
+            {
+                body["FilterValues"] = request.FilterValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                body["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceUploadId))
+            {
+                body["SourceUploadId"] = request.SourceUploadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDashboardResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a dashboard and saves the initial version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardResponse
+        /// </returns>
+        public async Task<CreateDashboardResponse> CreateDashboardWithOptionsAsync(CreateDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMessage))
+            {
+                body["CommitMessage"] = request.CommitMessage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterValues))
+            {
+                body["FilterValues"] = request.FilterValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                body["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceUploadId))
+            {
+                body["SourceUploadId"] = request.SourceUploadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDashboardResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a dashboard and saves the initial version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardResponse
+        /// </returns>
+        public CreateDashboardResponse CreateDashboard(CreateDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDashboardWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a dashboard and saves the initial version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
+        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardResponse
+        /// </returns>
+        public async Task<CreateDashboardResponse> CreateDashboardAsync(CreateDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDashboardWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardSourceUploadRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardSourceUploadResponse
+        /// </returns>
+        public CreateDashboardSourceUploadResponse CreateDashboardSourceUploadWithOptions(CreateDashboardSourceUploadRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Endpoint))
+            {
+                body["Endpoint"] = request.Endpoint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SizeBytes))
+            {
+                body["SizeBytes"] = request.SizeBytes;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDashboardSourceUpload",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDashboardSourceUploadResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardSourceUploadRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardSourceUploadResponse
+        /// </returns>
+        public async Task<CreateDashboardSourceUploadResponse> CreateDashboardSourceUploadWithOptionsAsync(CreateDashboardSourceUploadRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Endpoint))
+            {
+                body["Endpoint"] = request.Endpoint;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SizeBytes))
+            {
+                body["SizeBytes"] = request.SizeBytes;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDashboardSourceUpload",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDashboardSourceUploadResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardSourceUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardSourceUploadResponse
+        /// </returns>
+        public CreateDashboardSourceUploadResponse CreateDashboardSourceUpload(CreateDashboardSourceUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDashboardSourceUploadWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDashboardSourceUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDashboardSourceUploadResponse
+        /// </returns>
+        public async Task<CreateDashboardSourceUploadResponse> CreateDashboardSourceUploadAsync(CreateDashboardSourceUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDashboardSourceUploadWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1350,6 +1930,170 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a specified dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDashboardResponse
+        /// </returns>
+        public DeleteDashboardResponse DeleteDashboardWithOptions(DeleteDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDashboardResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDashboardResponse
+        /// </returns>
+        public async Task<DeleteDashboardResponse> DeleteDashboardWithOptionsAsync(DeleteDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDashboardResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDashboardResponse
+        /// </returns>
+        public DeleteDashboardResponse DeleteDashboard(DeleteDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteDashboardWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDashboardResponse
+        /// </returns>
+        public async Task<DeleteDashboardResponse> DeleteDashboardAsync(DeleteDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteDashboardWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Soft-deletes a skill that the current caller has permission to modify.</para>
         /// </summary>
         /// 
@@ -1530,6 +2274,258 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteSkillWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permissions:<list type="bullet">
+        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
+        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
+        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
+        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ExecuteDashboardQueriesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExecuteDashboardQueriesResponse
+        /// </returns>
+        public ExecuteDashboardQueriesResponse ExecuteDashboardQueriesWithOptions(ExecuteDashboardQueriesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ExecuteDashboardQueriesShrinkRequest request = new ExecuteDashboardQueriesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryIds))
+            {
+                request.QueryIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryIds, "QueryIds", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPin))
+            {
+                body["AutoPin"] = request.AutoPin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterValues))
+            {
+                body["FilterValues"] = request.FilterValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryIdsShrink))
+            {
+                body["QueryIds"] = request.QueryIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReuseSucceededResults))
+            {
+                body["ReuseSucceededResults"] = request.ReuseSucceededResults;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExecuteDashboardQueries",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExecuteDashboardQueriesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permissions:<list type="bullet">
+        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
+        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
+        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
+        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// ExecuteDashboardQueriesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExecuteDashboardQueriesResponse
+        /// </returns>
+        public async Task<ExecuteDashboardQueriesResponse> ExecuteDashboardQueriesWithOptionsAsync(ExecuteDashboardQueriesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ExecuteDashboardQueriesShrinkRequest request = new ExecuteDashboardQueriesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.QueryIds))
+            {
+                request.QueryIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.QueryIds, "QueryIds", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AutoPin))
+            {
+                body["AutoPin"] = request.AutoPin;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterValues))
+            {
+                body["FilterValues"] = request.FilterValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.QueryIdsShrink))
+            {
+                body["QueryIds"] = request.QueryIdsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReuseSucceededResults))
+            {
+                body["ReuseSucceededResults"] = request.ReuseSucceededResults;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExecuteDashboardQueries",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExecuteDashboardQueriesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permissions:<list type="bullet">
+        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
+        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
+        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
+        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExecuteDashboardQueriesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExecuteDashboardQueriesResponse
+        /// </returns>
+        public ExecuteDashboardQueriesResponse ExecuteDashboardQueries(ExecuteDashboardQueriesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ExecuteDashboardQueriesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permissions:<list type="bullet">
+        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
+        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
+        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
+        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExecuteDashboardQueriesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExecuteDashboardQueriesResponse
+        /// </returns>
+        public async Task<ExecuteDashboardQueriesResponse> ExecuteDashboardQueriesAsync(ExecuteDashboardQueriesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ExecuteDashboardQueriesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2034,6 +3030,594 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetAgentSessionModelWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the metadata or unified version content of a single dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardResponse
+        /// </returns>
+        public GetDashboardResponse GetDashboardWithOptions(GetDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeContent))
+            {
+                body["IncludeContent"] = request.IncludeContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDashboardResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the metadata or unified version content of a single dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardResponse
+        /// </returns>
+        public async Task<GetDashboardResponse> GetDashboardWithOptionsAsync(GetDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeContent))
+            {
+                body["IncludeContent"] = request.IncludeContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDashboardResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the metadata or unified version content of a single dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardResponse
+        /// </returns>
+        public GetDashboardResponse GetDashboard(GetDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetDashboardWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the metadata or unified version content of a single dashboard.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardResponse
+        /// </returns>
+        public async Task<GetDashboardResponse> GetDashboardAsync(GetDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetDashboardWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the latest status and diagnostic information of a single dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResponse
+        /// </returns>
+        public GetDashboardExecutionResponse GetDashboardExecutionWithOptions(GetDashboardExecutionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionId))
+            {
+                body["ExecutionId"] = request.ExecutionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDashboardExecution",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDashboardExecutionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the latest status and diagnostic information of a single dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResponse
+        /// </returns>
+        public async Task<GetDashboardExecutionResponse> GetDashboardExecutionWithOptionsAsync(GetDashboardExecutionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionId))
+            {
+                body["ExecutionId"] = request.ExecutionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDashboardExecution",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDashboardExecutionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the latest status and diagnostic information of a single dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResponse
+        /// </returns>
+        public GetDashboardExecutionResponse GetDashboardExecution(GetDashboardExecutionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetDashboardExecutionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the latest status and diagnostic information of a single dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResponse
+        /// </returns>
+        public async Task<GetDashboardExecutionResponse> GetDashboardExecutionAsync(GetDashboardExecutionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetDashboardExecutionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with only <c>READ</c> permissions can read the execution results pinned to the current published version (<c>PinnedExecutionId</c>), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionResultRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResultResponse
+        /// </returns>
+        public GetDashboardExecutionResultResponse GetDashboardExecutionResultWithOptions(GetDashboardExecutionResultRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionId))
+            {
+                body["ExecutionId"] = request.ExecutionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                body["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDashboardExecutionResult",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDashboardExecutionResultResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with only <c>READ</c> permissions can read the execution results pinned to the current published version (<c>PinnedExecutionId</c>), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionResultRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResultResponse
+        /// </returns>
+        public async Task<GetDashboardExecutionResultResponse> GetDashboardExecutionResultWithOptionsAsync(GetDashboardExecutionResultRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionId))
+            {
+                body["ExecutionId"] = request.ExecutionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                body["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDashboardExecutionResult",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDashboardExecutionResultResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with only <c>READ</c> permissions can read the execution results pinned to the current published version (<c>PinnedExecutionId</c>), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResultResponse
+        /// </returns>
+        public GetDashboardExecutionResultResponse GetDashboardExecutionResult(GetDashboardExecutionResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetDashboardExecutionResultWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Permission rules:<list type="bullet">
+        /// <item><description>Callers with only <c>READ</c> permissions can read the execution results pinned to the current published version (<c>PinnedExecutionId</c>), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetDashboardExecutionResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDashboardExecutionResultResponse
+        /// </returns>
+        public async Task<GetDashboardExecutionResultResponse> GetDashboardExecutionResultAsync(GetDashboardExecutionResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetDashboardExecutionResultWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2962,6 +4546,374 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the list of historical versions of a dashboard by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardVersionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardVersionsResponse
+        /// </returns>
+        public ListDashboardVersionsResponse ListDashboardVersionsWithOptions(ListDashboardVersionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                body["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDashboardVersions",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDashboardVersionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of historical versions of a dashboard by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardVersionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardVersionsResponse
+        /// </returns>
+        public async Task<ListDashboardVersionsResponse> ListDashboardVersionsWithOptionsAsync(ListDashboardVersionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                body["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDashboardVersions",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDashboardVersionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of historical versions of a dashboard by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardVersionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardVersionsResponse
+        /// </returns>
+        public ListDashboardVersionsResponse ListDashboardVersions(ListDashboardVersionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListDashboardVersionsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of historical versions of a dashboard by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardVersionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardVersionsResponse
+        /// </returns>
+        public async Task<ListDashboardVersionsResponse> ListDashboardVersionsAsync(ListDashboardVersionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListDashboardVersionsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardsResponse
+        /// </returns>
+        public ListDashboardsResponse ListDashboardsWithOptions(ListDashboardsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                body["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                body["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                body["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                body["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDashboards",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDashboardsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardsResponse
+        /// </returns>
+        public async Task<ListDashboardsResponse> ListDashboardsWithOptionsAsync(ListDashboardsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                body["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                body["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                body["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
+            {
+                body["SortBy"] = request.SortBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortOrder))
+            {
+                body["SortOrder"] = request.SortOrder;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDashboards",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDashboardsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardsResponse
+        /// </returns>
+        public ListDashboardsResponse ListDashboards(ListDashboardsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListDashboardsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDashboardsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDashboardsResponse
+        /// </returns>
+        public async Task<ListDashboardsResponse> ListDashboardsAsync(ListDashboardsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListDashboardsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the text models visible to the current caller for selection when setting a session model.</para>
         /// </summary>
         /// 
@@ -3786,6 +5738,186 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
+        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishDashboardVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishDashboardVersionResponse
+        /// </returns>
+        public PublishDashboardVersionResponse PublishDashboardVersionWithOptions(PublishDashboardVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PublishDashboardVersion",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PublishDashboardVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
+        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishDashboardVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishDashboardVersionResponse
+        /// </returns>
+        public async Task<PublishDashboardVersionResponse> PublishDashboardVersionWithOptionsAsync(PublishDashboardVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PublishDashboardVersion",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PublishDashboardVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
+        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishDashboardVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishDashboardVersionResponse
+        /// </returns>
+        public PublishDashboardVersionResponse PublishDashboardVersion(PublishDashboardVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return PublishDashboardVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
+        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// PublishDashboardVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PublishDashboardVersionResponse
+        /// </returns>
+        public async Task<PublishDashboardVersionResponse> PublishDashboardVersionAsync(PublishDashboardVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await PublishDashboardVersionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Submits the approval choice or question answer for the current pending interaction.</para>
         /// </summary>
         /// 
@@ -3966,6 +6098,182 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ReplyAgentSessionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restores a dashboard to a specified historical version and generates a new version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RestoreDashboardVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestoreDashboardVersionResponse
+        /// </returns>
+        public RestoreDashboardVersionResponse RestoreDashboardVersionWithOptions(RestoreDashboardVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RestoreDashboardVersion",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RestoreDashboardVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restores a dashboard to a specified historical version and generates a new version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RestoreDashboardVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestoreDashboardVersionResponse
+        /// </returns>
+        public async Task<RestoreDashboardVersionResponse> RestoreDashboardVersionWithOptionsAsync(RestoreDashboardVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardVersion))
+            {
+                body["DashboardVersion"] = request.DashboardVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RestoreDashboardVersion",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RestoreDashboardVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restores a dashboard to a specified historical version and generates a new version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RestoreDashboardVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestoreDashboardVersionResponse
+        /// </returns>
+        public RestoreDashboardVersionResponse RestoreDashboardVersion(RestoreDashboardVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RestoreDashboardVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Restores a dashboard to a specified historical version and generates a new version.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RestoreDashboardVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RestoreDashboardVersionResponse
+        /// </returns>
+        public async Task<RestoreDashboardVersionResponse> RestoreDashboardVersionAsync(RestoreDashboardVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RestoreDashboardVersionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4518,6 +6826,250 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateAgentWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates dashboard metadata or creates a new version based on source code or a partial patch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDashboardResponse
+        /// </returns>
+        public UpdateDashboardResponse UpdateDashboardWithOptions(UpdateDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMessage))
+            {
+                body["CommitMessage"] = request.CommitMessage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterValues))
+            {
+                body["FilterValues"] = request.FilterValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Patch))
+            {
+                body["Patch"] = request.Patch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                body["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceUploadId))
+            {
+                body["SourceUploadId"] = request.SourceUploadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateDashboardResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates dashboard metadata or creates a new version based on source code or a partial patch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDashboardResponse
+        /// </returns>
+        public async Task<UpdateDashboardResponse> UpdateDashboardWithOptionsAsync(UpdateDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommitMessage))
+            {
+                body["CommitMessage"] = request.CommitMessage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardId))
+            {
+                body["DashboardId"] = request.DashboardId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Description))
+            {
+                body["Description"] = request.Description;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["ExpectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterValues))
+            {
+                body["FilterValues"] = request.FilterValues;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Patch))
+            {
+                body["Patch"] = request.Patch;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                body["Source"] = request.Source;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceUploadId))
+            {
+                body["SourceUploadId"] = request.SourceUploadId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateDashboard",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateDashboardResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates dashboard metadata or creates a new version based on source code or a partial patch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDashboardResponse
+        /// </returns>
+        public UpdateDashboardResponse UpdateDashboard(UpdateDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateDashboardWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates dashboard metadata or creates a new version based on source code or a partial patch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDashboardResponse
+        /// </returns>
+        public async Task<UpdateDashboardResponse> UpdateDashboardAsync(UpdateDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateDashboardWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
