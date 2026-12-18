@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeProfileAnalysis : TeaModel {
         /// <summary>
-        /// <para>The differentiation advantages of the brand.</para>
+        /// <para>The differentiating advantages of the brand.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Providing implementation support based on business processes</para>
+        /// <para>Provides implementation support based on business processes</para>
         /// </summary>
         [NameInMap("Advantages")]
         [Validation(Required=false)]
@@ -30,24 +30,24 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? BaseVersion { get; set; }
 
         /// <summary>
-        /// <para>The profile of the brand or collection object.</para>
+        /// <para>The profile of the brand or collected object.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Providing software services for enterprises</para>
+        /// <para>Provides software services to enterprises</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The list of source evidence supporting the analysis results.</para>
+        /// <para>The list of source evidence used to support the analysis results.</para>
         /// </summary>
         [NameInMap("Evidence")]
         [Validation(Required=false)]
         public List<BrandKnowledgeProfileEvidence> Evidence { get; set; }
 
         /// <summary>
-        /// <para>The unread materials and reasons for this analysis.</para>
+        /// <para>The materials not read during this analysis and the corresponding reasons.</para>
         /// </summary>
         [NameInMap("ExcludedMaterials")]
         [Validation(Required=false)]
@@ -61,6 +61,13 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public List<BrandKnowledgeProfileFaq> Faqs { get; set; }
 
         /// <summary>
+        /// <para>The independent brand impression, saved after a successful analysis.</para>
+        /// </summary>
+        [NameInMap("Impression")]
+        [Validation(Required=false)]
+        public BrandKnowledgeProfile Impression { get; set; }
+
+        /// <summary>
         /// <para>The list of core brand keywords.</para>
         /// </summary>
         [NameInMap("Keywords")]
@@ -71,14 +78,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The brand name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example Technology</para>
+        /// <para>Sample Technology</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The one-sentence positioning of the brand.</para>
+        /// <para>The one-sentence positioning statement of the brand.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Software service provider for small and medium-sized enterprises</para>
@@ -98,7 +105,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Products { get; set; }
 
         /// <summary>
-        /// <para>The list of recommended questions for GEO monitoring.</para>
+        /// <para>The list of suggested questions for GEO monitoring.</para>
         /// </summary>
         [NameInMap("Questions")]
         [Validation(Required=false)]
@@ -139,14 +146,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The list of web page IDs where body text was not read during the analysis.</para>
+        /// <para>The list of web page IDs from which the main content was not read during the analysis.</para>
         /// </summary>
         [NameInMap("UnreadPageIds")]
         [Validation(Required=false)]
         public List<string> UnreadPageIds { get; set; }
 
         /// <summary>
-        /// <para>The tone used in content creation.</para>
+        /// <para>The writing tone used for content creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Pragmatic and clear</para>
