@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListAddonsRequest : TeaModel {
         /// <summary>
-        /// <para>The locale. Valid values: zh and en. Default value: zh.</para>
+        /// <para>The language. Valid values: zh and en. Default value: zh.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ApiVersion { get; set; }
 
         /// <summary>
-        /// <para>The category filter.</para>
+        /// <para>The tag filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>database</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use regular expression matching for the query field. Default value: false.</para>
+        /// <para>Specifies whether to use regular expression matching for query fields. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Regexp { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. You can search by add-on name, description, or keyword.</para>
+        /// <para>The add-on name, description, or keyword used for the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>105095</para>

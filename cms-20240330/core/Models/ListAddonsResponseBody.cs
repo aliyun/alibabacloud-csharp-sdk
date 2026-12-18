@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListAddonsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of available integration components.</para>
+        /// <para>The list of available add-ons.</para>
         /// </summary>
         [NameInMap("addons")]
         [Validation(Required=false)]
         public List<ListAddonsResponseBodyAddons> Addons { get; set; }
         public class ListAddonsResponseBodyAddons : TeaModel {
             /// <summary>
-            /// <para>The alias of the integration component.</para>
+            /// <para>The alias of the add-on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>resume_vector_alias</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The list of categories for the integration component.</para>
+            /// <para>The list of tags for the add-on.</para>
             /// </summary>
             [NameInMap("categories")]
             [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<ListAddonsResponseBodyAddonsDashboards> Dashboards { get; set; }
             public class ListAddonsResponseBodyAddonsDashboards : TeaModel {
                 /// <summary>
-                /// <para>The description of the dashboard.</para>
+                /// <para>The dashboard description.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The name of the dashboard.</para>
+                /// <para>The dashboard name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rum_view_link_rum_api</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 }
 
                 /// <summary>
-                /// <para>The list of dependencies for the integration component.</para>
+                /// <para>The list of dependencies for the add-on.</para>
                 /// </summary>
                 [NameInMap("dependencies")]
                 [Validation(Required=false)]
@@ -209,7 +209,50 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string AlertDefaultStatus { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the add-on is installed by default.</para>
+                    /// <para>The policy for binding entities in this environment. This is used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.</para>
+                    /// </summary>
+                    [NameInMap("bindEntity")]
+                    [Validation(Required=false)]
+                    public ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity BindEntity { get; set; }
+                    public class ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity : TeaModel {
+                        /// <summary>
+                        /// <para>If this parameter is set to true, the integration is performed by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.</para>
+                        /// </summary>
+                        [NameInMap("entityGroupMode")]
+                        [Validation(Required=false)]
+                        public bool? EntityGroupMode { get; set; }
+
+                        /// <summary>
+                        /// <para>The type of the bound entity. In the Cloud environment, this is used to categorize the add-on into an Alibaba Cloud service.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>acs.ecs.instance</para>
+                        /// </summary>
+                        [NameInMap("entityType")]
+                        [Validation(Required=false)]
+                        public string EntityType { get; set; }
+
+                        /// <summary>
+                        /// <para>If this parameter is set to true, the integration is performed by single entity. If vpcIdFieldKey is specified, the entity is integrated into the policy corresponding to the VPC of the entity. Otherwise, the entity is integrated into the default policy of the Alibaba Cloud service.</para>
+                        /// </summary>
+                        [NameInMap("singleEntityMode")]
+                        [Validation(Required=false)]
+                        public bool? SingleEntityMode { get; set; }
+
+                        /// <summary>
+                        /// <para>The name of the field that represents the VPC ID on the entity. After this field is specified, a single entity is integrated into the policy associated with this VPC.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>vpcId</para>
+                        /// </summary>
+                        [NameInMap("vpcIdFieldKey")]
+                        [Validation(Required=false)]
+                        public string VpcIdFieldKey { get; set; }
+
+                    }
+
+                    /// <summary>
+                    /// <para>Specifies whether to install the add-on by default.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -229,7 +272,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public bool? EnableServiceAccount { get; set; }
 
                     /// <summary>
-                    /// <para>The metric check rule.</para>
+                    /// <para>The metric check rules.</para>
                     /// </summary>
                     [NameInMap("metricCheckRule")]
                     [Validation(Required=false)]
@@ -245,7 +288,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether to trigger the pod restart process immediately after the plug-in is installed during integration.</para>
+                    /// <para>Specifies whether to initiate a pod restart guide immediately after the plug-in is installed during integration.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -272,7 +315,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>The URL of the icon.</para>
+                        /// <para>The icon URL.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para><a href="http://xxxxxxx">http://xxxxxxx</a></para>
@@ -328,7 +371,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The URL of the icon.</para>
+            /// <para>The icon URL.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://xxxxxxx">http://xxxxxxx</a></para>
@@ -355,7 +398,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Language { get; set; }
 
             /// <summary>
-            /// <para>The time of the latest release. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.</para>
+            /// <para>The latest creation time. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-09-03T03:15:56Z</para>
@@ -365,7 +408,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string LatestReleaseCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the integration component.</para>
+            /// <para>The name of the add-on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rum_api_dashboard_explorer_link_metric_set</para>
@@ -385,7 +428,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? Once { get; set; }
 
             /// <summary>
-            /// <para>The component scenario.</para>
+            /// <para>The add-on scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>middleware</para>
@@ -395,7 +438,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Scene { get; set; }
 
             /// <summary>
-            /// <para>The component version.</para>
+            /// <para>The add-on version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.2.32</para>
@@ -405,7 +448,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Version { get; set; }
 
             /// <summary>
-            /// <para>The display weight of the integration component.</para>
+            /// <para>The display weight of the add-on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>99</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetAddonResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of data corresponding to the request.</para>
+        /// <para>The data list corresponding to the request header.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetAddonResponseBodyData Data { get; set; }
         public class GetAddonResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The alias of the integrated component.</para>
+            /// <para>The alias of the add-on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>resume_vector_alias</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Alias { get; set; }
 
             /// <summary>
-            /// <para>The list of category directories for the integrated component.</para>
+            /// <para>The list of categories for the add-on.</para>
             /// </summary>
             [NameInMap("categories")]
             [Validation(Required=false)]
@@ -126,14 +126,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public GetAddonResponseBodyDataEnvironmentsDependencies Dependencies { get; set; }
                 public class GetAddonResponseBodyDataEnvironmentsDependencies : TeaModel {
                     /// <summary>
-                    /// <para>The dependencies on cluster types.</para>
+                    /// <para>The dependency on cluster types.</para>
                     /// </summary>
                     [NameInMap("clusterTypes")]
                     [Validation(Required=false)]
                     public List<string> ClusterTypes { get; set; }
 
                     /// <summary>
-                    /// <para>The dependencies on probes.</para>
+                    /// <para>The dependency on probes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;metric-agent&quot;:true}</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public Dictionary<string, bool?> Features { get; set; }
 
                     /// <summary>
-                    /// <para>The dependencies on activated services.</para>
+                    /// <para>The dependency on activated services.</para>
                     /// </summary>
                     [NameInMap("services")]
                     [Validation(Required=false)]
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the environment is enabled.</para>
+                /// <para>Specifies whether the environment is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -209,6 +209,49 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string AlertDefaultStatus { get; set; }
 
                     /// <summary>
+                    /// <para>The policy for binding entities to the environment. Used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.</para>
+                    /// </summary>
+                    [NameInMap("bindEntity")]
+                    [Validation(Required=false)]
+                    public GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity BindEntity { get; set; }
+                    public class GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity : TeaModel {
+                        /// <summary>
+                        /// <para>If set to true, the add-on is integrated by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.</para>
+                        /// </summary>
+                        [NameInMap("entityGroupMode")]
+                        [Validation(Required=false)]
+                        public bool? EntityGroupMode { get; set; }
+
+                        /// <summary>
+                        /// <para>The type of the bound entity. In the Cloud environment, it is used to categorize the add-on under an Alibaba Cloud service.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>acs.ecs.instance</para>
+                        /// </summary>
+                        [NameInMap("entityType")]
+                        [Validation(Required=false)]
+                        public string EntityType { get; set; }
+
+                        /// <summary>
+                        /// <para>If set to true, the add-on is integrated by single entity. If vpcIdFieldKey is specified, it is integrated into the policy corresponding to the VPC of the entity. Otherwise, it is integrated into the default policy of the cloud service.</para>
+                        /// </summary>
+                        [NameInMap("singleEntityMode")]
+                        [Validation(Required=false)]
+                        public bool? SingleEntityMode { get; set; }
+
+                        /// <summary>
+                        /// <para>The name of the field that represents the VPC ID on the entity. After it is specified, a single entity is integrated into the policy associated with the VPC.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>vpcId</para>
+                        /// </summary>
+                        [NameInMap("vpcIdFieldKey")]
+                        [Validation(Required=false)]
+                        public string VpcIdFieldKey { get; set; }
+
+                    }
+
+                    /// <summary>
                     /// <para>Specifies whether the add-on is installed by default.</para>
                     /// 
                     /// <b>Example:</b>
@@ -219,7 +262,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public bool? DefaultInstall { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether a service account is assigned for communication with the console API.</para>
+                    /// <para>Specifies whether a service account is assigned to communicate with the console API.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -236,7 +279,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule MetricCheckRule { get; set; }
                     public class GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule : TeaModel {
                         /// <summary>
-                        /// <para>The data check rule applied after installation.</para>
+                        /// <para>The data check rule after installation.</para>
                         /// </summary>
                         [NameInMap("promQL")]
                         [Validation(Required=false)]
@@ -355,7 +398,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Language { get; set; }
 
             /// <summary>
-            /// <para>The latest release creation time.</para>
+            /// <para>The time of the latest creation, in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-09-12 12:30:30</para>
@@ -385,7 +428,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? Once { get; set; }
 
             /// <summary>
-            /// <para>The component scenario.</para>
+            /// <para>The scenario of the add-on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>middleware</para>
@@ -395,7 +438,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Scene { get; set; }
 
             /// <summary>
-            /// <para>The component version.</para>
+            /// <para>The version of the add-on.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.1.1</para>
