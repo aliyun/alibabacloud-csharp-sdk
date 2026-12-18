@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public bool? FileSystemMountEnabled { get; set; }
 
         /// <summary>
-        /// <para>The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.</para>
+        /// <para>The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i1232142432432</para>
@@ -50,6 +50,13 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string LoginPassword { get; set; }
 
         /// <summary>
+        /// <para>The network property settings.</para>
+        /// </summary>
+        [NameInMap("NetworkOptions")]
+        [Validation(Required=false)]
+        public string NetworkOptionsShrink { get; set; }
+
+        /// <summary>
         /// <para>The name of the node group.</para>
         /// 
         /// <b>Example:</b>
@@ -70,7 +77,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string NodeGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+        /// <para>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun Intelligent Computing.
         /// <warning>Submitting an empty string &quot;&quot; clears the RAM role of the node group.</warning></para>
         /// 
         /// <b>Example:</b>
@@ -81,7 +88,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string RamRoleName { get; set; }
 
         /// <summary>
-        /// <para>The configuration of the system cloud disk.</para>
+        /// <para>The system cloud disk configuration.</para>
         /// </summary>
         [NameInMap("SystemDisk")]
         [Validation(Required=false)]

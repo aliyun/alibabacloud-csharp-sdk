@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Approves an O&amp;M operation.</para>
+        /// <para>Approves O&amp;M operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Approves an O&amp;M operation.</para>
+        /// <para>Approves O&amp;M operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Approves an O&amp;M operation.</para>
+        /// <para>Approves O&amp;M operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Approves an O&amp;M operation.</para>
+        /// <para>Approves O&amp;M operations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3335,7 +3335,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a super node.</para>
+        /// <para>Queries the details of supernodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3382,7 +3382,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a super node.</para>
+        /// <para>Queries the details of supernodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3429,7 +3429,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a super node.</para>
+        /// <para>Queries the details of supernodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3452,7 +3452,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a super node.</para>
+        /// <para>Queries the details of supernodes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9970,6 +9970,182 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Modifies the attributes of nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateNodeAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNodeAttributeResponse
+        /// </returns>
+        public UpdateNodeAttributeResponse UpdateNodeAttributeWithOptions(UpdateNodeAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateNodeAttributeShrinkRequest request = new UpdateNodeAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.NetworkOptions))
+            {
+                request.NetworkOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.NetworkOptions, "NetworkOptions", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.NodeIds))
+            {
+                request.NodeIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.NodeIds, "NodeIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreFailedNodeTasks))
+            {
+                query["IgnoreFailedNodeTasks"] = request.IgnoreFailedNodeTasks;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyPairName))
+            {
+                body["KeyPairName"] = request.KeyPairName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginPassword))
+            {
+                body["LoginPassword"] = request.LoginPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkOptionsShrink))
+            {
+                body["NetworkOptions"] = request.NetworkOptionsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeIdsShrink))
+            {
+                body["NodeIds"] = request.NodeIdsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNodeAttribute",
+                Version = "2022-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNodeAttributeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the attributes of nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// UpdateNodeAttributeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNodeAttributeResponse
+        /// </returns>
+        public async Task<UpdateNodeAttributeResponse> UpdateNodeAttributeWithOptionsAsync(UpdateNodeAttributeRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            UpdateNodeAttributeShrinkRequest request = new UpdateNodeAttributeShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.NetworkOptions))
+            {
+                request.NetworkOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.NetworkOptions, "NetworkOptions", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.NodeIds))
+            {
+                request.NodeIdsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.NodeIds, "NodeIds", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IgnoreFailedNodeTasks))
+            {
+                query["IgnoreFailedNodeTasks"] = request.IgnoreFailedNodeTasks;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyPairName))
+            {
+                body["KeyPairName"] = request.KeyPairName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginPassword))
+            {
+                body["LoginPassword"] = request.LoginPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkOptionsShrink))
+            {
+                body["NetworkOptions"] = request.NetworkOptionsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NodeIdsShrink))
+            {
+                body["NodeIds"] = request.NodeIdsShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateNodeAttribute",
+                Version = "2022-12-15",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateNodeAttributeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the attributes of nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateNodeAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNodeAttributeResponse
+        /// </returns>
+        public UpdateNodeAttributeResponse UpdateNodeAttribute(UpdateNodeAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateNodeAttributeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the attributes of nodes.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateNodeAttributeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateNodeAttributeResponse
+        /// </returns>
+        public async Task<UpdateNodeAttributeResponse> UpdateNodeAttributeAsync(UpdateNodeAttributeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateNodeAttributeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Updates a node group.</para>
         /// </summary>
         /// 
@@ -9993,6 +10169,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
             UpdateNodeGroupShrinkRequest request = new UpdateNodeGroupShrinkRequest();
             AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.NetworkOptions))
+            {
+                request.NetworkOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.NetworkOptions, "NetworkOptions", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SystemDisk))
             {
                 request.SystemDiskShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SystemDisk, "SystemDisk", "json");
@@ -10013,6 +10193,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginPassword))
             {
                 body["LoginPassword"] = request.LoginPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkOptionsShrink))
+            {
+                body["NetworkOptions"] = request.NetworkOptionsShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewNodeGroupName))
             {
@@ -10078,6 +10262,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
             AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
             UpdateNodeGroupShrinkRequest request = new UpdateNodeGroupShrinkRequest();
             AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.NetworkOptions))
+            {
+                request.NetworkOptionsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.NetworkOptions, "NetworkOptions", "json");
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SystemDisk))
             {
                 request.SystemDiskShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SystemDisk, "SystemDisk", "json");
@@ -10098,6 +10286,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginPassword))
             {
                 body["LoginPassword"] = request.LoginPassword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkOptionsShrink))
+            {
+                body["NetworkOptions"] = request.NetworkOptionsShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewNodeGroupName))
             {

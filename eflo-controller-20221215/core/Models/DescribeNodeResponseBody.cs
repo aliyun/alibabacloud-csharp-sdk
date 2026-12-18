@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.</para>
+        /// <para>The creation time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-09-30T03:35:53Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The disk information.</para>
+        /// <para>The list of disk information.</para>
         /// </summary>
         [NameInMap("Disks")]
         [Validation(Required=false)]
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             /// <summary>
             /// <para>The disk category. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>cloud_essd: ESSD.</description></item>
+            /// <item><description>cloud_essd: ESSD cloud disk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -77,10 +77,10 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             /// </list>
             /// <para>Default value: false.</para>
             /// <remarks>
-            /// <para>Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the request parameter Encrypted to true for the cloud disk to ensure that the created cloud disk uses the key of the sharer.</notice></para>
+            /// <para>Notice: When you create a cloud disk from an encrypted snapshot and use a shared encrypted image, you must specify the Encrypted request parameter as true for the cloud disk. This ensures that the created cloud disk uses the key of the user who receives the shared image.</para>
             /// </remarks>
             /// <remarks>
-            /// <para>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.</para>
+            /// <para>System cloud disk encryption during instance creation is not supported in active zones such as Hong Kong (China) Zone D and Singapore Zone A.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -91,12 +91,12 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public bool? Encrypted { get; set; }
 
             /// <summary>
-            /// <para>The KMS key ID of the system cloud disk.</para>
-            /// <para>If Encrypted is specified as true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
+            /// <para>The KMS key ID for the system cloud disk.</para>
+            /// <para>If the Encrypted Settings parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</para>
             /// <list type="bullet">
-            /// <item><description>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</description></item>
+            /// <item><description>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</description></item>
             /// <item><description>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</description></item>
-            /// <item><description>If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.</description></item>
+            /// <item><description>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</description></item>
             /// <item><description>In other cases, the service key is used by default.</description></item>
             /// </list>
             /// 
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string KMSKeyId { get; set; }
 
             /// <summary>
-            /// <para>The performance level of the ESSD when it is used as the system cloud disk. Valid values:</para>
+            /// <para>When you create an ESSD (standard SSD) cloud disk as the system cloud disk, set the performance level of the cloud disk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</description></item>
             /// <item><description>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</description></item>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         }
 
         /// <summary>
-        /// <para>The expiration time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.</para>
+        /// <para>The expiration time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-06-23T16:00:00Z</para>
@@ -228,6 +228,25 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string MachineType { get; set; }
 
         /// <summary>
+        /// <para>The network property configuration.</para>
+        /// </summary>
+        [NameInMap("NetworkOptions")]
+        [Validation(Required=false)]
+        public DescribeNodeResponseBodyNetworkOptions NetworkOptions { get; set; }
+        public class DescribeNodeResponseBodyNetworkOptions : TeaModel {
+            /// <summary>
+            /// <para>Indicates whether jumbo frames are enabled for the node. If the instance type supports jumbo frames, true or false is returned. If the instance type does not support jumbo frames, false is returned. You can call UpdateNodeAttribute to modify the jumbo frame settings of the node. When jumbo frames are enabled, the MTU of the node changes to 8500. When jumbo frames are disabled, the MTU reverts to 1500. Currently, only specific instance types support jumbo frames. You can call ListMachineNetworkInfo to query supported instance types.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("EnableJumboFrame")]
+            [Validation(Required=false)]
+            public bool? EnableJumboFrame { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The network information.</para>
         /// </summary>
         [NameInMap("Networks")]
@@ -235,7 +254,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public List<DescribeNodeResponseBodyNetworks> Networks { get; set; }
         public class DescribeNodeResponseBodyNetworks : TeaModel {
             /// <summary>
-            /// <para>The NIC port information.</para>
+            /// <para>The network interface port information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Bond0</para>
@@ -245,7 +264,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
             public string BondName { get; set; }
 
             /// <summary>
-            /// <para>The machine IP address.</para>
+            /// <para>The IP address of the machine.</para>
             /// 
             /// <b>Example:</b>
             /// <para>47.254.235.44</para>
@@ -345,22 +364,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string NodeType { get; set; }
 
         /// <summary>
-        /// <para>The operating state of the node. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Extending: scaling out</description></item>
-        /// <item><description>UnusedNodeStopped: unused node stopped</description></item>
-        /// <item><description>UnusedNodeStopping: stopping unused node</description></item>
-        /// <item><description>Unused: unused</description></item>
-        /// <item><description>Using: in use</description></item>
-        /// <item><description>ReleaseLocking: pending release</description></item>
-        /// <item><description>Operating: operating</description></item>
-        /// <item><description>ClusterNodeStopped: cluster node stopped</description></item>
-        /// <item><description>Cutting: scaling in</description></item>
-        /// <item><description>UnusedNodeRecovering: recovering unused node</description></item>
-        /// <item><description>ClusterNodeStopping: stopping cluster node</description></item>
-        /// <item><description>ClusterNodeRecovering: recovering cluster node</description></item>
-        /// <item><description>Replacing: replacing</description></item>
-        /// </list>
+        /// <para>The operating state of the node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Using</para>
@@ -400,7 +404,7 @@ namespace AlibabaCloud.SDK.Eflo_controller20221215.Models
         public string SavingsPlanId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the machine.</para>
+        /// <para>The unique machine identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sag42ckf4jx</para>
