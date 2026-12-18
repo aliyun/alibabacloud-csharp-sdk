@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the replication pair-consistent group.</para>
+        /// <para>The region ID of the consistency replication group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the replication pair-consistent group.</para>
+        /// <para>The ID of the consistency replication group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ReplicaGroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the IDs of existing replication pairs.</para>
+        /// <para>The ID of the replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the IDs of created replication pairs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

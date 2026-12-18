@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeLensMonitorDisksRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud disk type. Valid values:</para>
+        /// <para>The cloud disk category. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cloud: basic cloud disk.</description></item>
-        /// <item><description>cloud_efficiency: ultra cloud disk.</description></item>
-        /// <item><description>cloud_ssd: standard SSD.</description></item>
-        /// <item><description>cloud_essd: Enterprise SSD (ESSD).</description></item>
-        /// <item><description>cloud_auto: ESSD AutoPL cloud disk.</description></item>
-        /// <item><description>cloud_essd_entry: ESSD Entry disk.</description></item>
+        /// <item><description>cloud: Basic cloud disk.</description></item>
+        /// <item><description>cloud_efficiency: Ultra disk.</description></item>
+        /// <item><description>cloud_ssd: Standard SSD.</description></item>
+        /// <item><description>cloud_essd: ESSD.</description></item>
+        /// <item><description>cloud_auto: ESSD AutoPL.</description></item>
+        /// <item><description>cloud_essd_entry: ESSD Entry.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DiskCategory { get; set; }
 
         /// <summary>
-        /// <para>The regular expression pattern used for fuzzy match filtering of cloud disk IDs.</para>
+        /// <para>The regular expression used to fuzzy match and filter cloud disk IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d-cd40hxfu0v*</para>
@@ -38,10 +38,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DiskIdPattern { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud disk IDs.</para>
+        /// <para>The IDs of the cloud disks.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;d-1\&quot;, \&quot;d-2\&quot;]</para>
+        /// <para>[&quot;d-cd40hxfu0v*****&quot;]</para>
         /// </summary>
         [NameInMap("DiskIds")]
         [Validation(Required=false)]
@@ -58,20 +58,20 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string EcsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud disk event tags, used to filter cloud disks that have experienced these event types within the last 24 hours. Valid values:</para>
+        /// <para>The list of cloud disk event tags, which are used to filter cloud disks that have experienced these event types within the last 24 hours. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NoSnapshot: data protection</description></item>
-        /// <item><description>BurstIOTriggered: burst I/O</description></item>
-        /// <item><description>CostOptimizationNeeded: cost optimization</description></item>
-        /// <item><description>DiskSpecNotMatchedWithInstance: instance and cloud disk specifications do not match</description></item>
-        /// <item><description>DiskIONo4kAligned: non-4K aligned read/write</description></item>
-        /// <item><description>DiskIOHang: I/O hang occurred on the cloud disk</description></item>
-        /// <item><description>InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit</description></item>
-        /// <item><description>InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit</description></item>
-        /// <item><description>DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit</description></item>
-        /// <item><description>DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit</description></item>
-        /// <item><description>DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the disk upper limit</description></item>
-        /// <item><description>DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the disk upper limit</description></item>
+        /// <item><description>NoSnapshot: Data protection.</description></item>
+        /// <item><description>BurstIOTriggered: I/O burst.</description></item>
+        /// <item><description>CostOptimizationNeeded: Cost optimization.</description></item>
+        /// <item><description>DiskSpecNotMatchedWithInstance: Mismatch between instance and cloud disk specifications.</description></item>
+        /// <item><description>DiskIONo4kAligned: Non-4K aligned I/O.</description></item>
+        /// <item><description>DiskIOHang: I/O hang.</description></item>
+        /// <item><description>InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reached the upper limit.</description></item>
+        /// <item><description>InstanceBPSExceedInstanceMaxLimit: Instance BPS reached the upper limit.</description></item>
+        /// <item><description>DiskIOPSExceedInstanceMaxLimit: Cloud disk IOPS reached the instance upper limit.</description></item>
+        /// <item><description>DiskBPSExceedInstanceMaxLimit: Cloud disk BPS reached the instance upper limit.</description></item>
+        /// <item><description>DiskIOPSExceedDiskMaxLimit: Cloud disk IOPS reached the cloud disk upper limit.</description></item>
+        /// <item><description>DiskBPSExceedDiskMaxLimit: Cloud disk BPS reached the cloud disk upper limit.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("LensTags")]
@@ -82,9 +82,11 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <para>The maximum number of entries per page for a paged query. Maximum value: 100.
         /// Default value:</para>
         /// <list type="bullet">
-        /// <item><description><para>The default value is 10.</para>
+        /// <item><description><ol start="10">
+        /// <item><description></description></item>
+        /// </ol>
         /// </description></item>
-        /// <item><description><para>If the specified value is greater than 100, the default value of 100 is used.</para>
+        /// <item><description><para>100 if the specified value is greater than 100.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -96,7 +98,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</para>
+        /// <para>The pagination token. Set the value to the NextToken value returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>
@@ -106,7 +108,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call DescribeRegions to query the list of regions supported by EBS Lens.</para>
+        /// <para>The region ID. You can call the DescribeRegions operation to query the list of regions supported by EBS Lens.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

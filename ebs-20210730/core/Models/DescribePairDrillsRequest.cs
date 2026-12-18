@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribePairDrillsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the drill.</para>
+        /// <para>The drill ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>drill-xxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DrillId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to be returned. You can use this parameter together with NextToken.</para>
+        /// <para>The maximum number of entries to return in the current call. This parameter can be used together with the NextToken parameter.</para>
         /// <para>Valid values: 1 to 500.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. Set the value to the NextToken value returned in the previous call to the DescribeDiskReplicaPairs operation. Leave this parameter empty the first time you call this operation. When you specify NextToken, the PageSize and PageNumber request parameters do not take effect and the TotalCount response parameter is invalid.</para>
+        /// <para>The query token. The value is the NextToken parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response data is invalid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100.</para>
+        /// <para>The number of rows per page for a paging query. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query a list of asynchronous replication pairs, including replication pair IDs.</para>
+        /// <para>The replication pair ID. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the list of asynchronous replication pairs and obtain the replication pair ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string PairId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the primary or secondary disk in the async replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the most recent list of regions in which async replication is supported.</para>
+        /// <para>The region ID of the primary or secondary disk in the asynchronous replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the regions that support the asynchronous replication feature.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

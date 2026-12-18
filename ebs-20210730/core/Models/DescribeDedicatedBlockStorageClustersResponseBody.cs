@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeDedicatedBlockStorageClustersResponseBody : TeaModel {
         /// <summary>
-        /// <para>Details about the dedicated block storage clusters.</para>
+        /// <para>The array of dedicated block storage clusters.</para>
         /// </summary>
         [NameInMap("DedicatedBlockStorageClusters")]
         [Validation(Required=false)]
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <para>The user ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>12345601234560***</para>
+            /// <para>1234560123456****</para>
             /// </summary>
             [NameInMap("AliUid")]
             [Validation(Required=false)]
             public string AliUid { get; set; }
 
             /// <summary>
-            /// <para>The category of disks that can be created in the dedicated block storage cluster.</para>
+            /// <para>The type of cloud disk that can be created in the dedicated block storage cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_essd</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string Category { get; set; }
 
             /// <summary>
-            /// <para>The time when the dedicated block storage cluster was created. The value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The time when the dedicated block storage cluster was created. The time is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1657113211</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Details about the storage capacity of the dedicated block storage cluster.</para>
+            /// <para>The storage capacity information of the dedicated block storage cluster.</para>
             /// </summary>
             [NameInMap("DedicatedBlockStorageClusterCapacity")]
             [Validation(Required=false)]
             public DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersDedicatedBlockStorageClusterCapacity DedicatedBlockStorageClusterCapacity { get; set; }
             public class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersDedicatedBlockStorageClusterCapacity : TeaModel {
                 /// <summary>
-                /// <para>The available capacity of the dedicated block storage cluster. Unit: GiB.</para>
+                /// <para>The available capacity of the dedicated block storage cluster, in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61440</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? AvailableCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The total capacity of the dedicated block storage cluster that was delivered in disk creation orders. Unit: GB.</para>
+                /// <para>The total allowed cloud disk creation capacity of the current cluster, which is the delivered order capacity, in GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61440</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? AvailableDeviceCapacity { get; set; }
 
                 /// <summary>
-                /// <para>This parameter is displayed only if Thin Provision is enabled.</para>
+                /// <para>This parameter is displayed after thin provisioning is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40000.3</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public double? AvailableSpaceCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The capacity of the dedicated block storage cluster that was delivered in orders. Unit: GB.</para>
+                /// <para>The delivered order capacity of the dedicated cluster, in GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61440</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? ClusterAvailableCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The capacity of the dedicated block storage cluster that is to be delivered in orders. Unit: GB.</para>
+                /// <para>The pending delivery order capacity of the dedicated cluster, in GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? ClusterDeliveryCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The capacity to be delivered for the dedicated block storage cluster. Unit: GiB.</para>
+                /// <para>The pending delivery capacity, in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? DeliveryCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The total capacity of the dedicated block storage cluster. Unit: GiB.</para>
+                /// <para>The total capacity of the dedicated block storage cluster, in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61440</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? TotalCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The total capacity of the dedicated block storage cluster that is to be delivered in disk creation orders. Unit: GB.</para>
+                /// <para>The total cloud disk creation capacity of the current cluster, which is the ordered capacity, in GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61440</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? TotalDeviceCapacity { get; set; }
 
                 /// <summary>
-                /// <para>This parameter is displayed only if Thin Provision is enabled.</para>
+                /// <para>This parameter is displayed after thin provisioning is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>73728</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? TotalSpaceCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The used capacity of the dedicated block storage cluster. Unit: GiB.</para>
+                /// <para>The used capacity of the current cluster, in GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1440</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? UsedCapacity { get; set; }
 
                 /// <summary>
-                /// <para>The capacity of the dedicated block storage cluster that was used to create disks. Unit: GB.</para>
+                /// <para>The actual cloud disk creation capacity, in GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32000</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? UsedDeviceCapacity { get; set; }
 
                 /// <summary>
-                /// <para>This parameter is displayed only if Thin Provision is enabled.</para>
+                /// <para>This parameter is displayed after thin provisioning is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>33727.7</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether Thin Provision is enabled.</para>
+            /// <para>Specifies whether thin provisioning is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public bool? EnableThinProvision { get; set; }
 
             /// <summary>
-            /// <para>The time when the dedicated block storage cluster expires. The value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The time when the dedicated block storage cluster expires. The time is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1673020800</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string ExpiredTime { get; set; }
 
             /// <summary>
-            /// <para>The performance level of disks. Valid values:</para>
+            /// <para>The performance level of the cloud disk. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>PL0</description></item>
             /// <item><description>PL1</description></item>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <item><description>PL3</description></item>
             /// </list>
             /// <remarks>
-            /// <para> This parameter is valid only when the SupportedCategory value is cloud_essd.</para>
+            /// <para>This parameter is valid only when SupportedCategory is set to cloud_essd.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the resource group to which the dedicated block storage cluster belongs. You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to obtain the ID of the resource group.</para>
+            /// <para>The ID of the enterprise resource group to which the dedicated block storage cluster belongs. You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rg-aekzsoux****</para>
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The capacity oversold ratio.</para>
+            /// <para>The capacity overselling ratio.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.2</para>
@@ -275,12 +275,12 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public double? SizeOverSoldRatio { get; set; }
 
             /// <summary>
-            /// <para>The state of the dedicated block storage cluster. Valid values:</para>
+            /// <para>The status of the dedicated block storage cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Preparing</description></item>
-            /// <item><description>Running</description></item>
-            /// <item><description>Expired</description></item>
-            /// <item><description>Offline</description></item>
+            /// <item><description>Preparing: Pending delivery.</description></item>
+            /// <item><description>Running: Running.</description></item>
+            /// <item><description>Expired: Expired.</description></item>
+            /// <item><description>Offline: Offline.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string SupportedCategory { get; set; }
 
             /// <summary>
-            /// <para>The tags of the dedicated block storage cluster.</para>
+            /// <para>The tags of the dedicated cluster.</para>
             /// </summary>
             [NameInMap("Tags")]
             [Validation(Required=false)]
@@ -340,10 +340,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             }
 
             /// <summary>
-            /// <para>The type of the dedicated block storage cluster. Valid values:</para>
+            /// <para>The performance type of the dedicated block storage cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Standard: basic dedicated block storage cluster. ESSDs at performance level 0 (PL0 ESSDs) can be created in basic dedicated block storage clusters.</description></item>
-            /// <item><description>Premium: performance dedicated block storage cluster. ESSDs at performance level 1 (PL1 ESSDs) can be created in performance dedicated block storage clusters.</description></item>
+            /// <item><description>Standard: Basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.</description></item>
+            /// <item><description>Premium: Performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -366,7 +366,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results.</para>
+        /// <para>The query token returned by this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2</para>
@@ -406,7 +406,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries returned in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the resource. This parameter is valid only when the TagKey.N parameter is not specified. Valid values:</para>
+        /// <para>Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: removes all tags from the resource.</description></item>
-        /// <item><description>false: does not remove all tags from the resource.</description></item>
+        /// <item><description>true</description></item>
+        /// <item><description>false</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// 
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The <b>ClientToken</b> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <b>ClientToken</b> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88e9fe63****</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID of the resources. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,22 +46,22 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID list of the resource. You can specify up to 50 resource IDs in each call.</para>
+        /// <para>The resource IDs. You can specify up to 50 resource IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>disk-123</para>
+        /// <para>[&quot;pair-cn-c4d2t7f****&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Valid values:</para>
+        /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>dedicatedblockstoragecluster: dedicated block storage cluster</description></item>
-        /// <item><description>diskreplicapair: the replication pair.</description></item>
-        /// <item><description>diskreplicagroup: replication pair-consistent group</description></item>
+        /// <item><description>dedicatedblockstoragecluster: Dedicated Block Storage cluster.</description></item>
+        /// <item><description>diskreplicapair: asynchronous replication relationship.</description></item>
+        /// <item><description>diskreplicagroup: consistent replication group.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -73,10 +73,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The list of tag keys. You can specify up to 20 tag keys in the list.</para>
+        /// <para>The tag keys. You can specify up to 20 tag keys.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>disk-123</para>
+        /// <para>[&quot;TestKey&quot;]</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeDiagnoseReportResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token returned in this call.</para>
+        /// <para>The pagination token returned by this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f07b150eadfa1d7a</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The list of diagnostic reports.</para>
+        /// <para>The diagnostic report ID.</para>
         /// </summary>
         [NameInMap("Reports")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The time when the diagnostic report was created, in Unix/POSIX timestamp (seconds).</para>
+            /// <para>The creation time of the diagnostic report. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1727239294</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? DiagnoseStartTime { get; set; }
 
             /// <summary>
-            /// <para>The type of diagnosis.</para>
+            /// <para>The diagnosis type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Performance</para>
@@ -96,18 +96,18 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 /// <summary>
                 /// <para>The issue name. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>NoSnapshot: data protection</description></item>
-                /// <item><description>BurstIOTriggered: I/O burst</description></item>
-                /// <item><description>CostOptimizationNeeded: cost optimization</description></item>
-                /// <item><description>DiskSpecNotMatchedWithInstance: instance and cloud disk specification mismatch</description></item>
-                /// <item><description>DiskIONo4kAligned: non-4K-aligned read/write</description></item>
-                /// <item><description>DiskIOHang: IOHang occurred on the cloud disk</description></item>
-                /// <item><description>InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit</description></item>
-                /// <item><description>InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit</description></item>
-                /// <item><description>DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit</description></item>
-                /// <item><description>DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit</description></item>
-                /// <item><description>DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the cloud disk upper limit</description></item>
-                /// <item><description>DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the cloud disk upper limit</description></item>
+                /// <item><description>NoSnapshot: Data protection.</description></item>
+                /// <item><description>BurstIOTriggered: I/O burst.</description></item>
+                /// <item><description>CostOptimizationNeeded: Cost optimization.</description></item>
+                /// <item><description>DiskSpecNotMatchedWithInstance: Instance and disk specifications mismatch.</description></item>
+                /// <item><description>DiskIONo4kAligned: Non-4K aligned read and write.</description></item>
+                /// <item><description>DiskIOHang: Disk I/O hang.</description></item>
+                /// <item><description>InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reaches the upper limit.</description></item>
+                /// <item><description>InstanceBPSExceedInstanceMaxLimit: Instance BPS reaches the upper limit.</description></item>
+                /// <item><description>DiskIOPSExceedInstanceMaxLimit: Disk IOPS reaches the instance upper limit.</description></item>
+                /// <item><description>DiskBPSExceedInstanceMaxLimit: Disk BPS reaches the instance upper limit.</description></item>
+                /// <item><description>DiskIOPSExceedDiskMaxLimit: Disk IOPS reaches the disk upper limit.</description></item>
+                /// <item><description>DiskBPSExceedDiskMaxLimit: Disk BPS reaches the disk upper limit.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -120,11 +120,11 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 /// <summary>
                 /// <para>The recommended action after the event occurs. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ModifyDiskSpec: change cloud disk specifications</description></item>
-                /// <item><description>CreateSnapshot: create a snapshot</description></item>
-                /// <item><description>ResizeDisk: expand the cloud disk</description></item>
-                /// <item><description>AdjustProvision: adjust provisioned performance</description></item>
-                /// <item><description>ModifyInstanceSpec: change instance specifications</description></item>
+                /// <item><description>ModifyDiskSpec: Change specifications.</description></item>
+                /// <item><description>CreateSnapshot: Create a snapshot.</description></item>
+                /// <item><description>ResizeDisk: Expand the capacity.</description></item>
+                /// <item><description>AdjustProvision: Adjust provisioned performance.</description></item>
+                /// <item><description>ModifyInstanceSpec: Change instance specifications.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -147,9 +147,9 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 /// <summary>
                 /// <para>The severity level of the diagnosed issue. The severity levels in ascending order are:</para>
                 /// <list type="bullet">
-                /// <item><description>Info: Associated information that may be related to an anomaly.</description></item>
-                /// <item><description>Warn: Associated information that may cause an anomaly.</description></item>
-                /// <item><description>Critical: A critical anomaly exists.</description></item>
+                /// <item><description>Info: Associated information that may be related to an exception.</description></item>
+                /// <item><description>Warn: Associated information that may cause an exception.</description></item>
+                /// <item><description>Critical: A critical exception.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public string Severity { get; set; }
 
                 /// <summary>
-                /// <para>The start timestamp of the event, in milliseconds.</para>
+                /// <para>The start timestamp of the event in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1755756214000</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             }
 
             /// <summary>
-            /// <para>The time when the diagnostic report was completed, in Unix/POSIX timestamp (seconds).</para>
+            /// <para>The end time of the diagnostic report. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1727239295</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The diagnostic report ID.</para>
+            /// <para>The diagnostic report IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>report-sag8d****</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string ReportId { get; set; }
 
             /// <summary>
-            /// <para>The resource ID.</para>
+            /// <para>The resource IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-wz95ycu****</para>
@@ -227,9 +227,9 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <summary>
             /// <para>The severity level of the diagnosis. The severity levels in ascending order are:</para>
             /// <list type="bullet">
-            /// <item><description>Info: Associated information that may be related to an anomaly.</description></item>
-            /// <item><description>Warn: Associated information that may cause an anomaly.</description></item>
-            /// <item><description>Critical: A critical anomaly exists.</description></item>
+            /// <item><description>Info: Associated information that may be related to an exception.</description></item>
+            /// <item><description>Warn: Associated information that may cause an exception.</description></item>
+            /// <item><description>Critical: A critical exception.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of returned entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

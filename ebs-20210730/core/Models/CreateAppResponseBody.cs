@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class CreateAppResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed reason why access was denied.</para>
+        /// <para>The detailed reasons for access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -60,12 +60,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic message. This parameter is not in use. Ignore this parameter.</para>
+        /// <para>The dynamic message. This parameter is not used. Ignore it.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Custom error occurred</para>
         /// </summary>
         [NameInMap("DynamicMessage")]
         [Validation(Required=false)]
@@ -82,7 +80,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The additional information. If the request is successful, &quot;success&quot; is returned. If the request fails, a specific error code is returned.</para>
+        /// <para>The additional information. If the request is successful, success is returned. If the request fails, a specific error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -102,7 +100,11 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the app was created successfully. Valid values: true: The app was created successfully. false: The app failed to be created.</para>
+        /// <para>Indicates whether the app was created. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The app was created.</description></item>
+        /// <item><description>false: The app failed to be created.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

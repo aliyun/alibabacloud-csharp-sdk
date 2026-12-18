@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeSolutionInstanceConfigurationRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>Ensures the idempotence of the request. You can generate the value on the client side and ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -20,32 +20,35 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The parameters.</para>
+        /// <para>The configuration query parameters.</para>
         /// </summary>
         [NameInMap("Parameters")]
         [Validation(Required=false)]
         public List<DescribeSolutionInstanceConfigurationRequestParameters> Parameters { get; set; }
         public class DescribeSolutionInstanceConfigurationRequestParameters : TeaModel {
             /// <summary>
-            /// <para>The key of the parameter.</para>
+            /// <para>The name of the parameter defined in the template.</para>
+            /// <remarks>
+            /// <para>Parameters is optional. If Parameters is specified, ParameterKey is required.</para>
+            /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>dataDiskType</para>
             /// </summary>
             [NameInMap("ParameterKey")]
             [Validation(Required=false)]
             public string ParameterKey { get; set; }
 
             /// <summary>
-            /// <para>The value of the parameter.</para>
+            /// <para>The value of the parameter defined in the template.</para>
             /// <remarks>
-            /// <para>The Parameters parameter is optional. If you specify Parameters, you must specify ParameterValue.</para>
+            /// <para>Parameters is optional. If Parameters is specified, ParameterValue is required.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>cloud_essd</para>
             /// </summary>
             [NameInMap("ParameterValue")]
             [Validation(Required=false)]
@@ -65,7 +68,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the solution.</para>
+        /// <para>The Solutions ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

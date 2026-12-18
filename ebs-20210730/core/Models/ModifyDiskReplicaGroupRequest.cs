@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class ModifyDiskReplicaGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The bandwidth. Unit: Kbps.</para>
+        /// <para>The bandwidth. Unit: Kbit/s.</para>
         /// <remarks>
         /// <para>This parameter is not available.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>102400</para>
         /// </summary>
         [NameInMap("Bandwidth")]
         [Validation(Required=false)]
         public long? Bandwidth { get; set; }
 
         /// <summary>
-        /// <para>A client token to ensure the idempotence of the request. Generate a unique value for this parameter from your client. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The description of the replication pair-consistent group. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description of the replication group. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is description.</para>
@@ -45,13 +45,11 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <summary>
         /// <para>Specifies whether to enable replication time control (RTC). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>false: RTC is disabled.</para>
-        /// </description></item>
-        /// <item><description><para>true: RTC is enabled.</para>
-        /// </description></item>
+        /// <item><description>false: Disabled.</description></item>
+        /// <item><description>true: Enabled.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If this parameter is set to true, RTC is enabled for the replication pair-consistent group. RTC is also enabled for all asynchronous replication pairs that are added to the group.</para>
+        /// <para>If this parameter is set to true, RTC is enabled for the replication group, and RTC is enabled for all asynchronous replication pairs added to the replication group.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -62,7 +60,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public bool? EnableRtc { get; set; }
 
         /// <summary>
-        /// <para>The name of the replication pair-consistent group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. The name can contain digits, colons (:), underscores (_), and hyphens (-).</para>
+        /// <para>The name of the consistency replication group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <c>http://</c> or <c>https://</c>. It can contain digits, colons (:), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>myreplicagrouptest</para>
@@ -72,7 +70,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The recovery point objective (RPO) of the replication pair-consistent group. Unit: seconds. A value of 900 is supported.</para>
+        /// <para>The recovery point objective (RPO) of the replication group. Unit: seconds. Currently, only 900 is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>900</para>
@@ -82,7 +80,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? RPO { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the replication pair-consistent group.</para>
+        /// <para>The region ID of the replication group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -93,7 +91,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the replication pair-consistent group. Call <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to query the IDs of replication pair-consistent groups.</para>
+        /// <para>The ID of the replication group. You can call the <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> operation to query the ID of the replication group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

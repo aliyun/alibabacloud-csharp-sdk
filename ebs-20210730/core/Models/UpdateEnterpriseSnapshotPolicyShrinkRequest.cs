@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class UpdateEnterpriseSnapshotPolicyShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -30,24 +30,24 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <para>The description of the snapshot policy.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Snapshot policy for demonstration</para>
         /// </summary>
         [NameInMap("Desc")]
         [Validation(Required=false)]
         public string Desc { get; set; }
 
         /// <summary>
-        /// <para>The ID of the policy to modify.</para>
+        /// <para>The Policy Name of the snapshot policy to be modified.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>demoAbc</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The snapshot policy ID.</para>
+        /// <para>The ID of the snapshot policy.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RetainRuleShrink { get; set; }
 
         /// <summary>
-        /// <para>The schedule rule.</para>
+        /// <para>The scheduling rule.</para>
         /// </summary>
         [NameInMap("Schedule")]
         [Validation(Required=false)]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The advanced snapshot feature.</para>
+        /// <para>The advanced snapshot features.</para>
         /// </summary>
         [NameInMap("StorageRule")]
         [Validation(Required=false)]

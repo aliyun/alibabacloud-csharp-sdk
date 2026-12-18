@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string OrderId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the replication pair.</para>
+        /// <para>The ID of the asynchronous replication relationship.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pair-cn-dsa****</para>

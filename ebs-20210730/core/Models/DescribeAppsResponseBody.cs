@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeAppsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The detailed reasons for access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string AppId { get; set; }
 
             /// <summary>
-            /// <para>The application name. This parameter takes effect only when ReportType is set to present.</para>
+            /// <para>The application name. This parameter is optional and takes effect only when ReportType is set to present.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string AppName { get; set; }
 
             /// <summary>
-            /// <para>The tags contained in the user application.</para>
+            /// <para>The tags associated with the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -92,14 +92,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <para>The event description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>This app is used to collect cloud disk usage statistics across the network</para>
+            /// <para>This application is used to collect statistics on the overall cloud disk usage</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether delivery to EventBridge is enabled.</para>
+            /// <para>Specifies whether to deliver events to EventBridge.</para>
             /// </summary>
             [NameInMap("EventBridgeSendEnabled")]
             [Validation(Required=false)]
@@ -109,21 +109,21 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <para>The modification time in UTC.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2025-11-14T02:11:32Z</para>
+            /// <para>1796028600290</para>
             /// </summary>
             [NameInMap("ModifyTime")]
             [Validation(Required=false)]
             public long? ModifyTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether delivery to CloudMonitor is enabled.</para>
+            /// <para>Specifies whether to deliver metrics to CloudMonitor.</para>
             /// </summary>
             [NameInMap("MonitorSendEnabled")]
             [Validation(Required=false)]
             public bool? MonitorSendEnabled { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether report sending is enabled.</para>
+            /// <para>Specifies whether to send reports.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public bool? ReportSendEnabled { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether delivery to Simple Log Service (SLS) is enabled.</para>
+            /// <para>Specifies whether to deliver logs to Simple Log Service.</para>
             /// </summary>
             [NameInMap("SlsSendEnabled")]
             [Validation(Required=false)]
@@ -152,8 +152,8 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <summary>
             /// <para>The subscription status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Subscribe: subscribed.</description></item>
-            /// <item><description>UnSubscribe: not subscribed.</description></item>
+            /// <item><description>Subscribe: Subscribed.</description></item>
+            /// <item><description>UnSubscribe: Unsubscribed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -186,12 +186,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the %s variable in the ErrMessage error message.</para>
+        /// <para>The dynamic error message, which is used to replace the %s placeholder in the ErrMessage response parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>Custom error occurred</para>
         /// </summary>
         [NameInMap("DynamicMessage")]
         [Validation(Required=false)]
@@ -228,7 +226,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>

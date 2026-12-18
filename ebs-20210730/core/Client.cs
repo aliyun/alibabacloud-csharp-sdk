@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "ebs";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("ebs", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,18 +42,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a replication pair to a replication pair-consistent group. You can use a replication pair-consistent group to batch manage replication pairs. When you call this operation, you can specify parameters, such as ReplicaGroupId, ReplicaPairId, and ClientToken, in the request.</para>
+        /// <para>Adds a replication pair to a consistency replication group. You can specify parameters such as ReplicaGroupId, ReplicaPairId, and ClientToken to manage replication pairs in batches by using the consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>A replication pair and a replication pair-consistent group replicate in the same direction if they have the same primary region (production region), primary zone (production zone), secondary region (disaster recovery region), and secondary zone (disaster recovery zone). A replication pair can be added only to a replication pair-consistent group that replicates in the same direction as the replication pair.</description></item>
-        /// <item><description>Before you can add a replication pair to a replication pair-consistent group, make sure that the pair and the group are in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>Up to 17 replication pairs can be added to a single replication pair-consistent group.</description></item>
-        /// <item><description>After replication pairs are added to a replication pair-consistent group, the recovery point objective (RPO) of the group takes effect on the pairs in place of their original RPOs.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>You can add a replication pair to a consistency replication group only if the data replication direction of the replication pair is the same as that of the consistency replication group. Specifically, the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>Both the replication pair to be added and the consistency replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>A single consistency replication group supports a maximum of 17 replication pairs.</description></item>
+        /// <item><description>After a replication pair is added to a consistency replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and the replication pair operates based on the RPO of the consistency replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -105,18 +108,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a replication pair to a replication pair-consistent group. You can use a replication pair-consistent group to batch manage replication pairs. When you call this operation, you can specify parameters, such as ReplicaGroupId, ReplicaPairId, and ClientToken, in the request.</para>
+        /// <para>Adds a replication pair to a consistency replication group. You can specify parameters such as ReplicaGroupId, ReplicaPairId, and ClientToken to manage replication pairs in batches by using the consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>A replication pair and a replication pair-consistent group replicate in the same direction if they have the same primary region (production region), primary zone (production zone), secondary region (disaster recovery region), and secondary zone (disaster recovery zone). A replication pair can be added only to a replication pair-consistent group that replicates in the same direction as the replication pair.</description></item>
-        /// <item><description>Before you can add a replication pair to a replication pair-consistent group, make sure that the pair and the group are in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>Up to 17 replication pairs can be added to a single replication pair-consistent group.</description></item>
-        /// <item><description>After replication pairs are added to a replication pair-consistent group, the recovery point objective (RPO) of the group takes effect on the pairs in place of their original RPOs.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>You can add a replication pair to a consistency replication group only if the data replication direction of the replication pair is the same as that of the consistency replication group. Specifically, the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>Both the replication pair to be added and the consistency replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>A single consistency replication group supports a maximum of 17 replication pairs.</description></item>
+        /// <item><description>After a replication pair is added to a consistency replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and the replication pair operates based on the RPO of the consistency replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -171,18 +174,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a replication pair to a replication pair-consistent group. You can use a replication pair-consistent group to batch manage replication pairs. When you call this operation, you can specify parameters, such as ReplicaGroupId, ReplicaPairId, and ClientToken, in the request.</para>
+        /// <para>Adds a replication pair to a consistency replication group. You can specify parameters such as ReplicaGroupId, ReplicaPairId, and ClientToken to manage replication pairs in batches by using the consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>A replication pair and a replication pair-consistent group replicate in the same direction if they have the same primary region (production region), primary zone (production zone), secondary region (disaster recovery region), and secondary zone (disaster recovery zone). A replication pair can be added only to a replication pair-consistent group that replicates in the same direction as the replication pair.</description></item>
-        /// <item><description>Before you can add a replication pair to a replication pair-consistent group, make sure that the pair and the group are in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>Up to 17 replication pairs can be added to a single replication pair-consistent group.</description></item>
-        /// <item><description>After replication pairs are added to a replication pair-consistent group, the recovery point objective (RPO) of the group takes effect on the pairs in place of their original RPOs.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>You can add a replication pair to a consistency replication group only if the data replication direction of the replication pair is the same as that of the consistency replication group. Specifically, the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>Both the replication pair to be added and the consistency replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>A single consistency replication group supports a maximum of 17 replication pairs.</description></item>
+        /// <item><description>After a replication pair is added to a consistency replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and the replication pair operates based on the RPO of the consistency replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -201,18 +204,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a replication pair to a replication pair-consistent group. You can use a replication pair-consistent group to batch manage replication pairs. When you call this operation, you can specify parameters, such as ReplicaGroupId, ReplicaPairId, and ClientToken, in the request.</para>
+        /// <para>Adds a replication pair to a consistency replication group. You can specify parameters such as ReplicaGroupId, ReplicaPairId, and ClientToken to manage replication pairs in batches by using the consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>A replication pair and a replication pair-consistent group replicate in the same direction if they have the same primary region (production region), primary zone (production zone), secondary region (disaster recovery region), and secondary zone (disaster recovery zone). A replication pair can be added only to a replication pair-consistent group that replicates in the same direction as the replication pair.</description></item>
-        /// <item><description>Before you can add a replication pair to a replication pair-consistent group, make sure that the pair and the group are in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>Up to 17 replication pairs can be added to a single replication pair-consistent group.</description></item>
-        /// <item><description>After replication pairs are added to a replication pair-consistent group, the recovery point objective (RPO) of the group takes effect on the pairs in place of their original RPOs.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>You can add a replication pair to a consistency replication group only if the data replication direction of the replication pair is the same as that of the consistency replication group. Specifically, the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>Both the replication pair to be added and the consistency replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>A single consistency replication group supports a maximum of 17 replication pairs.</description></item>
+        /// <item><description>After a replication pair is added to a consistency replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and the replication pair operates based on the RPO of the consistency replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -319,7 +322,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Bind disks into a enterprise-level snapshot policy.</para>
+        /// <para>Binds cloud disks to an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -373,7 +376,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Bind disks into a enterprise-level snapshot policy.</para>
+        /// <para>Binds cloud disks to an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -427,7 +430,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Bind disks into a enterprise-level snapshot policy.</para>
+        /// <para>Binds cloud disks to an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -445,7 +448,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Bind disks into a enterprise-level snapshot policy.</para>
+        /// <para>Binds cloud disks to an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -551,7 +554,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an Elastic Block Storage (EBS) resource belongs.</para>
+        /// <para>Modifies the resource group of an EBS resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -609,7 +612,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an Elastic Block Storage (EBS) resource belongs.</para>
+        /// <para>Modifies the resource group of an EBS resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -667,7 +670,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an Elastic Block Storage (EBS) resource belongs.</para>
+        /// <para>Modifies the resource group of an EBS resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -685,7 +688,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an Elastic Block Storage (EBS) resource belongs.</para>
+        /// <para>Modifies the resource group of an EBS resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -703,8 +706,22 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disk of a replication pair and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+        /// Before you call this operation, prepare an asynchronous replication pair with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary disk and a secondary disk. Asynchronous replication currently supports only ESSD cloud disks. You can call the CreateDisk operation of ECS to create cloud disks. The secondary disk must reside in a different region from the primary disk.</description></item>
+        /// <item><description>Call CreateDiskReplicaPair to create an asynchronous replication relationship by specifying the primary disk, the secondary disk, and their regions and active zones.</description></item>
+        /// <item><description>Call StartDiskReplicaPair to start asynchronous replication.</description></item>
+        /// <item><description>Call StartPairDrill to start a disaster recovery drill on the secondary disk and obtain the drill ID (DrillId) from the response.
+        /// After you call this operation, you can call DescribePairDrills to query the drill status.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearPairDrillRequest
@@ -753,8 +770,22 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disk of a replication pair and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+        /// Before you call this operation, prepare an asynchronous replication pair with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary disk and a secondary disk. Asynchronous replication currently supports only ESSD cloud disks. You can call the CreateDisk operation of ECS to create cloud disks. The secondary disk must reside in a different region from the primary disk.</description></item>
+        /// <item><description>Call CreateDiskReplicaPair to create an asynchronous replication relationship by specifying the primary disk, the secondary disk, and their regions and active zones.</description></item>
+        /// <item><description>Call StartDiskReplicaPair to start asynchronous replication.</description></item>
+        /// <item><description>Call StartPairDrill to start a disaster recovery drill on the secondary disk and obtain the drill ID (DrillId) from the response.
+        /// After you call this operation, you can call DescribePairDrills to query the drill status.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearPairDrillRequest
@@ -803,8 +834,22 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disk of a replication pair and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+        /// Before you call this operation, prepare an asynchronous replication pair with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary disk and a secondary disk. Asynchronous replication currently supports only ESSD cloud disks. You can call the CreateDisk operation of ECS to create cloud disks. The secondary disk must reside in a different region from the primary disk.</description></item>
+        /// <item><description>Call CreateDiskReplicaPair to create an asynchronous replication relationship by specifying the primary disk, the secondary disk, and their regions and active zones.</description></item>
+        /// <item><description>Call StartDiskReplicaPair to start asynchronous replication.</description></item>
+        /// <item><description>Call StartPairDrill to start a disaster recovery drill on the secondary disk and obtain the drill ID (DrillId) from the response.
+        /// After you call this operation, you can call DescribePairDrills to query the drill status.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearPairDrillRequest
@@ -821,8 +866,22 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disk of a replication pair and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+        /// Before you call this operation, prepare an asynchronous replication pair with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary disk and a secondary disk. Asynchronous replication currently supports only ESSD cloud disks. You can call the CreateDisk operation of ECS to create cloud disks. The secondary disk must reside in a different region from the primary disk.</description></item>
+        /// <item><description>Call CreateDiskReplicaPair to create an asynchronous replication relationship by specifying the primary disk, the secondary disk, and their regions and active zones.</description></item>
+        /// <item><description>Call StartDiskReplicaPair to start asynchronous replication.</description></item>
+        /// <item><description>Call StartPairDrill to start a disaster recovery drill on the secondary disk and obtain the drill ID (DrillId) from the response.
+        /// After you call this operation, you can call DescribePairDrills to query the drill status.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearPairDrillRequest
@@ -839,8 +898,24 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disks of a replication pair-consistent group and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started for the secondary cloud disks of a replication group and attempts to delete the drill cloud disks resulting from automatic creation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started for the secondary cloud disks of a consistent replication group and attempts to delete the cloud disks resulting from automatic creation for the drills.
+        /// Before invoking this operation, prepare a consistent replication group with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD cloud disks. You can invoke the CreateDisk operation of ECS to create cloud disks. The secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaPair to create an asynchronous replication relationship.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaGroup to create a consistent replication group.</description></item>
+        /// <item><description>Invoke AddDiskReplicaPair to add the asynchronous replication relationship to the consistent replication group. Both the replication pair and the consistent replication group must be in the Created or Stopped state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke StartDiskReplicaGroup to start asynchronous replication for the replication pairs in the replication group.</description></item>
+        /// <item><description>Invoke StartReplicaGroupDrill to start disaster recovery drills for the consistent replication group and obtain the drill ID (DrillId) from the response.
+        /// You can invoke DescribeDiskReplicaGroups to query the replication group ID and invoke DescribeReplicaGroupDrills to query the drill ID.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearReplicaGroupDrillRequest
@@ -889,8 +964,24 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disks of a replication pair-consistent group and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started for the secondary cloud disks of a replication group and attempts to delete the drill cloud disks resulting from automatic creation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started for the secondary cloud disks of a consistent replication group and attempts to delete the cloud disks resulting from automatic creation for the drills.
+        /// Before invoking this operation, prepare a consistent replication group with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD cloud disks. You can invoke the CreateDisk operation of ECS to create cloud disks. The secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaPair to create an asynchronous replication relationship.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaGroup to create a consistent replication group.</description></item>
+        /// <item><description>Invoke AddDiskReplicaPair to add the asynchronous replication relationship to the consistent replication group. Both the replication pair and the consistent replication group must be in the Created or Stopped state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke StartDiskReplicaGroup to start asynchronous replication for the replication pairs in the replication group.</description></item>
+        /// <item><description>Invoke StartReplicaGroupDrill to start disaster recovery drills for the consistent replication group and obtain the drill ID (DrillId) from the response.
+        /// You can invoke DescribeDiskReplicaGroups to query the replication group ID and invoke DescribeReplicaGroupDrills to query the drill ID.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearReplicaGroupDrillRequest
@@ -939,8 +1030,24 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disks of a replication pair-consistent group and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started for the secondary cloud disks of a replication group and attempts to delete the drill cloud disks resulting from automatic creation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started for the secondary cloud disks of a consistent replication group and attempts to delete the cloud disks resulting from automatic creation for the drills.
+        /// Before invoking this operation, prepare a consistent replication group with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD cloud disks. You can invoke the CreateDisk operation of ECS to create cloud disks. The secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaPair to create an asynchronous replication relationship.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaGroup to create a consistent replication group.</description></item>
+        /// <item><description>Invoke AddDiskReplicaPair to add the asynchronous replication relationship to the consistent replication group. Both the replication pair and the consistent replication group must be in the Created or Stopped state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke StartDiskReplicaGroup to start asynchronous replication for the replication pairs in the replication group.</description></item>
+        /// <item><description>Invoke StartReplicaGroupDrill to start disaster recovery drills for the consistent replication group and obtain the drill ID (DrillId) from the response.
+        /// You can invoke DescribeDiskReplicaGroups to query the replication group ID and invoke DescribeReplicaGroupDrills to query the drill ID.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearReplicaGroupDrillRequest
@@ -957,8 +1064,24 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Clears the disaster recovery drills that were initiated from the secondary disks of a replication pair-consistent group and deletes the auto-created drill disks.</para>
+        /// <para>Cleans up disaster recovery drills previously started for the secondary cloud disks of a replication group and attempts to delete the drill cloud disks resulting from automatic creation.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation cleans up disaster recovery drills started for the secondary cloud disks of a consistent replication group and attempts to delete the cloud disks resulting from automatic creation for the drills.
+        /// Before invoking this operation, prepare a consistent replication group with replication started:</para>
+        /// <ol>
+        /// <item><description>Create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD cloud disks. You can invoke the CreateDisk operation of ECS to create cloud disks. The secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaPair to create an asynchronous replication relationship.</description></item>
+        /// <item><description>Invoke CreateDiskReplicaGroup to create a consistent replication group.</description></item>
+        /// <item><description>Invoke AddDiskReplicaPair to add the asynchronous replication relationship to the consistent replication group. Both the replication pair and the consistent replication group must be in the Created or Stopped state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke StartDiskReplicaGroup to start asynchronous replication for the replication pairs in the replication group.</description></item>
+        /// <item><description>Invoke StartReplicaGroupDrill to start disaster recovery drills for the consistent replication group and obtain the drill ID (DrillId) from the response.
+        /// You can invoke DescribeDiskReplicaGroups to query the replication group ID and invoke DescribeReplicaGroupDrills to query the drill ID.</description></item>
+        /// </ol>
+        /// </description>
         /// 
         /// <param name="request">
         /// ClearReplicaGroupDrillRequest
@@ -975,7 +1098,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an app with the centralized role.</para>
+        /// <para>Creates an app.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1049,7 +1172,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an app with the centralized role.</para>
+        /// <para>Creates an app.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1123,7 +1246,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an app with the centralized role.</para>
+        /// <para>Creates an app.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1141,7 +1264,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an app with the centralized role.</para>
+        /// <para>Creates an app.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1159,17 +1282,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated block storage cluster by calling the CreateDedicatedBlockStorageCluster operation with parameters such as Azone, Capacity, Type, and PeriodUnit.</para>
+        /// <para>Creates a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Dedicated Block Storage Cluster is a block storage service that is physically isolated from other public cloud block storage clusters and provides exclusive access to all cluster resources for the owner.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is Dedicated Block Storage Cluster</a>.</description></item>
-        /// <item><description>Cloud disks created on a dedicated block storage cluster can be attached only to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone for the resources.</description></item>
-        /// <item><description>Dedicated block storage clusters are classified into basic and performance types. Select the appropriate cluster performance type based on your business requirements when you create a cluster.</description></item>
-        /// <item><description>You are charged for creating a dedicated block storage cluster.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
+        /// <item><description>A dedicated block storage cluster is a block storage service that is physically isolated from other public cloud block storage clusters. The owner has exclusive access to all resources in the cluster.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is a dedicated block storage cluster?</a>.</description></item>
+        /// <item><description>Cloud disks created in a dedicated block storage cluster can only be mounted to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone to which the resources belong.</description></item>
+        /// <item><description>Dedicated block storage clusters are divided into basic and premium types. When you create a cluster, select the appropriate cluster performance type based on your actual needs.</description></item>
+        /// <item><description>Creating a dedicated block storage cluster incurs fees.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1248,17 +1371,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated block storage cluster by calling the CreateDedicatedBlockStorageCluster operation with parameters such as Azone, Capacity, Type, and PeriodUnit.</para>
+        /// <para>Creates a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Dedicated Block Storage Cluster is a block storage service that is physically isolated from other public cloud block storage clusters and provides exclusive access to all cluster resources for the owner.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is Dedicated Block Storage Cluster</a>.</description></item>
-        /// <item><description>Cloud disks created on a dedicated block storage cluster can be attached only to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone for the resources.</description></item>
-        /// <item><description>Dedicated block storage clusters are classified into basic and performance types. Select the appropriate cluster performance type based on your business requirements when you create a cluster.</description></item>
-        /// <item><description>You are charged for creating a dedicated block storage cluster.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
+        /// <item><description>A dedicated block storage cluster is a block storage service that is physically isolated from other public cloud block storage clusters. The owner has exclusive access to all resources in the cluster.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is a dedicated block storage cluster?</a>.</description></item>
+        /// <item><description>Cloud disks created in a dedicated block storage cluster can only be mounted to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone to which the resources belong.</description></item>
+        /// <item><description>Dedicated block storage clusters are divided into basic and premium types. When you create a cluster, select the appropriate cluster performance type based on your actual needs.</description></item>
+        /// <item><description>Creating a dedicated block storage cluster incurs fees.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1337,17 +1460,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated block storage cluster by calling the CreateDedicatedBlockStorageCluster operation with parameters such as Azone, Capacity, Type, and PeriodUnit.</para>
+        /// <para>Creates a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Dedicated Block Storage Cluster is a block storage service that is physically isolated from other public cloud block storage clusters and provides exclusive access to all cluster resources for the owner.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is Dedicated Block Storage Cluster</a>.</description></item>
-        /// <item><description>Cloud disks created on a dedicated block storage cluster can be attached only to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone for the resources.</description></item>
-        /// <item><description>Dedicated block storage clusters are classified into basic and performance types. Select the appropriate cluster performance type based on your business requirements when you create a cluster.</description></item>
-        /// <item><description>You are charged for creating a dedicated block storage cluster.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
+        /// <item><description>A dedicated block storage cluster is a block storage service that is physically isolated from other public cloud block storage clusters. The owner has exclusive access to all resources in the cluster.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is a dedicated block storage cluster?</a>.</description></item>
+        /// <item><description>Cloud disks created in a dedicated block storage cluster can only be mounted to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone to which the resources belong.</description></item>
+        /// <item><description>Dedicated block storage clusters are divided into basic and premium types. When you create a cluster, select the appropriate cluster performance type based on your actual needs.</description></item>
+        /// <item><description>Creating a dedicated block storage cluster incurs fees.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1366,17 +1489,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dedicated block storage cluster by calling the CreateDedicatedBlockStorageCluster operation with parameters such as Azone, Capacity, Type, and PeriodUnit.</para>
+        /// <para>Creates a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>Dedicated Block Storage Cluster is a block storage service that is physically isolated from other public cloud block storage clusters and provides exclusive access to all cluster resources for the owner.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is Dedicated Block Storage Cluster</a>.</description></item>
-        /// <item><description>Cloud disks created on a dedicated block storage cluster can be attached only to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone for the resources.</description></item>
-        /// <item><description>Dedicated block storage clusters are classified into basic and performance types. Select the appropriate cluster performance type based on your business requirements when you create a cluster.</description></item>
-        /// <item><description>You are charged for creating a dedicated block storage cluster.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
+        /// <item><description>A dedicated block storage cluster is a block storage service that is physically isolated from other public cloud block storage clusters. The owner has exclusive access to all resources in the cluster.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is a dedicated block storage cluster?</a>.</description></item>
+        /// <item><description>Cloud disks created in a dedicated block storage cluster can only be mounted to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone to which the resources belong.</description></item>
+        /// <item><description>Dedicated block storage clusters are divided into basic and premium types. When you create a cluster, select the appropriate cluster performance type based on your actual needs.</description></item>
+        /// <item><description>Creating a dedicated block storage cluster incurs fees.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1395,8 +1518,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a diagnostic report for a specified resource.</para>
+        /// <para>Triggers a diagnostic task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation creates a performance diagnostics report (DiagnoseType set to Performance) for an existing cloud disk.
+        /// The diagnostic target is specified by ResourceType and ResourceId: set ResourceType to Disk and pass the cloud disk ID to ResourceId. You can create a cloud disk by calling the CreateDisk operation of ECS, and query the cloud disk ID by calling the DescribeDisks operation of ECS.
+        /// ResourceId and ResourceType must be specified at the same time. If you specify only DiagnoseType and the region ID without specifying these two parameters, the operation returns InvalidParameter.Conflict. You can query the generated diagnostic report by calling the DescribeDiagnoseReport operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateDiagnoseReportRequest
@@ -1461,8 +1592,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a diagnostic report for a specified resource.</para>
+        /// <para>Triggers a diagnostic task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation creates a performance diagnostics report (DiagnoseType set to Performance) for an existing cloud disk.
+        /// The diagnostic target is specified by ResourceType and ResourceId: set ResourceType to Disk and pass the cloud disk ID to ResourceId. You can create a cloud disk by calling the CreateDisk operation of ECS, and query the cloud disk ID by calling the DescribeDisks operation of ECS.
+        /// ResourceId and ResourceType must be specified at the same time. If you specify only DiagnoseType and the region ID without specifying these two parameters, the operation returns InvalidParameter.Conflict. You can query the generated diagnostic report by calling the DescribeDiagnoseReport operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateDiagnoseReportRequest
@@ -1527,8 +1666,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a diagnostic report for a specified resource.</para>
+        /// <para>Triggers a diagnostic task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation creates a performance diagnostics report (DiagnoseType set to Performance) for an existing cloud disk.
+        /// The diagnostic target is specified by ResourceType and ResourceId: set ResourceType to Disk and pass the cloud disk ID to ResourceId. You can create a cloud disk by calling the CreateDisk operation of ECS, and query the cloud disk ID by calling the DescribeDisks operation of ECS.
+        /// ResourceId and ResourceType must be specified at the same time. If you specify only DiagnoseType and the region ID without specifying these two parameters, the operation returns InvalidParameter.Conflict. You can query the generated diagnostic report by calling the DescribeDiagnoseReport operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateDiagnoseReportRequest
@@ -1545,8 +1692,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a diagnostic report for a specified resource.</para>
+        /// <para>Triggers a diagnostic task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Operation description</h2>
+        /// <para>This operation creates a performance diagnostics report (DiagnoseType set to Performance) for an existing cloud disk.
+        /// The diagnostic target is specified by ResourceType and ResourceId: set ResourceType to Disk and pass the cloud disk ID to ResourceId. You can create a cloud disk by calling the CreateDisk operation of ECS, and query the cloud disk ID by calling the DescribeDisks operation of ECS.
+        /// ResourceId and ResourceType must be specified at the same time. If you specify only DiagnoseType and the region ID without specifying these two parameters, the operation returns InvalidParameter.Conflict. You can query the generated diagnostic report by calling the DescribeDiagnoseReport operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateDiagnoseReportRequest
@@ -1563,19 +1718,231 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a replication pair-consistent group.</para>
+        /// <para>Creates a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDiskPoolResponse
+        /// </returns>
+        public CreateDiskPoolResponse CreateDiskPoolWithOptions(CreateDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
+            {
+                query["Tag"] = request.Tag;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CapacityGb))
+            {
+                body["CapacityGb"] = request.CapacityGb;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolName))
+            {
+                body["DiskPoolName"] = request.DiskPoolName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAutoExpand))
+            {
+                body["EnableAutoExpand"] = request.EnableAutoExpand;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTargetThreshold))
+            {
+                body["ExpandTargetThreshold"] = request.ExpandTargetThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTriggerFreeThreshold))
+            {
+                body["ExpandTriggerFreeThreshold"] = request.ExpandTriggerFreeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentType))
+            {
+                body["PaymentType"] = request.PaymentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["Type"] = request.Type;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneId))
+            {
+                body["ZoneId"] = request.ZoneId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDiskPoolResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDiskPoolResponse
+        /// </returns>
+        public async Task<CreateDiskPoolResponse> CreateDiskPoolWithOptionsAsync(CreateDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                query["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
+            {
+                query["Tag"] = request.Tag;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CapacityGb))
+            {
+                body["CapacityGb"] = request.CapacityGb;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolName))
+            {
+                body["DiskPoolName"] = request.DiskPoolName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableAutoExpand))
+            {
+                body["EnableAutoExpand"] = request.EnableAutoExpand;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTargetThreshold))
+            {
+                body["ExpandTargetThreshold"] = request.ExpandTargetThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpandTriggerFreeThreshold))
+            {
+                body["ExpandTriggerFreeThreshold"] = request.ExpandTriggerFreeThreshold;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PaymentType))
+            {
+                body["PaymentType"] = request.PaymentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                body["Type"] = request.Type;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneId))
+            {
+                body["ZoneId"] = request.ZoneId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDiskPoolResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDiskPoolResponse
+        /// </returns>
+        public CreateDiskPoolResponse CreateDiskPool(CreateDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDiskPoolWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDiskPoolResponse
+        /// </returns>
+        public async Task<CreateDiskPoolResponse> CreateDiskPoolAsync(CreateDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDiskPoolWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a consistent replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation Description</h2>
-        /// <para>Replication pair-consistent groups help you manage asynchronous replication for multiple disks in disaster recovery scenarios. You can centrally manage operations for these disks. The groups ensure that data on all disks can be recovered to the same point in time. This provides disaster recovery protection for one or more instances.
-        /// When you create a replication pair-consistent group, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Consistent replication groups allow you to centrally manage and operate asynchronous replication across multiple cloud disks in disaster recovery scenarios for business systems. They also ensure that data on multiple cloud disks within the same replication group can be restored to the same point in time, providing instance-level or multi-instance-level disaster recovery protection.
+        /// When you create a consistent replication group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support replication pair-consistent groups, see <a href="https://help.aliyun.com/document_detail/314563.html">Async replication overview</a>.</description></item>
-        /// <item><description>Replication pair-consistent groups support asynchronous disaster recovery across zones in the same region or across regions.</description></item>
-        /// <item><description>A replication pair can be added to a replication pair-consistent group only if the pair and the group have the same data replication direction. This means their production regions, production zones, disaster recovery regions, and disaster recovery zones must be the same.</description></item>
-        /// <item><description>After a replication pair is added to a replication pair-consistent group, the original Recovery Point Object (RPO) of the pair becomes invalid. Data is then replicated based on the RPO of the group.</description></item>
+        /// <item><description>For the regions where consistent replication groups are supported, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Consistent replication groups support asynchronous disaster recovery across zones within the same region or across regions.</description></item>
+        /// <item><description>You can add a replication pair to a consistent replication group only if the data replication direction of the replication pair is the same as that of the consistent replication group. This means the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>After a replication pair is added to a consistent replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and replication is performed based on the RPO of the consistent replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1662,19 +2029,19 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a replication pair-consistent group.</para>
+        /// <para>Creates a consistent replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation Description</h2>
-        /// <para>Replication pair-consistent groups help you manage asynchronous replication for multiple disks in disaster recovery scenarios. You can centrally manage operations for these disks. The groups ensure that data on all disks can be recovered to the same point in time. This provides disaster recovery protection for one or more instances.
-        /// When you create a replication pair-consistent group, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Consistent replication groups allow you to centrally manage and operate asynchronous replication across multiple cloud disks in disaster recovery scenarios for business systems. They also ensure that data on multiple cloud disks within the same replication group can be restored to the same point in time, providing instance-level or multi-instance-level disaster recovery protection.
+        /// When you create a consistent replication group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support replication pair-consistent groups, see <a href="https://help.aliyun.com/document_detail/314563.html">Async replication overview</a>.</description></item>
-        /// <item><description>Replication pair-consistent groups support asynchronous disaster recovery across zones in the same region or across regions.</description></item>
-        /// <item><description>A replication pair can be added to a replication pair-consistent group only if the pair and the group have the same data replication direction. This means their production regions, production zones, disaster recovery regions, and disaster recovery zones must be the same.</description></item>
-        /// <item><description>After a replication pair is added to a replication pair-consistent group, the original Recovery Point Object (RPO) of the pair becomes invalid. Data is then replicated based on the RPO of the group.</description></item>
+        /// <item><description>For the regions where consistent replication groups are supported, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Consistent replication groups support asynchronous disaster recovery across zones within the same region or across regions.</description></item>
+        /// <item><description>You can add a replication pair to a consistent replication group only if the data replication direction of the replication pair is the same as that of the consistent replication group. This means the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>After a replication pair is added to a consistent replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and replication is performed based on the RPO of the consistent replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1761,19 +2128,19 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a replication pair-consistent group.</para>
+        /// <para>Creates a consistent replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation Description</h2>
-        /// <para>Replication pair-consistent groups help you manage asynchronous replication for multiple disks in disaster recovery scenarios. You can centrally manage operations for these disks. The groups ensure that data on all disks can be recovered to the same point in time. This provides disaster recovery protection for one or more instances.
-        /// When you create a replication pair-consistent group, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Consistent replication groups allow you to centrally manage and operate asynchronous replication across multiple cloud disks in disaster recovery scenarios for business systems. They also ensure that data on multiple cloud disks within the same replication group can be restored to the same point in time, providing instance-level or multi-instance-level disaster recovery protection.
+        /// When you create a consistent replication group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support replication pair-consistent groups, see <a href="https://help.aliyun.com/document_detail/314563.html">Async replication overview</a>.</description></item>
-        /// <item><description>Replication pair-consistent groups support asynchronous disaster recovery across zones in the same region or across regions.</description></item>
-        /// <item><description>A replication pair can be added to a replication pair-consistent group only if the pair and the group have the same data replication direction. This means their production regions, production zones, disaster recovery regions, and disaster recovery zones must be the same.</description></item>
-        /// <item><description>After a replication pair is added to a replication pair-consistent group, the original Recovery Point Object (RPO) of the pair becomes invalid. Data is then replicated based on the RPO of the group.</description></item>
+        /// <item><description>For the regions where consistent replication groups are supported, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Consistent replication groups support asynchronous disaster recovery across zones within the same region or across regions.</description></item>
+        /// <item><description>You can add a replication pair to a consistent replication group only if the data replication direction of the replication pair is the same as that of the consistent replication group. This means the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>After a replication pair is added to a consistent replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and replication is performed based on the RPO of the consistent replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1792,19 +2159,19 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a replication pair-consistent group.</para>
+        /// <para>Creates a consistent replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation Description</h2>
-        /// <para>Replication pair-consistent groups help you manage asynchronous replication for multiple disks in disaster recovery scenarios. You can centrally manage operations for these disks. The groups ensure that data on all disks can be recovered to the same point in time. This provides disaster recovery protection for one or more instances.
-        /// When you create a replication pair-consistent group, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Consistent replication groups allow you to centrally manage and operate asynchronous replication across multiple cloud disks in disaster recovery scenarios for business systems. They also ensure that data on multiple cloud disks within the same replication group can be restored to the same point in time, providing instance-level or multi-instance-level disaster recovery protection.
+        /// When you create a consistent replication group, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support replication pair-consistent groups, see <a href="https://help.aliyun.com/document_detail/314563.html">Async replication overview</a>.</description></item>
-        /// <item><description>Replication pair-consistent groups support asynchronous disaster recovery across zones in the same region or across regions.</description></item>
-        /// <item><description>A replication pair can be added to a replication pair-consistent group only if the pair and the group have the same data replication direction. This means their production regions, production zones, disaster recovery regions, and disaster recovery zones must be the same.</description></item>
-        /// <item><description>After a replication pair is added to a replication pair-consistent group, the original Recovery Point Object (RPO) of the pair becomes invalid. Data is then replicated based on the RPO of the group.</description></item>
+        /// <item><description>For the regions where consistent replication groups are supported, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Consistent replication groups support asynchronous disaster recovery across zones within the same region or across regions.</description></item>
+        /// <item><description>You can add a replication pair to a consistent replication group only if the data replication direction of the replication pair is the same as that of the consistent replication group. This means the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</description></item>
+        /// <item><description>After a replication pair is added to a consistent replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and replication is performed based on the RPO of the consistent replication group.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1823,22 +2190,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a disk replication pair.</para>
+        /// <para>Creates an asynchronous replication relationship for cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
-        /// <para>&lt;props=&quot;china&quot;&gt;
-        /// Asynchronous replication is a feature that provides cross-region data protection using the data replication capabilities of Elastic Block Storage. The feature asynchronously replicates data from a disk in one region to another disk in a different region to provide cross-region disaster recovery and backup for your data. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. For more information about the feature notes and billing, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>. The asynchronous replication feature is billed for bandwidth on a subscription basis. Pay-as-you-go billing for traffic is also supported.
-        /// &lt;props=&quot;intl&quot;&gt;
-        /// Async replication is a feature that provides cross-region data protection based on the data replication capabilities of Elastic Block Storage (EBS). The feature asynchronously replicates data from a disk in one region to a disk in another region for disaster recovery. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. The async replication feature is billed for bandwidth on a subscription basis.
-        /// Currently, the asynchronous replication feature is available only for Enhanced SSD (ESSD) disks and has certain limitations.
-        /// Before you create a replication pair, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>&lt;props=&quot;china&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. For more information about the precautions and billing of this feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method and also supports charging traffic fees to the payer based on the pay-as-you-go billing method.
+        /// &lt;props=&quot;intl&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method.
+        /// Currently, the asynchronous replication feature supports only Enhanced SSDs (ESSDs), and cloud disk features are subject to certain limits.
+        /// Before you create an asynchronous replication relationship, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Prepare a source disk (primary disk) and a destination disk (secondary disk). The source disk is the disk that you want to protect with disaster recovery, and the destination disk is the replication target. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create the disks.</description></item>
-        /// <item><description>The secondary disk must be in a different region from the primary disk. For more information about the regions that support asynchronous replication, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>.</description></item>
-        /// <item><description>This operation creates a replication pair between the primary and secondary disks. After you create the pair, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate it. Activating the replication pair starts the periodic, cross-region data replication from the primary disk to the secondary disk.</description></item>
+        /// <item><description>The source cloud disk (primary disk in the replication relationship) that requires disaster recovery is prepared, and the destination cloud disk (secondary disk in the replication relationship) is created. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create a cloud disk.</description></item>
+        /// <item><description>The region of the secondary disk must be different from that of the primary disk. For more information about the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>.</description></item>
+        /// <item><description>Calling this operation only creates an asynchronous replication relationship between the primary and secondary disks. After the relationship is created, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate the asynchronous replication feature. This enables cross-region asynchronous replication of data from the primary disk to the secondary disk on a periodic basis.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1945,22 +2310,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a disk replication pair.</para>
+        /// <para>Creates an asynchronous replication relationship for cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
-        /// <para>&lt;props=&quot;china&quot;&gt;
-        /// Asynchronous replication is a feature that provides cross-region data protection using the data replication capabilities of Elastic Block Storage. The feature asynchronously replicates data from a disk in one region to another disk in a different region to provide cross-region disaster recovery and backup for your data. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. For more information about the feature notes and billing, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>. The asynchronous replication feature is billed for bandwidth on a subscription basis. Pay-as-you-go billing for traffic is also supported.
-        /// &lt;props=&quot;intl&quot;&gt;
-        /// Async replication is a feature that provides cross-region data protection based on the data replication capabilities of Elastic Block Storage (EBS). The feature asynchronously replicates data from a disk in one region to a disk in another region for disaster recovery. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. The async replication feature is billed for bandwidth on a subscription basis.
-        /// Currently, the asynchronous replication feature is available only for Enhanced SSD (ESSD) disks and has certain limitations.
-        /// Before you create a replication pair, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>&lt;props=&quot;china&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. For more information about the precautions and billing of this feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method and also supports charging traffic fees to the payer based on the pay-as-you-go billing method.
+        /// &lt;props=&quot;intl&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method.
+        /// Currently, the asynchronous replication feature supports only Enhanced SSDs (ESSDs), and cloud disk features are subject to certain limits.
+        /// Before you create an asynchronous replication relationship, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Prepare a source disk (primary disk) and a destination disk (secondary disk). The source disk is the disk that you want to protect with disaster recovery, and the destination disk is the replication target. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create the disks.</description></item>
-        /// <item><description>The secondary disk must be in a different region from the primary disk. For more information about the regions that support asynchronous replication, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>.</description></item>
-        /// <item><description>This operation creates a replication pair between the primary and secondary disks. After you create the pair, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate it. Activating the replication pair starts the periodic, cross-region data replication from the primary disk to the secondary disk.</description></item>
+        /// <item><description>The source cloud disk (primary disk in the replication relationship) that requires disaster recovery is prepared, and the destination cloud disk (secondary disk in the replication relationship) is created. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create a cloud disk.</description></item>
+        /// <item><description>The region of the secondary disk must be different from that of the primary disk. For more information about the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>.</description></item>
+        /// <item><description>Calling this operation only creates an asynchronous replication relationship between the primary and secondary disks. After the relationship is created, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate the asynchronous replication feature. This enables cross-region asynchronous replication of data from the primary disk to the secondary disk on a periodic basis.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2067,22 +2430,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a disk replication pair.</para>
+        /// <para>Creates an asynchronous replication relationship for cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
-        /// <para>&lt;props=&quot;china&quot;&gt;
-        /// Asynchronous replication is a feature that provides cross-region data protection using the data replication capabilities of Elastic Block Storage. The feature asynchronously replicates data from a disk in one region to another disk in a different region to provide cross-region disaster recovery and backup for your data. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. For more information about the feature notes and billing, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>. The asynchronous replication feature is billed for bandwidth on a subscription basis. Pay-as-you-go billing for traffic is also supported.
-        /// &lt;props=&quot;intl&quot;&gt;
-        /// Async replication is a feature that provides cross-region data protection based on the data replication capabilities of Elastic Block Storage (EBS). The feature asynchronously replicates data from a disk in one region to a disk in another region for disaster recovery. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. The async replication feature is billed for bandwidth on a subscription basis.
-        /// Currently, the asynchronous replication feature is available only for Enhanced SSD (ESSD) disks and has certain limitations.
-        /// Before you create a replication pair, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>&lt;props=&quot;china&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. For more information about the precautions and billing of this feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method and also supports charging traffic fees to the payer based on the pay-as-you-go billing method.
+        /// &lt;props=&quot;intl&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method.
+        /// Currently, the asynchronous replication feature supports only Enhanced SSDs (ESSDs), and cloud disk features are subject to certain limits.
+        /// Before you create an asynchronous replication relationship, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Prepare a source disk (primary disk) and a destination disk (secondary disk). The source disk is the disk that you want to protect with disaster recovery, and the destination disk is the replication target. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create the disks.</description></item>
-        /// <item><description>The secondary disk must be in a different region from the primary disk. For more information about the regions that support asynchronous replication, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>.</description></item>
-        /// <item><description>This operation creates a replication pair between the primary and secondary disks. After you create the pair, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate it. Activating the replication pair starts the periodic, cross-region data replication from the primary disk to the secondary disk.</description></item>
+        /// <item><description>The source cloud disk (primary disk in the replication relationship) that requires disaster recovery is prepared, and the destination cloud disk (secondary disk in the replication relationship) is created. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create a cloud disk.</description></item>
+        /// <item><description>The region of the secondary disk must be different from that of the primary disk. For more information about the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>.</description></item>
+        /// <item><description>Calling this operation only creates an asynchronous replication relationship between the primary and secondary disks. After the relationship is created, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate the asynchronous replication feature. This enables cross-region asynchronous replication of data from the primary disk to the secondary disk on a periodic basis.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2101,22 +2462,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a disk replication pair.</para>
+        /// <para>Creates an asynchronous replication relationship for cloud disks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
-        /// <para>&lt;props=&quot;china&quot;&gt;
-        /// Asynchronous replication is a feature that provides cross-region data protection using the data replication capabilities of Elastic Block Storage. The feature asynchronously replicates data from a disk in one region to another disk in a different region to provide cross-region disaster recovery and backup for your data. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. For more information about the feature notes and billing, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>. The asynchronous replication feature is billed for bandwidth on a subscription basis. Pay-as-you-go billing for traffic is also supported.
-        /// &lt;props=&quot;intl&quot;&gt;
-        /// Async replication is a feature that provides cross-region data protection based on the data replication capabilities of Elastic Block Storage (EBS). The feature asynchronously replicates data from a disk in one region to a disk in another region for disaster recovery. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. The async replication feature is billed for bandwidth on a subscription basis.
-        /// Currently, the asynchronous replication feature is available only for Enhanced SSD (ESSD) disks and has certain limitations.
-        /// Before you create a replication pair, note the following:</para>
+        /// <h2>Operation description</h2>
+        /// <para>&lt;props=&quot;china&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. For more information about the precautions and billing of this feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method and also supports charging traffic fees to the payer based on the pay-as-you-go billing method.
+        /// &lt;props=&quot;intl&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method.
+        /// Currently, the asynchronous replication feature supports only Enhanced SSDs (ESSDs), and cloud disk features are subject to certain limits.
+        /// Before you create an asynchronous replication relationship, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Prepare a source disk (primary disk) and a destination disk (secondary disk). The source disk is the disk that you want to protect with disaster recovery, and the destination disk is the replication target. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create the disks.</description></item>
-        /// <item><description>The secondary disk must be in a different region from the primary disk. For more information about the regions that support asynchronous replication, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>.</description></item>
-        /// <item><description>This operation creates a replication pair between the primary and secondary disks. After you create the pair, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate it. Activating the replication pair starts the periodic, cross-region data replication from the primary disk to the secondary disk.</description></item>
+        /// <item><description>The source cloud disk (primary disk in the replication relationship) that requires disaster recovery is prepared, and the destination cloud disk (secondary disk in the replication relationship) is created. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create a cloud disk.</description></item>
+        /// <item><description>The region of the secondary disk must be different from that of the primary disk. For more information about the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>.</description></item>
+        /// <item><description>Calling this operation only creates an asynchronous replication relationship between the primary and secondary disks. After the relationship is created, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate the asynchronous replication feature. This enables cross-region asynchronous replication of data from the primary disk to the secondary disk on a periodic basis.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2135,7 +2494,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an enterprise-level snapshot policy by calling CreateEnterpriseSnapshotPolicy.</para>
+        /// <para>Creates an enterprise-level snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2247,7 +2606,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an enterprise-level snapshot policy by calling CreateEnterpriseSnapshotPolicy.</para>
+        /// <para>Creates an enterprise-level snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2359,7 +2718,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an enterprise-level snapshot policy by calling CreateEnterpriseSnapshotPolicy.</para>
+        /// <para>Creates an enterprise-level snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2377,7 +2736,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an enterprise-level snapshot policy by calling CreateEnterpriseSnapshotPolicy.</para>
+        /// <para>Creates an enterprise-level snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2395,7 +2754,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an application using the centralized role.</para>
+        /// <para>Deletes an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2449,7 +2808,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an application using the centralized role.</para>
+        /// <para>Deletes an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2503,7 +2862,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an application using the centralized role.</para>
+        /// <para>Deletes an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2521,7 +2880,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an application using the centralized role.</para>
+        /// <para>Deletes an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2539,16 +2898,156 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a replication pair-consistent group.</para>
+        /// <para>Releases a DiskPool instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDiskPoolResponse
+        /// </returns>
+        public DeleteDiskPoolResponse DeleteDiskPoolWithOptions(DeleteDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                body["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDiskPoolResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Releases a DiskPool instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDiskPoolResponse
+        /// </returns>
+        public async Task<DeleteDiskPoolResponse> DeleteDiskPoolWithOptionsAsync(DeleteDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                body["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteDiskPoolResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Releases a DiskPool instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDiskPoolResponse
+        /// </returns>
+        public DeleteDiskPoolResponse DeleteDiskPool(DeleteDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteDiskPoolWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Releases a DiskPool instance.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteDiskPoolResponse
+        /// </returns>
+        public async Task<DeleteDiskPoolResponse> DeleteDiskPoolAsync(DeleteDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteDiskPoolWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Before you can delete a replication pair-consistent group, make sure that no replication pairs exist in the group.</description></item>
-        /// <item><description>The replication pair-consistent group that you want to delete must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failovered</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Before deleting a consistency replication group, ensure that all replication pairs are removed from the group.</description></item>
+        /// <item><description>The consistency replication group must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failover Completed</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2599,16 +3098,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a replication pair-consistent group.</para>
+        /// <para>Deletes a consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Before you can delete a replication pair-consistent group, make sure that no replication pairs exist in the group.</description></item>
-        /// <item><description>The replication pair-consistent group that you want to delete must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failovered</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Before deleting a consistency replication group, ensure that all replication pairs are removed from the group.</description></item>
+        /// <item><description>The consistency replication group must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failover Completed</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2659,16 +3158,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a replication pair-consistent group.</para>
+        /// <para>Deletes a consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Before you can delete a replication pair-consistent group, make sure that no replication pairs exist in the group.</description></item>
-        /// <item><description>The replication pair-consistent group that you want to delete must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failovered</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Before deleting a consistency replication group, ensure that all replication pairs are removed from the group.</description></item>
+        /// <item><description>The consistency replication group must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failover Completed</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2687,16 +3186,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a replication pair-consistent group.</para>
+        /// <para>Deletes a consistency replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Before you can delete a replication pair-consistent group, make sure that no replication pairs exist in the group.</description></item>
-        /// <item><description>The replication pair-consistent group that you want to delete must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failovered</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
+        /// <item><description>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>Before deleting a consistency replication group, ensure that all replication pairs are removed from the group.</description></item>
+        /// <item><description>The consistency replication group must be in the <b>Created</b> (<c>created</c>), <b>Creation Failed</b> (<c>create_failed</c>), <b>Stopped</b> (<c>stopped</c>), <b>Failover Completed</b> (<c>failovered</c>), <b>Deleting</b> (<c>deleting</c>), <b>Deletion Failed</b> (<c>delete_failed</c>), or <b>Invalid</b> (<c>invalid</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2715,16 +3214,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes replication pairs.</para>
+        /// <para>Deletes an asynchronous replication relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which async replication is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Only replication pairs that are in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state can be deleted. This operation deletes only replication pairs. The primary and secondary disks in the deleted replication pairs are retained.</description></item>
-        /// <item><description>To delete a replication pair, you must call this operation in the region where the primary disk is located. After the replication pair is deleted, the functionality limits are lifted from the primary and secondary disks. For example, you can attach the secondary disk, resize the disk, or read data from or write data to the disk.</description></item>
+        /// <item><description>For the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>You can delete an asynchronous replication relationship only when it is in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state. Deleting an asynchronous replication relationship removes only the relationship. The cloud disk resources corresponding to the primary and secondary disks are retained.</description></item>
+        /// <item><description>You must perform the deletion operation in the region where the primary disk resides. After the asynchronous replication relationship is deleted, the restrictions on the primary and secondary disks are lifted. For example, you can perform operations such as mounting, reading, writing, and resizing on the secondary disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2775,16 +3274,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes replication pairs.</para>
+        /// <para>Deletes an asynchronous replication relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which async replication is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Only replication pairs that are in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state can be deleted. This operation deletes only replication pairs. The primary and secondary disks in the deleted replication pairs are retained.</description></item>
-        /// <item><description>To delete a replication pair, you must call this operation in the region where the primary disk is located. After the replication pair is deleted, the functionality limits are lifted from the primary and secondary disks. For example, you can attach the secondary disk, resize the disk, or read data from or write data to the disk.</description></item>
+        /// <item><description>For the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>You can delete an asynchronous replication relationship only when it is in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state. Deleting an asynchronous replication relationship removes only the relationship. The cloud disk resources corresponding to the primary and secondary disks are retained.</description></item>
+        /// <item><description>You must perform the deletion operation in the region where the primary disk resides. After the asynchronous replication relationship is deleted, the restrictions on the primary and secondary disks are lifted. For example, you can perform operations such as mounting, reading, writing, and resizing on the secondary disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2835,16 +3334,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes replication pairs.</para>
+        /// <para>Deletes an asynchronous replication relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which async replication is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Only replication pairs that are in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state can be deleted. This operation deletes only replication pairs. The primary and secondary disks in the deleted replication pairs are retained.</description></item>
-        /// <item><description>To delete a replication pair, you must call this operation in the region where the primary disk is located. After the replication pair is deleted, the functionality limits are lifted from the primary and secondary disks. For example, you can attach the secondary disk, resize the disk, or read data from or write data to the disk.</description></item>
+        /// <item><description>For the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>You can delete an asynchronous replication relationship only when it is in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state. Deleting an asynchronous replication relationship removes only the relationship. The cloud disk resources corresponding to the primary and secondary disks are retained.</description></item>
+        /// <item><description>You must perform the deletion operation in the region where the primary disk resides. After the asynchronous replication relationship is deleted, the restrictions on the primary and secondary disks are lifted. For example, you can perform operations such as mounting, reading, writing, and resizing on the secondary disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2863,16 +3362,16 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes replication pairs.</para>
+        /// <para>Deletes an asynchronous replication relationship.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which async replication is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>Only replication pairs that are in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state can be deleted. This operation deletes only replication pairs. The primary and secondary disks in the deleted replication pairs are retained.</description></item>
-        /// <item><description>To delete a replication pair, you must call this operation in the region where the primary disk is located. After the replication pair is deleted, the functionality limits are lifted from the primary and secondary disks. For example, you can attach the secondary disk, resize the disk, or read data from or write data to the disk.</description></item>
+        /// <item><description>For the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>You can delete an asynchronous replication relationship only when it is in the <b>Stopped</b> (<c>stopped</c>), <b>Invalid</b> (<c>invalid</c>), or <b>Failovered</b> (<c>failovered</c>) state. Deleting an asynchronous replication relationship removes only the relationship. The cloud disk resources corresponding to the primary and secondary disks are retained.</description></item>
+        /// <item><description>You must perform the deletion operation in the region where the primary disk resides. After the asynchronous replication relationship is deleted, the restrictions on the primary and secondary disks are lifted. For example, you can perform operations such as mounting, reading, writing, and resizing on the secondary disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2891,7 +3390,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a enterprise-level snapshot policy.</para>
+        /// <para>Deletes an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2941,7 +3440,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a enterprise-level snapshot policy.</para>
+        /// <para>Deletes an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2991,7 +3490,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a enterprise-level snapshot policy.</para>
+        /// <para>Deletes an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3009,7 +3508,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete a enterprise-level snapshot policy.</para>
+        /// <para>Deletes an enterprise snapshot policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3027,13 +3526,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application information as a centralized role.</para>
+        /// <para>Queries application information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
-        /// <para>Queries the tag keys and values of cloud disks and snapshots contained in a user-defined application. You can use filterTagKey to narrow the query scope.</para>
+        /// <para>Queries the tag keys and values of the cloud disks and snapshots contained in user-defined applications. You can use filterTagKey to narrow the query scope.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3091,13 +3590,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application information as a centralized role.</para>
+        /// <para>Queries application information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
-        /// <para>Queries the tag keys and values of cloud disks and snapshots contained in a user-defined application. You can use filterTagKey to narrow the query scope.</para>
+        /// <para>Queries the tag keys and values of the cloud disks and snapshots contained in user-defined applications. You can use filterTagKey to narrow the query scope.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3155,13 +3654,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application information as a centralized role.</para>
+        /// <para>Queries application information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
-        /// <para>Queries the tag keys and values of cloud disks and snapshots contained in a user-defined application. You can use filterTagKey to narrow the query scope.</para>
+        /// <para>Queries the tag keys and values of the cloud disks and snapshots contained in user-defined applications. You can use filterTagKey to narrow the query scope.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3179,13 +3678,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries application information as a centralized role.</para>
+        /// <para>Queries application information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Operation description</h2>
-        /// <para>Queries the tag keys and values of cloud disks and snapshots contained in a user-defined application. You can use filterTagKey to narrow the query scope.</para>
+        /// <para>Queries the tag keys and values of the cloud disks and snapshots contained in user-defined applications. You can use filterTagKey to narrow the query scope.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3203,20 +3702,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about one or more cloud disks that you have created in a dedicated block storage cluster.</para>
+        /// <para>Queries the details of one or more cloud disks in a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following two methods are supported to view returned data:<list type="bullet">
-        /// <item><description>Method 1: Use <c>NextToken</c> to set a query token. Set its value to the <c>NextToken</c> value returned by the previous call to DescribeDisks, and use <c>MaxResults</c> to set the maximum number of entries per page.</description></item>
-        /// <item><description>Method 2: Use <c>PageSize</c> to set the number of entries per page, and use <c>PageNumber</c> to set the page number.
-        /// You can use only one of the preceding methods. When a large number of entries are returned, we recommend that you use Method 1. If you set <c>NextToken</c>, the <c>PageSize</c> and <c>PageNumber</c> request parameters do not take effect, and <c>TotalCount</c> in the returned data is invalid.</description></item>
+        /// <item><description>You can use one of the following methods to view the returned data:<list type="bullet">
+        /// <item><description>Method 1: Set the query token by using <c>NextToken</c>. The value is the <c>NextToken</c> parameter value returned from the previous call to DescribeDisks. Then, set the maximum number of entries per page by using <c>MaxResults</c>.</description></item>
+        /// <item><description>Method 2: Set the number of entries per page by using <c>PageSize</c>, and then set the page number by using <c>PageNumber</c>.
+        /// You can use only one of the preceding methods. Use Method 1 when a large number of entries are returned. If <c>NextToken</c> is specified, the <c>PageSize</c> and <c>PageNumber</c> request parameters become invalid, and the <c>TotalCount</c> value in the response is invalid.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Cloud disks with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of a cloud disk based on the <c>Attachment</c> list in the response.
-        /// When you invoke an API operation by using Cloud Assistant CLI, specify request parameters of different data types in the required formats. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">Parameter format of CLI</a>.</description></item>
+        /// <item><description>A cloud disk with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the <c>Attachment</c> list in the response.
+        /// When you invoke API operations by using Cloud Assistant CLI, request parameter values of different data types must meet format requirements. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">CLI parameter formats</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3271,20 +3770,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about one or more cloud disks that you have created in a dedicated block storage cluster.</para>
+        /// <para>Queries the details of one or more cloud disks in a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following two methods are supported to view returned data:<list type="bullet">
-        /// <item><description>Method 1: Use <c>NextToken</c> to set a query token. Set its value to the <c>NextToken</c> value returned by the previous call to DescribeDisks, and use <c>MaxResults</c> to set the maximum number of entries per page.</description></item>
-        /// <item><description>Method 2: Use <c>PageSize</c> to set the number of entries per page, and use <c>PageNumber</c> to set the page number.
-        /// You can use only one of the preceding methods. When a large number of entries are returned, we recommend that you use Method 1. If you set <c>NextToken</c>, the <c>PageSize</c> and <c>PageNumber</c> request parameters do not take effect, and <c>TotalCount</c> in the returned data is invalid.</description></item>
+        /// <item><description>You can use one of the following methods to view the returned data:<list type="bullet">
+        /// <item><description>Method 1: Set the query token by using <c>NextToken</c>. The value is the <c>NextToken</c> parameter value returned from the previous call to DescribeDisks. Then, set the maximum number of entries per page by using <c>MaxResults</c>.</description></item>
+        /// <item><description>Method 2: Set the number of entries per page by using <c>PageSize</c>, and then set the page number by using <c>PageNumber</c>.
+        /// You can use only one of the preceding methods. Use Method 1 when a large number of entries are returned. If <c>NextToken</c> is specified, the <c>PageSize</c> and <c>PageNumber</c> request parameters become invalid, and the <c>TotalCount</c> value in the response is invalid.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Cloud disks with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of a cloud disk based on the <c>Attachment</c> list in the response.
-        /// When you invoke an API operation by using Cloud Assistant CLI, specify request parameters of different data types in the required formats. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">Parameter format of CLI</a>.</description></item>
+        /// <item><description>A cloud disk with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the <c>Attachment</c> list in the response.
+        /// When you invoke API operations by using Cloud Assistant CLI, request parameter values of different data types must meet format requirements. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">CLI parameter formats</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3339,20 +3838,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about one or more cloud disks that you have created in a dedicated block storage cluster.</para>
+        /// <para>Queries the details of one or more cloud disks in a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following two methods are supported to view returned data:<list type="bullet">
-        /// <item><description>Method 1: Use <c>NextToken</c> to set a query token. Set its value to the <c>NextToken</c> value returned by the previous call to DescribeDisks, and use <c>MaxResults</c> to set the maximum number of entries per page.</description></item>
-        /// <item><description>Method 2: Use <c>PageSize</c> to set the number of entries per page, and use <c>PageNumber</c> to set the page number.
-        /// You can use only one of the preceding methods. When a large number of entries are returned, we recommend that you use Method 1. If you set <c>NextToken</c>, the <c>PageSize</c> and <c>PageNumber</c> request parameters do not take effect, and <c>TotalCount</c> in the returned data is invalid.</description></item>
+        /// <item><description>You can use one of the following methods to view the returned data:<list type="bullet">
+        /// <item><description>Method 1: Set the query token by using <c>NextToken</c>. The value is the <c>NextToken</c> parameter value returned from the previous call to DescribeDisks. Then, set the maximum number of entries per page by using <c>MaxResults</c>.</description></item>
+        /// <item><description>Method 2: Set the number of entries per page by using <c>PageSize</c>, and then set the page number by using <c>PageNumber</c>.
+        /// You can use only one of the preceding methods. Use Method 1 when a large number of entries are returned. If <c>NextToken</c> is specified, the <c>PageSize</c> and <c>PageNumber</c> request parameters become invalid, and the <c>TotalCount</c> value in the response is invalid.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Cloud disks with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of a cloud disk based on the <c>Attachment</c> list in the response.
-        /// When you invoke an API operation by using Cloud Assistant CLI, specify request parameters of different data types in the required formats. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">Parameter format of CLI</a>.</description></item>
+        /// <item><description>A cloud disk with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the <c>Attachment</c> list in the response.
+        /// When you invoke API operations by using Cloud Assistant CLI, request parameter values of different data types must meet format requirements. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">CLI parameter formats</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3371,20 +3870,20 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about one or more cloud disks that you have created in a dedicated block storage cluster.</para>
+        /// <para>Queries the details of one or more cloud disks in a dedicated block storage cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The following two methods are supported to view returned data:<list type="bullet">
-        /// <item><description>Method 1: Use <c>NextToken</c> to set a query token. Set its value to the <c>NextToken</c> value returned by the previous call to DescribeDisks, and use <c>MaxResults</c> to set the maximum number of entries per page.</description></item>
-        /// <item><description>Method 2: Use <c>PageSize</c> to set the number of entries per page, and use <c>PageNumber</c> to set the page number.
-        /// You can use only one of the preceding methods. When a large number of entries are returned, we recommend that you use Method 1. If you set <c>NextToken</c>, the <c>PageSize</c> and <c>PageNumber</c> request parameters do not take effect, and <c>TotalCount</c> in the returned data is invalid.</description></item>
+        /// <item><description>You can use one of the following methods to view the returned data:<list type="bullet">
+        /// <item><description>Method 1: Set the query token by using <c>NextToken</c>. The value is the <c>NextToken</c> parameter value returned from the previous call to DescribeDisks. Then, set the maximum number of entries per page by using <c>MaxResults</c>.</description></item>
+        /// <item><description>Method 2: Set the number of entries per page by using <c>PageSize</c>, and then set the page number by using <c>PageNumber</c>.
+        /// You can use only one of the preceding methods. Use Method 1 when a large number of entries are returned. If <c>NextToken</c> is specified, the <c>PageSize</c> and <c>PageNumber</c> request parameters become invalid, and the <c>TotalCount</c> value in the response is invalid.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Cloud disks with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of a cloud disk based on the <c>Attachment</c> list in the response.
-        /// When you invoke an API operation by using Cloud Assistant CLI, specify request parameters of different data types in the required formats. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">Parameter format of CLI</a>.</description></item>
+        /// <item><description>A cloud disk with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the <c>Attachment</c> list in the response.
+        /// When you invoke API operations by using Cloud Assistant CLI, request parameter values of different data types must meet format requirements. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">CLI parameter formats</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3403,18 +3902,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries dedicated clusters.</para>
+        /// <para>Queries dedicated block storage clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <remarks>
-        /// <para> The Dedicated Block Storage Cluster feature is available only in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
+        /// <para>The dedicated block storage cluster feature is currently supported in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are included in the filter conditions.</description></item>
-        /// <item><description>We recommend that you use NextToken and MaxResults to perform paged queries. We recommend that you use MaxResults to specify the maximum number of entries to return in each request. The return value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. When you call the DescribeDedicatedBlockStorageClusters operation to retrieve a new page of results, set NextToken to the NextToken value that is returned in the previous call and specify MaxResults to limit the number of entries returned.</description></item>
+        /// <item><description>Request parameters act as filters and use the logical AND operator. If a parameter is empty, the filter does not take effect.</description></item>
+        /// <item><description>When performing a paging query, we recommend that you use the MaxResults and NextToken parameters. Instructions: When querying the first page of a paging query, you only need to configure the Settings for MaxResults to limit the number of returned entries. The NextToken value in the response serves as the token for querying subsequent pages. When querying subsequent pages, set the NextToken parameter to the NextToken value obtained from the previous response, and configure the Settings for MaxResults to limit the number of returned entries.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3503,18 +4002,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries dedicated clusters.</para>
+        /// <para>Queries dedicated block storage clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <remarks>
-        /// <para> The Dedicated Block Storage Cluster feature is available only in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
+        /// <para>The dedicated block storage cluster feature is currently supported in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are included in the filter conditions.</description></item>
-        /// <item><description>We recommend that you use NextToken and MaxResults to perform paged queries. We recommend that you use MaxResults to specify the maximum number of entries to return in each request. The return value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. When you call the DescribeDedicatedBlockStorageClusters operation to retrieve a new page of results, set NextToken to the NextToken value that is returned in the previous call and specify MaxResults to limit the number of entries returned.</description></item>
+        /// <item><description>Request parameters act as filters and use the logical AND operator. If a parameter is empty, the filter does not take effect.</description></item>
+        /// <item><description>When performing a paging query, we recommend that you use the MaxResults and NextToken parameters. Instructions: When querying the first page of a paging query, you only need to configure the Settings for MaxResults to limit the number of returned entries. The NextToken value in the response serves as the token for querying subsequent pages. When querying subsequent pages, set the NextToken parameter to the NextToken value obtained from the previous response, and configure the Settings for MaxResults to limit the number of returned entries.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3603,18 +4102,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries dedicated clusters.</para>
+        /// <para>Queries dedicated block storage clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <remarks>
-        /// <para> The Dedicated Block Storage Cluster feature is available only in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
+        /// <para>The dedicated block storage cluster feature is currently supported in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are included in the filter conditions.</description></item>
-        /// <item><description>We recommend that you use NextToken and MaxResults to perform paged queries. We recommend that you use MaxResults to specify the maximum number of entries to return in each request. The return value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. When you call the DescribeDedicatedBlockStorageClusters operation to retrieve a new page of results, set NextToken to the NextToken value that is returned in the previous call and specify MaxResults to limit the number of entries returned.</description></item>
+        /// <item><description>Request parameters act as filters and use the logical AND operator. If a parameter is empty, the filter does not take effect.</description></item>
+        /// <item><description>When performing a paging query, we recommend that you use the MaxResults and NextToken parameters. Instructions: When querying the first page of a paging query, you only need to configure the Settings for MaxResults to limit the number of returned entries. The NextToken value in the response serves as the token for querying subsequent pages. When querying subsequent pages, set the NextToken parameter to the NextToken value obtained from the previous response, and configure the Settings for MaxResults to limit the number of returned entries.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3633,18 +4132,18 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries dedicated clusters.</para>
+        /// <para>Queries dedicated block storage clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <remarks>
-        /// <para> The Dedicated Block Storage Cluster feature is available only in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
+        /// <para>The dedicated block storage cluster feature is currently supported in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are included in the filter conditions.</description></item>
-        /// <item><description>We recommend that you use NextToken and MaxResults to perform paged queries. We recommend that you use MaxResults to specify the maximum number of entries to return in each request. The return value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. When you call the DescribeDedicatedBlockStorageClusters operation to retrieve a new page of results, set NextToken to the NextToken value that is returned in the previous call and specify MaxResults to limit the number of entries returned.</description></item>
+        /// <item><description>Request parameters act as filters and use the logical AND operator. If a parameter is empty, the filter does not take effect.</description></item>
+        /// <item><description>When performing a paging query, we recommend that you use the MaxResults and NextToken parameters. Instructions: When querying the first page of a paging query, you only need to configure the Settings for MaxResults to limit the number of returned entries. The NextToken value in the response serves as the token for querying subsequent pages. When querying subsequent pages, set the NextToken parameter to the NextToken value obtained from the previous response, and configure the Settings for MaxResults to limit the number of returned entries.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3855,16 +4354,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries fine-grained monitoring data of a disk.</para>
+        /// <para>Queries the second-level monitoring data of a single cloud disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>CloudLens for EBS is in invitational preview in the China (Hangzhou), China (Shanghai), China (Zhangjiakou), China (Shenzhen), and China (Hong Kong) regions. To use the feature, <a href="https://workorder-intl.console.aliyun.com/#/ticket/createIndex">submit a ticket</a>.</description></item>
-        /// <item><description>Up to 400 monitoring data entries can be returned at a time. An error is returned if the value calculated based on the following formula is greater than 400: <c>(EndTime - StartTime)/Period</c>.</description></item>
-        /// <item><description>You can query the monitoring data collected in the last three days. An error is returned if the time specified by <c>StartTime</c> is more than three days prior to the current time.</description></item>
+        /// <item><description>A single query returns a maximum of 400 data entries. The value of <c>(EndTime - StartTime) / Period</c> cannot exceed 400.</description></item>
+        /// <item><description>A single query can retrieve monitoring data from the last three days. The time specified by <c>StartTime</c> cannot be more than three days earlier than the current time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3927,16 +4425,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries fine-grained monitoring data of a disk.</para>
+        /// <para>Queries the second-level monitoring data of a single cloud disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>CloudLens for EBS is in invitational preview in the China (Hangzhou), China (Shanghai), China (Zhangjiakou), China (Shenzhen), and China (Hong Kong) regions. To use the feature, <a href="https://workorder-intl.console.aliyun.com/#/ticket/createIndex">submit a ticket</a>.</description></item>
-        /// <item><description>Up to 400 monitoring data entries can be returned at a time. An error is returned if the value calculated based on the following formula is greater than 400: <c>(EndTime - StartTime)/Period</c>.</description></item>
-        /// <item><description>You can query the monitoring data collected in the last three days. An error is returned if the time specified by <c>StartTime</c> is more than three days prior to the current time.</description></item>
+        /// <item><description>A single query returns a maximum of 400 data entries. The value of <c>(EndTime - StartTime) / Period</c> cannot exceed 400.</description></item>
+        /// <item><description>A single query can retrieve monitoring data from the last three days. The time specified by <c>StartTime</c> cannot be more than three days earlier than the current time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3999,16 +4496,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries fine-grained monitoring data of a disk.</para>
+        /// <para>Queries the second-level monitoring data of a single cloud disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>CloudLens for EBS is in invitational preview in the China (Hangzhou), China (Shanghai), China (Zhangjiakou), China (Shenzhen), and China (Hong Kong) regions. To use the feature, <a href="https://workorder-intl.console.aliyun.com/#/ticket/createIndex">submit a ticket</a>.</description></item>
-        /// <item><description>Up to 400 monitoring data entries can be returned at a time. An error is returned if the value calculated based on the following formula is greater than 400: <c>(EndTime - StartTime)/Period</c>.</description></item>
-        /// <item><description>You can query the monitoring data collected in the last three days. An error is returned if the time specified by <c>StartTime</c> is more than three days prior to the current time.</description></item>
+        /// <item><description>A single query returns a maximum of 400 data entries. The value of <c>(EndTime - StartTime) / Period</c> cannot exceed 400.</description></item>
+        /// <item><description>A single query can retrieve monitoring data from the last three days. The time specified by <c>StartTime</c> cannot be more than three days earlier than the current time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4027,16 +4523,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries fine-grained monitoring data of a disk.</para>
+        /// <para>Queries the second-level monitoring data of a single cloud disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>CloudLens for EBS is in invitational preview in the China (Hangzhou), China (Shanghai), China (Zhangjiakou), China (Shenzhen), and China (Hong Kong) regions. To use the feature, <a href="https://workorder-intl.console.aliyun.com/#/ticket/createIndex">submit a ticket</a>.</description></item>
-        /// <item><description>Up to 400 monitoring data entries can be returned at a time. An error is returned if the value calculated based on the following formula is greater than 400: <c>(EndTime - StartTime)/Period</c>.</description></item>
-        /// <item><description>You can query the monitoring data collected in the last three days. An error is returned if the time specified by <c>StartTime</c> is more than three days prior to the current time.</description></item>
+        /// <item><description>A single query returns a maximum of 400 data entries. The value of <c>(EndTime - StartTime) / Period</c> cannot exceed 400.</description></item>
+        /// <item><description>A single query can retrieve monitoring data from the last three days. The time specified by <c>StartTime</c> cannot be more than three days earlier than the current time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4643,7 +5138,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries enterprise-level snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
+        /// <para>Queries enterprise snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4721,7 +5216,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries enterprise-level snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
+        /// <para>Queries enterprise snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4799,7 +5294,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries enterprise-level snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
+        /// <para>Queries enterprise snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4817,7 +5312,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries enterprise-level snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
+        /// <para>Queries enterprise snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4835,7 +5330,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cloud disk risk events.</para>
+        /// <para>Queries risk events for cloud disks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4913,7 +5408,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cloud disk risk events.</para>
+        /// <para>Queries risk events for cloud disks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4991,7 +5486,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cloud disk risk events.</para>
+        /// <para>Queries risk events for cloud disks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5009,7 +5504,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries cloud disk risk events.</para>
+        /// <para>Queries risk events for cloud disks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5291,7 +5786,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring metrics of a resource.</para>
+        /// <para>Queries resource monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -5371,7 +5866,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring metrics of a resource.</para>
+        /// <para>Queries resource monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -5451,7 +5946,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring metrics of a resource.</para>
+        /// <para>Queries resource monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5469,7 +5964,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring metrics of a resource.</para>
+        /// <para>Queries resource monitoring metrics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5487,7 +5982,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery drills that were performed on the replication pair whose secondary disk resides in a specific region.</para>
+        /// <para>Queries the disaster recovery drills initiated for a replication pair when the disk in the current region serves as the secondary disk.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5553,7 +6048,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery drills that were performed on the replication pair whose secondary disk resides in a specific region.</para>
+        /// <para>Queries the disaster recovery drills initiated for a replication pair when the disk in the current region serves as the secondary disk.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5619,7 +6114,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery drills that were performed on the replication pair whose secondary disk resides in a specific region.</para>
+        /// <para>Queries the disaster recovery drills initiated for a replication pair when the disk in the current region serves as the secondary disk.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5637,7 +6132,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the disaster recovery drills that were performed on the replication pair whose secondary disk resides in a specific region.</para>
+        /// <para>Queries the disaster recovery drills initiated for a replication pair when the disk in the current region serves as the secondary disk.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5959,7 +6454,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default configurations of a solution.</para>
+        /// <para>Queries the default configurations of Solutions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6013,7 +6508,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default configurations of a solution.</para>
+        /// <para>Queries the default configurations of Solutions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6067,7 +6562,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default configurations of a solution.</para>
+        /// <para>Queries the default configurations of Solutions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6085,7 +6580,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default configurations of a solution.</para>
+        /// <para>Queries the default configurations of Solutions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6827,6 +7322,146 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the details of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDiskPoolResponse
+        /// </returns>
+        public GetDiskPoolResponse GetDiskPoolWithOptions(GetDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                body["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDiskPoolResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDiskPoolResponse
+        /// </returns>
+        public async Task<GetDiskPoolResponse> GetDiskPoolWithOptionsAsync(GetDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                body["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDiskPoolResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDiskPoolResponse
+        /// </returns>
+        public GetDiskPoolResponse GetDiskPool(GetDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetDiskPoolWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a disk pool.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDiskPoolResponse
+        /// </returns>
+        public async Task<GetDiskPoolResponse> GetDiskPoolAsync(GetDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetDiskPoolWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves a user usage report by report ID using the centralized role.</para>
         /// </summary>
         /// 
@@ -6975,7 +7610,203 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the destination regions and zones that support asynchronous replication for a specified zone.</para>
+        /// <para>Queries the list of DiskPool instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDiskPoolsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDiskPoolsResponse
+        /// </returns>
+        public ListDiskPoolsResponse ListDiskPoolsWithOptions(ListDiskPoolsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolIds))
+            {
+                query["DiskPoolIds"] = request.DiskPoolIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolName))
+            {
+                query["DiskPoolName"] = request.DiskPoolName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                body["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneId))
+            {
+                body["ZoneId"] = request.ZoneId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDiskPools",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDiskPoolsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of DiskPool instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDiskPoolsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDiskPoolsResponse
+        /// </returns>
+        public async Task<ListDiskPoolsResponse> ListDiskPoolsWithOptionsAsync(ListDiskPoolsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolIds))
+            {
+                query["DiskPoolIds"] = request.DiskPoolIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolName))
+            {
+                query["DiskPoolName"] = request.DiskPoolName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                body["Status"] = request.Status;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneId))
+            {
+                body["ZoneId"] = request.ZoneId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDiskPools",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDiskPoolsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of DiskPool instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDiskPoolsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDiskPoolsResponse
+        /// </returns>
+        public ListDiskPoolsResponse ListDiskPools(ListDiskPoolsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListDiskPoolsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of DiskPool instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDiskPoolsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDiskPoolsResponse
+        /// </returns>
+        public async Task<ListDiskPoolsResponse> ListDiskPoolsAsync(ListDiskPoolsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListDiskPoolsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the destination regions and zones supported for asynchronous replication in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7029,7 +7860,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the destination regions and zones that support asynchronous replication for a specified zone.</para>
+        /// <para>Queries the destination regions and zones supported for asynchronous replication in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7083,7 +7914,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the destination regions and zones that support asynchronous replication for a specified zone.</para>
+        /// <para>Queries the destination regions and zones supported for asynchronous replication in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7101,7 +7932,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the destination regions and zones that support asynchronous replication for a specified zone.</para>
+        /// <para>Queries the destination regions and zones supported for asynchronous replication in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7283,16 +8114,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to EBS resources, or queries the IDs and tags of resources in a non-default resource group.</para>
+        /// <para>Queries the tag information bound to one or more Elastic Block Storage (EBS) resources, or queries the resource IDs and tag information in a specified non-default resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify at least one of the following parameters or parameter pairs in a request to determine a query object:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Specify at least one of the following parameters in the request to identify the resources to query:</para>
         /// <list type="bullet">
         /// <item><description><c>ResourceId.N</c></description></item>
-        /// <item><description><c>Tag.N</c> parameter pair (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
-        /// If you set <c>Tag.N</c> and <c>ResourceId.N</c> at the same time, the EBS resources that match both the parameters are returned.</description></item>
+        /// <item><description><c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
+        /// If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the response includes only the EBS resources that meet both conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7355,16 +8187,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to EBS resources, or queries the IDs and tags of resources in a non-default resource group.</para>
+        /// <para>Queries the tag information bound to one or more Elastic Block Storage (EBS) resources, or queries the resource IDs and tag information in a specified non-default resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify at least one of the following parameters or parameter pairs in a request to determine a query object:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Specify at least one of the following parameters in the request to identify the resources to query:</para>
         /// <list type="bullet">
         /// <item><description><c>ResourceId.N</c></description></item>
-        /// <item><description><c>Tag.N</c> parameter pair (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
-        /// If you set <c>Tag.N</c> and <c>ResourceId.N</c> at the same time, the EBS resources that match both the parameters are returned.</description></item>
+        /// <item><description><c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
+        /// If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the response includes only the EBS resources that meet both conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7427,16 +8260,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to EBS resources, or queries the IDs and tags of resources in a non-default resource group.</para>
+        /// <para>Queries the tag information bound to one or more Elastic Block Storage (EBS) resources, or queries the resource IDs and tag information in a specified non-default resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify at least one of the following parameters or parameter pairs in a request to determine a query object:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Specify at least one of the following parameters in the request to identify the resources to query:</para>
         /// <list type="bullet">
         /// <item><description><c>ResourceId.N</c></description></item>
-        /// <item><description><c>Tag.N</c> parameter pair (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
-        /// If you set <c>Tag.N</c> and <c>ResourceId.N</c> at the same time, the EBS resources that match both the parameters are returned.</description></item>
+        /// <item><description><c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
+        /// If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the response includes only the EBS resources that meet both conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7455,16 +8289,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to EBS resources, or queries the IDs and tags of resources in a non-default resource group.</para>
+        /// <para>Queries the tag information bound to one or more Elastic Block Storage (EBS) resources, or queries the resource IDs and tag information in a specified non-default resource group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Specify at least one of the following parameters or parameter pairs in a request to determine a query object:</para>
+        /// <h2>Operation description</h2>
+        /// <para>Specify at least one of the following parameters in the request to identify the resources to query:</para>
         /// <list type="bullet">
         /// <item><description><c>ResourceId.N</c></description></item>
-        /// <item><description><c>Tag.N</c> parameter pair (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
-        /// If you set <c>Tag.N</c> and <c>ResourceId.N</c> at the same time, the EBS resources that match both the parameters are returned.</description></item>
+        /// <item><description><c>Tag.N</c> (<c>Tag.N.Key</c> and <c>Tag.N.Value</c>)
+        /// If you specify both <c>Tag.N</c> and <c>ResourceId.N</c>, the response includes only the EBS resources that meet both conditions.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7483,7 +8318,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an app from a centralized role.</para>
+        /// <para>Modifies an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7561,7 +8396,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an app from a centralized role.</para>
+        /// <para>Modifies an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7639,7 +8474,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an app from a centralized role.</para>
+        /// <para>Modifies an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7657,7 +8492,7 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies an app from a centralized role.</para>
+        /// <para>Modifies an application.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7847,15 +8682,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name, description, or Recovery Point Objective (RPO) of a replication pair-consistent group.</para>
+        /// <para>Modifies the name, description, or recovery point objective (RPO) of a replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support the replication pair-consistent group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication</a>.</description></item>
-        /// <item><description>The replication pair-consistent group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>For the regions supported by the replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>The replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7926,15 +8761,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name, description, or Recovery Point Objective (RPO) of a replication pair-consistent group.</para>
+        /// <para>Modifies the name, description, or recovery point objective (RPO) of a replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support the replication pair-consistent group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication</a>.</description></item>
-        /// <item><description>The replication pair-consistent group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>For the regions supported by the replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>The replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8005,15 +8840,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name, description, or Recovery Point Objective (RPO) of a replication pair-consistent group.</para>
+        /// <para>Modifies the name, description, or recovery point objective (RPO) of a replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support the replication pair-consistent group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication</a>.</description></item>
-        /// <item><description>The replication pair-consistent group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>For the regions supported by the replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>The replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8032,15 +8867,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the name, description, or Recovery Point Objective (RPO) of a replication pair-consistent group.</para>
+        /// <para>Modifies the name, description, or recovery point objective (RPO) of a replication group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions that support the replication pair-consistent group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication</a>.</description></item>
-        /// <item><description>The replication pair-consistent group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>For the regions supported by the replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>The replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8411,12 +9246,12 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the capacity trend data of a dedicated Elastic Block Storage (EBS) cluster within a specific time period, including the available capacity and total capacity.</para>
+        /// <para>Queries the capacity trend data of a dedicated block storage cluster within a specified time range, including the available capacity and total capacity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Period is the time interval between data retrieval points. When set to 60 (minute interval), a maximum of 1440 data points can be returned; when set to 3600 (hour interval), a maximum of 744 data points can be returned; and when set to 86400 (day interval), a maximum of 366 data points can be returned.</para>
+        /// <para>Period is the interval between returned data points. If Period is set to 60 (minute interval), a maximum of 1,440 data points are returned. If Period is set to 3600 (hour interval), a maximum of 744 data points are returned. If Period is set to 86400 (day interval), a maximum of 366 data points are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8480,12 +9315,12 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the capacity trend data of a dedicated Elastic Block Storage (EBS) cluster within a specific time period, including the available capacity and total capacity.</para>
+        /// <para>Queries the capacity trend data of a dedicated block storage cluster within a specified time range, including the available capacity and total capacity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Period is the time interval between data retrieval points. When set to 60 (minute interval), a maximum of 1440 data points can be returned; when set to 3600 (hour interval), a maximum of 744 data points can be returned; and when set to 86400 (day interval), a maximum of 366 data points can be returned.</para>
+        /// <para>Period is the interval between returned data points. If Period is set to 60 (minute interval), a maximum of 1,440 data points are returned. If Period is set to 3600 (hour interval), a maximum of 744 data points are returned. If Period is set to 86400 (day interval), a maximum of 366 data points are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8549,12 +9384,12 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the capacity trend data of a dedicated Elastic Block Storage (EBS) cluster within a specific time period, including the available capacity and total capacity.</para>
+        /// <para>Queries the capacity trend data of a dedicated block storage cluster within a specified time range, including the available capacity and total capacity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Period is the time interval between data retrieval points. When set to 60 (minute interval), a maximum of 1440 data points can be returned; when set to 3600 (hour interval), a maximum of 744 data points can be returned; and when set to 86400 (day interval), a maximum of 366 data points can be returned.</para>
+        /// <para>Period is the interval between returned data points. If Period is set to 60 (minute interval), a maximum of 1,440 data points are returned. If Period is set to 3600 (hour interval), a maximum of 744 data points are returned. If Period is set to 86400 (day interval), a maximum of 366 data points are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8572,12 +9407,12 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the capacity trend data of a dedicated Elastic Block Storage (EBS) cluster within a specific time period, including the available capacity and total capacity.</para>
+        /// <para>Queries the capacity trend data of a dedicated block storage cluster within a specified time range, including the available capacity and total capacity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Period is the time interval between data retrieval points. When set to 60 (minute interval), a maximum of 1440 data points can be returned; when set to 3600 (hour interval), a maximum of 744 data points can be returned; and when set to 86400 (day interval), a maximum of 366 data points can be returned.</para>
+        /// <para>Period is the interval between returned data points. If Period is set to 60 (minute interval), a maximum of 1,440 data points are returned. If Period is set to 3600 (hour interval), a maximum of 744 data points are returned. If Period is set to 86400 (day interval), a maximum of 366 data points are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8775,18 +9610,27 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the reverse replication feature for replication pairs that belong to a replication pair-consistent group. After reverse replication is enabled, data stored on the original secondary disks is replicated to the original primary disks. When a reverse replication is being performed, the primary and secondary sites of the replication pair-consistent group remain unchanged, but data is replicated from the secondary site to the primary site.</para>
+        /// <para>Enables reverse replication for replication pairs in a consistent replication group. After you enable reverse replication, you can replicate data from cloud disks at the original disaster recovery site to cloud disks at the original production site. During reverse replication, the original site information in the consistent replication group remains unchanged, but the primary and secondary roles are reversed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>The replication pair-consistent group for which you want to enable reverse replication must be in the <b>Failovered</b> (<c>failovered</c>) state. You can call the <c>FailoverDiskReplicaPair</c> operation to enable failover.</description></item>
-        /// <item><description>Before a reverse replication is performed, the primary disks must be detached from its associated Elastic Compute Service (ECS) instance and must be in the Unattached state. You can call the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to detach the disks.</description></item>
-        /// <item><description>After you enable reverse replication, you must call the <c>StartDiskReplicaPair</c> operation again to enable the async replication feature before data can be replicated from the original secondary disks to the original primary disks.</description></item>
-        /// <item><description>You can set the ReverseReplicate parameter to false to cancel the <b>Failovered</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
+        /// <item><description>For the regions supported by the consistent replication group feature, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>The consistent replication group must be in the <b>Fault switch completed</b> (<c>failovered</c>) state. You can invoke the <c>FailoverDiskReplicaGroup</c> operation to enable the fault switch feature.</description></item>
+        /// <item><description>If the consistent replication group is not in the <c>failovered</c> state, you must complete the following prerequisite operations in order before you invoke this operation:<ol>
+        /// <item><description>Invoke the ECS CreateDisk operation to create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD standard SSDs, and the secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke the CreateDiskReplicaPair operation to create an asynchronous replication relationship for the two cloud disks.</description></item>
+        /// <item><description>Invoke the AddDiskReplicaPair operation to add the replication pair to the consistent replication group. Both the replication pair and the consistent replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke the StartDiskReplicaGroup operation to start asynchronous replication and wait for the initial data synchronization to complete.</description></item>
+        /// <item><description>Invoke the FailoverDiskReplicaGroup operation to execute a fault switch and transition the consistent replication group to the <b>Fault switch completed</b> (<c>failovered</c>) state.
+        /// You can check the Status field returned by <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to confirm whether the current state has reached <c>failovered</c>.</description></item>
+        /// </ol>
+        /// </description></item>
+        /// <item><description>Before reverse replication, the primary cloud disk at the production site must be uninstalled from its associated ECS instance, meaning it must be in the unmounted state. You can invoke the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to uninstall the cloud disk.</description></item>
+        /// <item><description>After you enable the reverse replication feature, you must invoke the <c>StartDiskReplicaGroup</c> operation again to start asynchronous replication before data can be replicated from cloud disks at the original disaster recovery site to cloud disks at the original production site.</description></item>
+        /// <item><description>By changing the Settings of the ReverseReplicate parameter to false, you can cancel the <b>Fault switch completed</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8841,18 +9685,27 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the reverse replication feature for replication pairs that belong to a replication pair-consistent group. After reverse replication is enabled, data stored on the original secondary disks is replicated to the original primary disks. When a reverse replication is being performed, the primary and secondary sites of the replication pair-consistent group remain unchanged, but data is replicated from the secondary site to the primary site.</para>
+        /// <para>Enables reverse replication for replication pairs in a consistent replication group. After you enable reverse replication, you can replicate data from cloud disks at the original disaster recovery site to cloud disks at the original production site. During reverse replication, the original site information in the consistent replication group remains unchanged, but the primary and secondary roles are reversed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>The replication pair-consistent group for which you want to enable reverse replication must be in the <b>Failovered</b> (<c>failovered</c>) state. You can call the <c>FailoverDiskReplicaPair</c> operation to enable failover.</description></item>
-        /// <item><description>Before a reverse replication is performed, the primary disks must be detached from its associated Elastic Compute Service (ECS) instance and must be in the Unattached state. You can call the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to detach the disks.</description></item>
-        /// <item><description>After you enable reverse replication, you must call the <c>StartDiskReplicaPair</c> operation again to enable the async replication feature before data can be replicated from the original secondary disks to the original primary disks.</description></item>
-        /// <item><description>You can set the ReverseReplicate parameter to false to cancel the <b>Failovered</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
+        /// <item><description>For the regions supported by the consistent replication group feature, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>The consistent replication group must be in the <b>Fault switch completed</b> (<c>failovered</c>) state. You can invoke the <c>FailoverDiskReplicaGroup</c> operation to enable the fault switch feature.</description></item>
+        /// <item><description>If the consistent replication group is not in the <c>failovered</c> state, you must complete the following prerequisite operations in order before you invoke this operation:<ol>
+        /// <item><description>Invoke the ECS CreateDisk operation to create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD standard SSDs, and the secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke the CreateDiskReplicaPair operation to create an asynchronous replication relationship for the two cloud disks.</description></item>
+        /// <item><description>Invoke the AddDiskReplicaPair operation to add the replication pair to the consistent replication group. Both the replication pair and the consistent replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke the StartDiskReplicaGroup operation to start asynchronous replication and wait for the initial data synchronization to complete.</description></item>
+        /// <item><description>Invoke the FailoverDiskReplicaGroup operation to execute a fault switch and transition the consistent replication group to the <b>Fault switch completed</b> (<c>failovered</c>) state.
+        /// You can check the Status field returned by <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to confirm whether the current state has reached <c>failovered</c>.</description></item>
+        /// </ol>
+        /// </description></item>
+        /// <item><description>Before reverse replication, the primary cloud disk at the production site must be uninstalled from its associated ECS instance, meaning it must be in the unmounted state. You can invoke the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to uninstall the cloud disk.</description></item>
+        /// <item><description>After you enable the reverse replication feature, you must invoke the <c>StartDiskReplicaGroup</c> operation again to start asynchronous replication before data can be replicated from cloud disks at the original disaster recovery site to cloud disks at the original production site.</description></item>
+        /// <item><description>By changing the Settings of the ReverseReplicate parameter to false, you can cancel the <b>Fault switch completed</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8907,18 +9760,27 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the reverse replication feature for replication pairs that belong to a replication pair-consistent group. After reverse replication is enabled, data stored on the original secondary disks is replicated to the original primary disks. When a reverse replication is being performed, the primary and secondary sites of the replication pair-consistent group remain unchanged, but data is replicated from the secondary site to the primary site.</para>
+        /// <para>Enables reverse replication for replication pairs in a consistent replication group. After you enable reverse replication, you can replicate data from cloud disks at the original disaster recovery site to cloud disks at the original production site. During reverse replication, the original site information in the consistent replication group remains unchanged, but the primary and secondary roles are reversed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>The replication pair-consistent group for which you want to enable reverse replication must be in the <b>Failovered</b> (<c>failovered</c>) state. You can call the <c>FailoverDiskReplicaPair</c> operation to enable failover.</description></item>
-        /// <item><description>Before a reverse replication is performed, the primary disks must be detached from its associated Elastic Compute Service (ECS) instance and must be in the Unattached state. You can call the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to detach the disks.</description></item>
-        /// <item><description>After you enable reverse replication, you must call the <c>StartDiskReplicaPair</c> operation again to enable the async replication feature before data can be replicated from the original secondary disks to the original primary disks.</description></item>
-        /// <item><description>You can set the ReverseReplicate parameter to false to cancel the <b>Failovered</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
+        /// <item><description>For the regions supported by the consistent replication group feature, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>The consistent replication group must be in the <b>Fault switch completed</b> (<c>failovered</c>) state. You can invoke the <c>FailoverDiskReplicaGroup</c> operation to enable the fault switch feature.</description></item>
+        /// <item><description>If the consistent replication group is not in the <c>failovered</c> state, you must complete the following prerequisite operations in order before you invoke this operation:<ol>
+        /// <item><description>Invoke the ECS CreateDisk operation to create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD standard SSDs, and the secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke the CreateDiskReplicaPair operation to create an asynchronous replication relationship for the two cloud disks.</description></item>
+        /// <item><description>Invoke the AddDiskReplicaPair operation to add the replication pair to the consistent replication group. Both the replication pair and the consistent replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke the StartDiskReplicaGroup operation to start asynchronous replication and wait for the initial data synchronization to complete.</description></item>
+        /// <item><description>Invoke the FailoverDiskReplicaGroup operation to execute a fault switch and transition the consistent replication group to the <b>Fault switch completed</b> (<c>failovered</c>) state.
+        /// You can check the Status field returned by <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to confirm whether the current state has reached <c>failovered</c>.</description></item>
+        /// </ol>
+        /// </description></item>
+        /// <item><description>Before reverse replication, the primary cloud disk at the production site must be uninstalled from its associated ECS instance, meaning it must be in the unmounted state. You can invoke the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to uninstall the cloud disk.</description></item>
+        /// <item><description>After you enable the reverse replication feature, you must invoke the <c>StartDiskReplicaGroup</c> operation again to start asynchronous replication before data can be replicated from cloud disks at the original disaster recovery site to cloud disks at the original production site.</description></item>
+        /// <item><description>By changing the Settings of the ReverseReplicate parameter to false, you can cancel the <b>Fault switch completed</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -8937,18 +9799,27 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the reverse replication feature for replication pairs that belong to a replication pair-consistent group. After reverse replication is enabled, data stored on the original secondary disks is replicated to the original primary disks. When a reverse replication is being performed, the primary and secondary sites of the replication pair-consistent group remain unchanged, but data is replicated from the secondary site to the primary site.</para>
+        /// <para>Enables reverse replication for replication pairs in a consistent replication group. After you enable reverse replication, you can replicate data from cloud disks at the original disaster recovery site to cloud disks at the original production site. During reverse replication, the original site information in the consistent replication group remains unchanged, but the primary and secondary roles are reversed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>The replication pair-consistent group for which you want to enable reverse replication must be in the <b>Failovered</b> (<c>failovered</c>) state. You can call the <c>FailoverDiskReplicaPair</c> operation to enable failover.</description></item>
-        /// <item><description>Before a reverse replication is performed, the primary disks must be detached from its associated Elastic Compute Service (ECS) instance and must be in the Unattached state. You can call the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to detach the disks.</description></item>
-        /// <item><description>After you enable reverse replication, you must call the <c>StartDiskReplicaPair</c> operation again to enable the async replication feature before data can be replicated from the original secondary disks to the original primary disks.</description></item>
-        /// <item><description>You can set the ReverseReplicate parameter to false to cancel the <b>Failovered</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
+        /// <item><description>For the regions supported by the consistent replication group feature, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</description></item>
+        /// <item><description>The consistent replication group must be in the <b>Fault switch completed</b> (<c>failovered</c>) state. You can invoke the <c>FailoverDiskReplicaGroup</c> operation to enable the fault switch feature.</description></item>
+        /// <item><description>If the consistent replication group is not in the <c>failovered</c> state, you must complete the following prerequisite operations in order before you invoke this operation:<ol>
+        /// <item><description>Invoke the ECS CreateDisk operation to create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD standard SSDs, and the secondary cloud disk must reside in a different region from the primary cloud disk.</description></item>
+        /// <item><description>Invoke the CreateDiskReplicaPair operation to create an asynchronous replication relationship for the two cloud disks.</description></item>
+        /// <item><description>Invoke the AddDiskReplicaPair operation to add the replication pair to the consistent replication group. Both the replication pair and the consistent replication group must be in the <b>Created</b> (<c>created</c>) or <b>Stopped</b> (<c>stopped</c>) state, and the data replication direction must be the same.</description></item>
+        /// <item><description>Invoke the StartDiskReplicaGroup operation to start asynchronous replication and wait for the initial data synchronization to complete.</description></item>
+        /// <item><description>Invoke the FailoverDiskReplicaGroup operation to execute a fault switch and transition the consistent replication group to the <b>Fault switch completed</b> (<c>failovered</c>) state.
+        /// You can check the Status field returned by <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to confirm whether the current state has reached <c>failovered</c>.</description></item>
+        /// </ol>
+        /// </description></item>
+        /// <item><description>Before reverse replication, the primary cloud disk at the production site must be uninstalled from its associated ECS instance, meaning it must be in the unmounted state. You can invoke the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to uninstall the cloud disk.</description></item>
+        /// <item><description>After you enable the reverse replication feature, you must invoke the <c>StartDiskReplicaGroup</c> operation again to start asynchronous replication before data can be replicated from cloud disks at the original disaster recovery site to cloud disks at the original production site.</description></item>
+        /// <item><description>By changing the Settings of the ReverseReplicate parameter to false, you can cancel the <b>Fault switch completed</b> (<c>failovered</c>) state and restore the original replication direction.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9162,6 +10033,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
         /// <para>In the elastic type dedicated block storage cluster, you can easily achieve the specified throughput (Bps) for the target disk. You only need to set the cloud disk ID and the target throughput, simplifying the process of configuring.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>接口限制：</para>
+        /// <list type="bullet">
+        /// <item><description>吞吐下限：取值范围：60
+        /// ~ 单盘最大吞吐量；更多信息，请参见<a href="https://help.aliyun.com/document_detail/25382.html">云盘性能</a>。</description></item>
+        /// <item><description>吞吐上限：受限于<a href="https://help.aliyun.com/document_detail/368372.html">AutoPL云盘</a>规格限制。</description></item>
+        /// <item><description>云盘限制：规格AutoPL，是running状态的弹性型专属存储集群下的云盘，云盘状态需要是 In_use（使用中）或者Available（待挂载）。</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SetDedicatedBlockStorageClusterDiskThroughputRequest
         /// </param>
@@ -9217,6 +10099,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
         /// <summary>
         /// <para>In the elastic type dedicated block storage cluster, you can easily achieve the specified throughput (Bps) for the target disk. You only need to set the cloud disk ID and the target throughput, simplifying the process of configuring.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>接口限制：</para>
+        /// <list type="bullet">
+        /// <item><description>吞吐下限：取值范围：60
+        /// ~ 单盘最大吞吐量；更多信息，请参见<a href="https://help.aliyun.com/document_detail/25382.html">云盘性能</a>。</description></item>
+        /// <item><description>吞吐上限：受限于<a href="https://help.aliyun.com/document_detail/368372.html">AutoPL云盘</a>规格限制。</description></item>
+        /// <item><description>云盘限制：规格AutoPL，是running状态的弹性型专属存储集群下的云盘，云盘状态需要是 In_use（使用中）或者Available（待挂载）。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// SetDedicatedBlockStorageClusterDiskThroughputRequest
@@ -9274,6 +10167,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
         /// <para>In the elastic type dedicated block storage cluster, you can easily achieve the specified throughput (Bps) for the target disk. You only need to set the cloud disk ID and the target throughput, simplifying the process of configuring.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>接口限制：</para>
+        /// <list type="bullet">
+        /// <item><description>吞吐下限：取值范围：60
+        /// ~ 单盘最大吞吐量；更多信息，请参见<a href="https://help.aliyun.com/document_detail/25382.html">云盘性能</a>。</description></item>
+        /// <item><description>吞吐上限：受限于<a href="https://help.aliyun.com/document_detail/368372.html">AutoPL云盘</a>规格限制。</description></item>
+        /// <item><description>云盘限制：规格AutoPL，是running状态的弹性型专属存储集群下的云盘，云盘状态需要是 In_use（使用中）或者Available（待挂载）。</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SetDedicatedBlockStorageClusterDiskThroughputRequest
         /// </param>
@@ -9292,6 +10196,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
         /// <para>In the elastic type dedicated block storage cluster, you can easily achieve the specified throughput (Bps) for the target disk. You only need to set the cloud disk ID and the target throughput, simplifying the process of configuring.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>接口限制：</para>
+        /// <list type="bullet">
+        /// <item><description>吞吐下限：取值范围：60
+        /// ~ 单盘最大吞吐量；更多信息，请参见<a href="https://help.aliyun.com/document_detail/25382.html">云盘性能</a>。</description></item>
+        /// <item><description>吞吐上限：受限于<a href="https://help.aliyun.com/document_detail/368372.html">AutoPL云盘</a>规格限制。</description></item>
+        /// <item><description>云盘限制：规格AutoPL，是running状态的弹性型专属存储集群下的云盘，云盘状态需要是 In_use（使用中）或者Available（待挂载）。</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// SetDedicatedBlockStorageClusterDiskThroughputRequest
         /// </param>
@@ -9307,17 +10222,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the async replication feature for replication pairs that belong to a replication pair-consistent group. The first time the async replication feature is enabled for the replication pairs, the system performs a full synchronization to synchronize all data from disks at the primary site (primary disks) to disks at the secondary site (secondary disks). Then, the system periodically synchronizes incremental data based on the recovery point objective (RPO) of the replication pair-consistent group.</para>
+        /// <para>Starts the asynchronous replication feature for replication pairs in a replication pair-consistent group. During the initial synchronization, the system performs a full synchronization and then performs incremental synchronization at intervals that guarantee the recovery point objective (RPO).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>If you set the <c>OneShot</c> to <c>false</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>Synchronizing</b> (<c>syncing</c> ), <b>Normal</b> (<c>normal</c> ), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>If you set <c>OneShot</c> to <c>true</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>One-time Syncing</b> (<c>manual_syncing</c> ), or <b>Stopped</b> (<c>stopped</c>) state. The time interval between two consecutive one-time synchronizations must be longer than one half of the recovery point objective (RPO).</description></item>
-        /// <item><description>After a replication pair-consistent group is activated, the group enters the <b>Initial Syncing</b> (<c>initial_syncing</c>) state and the system performs the first async replication to replicate all data from the primary disks to secondary disks.</description></item>
+        /// <item><description>For the regions where the replication pair-consistent group feature is supported, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>When you use automatic synchronization (that is, the <c>OneShot</c> setting is <c>false</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Synchronizing</b> (<c>syncing</c>), <b>Normal</b> (<c>normal</c>), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>When you use single synchronization (that is, the <c>OneShot</c> setting is <c>true</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Manual synchronizing</b> (<c>manual_syncing</c>), or <b>Stopped</b> (<c>stopped</c>) state. The interval between two single synchronization operations must be greater than half of the RPO.</description></item>
+        /// <item><description>After a replication pair-consistent group is started, the system automatically performs the first asynchronous replication operation. During this operation, the replication pair-consistent group is in the <b>Initial synchronizing</b> (<c>initial_syncing</c>) state, and the system performs data replication to copy all data from the primary cloud disk to the secondary cloud disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9372,17 +10287,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the async replication feature for replication pairs that belong to a replication pair-consistent group. The first time the async replication feature is enabled for the replication pairs, the system performs a full synchronization to synchronize all data from disks at the primary site (primary disks) to disks at the secondary site (secondary disks). Then, the system periodically synchronizes incremental data based on the recovery point objective (RPO) of the replication pair-consistent group.</para>
+        /// <para>Starts the asynchronous replication feature for replication pairs in a replication pair-consistent group. During the initial synchronization, the system performs a full synchronization and then performs incremental synchronization at intervals that guarantee the recovery point objective (RPO).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>If you set the <c>OneShot</c> to <c>false</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>Synchronizing</b> (<c>syncing</c> ), <b>Normal</b> (<c>normal</c> ), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>If you set <c>OneShot</c> to <c>true</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>One-time Syncing</b> (<c>manual_syncing</c> ), or <b>Stopped</b> (<c>stopped</c>) state. The time interval between two consecutive one-time synchronizations must be longer than one half of the recovery point objective (RPO).</description></item>
-        /// <item><description>After a replication pair-consistent group is activated, the group enters the <b>Initial Syncing</b> (<c>initial_syncing</c>) state and the system performs the first async replication to replicate all data from the primary disks to secondary disks.</description></item>
+        /// <item><description>For the regions where the replication pair-consistent group feature is supported, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>When you use automatic synchronization (that is, the <c>OneShot</c> setting is <c>false</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Synchronizing</b> (<c>syncing</c>), <b>Normal</b> (<c>normal</c>), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>When you use single synchronization (that is, the <c>OneShot</c> setting is <c>true</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Manual synchronizing</b> (<c>manual_syncing</c>), or <b>Stopped</b> (<c>stopped</c>) state. The interval between two single synchronization operations must be greater than half of the RPO.</description></item>
+        /// <item><description>After a replication pair-consistent group is started, the system automatically performs the first asynchronous replication operation. During this operation, the replication pair-consistent group is in the <b>Initial synchronizing</b> (<c>initial_syncing</c>) state, and the system performs data replication to copy all data from the primary cloud disk to the secondary cloud disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9437,17 +10352,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the async replication feature for replication pairs that belong to a replication pair-consistent group. The first time the async replication feature is enabled for the replication pairs, the system performs a full synchronization to synchronize all data from disks at the primary site (primary disks) to disks at the secondary site (secondary disks). Then, the system periodically synchronizes incremental data based on the recovery point objective (RPO) of the replication pair-consistent group.</para>
+        /// <para>Starts the asynchronous replication feature for replication pairs in a replication pair-consistent group. During the initial synchronization, the system performs a full synchronization and then performs incremental synchronization at intervals that guarantee the recovery point objective (RPO).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>If you set the <c>OneShot</c> to <c>false</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>Synchronizing</b> (<c>syncing</c> ), <b>Normal</b> (<c>normal</c> ), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>If you set <c>OneShot</c> to <c>true</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>One-time Syncing</b> (<c>manual_syncing</c> ), or <b>Stopped</b> (<c>stopped</c>) state. The time interval between two consecutive one-time synchronizations must be longer than one half of the recovery point objective (RPO).</description></item>
-        /// <item><description>After a replication pair-consistent group is activated, the group enters the <b>Initial Syncing</b> (<c>initial_syncing</c>) state and the system performs the first async replication to replicate all data from the primary disks to secondary disks.</description></item>
+        /// <item><description>For the regions where the replication pair-consistent group feature is supported, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>When you use automatic synchronization (that is, the <c>OneShot</c> setting is <c>false</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Synchronizing</b> (<c>syncing</c>), <b>Normal</b> (<c>normal</c>), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>When you use single synchronization (that is, the <c>OneShot</c> setting is <c>true</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Manual synchronizing</b> (<c>manual_syncing</c>), or <b>Stopped</b> (<c>stopped</c>) state. The interval between two single synchronization operations must be greater than half of the RPO.</description></item>
+        /// <item><description>After a replication pair-consistent group is started, the system automatically performs the first asynchronous replication operation. During this operation, the replication pair-consistent group is in the <b>Initial synchronizing</b> (<c>initial_syncing</c>) state, and the system performs data replication to copy all data from the primary cloud disk to the secondary cloud disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9466,17 +10381,17 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the async replication feature for replication pairs that belong to a replication pair-consistent group. The first time the async replication feature is enabled for the replication pairs, the system performs a full synchronization to synchronize all data from disks at the primary site (primary disks) to disks at the secondary site (secondary disks). Then, the system periodically synchronizes incremental data based on the recovery point objective (RPO) of the replication pair-consistent group.</para>
+        /// <para>Starts the asynchronous replication feature for replication pairs in a replication pair-consistent group. During the initial synchronization, the system performs a full synchronization and then performs incremental synchronization at intervals that guarantee the recovery point objective (RPO).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2><a href="#"></a>Usage notes</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</description></item>
-        /// <item><description>If you set the <c>OneShot</c> to <c>false</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>Synchronizing</b> (<c>syncing</c> ), <b>Normal</b> (<c>normal</c> ), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
-        /// <item><description>If you set <c>OneShot</c> to <c>true</c>, the replication pair-consistent group must be in the <b>Created</b> (<c>created</c> ), <b>One-time Syncing</b> (<c>manual_syncing</c> ), or <b>Stopped</b> (<c>stopped</c>) state. The time interval between two consecutive one-time synchronizations must be longer than one half of the recovery point objective (RPO).</description></item>
-        /// <item><description>After a replication pair-consistent group is activated, the group enters the <b>Initial Syncing</b> (<c>initial_syncing</c>) state and the system performs the first async replication to replicate all data from the primary disks to secondary disks.</description></item>
+        /// <item><description>For the regions where the replication pair-consistent group feature is supported, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</description></item>
+        /// <item><description>When you use automatic synchronization (that is, the <c>OneShot</c> setting is <c>false</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Synchronizing</b> (<c>syncing</c>), <b>Normal</b> (<c>normal</c>), or <b>Stopped</b> (<c>stopped</c>) state.</description></item>
+        /// <item><description>When you use single synchronization (that is, the <c>OneShot</c> setting is <c>true</c>), the replication pair-consistent group must be in the <b>Created</b> (<c>created</c>), <b>Manual synchronizing</b> (<c>manual_syncing</c>), or <b>Stopped</b> (<c>stopped</c>) state. The interval between two single synchronization operations must be greater than half of the RPO.</description></item>
+        /// <item><description>After a replication pair-consistent group is started, the system automatically performs the first asynchronous replication operation. During this operation, the replication pair-consistent group is in the <b>Initial synchronizing</b> (<c>initial_syncing</c>) state, and the system performs data replication to copy all data from the primary cloud disk to the secondary cloud disk.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10339,12 +11254,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds the tags to Elastic Block Storage (EBS) resources.</para>
+        /// <para>Binds tags to the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you add tags to a resource, Alibaba Cloud checks the number of existing tags of the resource. If the maximum number of tags is reached, an error message is returned. For more information, see the &quot;Tag limits&quot; section in <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10402,12 +11318,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds the tags to Elastic Block Storage (EBS) resources.</para>
+        /// <para>Binds tags to the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you add tags to a resource, Alibaba Cloud checks the number of existing tags of the resource. If the maximum number of tags is reached, an error message is returned. For more information, see the &quot;Tag limits&quot; section in <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10465,12 +11382,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds the tags to Elastic Block Storage (EBS) resources.</para>
+        /// <para>Binds tags to the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you add tags to a resource, Alibaba Cloud checks the number of existing tags of the resource. If the maximum number of tags is reached, an error message is returned. For more information, see the &quot;Tag limits&quot; section in <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10488,12 +11406,13 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates tags and adds the tags to Elastic Block Storage (EBS) resources.</para>
+        /// <para>Binds tags to the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you add tags to a resource, Alibaba Cloud checks the number of existing tags of the resource. If the maximum number of tags is reached, an error message is returned. For more information, see the &quot;Tag limits&quot; section in <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
+        /// <h2>Operation description</h2>
+        /// <para>Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10655,14 +11574,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from specified Elastic Block Storage (EBS) resources.</para>
+        /// <para>Removes tags from the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can remove up to 20 tags at a time.</para>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>After a tag is removed from an EBS resource, the tag is automatically deleted if the tag is not added to any instance.</description></item>
+        /// <item><description>You can remove up to 20 tags at a time.</description></item>
+        /// <item><description>If a tag is not bound to any instances after it is removed, the tag is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10725,14 +11645,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from specified Elastic Block Storage (EBS) resources.</para>
+        /// <para>Removes tags from the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can remove up to 20 tags at a time.</para>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>After a tag is removed from an EBS resource, the tag is automatically deleted if the tag is not added to any instance.</description></item>
+        /// <item><description>You can remove up to 20 tags at a time.</description></item>
+        /// <item><description>If a tag is not bound to any instances after it is removed, the tag is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10795,14 +11716,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from specified Elastic Block Storage (EBS) resources.</para>
+        /// <para>Removes tags from the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can remove up to 20 tags at a time.</para>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>After a tag is removed from an EBS resource, the tag is automatically deleted if the tag is not added to any instance.</description></item>
+        /// <item><description>You can remove up to 20 tags at a time.</description></item>
+        /// <item><description>If a tag is not bound to any instances after it is removed, the tag is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10821,14 +11743,15 @@ namespace AlibabaCloud.SDK.Ebs20210730
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from specified Elastic Block Storage (EBS) resources.</para>
+        /// <para>Removes tags from the specified Elastic Block Storage (EBS) resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You can remove up to 20 tags at a time.</para>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>After a tag is removed from an EBS resource, the tag is automatically deleted if the tag is not added to any instance.</description></item>
+        /// <item><description>You can remove up to 20 tags at a time.</description></item>
+        /// <item><description>If a tag is not bound to any instances after it is removed, the tag is deleted.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10843,6 +11766,166 @@ namespace AlibabaCloud.SDK.Ebs20210730
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UntagResourcesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the attributes of a DiskPool instance and triggers a specification change order. Currently, only capacity changes are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDiskPoolResponse
+        /// </returns>
+        public UpdateDiskPoolResponse UpdateDiskPoolWithOptions(UpdateDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CapacityGb))
+            {
+                query["CapacityGb"] = request.CapacityGb;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                query["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModifyType))
+            {
+                query["ModifyType"] = request.ModifyType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateDiskPoolResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the attributes of a DiskPool instance and triggers a specification change order. Currently, only capacity changes are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateDiskPoolRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDiskPoolResponse
+        /// </returns>
+        public async Task<UpdateDiskPoolResponse> UpdateDiskPoolWithOptionsAsync(UpdateDiskPoolRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CapacityGb))
+            {
+                query["CapacityGb"] = request.CapacityGb;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPoolId))
+            {
+                query["DiskPoolId"] = request.DiskPoolId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModifyType))
+            {
+                query["ModifyType"] = request.ModifyType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateDiskPool",
+                Version = "2021-07-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateDiskPoolResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the attributes of a DiskPool instance and triggers a specification change order. Currently, only capacity changes are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDiskPoolResponse
+        /// </returns>
+        public UpdateDiskPoolResponse UpdateDiskPool(UpdateDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateDiskPoolWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Updates the attributes of a DiskPool instance and triggers a specification change order. Currently, only capacity changes are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateDiskPoolRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateDiskPoolResponse
+        /// </returns>
+        public async Task<UpdateDiskPoolResponse> UpdateDiskPoolAsync(UpdateDiskPoolRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateDiskPoolWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token for the next query. If NextToken is empty, no more results exist.</para>
+        /// <para>The pagination token for the next query. If the NextToken parameter is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <para>The event description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, costs are estimated to decrease by 16%</para>
+            /// <para>You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, the estimated cost can be reduced by 16%</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The end time of the event. This value is a timestamp in milliseconds.</para>
+            /// <para>The end timestamp of the event, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1679538083000</para>
@@ -75,11 +75,11 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <para>The event name. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>NoSnapshot: data protection</description></item>
-            /// <item><description>BurstIOTriggered: burst I/O</description></item>
+            /// <item><description>BurstIOTriggered: I/O burst</description></item>
             /// <item><description>CostOptimizationNeeded: cost optimization</description></item>
-            /// <item><description>DiskSpecNotMatchedWithInstance: instance and disk specification mismatch</description></item>
-            /// <item><description>DiskIONo4kAligned: non-4K aligned read/write</description></item>
-            /// <item><description>DiskIOHang: disk IOHang occurred</description></item>
+            /// <item><description>DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications</description></item>
+            /// <item><description>DiskIONo4kAligned: non-4K aligned read and write operations</description></item>
+            /// <item><description>DiskIOHang: disk I/O hang</description></item>
             /// <item><description>InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit</description></item>
             /// <item><description>InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit</description></item>
             /// <item><description>DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit</description></item>
@@ -111,14 +111,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string EventType { get; set; }
 
             /// <summary>
-            /// <para>The additional properties. Possible fields:</para>
+            /// <para>The additional property. Possible fields:</para>
             /// <list type="bullet">
-            /// <item><description>EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached.</description></item>
+            /// <item><description>EcsInstanceId: the ECS instance ID to which the cloud disk is mounted.</description></item>
             /// <item><description>Adapter: the mount point of the cloud disk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;EcsInstanceId\&quot;:\&quot;i-uf6dkn9qpcw6y94g7ag7\&quot;,\&quot;Adapter\&quot;:\&quot;hda\&quot;}</para>
+            /// <para>{&quot;EcsInstanceId&quot;:&quot;i-uf6dkn9qpcw6y94g7ag7&quot;,&quot;Adapter&quot;:&quot;hda&quot;}</para>
             /// </summary>
             [NameInMap("ExtraAttributes")]
             [Validation(Required=false)]
@@ -127,9 +127,9 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <summary>
             /// <para>The recommended action after the event occurs. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ModifyDiskSpec: change disk specifications</description></item>
+            /// <item><description>ModifyDiskSpec: change specifications</description></item>
             /// <item><description>CreateSnapshot: create a snapshot</description></item>
-            /// <item><description>ResizeDisk: expand disk capacity</description></item>
+            /// <item><description>ResizeDisk: expand the capacity</description></item>
             /// <item><description>AdjustProvision: adjust provisioned performance</description></item>
             /// <item><description>ModifyInstanceSpec: change instance specifications</description></item>
             /// </list>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The start time of the event. This value is a timestamp in milliseconds.</para>
+            /// <para>The start timestamp of the event, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684204822000</para>

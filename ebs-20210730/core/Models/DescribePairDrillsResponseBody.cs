@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribePairDrillsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information of disaster recovery drills that were performed on the replication pair.</para>
+        /// <para>The collection of information about disaster recovery drills for the replication pair.</para>
         /// </summary>
         [NameInMap("Drills")]
         [Validation(Required=false)]
         public List<DescribePairDrillsResponseBodyDrills> Drills { get; set; }
         public class DescribePairDrillsResponseBodyDrills : TeaModel {
             /// <summary>
-            /// <para>The ID of the drill disk.</para>
+            /// <para>The drill disk ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-xxx</para>
@@ -27,15 +27,15 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string DrillDiskId { get; set; }
 
             /// <summary>
-            /// <para>The status of the drill disk. Valid values:</para>
+            /// <para>The drill disk status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>created</description></item>
-            /// <item><description>deleted</description></item>
-            /// <item><description>creating</description></item>
-            /// <item><description>deleting</description></item>
+            /// <item><description>created: The disk was created.</description></item>
+            /// <item><description>deleted: The disk was deleted.</description></item>
+            /// <item><description>creating: The disk is being created.</description></item>
+            /// <item><description>deleting: The disk is being deleted.</description></item>
             /// </list>
             /// <remarks>
-            /// <para> This parameter can also display error code details if your drill disk fails to be created or deleted.</para>
+            /// <para>In addition to the drill disk status, the error code details for disk creation or deletion failures can also be displayed.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string DrillDiskStatus { get; set; }
 
             /// <summary>
-            /// <para>The ID of the drill.</para>
+            /// <para>The drill ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>drill-xxx</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string DrillId { get; set; }
 
             /// <summary>
-            /// <para>The recovery point of the drill. The value of this parameter is a timestamp. Unit: seconds.</para>
+            /// <para>The recovery point for the drill. The value of this parameter is a timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1690855931</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? RecoverPoint { get; set; }
 
             /// <summary>
-            /// <para>The beginning time of the drill. The value of this parameter is a timestamp. Unit: seconds.</para>
+            /// <para>The start time of the drill. The value of this parameter is a timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1690855888</para>
@@ -76,13 +76,13 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? StartAt { get; set; }
 
             /// <summary>
-            /// <para>The status of the drill. Valid values:</para>
+            /// <para>The drill status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>execute_failed</description></item>
-            /// <item><description>executed</description></item>
-            /// <item><description>executing</description></item>
-            /// <item><description>clear_failed</description></item>
-            /// <item><description>clearing</description></item>
+            /// <item><description>execute_failed: The execution failed.</description></item>
+            /// <item><description>executed: The drill was executed.</description></item>
+            /// <item><description>executing: The drill is being executed.</description></item>
+            /// <item><description>clear_failed: The cleanup failed.</description></item>
+            /// <item><description>clearing: The cleanup is in progress.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The error message that was displayed if the drill failed to be executed.</para>
+            /// <para>The error message for a task execution failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PAIR_SYNCPOINT_NOT_FOUND</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results.</para>
+        /// <para>The query token returned by the current call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number for paged queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of records per page for paged queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries returned for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

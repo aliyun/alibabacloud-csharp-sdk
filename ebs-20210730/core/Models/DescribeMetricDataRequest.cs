@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeMetricDataRequest : TeaModel {
         /// <summary>
-        /// <para>The method for aggregating data over time. Valid values:</para>
+        /// <para>The aggregation method for the time dimension. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>SUM_OVER_TIME</description></item>
         /// <item><description>COUNT_OVER_TIME</description></item>
         /// <item><description>AVG_OVER_TIME</description></item>
         /// <item><description>MAX_OVER_TIME</description></item>
         /// <item><description>MIN_OVER_TIME</description></item>
-        /// <item><description>SUM_OVER_TIME_LCRO: The sum of values in a left-closed, right-open interval.</description></item>
-        /// <item><description>AVG_OVER_TIME_LCRO: The average of values in a left-closed, right-open interval.</description></item>
-        /// <item><description>SUM_OVER_TIME_LORC: The sum of values in a left-open, right-closed interval.</description></item>
-        /// <item><description>AVG_OVER_TIME_LORC: The average of values in a left-open, right-closed interval.</description></item>
+        /// <item><description>SUM_OVER_TIME_LCRO: calculates the sum over a left-closed and right-open interval.</description></item>
+        /// <item><description>AVG_OVER_TIME_LCRO: calculates the average over a left-closed and right-open interval.</description></item>
+        /// <item><description>SUM_OVER_TIME_LORC: calculates the sum over a left-open and right-closed interval.</description></item>
+        /// <item><description>AVG_OVER_TIME_LORC: calculates the average over a left-open and right-closed interval.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,14 +31,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string AggreOps { get; set; }
 
         /// <summary>
-        /// <para>The method for aggregating data across different lines. Valid values:</para>
+        /// <para>The aggregation method across time series. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NON: No aggregation is performed.</description></item>
-        /// <item><description>SUM: The sum of values.</description></item>
-        /// <item><description>AVG: The average of values.</description></item>
-        /// <item><description>COUNT: The number of values.</description></item>
-        /// <item><description>MAX: The maximum value.</description></item>
-        /// <item><description>MIN: The minimum value.</description></item>
+        /// <item><description>NON: Does not perform aggregation.</description></item>
+        /// <item><description>SUM: Calculates the sum.</description></item>
+        /// <item><description>AVG: Calculates the average.</description></item>
+        /// <item><description>COUNT: Calculates the count.</description></item>
+        /// <item><description>MAX: Calculates the maximum value.</description></item>
+        /// <item><description>MIN: Calculates the minimum value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,15 +49,15 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string AggreOverLineOps { get; set; }
 
         /// <summary>
-        /// <para>A map of dimensions in the JSON format. The map specifies the dimensions to query. The following keys are supported:</para>
+        /// <para>The dimension map in JSON format, which specifies the dimensions to query. Valid keys:</para>
         /// <list type="bullet">
-        /// <item><description>DiskId: The disk name, such as d-xxx.</description></item>
-        /// <item><description>DeviceType: The disk category. \<c>system\\</c> indicates a system disk and \<c>data\\</c> indicates a data disk.</description></item>
-        /// <item><description>DeviceCategory: The disk type, such as cloud_essd.</description></item>
-        /// <item><description>EcsInstanceId: The name of the ECS instance to which the disk is attached, such as i-xxx.</description></item>
-        /// <item><description>Azone: The zone, such as cn-hangzhou-a.</description></item>
+        /// <item><description>DiskId: the cloud disk ID, such as d-xxx.</description></item>
+        /// <item><description>DeviceType: the cloud disk category. Valid values: system (system cloud disk) and data (data cloud disk).</description></item>
+        /// <item><description>DeviceCategory: the cloud disk type, such as cloud_essd.</description></item>
+        /// <item><description>EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached, such as i-xxx.</description></item>
+        /// <item><description>Azone: the zone, such as cn-hangzhou-a.</description></item>
         /// </list>
-        /// <para>The returned results are the intersection of all specified dimension-based filter conditions.</para>
+        /// <para>The returned results are the intersection of all dimension filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;DiskId&quot;:[&quot;d-bp14xxxx&quot;,&quot;d-bp11xxxx&quot;], &quot;DeviceCategory&quot;: [&quot;cloud_essd&quot;]}</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string Dimensions { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query metric data. The time cannot be later than the current time. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+        /// <para>The end time to retrieve metric data. The end time cannot be later than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-11-21T02:00:00Z</para>
@@ -77,16 +77,17 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>A list of fields for grouping and aggregation.</para>
+        /// <para>The list of fields used for grouping and aggregation.</para>
         /// </summary>
         [NameInMap("GroupByLabels")]
         [Validation(Required=false)]
         public List<string> GroupByLabels { get; set; }
 
         /// <summary>
-        /// <para>The name of the metric. Valid values:</para>
+        /// <para>The metric name. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>disk_bps_percent</description></item>
+        /// <item><description>disk_burst_io_count</description></item>
         /// <item><description>disk_iops_percent</description></item>
         /// <item><description>disk_read_block_size</description></item>
         /// <item><description>disk_read_bps</description></item>
@@ -105,14 +106,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The interval at which to query metric data. Unit: seconds. The default value is 5. Valid values:</para>
+        /// <para>The interval to retrieve metric data. Unit: seconds. Default value: 5. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>5: 5-second precision. You can query data within a 12-hour time range.</description></item>
-        /// <item><description>10: 10-second precision. You can query data within a 24-hour time range.</description></item>
-        /// <item><description>60: 60-second precision. You can query data within a 7-day time range.</description></item>
-        /// <item><description>300: 300-second precision. You can query data within a 30-day time range.</description></item>
-        /// <item><description>600: 600-second precision. You can query data within a 30-day time range.</description></item>
-        /// <item><description>3600: 3600-second precision. You can query data within a 30-day time range.</description></item>
+        /// <item><description>5: 5-second precision. The maximum query time range is 12 hours.</description></item>
+        /// <item><description>10: 10-second precision. The maximum query time range is 24 hours.</description></item>
+        /// <item><description>60: 60-second precision. The maximum query time range is 7 days.</description></item>
+        /// <item><description>300: 300-second precision. The maximum query time range is 30 days.</description></item>
+        /// <item><description>600: 600-second precision. The maximum query time range is 30 days.</description></item>
+        /// <item><description>3600: 3600-second precision. The maximum query time range is 30 days.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -133,7 +134,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query metric data. The start time can be up to 30 days before the current time. If you leave both the StartTime and EndTime parameters empty, the system queries the metrics for the most recent period. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
+        /// <para>The start time to retrieve metric data. The earliest start time can be 30 days before the current time. If both the StartTime and EndTime parameters are left empty, the monitoring metrics of the most recent period are queried by default. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-11-21T01:50:00Z</para>

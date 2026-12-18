@@ -10,19 +10,15 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class CreateDiskReplicaPairRequest : TeaModel {
         /// <summary>
-        /// <para>The bandwidth for asynchronous data replication between disks. The unit is Kbps. Valid values:</para>
+        /// <para>The bandwidth for asynchronous data replication between cloud disks. Unit: Kbit/s. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>10240</para>
-        /// </description></item>
-        /// <item><description><para>20480</para>
-        /// </description></item>
-        /// <item><description><para>51200</para>
-        /// </description></item>
-        /// <item><description><para>102400</para>
-        /// </description></item>
+        /// <item><description>10240</description></item>
+        /// <item><description>20480</description></item>
+        /// <item><description>51200</description></item>
+        /// <item><description>102400</description></item>
         /// </list>
         /// <para>Default value: 10240.
-        /// When ChargeType is set to POSTPAY, you cannot specify this parameter. The system uses a value of 0, which means that the bandwidth is dynamically allocated based on data writes.</para>
+        /// When <c>ChargeType</c> is set to <c>POSTPAY</c>, you cannot specify this parameter. The system sets the value to 0, which indicates that the bandwidth is dynamically allocated based on data write changes during asynchronous replication of cloud disks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10240</para>
@@ -32,12 +28,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? Bandwidth { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the replication pair. Valid values:</para>
+        /// <para>The billing method of the asynchronous replication relationship. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>PREPAY: subscription.</para>
-        /// </description></item>
-        /// <item><description><para>POSTPAY: pay-as-you-go.</para>
-        /// </description></item>
+        /// <item><description>PREPAY: subscription.</description></item>
+        /// <item><description>POSTPAY: pay-as-you-go.</description></item>
         /// </list>
         /// <para>Default value: POSTPAY.</para>
         /// 
@@ -49,7 +43,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>A client token to ensure the idempotence of the request. Generate a value from your client to make sure that the value is unique among different requests. The ClientToken parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -59,7 +53,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The description of the replication pair. The description must be 2 to 256 characters in length. It cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description of the asynchronous replication relationship. The description must be 2 to 256 characters in length and cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This is description.</para>
@@ -69,7 +63,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination disk (secondary disk).</para>
+        /// <para>The ID of the destination cloud disk (secondary disk).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -80,7 +74,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DestinationDiskId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the destination disk (secondary disk). You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the regions that support asynchronous replication.</para>
+        /// <para>The region ID of the destination cloud disk (secondary disk). You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the regions supported by the asynchronous replication feature.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -91,7 +85,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DestinationRegionId { get; set; }
 
         /// <summary>
-        /// <para>The zone ID of the destination disk (secondary disk).</para>
+        /// <para>The zone ID of the destination cloud disk (secondary disk).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,7 +96,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DestinationZoneId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source disk (primary disk).</para>
+        /// <para>The ID of the source cloud disk (primary disk).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -115,14 +109,12 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <summary>
         /// <para>Specifies whether to enable replication time control (RTC). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>false: Disables RTC.</para>
-        /// </description></item>
-        /// <item><description><para>true: Enables RTC.</para>
-        /// </description></item>
+        /// <item><description>false: disables RTC.</description></item>
+        /// <item><description>true: enables RTC.</description></item>
         /// </list>
         /// <para>Default value: false.</para>
         /// <remarks>
-        /// <para>If the replication pair is added to a replication group, the setting of this parameter is the same as that of the replication group.</para>
+        /// <para>If the replication pair is added to a replication group, the property remains consistent with that of the replication group.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -133,7 +125,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public bool? EnableRtc { get; set; }
 
         /// <summary>
-        /// <para>The name of the replication pair. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with <c>http://</c> or <c>https://</c>. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</para>
+        /// <para>The name of the asynchronous replication relationship. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>TestReplicaPair</para>
@@ -143,7 +135,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string PairName { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration of the replication pair. This parameter is required when <c>ChargeType</c> is set to PREPAY. The unit of the duration is specified by <c>PeriodUnit</c>. Valid values: 1, 2, 3, 6, 12, 24, 36, and 60.</para>
+        /// <para>The subscription duration of the asynchronous replication relationship. This parameter is required when <c>ChargeType</c> is set to <c>PREPAY</c>. The unit of the duration is specified by <c>PeriodUnit</c>. Valid values: 1, 2, 3, 6, 12, 24, 36, and 60.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -153,7 +145,8 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? Period { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration. Valid value: Month.</para>
+        /// <para>The unit of the subscription duration of the asynchronous replication relationship. Currently, only Month is supported.
+        /// Month: month.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -163,7 +156,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The recovery point objective (RPO) of the replication pair. The unit is seconds. Currently, only 900 is supported.</para>
+        /// <para>The RPO value set for the cloud disk asynchronous replication relationship. Unit: seconds. Currently, only 900 seconds is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>900</para>
@@ -173,7 +166,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? RPO { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the replication pair.</para>
+        /// <para>The region ID of the asynchronous replication relationship.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -184,7 +177,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the replication pair belongs.</para>
+        /// <para>The ID of the resource group to which the asynchronous replication pair belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfmvs****</para>
@@ -194,7 +187,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The zone ID of the source disk (primary disk).</para>
+        /// <para>The zone ID of the source cloud disk (primary disk).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -205,14 +198,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string SourceZoneId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags. You can specify up to 20 tags.</para>
+        /// <para>The list of tags. Up to 20 tags are supported.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<CreateDiskReplicaPairRequestTag> Tag { get; set; }
         public class CreateDiskReplicaPairRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag.</para>
+            /// <para>The tag key of the asynchronous replication pair.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestKey</para>
@@ -222,7 +215,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag.</para>
+            /// <para>The tag value of the asynchronous replication pair.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TestValue</para>

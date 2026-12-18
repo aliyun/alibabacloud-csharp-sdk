@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. The request ID is returned regardless of whether the call is successful.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>484256DA-D816-44D2-9D86-B6EE4D5B****</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Details about the resources and tags, including resource IDs, resource types, and tag key-value pairs.</para>
+        /// <para>The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.</para>
         /// </summary>
         [NameInMap("TagResources")]
         [Validation(Required=false)]
         public List<ListTagResourcesResponseBodyTagResources> TagResources { get; set; }
         public class ListTagResourcesResponseBodyTagResources : TeaModel {
             /// <summary>
-            /// <para>The ID of the resource.</para>
+            /// <para>The resource ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pair-cn-c4d2t7f****</para>
@@ -47,11 +47,11 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the resource. Valid values:</para>
+            /// <para>The resource type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>dedicatedblockstoragecluster: dedicated block storage cluster</description></item>
-            /// <item><description>diskreplicapair: replication pair</description></item>
-            /// <item><description>diskreplicagroup: replication pair-consistent group</description></item>
+            /// <item><description>dedicatedblockstoragecluster: dedicated block storage cluster.</description></item>
+            /// <item><description>diskreplicapair: asynchronous replication relationship.</description></item>
+            /// <item><description>diskreplicagroup: consistency replication group.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

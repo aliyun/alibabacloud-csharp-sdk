@@ -10,24 +10,24 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeDiskMonitorDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The near real-time monitoring data of the disk.</para>
+        /// <para>The collection of second-level monitoring data for the cloud disk.</para>
         /// </summary>
         [NameInMap("MonitorData")]
         [Validation(Required=false)]
         public List<DescribeDiskMonitorDataResponseBodyMonitorData> MonitorData { get; set; }
         public class DescribeDiskMonitorDataResponseBodyMonitorData : TeaModel {
             /// <summary>
-            /// <para>The percentage of BPS.</para>
+            /// <para>The bandwidth usage percentage of the cloud disk. Unit: %.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>80(%)</para>
+            /// <para>80</para>
             /// </summary>
             [NameInMap("BPSPercent")]
             [Validation(Required=false)]
             public long? BPSPercent { get; set; }
 
             /// <summary>
-            /// <para>The number of burst I/O operations.</para>
+            /// <para>The number of burst I/O operations for the cloud disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? BurstIOCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the disk.</para>
+            /// <para>The cloud disk ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d-bp1bq5g3dxxo1x4o****</para>
@@ -47,17 +47,17 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string DiskId { get; set; }
 
             /// <summary>
-            /// <para>The percentage of IOPS.</para>
+            /// <para>The IOPS usage percentage of the cloud disk. Unit: %.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>80(%)</para>
+            /// <para>80</para>
             /// </summary>
             [NameInMap("IOPSPercent")]
             [Validation(Required=false)]
             public long? IOPSPercent { get; set; }
 
             /// <summary>
-            /// <para>The read bandwidth of the disk. Unit: MByte/s.</para>
+            /// <para>The read bandwidth of the cloud disk. Unit: MBps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? ReadBPS { get; set; }
 
             /// <summary>
-            /// <para>Read IO block size. Unit: Bytes</para>
+            /// <para>The read I/O block size. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4096</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? ReadBlockSize { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of read IOPS.</para>
+            /// <para>The maximum number of read operations per second. Unit: operations/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? ReadIOPS { get; set; }
 
             /// <summary>
-            /// <para>Read IO latency. Unit:  microsecond</para>
+            /// <para>The read latency. Unit: microseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -97,7 +97,8 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? ReadLatency { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that is used to query the near real-time monitoring data of the disk. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time is displayed in UTC.</para>
+            /// <para>The timestamp of the second-level monitoring data for the cloud disk. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format.
+            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-06-01T08:00:00Z</para>
@@ -107,7 +108,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string Timestamp { get; set; }
 
             /// <summary>
-            /// <para>The write bandwidth of the disk. Unit: MByte/s.</para>
+            /// <para>The write bandwidth of the cloud disk. Unit: MBps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>204</para>
@@ -117,7 +118,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? WriteBPS { get; set; }
 
             /// <summary>
-            /// <para>Write IO block size. Unit: Bytes</para>
+            /// <para>The write I/O block size. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4096</para>
@@ -127,7 +128,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? WriteBlockSize { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of write IOPS.</para>
+            /// <para>The maximum number of write operations per second. Unit: operations/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000</para>
@@ -137,7 +138,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public long? WriteIOPS { get; set; }
 
             /// <summary>
-            /// <para>Write IO latency. Unit: microsecond</para>
+            /// <para>The write latency. Unit: microseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

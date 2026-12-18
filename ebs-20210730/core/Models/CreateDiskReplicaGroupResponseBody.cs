@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class CreateDiskReplicaGroupResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the replication pair-consistent group.</para>
+        /// <para>The ID of the consistent replication group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pg-xxxxxxx</para>

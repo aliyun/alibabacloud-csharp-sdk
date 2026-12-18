@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class CreateDiagnoseReportResponseBody : TeaModel {
         /// <summary>
-        /// <para>The report ID.</para>
+        /// <para>The diagnostic report ID, which is the unique identifier of the resource diagnostic report.</para>
         /// 
         /// <b>Example:</b>
         /// <para>report-qe2s****</para>

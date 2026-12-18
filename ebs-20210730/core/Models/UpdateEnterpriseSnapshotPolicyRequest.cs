@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class UpdateEnterpriseSnapshotPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public List<UpdateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions> Regions { get; set; }
             public class UpdateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions : TeaModel {
                 /// <summary>
-                /// <para>The destination region ID for snapshot replication. You can call <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> to query the region information of existing asynchronous replication relationships.</para>
+                /// <para>The ID of the destination region for snapshot replication. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the region information of existing asynchronous replication relationships.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -75,24 +75,24 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <para>The description of the snapshot policy.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>Snapshot policy for demonstration</para>
         /// </summary>
         [NameInMap("Desc")]
         [Validation(Required=false)]
         public string Desc { get; set; }
 
         /// <summary>
-        /// <para>The ID of the policy to modify.</para>
+        /// <para>The Policy Name of the snapshot policy to be modified.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>demoAbc</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The snapshot policy ID.</para>
+        /// <para>The ID of the snapshot policy.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public UpdateEnterpriseSnapshotPolicyRequestRetainRule RetainRule { get; set; }
         public class UpdateEnterpriseSnapshotPolicyRequestRetainRule : TeaModel {
             /// <summary>
-            /// <para>The number of snapshots to retain. Valid values: 1 to 256.</para>
+            /// <para>The number of retained snapshots. Valid values: 1 to 256.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public int? TimeInterval { get; set; }
 
             /// <summary>
-            /// <para>The unit of the retention time. Valid values:</para>
+            /// <para>The unit of the retention period. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>DAYS</description></item>
             /// <item><description>WEEKS</description></item>
@@ -157,15 +157,15 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         }
 
         /// <summary>
-        /// <para>The schedule rule.</para>
+        /// <para>The scheduling rule.</para>
         /// </summary>
         [NameInMap("Schedule")]
         [Validation(Required=false)]
         public UpdateEnterpriseSnapshotPolicyRequestSchedule Schedule { get; set; }
         public class UpdateEnterpriseSnapshotPolicyRequestSchedule : TeaModel {
             /// <summary>
-            /// <para>The execution cycle and time of the policy. A cron expression is used.</para>
-            /// <para>For example, <c>0 0 4 1/1 * ?</c> specifies that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.</para>
+            /// <para>The cycle and time for policy execution. A cron expression is used.</para>
+            /// <para>For example, <c>0 0 4 1/1 * ?</c> indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("CronExpression")]
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public List<UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules> Rules { get; set; }
             public class UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules : TeaModel {
                 /// <summary>
-                /// <para>The period unit for special retention snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is given special retention. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:</para>
+                /// <para>The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention period is determined by the TimeUnit and TimeInterval parameters. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>WEEKS</description></item>
                 /// <item><description>MONTHS</description></item>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public int? TimeInterval { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the retention time for special snapshots. Valid values:</para>
+                /// <para>The unit of the retention period for special snapshots. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>DAYS</description></item>
                 /// <item><description>WEEKS</description></item>
@@ -260,14 +260,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string State { get; set; }
 
         /// <summary>
-        /// <para>The advanced snapshot feature.</para>
+        /// <para>The advanced snapshot features.</para>
         /// </summary>
         [NameInMap("StorageRule")]
         [Validation(Required=false)]
         public UpdateEnterpriseSnapshotPolicyRequestStorageRule StorageRule { get; set; }
         public class UpdateEnterpriseSnapshotPolicyRequestStorageRule : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable instant access for snapshots. Valid values:</para>
+            /// <para>Specifies whether to enable instant access to snapshots. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true</description></item>
             /// <item><description>false</description></item>

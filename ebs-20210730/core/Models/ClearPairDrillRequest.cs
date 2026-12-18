@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class ClearPairDrillRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the drill. You can call the <a href="https://help.aliyun.com/document_detail/2584480.html">DescribePairDrills</a> operation to query the disaster recovery drills that were performed on replication pairs in a specific region.</para>
+        /// <para>The ID of the drill. You can call <a href="https://help.aliyun.com/document_detail/2584480.html">DescribePairDrills</a> to query the disaster recovery drills of replication pairs in the current region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DrillId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the most recent list of replication pairs, including replication pair IDs.</para>
+        /// <para>The ID of the replication pair. You can call <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> to query the list of asynchronous replication pairs and obtain the replication pair ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string PairId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the most recent list of regions in which async replication is supported.</para>
+        /// <para>The region ID. You can call <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> to query the regions that support asynchronous replication.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

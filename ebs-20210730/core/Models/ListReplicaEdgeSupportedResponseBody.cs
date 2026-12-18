@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class ListReplicaEdgeSupportedResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of entries per page for a paged query.</para>
         /// <para>Valid values: 1 to 500.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to start the next query. If NextToken is empty, no more results are available.</para>
+        /// <para>The token for the next query. An empty NextToken indicates that no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e71d8a535bd9c****</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The set of region information.</para>
+        /// <para>The collection of region information.</para>
         /// </summary>
         [NameInMap("SupportedRegions")]
         [Validation(Required=false)]
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The set of zone information.</para>
+            /// <para>The collection of zone information.</para>
             /// </summary>
             [NameInMap("Zones")]
             [Validation(Required=false)]
             public List<ListReplicaEdgeSupportedResponseBodySupportedRegionsZones> Zones { get; set; }
             public class ListReplicaEdgeSupportedResponseBodySupportedRegionsZones : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether replication time control is supported.</para>
+                /// <para>Specifies whether replication time control (RTC) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>

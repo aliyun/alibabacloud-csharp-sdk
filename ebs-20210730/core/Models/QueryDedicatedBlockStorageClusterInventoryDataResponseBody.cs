@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The monitoring data of cloud disks.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData> Data { get; set; }
         public class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The returned metrics.</para>
+            /// <para>The collection of monitoring metric values.</para>
             /// </summary>
             [NameInMap("MonitorItems")]
             [Validation(Required=false)]
             public QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonitorItems MonitorItems { get; set; }
             public class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonitorItems : TeaModel {
                 /// <summary>
-                /// <para>Available capacity size of the dedicated block storage cluster.</para>
+                /// <para>The available capacity of the dedicated block storage cluster. Unit: GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61360</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public long? AvailableSize { get; set; }
 
                 /// <summary>
-                /// <para>Total capacity size of the dedicated block storage cluster.</para>
+                /// <para>The total capacity of the dedicated block storage cluster. Unit: GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>61440</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             }
 
             /// <summary>
-            /// <para>The ID list of the resource.</para>
+            /// <para>The ID of the resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dbsc-xxx</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the data is collected.</para>
+            /// <para>The timestamp of the queried monitoring information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1606403800</para>
@@ -88,10 +88,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DbscName { get; set; }
 
         /// <summary>
-        /// <para>The type of the disk. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>cloud_essd: enhanced SSD (ESSD).</description></item>
-        /// </list>
+        /// <para>The disk category.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cloud_essd</para>
@@ -111,7 +108,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of queried data entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>60</para>

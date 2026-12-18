@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeMetricDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>A collection of monitoring data for the disk.</para>
+        /// <para>The collection of monitoring data for cloud disks.</para>
         /// </summary>
         [NameInMap("DataList")]
         [Validation(Required=false)]
         public List<DescribeMetricDataResponseBodyDataList> DataList { get; set; }
         public class DescribeMetricDataResponseBodyDataList : TeaModel {
             /// <summary>
-            /// <para>A list of monitoring data. The list contains a series of consecutive second-level timestamps and the corresponding metric values.</para>
+            /// <para>The list of monitoring data, which consists of a series of consecutive second-level timestamps and the corresponding metric values at the queried time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;1699258861&quot;: 1,&quot;1699259461&quot;: 0}</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of data entries returned.</para>
+        /// <para>The total number of queried data records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>A list of warning messages.</para>
+        /// <para>The list of warning messages.</para>
         /// </summary>
         [NameInMap("Warnings")]
         [Validation(Required=false)]

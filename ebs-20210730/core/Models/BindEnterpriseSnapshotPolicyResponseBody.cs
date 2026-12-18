@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class BindEnterpriseSnapshotPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>EF4CA176-3358-5B74-B317-B1908B4B1F7D</para>
+        /// <para>D763F3A9-EB16-5E85-BFD5-AA9E07D18CB9</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

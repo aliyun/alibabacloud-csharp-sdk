@@ -22,9 +22,9 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <summary>
         /// <para>The event level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>INFO</b>: Notification.</description></item>
-        /// <item><description><b>WARN</b>: Warning.</description></item>
-        /// <item><description><b>CRITICAL</b>: Critical.</description></item>
+        /// <item><description><b>INFO</b>: notification</description></item>
+        /// <item><description><b>WARN</b>: warning</description></item>
+        /// <item><description><b>CRITICAL</b>: critical</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,11 +38,11 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <para>The event name. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>NoSnapshot: data protection</description></item>
-        /// <item><description>BurstIOTriggered: burst I/O</description></item>
+        /// <item><description>BurstIOTriggered: I/O burst</description></item>
         /// <item><description>CostOptimizationNeeded: cost optimization</description></item>
-        /// <item><description>DiskSpecNotMatchedWithInstance: instance and disk specification mismatch</description></item>
-        /// <item><description>DiskIONo4kAligned: non-4K aligned read/write</description></item>
-        /// <item><description>DiskIOHang: disk IOHang occurred</description></item>
+        /// <item><description>DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications</description></item>
+        /// <item><description>DiskIONo4kAligned: non-4K aligned read and write operations</description></item>
+        /// <item><description>DiskIOHang: disk I/O hang</description></item>
         /// <item><description>InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit</description></item>
         /// <item><description>InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit</description></item>
         /// <item><description>DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit</description></item>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string EventName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query. If you specify this parameter, the <c>MaxResults</c> and <c>NextToken</c> parameters are used together for the query.</para>
+        /// <para>The maximum number of entries to return per page. If you specify this parameter, the query is paginated by using the MaxResults and NextToken parameters in combination.</para>
         /// <para>Valid values: 1 to 100.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</para>
+        /// <para>The pagination token. Set the value to the NextToken value returned from the last API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call DescribeRegions to query the list of regions supported by EBS Lens.</para>
+        /// <para>The region ID. You can call the DescribeRegions operation to query the list of regions supported by EBS Lens.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

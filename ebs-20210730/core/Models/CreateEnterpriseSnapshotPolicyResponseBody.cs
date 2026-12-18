@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class CreateEnterpriseSnapshotPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The snapshot policy ID.</para>
+        /// <para>The ID of the snapshot policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>esp-xxx</para>

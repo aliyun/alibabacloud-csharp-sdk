@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class CreateEnterpriseSnapshotPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-42665544****</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public List<CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions> Regions { get; set; }
             public class CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions : TeaModel {
                 /// <summary>
-                /// <para>The ID of the destination region for snapshot replication. You can invoke <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> to query the region information of existing asynchronous replication relationships.</para>
+                /// <para>The ID of the destination region for snapshot replication. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the region information of existing asynchronous replication relationships.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The number of days to retain snapshots in the destination region. The value must be greater than 1.</para>
+                /// <para>The number of days to retain snapshots in the destination region. Valid values: greater than 1.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7</para>
@@ -75,25 +75,25 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>A snapshot policy for demonstration</para>
         /// </summary>
         [NameInMap("Desc")]
         [Validation(Required=false)]
         public string Desc { get; set; }
 
         /// <summary>
-        /// <para>The Policy Name.</para>
+        /// <para>The policy name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xx</para>
+        /// <para>demo-snapshot-policy</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.</para>
+        /// <para>The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -104,10 +104,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>rg-abcdefg1hijklmn</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public CreateEnterpriseSnapshotPolicyRequestRetainRule RetainRule { get; set; }
         public class CreateEnterpriseSnapshotPolicyRequestRetainRule : TeaModel {
             /// <summary>
-            /// <para>The number of snapshots to retain. Valid values: 1 to 256.</para>
+            /// <para>The number of retained snapshots. Valid values: 1 to 256.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public int? Number { get; set; }
 
             /// <summary>
-            /// <para>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.</para>
+            /// <para>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>14</para>
@@ -166,8 +166,8 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public CreateEnterpriseSnapshotPolicyRequestSchedule Schedule { get; set; }
         public class CreateEnterpriseSnapshotPolicyRequestSchedule : TeaModel {
             /// <summary>
-            /// <para>The cycle and time at which the policy is executed. Specify the value in a cron expression.</para>
-            /// <para>For example, <c>0 0 4 1/1 * ?</c> specifies that the snapshot operation is performed at 4:00 AM every day, starting from the first day of each month.</para>
+            /// <para>The cycle and time for policy execution. Use a cron expression.</para>
+            /// <para>For example, 0 0 4 1/1 * ? indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("CronExpression")]
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public List<CreateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules> Rules { get; set; }
             public class CreateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules : TeaModel {
                 /// <summary>
-                /// <para>The period unit for specially retained snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is specially retained. The retention duration is determined by TimeUnit and TimeInterval. Valid values:</para>
+                /// <para>The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>WEEKS</description></item>
                 /// <item><description>MONTHS</description></item>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public string SpecialPeriodUnit { get; set; }
 
                 /// <summary>
-                /// <para>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.</para>
+                /// <para>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>14</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         }
 
         /// <summary>
-        /// <para>The status. Valid values:</para>
+        /// <para>The state. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>DISABLED</description></item>
         /// <item><description>ENABLED</description></item>
@@ -285,7 +285,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         }
 
         /// <summary>
-        /// <para>The tag key-value pairs. Valid values of n: 1 to 20.</para>
+        /// <para>The tag key-value pairs. Valid values of N: 1 to 20.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]

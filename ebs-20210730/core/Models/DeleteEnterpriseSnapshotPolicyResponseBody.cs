@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>B9F716DF-FAFD-50FD-B962-BCE0C837639A</para>
+        /// <para>4E0B2B4F-895E-4AD8-9278-9B55A21C3B70</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeDiskMonitorDataRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the disk.</para>
+        /// <para>The cloud disk ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,8 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string DiskId { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The end time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.
+        /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +33,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The interval at which the near real-time monitoring data is collected. Unit: seconds. Valid values:</para>
+        /// <para>The time interval to query the second-level monitoring data of the cloud disk. Unit: seconds. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>5</description></item>
         /// <item><description>60</description></item>
@@ -47,7 +48,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public long? Period { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the disk.</para>
+        /// <para>The region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,7 +59,8 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The start time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.
+        /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -69,10 +71,10 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The type of the monitoring data. Valid values:</para>
+        /// <para>The type of cloud disk monitoring data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>basic: baseline performance data.</description></item>
-        /// <item><description>pro: burst performance data, such as burst I/O operations.</description></item>
+        /// <item><description>basic: basic performance data</description></item>
+        /// <item><description>pro: burst I/O data</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

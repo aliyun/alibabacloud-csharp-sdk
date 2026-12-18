@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
 {
     public class DescribeEnterpriseSnapshotPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token (Token) returned for the next query.</para>
+        /// <para>The query token. The value is the NextToken parameter value returned from the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paged queries.</para>
+        /// <para>The number of records per page for paged queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The list of policies.</para>
+        /// <para>The policy list.</para>
         /// </summary>
         [NameInMap("Policies")]
         [Validation(Required=false)]
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The snapshot cross-region copy information.</para>
+            /// <para>The cross-region snapshot copy information.</para>
             /// </summary>
             [NameInMap("CrossRegionCopyInfo")]
             [Validation(Required=false)]
             public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo CrossRegionCopyInfo { get; set; }
             public class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether cross-region copy is enabled.</para>
+                /// <para>Indicates whether cross-region replication is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public List<DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfoRegions> Regions { get; set; }
                 public class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfoRegions : TeaModel {
                     /// <summary>
-                    /// <para>The snapshot copy destination region.</para>
+                    /// <para>The destination region for the snapshot copy.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-hangzhou</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>The number of days to retain snapshots at the destination region.</para>
+                    /// <para>The number of days to retain snapshots in the destination region.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>7</para>
@@ -105,24 +105,24 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             }
 
             /// <summary>
-            /// <para>The snapshot policy description.</para>
+            /// <para>The description of the snapshot policy.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>A snapshot policy for demonstration</para>
             /// </summary>
             [NameInMap("Desc")]
             [Validation(Required=false)]
             public string Desc { get; set; }
 
             /// <summary>
-            /// <para>The list of bound cloud disk IDs.</para>
+            /// <para>The list of bound cloud disks.</para>
             /// </summary>
             [NameInMap("DiskIds")]
             [Validation(Required=false)]
             public List<string> DiskIds { get; set; }
 
             /// <summary>
-            /// <para>The snapshot managed status.</para>
+            /// <para>The snapshot hosting status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -135,14 +135,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             /// <para>The snapshot policy name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>demo-snapshot-policy</para>
             /// </summary>
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The snapshot policy ID.</para>
+            /// <para>The ID of the snapshot policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>esp-xxx</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The snapshot policy retention rule.</para>
+            /// <para>The retention rule of the snapshot policy.</para>
             /// </summary>
             [NameInMap("RetainRule")]
             [Validation(Required=false)]
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public int? TimeInterval { get; set; }
 
                 /// <summary>
-                /// <para>The retention time unit.</para>
+                /// <para>The unit of the retention time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DAYS</para>
@@ -201,14 +201,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             }
 
             /// <summary>
-            /// <para>The snapshot policy schedule rule.</para>
+            /// <para>The scheduling rule of the snapshot policy.</para>
             /// </summary>
             [NameInMap("Schedule")]
             [Validation(Required=false)]
             public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule Schedule { get; set; }
             public class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule : TeaModel {
                 /// <summary>
-                /// <para>The cron expression.</para>
+                /// <para>The crontab expression.</para>
                 /// </summary>
                 [NameInMap("CronExpression")]
                 [Validation(Required=false)]
@@ -217,14 +217,14 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             }
 
             /// <summary>
-            /// <para>The special retention rules for the snapshot policy.</para>
+            /// <para>The special retention rules of the snapshot policy.</para>
             /// </summary>
             [NameInMap("SpecialRetainRules")]
             [Validation(Required=false)]
             public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules SpecialRetainRules { get; set; }
             public class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether special retention is enabled.</para>
+                /// <para>Indicates whether the special retention time is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                 public List<DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRules> Rules { get; set; }
                 public class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRules : TeaModel {
                     /// <summary>
-                    /// <para>The special period unit.</para>
+                    /// <para>The unit of the special period.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WEEKS</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
                     public int? TimeInterval { get; set; }
 
                     /// <summary>
-                    /// <para>The retention time unit.</para>
+                    /// <para>The unit of the retention time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WEEKS</para>
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The snapshot policy storage rule.</para>
+            /// <para>The storage rule of the snapshot policy.</para>
             /// </summary>
             [NameInMap("StorageRule")]
             [Validation(Required=false)]
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
             public int? TargetCount { get; set; }
 
             /// <summary>
-            /// <para>The type. Valid values:</para>
+            /// <para>The target type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>DISK</description></item>
             /// </list>
@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.Ebs20210730.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
