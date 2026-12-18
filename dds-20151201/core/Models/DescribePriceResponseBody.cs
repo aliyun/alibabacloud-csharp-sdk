@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class DescribePriceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The order information list.</para>
+        /// <para>The list of order information.</para>
         /// </summary>
         [NameInMap("Order")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a contract discount is applied.</para>
+            /// <para>Specifies whether a contract discount is applied.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -152,14 +152,14 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                     /// <para>The activity name.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Contract discount_entire order_xxx% off</para>
+                    /// <para>Contract discount_Entire order_xxx% off</para>
                     /// </summary>
                     [NameInMap("ActivityName")]
                     [Validation(Required=false)]
                     public string ActivityName { get; set; }
 
                     /// <summary>
-                    /// <para>The final price after the discount.</para>
+                    /// <para>The amount after discount.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>20522.4</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 public string DifferentialName { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether a contract discount is applied.</para>
+                /// <para>Specifies whether a contract discount is applied.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
                 public bool? IsContractActivity { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to display the price reduction margin.</para>
+                /// <para>Specifies whether to display the price reduction percentage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public string DiscountAmount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a contract discount is applied.</para>
+            /// <para>Specifies whether a contract discount is applied.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -303,7 +303,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             public bool? IsContractActivity { get; set; }
 
             /// <summary>
-            /// <para>The order message.</para>
+            /// <para>The order information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;&quot;</para>
@@ -316,7 +316,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             /// <para>The list of promotion activity information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;[{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;noUseYouhuiquan&quot;:&quot;true&quot;,&quot;activityId&quot;:&quot;191156098xxxx&quot;,&quot;activityExtraAttr&quot;:&quot;{\&quot;forbiddenCpsProfit\&quot;:\&quot;true\&quot;,\&quot;forbiddenCouponsRestricted\&quot;:\&quot;true\&quot;,\&quot;forbiddenAmbassadorProfit\&quot;:\&quot;true\&quot;}&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:906130,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB replica set--first purchase--1-year * discount--FT first purchase benefit&quot;,&quot;promotionOptionNo&quot;:&quot;19115609882xxxx&quot;,&quot;promotionRuleIdList&quot;:[2091xxxx],&quot;selected&quot;:true,&quot;targetArticleItemCodes&quot;:[]},{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;activityId&quot;:&quot;1018040010xxxxx&quot;,&quot;wanHuaOrderExpireSec&quot;:&quot;604800&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:339799,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB annual discount&quot;,&quot;promotionOptionNo&quot;:&quot;10180400107xxxxx&quot;,&quot;promotionRuleIdList&quot;:[xxxxx],&quot;selected&quot;:false,&quot;targetArticleItemCodes&quot;:[]}]&quot;</para>
+            /// <para>&quot;[{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;noUseYouhuiquan&quot;:&quot;true&quot;,&quot;activityId&quot;:&quot;191156098xxxx&quot;,&quot;activityExtraAttr&quot;:&quot;{\&quot;forbiddenCpsProfit\&quot;:\&quot;true\&quot;,\&quot;forbiddenCouponsRestricted\&quot;:\&quot;true\&quot;,\&quot;forbiddenAmbassadorProfit\&quot;:\&quot;true\&quot;}&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:906130,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB Replica Set--First Purchase--1-Year * Discount--ft First Purchase Benefit&quot;,&quot;promotionOptionNo&quot;:&quot;19115609882xxxx&quot;,&quot;promotionRuleIdList&quot;:[2091xxxx],&quot;selected&quot;:true,&quot;targetArticleItemCodes&quot;:[]},{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;activityId&quot;:&quot;1018040010xxxxx&quot;,&quot;wanHuaOrderExpireSec&quot;:&quot;604800&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:339799,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB Annual Discount&quot;,&quot;promotionOptionNo&quot;:&quot;10180400107xxxxx&quot;,&quot;promotionRuleIdList&quot;:[xxxxx],&quot;selected&quot;:false,&quot;targetArticleItemCodes&quot;:[]}]&quot;</para>
             /// </summary>
             [NameInMap("OptionalPromotions")]
             [Validation(Required=false)]
@@ -336,7 +336,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
             /// <para>The matched promotion activities.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;finalPromFee&quot;:90xxx,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promType&quot;:&quot;discount&quot;,&quot;promotionId&quot;:2091xxxx,&quot;promotionName&quot;:&quot;New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy * discount, limited to 1 instance&quot;}]&quot;</para>
+            /// <para>[{&quot;finalPromFee&quot;:90xxx,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promType&quot;:&quot;discount&quot;,&quot;promotionId&quot;:2091xxxx,&quot;promotionName&quot;:&quot;New users purchasing ApsaraDB for MongoDB Replica Set for 1 year enjoy a * discount, limited to 1 instance&quot;}]&quot;</para>
             /// </summary>
             [NameInMap("PromDetailList")]
             [Validation(Required=false)]

@@ -33,8 +33,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether the instance is deleted. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><b>false</b>: The instance is running. Queries information about running instances.</description></item>
-        /// <item><description><b>true</b>: The instance is deleted. Queries information about deleted instances.</description></item>
+        /// <item><description><b>false</b>: The instance is running. Queries the information of running instances.</description></item>
+        /// <item><description><b>true</b>: The instance is deleted. Queries the information of deleted instances.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

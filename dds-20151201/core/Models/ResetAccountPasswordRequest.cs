@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class ResetAccountPasswordRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the account whose password you want to reset. Set the value to <b>root</b>.</para>
+        /// <para>The name of the account whose password you want to reset.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <item><description>The password must be 8 to 32 characters in length.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>For more information about how to handle special characters, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if the connection fails because the username or password in the connection string contains special characters?</a></para>
+        /// <para>For information about how to handle special characters, see <a href="https://help.aliyun.com/document_detail/471568.html">How do I resolve the issue where a connection fails because the username or password in the connection string contains special characters?</a></para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The database to which the account belongs.</para>
+        /// <para>The name of the database to which the account belongs.</para>
         /// <list type="bullet">
         /// <item><description>The name cannot contain the following characters: \0, /, , ., space, &quot;, and $.</description></item>
         /// <item><description>The name cannot be local.</description></item>

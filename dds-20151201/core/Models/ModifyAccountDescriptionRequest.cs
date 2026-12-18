@@ -12,9 +12,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The description of the account.</para>
         /// <list type="bullet">
-        /// <item><description>It cannot start with http:// or https://.</description></item>
-        /// <item><description>It must start with a letter or a Chinese character.</description></item>
-        /// <item><description>It can contain letters, Chinese characters, underscores (_), hyphens (-), and digits, and must be 2 to 256 characters in length.</description></item>
+        /// <item><description>It cannot start with http:// or https:// (case-insensitive).</description></item>
+        /// <item><description>It must start with a Chinese character or an English letter.</description></item>
+        /// <item><description>It can contain Chinese characters, English letters, underscores (_), hyphens (-), and digits, and must be 2 to 256 characters in length.</description></item>
+        /// <item><description>Control characters are not allowed.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

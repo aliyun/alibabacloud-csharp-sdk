@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class ModifyNodeSpecRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).</para>
+        /// <para>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is reduced. Default value: true (aligned).</para>
         /// </summary>
         [NameInMap("AlignPrimaryZone")]
         [Validation(Required=false)]
@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic payment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default): Enables automatic payment. Make sure that your account has sufficient balance.</description></item>
-        /// <item><description><b>false</b>: Disables automatic payment and requires manual payment.</description></item>
+        /// <item><description><b>true</b>: enables automatic payment. Make sure that your account has sufficient balance. This is the default value.</description></item>
+        /// <item><description><b>false</b>: disables automatic payment. You must manually pay the order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public bool? AutoPay { get; set; }
 
         /// <summary>
-        /// <para>The additional parameter that contains business information.</para>
+        /// <para>The additional parameter for business information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{“ActivityId&quot;:&quot;000000000&quot;}</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string BusinessInfo { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ETnLKlblzczshOTUbOCz****</para>
@@ -53,8 +53,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to use a coupon. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>default</b> or <b>null</b> (default): Uses a coupon.</description></item>
-        /// <item><description><b>youhuiquan_promotion_option_id_for_blank</b>: Does not use a coupon.</description></item>
+        /// <item><description><b>default</b> or <b>null</b>: uses a coupon. This is the default value.</description></item>
+        /// <item><description><b>youhuiquan_promotion_option_id_for_blank</b>: does not use a coupon.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -78,8 +78,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>Specifies whether to perform a dry run on the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
-        /// <item><description>false (default): Sends the normal request and directly performs the operation after the request passes the check.</description></item>
+        /// <item><description>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</description></item>
+        /// <item><description>false: sends a normal request. If the request passes the check, the operation is directly performed. This is the default value.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("DryRun")]
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The effective period of the configuration change. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><b>Immediately</b> (default): The configuration change takes effect immediately.</description></item>
+        /// <item><description><b>Immediately</b>: The configuration change immediately takes effect. This is the default value.</description></item>
         /// <item><description><b>MaintainTime</b>: The configuration change takes effect within the maintenance window of the instance.</description></item>
         /// </list>
         /// 
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The source of the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OpenApi</b>: The request is sent from OpenAPI.</description></item>
+        /// <item><description><b>OpenApi</b>: The request is sent from OpenAPI Explorer.</description></item>
         /// <item><description><b>mongo_buy</b>: The request is sent from the console.</description></item>
         /// </list>
         /// 
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string FromApp { get; set; }
 
         /// <summary>
-        /// <para>The specifications of the shard or mongos node. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.</para>
+        /// <para>The specifications of the shard or mongos node. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dds.mongos.standard</para>
@@ -139,10 +139,10 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string NodeId { get; set; }
 
         /// <summary>
-        /// <para>The storage space of the shard node. The step size is 10. Unit: GB.</para>
+        /// <para>The storage capacity of the shard node. The step size is 10 GB. Unit: GB.</para>
         /// <list type="bullet">
-        /// <item><description>Local SSD: <b>10</b> to <b>2000</b>.</description></item>
-        /// <item><description>PL1 ESSD: <b>20</b> to <b>16000</b>.</description></item>
+        /// <item><description>For local SSDs, valid values are <b>10</b> to <b>2000</b>.</description></item>
+        /// <item><description>For PL1 ESSDs, valid values are <b>20</b> to <b>16000</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -155,8 +155,8 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The order type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>UPGRADE</b>: Upgrade.</description></item>
-        /// <item><description><b>DOWNGRADE</b>: Downgrade.</description></item>
+        /// <item><description><b>UPGRADE</b>: upgrade.</description></item>
+        /// <item><description><b>DOWNGRADE</b>: downgrade.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination hidden zone for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
+        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination secondary zone for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
+        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -233,9 +233,9 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string TargetSecondaryZoneId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination vSwitch for zone migration.</para>
+        /// <para>The destination vSwitch ID for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
+        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The destination primary zone for zone migration.</para>
         /// <remarks>
-        /// <para>Notice: Only cloud disk instances are supported.</notice></para>
+        /// <para>Notice: This parameter is supported only for cloud disk instances.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

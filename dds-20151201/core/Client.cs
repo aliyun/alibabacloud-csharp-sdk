@@ -83,6 +83,7 @@ namespace AlibabaCloud.SDK.Dds20151201
                 {"cn-zhengzhou-nebula-1", "mongodb.aliyuncs.com"},
                 {"eu-west-1-oxs", "mongodb.aliyuncs.com"},
                 {"rus-west-1-pop", "mongodb.aliyuncs.com"},
+                {"cn-zhongwei", "mongodb.cn-zhongwei.aliyuncs.com"},
                 {"cn-zhengzhou-jva", "mongodb.cn-zhengzhou-jva.aliyuncs.com"},
                 {"cn-wuhan-lr", "mongodb.cn-wuhan-lr.aliyuncs.com"},
                 {"cn-nanjing", "mongodb.cn-nanjing.aliyuncs.com"},
@@ -90,8 +91,10 @@ namespace AlibabaCloud.SDK.Dds20151201
                 {"cn-fuzhou", "mongodb.cn-fuzhou.aliyuncs.com"},
                 {"ap-southeast-6", "mongodb.ap-southeast-6.aliyuncs.com"},
                 {"ap-southeast-7", "mongodb.ap-southeast-7.aliyuncs.com"},
+                {"ap-southeast-8", "mongodb.ap-southeast-8.aliyuncs.com"},
                 {"us-southeast-1", "mongodb.us-southeast-1.aliyuncs.com"},
                 {"sa-east-1", "mongodb.sa-east-1.aliyuncs.com"},
+                {"eu-west-2", "mongodb.eu-west-2.aliyuncs.com"},
                 {"na-south-1", "mongodb.na-south-1.aliyuncs.com"},
                 {"me-central-1", "mongodb.me-central-1.aliyuncs.com"},
                 {"cn-heyuan-acdr-1", "mongodb.cn-heyuan-acdr-1.aliyuncs.com"},
@@ -1467,11 +1470,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances, and supports <b>replica set</b> and <b>sharded cluster</b> architectures.</description></item>
-        /// <item><description>Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.</description></item>
-        /// <item><description>The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.</description></item>
-        /// <item><description>The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.</description></item>
-        /// <item><description>The requirement for Roles depends on the instance architecture: it is <b>required</b> for replica set and sharded cluster ConfigServer (cs) accounts. It is <b>prohibited</b> for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).</description></item>
+        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances. Architecturally, it supports <b>replica set</b> and <b>sharded cluster</b> instances.</description></item>
+        /// <item><description>The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.</description></item>
+        /// <item><description>The account name cannot be the system-reserved name <c>root</c> (case-insensitive) or start with the reserved prefix <c>__cloud</c>.</description></item>
+        /// <item><description>The requirement for the <c>Roles</c> parameter depends on the instance architecture: it is <b>required</b> for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It <b>must not be specified</b> for Shard direct connection (db) accounts of sharded cluster instances. If specified, the <c>InvalidRoles.NotSupported</c> error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1560,11 +1562,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances, and supports <b>replica set</b> and <b>sharded cluster</b> architectures.</description></item>
-        /// <item><description>Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.</description></item>
-        /// <item><description>The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.</description></item>
-        /// <item><description>The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.</description></item>
-        /// <item><description>The requirement for Roles depends on the instance architecture: it is <b>required</b> for replica set and sharded cluster ConfigServer (cs) accounts. It is <b>prohibited</b> for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).</description></item>
+        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances. Architecturally, it supports <b>replica set</b> and <b>sharded cluster</b> instances.</description></item>
+        /// <item><description>The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.</description></item>
+        /// <item><description>The account name cannot be the system-reserved name <c>root</c> (case-insensitive) or start with the reserved prefix <c>__cloud</c>.</description></item>
+        /// <item><description>The requirement for the <c>Roles</c> parameter depends on the instance architecture: it is <b>required</b> for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It <b>must not be specified</b> for Shard direct connection (db) accounts of sharded cluster instances. If specified, the <c>InvalidRoles.NotSupported</c> error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1653,11 +1654,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances, and supports <b>replica set</b> and <b>sharded cluster</b> architectures.</description></item>
-        /// <item><description>Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.</description></item>
-        /// <item><description>The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.</description></item>
-        /// <item><description>The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.</description></item>
-        /// <item><description>The requirement for Roles depends on the instance architecture: it is <b>required</b> for replica set and sharded cluster ConfigServer (cs) accounts. It is <b>prohibited</b> for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).</description></item>
+        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances. Architecturally, it supports <b>replica set</b> and <b>sharded cluster</b> instances.</description></item>
+        /// <item><description>The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.</description></item>
+        /// <item><description>The account name cannot be the system-reserved name <c>root</c> (case-insensitive) or start with the reserved prefix <c>__cloud</c>.</description></item>
+        /// <item><description>The requirement for the <c>Roles</c> parameter depends on the instance architecture: it is <b>required</b> for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It <b>must not be specified</b> for Shard direct connection (db) accounts of sharded cluster instances. If specified, the <c>InvalidRoles.NotSupported</c> error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1682,11 +1682,10 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances, and supports <b>replica set</b> and <b>sharded cluster</b> architectures.</description></item>
-        /// <item><description>Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.</description></item>
-        /// <item><description>The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.</description></item>
-        /// <item><description>The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.</description></item>
-        /// <item><description>The requirement for Roles depends on the instance architecture: it is <b>required</b> for replica set and sharded cluster ConfigServer (cs) accounts. It is <b>prohibited</b> for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).</description></item>
+        /// <item><description>Supports <b>cloud disk</b> and <b>local disk</b> instances. Architecturally, it supports <b>replica set</b> and <b>sharded cluster</b> instances.</description></item>
+        /// <item><description>The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.</description></item>
+        /// <item><description>The account name cannot be the system-reserved name <c>root</c> (case-insensitive) or start with the reserved prefix <c>__cloud</c>.</description></item>
+        /// <item><description>The requirement for the <c>Roles</c> parameter depends on the instance architecture: it is <b>required</b> for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It <b>must not be specified</b> for Shard direct connection (db) accounts of sharded cluster instances. If specified, the <c>InvalidRoles.NotSupported</c> error is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4653,8 +4652,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.</para>
+        /// <para>Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAccountRolesRequest
@@ -4699,8 +4703,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.</para>
+        /// <para>Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAccountRolesRequest
@@ -4745,8 +4754,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.</para>
+        /// <para>Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAccountRolesRequest
@@ -4763,8 +4777,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.</para>
+        /// <para>Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeAccountRolesRequest
@@ -4781,15 +4800,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.</para>
+        /// <para>Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account <c>root</c>.</description></item>
-        /// <item><description>If <c>DBName</c> is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).</description></item>
-        /// </list>
+        /// <para>The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4859,15 +4875,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.</para>
+        /// <para>Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account <c>root</c>.</description></item>
-        /// <item><description>If <c>DBName</c> is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).</description></item>
-        /// </list>
+        /// <para>The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4937,15 +4950,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.</para>
+        /// <para>Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account <c>root</c>.</description></item>
-        /// <item><description>If <c>DBName</c> is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).</description></item>
-        /// </list>
+        /// <para>The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4963,15 +4973,12 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.</para>
+        /// <para>Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <list type="bullet">
-        /// <item><description>Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account <c>root</c>.</description></item>
-        /// <item><description>If <c>DBName</c> is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).</description></item>
-        /// </list>
+        /// <para>The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9389,7 +9396,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
+        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9463,7 +9470,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
+        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9537,7 +9544,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
+        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9555,7 +9562,7 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of ApsaraDB for MongoDB instances.</para>
+        /// <para>Queries the details of an ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11531,10 +11538,8 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Read-only API operation with synchronous responses</b> (not processed asynchronously).</description></item>
-        /// <item><description>The data source is a direct connection to the instance (<c>listDatabases</c>), and no metadata is persisted. The response includes the system databases <c>admin</c>, <c>local</c>, and <c>config</c>, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.</description></item>
-        /// <item><description>Supports cloud disk and local disk instances.</description></item>
-        /// <item><description>If the <c>DBName</c> (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The <c>local</c> database must be filtered out from the drop-down list because the backend prohibits creating accounts in the <c>local</c> database, whereas the <c>admin</c> database can be retained.</description></item>
+        /// <item><description>The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.</description></item>
+        /// <item><description>Cloud disk and local disk instances are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11583,10 +11588,8 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Read-only API operation with synchronous responses</b> (not processed asynchronously).</description></item>
-        /// <item><description>The data source is a direct connection to the instance (<c>listDatabases</c>), and no metadata is persisted. The response includes the system databases <c>admin</c>, <c>local</c>, and <c>config</c>, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.</description></item>
-        /// <item><description>Supports cloud disk and local disk instances.</description></item>
-        /// <item><description>If the <c>DBName</c> (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The <c>local</c> database must be filtered out from the drop-down list because the backend prohibits creating accounts in the <c>local</c> database, whereas the <c>admin</c> database can be retained.</description></item>
+        /// <item><description>The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.</description></item>
+        /// <item><description>Cloud disk and local disk instances are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11635,10 +11638,8 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Read-only API operation with synchronous responses</b> (not processed asynchronously).</description></item>
-        /// <item><description>The data source is a direct connection to the instance (<c>listDatabases</c>), and no metadata is persisted. The response includes the system databases <c>admin</c>, <c>local</c>, and <c>config</c>, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.</description></item>
-        /// <item><description>Supports cloud disk and local disk instances.</description></item>
-        /// <item><description>If the <c>DBName</c> (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The <c>local</c> database must be filtered out from the drop-down list because the backend prohibits creating accounts in the <c>local</c> database, whereas the <c>admin</c> database can be retained.</description></item>
+        /// <item><description>The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.</description></item>
+        /// <item><description>Cloud disk and local disk instances are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11663,10 +11664,8 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>Read-only API operation with synchronous responses</b> (not processed asynchronously).</description></item>
-        /// <item><description>The data source is a direct connection to the instance (<c>listDatabases</c>), and no metadata is persisted. The response includes the system databases <c>admin</c>, <c>local</c>, and <c>config</c>, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.</description></item>
-        /// <item><description>Supports cloud disk and local disk instances.</description></item>
-        /// <item><description>If the <c>DBName</c> (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The <c>local</c> database must be filtered out from the drop-down list because the backend prohibits creating accounts in the <c>local</c> database, whereas the <c>admin</c> database can be retained.</description></item>
+        /// <item><description>The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.</description></item>
+        /// <item><description>Cloud disk and local disk instances are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18488,15 +18487,6 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <para>Modifies the description of an account in a specified ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>System account handling: The description of the <c>root</c> account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as <c>__cloud</c> cannot be modified, and the <c>InvalidAccountName.Malformed</c> error is returned.</description></item>
-        /// <item><description>If the account does not exist or the <c>DBName</c> does not match, the <c>InvalidAccountName.NotFound</c> error is returned.</description></item>
-        /// </list>
-        /// </description>
-        /// 
         /// <param name="request">
         /// ModifyAccountDescriptionRequest
         /// </param>
@@ -18570,15 +18560,6 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <summary>
         /// <para>Modifies the description of an account in a specified ApsaraDB for MongoDB instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>System account handling: The description of the <c>root</c> account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as <c>__cloud</c> cannot be modified, and the <c>InvalidAccountName.Malformed</c> error is returned.</description></item>
-        /// <item><description>If the account does not exist or the <c>DBName</c> does not match, the <c>InvalidAccountName.NotFound</c> error is returned.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// ModifyAccountDescriptionRequest
@@ -18654,15 +18635,6 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <para>Modifies the description of an account in a specified ApsaraDB for MongoDB instance.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>System account handling: The description of the <c>root</c> account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as <c>__cloud</c> cannot be modified, and the <c>InvalidAccountName.Malformed</c> error is returned.</description></item>
-        /// <item><description>If the account does not exist or the <c>DBName</c> does not match, the <c>InvalidAccountName.NotFound</c> error is returned.</description></item>
-        /// </list>
-        /// </description>
-        /// 
         /// <param name="request">
         /// ModifyAccountDescriptionRequest
         /// </param>
@@ -18680,15 +18652,6 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// <summary>
         /// <para>Modifies the description of an account in a specified ApsaraDB for MongoDB instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>System account handling: The description of the <c>root</c> account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as <c>__cloud</c> cannot be modified, and the <c>InvalidAccountName.Malformed</c> error is returned.</description></item>
-        /// <item><description>If the account does not exist or the <c>DBName</c> does not match, the <c>InvalidAccountName.NotFound</c> error is returned.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// ModifyAccountDescriptionRequest
@@ -20022,7 +19985,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.</para>
+        /// <para>Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20165,7 +20128,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.</para>
+        /// <para>Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20308,7 +20271,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.</para>
+        /// <para>Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20331,7 +20294,7 @@ namespace AlibabaCloud.SDK.Dds20151201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.</para>
+        /// <para>Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24029,14 +23992,14 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to sharded cluster instances.</para>
+        /// <para>This operation applies only to sharded cluster instances.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24167,14 +24130,14 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to sharded cluster instances.</para>
+        /// <para>This operation applies only to sharded cluster instances.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24305,14 +24268,14 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to sharded cluster instances.</para>
+        /// <para>This operation applies only to sharded cluster instances.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -24331,14 +24294,14 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
+        /// <para>Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</para>
         /// <remarks>
-        /// <para>This operation is applicable only to sharded cluster instances.</para>
+        /// <para>This operation applies only to sharded cluster instances.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -25061,13 +25024,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the ECS security groups associated with a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.</para>
+        /// <para>For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -25130,13 +25093,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the ECS security groups associated with a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.</para>
+        /// <para>For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -25199,13 +25162,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the ECS security groups associated with a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.</para>
+        /// <para>For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -25224,13 +25187,13 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.</para>
+        /// <para>Modifies the ECS security groups associated with a MongoDB instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.</para>
+        /// <para>For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -26441,18 +26404,8 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the password of a database account in an ApsaraDB for MongoDB instance.</para>
+        /// <para>Resets the password of a database account in a MongoDB instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns a <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the <c>DBName</c> does not match the actual database where the account resides, <c>InvalidAccountName.NotFound</c> is returned.</description></item>
-        /// <item><description>System account handling: The password of the <c>root</c> account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the <c>root</c> account or accounts with the <c>__cloud</c> prefix are rejected, and <c>IncorrectDBInstanceAccountMode</c> is returned.</description></item>
-        /// <item><description>For sharded cluster instances, <c>CharacterType</c> is <b>required</b> and must be set to <c>db</c> or <c>cs</c>. If you set this parameter to <c>normal</c> or leave it empty, <c>InvalidCharacterType</c> is returned.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// ResetAccountPasswordRequest
@@ -26525,18 +26478,8 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the password of a database account in an ApsaraDB for MongoDB instance.</para>
+        /// <para>Resets the password of a database account in a MongoDB instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns a <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the <c>DBName</c> does not match the actual database where the account resides, <c>InvalidAccountName.NotFound</c> is returned.</description></item>
-        /// <item><description>System account handling: The password of the <c>root</c> account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the <c>root</c> account or accounts with the <c>__cloud</c> prefix are rejected, and <c>IncorrectDBInstanceAccountMode</c> is returned.</description></item>
-        /// <item><description>For sharded cluster instances, <c>CharacterType</c> is <b>required</b> and must be set to <c>db</c> or <c>cs</c>. If you set this parameter to <c>normal</c> or leave it empty, <c>InvalidCharacterType</c> is returned.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// ResetAccountPasswordRequest
@@ -26609,18 +26552,8 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the password of a database account in an ApsaraDB for MongoDB instance.</para>
+        /// <para>Resets the password of a database account in a MongoDB instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns a <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the <c>DBName</c> does not match the actual database where the account resides, <c>InvalidAccountName.NotFound</c> is returned.</description></item>
-        /// <item><description>System account handling: The password of the <c>root</c> account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the <c>root</c> account or accounts with the <c>__cloud</c> prefix are rejected, and <c>IncorrectDBInstanceAccountMode</c> is returned.</description></item>
-        /// <item><description>For sharded cluster instances, <c>CharacterType</c> is <b>required</b> and must be set to <c>db</c> or <c>cs</c>. If you set this parameter to <c>normal</c> or leave it empty, <c>InvalidCharacterType</c> is returned.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// ResetAccountPasswordRequest
@@ -26637,18 +26570,8 @@ namespace AlibabaCloud.SDK.Dds20151201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets the password of a database account in an ApsaraDB for MongoDB instance.</para>
+        /// <para>Resets the password of a database account in a MongoDB instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <list type="bullet">
-        /// <item><description><b>Asynchronous operation</b>: Returns a <c>RequestId</c> to indicate that the request is accepted.</description></item>
-        /// <item><description>The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the <c>DBName</c> does not match the actual database where the account resides, <c>InvalidAccountName.NotFound</c> is returned.</description></item>
-        /// <item><description>System account handling: The password of the <c>root</c> account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the <c>root</c> account or accounts with the <c>__cloud</c> prefix are rejected, and <c>IncorrectDBInstanceAccountMode</c> is returned.</description></item>
-        /// <item><description>For sharded cluster instances, <c>CharacterType</c> is <b>required</b> and must be set to <c>db</c> or <c>cs</c>. If you set this parameter to <c>normal</c> or leave it empty, <c>InvalidCharacterType</c> is returned.</description></item>
-        /// </list>
-        /// </description>
         /// 
         /// <param name="request">
         /// ResetAccountPasswordRequest

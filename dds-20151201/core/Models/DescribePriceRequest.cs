@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
 {
     public class DescribePriceRequest : TeaModel {
         /// <summary>
-        /// <para>The additional business information.</para>
+        /// <para>The additional parameter for business information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;AccountPassword&quot;:&quot;Pw123456&quot;,&quot;DBInstanceDescription&quot;:&quot;test&quot;}</para>
@@ -22,15 +22,15 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <summary>
         /// <para>The commodity code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>dds</b>: pay-as-you-go Replica Set Edition.</description></item>
-        /// <item><description><b>badds</b>: subscription Replica Set Edition.</description></item>
-        /// <item><description><b>dds_sharding</b>: pay-as-you-go Sharded Cluster Edition.</description></item>
-        /// <item><description><b>badds_sharding</b>: subscription Sharded Cluster Edition.</description></item>
-        /// <item><description><b>badds_sharding_intl</b>: subscription Sharded Cluster Edition (international site).</description></item>
-        /// <item><description><b>dds_sharding_intl</b>: pay-as-you-go Sharded Cluster Edition (international site).</description></item>
-        /// <item><description><b>badds_sharding_jp</b>: subscription Sharded Cluster Edition (Japan site).</description></item>
-        /// <item><description><b>badds_intl</b>: subscription Replica Set Edition (international site).</description></item>
-        /// <item><description><b>dds_intl</b>: pay-as-you-go Replica Set Edition (international site).</description></item>
+        /// <item><description><b>dds</b>: Pay-as-you-go replica set instances.</description></item>
+        /// <item><description><b>badds</b>: Subscription replica set instances.</description></item>
+        /// <item><description><b>dds_sharding</b>: Pay-as-you-go sharded cluster instances.</description></item>
+        /// <item><description><b>badds_sharding</b>: Subscription sharded cluster instances.</description></item>
+        /// <item><description><b>badds_sharding_intl</b>: Subscription sharded cluster instances on the Alibaba Cloud International site.</description></item>
+        /// <item><description><b>dds_sharding_intl</b>: Pay-as-you-go sharded cluster instances on the Alibaba Cloud International site.</description></item>
+        /// <item><description><b>badds_sharding_jp</b>: Subscription sharded cluster instances on the Alibaba Cloud Japan site.</description></item>
+        /// <item><description><b>badds_intl</b>: Subscription replica set instances on the Alibaba Cloud International site.</description></item>
+        /// <item><description><b>dds_intl</b>: Pay-as-you-go replica set instances on the Alibaba Cloud International site.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string CouponNo { get; set; }
 
         /// <summary>
-        /// <para>The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see <a href="https://help.aliyun.com/document_detail/197291.html">DBInstances metric description for the DescribePrice operation</a>.</para>
+        /// <para>The JSON-formatted string that contains multiple pieces of information about the instance. For metric descriptions and more JSON format examples, see <a href="https://help.aliyun.com/document_detail/197291.html">DBInstances metric description for the DescribePrice operation</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         public string DBInstances { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.</para>
+        /// <para>Specifies whether to ignore the existing nodes of the instance. A value of true indicates that the original nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds in node deletion scenarios. A value of false or an unspecified value indicates that the original behavior is maintained, and the unspecified nodes are populated based on the current configurations of the instance.</para>
         /// </summary>
         [NameInMap("IgnoreExistingNodes")]
         [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Dds20151201.Models
         /// <list type="bullet">
         /// <item><description><b>BUY</b>: Creates an instance.</description></item>
         /// <item><description><b>UPGRADE</b>: Modifies the configurations.</description></item>
-        /// <item><description><b>RENEW</b>: Renews the instance.</description></item>
+        /// <item><description><b>RENEW</b>: Renews an instance.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
