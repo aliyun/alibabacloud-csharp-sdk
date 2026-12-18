@@ -88,14 +88,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.</para>
+        /// <para>Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -180,6 +180,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             {
                 body["Priority"] = request.Priority;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProfileSpec))
+            {
+                body["ProfileSpec"] = request.ProfileSpec;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
             {
                 body["ResourceId"] = request.ResourceId;
@@ -246,14 +250,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.</para>
+        /// <para>Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -338,6 +342,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
             {
                 body["Priority"] = request.Priority;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProfileSpec))
+            {
+                body["ProfileSpec"] = request.ProfileSpec;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceId))
             {
                 body["ResourceId"] = request.ResourceId;
@@ -404,14 +412,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.</para>
+        /// <para>Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -431,14 +439,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.</para>
+        /// <para>Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</para>
         /// <remarks>
-        /// <para>Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</para>
+        /// <para>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7802,7 +7810,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records of a specified job.</para>
+        /// <para>Queries all signal records for a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7874,7 +7882,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records of a specified job.</para>
+        /// <para>Queries all signal records for a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7946,7 +7954,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records of a specified job.</para>
+        /// <para>Queries all signal records for a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7971,7 +7979,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all signal records of a specified job.</para>
+        /// <para>Queries all signal records for a specified job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>

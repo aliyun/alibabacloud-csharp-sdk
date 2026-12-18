@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to request to enable public network write access. This does not mean that the public network ingress is ready.</para>
+        /// <para>Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? EnablePublicIngest { get; set; }
 
         /// <summary>
-        /// <para>The reason for the failure of the instance operation or resource preparation. This parameter is returned only when a failure occurs.</para>
+        /// <para>The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Insufficient quota</para>
@@ -50,17 +50,17 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string FailureReason { get; set; }
 
         /// <summary>
-        /// <para>The server-side import path whitelist. Only the GetPaiDashboard operation returns the whitelist details. An empty array disables path import.</para>
+        /// <para>The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[&quot;experiments/2026&quot;]</para>
+        /// <para>[&quot;/mnt/imports/a1b2c3d4e5f6/experiments/2026&quot;]</para>
         /// </summary>
         [NameInMap("ImportAllowlist")]
         [Validation(Required=false)]
         public List<string> ImportAllowlist { get; set; }
 
         /// <summary>
-        /// <para>The reason why the import configuration is not completed or has been rolled back.</para>
+        /// <para>The reason why the import configuration is incomplete or rolled back.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The imported dataset version is not published yet.</para>
@@ -70,21 +70,21 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ImportFailureReason { get; set; }
 
         /// <summary>
-        /// <para>The summary of import mounts, including the count, dataset type, and publish status.</para>
+        /// <para>The import mount summary, including the count, storage type, and publish status.</para>
         /// </summary>
         [NameInMap("ImportMountSummary")]
         [Validation(Required=false)]
         public PaiDashboardImportMountSummary ImportMountSummary { get; set; }
 
         /// <summary>
-        /// <para>The read-only mounts and container paths. Only the GetPaiDashboard operation returns the mount details.</para>
+        /// <para>The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.</para>
         /// </summary>
         [NameInMap("ImportMounts")]
         [Validation(Required=false)]
         public List<PaiDashboardImportMount> ImportMounts { get; set; }
 
         /// <summary>
-        /// <para>The status of the import configuration. A value of Published indicates that the configuration has been published to the workload.</para>
+        /// <para>The import configuration status. A value of Published indicates that the configuration has been published to the workload.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Published</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ImportStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Network Attached Storage (NAS) data source used for persistence within the workspace.</para>
+        /// <para>The ID of the NAS data source used for persistence in the workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d-nasexample</para>
@@ -114,6 +114,16 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string NasPath { get; set; }
 
         /// <summary>
+        /// <para>The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>nas://0b7974854d.cn-hangzhou/training/</para>
+        /// </summary>
+        [NameInMap("NasUri")]
+        [Validation(Required=false)]
+        public string NasUri { get; set; }
+
+        /// <summary>
         /// <para>The resource configuration for a single pod.</para>
         /// 
         /// <b>Example:</b>
@@ -124,7 +134,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public PaiDashboardPodResources PodResources { get; set; }
 
         /// <summary>
-        /// <para>The priority of the quota queue for the Dashboard. Valid values: 1 to 9. If not specified, the default value is 9.</para>
+        /// <para>The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9</para>
@@ -134,7 +144,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Priority { get; set; }
 
         /// <summary>
-        /// <para>The private IP address of the network interface for the current instance in the user VPC. This IP address may change when the pod is rebuilt.</para>
+        /// <para>The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.2.10</para>
@@ -154,7 +164,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicEipId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the configured NAT gateway or public Network Load Balancer (NLB).</para>
+        /// <para>The ID of the configured NAT gateway or public NLB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ngw-bp1example</para>
@@ -174,7 +184,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicGatewayType { get; set; }
 
         /// <summary>
-        /// <para>The verified public network forwarding endpoint, which can be a NAT public IP address or an NLB domain name. This parameter is used for troubleshooting.</para>
+        /// <para>The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sdk.example.com</para>
@@ -184,7 +194,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicIngestEndpoint { get; set; }
 
         /// <summary>
-        /// <para>The effective public network access port, including the result of automatic allocation.</para>
+        /// <para>The effective public network access port, including the automatically allocated port.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32097</para>
@@ -194,7 +204,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PublicIngestPort { get; set; }
 
         /// <summary>
-        /// <para>The supplementary description of the public network write status, which can be used to troubleshoot the cause of the unready state.</para>
+        /// <para>The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Listener is being prepared</para>
@@ -214,7 +224,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicIngestStatus { get; set; }
 
         /// <summary>
-        /// <para>The full HTTPS URL for public network access. This parameter is returned only when the public network listener, certificate, source restriction, and routing are all ready.</para>
+        /// <para>The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://sdk.example.com:32097/">https://sdk.example.com:32097/</a></para>
@@ -224,7 +234,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PublicIngestUrl { get; set; }
 
         /// <summary>
-        /// <para>The public port requested in the configuration. A value of 0 indicates automatic allocation.</para>
+        /// <para>The requested public port in the configuration. A value of 0 indicates automatic allocation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32097</para>
@@ -304,7 +314,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string VSwitchId { get; set; }
 
         /// <summary>
-        /// <para>The private DNS write URL for the Dashboard SDK. This parameter is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.</para>
+        /// <para>The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://pdb0123456789abc-sdk.pai.internal:8197">http://pdb0123456789abc-sdk.pai.internal:8197</a></para>
@@ -324,7 +334,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The full HTTPS URL for VPC SDK write operations.</para>
+        /// <para>The full HTTPS URL for VPC SDK write access.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://sdk-internal.example.com/">https://sdk-internal.example.com/</a></para>
@@ -334,7 +344,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string VpcIngestUrl { get; set; }
 
         /// <summary>
-        /// <para>The backend port of the Platform for AI (PAI) web proxy, which is not exposed to the training client.</para>
+        /// <para>The backend port of the PAI web proxy, which is not exposed to training clients.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8196</para>
@@ -344,7 +354,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? WebPort { get; set; }
 
         /// <summary>
-        /// <para>The web URL that requires Platform for AI (PAI) logon and workspace authorization.</para>
+        /// <para>The web URL that requires PAI logon and workspace authorization.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://dashboard.example.com/">https://dashboard.example.com/</a></para>

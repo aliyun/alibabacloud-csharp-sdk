@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DataSourceId { get; set; }
 
         /// <summary>
-        /// <para>The dataset type.</para>
+        /// <para>The storage type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nas</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DataSourceVersion { get; set; }
 
         /// <summary>
-        /// <para>The container mount ID.</para>
+        /// <para>The container mount identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a1b2c3d4e5f6</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The platform-assigned read-only container path.</para>
+        /// <para>The read-only container path assigned by the platform.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/mnt/imports/a1b2c3d4e5f6</para>
@@ -58,6 +58,16 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         [NameInMap("MountPath")]
         [Validation(Required=false)]
         public string MountPath { get; set; }
+
+        /// <summary>
+        /// <para>The RAM role ARN used for OSS mounting.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>acs:ram::1234567890123456:role/oss-readonly</para>
+        /// </summary>
+        [NameInMap("RoleArn")]
+        [Validation(Required=false)]
+        public string RoleArn { get; set; }
 
         /// <summary>
         /// <para>The subdirectory relative to the dataset root directory.</para>
@@ -68,6 +78,16 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         [NameInMap("SourceSubPath")]
         [Validation(Required=false)]
         public string SourceSubPath { get; set; }
+
+        /// <summary>
+        /// <para>The direct mount URI of the read-only import directory.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/</para>
+        /// </summary>
+        [NameInMap("Uri")]
+        [Validation(Required=false)]
+        public string Uri { get; set; }
 
     }
 
