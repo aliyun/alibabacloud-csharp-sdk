@@ -21,6 +21,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
         /// <summary>
         /// <para>The prompts.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;Role&quot;:&quot;user&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;,&quot;Value&quot;:&quot;请总结以下事件内容&quot;}]</para>
         /// </summary>
         [NameInMap("Messages")]
         [Validation(Required=false)]

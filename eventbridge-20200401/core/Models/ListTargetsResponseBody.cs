@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <para>The value of the event target parameter.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{\&quot;key\&quot;=\&quot;value\&quot;}</para>
+                    /// <para>{&quot;key&quot;=&quot;value&quot;}</para>
                     /// </summary>
                     [NameInMap("Value")]
                     [Validation(Required=false)]

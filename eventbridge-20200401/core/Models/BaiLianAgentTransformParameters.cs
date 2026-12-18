@@ -31,6 +31,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
         /// <summary>
         /// <para>The prompt.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;Form&quot;:&quot;CONSTANT&quot;,&quot;Value&quot;:&quot;请提取以下事件的关键词&quot;}</para>
         /// </summary>
         [NameInMap("Prompt")]
         [Validation(Required=false)]

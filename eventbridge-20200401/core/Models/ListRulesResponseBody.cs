@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 {
     public class ListRulesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code.</para>
+        /// <para>The response code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Success</b>: The request was successful.</description></item>
-        /// <item><description><b>Other codes</b>: The request failed. For more information about error codes, see Error codes.</description></item>
+        /// <item><description><b>Success</b>: The operation is successful.</description></item>
+        /// <item><description><b>Other values</b>: Error codes. For more information, see Error codes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public ListRulesResponseBodyData Data { get; set; }
         public class ListRulesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>If excess return values exist, this parameter is returned.</para>
+            /// <para>The pagination token. If more results are available, this token is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The event rules.</para>
+            /// <para>The list of rules.</para>
             /// </summary>
             [NameInMap("Rules")]
             [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public long? CreatedTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The rule description.</para>
+                /// <para>The description of the rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>demo</para>
@@ -68,7 +68,12 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The details of the event rule.</para>
+                /// <para>The detailed information.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{
+                ///   &quot;Error&quot;: &quot;create vpc resource failed: &quot;
+                /// }</para>
                 /// </summary>
                 [NameInMap("DetailMap")]
                 [Validation(Required=false)]
@@ -85,21 +90,21 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string EventBusName { get; set; }
 
                 /// <summary>
-                /// <para>The event pattern, in JSON format. Valid values:</para>
+                /// <para>The event pattern in JSON format. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>stringEqual</b>: Up to five expressions in the map data structure can be specified in each field.</description></item>
-                /// <item><description><b>stringExpression</b>: Up to five expressions in the map data structure can be specified in each field.</description></item>
+                /// <item><description><b>stringEqual mode</b>: A maximum of five expressions are allowed for each field in the map structure.</description></item>
+                /// <item><description><b>stringExpression mode</b>: A maximum of five expressions are allowed for each field in the map structure.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;source\&quot;:[\&quot;acs.oss\&quot;],\&quot;type\&quot;:[\&quot;oss:BucketQueried:GetBucketStat\&quot;]}</para>
+                /// <para>{&quot;source&quot;:[&quot;acs.oss&quot;],&quot;type&quot;:[&quot;oss:BucketQueried:GetBucketStat&quot;]}</para>
                 /// </summary>
                 [NameInMap("FilterPattern")]
                 [Validation(Required=false)]
                 public string FilterPattern { get; set; }
 
                 /// <summary>
-                /// <para>The Alibaba Cloud Resource Name (ARN) of the rule.</para>
+                /// <para>The ARN of the rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs:eventbridge:cn-hangzhou:123456789098****:eventbus/default/rule/myRule3</para>
@@ -119,10 +124,12 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string RuleName { get; set; }
 
                 /// <summary>
-                /// <para>The status of the event rule. Valid values:</para>
+                /// <para>The status of the rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ENABLE</b> (default)</description></item>
-                /// <item><description><b>DISABLE</b></description></item>
+                /// <item><description><para><b>ENABLE</b>: The rule is enabled. This is the default status.</para>
+                /// </description></item>
+                /// <item><description><para><b>DISABLE</b>: The rule is disabled.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -133,14 +140,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The event targets.</para>
+                /// <para>The list of event targets.</para>
                 /// </summary>
                 [NameInMap("Targets")]
                 [Validation(Required=false)]
                 public List<ListRulesResponseBodyDataRulesTargets> Targets { get; set; }
                 public class ListRulesResponseBodyDataRulesTargets : TeaModel {
                     /// <summary>
-                    /// <para>The endpoint of the event target.</para>
+                    /// <para>The delivery endpoint URL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs:mns:cn-hangzhou:123456789098****:queues/myqueue</para>
@@ -152,8 +159,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <summary>
                     /// <para>The fault tolerance policy. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>ALL</b>: Fault tolerance is allowed. If an error occurs in an event, event processing is not blocked. If the event fails to be sent after the maximum number of retries specified by the retry policy is reached, the event is delivered to the dead-letter queue or discarded based on your configurations.</description></item>
-                    /// <item><description><b>NONE</b>: Fault tolerance is prohibited. If an error occurs in an event and the event fails to be sent after the maximum number of retries specified by the retry policy is reached, event processing is blocked.</description></item>
+                    /// <item><description><b>ALL</b>: Fault tolerance is allowed. When an exception occurs, the execution is not blocked. If the retry policy is exceeded, the message is delivered to the dead-letter queue or discarded based on the configuration.</description></item>
+                    /// <item><description><b>NONE</b>: Fault tolerance is not allowed. When an exception occurs and the retry policy is exceeded, the execution is blocked.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -164,27 +171,27 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string ErrorsTolerance { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the custom event target.</para>
+                    /// <para>The custom ID of the event target.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>177</para>
+                    /// <para>Mlm123456JHd2Rs****</para>
                     /// </summary>
                     [NameInMap("Id")]
                     [Validation(Required=false)]
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The transformer that is used to push events.</para>
+                    /// <para>The push selector.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>MATCHED_EVENT</para>
+                    /// <para>PARAM_TRANSFORMER</para>
                     /// </summary>
                     [NameInMap("PushSelector")]
                     [Validation(Required=false)]
                     public string PushSelector { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the event target. For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/latest/event-target-parameters">Event target parameters.</a></para>
+                    /// <para>The type of the event target. For more information, see <a href="https://help.aliyun.com/document_detail/185887.html">Event target parameters</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs.mns.queue</para>
@@ -210,7 +217,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         }
 
         /// <summary>
-        /// <para>The error message that is returned if the request failed.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Specified parameter Limit is not valid.</para>
@@ -220,17 +227,17 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique identifier generated by Alibaba Cloud for the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>C7043799-F4DA-5290-9249-97C359876D97</para>
+        /// <para>C7043799-F4DA-5290-9249-97C35987****</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values: true and false.</para>
+        /// <para>Indicates whether the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

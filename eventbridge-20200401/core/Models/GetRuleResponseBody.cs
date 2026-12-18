@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         /// <para>The response code. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Success</b>: The request is successful.</description></item>
-        /// <item><description><b>Other values</b>: The error code. For more information, see Error codes.</description></item>
+        /// <item><description><b>Other values</b>: error codes. For more information, see Error codes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public string EventBusName { get; set; }
 
             /// <summary>
-            /// <para>The event pattern in JSON format. The following rules apply:</para>
+            /// <para>The event pattern in JSON format. The following modes are supported:</para>
             /// <list type="bullet">
-            /// <item><description><b>stringEqual mode</b>: A maximum of five expressions are allowed for each field (map structure).</description></item>
-            /// <item><description><b>stringExpression mode</b>: A maximum of five expressions are allowed for each field (map structure).</description></item>
+            /// <item><description><b>stringEqual mode</b>: Each field supports up to 5 expressions (map structure).</description></item>
+            /// <item><description><b>stringExpression mode</b>: Each field supports up to 5 expressions (map structure).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;source\&quot;:[\&quot;acs.oss\&quot;],\&quot;type\&quot;:[\&quot;oss:BucketQueried:GetBucketStat\&quot;]}</para>
+            /// <para>{&quot;source&quot;:[&quot;acs.oss&quot;],&quot;type&quot;:[&quot;oss:BucketQueried:GetBucketStat&quot;]}</para>
             /// </summary>
             [NameInMap("FilterPattern")]
             [Validation(Required=false)]
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string SecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The vSwitch IDs.</para>
+                    /// <para>The vSwitch ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vsw-m5e****</para>
@@ -195,6 +195,11 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
                 /// <summary>
                 /// <para>The detailed information.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{
+                ///   &quot;Error&quot;: &quot;create vpc resource failed: &quot;
+                /// }</para>
                 /// </summary>
                 [NameInMap("DetailMap")]
                 [Validation(Required=false)]
@@ -211,10 +216,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Endpoint { get; set; }
 
                 /// <summary>
-                /// <para>The fault tolerance strategy. Valid values:</para>
+                /// <para>The fault tolerance policy. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ALL</b>: Allows fault tolerance. When an exception occurs, the execution is not blocked. If the retry strategy is exhausted, the message is delivered to the dead-letter queue or discarded based on the configuration.</description></item>
-                /// <item><description><b>NONE</b>: Disables fault tolerance. When an exception occurs and the retry strategy is exhausted, the execution is blocked.</description></item>
+                /// <item><description><b>ALL</b>: allows fault tolerance. Exceptions are tolerated and do not block execution. If the retry limit is exceeded, the message is delivered to the dead-letter queue or discarded based on the configuration.</description></item>
+                /// <item><description><b>NONE</b>: disables fault tolerance. Exceptions are not tolerated. If an exception occurs and the retry limit is exceeded, the execution is blocked.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -275,7 +280,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <para>The value of the event target parameter.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{\&quot;key\&quot;=\&quot;value\&quot;}</para>
+                    /// <para>{&quot;key&quot;=&quot;value&quot;}</para>
                     /// </summary>
                     [NameInMap("Value")]
                     [Validation(Required=false)]
@@ -284,10 +289,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The push retry policy. Valid values:</para>
+                /// <para>The push retry strategy. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>BACKOFF_RETRY</b>: The backoff retry policy. The system retries three times. The interval between two consecutive retries is a random value between 10 seconds and 20 seconds.</description></item>
-                /// <item><description><b>EXPONENTIAL_DECAY_RETRY</b>: The exponential decay retry. The system retries 176 times. The interval between two consecutive retries exponentially increments up to 512 seconds. The total retry time is one day. The specific intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, and 512 seconds (167 intervals of 512 seconds).</description></item>
+                /// <item><description><b>BACKOFF_RETRY</b>: backoff retry. The system retries three times, and the retry interval is a random value between 10 and 20 seconds.</description></item>
+                /// <item><description><b>EXPONENTIAL_DECAY_RETRY</b>: exponential decay retry. The system retries 176 times. The retry interval exponentially increases to 512 seconds, and the total retry time is one day. The specific retry intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 512...512 seconds (167 times of 512 seconds).</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -298,7 +303,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string PushRetryStrategy { get; set; }
 
                 /// <summary>
-                /// <para>The push selector.</para>
+                /// <para>The publish selector.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PARAM_TRANSFORMER</para>
@@ -342,7 +347,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

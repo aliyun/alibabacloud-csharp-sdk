@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string HostName { get; set; }
 
         /// <summary>
-        /// <para>The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (public network) and PrivateNetwork (VPC).</para>
+        /// <para>The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (Internet) or PrivateNetwork (VPC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>PrivateNetwork</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The password of the database connection user.</para>
+        /// <para>The password of the user for the database connection.</para>
         /// 
         /// <b>Example:</b>
         /// <para>your_password</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public int? Port { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region where the PostgreSQL data source resides.</para>
+        /// <para>The ID of the region where the PostgreSQL data source is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string User { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vSwitch in the VPC.</para>
+        /// <para>The IDs of the vSwitches in the VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[vsw-a1b2c3d4e5f6g7h8i9j0k]</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string VSwitchIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC where the PostgreSQL instance resides.</para>
+        /// <para>The ID of the VPC where the PostgreSQL instance is located.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-a1b2c3d4e5f6g7h8i9j0k</para>

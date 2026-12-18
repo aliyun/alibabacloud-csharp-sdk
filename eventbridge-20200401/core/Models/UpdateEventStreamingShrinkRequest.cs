@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string EventStreamingName { get; set; }
 
         /// <summary>
-        /// <para>The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns">Event patterns</a>.</para>
+        /// <para>The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns">Event patterns</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string FilterPattern { get; set; }
 
         /// <summary>
-        /// <para>The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.</para>
+        /// <para>The common JSON Configurations for the event provider (mutually exclusive with Source).</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
@@ -74,21 +74,21 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string RunOptionsShrink { get; set; }
 
         /// <summary>
-        /// <para>The event target. You must select exactly one sink.</para>
+        /// <para>The event target. You must select exactly one sink type.</para>
         /// </summary>
         [NameInMap("Sink")]
         [Validation(Required=false)]
         public string SinkShrink { get; set; }
 
         /// <summary>
-        /// <para>The event provider. You must specify one and only one source type.</para>
+        /// <para>The event provider. You must select exactly one source type and configure its parameters.</para>
         /// </summary>
         [NameInMap("Source")]
         [Validation(Required=false)]
         public string SourceShrink { get; set; }
 
         /// <summary>
-        /// <para>The transform configurations.</para>
+        /// <para>The transform-related configurations.</para>
         /// </summary>
         [NameInMap("Transforms")]
         [Validation(Required=false)]

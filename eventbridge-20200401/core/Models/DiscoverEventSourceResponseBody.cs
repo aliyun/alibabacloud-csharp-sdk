@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <para>Sample table content.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{\&quot;is_active\&quot;:\&quot;1\&quot;,\&quot;name\&quot;:\&quot;0c0c5d1a-e844-44a8-902d-4f62cbcb0479\&quot;,\&quot;id\&quot;:\&quot;21\&quot;},{\&quot;is_active\&quot;:\&quot;1\&quot;,\&quot;name\&quot;:\&quot;18ef033e-70bb-4795-8222-6cfb54f38f26\&quot;,\&quot;id\&quot;:\&quot;22\&quot;}]</para>
+                /// <para>[{&quot;is_active&quot;:&quot;1&quot;,&quot;name&quot;:&quot;0c0c5d1a-e844-44a8-902d-4f62cbcb0479&quot;,&quot;id&quot;:&quot;21&quot;},{&quot;is_active&quot;:&quot;1&quot;,&quot;name&quot;:&quot;18ef033e-70bb-4795-8222-6cfb54f38f26&quot;,&quot;id&quot;:&quot;22&quot;}]</para>
                 /// </summary>
                 [NameInMap("SimpleData")]
                 [Validation(Required=false)]
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. A \<c>true\\</c> value means the operation succeeded.</para>
+        /// <para>Indicates whether the operation was successful. A `true` value means the operation succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

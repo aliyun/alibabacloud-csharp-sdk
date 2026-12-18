@@ -68,10 +68,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The prompt content, such as \&quot;You are an IoT data analytics assistant...\&quot;.</para>
+        /// <para>The prompt content, such as &quot;You are an IoT data analytics assistant...&quot;.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Switzerland freezes Maduro\&quot;s assets in Switzerland</para>
+        /// <para>Switzerland freezes Maduro&quot;s assets in Switzerland</para>
         /// </summary>
         [NameInMap("Prompt")]
         [Validation(Required=false)]

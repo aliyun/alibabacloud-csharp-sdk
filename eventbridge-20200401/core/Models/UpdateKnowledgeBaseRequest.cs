@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             /// <para>The paragraph identifier for the LINE_BREAK strategy, such as a line break.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>\\n\\n</para>
+            /// <para>\n\n</para>
             /// </summary>
             [NameInMap("Separator")]
             [Validation(Required=false)]

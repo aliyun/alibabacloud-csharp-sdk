@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 {
     public class ListEventStreamingsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code of the API operation:</para>
-        /// <list type="bullet">
-        /// <item><description>Success: The call is successful.</description></item>
-        /// <item><description>Other values: An error code. For more information, see Error codes.</description></item>
-        /// </list>
+        /// <para>The API response code. A value of Success indicates that the call is successful. Any other value indicates an error code. For more information, see Error codes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -58,7 +54,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string EventStreamingName { get; set; }
 
                 /// <summary>
-                /// <para>The event filtering rule. If you do not specify this parameter, all events are matched.</para>
+                /// <para>The event filtering rule. If not specified, all events are matched.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{
@@ -84,7 +80,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string FilterPattern { get; set; }
 
                 /// <summary>
-                /// <para>The common JSON configurations for the event provider. This parameter and Source are mutually exclusive.</para>
+                /// <para>The common JSON configurations of the event provider. This parameter and Source are mutually exclusive.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
@@ -94,7 +90,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Metadata { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the resource group.</para>
+                /// <para>The resource group ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rg-acfmxazb4ph6aiy****</para>
@@ -118,7 +114,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsRunOptionsBatchWindow BatchWindow { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsRunOptionsBatchWindow : TeaModel {
                         /// <summary>
-                        /// <para>The maximum number of events that the window can hold. When this threshold is reached, data in the window is delivered downstream. If multiple windows are configured, the delivery is triggered when any of the windows reaches its threshold.</para>
+                        /// <para>The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>100</para>
@@ -128,7 +124,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public int? CountBasedWindow { get; set; }
 
                         /// <summary>
-                        /// <para>The maximum time window in seconds for batching events. When this threshold is reached, data in the window is delivered downstream. If multiple windows are configured, the delivery is triggered when any of the windows reaches its threshold.</para>
+                        /// <para>The maximum time range in seconds for events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>10</para>
@@ -179,7 +175,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable the dead-letter queue. By default, the dead-letter queue is disabled, and messages that exceed the retry strategy are discarded.</para>
+                    /// <para>Specifies whether to enable the dead-letter queue. By default, the dead-letter queue is disabled, and messages that exceed the retry limit are discarded.</para>
                     /// </summary>
                     [NameInMap("DeadLetterQueue")]
                     [Validation(Required=false)]
@@ -216,7 +212,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string SecurityGroupId { get; set; }
 
                         /// <summary>
-                        /// <para>The IDs of the vSwitches where the dead-letter queue resides.</para>
+                        /// <para>The ID of the vSwitch where the dead-letter queue resides.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>vsw-m5ev8asdc6h12345****</para>
@@ -240,8 +236,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <summary>
                     /// <para>The error tolerance strategy. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>NONE: no error tolerance</description></item>
-                    /// <item><description>ALL: tolerate all errors</description></item>
+                    /// <item><description>NONE: does not tolerate errors</description></item>
+                    /// <item><description>ALL: tolerates all errors</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -262,7 +258,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public int? MaximumTasks { get; set; }
 
                     /// <summary>
-                    /// <para>The retry strategy for failed event delivery.</para>
+                    /// <para>The retry strategy for failed event pushes.</para>
                     /// </summary>
                     [NameInMap("RetryStrategy")]
                     [Validation(Required=false)]
@@ -304,12 +300,24 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public ListEventStreamingsResponseBodyDataEventStreamingsSink Sink { get; set; }
                 public class ListEventStreamingsResponseBodyDataEventStreamingsSink : TeaModel {
                     /// <summary>
+                    /// <para>The delivery parameters for the AgentCore knowledge base target.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;WorkspaceId&quot;:&quot;workspace-demo&quot;,&quot;KnowledgeBaseId&quot;:&quot;kb-demo&quot;,&quot;RoleName&quot;:&quot;eventbridge-role&quot;}</para>
                     /// </summary>
                     [NameInMap("SinkAgentCoreKnowledgeBaseParameters")]
                     [Validation(Required=false)]
                     public SinkAgentCoreKnowledgeBaseParameters SinkAgentCoreKnowledgeBaseParameters { get; set; }
+
+                    /// <summary>
+                    /// <para>The target parameters for delivering event streams to an AgentMQ knowledge base. When you select this target, you must provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;Catalog&quot;:&quot;my_catalog&quot;,&quot;Namespace&quot;:&quot;my_namespace&quot;,&quot;KnowledgeBaseName&quot;:&quot;my-knowledge-base&quot;,&quot;KnowledgeBaseId&quot;:&quot;kb-0123456789abcdef&quot;,&quot;RoleName&quot;:&quot;EventBridgeInvokeAgentMQRole&quot;}</para>
+                    /// </summary>
+                    [NameInMap("SinkAgentMQKnowledgeBaseParameters")]
+                    [Validation(Required=false)]
+                    public SinkAgentMQKnowledgeBaseParameters SinkAgentMQKnowledgeBaseParameters { get; set; }
 
                     /// <summary>
                     /// <para>The agent runtime delivery parameters.</para>
@@ -319,7 +327,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public SinkAgentRunParameters SinkAgentRunParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The sink Apache RocketMQ checkpoint parameters.</para>
+                    /// <para>The Sink Apache RocketMQ Checkpoint parameters.</para>
                     /// </summary>
                     [NameInMap("SinkApacheRocketMQCheckpointParameters")]
                     [Validation(Required=false)]
@@ -346,7 +354,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -385,7 +393,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -474,7 +482,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -515,21 +523,21 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The API destination sink parameters.</para>
+                    /// <para>The API destination target parameters.</para>
                     /// </summary>
                     [NameInMap("SinkApiDestinationParameters")]
                     [Validation(Required=false)]
                     public SinkApiDestinationParameters SinkApiDestinationParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The BaiLian sink parameters.</para>
+                    /// <para>The Sink BaiLian parameters.</para>
                     /// </summary>
                     [NameInMap("SinkBaiLianParameters")]
                     [Validation(Required=false)]
                     public SinkBaiLianParameters SinkBaiLianParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The custom Kafka sink connector parameters.</para>
+                    /// <para>The sink Kafka connector parameters.</para>
                     /// </summary>
                     [NameInMap("SinkCustomizedKafkaConnectorParameters")]
                     [Validation(Required=false)]
@@ -546,7 +554,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string ConnectorPackageUrl { get; set; }
 
                         /// <summary>
-                        /// <para>Parses the properties file in the current ZIP package.</para>
+                        /// <para>The properties file in the current ZIP package to be parsed.</para>
                         /// </summary>
                         [NameInMap("ConnectorParameters")]
                         [Validation(Required=false)]
@@ -598,14 +606,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The custom Kafka sink parameters.</para>
+                    /// <para>The sink Kafka parameters.</para>
                     /// </summary>
                     [NameInMap("SinkCustomizedKafkaParameters")]
                     [Validation(Required=false)]
                     public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkCustomizedKafkaParameters SinkCustomizedKafkaParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkCustomizedKafkaParameters : TeaModel {
                         /// <summary>
-                        /// <para>The instance ID of the MSMQ Kafka edition.</para>
+                        /// <para>The instance ID of MSMQ for Apache Kafka.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>90be1f96-4229-4535-bb76-34b4f6fb2b71</para>
@@ -617,7 +625,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The DashVector sink parameters.</para>
+                    /// <para>The sink DashVector parameters.</para>
                     /// </summary>
                     [NameInMap("SinkDashVectorParameters")]
                     [Validation(Required=false)]
@@ -634,7 +642,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string ApiKey { get; set; }
 
                         /// <summary>
-                        /// <para>The name of the collection.</para>
+                        /// <para>The collection name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>collection1</para>
@@ -671,7 +679,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                                 /// <para>The template style.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>The template string, if any</para>
+                                /// <para>Template string (if any)</para>
                                 /// </summary>
                                 [NameInMap("Template")]
                                 [Validation(Required=false)]
@@ -710,7 +718,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                                 /// <para>The template style.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>The template string, if any</para>
+                                /// <para>Template string (if any)</para>
                                 /// </summary>
                                 [NameInMap("Template")]
                                 [Validation(Required=false)]
@@ -790,7 +798,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string Network { get; set; }
 
                         /// <summary>
-                        /// <para>The operation type for the DashVector database.</para>
+                        /// <para>The DashVector database operation type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Upsert</para>
@@ -828,8 +836,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
                             /// <summary>
                             /// <list type="bullet">
-                            /// <item><description>If Form is CONSTANT: the constant value.</description></item>
-                            /// <item><description>If Form is JSONPATH: the content extracted by JSONPath.</description></item>
+                            /// <item><description>If Form is CONSTANT, the value is a constant.</description></item>
+                            /// <item><description>If Form is JSONPATH, the value is the content extracted by using JSONPath.</description></item>
                             /// </list>
                             /// <para>Note: The Value field cannot exceed 10,240 characters.</para>
                             /// 
@@ -871,8 +879,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
                             /// <summary>
                             /// <list type="bullet">
-                            /// <item><description>If Form is JSONPATH: the content extracted by JSONPath.</description></item>
-                            /// <item><description>If Form is TEMPLATE: the template variable.</description></item>
+                            /// <item><description>If Form is JSONPATH, the value is the content extracted by using JSONPath.</description></item>
+                            /// <item><description>If Form is TEMPLATE, the value is a template variable.</description></item>
                             /// </list>
                             /// <para>Note: The Value field cannot exceed 10,240 characters.</para>
                             /// 
@@ -886,7 +894,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The vector for the record inserted into DashVector.</para>
+                        /// <para>The vector for the DashVector record to be inserted.</para>
                         /// </summary>
                         [NameInMap("Vector")]
                         [Validation(Required=false)]
@@ -913,7 +921,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The content extracted by JSONPath.</para>
+                            /// <para>The content extracted by using JSONPath.</para>
                             /// <para>Note: The Value field cannot exceed 10,240 characters.</para>
                             /// 
                             /// <b>Example:</b>
@@ -935,7 +943,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkDataHubParameters SinkDataHubParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkDataHubParameters : TeaModel {
                         /// <summary>
-                        /// <para>The content template of the record. This parameter takes effect when the topic type is BLOB.</para>
+                        /// <para>The BLOB type and the record content template.</para>
                         /// </summary>
                         [NameInMap("Body")]
                         [Validation(Required=false)]
@@ -955,14 +963,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The content template of the record. This parameter takes effect when the topic type is BLOB.</para>
+                            /// <para>The BLOB type and the record content template.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{
@@ -996,7 +1004,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1015,7 +1023,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>When granting authorization to the event bus EventBridge to use this role to read Simple Log Service (SLS) logs, you must meet the following conditions: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus as the trusted service.</para>
+                        /// <para>The role name. To grant authorization to the event bus EventBridge to use this role to read Simple Log Service logs, you must meet the following conditions: When you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.</para>
                         /// </summary>
                         [NameInMap("RoleName")]
                         [Validation(Required=false)]
@@ -1035,14 +1043,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>When granting authorization to the event bus EventBridge to use this role to read Simple Log Service (SLS) logs, you must meet the following conditions: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus as the trusted service.</para>
+                            /// <para>The role name. To grant authorization to the event bus EventBridge to use this role to read Simple Log Service logs, you must meet the following conditions: When you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>testRole</para>
@@ -1074,7 +1082,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1093,7 +1101,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The content schema of the topic. This parameter takes effect when the topic type is TUPLE.</para>
+                        /// <para>The content schema of the topic for the TUPLE type.</para>
                         /// </summary>
                         [NameInMap("TopicSchema")]
                         [Validation(Required=false)]
@@ -1120,7 +1128,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The content schema of the topic. This parameter takes effect when the topic type is TUPLE.</para>
+                            /// <para>The content schema of the topic for the TUPLE type.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{&quot;k1&quot;:&quot;value1&quot;,&quot;k2&quot;:&quot;value2&quot;}</para>
@@ -1132,7 +1140,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The type of the topic. Valid values:</para>
+                        /// <para>The topic type. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description>TUPLE</description></item>
                         /// <item><description>BLOB</description></item>
@@ -1156,14 +1164,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The type of the topic. Valid values:</para>
+                            /// <para>The topic type. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description>TUPLE</description></item>
                             /// <item><description>BLOB</description></item>
@@ -1188,7 +1196,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkDorisParameters SinkDorisParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkDorisParameters : TeaModel {
                         /// <summary>
-                        /// <para>The BE public network HTTP protocol endpoint.</para>
+                        /// <para>The BE public HTTP endpoint.</para>
                         /// </summary>
                         [NameInMap("BeHttpEndpoint")]
                         [Validation(Required=false)]
@@ -1208,14 +1216,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The BE public network HTTP protocol endpoint.</para>
+                            /// <para>The BE public HTTP endpoint.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>&quot;BeHttpEndpoint&quot;</para>
@@ -1247,7 +1255,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1288,7 +1296,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1327,7 +1335,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1346,7 +1354,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The network.</para>
+                        /// <para>The network type.</para>
                         /// </summary>
                         [NameInMap("NetworkType")]
                         [Validation(Required=false)]
@@ -1366,14 +1374,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The network.</para>
+                            /// <para>The network type.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>PublicNetwork</para>
@@ -1405,7 +1413,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1444,7 +1452,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1483,7 +1491,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1522,7 +1530,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1561,7 +1569,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1580,7 +1588,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The vSwitches.</para>
+                        /// <para>The vSwitch IDs.</para>
                         /// </summary>
                         [NameInMap("VSwitchIds")]
                         [Validation(Required=false)]
@@ -1600,14 +1608,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The vSwitches.</para>
+                            /// <para>The vSwitch IDs.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>vbr-8vb835n3zf9shwl****mp</para>
@@ -1639,7 +1647,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -1774,7 +1782,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkFcParameters SinkFcParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkFcParameters : TeaModel {
                         /// <summary>
-                        /// <para>The body content sent to the function.</para>
+                        /// <para>The request body sent to the function.</para>
                         /// </summary>
                         [NameInMap("Body")]
                         [Validation(Required=false)]
@@ -2088,7 +2096,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -2127,7 +2135,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -2146,7 +2154,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The input information of the execution.</para>
+                        /// <para>The input information for the execution.</para>
                         /// </summary>
                         [NameInMap("Input")]
                         [Validation(Required=false)]
@@ -2166,14 +2174,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The input information of the execution.</para>
+                            /// <para>The input information for the execution.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>123</para>
@@ -2185,7 +2193,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The RAM role configuration.</para>
+                        /// <para>The role configuration.</para>
                         /// </summary>
                         [NameInMap("RoleName")]
                         [Validation(Required=false)]
@@ -2205,14 +2213,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The RAM role configuration.</para>
+                            /// <para>The role configuration.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>Al<b><b>FNF-x</b></b></para>
@@ -2226,7 +2234,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The HTTPS sink parameters.</para>
+                    /// <para>The HTTPS target parameters.</para>
                     /// </summary>
                     [NameInMap("SinkHttpsParameters")]
                     [Validation(Required=false)]
@@ -2240,11 +2248,11 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkKafkaParameters SinkKafkaParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkKafkaParameters : TeaModel {
                         /// <summary>
-                        /// <para>The Kafka write acknowledgment mode. Valid values:</para>
+                        /// <para>The Kafka write acknowledgment mode:</para>
                         /// <list type="bullet">
                         /// <item><description>acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.</description></item>
-                        /// <item><description>acks=1: A response is returned after the primary node writes the data successfully. Performance and data loss risk are medium. Data may be lost if the primary node goes down.</description></item>
-                        /// <item><description>acks=all: A response is returned only after the primary node writes the data successfully and the secondary node synchronizes the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.</description></item>
+                        /// <item><description>acks=1: A response is returned after the primary node writes the data successfully. Performance and the risk of data loss are medium. Data may be lost if the primary node goes down.</description></item>
+                        /// <item><description>acks=all: A response is returned only after the primary node writes the data successfully and the secondary nodes synchronize the data. Performance is low, but data is more secure. Data is lost only when both the primary and secondary nodes go down.</description></item>
                         /// </list>
                         /// </summary>
                         [NameInMap("Acks")]
@@ -2272,11 +2280,11 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The Kafka write acknowledgment mode. Valid values:</para>
+                            /// <para>The Kafka write acknowledgment mode:</para>
                             /// <list type="bullet">
                             /// <item><description>acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.</description></item>
-                            /// <item><description>acks=1: A response is returned after the primary node writes the data successfully. Performance and data loss risk are medium. Data may be lost if the primary node goes down.</description></item>
-                            /// <item><description>acks=all: A response is returned only after the primary node writes the data successfully and the secondary node synchronizes the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.</description></item>
+                            /// <item><description>acks=1: A response is returned after the primary node writes the data successfully. Performance and the risk of data loss are medium. Data may be lost if the primary node goes down.</description></item>
+                            /// <item><description>acks=all: A response is returned only after the primary node writes the data successfully and the secondary nodes synchronize the data. Performance is low, but data is more secure. Data is lost only when both the primary and secondary nodes go down.</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -2299,21 +2307,19 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string CompressionType { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies the target topic routing policy for messages. If both the topic and topics parameters are specified, the value of the topics parameter prevails. The following two configuration modes are supported:</para>
-                        /// <ol>
-                        /// <item><description><b>Static constant mode</b>: Enter a fixed topic name string, such as &quot;order_created&quot;. All messages are sent to this topic.</description></item>
-                        /// <item><description><b>Dynamic extraction mode</b>: Enter a standard JSONPath expression, such as &quot;$.user.id&quot; or &quot;$.metadata.category&quot;. The system parses the upstream message body and extracts the value of the matched field as the target topic name.</description></item>
-                        /// </ol>
+                        /// <para>The target topic policy for message routing. If both the topic and topics parameters are specified, the value of the topics parameter prevails. The following two configuration modes are supported:
+                        ///     1. <b>Static constant mode</b>: Enter a fixed topic name string (for example, &quot;order_created&quot;). All messages are sent to this topic.
+                        ///     2. <b>Dynamic extraction mode</b>: Enter a standard JSONPath expression (for example, &quot;$.user.id&quot; or &quot;$.metadata.category&quot;). The system parses the upstream message body and extracts the value of the matched field as the target topic name.</para>
                         /// </summary>
                         [NameInMap("DynamicTopic")]
                         [Validation(Required=false)]
                         public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkKafkaParametersDynamicTopic DynamicTopic { get; set; }
                         public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkKafkaParametersDynamicTopic : TeaModel {
                             /// <summary>
-                            /// <para>The transformation type. Valid values:</para>
+                            /// <para>The transformation type.</para>
                             /// <list type="bullet">
                             /// <item><description>CONSTANT: Fixed value.</description></item>
-                            /// <item><description>JSONPATH: Extracted from the upstream based on the path.</description></item>
+                            /// <item><description>JSONPATH: Extracted from upstream based on the path.</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -2327,7 +2333,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -2346,7 +2352,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The target service type is Message Queue for Apache Kafka.</para>
+                        /// <para>The destination service type is MSMQ for Apache Kafka.</para>
                         /// </summary>
                         [NameInMap("InstanceId")]
                         [Validation(Required=false)]
@@ -2513,6 +2519,16 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public SinkKnowledgeBaseParameters SinkKnowledgeBaseParameters { get; set; }
 
                     /// <summary>
+                    /// <para>The target parameters for delivering event streams to a Lingque knowledge base. Specify these parameters only when the sink type is Lingque knowledge base.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;AgentKey&quot;:&quot;xxxxxxxxxxxxxxxx&quot;,&quot;CategoryId&quot;:1234567,&quot;RoleName&quot;:&quot;AliyunEventBridgeDefaultRole&quot;}</para>
+                    /// </summary>
+                    [NameInMap("SinkLingqueKnowledgeBaseParameters")]
+                    [Validation(Required=false)]
+                    public SinkLingqueKnowledgeBaseParameters SinkLingqueKnowledgeBaseParameters { get; set; }
+
+                    /// <summary>
                     /// <para>The Simple Message Queue (formerly MNS) event target.</para>
                     /// </summary>
                     [NameInMap("SinkMNSParameters")]
@@ -2655,7 +2671,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public SinkOSSParameters SinkOSSParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The open source RabbitMQ sink parameters.</para>
+                    /// <para>The sink open source RabbitMQ parameters.</para>
                     /// </summary>
                     [NameInMap("SinkOpenSourceRabbitMQParameters")]
                     [Validation(Required=false)]
@@ -2784,7 +2800,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string NetworkType { get; set; }
 
                         /// <summary>
-                        /// <para>The password for the username used to authenticate.</para>
+                        /// <para>The password of the username used to authenticate.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>yourPassword</para>
@@ -2845,7 +2861,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string QueueName { get; set; }
 
                         /// <summary>
-                        /// <para>The routing rule for the message. This parameter is required only when the TargetType parameter is set to Exchange.</para>
+                        /// <para>The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.</para>
                         /// </summary>
                         [NameInMap("RoutingKey")]
                         [Validation(Required=false)]
@@ -2872,7 +2888,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The routing rule for the message.</para>
+                            /// <para>The routing rule of the message.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>housekeeping</para>
@@ -2894,7 +2910,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string SecurityGroupId { get; set; }
 
                         /// <summary>
-                        /// <para>The target type.</para>
+                        /// <para>The destination type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>exchange</para>
@@ -2960,7 +2976,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public SinkRabbitMQMsgSyncParameters SinkRabbitMQMsgSyncParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The parameters for the ApsaraMQ for RabbitMQ sink.</para>
+                    /// <para>The parameters of the ApsaraMQ for RabbitMQ sink.</para>
                     /// </summary>
                     [NameInMap("SinkRabbitMQParameters")]
                     [Validation(Required=false)]
@@ -3008,7 +3024,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</para>
+                        /// <para>The Exchange mode.
+                        /// This parameter is required only when the TargetType parameter is set to Exchange.</para>
                         /// </summary>
                         [NameInMap("Exchange")]
                         [Validation(Required=false)]
@@ -3035,7 +3052,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The name of the exchange for the Message Queue for RabbitMQ instance.</para>
+                            /// <para>The name of the exchange in the message queue for RabbitMQ instance.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>a_exchange</para>
@@ -3074,7 +3091,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The ID of the ApsaraMQ for RabbitMQ instance.</para>
+                            /// <para>The instance ID of the message queue for RabbitMQ.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>si-296cd57939a1421b****</para>
@@ -3168,7 +3185,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The Queue mode. This parameter is required only when the TargetType parameter is set to Queue.</para>
+                        /// <para>The Queue mode.
+                        /// This parameter is required only when the TargetType parameter is set to Queue.</para>
                         /// </summary>
                         [NameInMap("QueueName")]
                         [Validation(Required=false)]
@@ -3195,7 +3213,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The name of the queue for the instance.</para>
+                            /// <para>The name of the queue in the instance.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>MyQueue</para>
@@ -3207,7 +3225,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The routing rule for the message. This parameter is required only when the TargetType parameter is set to Exchange.</para>
+                        /// <para>The routing rule of the message.
+                        /// This parameter is required only when the TargetType parameter is set to Exchange.</para>
                         /// </summary>
                         [NameInMap("RoutingKey")]
                         [Validation(Required=false)]
@@ -3234,7 +3253,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The routing rule for the message.</para>
+                            /// <para>The routing rule of the message.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>housekeeping</para>
@@ -3246,7 +3265,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The target type.</para>
+                        /// <para>The destination type.</para>
                         /// </summary>
                         [NameInMap("TargetType")]
                         [Validation(Required=false)]
@@ -3273,7 +3292,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The target type. Valid values:</para>
+                            /// <para>The destination type. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description>Exchange: Exchange mode.</description></item>
                             /// <item><description>Queue: Queue mode.</description></item>
@@ -3289,7 +3308,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</para>
+                        /// <para>The name of the vhost in the message queue for RabbitMQ instance.</para>
                         /// </summary>
                         [NameInMap("VirtualHostName")]
                         [Validation(Required=false)]
@@ -3309,14 +3328,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The name of the vhost for the Message Queue for RabbitMQ instance.</para>
+                            /// <para>The name of the vhost in the message queue for RabbitMQ instance.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>rabbit-host</para>
@@ -3330,7 +3349,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The sink RocketMQ checkpoint parameters.</para>
+                    /// <para>The Sink RocketMQ Checkpoint parameters.</para>
                     /// </summary>
                     [NameInMap("SinkRocketMQCheckpointParameters")]
                     [Validation(Required=false)]
@@ -3357,7 +3376,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3376,7 +3395,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The consumer group information of the MSMQ message queue RocketMQ edition.</para>
+                        /// <para>The consumer group information of MSMQ for RocketMQ.</para>
                         /// </summary>
                         [NameInMap("Group")]
                         [Validation(Required=false)]
@@ -3396,7 +3415,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3415,7 +3434,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The instance ID of the RocketMQ instance.</para>
+                        /// <para>The RocketMQ instance ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>MQ_INST_1825725063814405_BZ******</para>
@@ -3425,7 +3444,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string InstanceId { get; set; }
 
                         /// <summary>
-                        /// <para>The instance type of the MSMQ message queue RocketMQ edition.</para>
+                        /// <para>The instance type of the MSMQ for RocketMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Cloud_5</para>
@@ -3435,7 +3454,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string InstanceType { get; set; }
 
                         /// <summary>
-                        /// <para>The topic of the MSMQ message queue RocketMQ edition instance.</para>
+                        /// <para>The topic of the MSMQ for RocketMQ instance.</para>
                         /// </summary>
                         [NameInMap("Topic")]
                         [Validation(Required=false)]
@@ -3455,7 +3474,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3544,7 +3563,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3583,7 +3602,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3602,7 +3621,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The target service type is Message Queue for Apache RocketMQ.</para>
+                        /// <para>The destination service type is message queue for RocketMQ.</para>
                         /// </summary>
                         [NameInMap("InstanceId")]
                         [Validation(Required=false)]
@@ -3629,7 +3648,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The instance ID of the Message Queue for Apache RocketMQ instance.</para>
+                            /// <para>The instance ID of the message queue for RocketMQ.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>MQ_INST_164901546557****_BAAN****</para>
@@ -3661,7 +3680,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3700,7 +3719,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3709,9 +3728,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <summary>
                             /// <para>The instance type. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)</description></item>
-                            /// <item><description>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance</description></item>
-                            /// <item><description>SelfBuilt: self-managed Apache RocketMQ cluster</description></item>
+                            /// <item><description>Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance (default).</description></item>
+                            /// <item><description>Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.</description></item>
+                            /// <item><description>SelfBuilt: Self-managed Apache RocketMQ cluster.</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -3744,7 +3763,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3828,7 +3847,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3912,7 +3931,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -3951,7 +3970,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -4011,7 +4030,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The topic of the Message Queue for Apache RocketMQ instance.</para>
+                        /// <para>The topic of the message queue for RocketMQ instance.</para>
                         /// </summary>
                         [NameInMap("Topic")]
                         [Validation(Required=false)]
@@ -4038,7 +4057,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The topic of the Message Queue for Apache RocketMQ instance.</para>
+                            /// <para>The topic of the message queue for RocketMQ instance.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>topic</para>
@@ -4070,7 +4089,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -4096,7 +4115,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkRocketMQParametersVpcId VpcId { get; set; }
                         public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkRocketMQParametersVpcId : TeaModel {
                             /// <summary>
-                            /// <para>The format of the event transformer. Default value: CONSTANT.</para>
+                            /// <para>The event transformation format. Default value: CONSTANT.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>CONSTANT</para>
@@ -4109,7 +4128,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -4130,14 +4149,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The Simple Log Service (SLS) sink parameters.</para>
+                    /// <para>The Simple Log Service sink parameters.</para>
                     /// </summary>
                     [NameInMap("SinkSLSParameters")]
                     [Validation(Required=false)]
                     public ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkSLSParameters SinkSLSParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSinkSinkSLSParameters : TeaModel {
                         /// <summary>
-                        /// <para>The content sent to SLS.</para>
+                        /// <para>The content sent to Simple Log Service.</para>
                         /// </summary>
                         [NameInMap("Body")]
                         [Validation(Required=false)]
@@ -4198,7 +4217,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -4217,7 +4236,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The data format of SLS. You can select the default format or configure specific key-value pairs. Valid values:</para>
+                        /// <para>The data format for Simple Log Service. You can use the default format or specify key-value pairs. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description>JSON</description></item>
                         /// <item><description>KeyValue</description></item>
@@ -4241,14 +4260,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The data format of SLS. You can select the default format or configure specific key-value pairs. Valid values:</para>
+                            /// <para>The data format for Simple Log Service. You can use the default format or specify key-value pairs. Valid values:</para>
                             /// <list type="bullet">
                             /// <item><description>JSON</description></item>
                             /// <item><description>KeyValue</description></item>
@@ -4284,7 +4303,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -4323,7 +4342,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
@@ -4342,7 +4361,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>When providing authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and the trusted service must be the event bus.</para>
+                        /// <para>The role name. To grant authorization for the event bus EventBridge to use this role to read log content from Simple Log Service, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.</para>
                         /// </summary>
                         [NameInMap("RoleName")]
                         [Validation(Required=false)]
@@ -4362,14 +4381,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>When providing authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and the trusted service must be the event bus.</para>
+                            /// <para>The role name. To grant authorization for the event bus EventBridge to use this role to read log content from Simple Log Service, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>test-role</para>
@@ -4381,7 +4400,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         }
 
                         /// <summary>
-                        /// <para>The topic to which the log belongs. This corresponds to the reserved SLS field topic.</para>
+                        /// <para>The topic to which the log belongs. This corresponds to the reserved field &quot;topic&quot; in Simple Log Service.</para>
                         /// </summary>
                         [NameInMap("Topic")]
                         [Validation(Required=false)]
@@ -4401,14 +4420,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                             /// <para>The template style.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>The template string, if any</para>
+                            /// <para>Template string (if any)</para>
                             /// </summary>
                             [NameInMap("Template")]
                             [Validation(Required=false)]
                             public string Template { get; set; }
 
                             /// <summary>
-                            /// <para>The topic to which the log belongs. This corresponds to the reserved SLS field topic.</para>
+                            /// <para>The topic to which the log belongs. This corresponds to the reserved field &quot;topic&quot; in Simple Log Service.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>topic</para>
@@ -4534,7 +4553,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceCustomizedKafkaConnectorParameters SourceCustomizedKafkaConnectorParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceCustomizedKafkaConnectorParameters : TeaModel {
                         /// <summary>
-                        /// <para>The download URL of the ZIP package in OSS.</para>
+                        /// <para>The download URL of the OSS resource ZIP package.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>&quot;<a href="https://examplebucket.oss-cn-hangzhou.aliyuncs.com/testDoc/Old_Homebrew/2024-06-26%2022%3A34%3A08/opt/homebrew/homebrew/Library/Homebrew/test/support/fixtures/cask/AppWithBinary.zip?OSSAccessKeyId=ri&Expires=1725539627&Signature=rb8q3OpV2i3gZJ">https://examplebucket.oss-cn-hangzhou.aliyuncs.com/testDoc/Old_Homebrew/2024-06-26%2022%3A34%3A08/opt/homebrew/homebrew/Library/Homebrew/test/support/fixtures/cask/AppWithBinary.zip?OSSAccessKeyId=ri&amp;Expires=1725539627&amp;Signature=rb8q3OpV2i3gZJ</a>&quot;</para>
@@ -4632,7 +4651,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string BrokerUrl { get; set; }
 
                         /// <summary>
-                        /// <para>The consumption checkpoint, which is the timestamp when the SDK client consumes the first piece of data. The value is a UNIX timestamp.</para>
+                        /// <para>The consumption checkpoint, which is the timestamp when the SDK client consumes the first entry of data. The format is a UNIX timestamp.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1620962769</para>
@@ -4694,7 +4713,17 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The event bus source.</para>
+                    /// <para>The configuration parameters for a DingTalk knowledge base event stream source. This parameter is only passed when the source type is DingTalk knowledge base.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;AppKey&quot;:&quot;dingxxxxxxxxxxxx&quot;,&quot;WorkspaceName&quot;:&quot;产品文档中心&quot;,&quot;LoadMode&quot;:&quot;single&quot;}</para>
+                    /// </summary>
+                    [NameInMap("SourceDingTalkDocsParameters")]
+                    [Validation(Required=false)]
+                    public SourceDingTalkDocsParameters SourceDingTalkDocsParameters { get; set; }
+
+                    /// <summary>
+                    /// <para>The event bus event source.</para>
                     /// </summary>
                     [NameInMap("SourceEventBusParameters")]
                     [Validation(Required=false)]
@@ -4764,7 +4793,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string InstanceId { get; set; }
 
                         /// <summary>
-                        /// <para>The network configuration. Default value: Default. For a VPC, the value is PublicNetwork.</para>
+                        /// <para>The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Default</para>
@@ -5008,8 +5037,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string BucketName { get; set; }
 
                         /// <summary>
-                        /// <para>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. By default, the newline character 
-                        ///  is used as the delimiter.</para>
+                        /// <para>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. The default delimiter is the line feed (
+                        /// ).</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>\n</para>
@@ -5019,6 +5048,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string Delimiter { get; set; }
 
                         /// <summary>
+                        /// <para>The whitelist of file name extensions. File name extensions are case-insensitive. If this parameter is not configured or is empty, files are not filtered by file name extension.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>[&quot;pdf&quot;,&quot;docx&quot;]</para>
                         /// </summary>
@@ -5037,7 +5068,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string LoadFormat { get; set; }
 
                         /// <summary>
-                        /// <para>The data loading mode. A value of single indicates single-document loading, and a value of element indicates chunk loading. Valid values: single and element. Default value: single.</para>
+                        /// <para>The data loading mode. Valid values: single (loads a single document) and element (loads data in chunks). Default value: single.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>single</para>
@@ -5057,7 +5088,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string Prefix { get; set; }
 
                         /// <summary>
-                        /// <para>The name of the role used for authorization. The event bus EventBridge uses this role to read OSS files. The role must have at least read-only permissions on OSS.</para>
+                        /// <para>The name of the role that grants authorization for the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>eventbridge_oss_role</para>
@@ -5166,7 +5197,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string VSwitchIds { get; set; }
 
                         /// <summary>
-                        /// <para>The vhost name of the open source RabbitMQ instance.</para>
+                        /// <para>The virtual host name of the open source RabbitMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Vhost1</para>
@@ -5264,14 +5295,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The ApsaraMQ for RabbitMQ metadata source parameters.</para>
+                    /// <para>The message metadata source parameters for the MSMQ RabbitMQ edition.</para>
                     /// </summary>
                     [NameInMap("SourceRabbitMQMetaParameters")]
                     [Validation(Required=false)]
                     public SourceRabbitMQMetaParameters SourceRabbitMQMetaParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The ApsaraMQ for RabbitMQ message synchronization source parameters.</para>
+                    /// <para>The MSMQ RabbitMQ edition message synchronization source parameters.</para>
                     /// </summary>
                     [NameInMap("SourceRabbitMQMsgSyncParameters")]
                     [Validation(Required=false)]
@@ -5285,7 +5316,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceRabbitMQParameters SourceRabbitMQParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceRabbitMQParameters : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the ApsaraMQ for RabbitMQ instance.</para>
+                        /// <para>The instance ID of the Message Queue for RabbitMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>dbaudit-cn-7mz2hqo****</para>
@@ -5295,7 +5326,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string InstanceId { get; set; }
 
                         /// <summary>
-                        /// <para>The name of the queue in the ApsaraMQ for RabbitMQ instance.</para>
+                        /// <para>The name of the queue in the Message Queue for RabbitMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>liuyang</para>
@@ -5315,7 +5346,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string RegionId { get; set; }
 
                         /// <summary>
-                        /// <para>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</para>
+                        /// <para>The name of the vhost in the Message Queue for RabbitMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>eb-connect</para>
@@ -5334,7 +5365,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceRocketMQCheckpointParameters SourceRocketMQCheckpointParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceRocketMQCheckpointParameters : TeaModel {
                         /// <summary>
-                        /// <para>The ID of the ApsaraMQ for RocketMQ instance.</para>
+                        /// <para>The instance ID of the Message Queue for Apache RocketMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>rmq-cn-jte3w******</para>
@@ -5344,7 +5375,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string InstanceId { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the ApsaraMQ for RocketMQ instance.</para>
+                        /// <para>The type of the Message Queue for Apache RocketMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Cloud_5</para>
@@ -5364,7 +5395,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string RegionId { get; set; }
 
                         /// <summary>
-                        /// <para>The topic of the ApsaraMQ for RocketMQ instance.</para>
+                        /// <para>The topic of the Message Queue for Apache RocketMQ instance.</para>
                         /// </summary>
                         [NameInMap("Topics")]
                         [Validation(Required=false)]
@@ -5425,7 +5456,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string FilterType { get; set; }
 
                         /// <summary>
-                        /// <para>The group ID of the ApsaraMQ for RocketMQ instance.</para>
+                        /// <para>The group ID of the Message Queue for Apache RocketMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>GID_group1</para>
@@ -5445,7 +5476,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string InstanceEndpoint { get; set; }
 
                         /// <summary>
-                        /// <para>The ID of the ApsaraMQ for RocketMQ instance.</para>
+                        /// <para>The instance ID of the Message Queue for Apache RocketMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>i-f8zbher64dlm58pl****</para>
@@ -5491,9 +5522,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         /// <summary>
                         /// <para>The instance type. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)</description></item>
-                        /// <item><description>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance</description></item>
-                        /// <item><description>SelfBuilt: self-managed Apache RocketMQ cluster</description></item>
+                        /// <item><description>Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance (default).</description></item>
+                        /// <item><description>Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.</description></item>
+                        /// <item><description>SelfBuilt: Self-managed Apache RocketMQ cluster.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -5563,7 +5594,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string Offset { get; set; }
 
                         /// <summary>
-                        /// <para>The region ID of the ApsaraMQ for RocketMQ instance.</para>
+                        /// <para>The region ID of the Message Queue for Apache RocketMQ instance.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>cn-chengdu</para>
@@ -5635,14 +5666,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The Simple Log Service (SLS) event source.</para>
+                    /// <para>The SLS event source.</para>
                     /// </summary>
                     [NameInMap("SourceSLSParameters")]
                     [Validation(Required=false)]
                     public ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceSLSParameters SourceSLSParameters { get; set; }
                     public class ListEventStreamingsResponseBodyDataEventStreamingsSourceSourceSLSParameters : TeaModel {
                         /// <summary>
-                        /// <para>The starting consumption checkpoint. You can select the earliest or latest checkpoint, which corresponds to begin or end. You can also specify a time to start consumption in seconds.</para>
+                        /// <para>The starting consumption checkpoint. You can select the earliest or latest checkpoint, which corresponds to &quot;begin&quot; or &quot;end&quot;. You can also specify a start time for consumption in seconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>begin</para>
@@ -5682,7 +5713,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string Project { get; set; }
 
                         /// <summary>
-                        /// <para>The role used for authorization. When the event bus EventBridge uses this role to read Simple Log Service logs, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select the event bus for the trusted service.</para>
+                        /// <para>When you grant authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when you create the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to event bus.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>testRole</para>
@@ -5727,7 +5758,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public AiClassifyTransformParameters AiClassifyTransformParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The AI vectorization parameters.</para>
+                    /// <para>The AI embedding parameters.</para>
                     /// </summary>
                     [NameInMap("AiEmbedTransformParameters")]
                     [Validation(Required=false)]
@@ -5755,14 +5786,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public AiPrepSearchTransformParameters AiPrepSearchTransformParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The AI data masking parameters.</para>
+                    /// <para>The AI redaction parameters.</para>
                     /// </summary>
                     [NameInMap("AiRedactTransformParameters")]
                     [Validation(Required=false)]
                     public AiRedactTransformParameters AiRedactTransformParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The AI emotion analysis parameters.</para>
+                    /// <para>The AI sentiment analysis parameters.</para>
                     /// </summary>
                     [NameInMap("AiSentimentAnalysisTransformParameters")]
                     [Validation(Required=false)]
@@ -5783,7 +5814,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public AiTranslateTransformParameters AiTranslateTransformParameters { get; set; }
 
                     /// <summary>
-                    /// <para>The Alibaba Cloud Resource Name (ARN) of the cloud service, such as the ARN of a function in Function Compute.</para>
+                    /// <para>The ARN of the cloud service, such as the ARN of a function in Function Compute.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>acs:fc:cn-hangzhou:*****:services/demo-service.LATEST/functions/demo-func</para>
@@ -5811,7 +5842,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The token that indicates the position from which the current call returns data. An empty value indicates that all data has been read. For subsequent calls, set this value to the NextToken request parameter.</para>
+            /// <para>The token that indicates the position from which the current call resumes reading. An empty value indicates that all data has been read. For subsequent calls, set this value to the NextToken request parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>177</para>
@@ -5853,7 +5884,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation is successful. true is returned if the operation is successful.</para>
+        /// <para>Indicates whether the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

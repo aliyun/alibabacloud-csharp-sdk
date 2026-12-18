@@ -23,6 +23,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
         /// <summary>
         /// <para>The content of the event.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;aliyunaccountid&quot;:&quot;1000000000000000&quot;,&quot;aliyunoriginalaccountid&quot;:&quot;1000000000000000&quot;,&quot;aliyunpublishtime&quot;:&quot;2026-11-30T09:24:46.774Z&quot;,&quot;aliyunregionid&quot;:&quot;cn-hangzhou&quot;,&quot;data&quot;:{&quot;test&quot;:true},&quot;datacontenttype&quot;:&quot;application/json&quot;,&quot;id&quot;:&quot;my-event-evidence-1130&quot;,&quot;source&quot;:&quot;my.test&quot;,&quot;specversion&quot;:&quot;1.0&quot;,&quot;type&quot;:&quot;my.test&quot;}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

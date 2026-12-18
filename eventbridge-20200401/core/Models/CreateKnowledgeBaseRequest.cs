@@ -87,12 +87,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: \
-            /// \
-            ///  for paragraph breaks.</para>
+            /// <para>Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: <br><br> for paragraph breaks.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>\\n\\n</para>
+            /// <para>\n\n</para>
             /// </summary>
             [NameInMap("Separator")]
             [Validation(Required=false)]

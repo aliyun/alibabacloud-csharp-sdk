@@ -21,7 +21,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string EventBusName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to be returned in a single call. You can use this parameter and the NextToken parameter to implement paging. A maximum of 100 entries can be returned in a single call.</para>
+        /// <para>The maximum number of entries to return per request. You can use this parameter with NextToken to paginate query results.</para>
+        /// <remarks>
+        /// <para>Notice: The maximum number of entries returned per request cannot exceed 100.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -31,7 +34,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>If you set the Limit parameter and excess return values exist, this parameter is returned.</para>
+        /// <para>The pagination token. If more results are available after the specified limit is reached, this token is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

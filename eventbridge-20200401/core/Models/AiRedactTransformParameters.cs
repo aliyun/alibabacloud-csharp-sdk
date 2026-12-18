@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 {
     public class AiRedactTransformParameters : TeaModel {
         /// <summary>
-        /// <para>The entity types to identify and mask in the text, such as phone numbers, ID card numbers, and email addresses.</para>
+        /// <para>The entity types to identify and mask from the text, such as phone numbers, ID card numbers, and email addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;PHONE&quot;,&quot;ID_CARD&quot;,&quot;EMAIL&quot;]</para>
@@ -27,12 +27,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public AiTransformField InputField { get; set; }
 
         /// <summary>
-        /// <para>The mask character used in mask mode. Default value: *.</para>
+        /// <para>The mask character in mask mode. Default value: *.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <h1></h1>
         /// </summary>
         [NameInMap("MaskChar")]
         [Validation(Required=false)]
@@ -49,7 +47,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The field name appended to the CloudEvent for output. Default value: transform0.</para>
+        /// <para>The name of the output field attached to the CloudEvent. Default value: transform0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>redact_result</para>

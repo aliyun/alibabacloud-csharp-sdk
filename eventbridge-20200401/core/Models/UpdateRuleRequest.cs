@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;source\&quot;:[\&quot;acs.oss\&quot;],\&quot;type\&quot;:[\&quot;oss:BucketQueried:GetBucketStat\&quot;]}</para>
+        /// <para>{&quot;source&quot;:[&quot;acs.oss&quot;],&quot;type&quot;:[&quot;oss:BucketQueried:GetBucketStat&quot;]}</para>
         /// </summary>
         [NameInMap("FilterPattern")]
         [Validation(Required=false)]

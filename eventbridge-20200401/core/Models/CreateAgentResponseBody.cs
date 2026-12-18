@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Agent with name \&quot;XXX\&quot; already exists for account 12345</para>
+        /// <para>Agent with name &quot;XXX&quot; already exists for account 12345</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

@@ -8151,7 +8151,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an event rule.</para>
+        /// <para>Retrieves the details of an event rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8202,7 +8202,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an event rule.</para>
+        /// <para>Retrieves the details of an event rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8253,7 +8253,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an event rule.</para>
+        /// <para>Retrieves the details of an event rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -8276,7 +8276,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an event rule.</para>
+        /// <para>Retrieves the details of an event rule.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -11320,7 +11320,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this API operation to query all rules of an event bus.</para>
+        /// <para>Queries all rules of an event bus.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11379,7 +11379,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this API operation to query all rules of an event bus.</para>
+        /// <para>Queries all rules of an event bus.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11438,7 +11438,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this API operation to query all rules of an event bus.</para>
+        /// <para>Queries all rules of an event bus.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11461,7 +11461,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this API operation to query all rules of an event bus.</para>
+        /// <para>Queries all rules of an event bus.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16143,12 +16143,12 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16236,12 +16236,12 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16329,12 +16329,12 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16352,12 +16352,12 @@ namespace AlibabaCloud.SDK.Eventbridge20200401
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</para>
+        /// <para>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</para>
         /// </description>
         /// 
         /// <param name="request">

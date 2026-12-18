@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             /// <para>The separator used in the BY_SEPARATOR strategy. The separator is matched as a literal string (not a regular expression). The maximum length is 32 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>\\n\\n</para>
+            /// <para>\n\n</para>
             /// </summary>
             [NameInMap("Separator")]
             [Validation(Required=false)]

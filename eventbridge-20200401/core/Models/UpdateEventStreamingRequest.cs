@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string EventStreamingName { get; set; }
 
         /// <summary>
-        /// <para>The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns">Event patterns</a>.</para>
+        /// <para>The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns">Event patterns</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string FilterPattern { get; set; }
 
         /// <summary>
-        /// <para>The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.</para>
+        /// <para>The common JSON Configurations for the event provider (mutually exclusive with Source).</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public UpdateEventStreamingRequestRunOptions RunOptions { get; set; }
         public class UpdateEventStreamingRequestRunOptions : TeaModel {
             /// <summary>
-            /// <para>The batching window.</para>
+            /// <para>The batch window.</para>
             /// </summary>
             [NameInMap("BatchWindow")]
             [Validation(Required=false)]
             public UpdateEventStreamingRequestRunOptionsBatchWindow BatchWindow { get; set; }
             public class UpdateEventStreamingRequestRunOptionsBatchWindow : TeaModel {
                 /// <summary>
-                /// <para>The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</para>
+                /// <para>The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public int? CountBasedWindow { get; set; }
 
                 /// <summary>
-                /// <para>The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</para>
+                /// <para>The maximum time window in seconds for holding events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Network { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the security group for the dead-letter queue instance.</para>
+                /// <para>The ID of the security group to which the instance of the dead-letter queue belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-2vcgdxz7o1n9zapp****</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The error tolerance policy. Valid values: NONE (no error tolerance) and ALL (tolerates all errors).</para>
+            /// <para>The error tolerance policy. Valid values: NONE (does not tolerate errors) and ALL (tolerates all errors).</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALL</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public string ErrorsTolerance { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of concurrent tasks.</para>
+            /// <para>The concurrency.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The throttling limit.</para>
+            /// <para>The throttling value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         }
 
         /// <summary>
-        /// <para>The event target. You must select exactly one sink.</para>
+        /// <para>The event target. You must select exactly one sink type.</para>
         /// </summary>
         [NameInMap("Sink")]
         [Validation(Required=false)]
@@ -288,6 +288,16 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             [NameInMap("SinkAgentCoreKnowledgeBaseParameters")]
             [Validation(Required=false)]
             public SinkAgentCoreKnowledgeBaseParameters SinkAgentCoreKnowledgeBaseParameters { get; set; }
+
+            /// <summary>
+            /// <para>The sink parameters for delivering event streams to an AgentMQ knowledge base. When you select this sink, you must provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;Catalog&quot;:&quot;my_catalog&quot;,&quot;Namespace&quot;:&quot;my_namespace&quot;,&quot;KnowledgeBaseName&quot;:&quot;my-knowledge-base&quot;,&quot;KnowledgeBaseId&quot;:&quot;kb-0123456789abcdef&quot;,&quot;RoleName&quot;:&quot;EventBridgeInvokeAgentMQRole&quot;}</para>
+            /// </summary>
+            [NameInMap("SinkAgentMQKnowledgeBaseParameters")]
+            [Validation(Required=false)]
+            public SinkAgentMQKnowledgeBaseParameters SinkAgentMQKnowledgeBaseParameters { get; set; }
 
             /// <summary>
             /// <para>The delivery parameters for the agent runtime.</para>
@@ -308,7 +318,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <list type="bullet">
                 /// <item><description>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</description></item>
                 /// <item><description>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</description></item>
-                /// <item><description>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.</description></item>
+                /// <item><description>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -319,7 +329,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Acks { get; set; }
 
                 /// <summary>
-                /// <para>The initial endpoints of the Kafka cluster.</para>
+                /// <para>The initial endpoint of the Kafka cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;Bootstraps&quot;</para>
@@ -351,7 +361,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <para>The transformation type. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>CONSTANT: a fixed value.</description></item>
-                    /// <item><description>JSONPATH: extracted from the upstream message based on the path.</description></item>
+                    /// <item><description>JSONPATH: extracted from the upstream based on the path.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -511,7 +521,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SaslMechanism { get; set; }
 
                 /// <summary>
-                /// <para>The Kafka SASL authentication password.</para>
+                /// <para>The password for Kafka SASL authentication.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>yourPassword</para>
@@ -521,7 +531,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SaslPassword { get; set; }
 
                 /// <summary>
-                /// <para>The Kafka SASL authentication username.</para>
+                /// <para>The username for Kafka SASL authentication.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;SaslUser&quot;</para>
@@ -585,7 +595,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityProtocol { get; set; }
 
                 /// <summary>
-                /// <para>[Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.</para>
+                /// <para>[Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>yourPassword</para>
@@ -595,7 +605,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SslKeyPassword { get; set; }
 
                 /// <summary>
-                /// <para>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot; before concatenation and Base64 encoding.</para>
+                /// <para>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;, and encode the concatenated content in Base64.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;SslKeystoreCertificateChain&quot;</para>
@@ -605,14 +615,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SslKeystoreCertificateChain { get; set; }
 
                 /// <summary>
-                /// <para>[Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</para>
+                /// <para>[Required for bidirectional authentication] The SSL private key configuration object. You must provide the client private key when bidirectional SSL authentication is enabled on the Kafka server. The key only supports the KMS pattern. Specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</para>
                 /// </summary>
                 [NameInMap("SslKeystoreKey")]
                 [Validation(Required=false)]
                 public UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey SslKeystoreKey { get; set; }
                 public class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey : TeaModel {
                     /// <summary>
-                    /// <para>[Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</para>
+                    /// <para>[Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. How to obtain: View the ARN information of the corresponding key in the KMS console.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;KmsArn&quot;</para>
@@ -622,7 +632,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string KmsArn { get; set; }
 
                     /// <summary>
-                    /// <para>[KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</para>
+                    /// <para>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, enter &quot;ssl_keystore_key&quot;. If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;KmsSecretValueKey&quot;</para>
@@ -634,7 +644,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>[Required for SSL] The Kafka server trust certificate. It is used to verify the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: Base64-encoded PEM format, typically containing the Kafka server CA certificate or the server certificate itself. Example: Base64-encode the PEM file content of the CA certificate (ensure it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.</para>
+                /// <para>[Required for SSL scenarios] The trust certificates for the Kafka server. They are used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which typically includes the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the content of the CA certificate PEM file, ensuring that it starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;. If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;SslTruststoreCertificates&quot;</para>
@@ -654,7 +664,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Topic { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch IDs of the Kafka event source.</para>
+                /// <para>The vSwitch IDs of the Kafka source.</para>
                 /// </summary>
                 [NameInMap("VSwitchIds")]
                 [Validation(Required=false)]
@@ -681,7 +691,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The vSwitch IDs of the Kafka event source.</para>
+                    /// <para>The vSwitch IDs of the Kafka source.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vbr-8vb835n3zf9shwl****mp</para>
@@ -868,7 +878,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string InstanceEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The password of the user.</para>
+                /// <para>The password for the username.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>yourPassword</para>
@@ -912,7 +922,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The topic of the RocketMQ instance.</para>
+                /// <para>The topic of the Apache RocketMQ instance.</para>
                 /// </summary>
                 [NameInMap("Topic")]
                 [Validation(Required=false)]
@@ -939,7 +949,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the topic in the RocketMQ instance.</para>
+                    /// <para>The name of the topic in the Apache RocketMQ instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Mytopic</para>
@@ -1004,7 +1014,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string ConnectorPackageUrl { get; set; }
 
                 /// <summary>
-                /// <para>Parses the properties file in the current ZIP package.</para>
+                /// <para>The properties file in the current ZIP package.</para>
                 /// </summary>
                 [NameInMap("ConnectorParameters")]
                 [Validation(Required=false)]
@@ -1063,7 +1073,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters SinkCustomizedKafkaParameters { get; set; }
             public class UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters : TeaModel {
                 /// <summary>
-                /// <para>The instance ID of the MSMQ for Apache Kafka.</para>
+                /// <para>The instance ID of MSMQ for Apache Kafka.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>90be1f96-4229-4535-bb76-34b4f6fb2b71</para>
@@ -1075,7 +1085,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The DashVector sink parameters.</para>
+            /// <para>The Sink DashVector parameters.</para>
             /// </summary>
             [NameInMap("SinkDashVectorParameters")]
             [Validation(Required=false)]
@@ -1102,7 +1112,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Collection { get; set; }
 
                 /// <summary>
-                /// <para>The schema field definitions for the table entry when inserting data into DashVector. The transformed event content must be in JSON format.</para>
+                /// <para>The schema field definitions for the table entries when inserting data into DashVector. The transformed event content must be in JSON format.</para>
                 /// </summary>
                 [NameInMap("DashVectorSchemaParameters")]
                 [Validation(Required=false)]
@@ -1187,7 +1197,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     }
 
                     /// <summary>
-                    /// <para>The value of the property.</para>
+                    /// <para>The property value.</para>
                     /// </summary>
                     [NameInMap("Value")]
                     [Validation(Required=false)]
@@ -1214,7 +1224,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                         public string Template { get; set; }
 
                         /// <summary>
-                        /// <para>The value of the property.</para>
+                        /// <para>The property value.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>$.data.content</para>
@@ -1252,7 +1262,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Network { get; set; }
 
                 /// <summary>
-                /// <para>The type of DashVector database operation. Valid values:</para>
+                /// <para>The DashVector database operation type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Delete</description></item>
                 /// <item><description>Upsert</description></item>
@@ -1297,13 +1307,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <list type="bullet">
-                    /// <item><description>If Form is set to CONSTANT, this field specifies the constant value.</description></item>
-                    /// <item><description>If Form is set to JSONPATH, this field specifies the content extracted by JSONPath.</description></item>
-                    /// </list>
-                    /// <remarks>
-                    /// <para>The Value field cannot exceed 10,240 characters.</para>
-                    /// </remarks>
+                    /// <para>If Form is set to CONSTANT, this parameter specifies a constant value. If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>default</para>
@@ -1315,7 +1319,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.</para>
+                /// <para>The primary key ID used when inserting or deleting a record. If you do not specify this field, a random primary key ID is used.</para>
                 /// </summary>
                 [NameInMap("PrimaryKeyId")]
                 [Validation(Required=false)]
@@ -1346,10 +1350,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>If Form is set to JSONPATH, this field specifies the content extracted by JSONPath. If Form is set to TEMPLATE, this field specifies the template variable.</para>
-                    /// <remarks>
-                    /// <para>The Value field cannot exceed 10,240 characters.</para>
-                    /// </remarks>
+                    /// <para>If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. If Form is set to TEMPLATE, this parameter specifies the template variable. The Value field cannot exceed 10,240 characters.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>$.data.requestId</para>
@@ -1388,10 +1389,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The content extracted by JSONPath.</para>
-                    /// <remarks>
-                    /// <para>The Value field cannot exceed 10,240 characters.</para>
-                    /// </remarks>
+                    /// <para>The content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>$.data.messageBody</para>
@@ -1453,7 +1451,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The key-value pairs of the custom log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</para>
+                /// <para>The key-value pairs of custom logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</para>
                 /// </summary>
                 [NameInMap("ContentSchema")]
                 [Validation(Required=false)]
@@ -1492,7 +1490,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The data format. You can select the default value or specify a key-value format. Valid values:</para>
+                /// <para>The data format. You can use the default format or configure specific key-value pairs. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>JSON</description></item>
                 /// <item><description>KeyValue</description></item>
@@ -1535,7 +1533,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The DataHub project name.</para>
+                /// <para>The name of the DataHub project.</para>
                 /// </summary>
                 [NameInMap("Project")]
                 [Validation(Required=false)]
@@ -1562,7 +1560,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The DataHub project name.</para>
+                    /// <para>The name of the DataHub project.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>demo-project</para>
@@ -1613,7 +1611,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The DataHub topic name.</para>
+                /// <para>The name of the DataHub topic.</para>
                 /// </summary>
                 [NameInMap("Topic")]
                 [Validation(Required=false)]
@@ -1640,7 +1638,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The DataHub topic name.</para>
+                    /// <para>The name of the DataHub topic.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>demo-topic</para>
@@ -1754,7 +1752,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public UpdateEventStreamingRequestSinkSinkDorisParameters SinkDorisParameters { get; set; }
             public class UpdateEventStreamingRequestSinkSinkDorisParameters : TeaModel {
                 /// <summary>
-                /// <para>The BE public HTTP endpoint.</para>
+                /// <para>The BE public HTTP protocol endpoint.</para>
                 /// </summary>
                 [NameInMap("BeHttpEndpoint")]
                 [Validation(Required=false)]
@@ -1781,7 +1779,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The BE public HTTP endpoint.</para>
+                    /// <para>The BE public HTTP protocol endpoint.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;BeHttpEndpoint&quot;</para>
@@ -2146,7 +2144,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The vSwitch IDs.</para>
+                /// <para>The vSwitch.</para>
                 /// </summary>
                 [NameInMap("VSwitchIds")]
                 [Validation(Required=false)]
@@ -2173,7 +2171,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The vSwitch IDs.</para>
+                    /// <para>The vSwitch.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vbr-8vb835n3zf9shwl****mp</para>
@@ -2280,7 +2278,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string ColumnType { get; set; }
 
                     /// <summary>
-                    /// <para>The extraction rule for the column value.</para>
+                    /// <para>The extraction rule for column values.</para>
                     /// </summary>
                     [NameInMap("ColumnValue")]
                     [Validation(Required=false)]
@@ -2340,7 +2338,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public UpdateEventStreamingRequestSinkSinkFcParameters SinkFcParameters { get; set; }
             public class UpdateEventStreamingRequestSinkSinkFcParameters : TeaModel {
                 /// <summary>
-                /// <para>The body sent to the function.</para>
+                /// <para>The request body sent to the function.</para>
                 /// </summary>
                 [NameInMap("Body")]
                 [Validation(Required=false)]
@@ -2629,7 +2627,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The Sink FNF parameters.</para>
+            /// <para>The FnF parameters for the sink.</para>
             /// </summary>
             [NameInMap("SinkFnfParameters")]
             [Validation(Required=false)]
@@ -2801,7 +2799,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public SinkHttpsParameters SinkHttpsParameters { get; set; }
 
             /// <summary>
-            /// <para>The Sink Kafka parameters.</para>
+            /// <para>The sink Kafka parameters.</para>
             /// </summary>
             [NameInMap("SinkKafkaParameters")]
             [Validation(Required=false)]
@@ -2812,7 +2810,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <list type="bullet">
                 /// <item><description>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</description></item>
                 /// <item><description>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</description></item>
-                /// <item><description>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.</description></item>
+                /// <item><description>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("Acks")]
@@ -2844,7 +2842,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <list type="bullet">
                     /// <item><description>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</description></item>
                     /// <item><description>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</description></item>
-                    /// <item><description>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.</description></item>
+                    /// <item><description>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -2879,7 +2877,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <para>The transformation type. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>CONSTANT: a fixed value.</description></item>
-                    /// <item><description>JSONPATH: extracted from the upstream message based on the path.</description></item>
+                    /// <item><description>JSONPATH: extracted from the upstream based on the path.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -2998,7 +2996,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The message identifier.</para>
+                /// <para>The identifier of the message.</para>
                 /// </summary>
                 [NameInMap("Key")]
                 [Validation(Required=false)]
@@ -3025,7 +3023,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The message identifier.</para>
+                    /// <para>The identifier of the message.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>key</para>
@@ -3076,7 +3074,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The message body.</para>
+                /// <para>The content of the message body.</para>
                 /// </summary>
                 [NameInMap("Value")]
                 [Validation(Required=false)]
@@ -3124,6 +3122,16 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             [NameInMap("SinkKnowledgeBaseParameters")]
             [Validation(Required=false)]
             public SinkKnowledgeBaseParameters SinkKnowledgeBaseParameters { get; set; }
+
+            /// <summary>
+            /// <para>The sink parameters for delivering event streams to a Lingque knowledge base. This parameter is required only when the sink type is Lingque knowledge base.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;AgentKey&quot;:&quot;xxxxxxxxxxxxxxxx&quot;,&quot;CategoryId&quot;:1234567,&quot;RoleName&quot;:&quot;AliyunEventBridgeDefaultRole&quot;}</para>
+            /// </summary>
+            [NameInMap("SinkLingqueKnowledgeBaseParameters")]
+            [Validation(Required=false)]
+            public SinkLingqueKnowledgeBaseParameters SinkLingqueKnowledgeBaseParameters { get; set; }
 
             /// <summary>
             /// <para>The Simple Message Queue (formerly MNS) event target.</para>
@@ -3213,7 +3221,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The target service type is Simple Message Queue (formerly MNS).</para>
+                /// <para>The target service type, which is Simple Message Queue (formerly MNS).</para>
                 /// </summary>
                 [NameInMap("QueueName")]
                 [Validation(Required=false)]
@@ -3240,7 +3248,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the queue in Simple Message Queue (formerly MNS).</para>
+                    /// <para>The name of the Simple Message Queue (formerly MNS) queue.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MyQueue</para>
@@ -3278,7 +3286,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <para>The authentication type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>ACL</description></item>
-                /// <item><description>None</description></item>
+                /// <item><description>No configuration required</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -3289,7 +3297,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string AuthType { get; set; }
 
                 /// <summary>
-                /// <para>The message body.</para>
+                /// <para>The content of the message body.</para>
                 /// </summary>
                 [NameInMap("Body")]
                 [Validation(Required=false)]
@@ -3438,7 +3446,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The content of the property.</para>
+                    /// <para>The property content.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;env&quot;: &quot;prod&quot;}</para>
@@ -3460,7 +3468,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string QueueName { get; set; }
 
                 /// <summary>
-                /// <para>The message routing key.</para>
+                /// <para>The routing key of the message.</para>
                 /// </summary>
                 [NameInMap("RoutingKey")]
                 [Validation(Required=false)]
@@ -3509,10 +3517,12 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The target type for message delivery. Valid values:</para>
+                /// <para>The target type for message delivery.</para>
                 /// <list type="bullet">
-                /// <item><description><b>Exchange</b>: Messages are routed through an exchange.</description></item>
-                /// <item><description><b>Queue</b>: Messages are delivered directly to a specified queue.</description></item>
+                /// <item><description><para><b>Exchange</b>: Routes messages through an exchange.</para>
+                /// </description></item>
+                /// <item><description><para><b>Queue</b>: Delivers messages directly to a specified queue.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -3659,9 +3669,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <summary>
                     /// <para>The transformation format. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>JSONPATH: The JSONPath format.</description></item>
-                    /// <item><description>CONSTANT: The constant format.</description></item>
-                    /// <item><description>TEMPLATE: The template format.</description></item>
+                    /// <item><description>JSONPATH: JSONPath.</description></item>
+                    /// <item><description>CONSTANT: constant.</description></item>
+                    /// <item><description>TEMPLATE: template.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -3672,7 +3682,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Form { get; set; }
 
                     /// <summary>
-                    /// <para>The HTTP request header template style. This parameter is required when Form is set to TEMPLATE. The transformed event content must be in JSON format.</para>
+                    /// <para>The HTTP request header template style. Specify this parameter when Form is set to TEMPLATE. The transformed event content must be in JSON format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{
@@ -3684,11 +3694,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The value.</para>
                     /// <list type="bullet">
-                    /// <item><description>If Form is CONSTANT: the constant value.</description></item>
-                    /// <item><description>If Form is JSONPATH: the content extracted by JSONPath.</description></item>
-                    /// <item><description>If Form is TEMPLATE: the template variable.</description></item>
+                    /// <item><description>If Form is set to CONSTANT: the constant value.</description></item>
+                    /// <item><description>If Form is set to JSONPATH: the content extracted by using JSONPath.</description></item>
+                    /// <item><description>If Form is set to TEMPLATE: the template variable.</description></item>
                     /// </list>
                     /// <para>Note: The Value field cannot exceed 10,240 characters.</para>
                     /// 
@@ -3815,6 +3824,258 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// 
                     /// <b>Example:</b>
                     /// <para>sg-mw43*****</para>
+                    /// </summary>
+                    [NameInMap("Value")]
+                    [Validation(Required=false)]
+                    public string Value { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>[Required when TLS is enabled] The ID of the trusted CA certificate, which is the ID of the CA certificate uploaded in Certificate Management Service (CAS). This ID is used to verify the validity of the Prometheus server certificate and prevent man-in-the-middle attacks.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Value&quot;:&quot;1234567-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</para>
+                /// </summary>
+                [NameInMap("TlsCaCertId")]
+                [Validation(Required=false)]
+                public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId TlsCaCertId { get; set; }
+                public class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId : TeaModel {
+                    /// <summary>
+                    /// <para>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CONSTANT</para>
+                    /// </summary>
+                    [NameInMap("Form")]
+                    [Validation(Required=false)]
+                    public string Form { get; set; }
+
+                    /// <summary>
+                    /// <para>The template content. Specify this parameter when Form is set to TEMPLATE.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>${tlsCaCertId}</para>
+                    /// </summary>
+                    [NameInMap("Template")]
+                    [Validation(Required=false)]
+                    public string Template { get; set; }
+
+                    /// <summary>
+                    /// <para>The parameter value. Specify the ID of the CA certificate in CAS.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1234567-cn-hangzhou</para>
+                    /// </summary>
+                    [NameInMap("Value")]
+                    [Validation(Required=false)]
+                    public string Value { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>[Required for two-way authentication] The ID of the client certificate, which is the ID of the client certificate uploaded in CAS. After you configure this parameter, two-way (mTLS) authentication is enabled, and the Prometheus server verifies the client identity.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Value&quot;:&quot;7654321-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</para>
+                /// </summary>
+                [NameInMap("TlsClientCertId")]
+                [Validation(Required=false)]
+                public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId TlsClientCertId { get; set; }
+                public class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId : TeaModel {
+                    /// <summary>
+                    /// <para>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CONSTANT</para>
+                    /// </summary>
+                    [NameInMap("Form")]
+                    [Validation(Required=false)]
+                    public string Form { get; set; }
+
+                    /// <summary>
+                    /// <para>The template content. Specify this parameter when Form is set to TEMPLATE.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>${tlsClientCertId}</para>
+                    /// </summary>
+                    [NameInMap("Template")]
+                    [Validation(Required=false)]
+                    public string Template { get; set; }
+
+                    /// <summary>
+                    /// <para>The parameter value. Enter the ID of the client certificate in Certificate Management Service (CAS).</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>7654321-cn-hangzhou</para>
+                    /// </summary>
+                    [NameInMap("Value")]
+                    [Validation(Required=false)]
+                    public string Value { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Specifies whether to enable custom TLS configuration. Valid values: true (enable) and false (disable). After you enable this feature, you can configure one-way or two-way (mTLS) authentication by using TlsCaCertId and TlsClientCertId.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</para>
+                /// </summary>
+                [NameInMap("TlsEnabled")]
+                [Validation(Required=false)]
+                public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled TlsEnabled { get; set; }
+                public class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled : TeaModel {
+                    /// <summary>
+                    /// <para>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CONSTANT</para>
+                    /// </summary>
+                    [NameInMap("Form")]
+                    [Validation(Required=false)]
+                    public string Form { get; set; }
+
+                    /// <summary>
+                    /// <para>The template content. Specify this parameter when Form is set to TEMPLATE.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>${tlsEnabled}</para>
+                    /// </summary>
+                    [NameInMap("Template")]
+                    [Validation(Required=false)]
+                    public string Template { get; set; }
+
+                    /// <summary>
+                    /// <para>The parameter value. Specify whether to enable TLS. Valid values: true and false.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
+                    /// </summary>
+                    [NameInMap("Value")]
+                    [Validation(Required=false)]
+                    public string Value { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The allowed TLS TLS versions. Separate multiple versions with commas (,). If this parameter is not specified, the default TLS version of the server is used.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Value&quot;:&quot;TLSv1.2,TLSv1.3&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</para>
+                /// </summary>
+                [NameInMap("TlsProtocols")]
+                [Validation(Required=false)]
+                public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols TlsProtocols { get; set; }
+                public class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols : TeaModel {
+                    /// <summary>
+                    /// <para>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CONSTANT</para>
+                    /// </summary>
+                    [NameInMap("Form")]
+                    [Validation(Required=false)]
+                    public string Form { get; set; }
+
+                    /// <summary>
+                    /// <para>The template content. Specify this parameter when Form is set to TEMPLATE.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>${tlsProtocols}</para>
+                    /// </summary>
+                    [NameInMap("Template")]
+                    [Validation(Required=false)]
+                    public string Template { get; set; }
+
+                    /// <summary>
+                    /// <para>The parameter value. Enter the allowed TLS protocol versions and separate multiple versions with commas (,).</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>TLSv1.2,TLSv1.3</para>
+                    /// </summary>
+                    [NameInMap("Value")]
+                    [Validation(Required=false)]
+                    public string Value { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The name of the Resource Access Management (RAM) role that authorizes EventBridge to read certificate content in Certificate Management Service (CAS). You must create a role in the RAM console and set the trusted service to EventBridge.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Value&quot;:&quot;AliyunEventBridgeAccessingCASRole&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</para>
+                /// </summary>
+                [NameInMap("TlsRoleName")]
+                [Validation(Required=false)]
+                public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName TlsRoleName { get; set; }
+                public class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName : TeaModel {
+                    /// <summary>
+                    /// <para>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CONSTANT</para>
+                    /// </summary>
+                    [NameInMap("Form")]
+                    [Validation(Required=false)]
+                    public string Form { get; set; }
+
+                    /// <summary>
+                    /// <para>The template content. Specify this parameter when Form is set to TEMPLATE.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>${tlsRoleName}</para>
+                    /// </summary>
+                    [NameInMap("Template")]
+                    [Validation(Required=false)]
+                    public string Template { get; set; }
+
+                    /// <summary>
+                    /// <para>The parameter value. Enter the name of the RAM role.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>AliyunEventBridgeAccessingCASRole</para>
+                    /// </summary>
+                    [NameInMap("Value")]
+                    [Validation(Required=false)]
+                    public string Value { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Specifies whether to verify the hostname in the server certificate. Valid values: true (verify) and false (do not verify). Default value: true.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</para>
+                /// </summary>
+                [NameInMap("TlsVerifyHostname")]
+                [Validation(Required=false)]
+                public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname TlsVerifyHostname { get; set; }
+                public class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname : TeaModel {
+                    /// <summary>
+                    /// <para>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CONSTANT</para>
+                    /// </summary>
+                    [NameInMap("Form")]
+                    [Validation(Required=false)]
+                    public string Form { get; set; }
+
+                    /// <summary>
+                    /// <para>The template content. Specify this parameter when Form is set to TEMPLATE.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>${tlsVerifyHostname}</para>
+                    /// </summary>
+                    [NameInMap("Template")]
+                    [Validation(Required=false)]
+                    public string Template { get; set; }
+
+                    /// <summary>
+                    /// <para>The parameter value. Specify whether to verify the hostname in the server certificate. Valid values: true and false.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>true</para>
                     /// </summary>
                     [NameInMap("Value")]
                     [Validation(Required=false)]
@@ -3978,21 +4239,21 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The metadata delivery parameters for the MSMQ RabbitMQ message queue.</para>
+            /// <para>The metadata message delivery parameters for the MSMQ RabbitMQ edition.</para>
             /// </summary>
             [NameInMap("SinkRabbitMQMetaParameters")]
             [Validation(Required=false)]
             public SinkRabbitMQMetaParameters SinkRabbitMQMetaParameters { get; set; }
 
             /// <summary>
-            /// <para>The message synchronization delivery parameters for MSMQ RabbitMQ.</para>
+            /// <para>The message synchronization delivery parameters for the MSMQ RabbitMQ edition.</para>
             /// </summary>
             [NameInMap("SinkRabbitMQMsgSyncParameters")]
             [Validation(Required=false)]
             public SinkRabbitMQMsgSyncParameters SinkRabbitMQMsgSyncParameters { get; set; }
 
             /// <summary>
-            /// <para>The parameters for the ApsaraMQ for RabbitMQ sink.</para>
+            /// <para>The Sink RabbitMQ parameters.</para>
             /// </summary>
             [NameInMap("SinkRabbitMQParameters")]
             [Validation(Required=false)]
@@ -4040,7 +4301,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</para>
+                /// <para>The Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</para>
                 /// </summary>
                 [NameInMap("Exchange")]
                 [Validation(Required=false)]
@@ -4067,7 +4328,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the exchange in the ApsaraMQ for RabbitMQ instance.</para>
+                    /// <para>The name of the exchange for the MSMQ for RabbitMQ instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>a_exchange</para>
@@ -4079,7 +4340,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The target service type is ApsaraMQ for RabbitMQ.</para>
+                /// <para>The target service type is MSMQ for RabbitMQ.</para>
                 /// </summary>
                 [NameInMap("InstanceId")]
                 [Validation(Required=false)]
@@ -4106,7 +4367,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The instance ID of the ApsaraMQ for RabbitMQ instance.</para>
+                    /// <para>The instance ID of the MSMQ for RabbitMQ instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>amqp-cn-2r42e73o****</para>
@@ -4159,7 +4420,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original private network configuration, you must specify these network parameters together.</para>
+                /// <para>The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. When PrivateNetwork is used, VpcId, VSwitchIds, and SecurityGroupId must be configured at the same time. When updating an event stream, if you want to retain the original private network configuration, you must specify these network parameters at the same time.</para>
                 /// </summary>
                 [NameInMap("NetworkType")]
                 [Validation(Required=false)]
@@ -4176,7 +4437,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Form { get; set; }
 
                     /// <summary>
-                    /// <para>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</para>
+                    /// <para>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The value of ${key} is ${value}!</para>
@@ -4186,7 +4447,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet, and PrivateNetwork, which indicates a VPC.</para>
+                    /// <para>The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet. PrivateNetwork, which indicates a VPC.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>PrivateNetwork</para>
@@ -4239,7 +4500,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>Queue mode. This parameter is required only when the TargetType parameter is set to Queue.</para>
+                /// <para>The Queue mode. This parameter is required only when the TargetType parameter is set to Queue.</para>
                 /// </summary>
                 [NameInMap("QueueName")]
                 [Validation(Required=false)]
@@ -4266,7 +4527,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the queue in the instance.</para>
+                    /// <para>The name of the queue for the instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MyQueue</para>
@@ -4278,7 +4539,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.</para>
+                /// <para>The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.</para>
                 /// </summary>
                 [NameInMap("RoutingKey")]
                 [Validation(Required=false)]
@@ -4305,7 +4566,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The routing rule for messages.</para>
+                    /// <para>The routing rule of the message.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>housekeeping</para>
@@ -4317,7 +4578,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.</para>
+                /// <para>The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.</para>
                 /// </summary>
                 [NameInMap("SecurityGroupId")]
                 [Validation(Required=false)]
@@ -4334,7 +4595,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Form { get; set; }
 
                     /// <summary>
-                    /// <para>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</para>
+                    /// <para>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The value of ${key} is ${value}!</para>
@@ -4399,7 +4660,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.</para>
+                /// <para>The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.</para>
                 /// </summary>
                 [NameInMap("VSwitchIds")]
                 [Validation(Required=false)]
@@ -4416,7 +4677,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Form { get; set; }
 
                     /// <summary>
-                    /// <para>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</para>
+                    /// <para>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The value of ${key} is ${value}!</para>
@@ -4426,7 +4687,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas.</para>
+                    /// <para>The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vsw-bp1xxxxxxxxxxxx,vsw-bp1yyyyyyyyyyyy</para>
@@ -4438,7 +4699,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</para>
+                /// <para>The name of the vhost for the MSMQ for RabbitMQ instance.</para>
                 /// </summary>
                 [NameInMap("VirtualHostName")]
                 [Validation(Required=false)]
@@ -4465,7 +4726,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</para>
+                    /// <para>The name of the vhost for the MSMQ for RabbitMQ instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rabbit-host</para>
@@ -4477,7 +4738,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The VPC configuration for the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.</para>
+                /// <para>The VPC configuration of the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.</para>
                 /// </summary>
                 [NameInMap("VpcId")]
                 [Validation(Required=false)]
@@ -4494,7 +4755,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Form { get; set; }
 
                     /// <summary>
-                    /// <para>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</para>
+                    /// <para>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The value of ${key} is ${value}!</para>
@@ -4615,8 +4876,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <summary>
                 /// <para>The instance type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.</description></item>
-                /// <item><description>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.</description></item>
+                /// <item><description>Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance.</description></item>
+                /// <item><description>Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -4627,7 +4888,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string InstanceType { get; set; }
 
                 /// <summary>
-                /// <para>The topic of the ApsaraMQ for RocketMQ instance.</para>
+                /// <para>The topic of the Message Queue for Apache RocketMQ instance.</para>
                 /// </summary>
                 [NameInMap("Topic")]
                 [Validation(Required=false)]
@@ -4654,7 +4915,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the topic in the ApsaraMQ for RocketMQ instance.</para>
+                    /// <para>The name of the topic in the Message Queue for Apache RocketMQ instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Mytopic</para>
@@ -4668,7 +4929,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The sink parameters for Message Queue for RocketMQ.</para>
+            /// <para>The parameters for the ApsaraMQ for RocketMQ event target.</para>
             /// </summary>
             [NameInMap("SinkRocketMQParameters")]
             [Validation(Required=false)]
@@ -4716,7 +4977,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The message delivery order type. This parameter is optional. Default value: Concurrent delivery.</para>
+                /// <para>The delivery order type of messages. This parameter is optional. Default value: Concurrent delivery.</para>
                 /// </summary>
                 [NameInMap("DeliveryOrderType")]
                 [Validation(Required=false)]
@@ -4798,7 +5059,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The destination service type is Message Queue for RocketMQ.</para>
+                /// <para>The target service type is ApsaraMQ for RocketMQ.</para>
                 /// </summary>
                 [NameInMap("InstanceId")]
                 [Validation(Required=false)]
@@ -4825,7 +5086,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The instance ID of the Message Queue for RocketMQ.</para>
+                    /// <para>The instance ID of the ApsaraMQ for RocketMQ instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>MQ_INST_164901546557****_BAAN****</para>
@@ -4905,9 +5166,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     /// <summary>
                     /// <para>The instance type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default).</description></item>
-                    /// <item><description>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.</description></item>
-                    /// <item><description>SelfBuilt: Self-managed Apache RocketMQ cluster.</description></item>
+                    /// <item><description>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)</description></item>
+                    /// <item><description>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance</description></item>
+                    /// <item><description>SelfBuilt: Self-managed Apache RocketMQ cluster</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -5129,7 +5390,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <summary>
                 /// <para>The sharding key of the message.</para>
                 /// <remarks>
-                /// <para>When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when messages are written to the downstream service. When Source is set to RocketMQ, ShardingKey can be left empty. In this case, the message sharding key is generated by concatenating the upstream BrokerName and QueueId.</para>
+                /// <para>When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when writing messages downstream. When the source is RocketMQ, ShardingKey can be left empty. In this case, the message ShardingKey is generated by concatenating the upstream BrokerName and QueueId.</para>
                 /// </remarks>
                 /// </summary>
                 [NameInMap("ShardingKey")]
@@ -5210,7 +5471,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The topic of the Message Queue for RocketMQ instance.</para>
+                /// <para>The topic of the ApsaraMQ for RocketMQ instance.</para>
                 /// </summary>
                 [NameInMap("Topic")]
                 [Validation(Required=false)]
@@ -5237,7 +5498,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The topic of the Message Queue for RocketMQ instance.</para>
+                    /// <para>The topic of the ApsaraMQ for RocketMQ instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Mytopic</para>
@@ -5329,14 +5590,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The Simple Log Service sink parameters.</para>
+            /// <para>The Simple Log Service (SLS) event target parameters.</para>
             /// </summary>
             [NameInMap("SinkSLSParameters")]
             [Validation(Required=false)]
             public UpdateEventStreamingRequestSinkSinkSLSParameters SinkSLSParameters { get; set; }
             public class UpdateEventStreamingRequestSinkSinkSLSParameters : TeaModel {
                 /// <summary>
-                /// <para>The content sent to Simple Log Service.</para>
+                /// <para>The content sent to SLS.</para>
                 /// </summary>
                 [NameInMap("Body")]
                 [Validation(Required=false)]
@@ -5377,7 +5638,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The custom key-value pairs for logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</para>
+                /// <para>The custom key-value pairs for logs, which take effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</para>
                 /// </summary>
                 [NameInMap("ContentSchema")]
                 [Validation(Required=false)]
@@ -5416,7 +5677,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The Simple Log Service data format. Valid values:</para>
+                /// <para>The SLS data format. You can select the default value or configure specified key-value pairs:</para>
                 /// <list type="bullet">
                 /// <item><description>JSON</description></item>
                 /// <item><description>KeyValue</description></item>
@@ -5447,7 +5708,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The Simple Log Service data format.</para>
+                    /// <para>The SLS data format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>JSON</para>
@@ -5459,7 +5720,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The Simple Log Service Logstore.</para>
+                /// <para>The Simple Log Service (SLS) Logstore.</para>
                 /// </summary>
                 [NameInMap("LogStore")]
                 [Validation(Required=false)]
@@ -5486,7 +5747,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The Simple Log Service Logstore.</para>
+                    /// <para>The Simple Log Service (SLS) Logstore.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test-logstore</para>
@@ -5498,7 +5759,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The Simple Log Service project.</para>
+                /// <para>The Simple Log Service (SLS) project.</para>
                 /// </summary>
                 [NameInMap("Project")]
                 [Validation(Required=false)]
@@ -5525,7 +5786,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The Simple Log Service project.</para>
+                    /// <para>The Simple Log Service (SLS) project.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test-project</para>
@@ -5537,7 +5798,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.</para>
+                /// <para>When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.</para>
                 /// </summary>
                 [NameInMap("RoleName")]
                 [Validation(Required=false)]
@@ -5564,7 +5825,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.</para>
+                    /// <para>When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>testRole</para>
@@ -5576,7 +5837,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.</para>
+                /// <para>The topic where the log is located, corresponding to the SLS reserved field &quot;topic&quot;.</para>
                 /// </summary>
                 [NameInMap("Topic")]
                 [Validation(Required=false)]
@@ -5603,7 +5864,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string Template { get; set; }
 
                     /// <summary>
-                    /// <para>The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.</para>
+                    /// <para>The topic where the log is located, corresponding to the SLS reserved field &quot;topic&quot;.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>testTopic</para>
@@ -5619,21 +5880,21 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         }
 
         /// <summary>
-        /// <para>The event provider. You must specify one and only one source type.</para>
+        /// <para>The event provider. You must select exactly one source type and configure its parameters.</para>
         /// </summary>
         [NameInMap("Source")]
         [Validation(Required=false)]
         public UpdateEventStreamingRequestSource Source { get; set; }
         public class UpdateEventStreamingRequestSource : TeaModel {
             /// <summary>
-            /// <para>The open-source Kafka parameter settings.</para>
+            /// <para>The parameter settings for open-source Kafka.</para>
             /// </summary>
             [NameInMap("SourceApacheKafkaParameters")]
             [Validation(Required=false)]
             public UpdateEventStreamingRequestSourceSourceApacheKafkaParameters SourceApacheKafkaParameters { get; set; }
             public class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters : TeaModel {
                 /// <summary>
-                /// <para>The endpoints.</para>
+                /// <para>The endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;Bootstraps&quot;</para>
@@ -5653,7 +5914,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string ConsumerGroup { get; set; }
 
                 /// <summary>
-                /// <para>The Kafka network type.</para>
+                /// <para>The network type of Kafka.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PrivateNetwork</para>
@@ -5663,10 +5924,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string NetworkType { get; set; }
 
                 /// <summary>
-                /// <para>The consumption checkpoint. Valid values:</para>
+                /// <para>The consumption offset. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>latest: The system reads data from the latest checkpoint.</description></item>
-                /// <item><description>earliest: The system reads data from the earliest checkpoint. This value is only supported for the first initialization of an unused consumer group.</description></item>
+                /// <item><description>latest: The system reads data from the latest offset.</description></item>
+                /// <item><description>earliest: The system reads data from the earliest offset. This value is supported only for the initial initialization of an unused consumer group.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -5687,7 +5948,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SaslMechanism { get; set; }
 
                 /// <summary>
-                /// <para>The Kafka SASL authentication password.</para>
+                /// <para>The password for Kafka SASL authentication.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>yourPassword</para>
@@ -5697,7 +5958,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SaslPassword { get; set; }
 
                 /// <summary>
-                /// <para>The Kafka SASL authentication username.</para>
+                /// <para>The username for Kafka SASL authentication.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;SaslUser&quot;</para>
@@ -5707,7 +5968,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SaslUser { get; set; }
 
                 /// <summary>
-                /// <para>The security group ID of the Kafka event source.</para>
+                /// <para>The security group ID of the Kafka source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-bp1iv19sp1msc7zot4****</para>
@@ -5732,7 +5993,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityProtocol { get; set; }
 
                 /// <summary>
-                /// <para>[Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.</para>
+                /// <para>[Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>yourPassword</para>
@@ -5742,7 +6003,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SslKeyPassword { get; set; }
 
                 /// <summary>
-                /// <para>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot; before concatenation and Base64 encoding.</para>
+                /// <para>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;, and encode the concatenated content in Base64.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;SslKeystoreCertificateChain&quot;</para>
@@ -5752,14 +6013,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SslKeystoreCertificateChain { get; set; }
 
                 /// <summary>
-                /// <para>[Required for bidirectional authentication] The SSL private key configuration object. This parameter is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS mode is supported for keys: specify the Key Management Service (KMS) resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</para>
+                /// <para>[Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key is required. The key supports only the KMS pattern: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</para>
                 /// </summary>
                 [NameInMap("SslKeystoreKey")]
                 [Validation(Required=false)]
                 public UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey SslKeystoreKey { get; set; }
                 public class UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey : TeaModel {
                     /// <summary>
-                    /// <para>[Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</para>
+                    /// <para>[Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. How to obtain: View the ARN information of the corresponding key in the KMS console.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;KmsArn&quot;</para>
@@ -5769,7 +6030,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                     public string KmsArn { get; set; }
 
                     /// <summary>
-                    /// <para>[KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</para>
+                    /// <para>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, enter &quot;ssl_keystore_key&quot;. If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>&quot;KmsSecretValueKey&quot;</para>
@@ -5781,7 +6042,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 }
 
                 /// <summary>
-                /// <para>[Required for SSL] The Kafka server trusted certificate. This parameter is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.</para>
+                /// <para>[Required for SSL] The Kafka server trusted certificate. This certificate is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;SslTruststoreCertificates&quot;</para>
@@ -5801,7 +6062,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Topic { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch IDs of the Kafka event source.</para>
+                /// <para>The vSwitch IDs of the Kafka source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-bp179l3llg3jjxwrq72****</para>
@@ -5826,7 +6087,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string ValueDataType { get; set; }
 
                 /// <summary>
-                /// <para>The VPC ID of the Kafka event source.</para>
+                /// <para>The VPC ID of the Kafka source.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-8vblalsi0vbhizr77****</para>
@@ -5838,7 +6099,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The RocketMQ Checkpoint source.</para>
+            /// <para>The parameters for ApsaraMQ for RocketMQ checkpoint as the source.</para>
             /// </summary>
             [NameInMap("SourceApacheRocketMQCheckpointParameters")]
             [Validation(Required=false)]
@@ -6014,7 +6275,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters SourceCustomizedKafkaParameters { get; set; }
             public class UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters : TeaModel {
                 /// <summary>
-                /// <para>The instance ID of MSMQ for Apache Kafka.</para>
+                /// <para>The instance ID of Message Queue for Apache Kafka.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>r-8vb64581862c****</para>
@@ -6043,7 +6304,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string BrokerUrl { get; set; }
 
                 /// <summary>
-                /// <para>The consumption checkpoint, which is the timestamp when the SDK client consumes the first piece of data. The value is a UNIX timestamp.</para>
+                /// <para>The consumption checkpoint, which is the timestamp when the SDK client consumes the first data record. The value is a UNIX timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1620962769</para>
@@ -6053,7 +6314,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public long? InitCheckPoint { get; set; }
 
                 /// <summary>
-                /// <para>The password of the consumer group.</para>
+                /// <para>The password of the consumer group account.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>admin</para>
@@ -6105,6 +6366,16 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
+            /// <para>The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is passed only when the Source type is DingTalk knowledge base.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;AppKey&quot;:&quot;dingxxxxxxxxxxxx&quot;,&quot;WorkspaceName&quot;:&quot;产品文档中心&quot;,&quot;LoadMode&quot;:&quot;single&quot;}</para>
+            /// </summary>
+            [NameInMap("SourceDingTalkDocsParameters")]
+            [Validation(Required=false)]
+            public SourceDingTalkDocsParameters SourceDingTalkDocsParameters { get; set; }
+
+            /// <summary>
             /// <para>The event bus source.</para>
             /// </summary>
             [NameInMap("SourceEventBusParameters")]
@@ -6148,14 +6419,14 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public SourceJDBCParameters SourceJDBCParameters { get; set; }
 
             /// <summary>
-            /// <para>The Kafka source.</para>
+            /// <para>The parameters for ApsaraMQ for Kafka as the source.</para>
             /// </summary>
             [NameInMap("SourceKafkaParameters")]
             [Validation(Required=false)]
             public UpdateEventStreamingRequestSourceSourceKafkaParameters SourceKafkaParameters { get; set; }
             public class UpdateEventStreamingRequestSourceSourceKafkaParameters : TeaModel {
                 /// <summary>
-                /// <para>The ID of the consumer group that subscribes to the topic.</para>
+                /// <para>The group ID of the consumer that subscribes to the topic.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DEFAULT_GROUP</para>
@@ -6175,7 +6446,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The network configuration. Default value: Default. The value for a VPC is PublicNetwork.</para>
+                /// <para>The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Default</para>
@@ -6215,7 +6486,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the topic.</para>
+                /// <para>The topic name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>topic_empower_1641539400786</para>
@@ -6235,12 +6506,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string VSwitchIds { get; set; }
 
                 /// <summary>
-                /// <para>The encoding and decoding parameter. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.</description></item>
-                /// <item><description>Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.</description></item>
-                /// <item><description>Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.</description></item>
-                /// </list>
+                /// <para>The encoding and decoding parameter. Valid values:
+                ///   a. Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
+                ///   b. Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
+                ///   c. Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Text</para>
@@ -6250,7 +6519,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string ValueDataType { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the VPC.</para>
+                /// <para>The VPC ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-2ze6p0o345nykmekxt****</para>
@@ -6279,7 +6548,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public bool? IsBase64Decode { get; set; }
 
                 /// <summary>
-                /// <para>The name of the queue.</para>
+                /// <para>The queue name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>queue_api_1642474203601</para>
@@ -6363,7 +6632,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the topic.</para>
+                /// <para>The topic name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>topic_empower_1642400400779</para>
@@ -6373,7 +6642,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Topic { get; set; }
 
                 /// <summary>
-                /// <para>The IDs of the vSwitches.</para>
+                /// <para>The vSwitch IDs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-bp179l3llg3jjxwrq72****</para>
@@ -6395,7 +6664,10 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The MySQL event source.</para>
+            /// <para>The MySQL source.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;User&quot;:&quot;qianwenai&quot;,&quot;NetworkType&quot;:&quot;PublicNetwork&quot;,&quot;Port&quot;:3306,&quot;HostName&quot;:&quot;47.98.116.37&quot;,&quot;Password&quot;:&quot;***&quot;}</para>
             /// </summary>
             [NameInMap("SourceMySQLParameters")]
             [Validation(Required=false)]
@@ -6419,8 +6691,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string BucketName { get; set; }
 
                 /// <summary>
-                /// <para>The delimiter used as the chunk identifier for text in chunk loading mode. Default value: 
-                /// .</para>
+                /// <para>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. Default value: 
+                ///  (line break).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>\n</para>
@@ -6450,12 +6722,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string LoadFormat { get; set; }
 
                 /// <summary>
-                /// <para>The data loading mode. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>single: Loads a single document.</description></item>
-                /// <item><description>element: Loads data in chunks.
-                /// Default value: single.</description></item>
-                /// </list>
+                /// <para>The data loading mode. Valid values: single and element. A value of single indicates single-document loading, and a value of element indicates chunk loading. Default value: single.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>single</para>
@@ -6475,7 +6742,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Prefix { get; set; }
 
                 /// <summary>
-                /// <para>The name of the role that authorizes EventBridge to read OSS files. The role must have at least read-only permissions on OSS.</para>
+                /// <para>The name of the RAM role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>eventbridge_oss_role</para>
@@ -6487,7 +6754,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The open source RabbitMQ event source.</para>
+            /// <para>The open-source RabbitMQ source.</para>
             /// </summary>
             [NameInMap("SourceOpenSourceRabbitMQParameters")]
             [Validation(Required=false)]
@@ -6538,7 +6805,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string NetworkType { get; set; }
 
                 /// <summary>
-                /// <para>The password used to connect to the open source RabbitMQ instance.</para>
+                /// <para>The password used to connect to the open-source RabbitMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>yourPassword</para>
@@ -6548,7 +6815,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Password { get; set; }
 
                 /// <summary>
-                /// <para>The name of the queue for the open source RabbitMQ instance.</para>
+                /// <para>The queue name of the open-source RabbitMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>demo</para>
@@ -6568,7 +6835,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The username used to connect to the open source RabbitMQ instance.</para>
+                /// <para>The username used to connect to the open-source RabbitMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>admin</para>
@@ -6588,7 +6855,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string VSwitchIds { get; set; }
 
                 /// <summary>
-                /// <para>The name of the virtual host for the open source RabbitMQ instance.</para>
+                /// <para>The vhost name of the open-source RabbitMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Vhost1</para>
@@ -6686,28 +6953,28 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The ApsaraMQ for RabbitMQ metadata source parameters.</para>
+            /// <para>The metadata source parameters for the message queue MSMQ for RabbitMQ.</para>
             /// </summary>
             [NameInMap("SourceRabbitMQMetaParameters")]
             [Validation(Required=false)]
             public SourceRabbitMQMetaParameters SourceRabbitMQMetaParameters { get; set; }
 
             /// <summary>
-            /// <para>The ApsaraMQ for RabbitMQ message synchronization source parameters.</para>
+            /// <para>The message synchronization source parameters for the message queue MSMQ for RabbitMQ.</para>
             /// </summary>
             [NameInMap("SourceRabbitMQMsgSyncParameters")]
             [Validation(Required=false)]
             public SourceRabbitMQMsgSyncParameters SourceRabbitMQMsgSyncParameters { get; set; }
 
             /// <summary>
-            /// <para>The RabbitMQ source.</para>
+            /// <para>The parameters for ApsaraMQ for RabbitMQ as the source.</para>
             /// </summary>
             [NameInMap("SourceRabbitMQParameters")]
             [Validation(Required=false)]
             public UpdateEventStreamingRequestSourceSourceRabbitMQParameters SourceRabbitMQParameters { get; set; }
             public class UpdateEventStreamingRequestSourceSourceRabbitMQParameters : TeaModel {
                 /// <summary>
-                /// <para>The instance ID of ApsaraMQ for RabbitMQ.</para>
+                /// <para>The instance ID of the ApsaraMQ for RabbitMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-f8z9lqkldlb4oxsxwwub</para>
@@ -6717,12 +6984,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The network type used to connect to the source RabbitMQ instance. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>PublicNetwork: Internet.</description></item>
-                /// <item><description>PrivateNetwork: VPC.
-                /// If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original VPC configurations, you must pass these network parameters at the same time.</description></item>
-                /// </list>
+                /// <para>The network type used to connect to the source ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork (Internet) and PrivateNetwork (VPC). If you use PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When updating the event stream, if you want to retain the original private network configuration, you must pass these network parameters at the same time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PrivateNetwork</para>
@@ -6752,7 +7014,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the security group used to connect to the source RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.</para>
+                /// <para>The security group ID used to connect to the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-bp1xxxxxxxxxxxx</para>
@@ -6762,7 +7024,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string SecurityGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The IDs of the vSwitches used to connect to the source RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.</para>
+                /// <para>The vSwitch IDs used to connect to the source ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-bp1xxxxxxxxxxxx,vsw-bp1yyyyyyyyyyyy</para>
@@ -6782,7 +7044,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string VirtualHostName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the VPC where the source RabbitMQ instance resides. This parameter is required when NetworkType is set to PrivateNetwork.</para>
+                /// <para>The VPC ID of the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-bp1xxxxxxxxxxxx</para>
@@ -6794,7 +7056,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The RocketMQ Checkpoint source.</para>
+            /// <para>The parameters for ApsaraMQ for RocketMQ checkpoint as the source.</para>
             /// </summary>
             [NameInMap("SourceRocketMQCheckpointParameters")]
             [Validation(Required=false)]
@@ -6831,7 +7093,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The topic of the ApsaraMQ for RocketMQ instance.</para>
+                /// <para>The topics of the ApsaraMQ for RocketMQ instance.</para>
                 /// </summary>
                 [NameInMap("Topics")]
                 [Validation(Required=false)]
@@ -6840,7 +7102,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             }
 
             /// <summary>
-            /// <para>The RocketMQ source.</para>
+            /// <para>The parameters for ApsaraMQ for RocketMQ as the source.</para>
             /// </summary>
             [NameInMap("SourceRocketMQParameters")]
             [Validation(Required=false)]
@@ -6882,7 +7144,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string FilterSql { get; set; }
 
                 /// <summary>
-                /// <para>The message filter type.</para>
+                /// <para>The message filtering type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Tag</para>
@@ -6892,7 +7154,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string FilterType { get; set; }
 
                 /// <summary>
-                /// <para>The group ID of ApsaraMQ for RocketMQ.</para>
+                /// <para>The group ID of the ApsaraMQ for RocketMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GID_test</para>
@@ -6912,7 +7174,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string InstanceEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The instance ID of ApsaraMQ for RocketMQ.</para>
+                /// <para>The instance ID of the ApsaraMQ for RocketMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-f8z9a9mcgwri1c1id****</para>
@@ -6923,10 +7185,8 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
                 /// <summary>
                 /// <para>The network information of the instance. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>PublicNetwork</description></item>
-                /// <item><description>PrivateNetwork</description></item>
-                /// </list>
+                /// <para>PublicNetwork
+                /// PrivateNetwork.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PublicNetwork</para>
@@ -6958,9 +7218,9 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <summary>
                 /// <para>The instance type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Cloud_4 (default): Alibaba Cloud RocketMQ 4.0 instance.</description></item>
-                /// <item><description>Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.</description></item>
-                /// <item><description>SelfBuilt: Self-managed Apache RocketMQ instance.</description></item>
+                /// <item><description>Cloud_4 (default): Alibaba Cloud ApsaraMQ for RocketMQ 4.0 instance</description></item>
+                /// <item><description>Cloud_5: Alibaba Cloud ApsaraMQ for RocketMQ 5.0 instance</description></item>
+                /// <item><description>SelfBuilt: Self-managed Apache RocketMQ instance</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -7017,11 +7277,11 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 /// <summary>
                 /// <para>The consumption offset of the message. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>CONSUMEFROMLASTOFFSET: Consumes from the latest offset.</description></item>
-                /// <item><description>CONSUMEFROMFIRSTOFFSET: Consumes from the earliest offset.</description></item>
-                /// <item><description>CONSUMEFROMTIMESTAMP: Consumes from the offset at a specified point in time.
-                /// Default value: CONSUMEFROMLAST_OFFSET.</description></item>
+                /// <item><description>CONSUMEFROMLASTOFFSET: Consumes messages from the latest offset.</description></item>
+                /// <item><description>CONSUMEFROMFIRSTOFFSET: Consumes messages from the earliest offset.</description></item>
+                /// <item><description>CONSUMEFROMTIMESTAMP: Consumes messages from the offset at a specified point in time.</description></item>
                 /// </list>
+                /// <para>Default value: CONSUMEFROMLAST_OFFSET.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CONSUMEFROMLASTOFFSET</para>
@@ -7031,7 +7291,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public string Offset { get; set; }
 
                 /// <summary>
-                /// <para>The region ID of ApsaraMQ for RocketMQ.</para>
+                /// <para>The region ID of the ApsaraMQ for RocketMQ instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -7071,7 +7331,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
                 public long? Timestamp { get; set; }
 
                 /// <summary>
-                /// <para>The name of the topic.</para>
+                /// <para>The topic name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TOPIC-cainiao-pcs-order-process-inBoundConditionCheck</para>
@@ -7110,7 +7370,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public UpdateEventStreamingRequestSourceSourceSLSParameters SourceSLSParameters { get; set; }
             public class UpdateEventStreamingRequestSourceSourceSLSParameters : TeaModel {
                 /// <summary>
-                /// <para>When granting authorization to the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.</para>
+                /// <para>When authorizing EventBridge to use this role to read SLS log content, the following conditions must be met: When creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to EventBridge.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testRole</para>
@@ -7124,7 +7384,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         }
 
         /// <summary>
-        /// <para>The transform configurations.</para>
+        /// <para>The transform-related configurations.</para>
         /// </summary>
         [NameInMap("Transforms")]
         [Validation(Required=false)]
@@ -7145,7 +7405,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public AiClassifyTransformParameters AiClassifyTransformParameters { get; set; }
 
             /// <summary>
-            /// <para>The AI embedding parameters.</para>
+            /// <para>The AI vectorization parameters.</para>
             /// </summary>
             [NameInMap("AiEmbedTransformParameters")]
             [Validation(Required=false)]

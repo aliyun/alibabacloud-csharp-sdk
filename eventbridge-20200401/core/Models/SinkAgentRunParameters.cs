@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 {
     public class SinkAgentRunParameters : TeaModel {
         /// <summary>
-        /// <para>The name of the AgentRun agent runtime. You can obtain it from the Alibaba Cloud AgentRun console.</para>
+        /// <para>The name of the AgentRun agent runtime. Obtain it from the Alibaba Cloud AgentRun console.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agent-demo-example</para>
@@ -21,13 +21,16 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 
         /// <summary>
         /// <para>The triplet configuration for the Body parameter template. It defines the data transformation method and supports two modes: ORIGINAL (pass-through) and TEMPLATE (template replacement).</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;Value&quot;:&quot;$&quot;,&quot;Form&quot;:&quot;ORIGINAL&quot;}</para>
         /// </summary>
         [NameInMap("Body")]
         [Validation(Required=false)]
         public SinkAgentRunParametersBody Body { get; set; }
         public class SinkAgentRunParametersBody : TeaModel {
             /// <summary>
-            /// <para>The transformation format. Default value: CONSTANT. Valid values: ORIGINAL, TEMPLATE. Example: <c>ORIGINAL</c>.</para>
+            /// <para>The transformation format. Default value: CONSTANT. Valid values: ORIGINAL and TEMPLATE. Example value: <c>ORIGINAL</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ORIGINAL</para>
@@ -37,7 +40,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public string Form { get; set; }
 
             /// <summary>
-            /// <para>The template pattern. This parameter is required only when Form is set to TEMPLATE. It supports ${variable} placeholder replacement. Example: <c>The value of ${key} is ${value}!</c>.</para>
+            /// <para>The template style. This parameter is required only when Form is set to TEMPLATE. It supports ${variable} placeholder replacement. Example value: <c>The value of ${key} is ${value}!</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The value of ${key} is ${value}!</para>
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
             public string Template { get; set; }
 
             /// <summary>
-            /// <para>The parameter value. In ORIGINAL mode, the value is $. In TEMPLATE mode, the value is a key-value mapping in JSON format, where the value is a JSONPath expression or a constant. Example: <c>$</c>.</para>
+            /// <para>The parameter value. In ORIGINAL mode, the value is $. In TEMPLATE mode, the value is a JSON key-value map where the value is a JSONPath expression or a constant. Example value: <c>$</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>$</para>
@@ -59,7 +62,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         }
 
         /// <summary>
-        /// <para>The endpoint name of the AgentRun agent runtime, which is used to construct the invocation URL.</para>
+        /// <para>The name of the AgentRun agent runtime endpoint, which is used to construct the call URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -79,7 +82,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string RoleName { get; set; }
 
         /// <summary>
-        /// <para>The HTTP request timeout period in milliseconds. Default value: 30000.</para>
+        /// <para>The HTTP request timeout in milliseconds. Default value: 30000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30000</para>

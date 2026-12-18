@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
 {
     public class ListEventStreamingsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the maximum number of entries to return per request. You can use this parameter with NextToken to paginate results. <notice>The maximum number of entries returned per request cannot exceed 100.</notice></para>
+        /// <para>Specifies the maximum number of items to return per request. You can use this parameter together with NextToken to implement pagination. <notice>The maximum number of items returned per request cannot exceed 100.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string NamePrefix { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. If you specify Limit and more results are available, this token is returned.</para>
+        /// <para>The token returned when you specify Limit and more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         public string SourceArn { get; set; }
 
         /// <summary>
-        /// <para>The tags used to filter results.</para>
+        /// <para>The tags used for filtering.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

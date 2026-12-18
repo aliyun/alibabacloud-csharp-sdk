@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Eventbridge20200401.Models
         /// <para>The error details.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Agent with name \&quot;xxx\&quot; not found for account 1186xxx</para>
+        /// <para>Agent with name &quot;xxx&quot; not found for account 1186xxx</para>
         /// </summary>
         [NameInMap("ErrorMessage")]
         [Validation(Required=false)]
