@@ -4892,20 +4892,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Integrates DingTalk, Lark, or a custom identity provider into a workspace for enterprise account logon and user synchronization.</para>
+        /// <para>Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
-        /// DingTalk, Lark, and custom identity providers (<c>CustomSSO</c>) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.</para>
+        /// <para>Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+        /// DingTalk, Lark, and custom identity sources (CustomSSO) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.</para>
         /// <h3>Select an integration method</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Integration method</th>
         /// <th>Scenario</th>
-        /// <th>Work completed by this operation</th>
+        /// <th>Task completed by this operation</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -4914,31 +4914,31 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>Custom identity source (CustomSSO)</td>
         /// <td>The enterprise wants to integrate its own identity authentication and user management system.</td>
         /// <td>Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
+        /// <td>A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Bind DingTalk or Lark</h3>
-        /// <para>Fill in the enterprise application credentials in <c>metadata</c>: DingTalk requires <c>appKey</c>, <c>appSecret</c>, and <c>corpId</c>, while Lark requires <c>appId</c> and <c>appSecret</c>.
-        /// Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set <c>syncOnBind=false</c>.
-        /// Subsequent address book change synchronization is controlled by <c>syncEnabled</c> and is disabled by default. When enabled, <c>encryptKey</c> and <c>verificationToken</c> must also be provided.</para>
-        /// <h3>Bind a custom identity provider</h3>
-        /// <para>When creating a <c>CustomSSO</c> binding, you only need to specify the identity provider type:</para>
+        /// <para>Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+        /// Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
+        /// Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.</para>
+        /// <h3>Bind a custom identity source</h3>
+        /// <para>When you create a CustomSSO binding, you only need to specify the identity source type:</para>
         /// <pre><code class="language-http">POST /workspaces/{workspaceId}/identity-providers
         /// {&quot;identityProviderType&quot;:&quot;CustomSSO&quot;}
         /// </c></pre>
-        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in <c>metadata</c> or enable <c>loginEnabled</c> and <c>syncEnabled</c> during creation.
-        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of <c>WAITING_CONFIGURATION</c> indicates that the user pool has been created and you can continue to configure the integration:</para>
+        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:</para>
         /// <list type="bullet">
         /// <item><description><b>Integrate enterprise account logon</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the SAML configuration of the enterprise identity system and enable logon as needed.</description></item>
-        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
-        /// The two processes are independent of each other. You can select one or integrate both based on your business needs.</description></item>
+        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
+        /// The two processes are independent of each other. You can select one or both based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4991,20 +4991,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Integrates DingTalk, Lark, or a custom identity provider into a workspace for enterprise account logon and user synchronization.</para>
+        /// <para>Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
-        /// DingTalk, Lark, and custom identity providers (<c>CustomSSO</c>) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.</para>
+        /// <para>Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+        /// DingTalk, Lark, and custom identity sources (CustomSSO) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.</para>
         /// <h3>Select an integration method</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Integration method</th>
         /// <th>Scenario</th>
-        /// <th>Work completed by this operation</th>
+        /// <th>Task completed by this operation</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -5013,31 +5013,31 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>Custom identity source (CustomSSO)</td>
         /// <td>The enterprise wants to integrate its own identity authentication and user management system.</td>
         /// <td>Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
+        /// <td>A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Bind DingTalk or Lark</h3>
-        /// <para>Fill in the enterprise application credentials in <c>metadata</c>: DingTalk requires <c>appKey</c>, <c>appSecret</c>, and <c>corpId</c>, while Lark requires <c>appId</c> and <c>appSecret</c>.
-        /// Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set <c>syncOnBind=false</c>.
-        /// Subsequent address book change synchronization is controlled by <c>syncEnabled</c> and is disabled by default. When enabled, <c>encryptKey</c> and <c>verificationToken</c> must also be provided.</para>
-        /// <h3>Bind a custom identity provider</h3>
-        /// <para>When creating a <c>CustomSSO</c> binding, you only need to specify the identity provider type:</para>
+        /// <para>Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+        /// Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
+        /// Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.</para>
+        /// <h3>Bind a custom identity source</h3>
+        /// <para>When you create a CustomSSO binding, you only need to specify the identity source type:</para>
         /// <pre><code class="language-http">POST /workspaces/{workspaceId}/identity-providers
         /// {&quot;identityProviderType&quot;:&quot;CustomSSO&quot;}
         /// </c></pre>
-        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in <c>metadata</c> or enable <c>loginEnabled</c> and <c>syncEnabled</c> during creation.
-        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of <c>WAITING_CONFIGURATION</c> indicates that the user pool has been created and you can continue to configure the integration:</para>
+        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:</para>
         /// <list type="bullet">
         /// <item><description><b>Integrate enterprise account logon</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the SAML configuration of the enterprise identity system and enable logon as needed.</description></item>
-        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
-        /// The two processes are independent of each other. You can select one or integrate both based on your business needs.</description></item>
+        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
+        /// The two processes are independent of each other. You can select one or both based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5090,20 +5090,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Integrates DingTalk, Lark, or a custom identity provider into a workspace for enterprise account logon and user synchronization.</para>
+        /// <para>Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
-        /// DingTalk, Lark, and custom identity providers (<c>CustomSSO</c>) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.</para>
+        /// <para>Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+        /// DingTalk, Lark, and custom identity sources (CustomSSO) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.</para>
         /// <h3>Select an integration method</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Integration method</th>
         /// <th>Scenario</th>
-        /// <th>Work completed by this operation</th>
+        /// <th>Task completed by this operation</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -5112,31 +5112,31 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>Custom identity source (CustomSSO)</td>
         /// <td>The enterprise wants to integrate its own identity authentication and user management system.</td>
         /// <td>Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
+        /// <td>A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Bind DingTalk or Lark</h3>
-        /// <para>Fill in the enterprise application credentials in <c>metadata</c>: DingTalk requires <c>appKey</c>, <c>appSecret</c>, and <c>corpId</c>, while Lark requires <c>appId</c> and <c>appSecret</c>.
-        /// Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set <c>syncOnBind=false</c>.
-        /// Subsequent address book change synchronization is controlled by <c>syncEnabled</c> and is disabled by default. When enabled, <c>encryptKey</c> and <c>verificationToken</c> must also be provided.</para>
-        /// <h3>Bind a custom identity provider</h3>
-        /// <para>When creating a <c>CustomSSO</c> binding, you only need to specify the identity provider type:</para>
+        /// <para>Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+        /// Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
+        /// Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.</para>
+        /// <h3>Bind a custom identity source</h3>
+        /// <para>When you create a CustomSSO binding, you only need to specify the identity source type:</para>
         /// <pre><code class="language-http">POST /workspaces/{workspaceId}/identity-providers
         /// {&quot;identityProviderType&quot;:&quot;CustomSSO&quot;}
         /// </c></pre>
-        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in <c>metadata</c> or enable <c>loginEnabled</c> and <c>syncEnabled</c> during creation.
-        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of <c>WAITING_CONFIGURATION</c> indicates that the user pool has been created and you can continue to configure the integration:</para>
+        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:</para>
         /// <list type="bullet">
         /// <item><description><b>Integrate enterprise account logon</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the SAML configuration of the enterprise identity system and enable logon as needed.</description></item>
-        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
-        /// The two processes are independent of each other. You can select one or integrate both based on your business needs.</description></item>
+        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
+        /// The two processes are independent of each other. You can select one or both based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5156,20 +5156,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Integrates DingTalk, Lark, or a custom identity provider into a workspace for enterprise account logon and user synchronization.</para>
+        /// <para>Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
-        /// DingTalk, Lark, and custom identity providers (<c>CustomSSO</c>) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.</para>
+        /// <para>Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+        /// DingTalk, Lark, and custom identity sources (CustomSSO) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.</para>
         /// <h3>Select an integration method</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th>Integration method</th>
         /// <th>Scenario</th>
-        /// <th>Work completed by this operation</th>
+        /// <th>Task completed by this operation</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
@@ -5178,31 +5178,31 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// <td>Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>Custom identity source (CustomSSO)</td>
         /// <td>The enterprise wants to integrate its own identity authentication and user management system.</td>
         /// <td>Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
+        /// <td>A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
         /// <td></td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Bind DingTalk or Lark</h3>
-        /// <para>Fill in the enterprise application credentials in <c>metadata</c>: DingTalk requires <c>appKey</c>, <c>appSecret</c>, and <c>corpId</c>, while Lark requires <c>appId</c> and <c>appSecret</c>.
-        /// Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set <c>syncOnBind=false</c>.
-        /// Subsequent address book change synchronization is controlled by <c>syncEnabled</c> and is disabled by default. When enabled, <c>encryptKey</c> and <c>verificationToken</c> must also be provided.</para>
-        /// <h3>Bind a custom identity provider</h3>
-        /// <para>When creating a <c>CustomSSO</c> binding, you only need to specify the identity provider type:</para>
+        /// <para>Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+        /// Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
+        /// Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.</para>
+        /// <h3>Bind a custom identity source</h3>
+        /// <para>When you create a CustomSSO binding, you only need to specify the identity source type:</para>
         /// <pre><code class="language-http">POST /workspaces/{workspaceId}/identity-providers
         /// {&quot;identityProviderType&quot;:&quot;CustomSSO&quot;}
         /// </c></pre>
-        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in <c>metadata</c> or enable <c>loginEnabled</c> and <c>syncEnabled</c> during creation.
-        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of <c>WAITING_CONFIGURATION</c> indicates that the user pool has been created and you can continue to configure the integration:</para>
+        /// <para>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+        /// After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:</para>
         /// <list type="bullet">
         /// <item><description><b>Integrate enterprise account logon</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the SAML configuration of the enterprise identity system and enable logon as needed.</description></item>
-        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
-        /// The two processes are independent of each other. You can select one or integrate both based on your business needs.</description></item>
+        /// <item><description><b>Integrate user synchronization</b>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
+        /// The two processes are independent of each other. You can select one or both based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5396,27 +5396,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity source.</para>
+        /// <para>Initiates manual synchronization for an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
-        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
+        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity provider operations are in progress.</description></item>
+        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent directory change synchronization.</description></item>
         /// </list>
         /// <h3>Steps for synchronizing by department</h3>
-        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
-        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
-        /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to synchronize.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <b>Step 3:</b> Call this operation to initiate synchronization and save the returned <c>taskId</c>.
         /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5456,27 +5456,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity source.</para>
+        /// <para>Initiates manual synchronization for an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
-        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
+        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity provider operations are in progress.</description></item>
+        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent directory change synchronization.</description></item>
         /// </list>
         /// <h3>Steps for synchronizing by department</h3>
-        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
-        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
-        /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to synchronize.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <b>Step 3:</b> Call this operation to initiate synchronization and save the returned <c>taskId</c>.
         /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5516,27 +5516,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity source.</para>
+        /// <para>Initiates manual synchronization for an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
-        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
+        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity provider operations are in progress.</description></item>
+        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent directory change synchronization.</description></item>
         /// </list>
         /// <h3>Steps for synchronizing by department</h3>
-        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
-        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
-        /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to synchronize.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <b>Step 3:</b> Call this operation to initiate synchronization and save the returned <c>taskId</c>.
         /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5555,27 +5555,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a manual synchronization of an identity source.</para>
+        /// <para>Initiates manual synchronization for an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
+        /// <para>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</para>
         /// <h3>Prerequisites</h3>
         /// <list type="bullet">
-        /// <item><description>The identity source is configured and its status is <c>READY</c>. You can also re-initiate the synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
-        /// <item><description>The user pool is ready, and no identity source operations are in progress.</description></item>
-        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent address book change synchronization.</description></item>
+        /// <item><description>The identity provider is configured and its status is <c>READY</c>. You can also re-initiate synchronization if the status is <c>SYNC_FAILED</c> after a previous synchronization failure.</description></item>
+        /// <item><description>The user pool is ready, and no identity provider operations are in progress.</description></item>
+        /// <item><description>Manual synchronization uses the saved <c>syncScope</c>. You do not need to enable <c>syncEnabled</c>, which is used for subsequent directory change synchronization.</description></item>
         /// </list>
         /// <h3>Steps for synchronizing by department</h3>
-        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
-        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
-        /// <b>Step 3:</b> Call this operation to initiate the synchronization and save the returned <c>taskId</c>.
+        /// <para><b>Step 1:</b> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to synchronize.
+        /// <b>Step 2:</b> Save the <c>syncScope</c> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+        /// <b>Step 3:</b> Call this operation to initiate synchronization and save the returned <c>taskId</c>.
         /// <b>Step 4:</b> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
-        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity source, and then perform the preceding steps.</para>
+        /// If you want to select departments before the initial synchronization, set <c>syncOnBind=false</c> when creating the identity provider, and then perform the preceding steps.</para>
         /// <h3>Synchronization results and re-execution</h3>
         /// <para>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-        /// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
+        /// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6746,12 +6746,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6803,12 +6803,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6860,12 +6860,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6884,12 +6884,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
+        /// <para>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6913,7 +6913,8 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> to write messages or text, and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a> to retrieve memories based on semantic search.</para>
+        /// <para>Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memories and source sessions of an agent.
+        /// After creation, you can write messages or text by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> and retrieve memories by semantics by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6976,7 +6977,8 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> to write messages or text, and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a> to retrieve memories based on semantic search.</para>
+        /// <para>Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memories and source sessions of an agent.
+        /// After creation, you can write messages or text by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> and retrieve memories by semantics by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7039,7 +7041,8 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> to write messages or text, and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a> to retrieve memories based on semantic search.</para>
+        /// <para>Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memories and source sessions of an agent.
+        /// After creation, you can write messages or text by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> and retrieve memories by semantics by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7063,7 +7066,8 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> to write messages or text, and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a> to retrieve memories based on semantic search.</para>
+        /// <para>Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memories and source sessions of an agent.
+        /// After creation, you can write messages or text by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> and retrieve memories by semantics by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10486,20 +10490,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disconnects the identity source integration of a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
+        /// <para>Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
-        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
+        /// <para>Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
+        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
         /// <h3>Preparations before disconnecting</h3>
-        /// <para>Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
+        /// <para>First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
         /// If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> or disable SCIM synchronization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// <h3>Verify the disconnection result</h3>
-        /// <para>The disconnection is executed in the background. After the request is accepted, the status <c>DISCONNECTING</c> is returned. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
+        /// <para>The disconnection is executed in the background. After the request is accepted, the system returns <c>DISCONNECTING</c>. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
         /// <list type="bullet">
-        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding has been removed and the disconnection is complete.</description></item>
+        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding is removed and the disconnection is complete.</description></item>
         /// <item><description>If the query returns <c>DISCONNECT_FAILED</c>, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
         /// You can bind a new identity source to the workspace only after the disconnection is complete.</description></item>
         /// </list>
@@ -10548,20 +10552,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disconnects the identity source integration of a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
+        /// <para>Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
-        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
+        /// <para>Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
+        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
         /// <h3>Preparations before disconnecting</h3>
-        /// <para>Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
+        /// <para>First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
         /// If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> or disable SCIM synchronization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// <h3>Verify the disconnection result</h3>
-        /// <para>The disconnection is executed in the background. After the request is accepted, the status <c>DISCONNECTING</c> is returned. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
+        /// <para>The disconnection is executed in the background. After the request is accepted, the system returns <c>DISCONNECTING</c>. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
         /// <list type="bullet">
-        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding has been removed and the disconnection is complete.</description></item>
+        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding is removed and the disconnection is complete.</description></item>
         /// <item><description>If the query returns <c>DISCONNECT_FAILED</c>, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
         /// You can bind a new identity source to the workspace only after the disconnection is complete.</description></item>
         /// </list>
@@ -10610,20 +10614,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disconnects the identity source integration of a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
+        /// <para>Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
-        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
+        /// <para>Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
+        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
         /// <h3>Preparations before disconnecting</h3>
-        /// <para>Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
+        /// <para>First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
         /// If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> or disable SCIM synchronization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// <h3>Verify the disconnection result</h3>
-        /// <para>The disconnection is executed in the background. After the request is accepted, the status <c>DISCONNECTING</c> is returned. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
+        /// <para>The disconnection is executed in the background. After the request is accepted, the system returns <c>DISCONNECTING</c>. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
         /// <list type="bullet">
-        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding has been removed and the disconnection is complete.</description></item>
+        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding is removed and the disconnection is complete.</description></item>
         /// <item><description>If the query returns <c>DISCONNECT_FAILED</c>, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
         /// You can bind a new identity source to the workspace only after the disconnection is complete.</description></item>
         /// </list>
@@ -10645,20 +10649,20 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disconnects the identity source integration of a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
+        /// <para>Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
-        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
+        /// <para>Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
+        /// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <c>CustomSSO</c>, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</para>
         /// <h3>Preparations before disconnecting</h3>
-        /// <para>Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
+        /// <para>First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
         /// If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> or disable SCIM synchronization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</para>
         /// <h3>Verify the disconnection result</h3>
-        /// <para>The disconnection is executed in the background. After the request is accepted, the status <c>DISCONNECTING</c> is returned. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
+        /// <para>The disconnection is executed in the background. After the request is accepted, the system returns <c>DISCONNECTING</c>. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</para>
         /// <list type="bullet">
-        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding has been removed and the disconnection is complete.</description></item>
+        /// <item><description>If the query returns <c>IdentityProviderNotFound</c>, the binding is removed and the disconnection is complete.</description></item>
         /// <item><description>If the query returns <c>DISCONNECT_FAILED</c>, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
         /// You can bind a new identity source to the workspace only after the disconnection is complete.</description></item>
         /// </list>
@@ -11596,12 +11600,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11641,12 +11645,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11686,12 +11690,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11710,12 +11714,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</para>
+        /// <para>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11900,12 +11904,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a MemoryStore and all its long-term memory.</para>
+        /// <para>Asynchronously deletes a MemoryStore and all long-term memory within it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.</para>
+        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11945,12 +11949,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a MemoryStore and all its long-term memory.</para>
+        /// <para>Asynchronously deletes a MemoryStore and all long-term memory within it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.</para>
+        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11990,12 +11994,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a MemoryStore and all its long-term memory.</para>
+        /// <para>Asynchronously deletes a MemoryStore and all long-term memory within it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.</para>
+        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12014,12 +12018,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously deletes a MemoryStore and all its long-term memory.</para>
+        /// <para>Asynchronously deletes a MemoryStore and all long-term memory within it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.</para>
+        /// <para>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18290,14 +18294,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the binding and expected configuration of a specified identity provider. If SAML is configured for CustomSSO, this operation retrieves the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
+        /// <para>Queries the binding and expected configuration of a specified identity provider. When SAML is configured for CustomSSO, this operation reads back the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+        /// <para>Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
         /// For a custom identity provider (<c>CustomSSO</c>), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.</para>
-        /// <h3>How to interpret the query results</h3>
+        /// <h3>Understand the query results</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -18307,7 +18311,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>identityProviderType</c></td>
-        /// <td>The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider.</td>
+        /// <td>The currently connected identity provider: DingTalk, Lark, or a custom identity provider.</td>
         /// </tr>
         /// <tr>
         /// <td><c>loginEnabled</c></td>
@@ -18315,27 +18319,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>saml</c></td>
-        /// <td>The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration.</td>
+        /// <td>The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration.</td>
         /// </tr>
         /// <tr>
         /// <td><c>configuration</c></td>
-        /// <td>The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect.</td>
+        /// <td>The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
         /// <td>The processing progress of the identity provider attachment or logon configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
+        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, the user pool is ready and the SAML logon configuration is pending. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
+        /// <td>After you save the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration is processed. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Query user synchronization status</h3>
-        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the receiver configuration and synchronization task results.</para>
+        /// <h3>Query the user synchronization status</h3>
+        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18375,14 +18379,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the binding and expected configuration of a specified identity provider. If SAML is configured for CustomSSO, this operation retrieves the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
+        /// <para>Queries the binding and expected configuration of a specified identity provider. When SAML is configured for CustomSSO, this operation reads back the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+        /// <para>Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
         /// For a custom identity provider (<c>CustomSSO</c>), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.</para>
-        /// <h3>How to interpret the query results</h3>
+        /// <h3>Understand the query results</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -18392,7 +18396,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>identityProviderType</c></td>
-        /// <td>The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider.</td>
+        /// <td>The currently connected identity provider: DingTalk, Lark, or a custom identity provider.</td>
         /// </tr>
         /// <tr>
         /// <td><c>loginEnabled</c></td>
@@ -18400,27 +18404,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>saml</c></td>
-        /// <td>The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration.</td>
+        /// <td>The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration.</td>
         /// </tr>
         /// <tr>
         /// <td><c>configuration</c></td>
-        /// <td>The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect.</td>
+        /// <td>The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
         /// <td>The processing progress of the identity provider attachment or logon configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
+        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, the user pool is ready and the SAML logon configuration is pending. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
+        /// <td>After you save the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration is processed. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Query user synchronization status</h3>
-        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the receiver configuration and synchronization task results.</para>
+        /// <h3>Query the user synchronization status</h3>
+        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18460,14 +18464,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the binding and expected configuration of a specified identity provider. If SAML is configured for CustomSSO, this operation retrieves the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
+        /// <para>Queries the binding and expected configuration of a specified identity provider. When SAML is configured for CustomSSO, this operation reads back the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+        /// <para>Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
         /// For a custom identity provider (<c>CustomSSO</c>), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.</para>
-        /// <h3>How to interpret the query results</h3>
+        /// <h3>Understand the query results</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -18477,7 +18481,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>identityProviderType</c></td>
-        /// <td>The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider.</td>
+        /// <td>The currently connected identity provider: DingTalk, Lark, or a custom identity provider.</td>
         /// </tr>
         /// <tr>
         /// <td><c>loginEnabled</c></td>
@@ -18485,27 +18489,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>saml</c></td>
-        /// <td>The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration.</td>
+        /// <td>The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration.</td>
         /// </tr>
         /// <tr>
         /// <td><c>configuration</c></td>
-        /// <td>The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect.</td>
+        /// <td>The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
         /// <td>The processing progress of the identity provider attachment or logon configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
+        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, the user pool is ready and the SAML logon configuration is pending. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
+        /// <td>After you save the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration is processed. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Query user synchronization status</h3>
-        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the receiver configuration and synchronization task results.</para>
+        /// <h3>Query the user synchronization status</h3>
+        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18524,14 +18528,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the binding and expected configuration of a specified identity provider. If SAML is configured for CustomSSO, this operation retrieves the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
+        /// <para>Queries the binding and expected configuration of a specified identity provider. When SAML is configured for CustomSSO, this operation reads back the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+        /// <para>Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
         /// For a custom identity provider (<c>CustomSSO</c>), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.</para>
-        /// <h3>How to interpret the query results</h3>
+        /// <h3>Understand the query results</h3>
         /// <table>
         /// <thead>
         /// <tr>
@@ -18541,7 +18545,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td><c>identityProviderType</c></td>
-        /// <td>The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider.</td>
+        /// <td>The currently connected identity provider: DingTalk, Lark, or a custom identity provider.</td>
         /// </tr>
         /// <tr>
         /// <td><c>loginEnabled</c></td>
@@ -18549,27 +18553,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>saml</c></td>
-        /// <td>The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration.</td>
+        /// <td>The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration.</td>
         /// </tr>
         /// <tr>
         /// <td><c>configuration</c></td>
-        /// <td>The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect.</td>
+        /// <td>The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect.</td>
         /// </tr>
         /// <tr>
         /// <td><c>status</c></td>
         /// <td>The processing progress of the identity provider attachment or logon configuration.</td>
         /// </tr>
         /// <tr>
-        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
+        /// <td>When <c>CustomSSO</c> returns <c>WAITING_CONFIGURATION</c>, the user pool is ready and the SAML logon configuration is pending. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
+        /// <td>After you save the logon configuration, you can query <c>status</c> to track the processing progress. <c>READY</c> indicates that the configuration is processed. To check whether logon is enabled, you must also verify <c>loginEnabled</c> and <c>configuration</c>.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Query user synchronization status</h3>
-        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the receiver configuration and synchronization task results.</para>
+        /// <h3>Query the user synchronization status</h3>
+        /// <para>SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19304,32 +19308,32 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an identity source synchronization task.</para>
+        /// <para>Queries an identity provider synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
-        /// Use the <c>taskId</c> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity source.</para>
+        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is complete.
+        /// Use the taskId returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity provider.</para>
         /// <h3>Determine synchronization results</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Meaning and What to do next</th>
+        /// <th>Meaning and what to do next</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c>, <c>RUNNING</c></td>
-        /// <td>The task is not completed. You can continue to query the task.</td>
+        /// <td>The node is not yet complete. You can continue to query it.</td>
         /// </tr>
         /// <tr>
         /// <td><c>PAUSED</c></td>
-        /// <td>The task is paused and has not ended.</td>
+        /// <td>The node is paused and has not ended.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCESS</c></td>
-        /// <td>The synchronization is completed. You can view the workspace users.</td>
+        /// <td>The synchronization is complete. You can view the workspace users.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -19337,10 +19341,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELED</c></td>
-        /// <td>The task is canceled.</td>
+        /// <td>The node is canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, <c>null</c> is returned.</td>
+        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, <c>null</c> is returned.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -19383,32 +19387,32 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an identity source synchronization task.</para>
+        /// <para>Queries an identity provider synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
-        /// Use the <c>taskId</c> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity source.</para>
+        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is complete.
+        /// Use the taskId returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity provider.</para>
         /// <h3>Determine synchronization results</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Meaning and What to do next</th>
+        /// <th>Meaning and what to do next</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c>, <c>RUNNING</c></td>
-        /// <td>The task is not completed. You can continue to query the task.</td>
+        /// <td>The node is not yet complete. You can continue to query it.</td>
         /// </tr>
         /// <tr>
         /// <td><c>PAUSED</c></td>
-        /// <td>The task is paused and has not ended.</td>
+        /// <td>The node is paused and has not ended.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCESS</c></td>
-        /// <td>The synchronization is completed. You can view the workspace users.</td>
+        /// <td>The synchronization is complete. You can view the workspace users.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -19416,10 +19420,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELED</c></td>
-        /// <td>The task is canceled.</td>
+        /// <td>The node is canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, <c>null</c> is returned.</td>
+        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, <c>null</c> is returned.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -19462,32 +19466,32 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an identity source synchronization task.</para>
+        /// <para>Queries an identity provider synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
-        /// Use the <c>taskId</c> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity source.</para>
+        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is complete.
+        /// Use the taskId returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity provider.</para>
         /// <h3>Determine synchronization results</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Meaning and What to do next</th>
+        /// <th>Meaning and what to do next</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c>, <c>RUNNING</c></td>
-        /// <td>The task is not completed. You can continue to query the task.</td>
+        /// <td>The node is not yet complete. You can continue to query it.</td>
         /// </tr>
         /// <tr>
         /// <td><c>PAUSED</c></td>
-        /// <td>The task is paused and has not ended.</td>
+        /// <td>The node is paused and has not ended.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCESS</c></td>
-        /// <td>The synchronization is completed. You can view the workspace users.</td>
+        /// <td>The synchronization is complete. You can view the workspace users.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -19495,10 +19499,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELED</c></td>
-        /// <td>The task is canceled.</td>
+        /// <td>The node is canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, <c>null</c> is returned.</td>
+        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, <c>null</c> is returned.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -19520,32 +19524,32 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries an identity source synchronization task.</para>
+        /// <para>Queries an identity provider synchronization task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
-        /// Use the <c>taskId</c> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity source.</para>
+        /// <para>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is complete.
+        /// Use the taskId returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity provider.</para>
         /// <h3>Determine synchronization results</h3>
         /// <table>
         /// <thead>
         /// <tr>
         /// <th><c>status</c></th>
-        /// <th>Meaning and What to do next</th>
+        /// <th>Meaning and what to do next</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
         /// <td><c>PENDING</c>, <c>RUNNING</c></td>
-        /// <td>The task is not completed. You can continue to query the task.</td>
+        /// <td>The node is not yet complete. You can continue to query it.</td>
         /// </tr>
         /// <tr>
         /// <td><c>PAUSED</c></td>
-        /// <td>The task is paused and has not ended.</td>
+        /// <td>The node is paused and has not ended.</td>
         /// </tr>
         /// <tr>
         /// <td><c>SUCCESS</c></td>
-        /// <td>The synchronization is completed. You can view the workspace users.</td>
+        /// <td>The synchronization is complete. You can view the workspace users.</td>
         /// </tr>
         /// <tr>
         /// <td><c>FAILED</c></td>
@@ -19553,10 +19557,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>CANCELED</c></td>
-        /// <td>The task is canceled.</td>
+        /// <td>The node is canceled.</td>
         /// </tr>
         /// <tr>
-        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, <c>null</c> is returned.</td>
+        /// <td><c>syncedUserCount</c> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, <c>null</c> is returned.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
@@ -27098,23 +27102,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary of existing identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
+        /// <para>Queries the summary of identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
-        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> array is empty.</para>
+        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> is an empty array.</para>
         /// <h3>What you can view in the list</h3>
-        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
+        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
         /// This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Retrieves the identity provider details and SAML logon configuration.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Views the identity provider details and SAML logon configurations.</description></item>
         /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a>: Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.</description></item>
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Queries the SCIM receiver configuration and user synchronization status.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Views the SCIM receiver configurations and user synchronization status.</description></item>
         /// </list>
         /// <h3>Pagination</h3>
-        /// <para>Currently, at most one binding is returned. The <c>nextToken</c> parameter should be omitted or set to an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
+        /// <para>Currently, at most one binding is returned. <c>nextToken</c> should be omitted or passed as an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27164,23 +27168,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary of existing identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
+        /// <para>Queries the summary of identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
-        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> array is empty.</para>
+        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> is an empty array.</para>
         /// <h3>What you can view in the list</h3>
-        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
+        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
         /// This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Retrieves the identity provider details and SAML logon configuration.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Views the identity provider details and SAML logon configurations.</description></item>
         /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a>: Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.</description></item>
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Queries the SCIM receiver configuration and user synchronization status.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Views the SCIM receiver configurations and user synchronization status.</description></item>
         /// </list>
         /// <h3>Pagination</h3>
-        /// <para>Currently, at most one binding is returned. The <c>nextToken</c> parameter should be omitted or set to an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
+        /// <para>Currently, at most one binding is returned. <c>nextToken</c> should be omitted or passed as an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27230,23 +27234,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary of existing identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
+        /// <para>Queries the summary of identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
-        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> array is empty.</para>
+        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> is an empty array.</para>
         /// <h3>What you can view in the list</h3>
-        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
+        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
         /// This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Retrieves the identity provider details and SAML logon configuration.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Views the identity provider details and SAML logon configurations.</description></item>
         /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a>: Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.</description></item>
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Queries the SCIM receiver configuration and user synchronization status.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Views the SCIM receiver configurations and user synchronization status.</description></item>
         /// </list>
         /// <h3>Pagination</h3>
-        /// <para>Currently, at most one binding is returned. The <c>nextToken</c> parameter should be omitted or set to an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
+        /// <para>Currently, at most one binding is returned. <c>nextToken</c> should be omitted or passed as an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27265,23 +27269,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the summary of existing identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
+        /// <para>Queries the summary of identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
-        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> array is empty.</para>
+        /// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<c>CustomSSO</c>). If no identity provider is bound, the returned <c>items</c> is an empty array.</para>
         /// <h3>What you can view in the list</h3>
-        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
+        /// <para>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <c>CustomSSO</c> is <c>WAITING_CONFIGURATION</c>, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
         /// This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:</para>
         /// <list type="bullet">
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Retrieves the identity provider details and SAML logon configuration.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Views the identity provider details and SAML logon configurations.</description></item>
         /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a>: Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.</description></item>
-        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Queries the SCIM receiver configuration and user synchronization status.</description></item>
+        /// <item><description><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Views the SCIM receiver configurations and user synchronization status.</description></item>
         /// </list>
         /// <h3>Pagination</h3>
-        /// <para>Currently, at most one binding is returned. The <c>nextToken</c> parameter should be omitted or set to an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
+        /// <para>Currently, at most one binding is returned. <c>nextToken</c> should be omitted or passed as an empty string. The default value of <c>maxResults</c> is 10, and valid values are 1 to 100.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28836,12 +28840,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28899,12 +28903,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28962,12 +28966,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28986,12 +28990,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</para>
+        /// <para>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29378,12 +29382,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries MemoryStores in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query of MemoryStores in a specified workspace with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.</para>
+        /// <para>Performs a paged query of the long-term memory stores (MemoryStores) in a workspace for selection or management with paging support.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29433,12 +29437,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries MemoryStores in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query of MemoryStores in a specified workspace with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.</para>
+        /// <para>Performs a paged query of the long-term memory stores (MemoryStores) in a workspace for selection or management with paging support.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29488,12 +29492,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries MemoryStores in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query of MemoryStores in a specified workspace with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.</para>
+        /// <para>Performs a paged query of the long-term memory stores (MemoryStores) in a workspace for selection or management with paging support.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29512,12 +29516,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries MemoryStores in a specified workspace by using paging.</para>
+        /// <para>Performs a paged query of MemoryStores in a specified workspace with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.</para>
+        /// <para>Performs a paged query of the long-term memory stores (MemoryStores) in a workspace for selection or management with paging support.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38484,12 +38488,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Lark support the logon switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC logon configuration and the logon switch. SCIM-based user synchronization is configured independently. Updates take effect asynchronously. You can call GetIdentityProvider to query the status.</para>
+        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support the login switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC login configurations and the login switch. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.</para>
+        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</para>
         /// <h3>Select the configuration to modify</h3>
         /// <table>
         /// <thead>
@@ -38499,23 +38503,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DingTalk (DingTalk), Lark (Feishu)</td>
-        /// <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
+        /// <td>DingTalk (<c>DingTalk</c>), Feishu (<c>Feishu</c>)</td>
+        /// <td>Enterprise application credentials <c>metadata</c>, login switch <c>loginEnabled</c>, address book change synchronization switch <c>syncEnabled</c>, and synchronization scope <c>syncScope</c>. You must submit at least one item.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (CustomSSO)</td>
-        /// <td>SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>SAML protocol <c>protocol</c>, login configuration <c>saml</c>, and login switch <c>loginEnabled</c>. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Update DingTalk or Lark</h3>
-        /// <para>The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+        /// <h3>Update DingTalk or Feishu</h3>
+        /// <para><c>metadata</c> is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include <c>encryptKey</c> and <c>verificationToken</c>.
         /// To adjust synchronized departments:
-        /// <b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query and select departments.
-        /// <b>Step 2:</b> Call this operation to save syncScope. If you omit this field or pass <c>null</c>, the current scope is retained.
-        /// <b>Step 3:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-        /// Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
+        /// <b>Step 1:</b> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
+        /// <b>Step 2:</b> Save <c>syncScope</c> by using this operation. If you omit this field or pass <c>null</c>, the current scope is retained.
+        /// <b>Step 3:</b> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
+        /// Saving the scope does not automatically trigger a full synchronization. <c>syncEnabled</c> controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
         /// <h3>Configure custom single sign-on</h3>
-        /// <para>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
+        /// <para><c>CustomSSO</c> uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in <c>saml</c>.
         /// Choose one of the following two methods:</para>
         /// <table>
         /// <thead>
@@ -38526,24 +38530,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>Import metadata</td>
-        /// <td>metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
+        /// <td><c>metadataXml</c>: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
         /// </tr>
         /// <tr>
         /// <td>Manual entry</td>
-        /// <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
+        /// <td>Provide <c>entityId</c>, <c>loginUrl</c>, <c>bindingType</c>, and <c>x509Certificates</c> at the same time. Use an HTTPS login URL and a valid signing certificate. Set <c>bindingType</c> to <c>HTTP-Redirect</c> or <c>HTTP-POST</c>. You can provide up to two certificates.</td>
         /// </tr>
         /// <tr>
-        /// <td>The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.</td>
+        /// <td>The <c>entityId</c> cannot be changed after it is saved. If the XML contains both binding methods at the same time, <c>HTTP-POST</c> and its corresponding URL take precedence.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the configuration, set loginEnabled to <c>true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
+        /// <td>After saving the configuration, set <c>loginEnabled=true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Confirm that the configuration takes effect</h3>
-        /// <para>After the request is accepted, the UPDATING status is usually returned. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
-        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the processing result of SCIM.</para>
+        /// <para>After the request is accepted, <c>UPDATING</c> is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. <c>READY</c> indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -38595,12 +38599,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Lark support the logon switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC logon configuration and the logon switch. SCIM-based user synchronization is configured independently. Updates take effect asynchronously. You can call GetIdentityProvider to query the status.</para>
+        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support the login switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC login configurations and the login switch. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.</para>
+        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</para>
         /// <h3>Select the configuration to modify</h3>
         /// <table>
         /// <thead>
@@ -38610,23 +38614,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DingTalk (DingTalk), Lark (Feishu)</td>
-        /// <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
+        /// <td>DingTalk (<c>DingTalk</c>), Feishu (<c>Feishu</c>)</td>
+        /// <td>Enterprise application credentials <c>metadata</c>, login switch <c>loginEnabled</c>, address book change synchronization switch <c>syncEnabled</c>, and synchronization scope <c>syncScope</c>. You must submit at least one item.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (CustomSSO)</td>
-        /// <td>SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>SAML protocol <c>protocol</c>, login configuration <c>saml</c>, and login switch <c>loginEnabled</c>. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Update DingTalk or Lark</h3>
-        /// <para>The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+        /// <h3>Update DingTalk or Feishu</h3>
+        /// <para><c>metadata</c> is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include <c>encryptKey</c> and <c>verificationToken</c>.
         /// To adjust synchronized departments:
-        /// <b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query and select departments.
-        /// <b>Step 2:</b> Call this operation to save syncScope. If you omit this field or pass <c>null</c>, the current scope is retained.
-        /// <b>Step 3:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-        /// Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
+        /// <b>Step 1:</b> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
+        /// <b>Step 2:</b> Save <c>syncScope</c> by using this operation. If you omit this field or pass <c>null</c>, the current scope is retained.
+        /// <b>Step 3:</b> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
+        /// Saving the scope does not automatically trigger a full synchronization. <c>syncEnabled</c> controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
         /// <h3>Configure custom single sign-on</h3>
-        /// <para>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
+        /// <para><c>CustomSSO</c> uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in <c>saml</c>.
         /// Choose one of the following two methods:</para>
         /// <table>
         /// <thead>
@@ -38637,24 +38641,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>Import metadata</td>
-        /// <td>metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
+        /// <td><c>metadataXml</c>: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
         /// </tr>
         /// <tr>
         /// <td>Manual entry</td>
-        /// <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
+        /// <td>Provide <c>entityId</c>, <c>loginUrl</c>, <c>bindingType</c>, and <c>x509Certificates</c> at the same time. Use an HTTPS login URL and a valid signing certificate. Set <c>bindingType</c> to <c>HTTP-Redirect</c> or <c>HTTP-POST</c>. You can provide up to two certificates.</td>
         /// </tr>
         /// <tr>
-        /// <td>The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.</td>
+        /// <td>The <c>entityId</c> cannot be changed after it is saved. If the XML contains both binding methods at the same time, <c>HTTP-POST</c> and its corresponding URL take precedence.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the configuration, set loginEnabled to <c>true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
+        /// <td>After saving the configuration, set <c>loginEnabled=true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Confirm that the configuration takes effect</h3>
-        /// <para>After the request is accepted, the UPDATING status is usually returned. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
-        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the processing result of SCIM.</para>
+        /// <para>After the request is accepted, <c>UPDATING</c> is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. <c>READY</c> indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -38706,12 +38710,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Lark support the logon switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC logon configuration and the logon switch. SCIM-based user synchronization is configured independently. Updates take effect asynchronously. You can call GetIdentityProvider to query the status.</para>
+        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support the login switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC login configurations and the login switch. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.</para>
+        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</para>
         /// <h3>Select the configuration to modify</h3>
         /// <table>
         /// <thead>
@@ -38721,23 +38725,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DingTalk (DingTalk), Lark (Feishu)</td>
-        /// <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
+        /// <td>DingTalk (<c>DingTalk</c>), Feishu (<c>Feishu</c>)</td>
+        /// <td>Enterprise application credentials <c>metadata</c>, login switch <c>loginEnabled</c>, address book change synchronization switch <c>syncEnabled</c>, and synchronization scope <c>syncScope</c>. You must submit at least one item.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (CustomSSO)</td>
-        /// <td>SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>SAML protocol <c>protocol</c>, login configuration <c>saml</c>, and login switch <c>loginEnabled</c>. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Update DingTalk or Lark</h3>
-        /// <para>The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+        /// <h3>Update DingTalk or Feishu</h3>
+        /// <para><c>metadata</c> is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include <c>encryptKey</c> and <c>verificationToken</c>.
         /// To adjust synchronized departments:
-        /// <b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query and select departments.
-        /// <b>Step 2:</b> Call this operation to save syncScope. If you omit this field or pass <c>null</c>, the current scope is retained.
-        /// <b>Step 3:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-        /// Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
+        /// <b>Step 1:</b> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
+        /// <b>Step 2:</b> Save <c>syncScope</c> by using this operation. If you omit this field or pass <c>null</c>, the current scope is retained.
+        /// <b>Step 3:</b> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
+        /// Saving the scope does not automatically trigger a full synchronization. <c>syncEnabled</c> controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
         /// <h3>Configure custom single sign-on</h3>
-        /// <para>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
+        /// <para><c>CustomSSO</c> uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in <c>saml</c>.
         /// Choose one of the following two methods:</para>
         /// <table>
         /// <thead>
@@ -38748,24 +38752,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>Import metadata</td>
-        /// <td>metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
+        /// <td><c>metadataXml</c>: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
         /// </tr>
         /// <tr>
         /// <td>Manual entry</td>
-        /// <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
+        /// <td>Provide <c>entityId</c>, <c>loginUrl</c>, <c>bindingType</c>, and <c>x509Certificates</c> at the same time. Use an HTTPS login URL and a valid signing certificate. Set <c>bindingType</c> to <c>HTTP-Redirect</c> or <c>HTTP-POST</c>. You can provide up to two certificates.</td>
         /// </tr>
         /// <tr>
-        /// <td>The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.</td>
+        /// <td>The <c>entityId</c> cannot be changed after it is saved. If the XML contains both binding methods at the same time, <c>HTTP-POST</c> and its corresponding URL take precedence.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the configuration, set loginEnabled to <c>true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
+        /// <td>After saving the configuration, set <c>loginEnabled=true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Confirm that the configuration takes effect</h3>
-        /// <para>After the request is accepted, the UPDATING status is usually returned. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
-        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the processing result of SCIM.</para>
+        /// <para>After the request is accepted, <c>UPDATING</c> is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. <c>READY</c> indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38784,12 +38788,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Lark support the logon switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC logon configuration and the logon switch. SCIM-based user synchronization is configured independently. Updates take effect asynchronously. You can call GetIdentityProvider to query the status.</para>
+        /// <para>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support the login switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC login configurations and the login switch. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.</para>
+        /// <para>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</para>
         /// <h3>Select the configuration to modify</h3>
         /// <table>
         /// <thead>
@@ -38799,23 +38803,23 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>DingTalk (DingTalk), Lark (Feishu)</td>
-        /// <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
+        /// <td>DingTalk (<c>DingTalk</c>), Feishu (<c>Feishu</c>)</td>
+        /// <td>Enterprise application credentials <c>metadata</c>, login switch <c>loginEnabled</c>, address book change synchronization switch <c>syncEnabled</c>, and synchronization scope <c>syncScope</c>. You must submit at least one item.</td>
         /// </tr>
         /// <tr>
-        /// <td>Custom identity provider (CustomSSO)</td>
-        /// <td>SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+        /// <td>Custom identity provider (<c>CustomSSO</c>)</td>
+        /// <td>SAML protocol <c>protocol</c>, login configuration <c>saml</c>, and login switch <c>loginEnabled</c>. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Update DingTalk or Lark</h3>
-        /// <para>The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+        /// <h3>Update DingTalk or Feishu</h3>
+        /// <para><c>metadata</c> is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include <c>encryptKey</c> and <c>verificationToken</c>.
         /// To adjust synchronized departments:
-        /// <b>Step 1:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query and select departments.
-        /// <b>Step 2:</b> Call this operation to save syncScope. If you omit this field or pass <c>null</c>, the current scope is retained.
-        /// <b>Step 3:</b> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-        /// Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
+        /// <b>Step 1:</b> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
+        /// <b>Step 2:</b> Save <c>syncScope</c> by using this operation. If you omit this field or pass <c>null</c>, the current scope is retained.
+        /// <b>Step 3:</b> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
+        /// Saving the scope does not automatically trigger a full synchronization. <c>syncEnabled</c> controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</para>
         /// <h3>Configure custom single sign-on</h3>
-        /// <para>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
+        /// <para><c>CustomSSO</c> uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in <c>saml</c>.
         /// Choose one of the following two methods:</para>
         /// <table>
         /// <thead>
@@ -38826,24 +38830,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </thead>
         /// <tbody><tr>
         /// <td>Import metadata</td>
-        /// <td>metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
+        /// <td><c>metadataXml</c>: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
         /// </tr>
         /// <tr>
         /// <td>Manual entry</td>
-        /// <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
+        /// <td>Provide <c>entityId</c>, <c>loginUrl</c>, <c>bindingType</c>, and <c>x509Certificates</c> at the same time. Use an HTTPS login URL and a valid signing certificate. Set <c>bindingType</c> to <c>HTTP-Redirect</c> or <c>HTTP-POST</c>. You can provide up to two certificates.</td>
         /// </tr>
         /// <tr>
-        /// <td>The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.</td>
+        /// <td>The <c>entityId</c> cannot be changed after it is saved. If the XML contains both binding methods at the same time, <c>HTTP-POST</c> and its corresponding URL take precedence.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>After saving the configuration, set loginEnabled to <c>true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
+        /// <td>After saving the configuration, set <c>loginEnabled=true</c> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <c>false</c> disables logon and retains the existing configuration.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
         /// <h3>Confirm that the configuration takes effect</h3>
-        /// <para>After the request is accepted, the UPDATING status is usually returned. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
-        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the processing result of SCIM.</para>
+        /// <para>After the request is accepted, <c>UPDATING</c> is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. <c>READY</c> indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+        /// If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40430,12 +40434,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -40487,12 +40491,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -40544,12 +40548,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -40568,12 +40572,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</para>
+        /// <para>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">

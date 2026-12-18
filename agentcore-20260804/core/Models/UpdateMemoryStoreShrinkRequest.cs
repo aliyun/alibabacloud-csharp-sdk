@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateMemoryStoreShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The update memory store request.</para>
+        /// <para>The request to update a memory store.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The memory store details.</para>
+        /// <para>The MemoryStore details.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public CreateMemoryStoreResponseBodyData Data { get; set; }
         public class CreateMemoryStoreResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The creation time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:00:00Z</para>
@@ -37,24 +37,24 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The description of the memory store.</para>
+            /// <para>The MemoryStore description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Saves long-term user preferences</para>
+            /// <para>Used to store long-term user preferences</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The encryption mode and verified coverage of the current memory store.</para>
+            /// <para>The data encryption settings.</para>
             /// </summary>
             [NameInMap("encryption")]
             [Validation(Required=false)]
             public CreateMemoryStoreResponseBodyDataEncryption Encryption { get; set; }
             public class CreateMemoryStoreResponseBodyDataEncryption : TeaModel {
                 /// <summary>
-                /// <para>The version of the verified coverage list.</para>
+                /// <para>The encryption coverage version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>memory-common-pool-memories-ots-v1</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string CoverageVersion { get; set; }
 
                 /// <summary>
-                /// <para>The authorization and availability status of the customer key. For the real-time status, refer to the details.</para>
+                /// <para>The key usage status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AVAILABLE</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string KeyStatus { get; set; }
 
                 /// <summary>
-                /// <para>The masked ID of the customer-managed key.</para>
+                /// <para>The masked key ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>****abcdef</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string MaskedKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.</para>
+                /// <para>The encryption mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NONE</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.</para>
+                /// <para>The verified coverage scope.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>OTS_BASE_TABLES</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The number of events. You can call GetMemoryStore to query this value.</para>
+            /// <para>The number of events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -126,7 +126,26 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string ExtractInstructions { get; set; }
 
             /// <summary>
-            /// <para>The number of valid memories. You can call GetMemoryStore to query this value.</para>
+            /// <para>The progress of historical backfill and incremental consumption. This field is returned when an SLS source is bound.</para>
+            /// </summary>
+            [NameInMap("importProgress")]
+            [Validation(Required=false)]
+            public CreateMemoryStoreResponseBodyDataImportProgress ImportProgress { get; set; }
+            public class CreateMemoryStoreResponseBodyDataImportProgress : TeaModel {
+                /// <summary>
+                /// <para>The import phase. PENDING indicates that the system is waiting for initialization. BACKFILLING indicates that backfilling is in progress. FOLLOWING indicates that historical data has transitioned to incremental consumption. RETRYING indicates that the system is retrying due to dependency errors.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>FOLLOWING</para>
+                /// </summary>
+                [NameInMap("status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The number of valid memories.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -136,7 +155,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? MemoryCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the memory store.</para>
+            /// <para>The MemoryStore ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ms-2f5f9c5a8d0e4c3b</para>
@@ -146,7 +165,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string MemoryStoreId { get; set; }
 
             /// <summary>
-            /// <para>The name of the memory store. The name cannot be modified after creation.</para>
+            /// <para>The MemoryStore name. It cannot be modified after creation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>customer-memory</para>
@@ -156,7 +175,86 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string MemoryStoreName { get; set; }
 
             /// <summary>
-            /// <para>The lifecycle status of the memory store.</para>
+            /// <para>The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.</para>
+            /// </summary>
+            [NameInMap("source")]
+            [Validation(Required=false)]
+            public CreateMemoryStoreResponseBodyDataSource Source { get; set; }
+            public class CreateMemoryStoreResponseBodyDataSource : TeaModel {
+                /// <summary>
+                /// <para>Required when source is specified. Select an AgentLoop AgentSpace and trajectory filter conditions.</para>
+                /// </summary>
+                [NameInMap("resource")]
+                [Validation(Required=false)]
+                public CreateMemoryStoreResponseBodyDataSourceResource Resource { get; set; }
+                public class CreateMemoryStoreResponseBodyDataSourceResource : TeaModel {
+                    /// <summary>
+                    /// <para>The exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.</para>
+                    /// </summary>
+                    [NameInMap("agentIds")]
+                    [Validation(Required=false)]
+                    public List<string> AgentIds { get; set; }
+
+                    /// <summary>
+                    /// <para>Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.</para>
+                    /// </summary>
+                    [NameInMap("agentNames")]
+                    [Validation(Required=false)]
+                    public List<string> AgentNames { get; set; }
+
+                    /// <summary>
+                    /// <para>Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. The space must be in the same region as the workspace to which the memory store belongs. The system resolves the trajectory storage location in the background.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>support-demo</para>
+                    /// </summary>
+                    [NameInMap("agentSpace")]
+                    [Validation(Required=false)]
+                    public string AgentSpace { get; set; }
+
+                    /// <summary>
+                    /// <para>The start time for reading trajectories based on the trajectory reception time, in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>2026-12-02T06:00:00Z</para>
+                    /// </summary>
+                    [NameInMap("beginTime")]
+                    [Validation(Required=false)]
+                    public string BeginTime { get; set; }
+
+                    /// <summary>
+                    /// <para>A non-negative integer. If this parameter is omitted, no limit is applied.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>3</para>
+                    /// </summary>
+                    [NameInMap("minStepCount")]
+                    [Validation(Required=false)]
+                    public int? MinStepCount { get; set; }
+
+                    /// <summary>
+                    /// <para>Matches any service name. A trailing asterisk (*) is supported in the name. If this parameter is omitted or an empty array is passed, all services are matched.</para>
+                    /// </summary>
+                    [NameInMap("serviceNames")]
+                    [Validation(Required=false)]
+                    public List<string> ServiceNames { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Required when source is specified. Set the value to TRAJECTORY, which indicates that AgentLoop trajectories are imported.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>TRAJECTORY</para>
+                /// </summary>
+                [NameInMap("type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The lifecycle status of the MemoryStore.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ready</para>
@@ -166,7 +264,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The last updated time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:05:00Z</para>

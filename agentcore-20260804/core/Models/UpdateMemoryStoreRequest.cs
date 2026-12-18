@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateMemoryStoreRequest : TeaModel {
         /// <summary>
-        /// <para>The update memory store request.</para>
+        /// <para>The request to update a memory store.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description of the memory store. Maximum length: 1024 characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>A memory store used to save long-term customer preferences</para>
+            /// <para>Memory store used to save long-term customer preferences</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]

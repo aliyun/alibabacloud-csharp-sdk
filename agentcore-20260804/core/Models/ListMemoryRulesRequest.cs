@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMemoryRulesRequest : TeaModel {
         /// <summary>
-        /// <para>Filters the rules by enabled status.</para>
+        /// <para>Specifies whether the rule is enabled.</para>
         /// </summary>
         [NameInMap("enabled")]
         [Validation(Required=false)]
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records per page.</para>
+        /// <para>The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>nameLike</para>
+        /// <para>The keyword used for fuzzy filtering by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Preference</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NameLike { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned for the same resource and filter conditions.</para>
+        /// <para>The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwMH0=</para>

@@ -21,21 +21,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description of the memory store. The description can be up to 1,024 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Saves long-term user preferences</para>
+            /// <para>Used to store long-term user preferences</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The encryption mode selected when creating the memory store. If encryption is omitted, the default value is NONE, which means Key Management Service (KMS) encryption is not enabled for the memory store.</para>
+            /// <para>The data encryption settings.</para>
             /// </summary>
             [NameInMap("encryption")]
             [Validation(Required=false)]
             public CreateMemoryStoreRequestBodyEncryption Encryption { get; set; }
             public class CreateMemoryStoreRequestBodyEncryption : TeaModel {
                 /// <summary>
-                /// <para>Required for the CUSTOMER_MANAGED mode. Specify a stable KMS key ID that belongs to the same account and region and has been authorized.</para>
+                /// <para>The customer key ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>key-example</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string KeyId { get; set; }
 
                 /// <summary>
-                /// <para>The encryption mode. This parameter is required when encryption is specified. NONE indicates that resource-level KMS encryption is not enabled. Memory V2 also supports PLATFORM_MANAGED and CUSTOMER_MANAGED. The available modes depend on the workspace and deployment capabilities.</para>
+                /// <para>The encryption mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>NONE</para>
@@ -77,10 +77,89 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [Validation(Required=false)]
             public string MemoryStoreName { get; set; }
 
+            /// <summary>
+            /// <para>Optional. Select an AgentLoop AgentSpace in the same region as the memory store. The system continuously imports trajectories in the background based on the configuration.</para>
+            /// </summary>
+            [NameInMap("source")]
+            [Validation(Required=false)]
+            public CreateMemoryStoreRequestBodySource Source { get; set; }
+            public class CreateMemoryStoreRequestBodySource : TeaModel {
+                /// <summary>
+                /// <para>Required when source is specified. Select an AgentLoop AgentSpace and trajectory filter conditions.</para>
+                /// </summary>
+                [NameInMap("resource")]
+                [Validation(Required=false)]
+                public CreateMemoryStoreRequestBodySourceResource Resource { get; set; }
+                public class CreateMemoryStoreRequestBodySourceResource : TeaModel {
+                    /// <summary>
+                    /// <para>Specifies an exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.</para>
+                    /// </summary>
+                    [NameInMap("agentIds")]
+                    [Validation(Required=false)]
+                    public List<string> AgentIds { get; set; }
+
+                    /// <summary>
+                    /// <para>Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.</para>
+                    /// </summary>
+                    [NameInMap("agentNames")]
+                    [Validation(Required=false)]
+                    public List<string> AgentNames { get; set; }
+
+                    /// <summary>
+                    /// <para>Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. The space must be in the same region as the workspace to which the memory store belongs. The system resolves the trajectory storage location in the background.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>support-demo</para>
+                    /// </summary>
+                    [NameInMap("agentSpace")]
+                    [Validation(Required=false)]
+                    public string AgentSpace { get; set; }
+
+                    /// <summary>
+                    /// <para>The start time for reading trajectories based on the trajectory reception time, in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>2026-12-02T06:00:00Z</para>
+                    /// </summary>
+                    [NameInMap("beginTime")]
+                    [Validation(Required=false)]
+                    public string BeginTime { get; set; }
+
+                    /// <summary>
+                    /// <para>A non-negative integer. If this parameter is omitted, no limit is applied.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>3</para>
+                    /// </summary>
+                    [NameInMap("minStepCount")]
+                    [Validation(Required=false)]
+                    public int? MinStepCount { get; set; }
+
+                    /// <summary>
+                    /// <para>Matches any service name. A trailing asterisk (*) is supported in the name. If this parameter is omitted or an empty array is passed, all services are matched.</para>
+                    /// </summary>
+                    [NameInMap("serviceNames")]
+                    [Validation(Required=false)]
+                    public List<string> ServiceNames { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>Required when source is specified. Set the value to TRAJECTORY, which indicates that AgentLoop trajectories are imported.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>TRAJECTORY</para>
+                /// </summary>
+                [NameInMap("type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
+
+            }
+
         }
 
         /// <summary>
-        /// <para>The client request token.</para>
+        /// <para>The client token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>memory-store-create-20260909-001</para>

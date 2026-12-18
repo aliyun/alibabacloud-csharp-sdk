@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateMemoryRuleShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The JSON request body.</para>
+        /// <para>The request body for this operation.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]

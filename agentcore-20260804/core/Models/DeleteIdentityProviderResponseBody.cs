@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public DeleteIdentityProviderResponseBodyDataConfiguration Configuration { get; set; }
             public class DeleteIdentityProviderResponseBodyDataConfiguration : TeaModel {
                 /// <summary>
-                /// <para>HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</para>
+                /// <para>The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HTTP-Redirect</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string LoginUrl { get; set; }
 
                 /// <summary>
-                /// <para>The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).</para>
+                /// <para>The actual switch value. Valid values: Enabled and Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Enabled</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The type of the external identity provider. Valid values: DingTalk and Feishu.</para>
+            /// <para>The external identity provider type. Valid values: DingTalk and Feishu.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DingTalk</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public DeleteIdentityProviderResponseBodyDataOidc Oidc { get; set; }
             public class DeleteIdentityProviderResponseBodyDataOidc : TeaModel {
                 /// <summary>
-                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/authorize">https://idp.example.com/authorize</a></para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AuthorizationEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The default value is client_secret_post. If the value is none, PKCE must be enabled.</para>
+                /// <para>The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>client_secret_post</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Issuer { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string JwksUri { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.</para>
+                /// <para>Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? PkceRequired { get; set; }
 
                 /// <summary>
-                /// <para>The string array, which must contain openid. Default values: openid, profile, and email.</para>
+                /// <para>The string array. It must contain openid. Default values: openid, profile, and email.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public List<string> Scopes { get; set; }
 
                 /// <summary>
-                /// <para>The claim name in the ID token used to match the SCIM externalId. If omitted during the initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.</para>
+                /// <para>The claim name in the ID token used to match the SCIM externalId. If omitted during initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oid</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SsoMappingClaim { get; set; }
 
                 /// <summary>
-                /// <para>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/token">https://idp.example.com/token</a></para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string TokenEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The optional absolute HTTPS URL for manual mode. Do not specify this parameter in discovery mode.</para>
+                /// <para>The optional absolute HTTPS URL in manual entry mode. Do not specify this parameter in discovery mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Initialization with an OIDC placeholder is not supported.</para>
+            /// <para>Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SAML</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public DeleteIdentityProviderResponseBodyDataSaml Saml { get; set; }
             public class DeleteIdentityProviderResponseBodyDataSaml : TeaModel {
                 /// <summary>
-                /// <para>HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</para>
+                /// <para>The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HTTP-Redirect</para>
@@ -266,15 +266,15 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <summary>
             /// <para>The status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CONFIGURED: The configuration is accepted and the system is waiting to activate the user pool.</description></item>
+            /// <item><description>CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.</description></item>
             /// <item><description>SYNCING: Organization members are being synchronized.</description></item>
-            /// <item><description>SYNCED: The synchronization of organization members is complete.</description></item>
+            /// <item><description>SYNCED: Organization member synchronization is complete.</description></item>
             /// <item><description>READY: The binding is in effect.</description></item>
-            /// <item><description>SYNC_FAILED: The synchronization of organization members failed.</description></item>
+            /// <item><description>SYNC_FAILED: Organization member synchronization failed.</description></item>
             /// <item><description>UPDATING: The configuration is being updated.</description></item>
-            /// <item><description>UPDATE_FAILED: The configuration update failed.</description></item>
-            /// <item><description>DISCONNECTING: The unbinding is in progress.</description></item>
-            /// <item><description>DISCONNECT_FAILED: The unbinding failed.</description></item>
+            /// <item><description>UPDATE_FAILED: Configuration update failed.</description></item>
+            /// <item><description>DISCONNECTING: The binding is being disconnected.</description></item>
+            /// <item><description>DISCONNECT_FAILED: Disconnection failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
