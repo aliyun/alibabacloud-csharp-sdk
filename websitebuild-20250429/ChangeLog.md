@@ -1,3 +1,10 @@
+2026-12-19 Version: 2.44.1
+- Update API PushResourceMeasure: add request parameters UsageKey.
+- Update API QueryInspirationConsumeRecords: add response parameters Body.Module.Data.$.AttributionType.
+- Update API QueryInspirationConsumeRecords: add response parameters Body.Module.Data.$.SiteId.
+- Update API QueryInspirationConsumeRecords: add response parameters Body.Module.Data.$.SourceEventId.
+
+
 2026-12-18 Version: 2.44.0
 - Support API GetAppTranslateConfig.
 - Support API UpdateAppTranslateConfig.

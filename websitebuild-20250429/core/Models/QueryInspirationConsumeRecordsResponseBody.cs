@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class QueryInspirationConsumeRecordsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed cause of the access denial.</para>
+        /// <para>The detailed reason why access is denied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether retries are allowed.</para>
+        /// <para>Specifies whether retries are allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public List<object> ErrorArgs { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the deletion is successful.</para>
+        /// <para>Indicates whether the deletion was successful.</para>
         /// </summary>
         [NameInMap("Module")]
         [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public List<QueryInspirationConsumeRecordsResponseBodyModuleData> Data { get; set; }
             public class QueryInspirationConsumeRecordsResponseBodyModuleData : TeaModel {
                 /// <summary>
-                /// <para>The number of consumed inspiration points.</para>
+                /// <para>The amount of consumed inspiration credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>120</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public long? Amount { get; set; }
 
                 /// <summary>
-                /// <para>The exact number of consumed inspiration points. The value is a string that supports decimal display.</para>
+                /// <para>The exact amount of consumed inspiration credits. The value is a string that supports decimal display.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>120</para>
@@ -109,6 +109,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 [NameInMap("AmountStr")]
                 [Validation(Required=false)]
                 public string AmountStr { get; set; }
+
+                /// <summary>
+                /// <para>The attribution type. A value of SITE indicates a site, ACCOUNT indicates public consumption of the account, and UNRESOLVED indicates to be verified. This parameter may be empty for legacy records.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>SITE</para>
+                /// </summary>
+                [NameInMap("AttributionType")]
+                [Validation(Required=false)]
+                public string AttributionType { get; set; }
 
                 /// <summary>
                 /// <para>The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
@@ -124,7 +134,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 /// <para>The consumption type.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1 round of conversation</para>
+                /// <para>1 conversation turn</para>
                 /// </summary>
                 [NameInMap("ConsumeType")]
                 [Validation(Required=false)]
@@ -160,6 +170,26 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 [Validation(Required=false)]
                 public string SceneName { get; set; }
 
+                /// <summary>
+                /// <para>The verified site instance ID. This parameter is returned only for site consumption.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>WS202612180000000001</para>
+                /// </summary>
+                [NameInMap("SiteId")]
+                [Validation(Required=false)]
+                public string SiteId { get; set; }
+
+                /// <summary>
+                /// <para>The metering event ID under the same primary payment account. This parameter may be empty for legacy records.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>iv1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</para>
+                /// </summary>
+                [NameInMap("SourceEventId")]
+                [Validation(Required=false)]
+                public string SourceEventId { get; set; }
+
             }
 
             /// <summary>
@@ -170,7 +200,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public QueryInspirationConsumeRecordsResponseBodyModuleNext Next { get; set; }
             public class QueryInspirationConsumeRecordsResponseBodyModuleNext : TeaModel {
                 /// <summary>
-                /// <para>The number of consumed inspiration points.</para>
+                /// <para>The amount of consumed inspiration credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -180,7 +210,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public long? Amount { get; set; }
 
                 /// <summary>
-                /// <para>The exact number of consumed inspiration points. The value is a string that supports decimal display.</para>
+                /// <para>The exact amount of consumed inspiration credits. The value is a string that supports decimal display.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>120</para>
@@ -203,7 +233,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 /// <para>The consumption type.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1 round of conversation</para>
+                /// <para>1 conversation turn</para>
                 /// </summary>
                 [NameInMap("ConsumeType")]
                 [Validation(Required=false)]
@@ -262,7 +292,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public bool? PrePage { get; set; }
 
             /// <summary>
-            /// <para>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <b>ResultLimit</b> is <b>true</b>. Narrow the time range and search again. Otherwise, <b>ResultLimit</b> is <b>false</b>.</para>
+            /// <para>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <b>ResultLimit</b> is <b>true</b>. In this case, narrow the time range and search again. Otherwise, <b>ResultLimit</b> is <b>false</b>.</para>
             /// </summary>
             [NameInMap("ResultLimit")]
             [Validation(Required=false)]

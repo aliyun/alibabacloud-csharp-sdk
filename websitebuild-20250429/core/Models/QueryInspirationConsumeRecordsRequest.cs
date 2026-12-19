@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class QueryInspirationConsumeRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query. The time is a UNIX timestamp in seconds.</para>
+        /// <para>The end time of the query. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1762999521</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string OrderColumn { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: ASC and DESC.</para>
+        /// <para>The sort order. Valid values: ASC, DESC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DESC</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The scenario name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Bailingniao-Personnel Authentication</para>
+        /// <para>Skylark-Personnel authentication</para>
         /// </summary>
         [NameInMap("SceneName")]
         [Validation(Required=false)]

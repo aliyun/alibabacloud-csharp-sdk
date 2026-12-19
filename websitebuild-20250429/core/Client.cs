@@ -22901,6 +22901,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["ResourceCode"] = request.ResourceCode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsageKey))
+            {
+                query["UsageKey"] = request.UsageKey;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseTime))
             {
                 query["UseTime"] = request.UseTime;
@@ -22979,6 +22983,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceCode))
             {
                 query["ResourceCode"] = request.ResourceCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsageKey))
+            {
+                query["UsageKey"] = request.UsageKey;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UseTime))
             {
@@ -23743,12 +23751,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption details of inspiration points.</para>
+        /// <para>Queries the consumption details of inspiration credits.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23814,12 +23822,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption details of inspiration points.</para>
+        /// <para>Queries the consumption details of inspiration credits.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23885,12 +23893,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption details of inspiration points.</para>
+        /// <para>Queries the consumption details of inspiration credits.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23908,12 +23916,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption details of inspiration points.</para>
+        /// <para>Queries the consumption details of inspiration credits.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">

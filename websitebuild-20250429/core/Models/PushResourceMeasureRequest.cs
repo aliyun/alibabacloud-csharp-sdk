@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BelongIdType { get; set; }
 
         /// <summary>
-        /// <para>The business ID associated with this push, such as the session ID, task ID, or file ID.</para>
+        /// <para>The business ID associated with the current push, such as a session ID, task ID, or file ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WS20250801154628000001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string BizId { get; set; }
 
         /// <summary>
-        /// <para>The metering data. The value must be a JSON string and is used to flexibly push multiple metrics such as model call counts and token usage.</para>
+        /// <para>The metering data used to flexibly push multiple metrics such as the number of model invocations and token usage. The value must be a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;MD5&quot;:&quot;8ba46100bd898461f0f589704f2fad25&quot;,&quot;driver&quot;:&quot;vhd&quot;,&quot;flag&quot;:&quot;769&quot;,&quot;imds_support&quot;:&quot;v1&quot;,&quot;io_optimized&quot;:true,&quot;nvme_supported&quot;:false,&quot;uefi_preferred&quot;:false}</para>
@@ -78,6 +78,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [NameInMap("ResourceCode")]
         [Validation(Required=false)]
         public string ResourceCode { get; set; }
+
+        /// <summary>
+        /// <para>The optional idempotency key for the metering event. This key must be reused for retries of the same business operation. Legacy callers can leave this parameter empty.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>iv1:baas:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</para>
+        /// </summary>
+        [NameInMap("UsageKey")]
+        [Validation(Required=false)]
+        public string UsageKey { get; set; }
 
         /// <summary>
         /// <para>The usage time. Format: yyyy-MM-dd HH:mm:ss.</para>
