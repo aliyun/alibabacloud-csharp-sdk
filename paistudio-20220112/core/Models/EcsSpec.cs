@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string EcsImageId { get; set; }
 
         /// <summary>
-        /// <para>The number of Elastic RDMA Interface (ERI) network interface controllers.</para>
+        /// <para>The number of ERIs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -60,7 +60,10 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? Gpu { get; set; }
 
         /// <summary>
-        /// <para>The GPU computing unit specifications.</para>
+        /// <para>The GPU compute unit specification.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>A100</para>
         /// </summary>
         [NameInMap("GpuGUSpec")]
         [Validation(Required=false)]
@@ -77,6 +80,8 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? GpuMemory { get; set; }
 
         /// <summary>
+        /// <para>The GPU model.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>A100</para>
         /// </summary>
@@ -106,13 +111,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The machine model.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ml.gu7xf.8xlarge-gu108</para>
         /// </summary>
         [NameInMap("MachineModel")]
         [Validation(Required=false)]
         public string MachineModel { get; set; }
 
         /// <summary>
-        /// <para>The memory resources.</para>
+        /// <para>The amount of memory resources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>92</para>
@@ -123,6 +131,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The network mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DPU</para>
         /// </summary>
         [NameInMap("NetworkMode")]
         [Validation(Required=false)]
@@ -140,6 +151,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The planned memory size.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>92</para>
         /// </summary>
         [NameInMap("PlannedMemory")]
         [Validation(Required=false)]
@@ -157,17 +171,29 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>Specifies whether GPU sharing is supported.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>False</para>
         /// </summary>
         [NameInMap("SupportGPUShare")]
         [Validation(Required=false)]
         public bool? SupportGPUShare { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether RDMA is supported.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>False</para>
+        /// </summary>
         [NameInMap("SupportRDMA")]
         [Validation(Required=false)]
         public bool? SupportRDMA { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether setting the network interface controller index is supported.</para>
+        /// <para>Specifies whether the network card index can be set.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>False</para>
         /// </summary>
         [NameInMap("SupportSetNetworkCardIndex")]
         [Validation(Required=false)]

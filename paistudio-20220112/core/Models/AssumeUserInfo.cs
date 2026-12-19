@@ -21,6 +21,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The ID of the assumed user.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>123456***</para>
         /// </summary>
         [NameInMap("Id")]
         [Validation(Required=false)]
@@ -30,7 +33,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>The temporary security token.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>CAISggJ1q6Ft5B2yf***************aAaDf+bmceH2MNtNe9XtmTXJytadQ2T0RT8uOA+4kSypOPxSHjdjmnQjbdA/Q9MyNtTErQ/m45RNsg==</para>
         /// </summary>
         [NameInMap("SecurityToken")]
         [Validation(Required=false)]
@@ -38,6 +41,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The identity type of the assumed user.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>C</para>
         /// </summary>
         [NameInMap("Type")]
         [Validation(Required=false)]

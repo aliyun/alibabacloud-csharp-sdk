@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class Location : TeaModel {
         /// <summary>
-        /// <para>The code location type. Valid values: OSS and NAS.</para>
+        /// <para>The code address type. Valid values: OSS and NAS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <para>The code path.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>oss://${bucket_name}.oss-${region}.aliyuncs.com/oss/location/path/</para>
+        /// <para>{&quot;Endpoint&quot;:&quot;oss-cn-hangzhou.aliyuncs.com&quot;,&quot;Bucket&quot;:&quot;bucket-name&quot;,&quot;Key&quot;:&quot;/code/&quot;}</para>
         /// </summary>
         [NameInMap("LocationValue")]
         [Validation(Required=false)]

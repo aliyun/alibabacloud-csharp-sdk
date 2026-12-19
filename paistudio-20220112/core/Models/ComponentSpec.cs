@@ -17,22 +17,25 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public Location CodeDir { get; set; }
 
         /// <summary>
-        /// <para>The command used for submit the job.</para>
+        /// <para>The command used to submit the job.</para>
         /// <para>This parameter is required.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>python -m training_utils.launch</para>
         /// </summary>
         [NameInMap("Command")]
         [Validation(Required=false)]
         public string Command { get; set; }
 
         /// <summary>
-        /// <para>The hype parameter used by the algorithm.</para>
+        /// <para>The list of hyperparameter settings.</para>
         /// </summary>
         [NameInMap("HyperParameters")]
         [Validation(Required=false)]
         public List<HyperParameterDefinition> HyperParameters { get; set; }
 
         /// <summary>
-        /// <para>The docker image used by the job of this algorithm.</para>
+        /// <para>The Docker image used to run the algorithm job.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,14 +46,14 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Image { get; set; }
 
         /// <summary>
-        /// <para>The input for the algorithm.</para>
+        /// <para>The list of input data channel configurations.</para>
         /// </summary>
         [NameInMap("InputChannels")]
         [Validation(Required=false)]
         public List<Channel> InputChannels { get; set; }
 
         /// <summary>
-        /// <para>Job type of the training job while running the algorithm.</para>
+        /// <para>The type of training job used when running the algorithm.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,21 +64,21 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string JobType { get; set; }
 
         /// <summary>
-        /// <para>The output metrics of the algorithm.</para>
+        /// <para>The list of metric definitions.</para>
         /// </summary>
         [NameInMap("MetricDefinitions")]
         [Validation(Required=false)]
         public List<MetricDefinition> MetricDefinitions { get; set; }
 
         /// <summary>
-        /// <para>The outputs of the algorithm.</para>
+        /// <para>The list of output data channel configurations.</para>
         /// </summary>
         [NameInMap("OutputChannels")]
         [Validation(Required=false)]
         public List<Channel> OutputChannels { get; set; }
 
         /// <summary>
-        /// <para>Resource requirements.</para>
+        /// <para>The list of resource requirement configurations.</para>
         /// </summary>
         [NameInMap("ResourceRequirements")]
         [Validation(Required=false)]

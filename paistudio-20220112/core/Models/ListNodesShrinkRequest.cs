@@ -15,7 +15,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         /// <item><description>CPU</description></item>
         /// <item><description>GPU</description></item>
         /// </list>
-        /// <para>If this parameter is left empty, all types are queried.</para>
+        /// <para>Default value: empty, which indicates all types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CPU</para>
@@ -35,7 +35,10 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string AvailabilityZone { get; set; }
 
         /// <summary>
-        /// <para>The clique ID.</para>
+        /// <para>The Clique ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>abcdee-fffxxx</para>
         /// </summary>
         [NameInMap("CliqueID")]
         [Validation(Required=false)]
@@ -72,7 +75,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string FilterByResourceGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The GPU card type. Fuzzy match is supported.</para>
+        /// <para>The GPU type. Fuzzy match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>T4</para>
@@ -97,13 +100,16 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The name of the hypernode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>lingjkn6xhnqja0z-mgre9zij72hpdug4-hyper</para>
         /// </summary>
         [NameInMap("HyperNode")]
         [Validation(Required=false)]
         public string HyperNode { get; set; }
 
         /// <summary>
-        /// <para>The hyperzone where the nodes reside.</para>
+        /// <para>The HyperZone where the nodes reside.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A0</para>
@@ -133,7 +139,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string MachineGroupIds { get; set; }
 
         /// <summary>
-        /// <para>The names of the nodes to display. Separate multiple names with commas.</para>
+        /// <para>The names of the nodes to display, separated by commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lingjxxxx</para>
@@ -143,7 +149,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string NodeNames { get; set; }
 
         /// <summary>
-        /// <para>The status of the node. Separate multiple statuses with commas. If you do not specify this parameter, the system returns a list of nodes in all statuses.</para>
+        /// <para>The status of the nodes. Separate multiple values with commas. If you do not specify this parameter, the system returns a list of nodes in all states.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ready</para>
@@ -153,7 +159,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string NodeStatuses { get; set; }
 
         /// <summary>
-        /// <para>The list of resource node specifications. Separate multiple specifications with commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.</para>
+        /// <para>The list of resource node specifications, separated by commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c6.xlarge</para>
@@ -163,7 +169,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string NodeTypes { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values:</para>
+        /// <para>The sorting order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>desc: descending order.</description></item>
         /// <item><description>asc: ascending order.</description></item>
@@ -187,7 +193,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string OrderInstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The order status of the node.</para>
+        /// <para>The order status of the nodes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ready</para>
@@ -207,7 +213,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page in a paging query.</para>
+        /// <para>The number of entries per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -257,7 +263,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ReasonCodes { get; set; }
 
         /// <summary>
-        /// <para>The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.</para>
+        /// <para>The list of resource group IDs, separated by commas. You must specify either this parameter or QuotaId. Constraints:</para>
+        /// <ol>
+        /// <item><description>The user ID of the specified resource group must match the user ID of the request.</description></item>
+        /// <item><description>The resource groups in the list must be of the same type.</description></item>
+        /// <item><description>The VPCs recorded for the resource groups in the list must be the same.</description></item>
+        /// </ol>
         /// 
         /// <b>Example:</b>
         /// <para>rg69rj0leslwdnbe</para>
@@ -277,7 +288,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string ResourceGroupName { get; set; }
 
         /// <summary>
-        /// <para>The field by which to sort the results.</para>
+        /// <para>The sorting criterion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GmtCreateTime</para>

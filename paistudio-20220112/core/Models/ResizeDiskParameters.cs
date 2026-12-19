@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
     public class ResizeDiskParameters : TeaModel {
         /// <summary>
         /// <para>The target disk capacity.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>500</para>
         /// </summary>
         [NameInMap("NewDiskSize")]
         [Validation(Required=false)]

@@ -41,6 +41,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The machine model.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ml.gu7xf.8xlarge-gu108</para>
         /// </summary>
         [NameInMap("MachineModel")]
         [Validation(Required=false)]
@@ -57,7 +60,10 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public long? MaxQuota { get; set; }
 
         /// <summary>
-        /// <para>The network pod ID.</para>
+        /// <para>The network Pod ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>VM13</para>
         /// </summary>
         [NameInMap("NetworkPodId")]
         [Validation(Required=false)]

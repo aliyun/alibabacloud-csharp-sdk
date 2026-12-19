@@ -1,3 +1,7 @@
+2026-12-19 Version: 2.5.6
+- Update API GetQuotaWorkloadDiagnosis: add response parameters Body.Diagnosis.SchedulingDiagnosis.
+
+
 2026-12-01 Version: 2.5.5
 - Update API ListNodeTypes: add response parameters Body.HyperNodeTypes.
 

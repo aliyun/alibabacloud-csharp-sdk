@@ -21,6 +21,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The ID of the capacity reservation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>crs-res-456</para>
         /// </summary>
         [NameInMap("crsReservationId")]
         [Validation(Required=false)]
@@ -38,6 +41,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The expiration time of the capacity reservation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-31T08:00:00Z</para>
         /// </summary>
         [NameInMap("expireTime")]
         [Validation(Required=false)]
@@ -45,6 +51,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The creation time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-01T08:00:00Z</para>
         /// </summary>
         [NameInMap("gmtCreated")]
         [Validation(Required=false)]
@@ -52,6 +61,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The modification time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-01T08:05:10Z</para>
         /// </summary>
         [NameInMap("gmtModified")]
         [Validation(Required=false)]
@@ -59,6 +71,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The ID of the capacity reservation lock record.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>12345</para>
         /// </summary>
         [NameInMap("id")]
         [Validation(Required=false)]
@@ -76,6 +91,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The time of the last reconciliation attempt.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-01T08:05:00Z</para>
         /// </summary>
         [NameInMap("lastReconcileAttemptTime")]
         [Validation(Required=false)]
@@ -83,6 +101,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The last synchronization time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-01T08:05:10Z</para>
         /// </summary>
         [NameInMap("lastSyncTime")]
         [Validation(Required=false)]
@@ -90,6 +111,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The lock service provider.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ICR</para>
         /// </summary>
         [NameInMap("lockProvider")]
         [Validation(Required=false)]
@@ -107,6 +131,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The operator.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>user-admin</para>
         /// </summary>
         [NameInMap("operator")]
         [Validation(Required=false)]
@@ -114,6 +141,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The billing method.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>postpaid</para>
         /// </summary>
         [NameInMap("paymentType")]
         [Validation(Required=false)]
@@ -141,6 +171,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The status.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ACTIVE</para>
         /// </summary>
         [NameInMap("status")]
         [Validation(Required=false)]
@@ -148,6 +181,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The ID of the tenant.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1234567890123456</para>
         /// </summary>
         [NameInMap("tenantId")]
         [Validation(Required=false)]

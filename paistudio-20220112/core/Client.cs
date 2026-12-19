@@ -2837,6 +2837,124 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the diagnostic information for a workload in a quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaWorkloadDiagnosisRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaWorkloadDiagnosisResponse
+        /// </returns>
+        public GetQuotaWorkloadDiagnosisResponse GetQuotaWorkloadDiagnosisWithOptions(string QuotaId, string WorkloadId, GetQuotaWorkloadDiagnosisRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetQuotaWorkloadDiagnosis",
+                Version = "2022-01-12",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/quotas/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(QuotaId) + "/workloads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(WorkloadId) + "/diagnosis",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetQuotaWorkloadDiagnosisResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the diagnostic information for a workload in a quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaWorkloadDiagnosisRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaWorkloadDiagnosisResponse
+        /// </returns>
+        public async Task<GetQuotaWorkloadDiagnosisResponse> GetQuotaWorkloadDiagnosisWithOptionsAsync(string QuotaId, string WorkloadId, GetQuotaWorkloadDiagnosisRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetQuotaWorkloadDiagnosis",
+                Version = "2022-01-12",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/quotas/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(QuotaId) + "/workloads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(WorkloadId) + "/diagnosis",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetQuotaWorkloadDiagnosisResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the diagnostic information for a workload in a quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaWorkloadDiagnosisRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaWorkloadDiagnosisResponse
+        /// </returns>
+        public GetQuotaWorkloadDiagnosisResponse GetQuotaWorkloadDiagnosis(string QuotaId, string WorkloadId, GetQuotaWorkloadDiagnosisRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetQuotaWorkloadDiagnosisWithOptions(QuotaId, WorkloadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the diagnostic information for a workload in a quota.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetQuotaWorkloadDiagnosisRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetQuotaWorkloadDiagnosisResponse
+        /// </returns>
+        public async Task<GetQuotaWorkloadDiagnosisResponse> GetQuotaWorkloadDiagnosisAsync(string QuotaId, string WorkloadId, GetQuotaWorkloadDiagnosisRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetQuotaWorkloadDiagnosisWithOptionsAsync(QuotaId, WorkloadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the details of a resource group.</para>
         /// </summary>
         /// 
@@ -4973,12 +5091,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource nodes.</para>
+        /// <para>Retrieves a list of resource nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5154,12 +5272,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource nodes.</para>
+        /// <para>Retrieves a list of resource nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5335,12 +5453,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource nodes.</para>
+        /// <para>Retrieves a list of resource nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5359,12 +5477,12 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of resource nodes.</para>
+        /// <para>Retrieves a list of resource nodes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
+        /// <para>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6645,6 +6763,204 @@ namespace AlibabaCloud.SDK.PaiStudio20220112
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ListResourceGroupsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage access points that a specified role can mount.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only in scenarios involving the selection of storage access points through Resource Access Management (RAM) PassRole permission management in Platform for AI (PAI).
+        /// The caller must have the pai:ListStorageAccessPoints API call permission and the ram:PassRole permission for the RoleArn in the request. The RoleArn must belong to the current authenticated account, and the role must trust PAI. The PassRole permission of the current caller is also checked when an access point cache hit occurs.
+        /// The required parameters are FileSystemId and RoleArn. The optional AccessPointName parameter performs a case-insensitive literal substring match against the access point name (Description) and AccessPointId. A match in either field returns the access point.
+        /// The default value of PageNumber is 1. The default value of PageSize is 100, and the valid values range from 1 to 100. The response returns RequestId, TotalCount, PageNumber, PageSize, and AccessPoints. Each access point includes the corresponding NAS details, the ARN alias, and CanWrite, which indicates whether the role has the nas:ClientWrite permission.
+        /// The results are used for page display and may come from a short-term cache. They do not replace permission verification during actual mounting or writing.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListStorageAccessPointsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListStorageAccessPointsResponse
+        /// </returns>
+        public ListStorageAccessPointsResponse ListStorageAccessPointsWithOptions(ListStorageAccessPointsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccessPointName))
+            {
+                query["AccessPointName"] = request.AccessPointName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleArn))
+            {
+                query["RoleArn"] = request.RoleArn;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListStorageAccessPoints",
+                Version = "2022-01-12",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/storageaccesspoints",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListStorageAccessPointsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage access points that a specified role can mount.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only in scenarios involving the selection of storage access points through Resource Access Management (RAM) PassRole permission management in Platform for AI (PAI).
+        /// The caller must have the pai:ListStorageAccessPoints API call permission and the ram:PassRole permission for the RoleArn in the request. The RoleArn must belong to the current authenticated account, and the role must trust PAI. The PassRole permission of the current caller is also checked when an access point cache hit occurs.
+        /// The required parameters are FileSystemId and RoleArn. The optional AccessPointName parameter performs a case-insensitive literal substring match against the access point name (Description) and AccessPointId. A match in either field returns the access point.
+        /// The default value of PageNumber is 1. The default value of PageSize is 100, and the valid values range from 1 to 100. The response returns RequestId, TotalCount, PageNumber, PageSize, and AccessPoints. Each access point includes the corresponding NAS details, the ARN alias, and CanWrite, which indicates whether the role has the nas:ClientWrite permission.
+        /// The results are used for page display and may come from a short-term cache. They do not replace permission verification during actual mounting or writing.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListStorageAccessPointsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListStorageAccessPointsResponse
+        /// </returns>
+        public async Task<ListStorageAccessPointsResponse> ListStorageAccessPointsWithOptionsAsync(ListStorageAccessPointsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AccessPointName))
+            {
+                query["AccessPointName"] = request.AccessPointName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                query["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleArn))
+            {
+                query["RoleArn"] = request.RoleArn;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListStorageAccessPoints",
+                Version = "2022-01-12",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/storageaccesspoints",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListStorageAccessPointsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage access points that a specified role can mount.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only in scenarios involving the selection of storage access points through Resource Access Management (RAM) PassRole permission management in Platform for AI (PAI).
+        /// The caller must have the pai:ListStorageAccessPoints API call permission and the ram:PassRole permission for the RoleArn in the request. The RoleArn must belong to the current authenticated account, and the role must trust PAI. The PassRole permission of the current caller is also checked when an access point cache hit occurs.
+        /// The required parameters are FileSystemId and RoleArn. The optional AccessPointName parameter performs a case-insensitive literal substring match against the access point name (Description) and AccessPointId. A match in either field returns the access point.
+        /// The default value of PageNumber is 1. The default value of PageSize is 100, and the valid values range from 1 to 100. The response returns RequestId, TotalCount, PageNumber, PageSize, and AccessPoints. Each access point includes the corresponding NAS details, the ARN alias, and CanWrite, which indicates whether the role has the nas:ClientWrite permission.
+        /// The results are used for page display and may come from a short-term cache. They do not replace permission verification during actual mounting or writing.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListStorageAccessPointsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListStorageAccessPointsResponse
+        /// </returns>
+        public ListStorageAccessPointsResponse ListStorageAccessPoints(ListStorageAccessPointsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListStorageAccessPointsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the storage access points that a specified role can mount.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is used only in scenarios involving the selection of storage access points through Resource Access Management (RAM) PassRole permission management in Platform for AI (PAI).
+        /// The caller must have the pai:ListStorageAccessPoints API call permission and the ram:PassRole permission for the RoleArn in the request. The RoleArn must belong to the current authenticated account, and the role must trust PAI. The PassRole permission of the current caller is also checked when an access point cache hit occurs.
+        /// The required parameters are FileSystemId and RoleArn. The optional AccessPointName parameter performs a case-insensitive literal substring match against the access point name (Description) and AccessPointId. A match in either field returns the access point.
+        /// The default value of PageNumber is 1. The default value of PageSize is 100, and the valid values range from 1 to 100. The response returns RequestId, TotalCount, PageNumber, PageSize, and AccessPoints. Each access point includes the corresponding NAS details, the ARN alias, and CanWrite, which indicates whether the role has the nas:ClientWrite permission.
+        /// The results are used for page display and may come from a short-term cache. They do not replace permission verification during actual mounting or writing.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListStorageAccessPointsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListStorageAccessPointsResponse
+        /// </returns>
+        public async Task<ListStorageAccessPointsResponse> ListStorageAccessPointsAsync(ListStorageAccessPointsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListStorageAccessPointsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

@@ -118,6 +118,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The total memory.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>40</para>
         /// </summary>
         [NameInMap("TotalMemory")]
         [Validation(Required=false)]

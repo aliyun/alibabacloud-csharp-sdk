@@ -21,6 +21,9 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 
         /// <summary>
         /// <para>The resource limit details.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;CPU&quot;:&quot;8&quot;,&quot;GPU&quot;:&quot;2&quot;}</para>
         /// </summary>
         [NameInMap("ResourceLimit")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
 {
     public class QueueMeta : TeaModel {
         /// <summary>
-        /// <para>The time when the task was dequeued.</para>
+        /// <para>The time when the task is dequeued.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtDequeuedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the task was enqueued.</para>
+        /// <para>The time when the task is enqueued.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string GmtEnqueuedTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the position of the task in the queue was changed.</para>
+        /// <para>The time when the position of the task in the queue changes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-06-22T00:00:00Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The position of the task in the queue. This parameter takes effect only when the task is queued.</para>
+        /// <para>The position of the task in the queue. This takes effect only when the task is queued.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Position { get; set; }
 
         /// <summary>
-        /// <para>The dequeue strategy.</para>
+        /// <para>The dequeue policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PaiStrategyIntelligent</para>
@@ -80,14 +80,17 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string QuotaId { get; set; }
 
         /// <summary>
-        /// <para>The resources occupied by the task in the queue.</para>
+        /// <para>The information about the resources occupied by the task in the queue.</para>
         /// </summary>
         [NameInMap("Resource")]
         [Validation(Required=false)]
         public ResourceAmount Resource { get; set; }
 
         /// <summary>
-        /// <para>The scheduled resources occupied by the task in the queue.</para>
+        /// <para>The information about the scheduled resources occupied by the task in the queue.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{Memory: &quot;8Gi&quot;, CPU: &quot;4&quot;, GPU: &quot;0&quot;}</para>
         /// </summary>
         [NameInMap("ScheduledResource")]
         [Validation(Required=false)]
@@ -104,7 +107,7 @@ namespace AlibabaCloud.SDK.PaiStudio20220112.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the task uses idle resources.</para>
+        /// <para>Indicates whether the task uses idle resources.</para>
         /// </summary>
         [NameInMap("UseOversoldResource")]
         [Validation(Required=false)]
