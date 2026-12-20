@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 {
     public class FileImportUsersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The batch number of this user import.</para>
+        /// <para>The batch number of the current user import.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000123456789012</para>

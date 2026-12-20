@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 {
     public class FileImportUsersRequest : TeaModel {
         /// <summary>
-        /// <para>The automatic lock time for convenience accounts, in the YYYY-MM-DD HH:mm:ss format.</para>
+        /// <para>The automatic lock time of the convenience account, in the YYYY-MM-DD HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2027-12-31 18:00:00</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string FilePath { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to set the imported accounts as local administrators of cloud desktops.</para>
+        /// <para>Specifies whether to set the imported account as the local administrator of the cloud desktop.</para>
         /// </summary>
         [NameInMap("IsLocalAdmin")]
         [Validation(Required=false)]
         public bool? IsLocalAdmin { get; set; }
 
         /// <summary>
-        /// <para>The activation type of the convenience accounts to import.</para>
+        /// <para>The activation type of the convenience account to import.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Normal</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string OwnerType { get; set; }
 
         /// <summary>
-        /// <para>The password validity period of the imported accounts, in days.</para>
+        /// <para>The password validity period of the imported account, in days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

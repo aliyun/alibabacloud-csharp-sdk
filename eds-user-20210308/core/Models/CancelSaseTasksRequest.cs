@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string BusinessChannel { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the SASE tasks to cancel.</para>
+        /// <para>The list of SASE task IDs to cancel.</para>
         /// </summary>
         [NameInMap("TaskIds")]
         [Validation(Required=false)]

@@ -4334,7 +4334,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of convenience users, such as usernames, email addresses, and remarks.</para>
+        /// <para>Queries the information about convenience accounts, such as usernames, email addresses, and remarks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4460,7 +4460,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of convenience users, such as usernames, email addresses, and remarks.</para>
+        /// <para>Queries the information about convenience accounts, such as usernames, email addresses, and remarks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4586,7 +4586,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of convenience users, such as usernames, email addresses, and remarks.</para>
+        /// <para>Queries the information about convenience accounts, such as usernames, email addresses, and remarks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4604,7 +4604,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of convenience users, such as usernames, email addresses, and remarks.</para>
+        /// <para>Queries the information about convenience accounts, such as usernames, email addresses, and remarks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8378,7 +8378,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Processes a third-party application key.</para>
+        /// <para>Processes keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8424,7 +8424,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Processes a third-party application key.</para>
+        /// <para>Processes keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8470,7 +8470,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Processes a third-party application key.</para>
+        /// <para>Processes keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8488,7 +8488,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Processes a third-party application key.</para>
+        /// <para>Processes keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8502,6 +8502,162 @@ namespace AlibabaCloud.SDK.Eds_user20210308
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await OperateThirdAppSecretsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// PrepareMcpAuthorizationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PrepareMcpAuthorizationResponse
+        /// </returns>
+        public PrepareMcpAuthorizationResponse PrepareMcpAuthorizationWithOptions(PrepareMcpAuthorizationRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            PrepareMcpAuthorizationShrinkRequest request = new PrepareMcpAuthorizationShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Resource))
+            {
+                request.ResourceShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Resource, "Resource", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessChannel))
+            {
+                body["BusinessChannel"] = request.BusinessChannel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Expiration))
+            {
+                body["Expiration"] = request.Expiration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceShrink))
+            {
+                body["Resource"] = request.ResourceShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PrepareMcpAuthorization",
+                Version = "2021-03-08",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PrepareMcpAuthorizationResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// PrepareMcpAuthorizationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// PrepareMcpAuthorizationResponse
+        /// </returns>
+        public async Task<PrepareMcpAuthorizationResponse> PrepareMcpAuthorizationWithOptionsAsync(PrepareMcpAuthorizationRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            PrepareMcpAuthorizationShrinkRequest request = new PrepareMcpAuthorizationShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Resource))
+            {
+                request.ResourceShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Resource, "Resource", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessChannel))
+            {
+                body["BusinessChannel"] = request.BusinessChannel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
+            {
+                body["EndUserId"] = request.EndUserId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Expiration))
+            {
+                body["Expiration"] = request.Expiration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceShrink))
+            {
+                body["Resource"] = request.ResourceShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "PrepareMcpAuthorization",
+                Version = "2021-03-08",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<PrepareMcpAuthorizationResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PrepareMcpAuthorizationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PrepareMcpAuthorizationResponse
+        /// </returns>
+        public PrepareMcpAuthorizationResponse PrepareMcpAuthorization(PrepareMcpAuthorizationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return PrepareMcpAuthorizationWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// PrepareMcpAuthorizationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// PrepareMcpAuthorizationResponse
+        /// </returns>
+        public async Task<PrepareMcpAuthorizationResponse> PrepareMcpAuthorizationAsync(PrepareMcpAuthorizationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await PrepareMcpAuthorizationWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
