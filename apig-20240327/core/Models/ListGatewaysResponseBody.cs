@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? CreateTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This field is for query and display purposes only.</para>
+                /// <para>Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This parameter is for query and display purposes only.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public bool? ElasticEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The expiration timestamp for subscription instances. Unit: milliseconds.</para>
+                /// <para>The expiration timestamp for subscription resources. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>172086834548</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public long? ExpireTimestamp { get; set; }
 
                 /// <summary>
-                /// <para>The gateway instance edition:</para>
+                /// <para>The gateway instance edition. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><para>Regular instance: Professional</para>
                 /// </description></item>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string GatewayId { get; set; }
 
                 /// <summary>
-                /// <para>The operation mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.</para>
+                /// <para>The running mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ENTERPRISE</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string AddressIpVersion { get; set; }
 
                     /// <summary>
-                    /// <para>The address type of the load balancing. Valid values:</para>
+                    /// <para>The load balancing address type. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>Internet: Internet.</description></item>
                     /// <item><description>Intranet: Private network.</description></item>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string AddressType { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the address is the default access address for the gateway.</para>
+                    /// <para>Indicates whether this is the default entry address of the gateway.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string LoadBalancerId { get; set; }
 
                     /// <summary>
-                    /// <para>The load balancing pattern of the gateway. Valid values:</para>
+                    /// <para>The load balancing provision pattern of the gateway. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>Managed: Managed by Cloud-native API Gateway.</description></item>
                     /// </list>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Mode { get; set; }
 
                     /// <summary>
-                    /// <para>The list of listened ports.</para>
+                    /// <para>The list of listening ports.</para>
                     /// </summary>
                     [NameInMap("ports")]
                     [Validation(Required=false)]
@@ -258,8 +258,8 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                         /// <summary>
                         /// <para>The protocol. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>TCP.</description></item>
-                        /// <item><description>UDP.</description></item>
+                        /// <item><description>TCP</description></item>
+                        /// <item><description>UDP</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     /// <summary>
                     /// <para>The load balancing type of the gateway. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>NLB: Network load balancing.</description></item>
+                    /// <item><description>NLB: Network load balancing (NLB).</description></item>
                     /// <item><description>CLB: Classic load balancing.</description></item>
                     /// </list>
                     /// 
@@ -302,6 +302,23 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
+                /// <para>The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects subsequently created cards. This parameter is not returned when the currency cannot be determined.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>CNY</para>
+                /// </summary>
+                [NameInMap("modelCardDefaultCurrency")]
+                [Validation(Required=false)]
+                public string ModelCardDefaultCurrency { get; set; }
+
+                /// <summary>
+                /// <para>Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the reference currency of the instance, and the currency can be modified.</para>
+                /// </summary>
+                [NameInMap("modelCardDualCurrencyPricingEnabled")]
+                [Validation(Required=false)]
+                public bool? ModelCardDualCurrencyPricingEnabled { get; set; }
+
+                /// <summary>
                 /// <para>The gateway name.</para>
                 /// 
                 /// <b>Example:</b>
@@ -312,7 +329,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.</para>
+                /// <para>The network access configuration of the gateway, including the access type and the security group used by the private endpoint. This parameter is returned only when a private access type is configured for the gateway.</para>
                 /// </summary>
                 [NameInMap("networkAccessConfig")]
                 [Validation(Required=false)]
@@ -329,7 +346,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string EndpointSecurityGroupId { get; set; }
 
                     /// <summary>
-                    /// <para>The access endpoint type of the gateway.</para>
+                    /// <para>The access type of the gateway.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>UnionSearchMCP</para>
@@ -341,14 +358,14 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>Indicates whether the current region and instance allow submitting new network access changes. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original identity.</para>
+                /// <para>Indicates whether the current region and instance allow submitting new network access changes. If this parameter is null or set to false, new operations are not allowed. Accepted operations can still be queried and restored based on the original identity.</para>
                 /// </summary>
                 [NameInMap("networkAccessMutationEnabled")]
                 [Validation(Required=false)]
                 public bool? NetworkAccessMutationEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The summary of the current or most recent network access change. This field is not returned if no changes have been executed.</para>
+                /// <para>The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.</para>
                 /// </summary>
                 [NameInMap("networkAccessOperation")]
                 [Validation(Required=false)]
@@ -412,7 +429,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string EndpointStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The error code of the most recent fault that occurred during the create or delete procedure for the private network access. This field is not returned if no error message is available.</para>
+                    /// <para>The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Forbidden.RAM</para>
@@ -422,7 +439,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string LastErrorCode { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the most recent fault that occurred during the create or delete procedure for the private network access. You can use this description together with the error code to troubleshoot the issue. This field is not returned if no error message is available.</para>
+                    /// <para>The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description together with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>private ingress CheckProductOpen failed (Forbidden.RAM)</para>
@@ -432,7 +449,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string LastErrorMessage { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This field is not returned if the status has not been obtained.</para>
+                    /// <para>The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This parameter is not returned if the status has not been obtained.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-11-02T10:00:00Z</para>
@@ -442,7 +459,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string ObservedAt { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. Actual charges are subject to the bill.</para>
+                    /// <para>Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -452,7 +469,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public bool? ResourceMayBeCharged { get; set; }
 
                     /// <summary>
-                    /// <para>The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.</para>
+                    /// <para>The current processing stage of the private access. A value of Ready indicates that the private access is ready.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Ready</para>
@@ -462,7 +479,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                     public string Stage { get; set; }
 
                     /// <summary>
-                    /// <para>The zone names.</para>
+                    /// <para>The zones.</para>
                     /// </summary>
                     [NameInMap("zones")]
                     [Validation(Required=false)]
@@ -513,7 +530,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string ResourceGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The security group information of the gateway.</para>
+                /// <para>The security group information for the gateway.</para>
                 /// </summary>
                 [NameInMap("securityGroup")]
                 [Validation(Required=false)]
@@ -651,7 +668,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public string Version { get; set; }
 
                 /// <summary>
-                /// <para>The VPC information of the gateway.</para>
+                /// <para>The VPC information for the gateway.</para>
                 /// </summary>
                 [NameInMap("vpc")]
                 [Validation(Required=false)]
@@ -670,7 +687,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 }
 
                 /// <summary>
-                /// <para>The zone information of the gateway.</para>
+                /// <para>The zone information for the gateway.</para>
                 /// </summary>
                 [NameInMap("zones")]
                 [Validation(Required=false)]

@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
                 public EnvironmentInfo EnvironmentInfo { get; set; }
 
                 /// <summary>
-                /// <para>The expiration mode. Valid values: LongTerm, ShortTerm.</para>
+                /// <para>The expiration mode. Valid values: LongTerm and ShortTerm.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ShortTerm</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of items.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>

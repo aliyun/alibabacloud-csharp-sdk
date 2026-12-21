@@ -21,6 +21,16 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string GatewayId { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to query the model concurrency limits. Default value: false. When set to true, modelConcurrencyLimits is returned for dedicated instances.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("includeModelConcurrency")]
+        [Validation(Required=false)]
+        public bool? IncludeModelConcurrency { get; set; }
+
+        /// <summary>
         /// <para>Specifies whether to also query the model RPM limits. Default value: false. If set to true, modelRpmLimits is returned for dedicated instances.</para>
         /// 
         /// <b>Example:</b>

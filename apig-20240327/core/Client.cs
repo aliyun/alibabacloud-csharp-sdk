@@ -3801,6 +3801,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para>Creates a consumer authorization rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateConsumerAuthorizationRuleRequest
         /// </param>
@@ -3868,6 +3873,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <summary>
         /// <para>Creates a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateConsumerAuthorizationRuleRequest
@@ -3937,6 +3947,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <para>Creates a consumer authorization rule.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateConsumerAuthorizationRuleRequest
         /// </param>
@@ -3961,6 +3976,11 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// <summary>
         /// <para>Creates a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateConsumerAuthorizationRuleRequest
@@ -15587,6 +15607,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             {
                 query["gatewayId"] = request.GatewayId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelConcurrency))
+            {
+                query["includeModelConcurrency"] = request.IncludeModelConcurrency;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelRpm))
             {
                 query["includeModelRpm"] = request.IncludeModelRpm;
@@ -15645,6 +15669,10 @@ namespace AlibabaCloud.SDK.APIG20240327
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GatewayId))
             {
                 query["gatewayId"] = request.GatewayId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelConcurrency))
+            {
+                query["includeModelConcurrency"] = request.IncludeModelConcurrency;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeModelRpm))
             {
@@ -15728,8 +15756,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -15770,8 +15803,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -15812,8 +15850,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// </description>
         /// 
         /// <returns>
         /// GetConsumerAuthorizationRuleResponse
@@ -15833,8 +15876,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves consumer authorization rules.</para>
+        /// <para>Retrieves a consumer authorization rule.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</para>
+        /// </description>
         /// 
         /// <returns>
         /// GetConsumerAuthorizationRuleResponse
@@ -16766,7 +16814,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.</para>
+        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -16802,7 +16850,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.</para>
+        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -16838,7 +16886,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.</para>
+        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -16853,7 +16901,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.</para>
+        /// <para>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -19264,6 +19312,124 @@ namespace AlibabaCloud.SDK.APIG20240327
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetModelApiWithOptionsAsync(httpApiId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelConcurrencyLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelConcurrencyLimitResponse
+        /// </returns>
+        public GetModelConcurrencyLimitResponse GetModelConcurrencyLimitWithOptions(string gatewayId, string modelId, GetModelConcurrencyLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetModelConcurrencyLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-concurrency/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetModelConcurrencyLimitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelConcurrencyLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelConcurrencyLimitResponse
+        /// </returns>
+        public async Task<GetModelConcurrencyLimitResponse> GetModelConcurrencyLimitWithOptionsAsync(string gatewayId, string modelId, GetModelConcurrencyLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetModelConcurrencyLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-concurrency/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetModelConcurrencyLimitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelConcurrencyLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelConcurrencyLimitResponse
+        /// </returns>
+        public GetModelConcurrencyLimitResponse GetModelConcurrencyLimit(string gatewayId, string modelId, GetModelConcurrencyLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetModelConcurrencyLimitWithOptions(gatewayId, modelId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetModelConcurrencyLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetModelConcurrencyLimitResponse
+        /// </returns>
+        public async Task<GetModelConcurrencyLimitResponse> GetModelConcurrencyLimitAsync(string gatewayId, string modelId, GetModelConcurrencyLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetModelConcurrencyLimitWithOptionsAsync(gatewayId, modelId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -23584,8 +23750,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of consumer authorization rules.</para>
+        /// <para>Retrieves a list of consumer authorization rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListConsumerAuthorizationRulesRequest
@@ -23644,8 +23815,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of consumer authorization rules.</para>
+        /// <para>Retrieves a list of consumer authorization rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListConsumerAuthorizationRulesRequest
@@ -23704,8 +23880,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of consumer authorization rules.</para>
+        /// <para>Retrieves a list of consumer authorization rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListConsumerAuthorizationRulesRequest
@@ -23729,8 +23910,13 @@ namespace AlibabaCloud.SDK.APIG20240327
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of consumer authorization rules.</para>
+        /// <para>Retrieves a list of consumer authorization rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListConsumerAuthorizationRulesRequest
@@ -39178,7 +39364,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attribute parameters of a gateway.</para>
+        /// <para>Updates the feature parameters of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39224,7 +39410,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attribute parameters of a gateway.</para>
+        /// <para>Updates the feature parameters of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39270,7 +39456,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attribute parameters of a gateway.</para>
+        /// <para>Updates the feature parameters of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -39289,7 +39475,7 @@ namespace AlibabaCloud.SDK.APIG20240327
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attribute parameters of a gateway.</para>
+        /// <para>Updates the feature parameters of a gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41684,6 +41870,160 @@ namespace AlibabaCloud.SDK.APIG20240327
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await UpdateModelApiWithOptionsAsync(httpApiId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelConcurrencyLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelConcurrencyLimitResponse
+        /// </returns>
+        public UpdateModelConcurrencyLimitResponse UpdateModelConcurrencyLimitWithOptions(string gatewayId, string modelId, UpdateModelConcurrencyLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConsumerGroups))
+            {
+                body["consumerGroups"] = request.ConsumerGroups;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Consumers))
+            {
+                body["consumers"] = request.Consumers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["expectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GlobalConcurrency))
+            {
+                body["globalConcurrency"] = request.GlobalConcurrency;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateModelConcurrencyLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-concurrency/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateModelConcurrencyLimitResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelConcurrencyLimitRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelConcurrencyLimitResponse
+        /// </returns>
+        public async Task<UpdateModelConcurrencyLimitResponse> UpdateModelConcurrencyLimitWithOptionsAsync(string gatewayId, string modelId, UpdateModelConcurrencyLimitRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConsumerGroups))
+            {
+                body["consumerGroups"] = request.ConsumerGroups;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Consumers))
+            {
+                body["consumers"] = request.Consumers;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedRevision))
+            {
+                body["expectedRevision"] = request.ExpectedRevision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GlobalConcurrency))
+            {
+                body["globalConcurrency"] = request.GlobalConcurrency;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateModelConcurrencyLimit",
+                Version = "2024-03-27",
+                Protocol = "HTTPS",
+                Pathname = "/v1/gateways/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(gatewayId) + "/model-concurrency/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(modelId),
+                Method = "PUT",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateModelConcurrencyLimitResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelConcurrencyLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelConcurrencyLimitResponse
+        /// </returns>
+        public UpdateModelConcurrencyLimitResponse UpdateModelConcurrencyLimit(string gatewayId, string modelId, UpdateModelConcurrencyLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateModelConcurrencyLimitWithOptions(gatewayId, modelId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the concurrency throttling rules for a model.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateModelConcurrencyLimitRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateModelConcurrencyLimitResponse
+        /// </returns>
+        public async Task<UpdateModelConcurrencyLimitResponse> UpdateModelConcurrencyLimitAsync(string gatewayId, string modelId, UpdateModelConcurrencyLimitRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateModelConcurrencyLimitWithOptionsAsync(gatewayId, modelId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

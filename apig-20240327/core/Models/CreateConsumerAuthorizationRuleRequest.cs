@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public List<AuthorizationResourceInfo> AuthorizationResourceInfos { get; set; }
 
         /// <summary>
-        /// <para>The expiration mode. Valid values: LongTerm, ShortTerm.</para>
+        /// <para>The expiration mode. Valid values: LongTerm and ShortTerm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>LongTerm</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
         public string ExpireMode { get; set; }
 
         /// <summary>
-        /// <para>The expiration timestamp.</para>
+        /// <para>The expiration time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1750852089975</para>

@@ -178,6 +178,110 @@ namespace AlibabaCloud.SDK.APIG20240327.Models
             }
 
             /// <summary>
+            /// <para>The list of models in the target dedicated instance that have a configured global limit, consumer limit, or pending concurrency rules. Returned when includeModelConcurrency=true is requested. An empty array is returned if no matching models are found.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerConcurrency&quot;:300,&quot;globalConcurrency&quot;:1800}]</para>
+            /// </summary>
+            [NameInMap("modelConcurrencyLimits")]
+            [Validation(Required=false)]
+            public List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits> ModelConcurrencyLimits { get; set; }
+            public class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits : TeaModel {
+                /// <summary>
+                /// <para>The maximum number of concurrent requests for the current consumer to use this model. Returned only when a rule is configured for this consumer.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>300</para>
+                /// </summary>
+                [NameInMap("consumerConcurrency")]
+                [Validation(Required=false)]
+                public long? ConsumerConcurrency { get; set; }
+
+                /// <summary>
+                /// <para>The groups to which the current consumer belongs and that have configured limits on this model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;name&quot;:&quot;team-apps&quot;,&quot;concurrency&quot;:300}]</para>
+                /// </summary>
+                [NameInMap("consumerGroups")]
+                [Validation(Required=false)]
+                public List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups> ConsumerGroups { get; set; }
+                public class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups : TeaModel {
+                    /// <summary>
+                    /// <para>The maximum number of concurrent requests on this model for each member of the group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>300</para>
+                    /// </summary>
+                    [NameInMap("concurrency")]
+                    [Validation(Required=false)]
+                    public long? Concurrency { get; set; }
+
+                    /// <summary>
+                    /// <para>The stable consumer group ID corresponding to the inherited rule.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>csg-example01</para>
+                    /// </summary>
+                    [NameInMap("consumerGroupId")]
+                    [Validation(Required=false)]
+                    public string ConsumerGroupId { get; set; }
+
+                    /// <summary>
+                    /// <para>The current name of the consumer group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>team-apps</para>
+                    /// </summary>
+                    [NameInMap("name")]
+                    [Validation(Required=false)]
+                    public string Name { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The lowest concurrency limit among the individual and effective group rules. The global model limit takes effect independently.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>300</para>
+                /// </summary>
+                [NameInMap("effectiveConcurrency")]
+                [Validation(Required=false)]
+                public long? EffectiveConcurrency { get; set; }
+
+                /// <summary>
+                /// <para>The maximum number of concurrent requests shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1800</para>
+                /// </summary>
+                [NameInMap("globalConcurrency")]
+                [Validation(Required=false)]
+                public long? GlobalConcurrency { get; set; }
+
+                /// <summary>
+                /// <para>The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>msc-example01</para>
+                /// </summary>
+                [NameInMap("modelId")]
+                [Validation(Required=false)]
+                public string ModelId { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether the concurrency rules for this model are pending deployment. When true, only the model ID and this flag are returned, including cases where rules are cleared but not yet deployed. Omitted when deployment is confirmed.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("pending")]
+                [Validation(Required=false)]
+                public bool? Pending { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.</para>
             /// 
             /// <b>Example:</b>
