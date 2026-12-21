@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
 {
     public class ManageAgentEntitlementsResponseBody : TeaModel {
         /// <summary>
-        /// <para>当前权益版本，NONE 表示没有当前版本。</para>
+        /// <para>The current entitlement edition. A value of NONE indicates that no current edition is available.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
         public string Edition { get; set; }
 
         /// <summary>
-        /// <para>当前权益是否可用。</para>
+        /// <para>Indicates whether the current entitlement is available.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,14 +32,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
         public bool? Effective { get; set; }
 
         /// <summary>
-        /// <para>失败时返回错误码、说明和请求关联号。</para>
+        /// <para>The error details returned when the request fails, including the error code, error message, and request ID.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
         public ManageAgentEntitlementsResponseBodyError Error { get; set; }
         public class ManageAgentEntitlementsResponseBodyError : TeaModel {
             /// <summary>
-            /// <para>可供程序识别的错误码。</para>
+            /// <para>The error code that can be identified by programs.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>可读的错误说明。</para>
+            /// <para>The human-readable error message.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>用于排查的请求关联号。</para>
+            /// <para>The request ID used for troubleshooting.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
         }
 
         /// <summary>
-        /// <para>当前权益状态。</para>
+        /// <para>The current entitlement status.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

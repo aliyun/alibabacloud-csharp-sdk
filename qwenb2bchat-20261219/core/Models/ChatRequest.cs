@@ -10,228 +10,257 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
 {
     public class ChatRequest : TeaModel {
         /// <summary>
-        /// <para>条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>my-app</para>
-        /// </summary>
-        [NameInMap("appId")]
-        [Validation(Required=false)]
-        public string AppId { get; set; }
-
-        /// <summary>
-        /// <para>可选字符串，省略不补值，原样传递；允许空串，不接受 null 或非字符串。例 customer-service。不作为可信鉴权身份。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>customer-service</para>
-        /// </summary>
-        [NameInMap("appScene")]
-        [Validation(Required=false)]
-        public string AppScene { get; set; }
-
-        /// <summary>
-        /// <para>必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。</para>
+        /// <para>Required. Specify requestId, sessionId, and historyOwner. If a fixed application is not bound, you must also specify appId.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>GATEWAY</para>
         /// </summary>
-        [NameInMap("historyOwner")]
+        [NameInMap("communication")]
         [Validation(Required=false)]
-        public string HistoryOwner { get; set; }
-
-        /// <summary>
-        /// <para>必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。</para>
-        /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>chat-example-001</para>
-        /// </summary>
-        [NameInMap("requestId")]
-        [Validation(Required=false)]
-        public string RequestId { get; set; }
-
-        /// <summary>
-        /// <para>必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。</para>
-        /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>chat-session-001</para>
-        /// </summary>
-        [NameInMap("sessionId")]
-        [Validation(Required=false)]
-        public string SessionId { get; set; }
-
-        /// <summary>
-        /// <para>可选对象，省略用户身份保持匿名，不因配置用户映射而必填。显式用户值按凭据绑定/委托规则校验；其他字段是可选上下文。</para>
-        /// </summary>
-        [NameInMap("userInfo")]
-        [Validation(Required=false)]
-        public ChatRequestUserInfo UserInfo { get; set; }
-        public class ChatRequestUserInfo : TeaModel {
+        public ChatRequestCommunication Communication { get; set; }
+        public class ChatRequestCommunication : TeaModel {
             /// <summary>
-            /// <para>可选字符串，最多 256 个 UTF-16 代码单元，不接受 null。纯文本请求传空字符串可通过网关校验。如果本轮或历史消息包含媒体，提供时须为非空白且不含控制字符的字符串。不使用时省略。例 device-001。</para>
+            /// <para>Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if no application is bound. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string of up to 256 UTF-16 code units. It cannot contain leading or trailing whitespace characters or control characters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>device-001</para>
+            /// <para>my-app</para>
             /// </summary>
-            [NameInMap("deviceId")]
+            [NameInMap("appId")]
             [Validation(Required=false)]
-            public string DeviceId { get; set; }
+            public string AppId { get; set; }
 
             /// <summary>
-            /// <para>始终可省略，省略保持匿名且不启用用户记忆；不因配置了用户映射自动变成必填。显式提供按业务凭据的用户绑定/委托规则校验。不是阿里云 UID；非空、最长256字符、无首尾空白或控制字符。例 user-001。</para>
+            /// <para>Optional string. If omitted, no default value is added and the parameter is passed as is. Empty strings are allowed, but null or non-string values are not accepted. Example: customer-service. This parameter is not used as a trusted authentication identity.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>user-001</para>
+            /// <para>customer-service</para>
             /// </summary>
-            [NameInMap("userId")]
+            [NameInMap("appScene")]
             [Validation(Required=false)]
-            public string UserId { get; set; }
+            public string AppScene { get; set; }
 
             /// <summary>
-            /// <para>可选字符串，省略不补值；客户声明的业务用户 IP，不用于替代网关识别的可信来源 IP。允许空串，不接受 null。例 192.0.2.10。</para>
+            /// <para>Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping this value consistent within the same session.</para>
+            /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>192.0.2.10</para>
+            /// <para>GATEWAY</para>
             /// </summary>
-            [NameInMap("userIp")]
+            [NameInMap("historyOwner")]
             [Validation(Required=false)]
-            public string UserIp { get; set; }
+            public string HistoryOwner { get; set; }
 
             /// <summary>
-            /// <para>可选字符串，省略不补值；允许空串，不接受 null。例 示例用户。</para>
+            /// <para>Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.</para>
+            /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>示例用户</para>
+            /// <para>chat-example-001</para>
             /// </summary>
-            [NameInMap("userName")]
+            [NameInMap("requestId")]
             [Validation(Required=false)]
-            public string UserName { get; set; }
+            public string RequestId { get; set; }
+
+            /// <summary>
+            /// <para>Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.</para>
+            /// <para>This parameter is required.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>chat-session-001</para>
+            /// </summary>
+            [NameInMap("sessionId")]
+            [Validation(Required=false)]
+            public string SessionId { get; set; }
+
+            /// <summary>
+            /// <para>Optional object. If omitted, the user identity remains anonymous. This parameter is not automatically required even if user mapping is configured. Explicit user values are validated based on the credential binding and delegation rules. Other fields are optional context.</para>
+            /// </summary>
+            [NameInMap("userInfo")]
+            [Validation(Required=false)]
+            public ChatRequestCommunicationUserInfo UserInfo { get; set; }
+            public class ChatRequestCommunicationUserInfo : TeaModel {
+                /// <summary>
+                /// <para>Optional string. The value can contain up to 256 UTF-16 code units. Null is not accepted. Passing an empty string for plain text requests can pass gateway validation. If the current or historical messages contain media, the value must be a non-blank string without control characters when provided. Omit this parameter if it is not used. Example: device-001.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>device-001</para>
+                /// </summary>
+                [NameInMap("deviceId")]
+                [Validation(Required=false)]
+                public string DeviceId { get; set; }
+
+                /// <summary>
+                /// <para>You can always omit this parameter. If omitted, the user remains anonymous and user memory is disabled. This parameter is not automatically required even if user mapping is configured. If explicitly provided, the value is validated based on the user binding and delegation rules of the business credential. This is not an Alibaba Cloud UID. The value must be a non-empty string of up to 256 characters and cannot contain leading or trailing whitespace characters or control characters. Example: user-001.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>user-001</para>
+                /// </summary>
+                [NameInMap("userId")]
+                [Validation(Required=false)]
+                public string UserId { get; set; }
+
+                /// <summary>
+                /// <para>Optional string. If omitted, no default value is added. This is the business user IP address declared by the customer and is not used to replace the trusted source IP address identified by the gateway. Empty strings are allowed, but null is not accepted. Example: 192.0.2.10.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>192.0.2.10</para>
+                /// </summary>
+                [NameInMap("userIp")]
+                [Validation(Required=false)]
+                public string UserIp { get; set; }
+
+                /// <summary>
+                /// <para>Optional string. If omitted, no default value is added. Empty strings are allowed, but null is not accepted. Example: Sample user.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Sample user</para>
+                /// </summary>
+                [NameInMap("userName")]
+                [Validation(Required=false)]
+                public string UserName { get; set; }
+
+            }
 
         }
 
         /// <summary>
-        /// <para>必填非空数组。GATEWAY 每轮只传本轮 user 消息。CLIENT 可先传成对的 user 和 assistant 历史消息，再附本轮 user 消息。</para>
+        /// <para>Required object. Only messages are accepted. No default value is provided.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
-        [NameInMap("messages")]
+        [NameInMap("data")]
         [Validation(Required=false)]
-        public List<ChatRequestMessages> Messages { get; set; }
-        public class ChatRequestMessages : TeaModel {
+        public ChatRequestData Data { get; set; }
+        public class ChatRequestData : TeaModel {
             /// <summary>
-            /// <para>必填。文本可直接传字符串，也可使用 type=text 的内容块并填写 text。已开通图片输入时，使用 type=image_url 的内容块并填写 imageUrl。图片引用可用非空字符串或仅含 url 的对象，取值为服务可访问的 HTTPS 图片地址或完整 Base64 Data URL。兼容 type=image 和同名 image 字段。每块只填写 type 和对应的内容字段，assistant 历史仅接受文本。已确认所用 Agent 开通文件输入时，按该 Agent 的接入约定提供文件 URL。图片示例见附录 A。</para>
+            /// <para>Required non-empty array. For GATEWAY, pass only the user message for the current turn. For CLIENT, you can pass paired user and assistant historical messages first, followed by the user message for the current turn.</para>
             /// <para>This parameter is required.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>你好，请介绍一下今天的科技新闻。</para>
             /// </summary>
-            [NameInMap("content")]
+            [NameInMap("messages")]
             [Validation(Required=false)]
-            public object Content { get; set; }
+            public List<ChatRequestDataMessages> Messages { get; set; }
+            public class ChatRequestDataMessages : TeaModel {
+                /// <summary>
+                /// <para>Required. For text, you can pass a string directly or use a content block with type=text and fill in the text field. If image input is activated, use a content block with type=image_url and fill in the imageUrl field. Image references can be non-empty strings or objects containing only the url field. The value must be an HTTPS image URL accessible by the service or a complete Base64 data URL. The type=image and the image field with the same name are compatible. For each block, specify only the type and the corresponding content field. The assistant history accepts only text. If file input is activated for the agent in use, provide the file URL according to the integration conventions of the agent. For image examples, see Appendix A.</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Hello, please tell me about today&quot;s tech news</para>
+                /// </summary>
+                [NameInMap("content")]
+                [Validation(Required=false)]
+                public object Content { get; set; }
 
-            /// <summary>
-            /// <para>必填，仅 user 或 assistant，区分大小写。两种托管模式都以本轮 user 结尾；不接受 system、tool、未知角色或连续两条 user。assistant 只能是文本历史。</para>
-            /// <para>This parameter is required.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>user</para>
-            /// </summary>
-            [NameInMap("role")]
-            [Validation(Required=false)]
-            public string Role { get; set; }
+                /// <summary>
+                /// <para>Required. The value can only be user or assistant and is case-sensitive. Both hosting modes must end with the user message for the current turn. Values such as system, tool, unknown roles, or two consecutive user messages are not accepted. The assistant role can only contain text history.</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>user</para>
+                /// </summary>
+                [NameInMap("role")]
+                [Validation(Required=false)]
+                public string Role { get; set; }
+
+            }
 
         }
 
         /// <summary>
-        /// <para>可选。使用精确字符串 debug_level=DEBUG1 请求联调诊断。公开诊断结果产生时可在 data.debug 中读取，字段允许缺省。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>debug_level=DEBUG1</para>
+        /// <para>Optional. Explicitly specify the Boolean value for responseStreaming. enableThinking controls deep thinking. For standard conversations in the Professional Edition, you can omit medQa and studyQa. The system selects medical Q&amp;A or study tutoring based on the question. Set the corresponding switch to false to disable the capability. Specifying a study agent requires additional authorization.</para>
         /// </summary>
-        [NameInMap("debug")]
+        [NameInMap("params")]
         [Validation(Required=false)]
-        public object Debug { get; set; }
+        public ChatRequestParams Params { get; set; }
+        public class ChatRequestParams : TeaModel {
+            /// <summary>
+            /// <para>Optional. Use the exact string debug_level=DEBUG1 to request debugging and diagnostics. When public diagnostics results are generated, you can read them in data.debug. Fields can be omitted.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>debug_level=DEBUG1</para>
+            /// </summary>
+            [NameInMap("debug")]
+            [Validation(Required=false)]
+            public object Debug { get; set; }
 
-        /// <summary>
-        /// <para>可选。使用字符串 &quot;true&quot; 或 &quot;false&quot;。普通对话推荐使用布尔参数 enableThinking，同时传入时以 enableThinking 为准。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
-        /// </summary>
-        [NameInMap("deepthink")]
-        [Validation(Required=false)]
-        public string Deepthink { get; set; }
+            /// <summary>
+            /// <para>Optional. Use the string true or false. For standard conversations, we recommend that you use the Boolean parameter enableThinking. If both are passed, enableThinking takes precedence.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("deepthink")]
+            [Validation(Required=false)]
+            public string Deepthink { get; set; }
 
-        /// <summary>
-        /// <para>普通对话省略此字段。如已获授权，可填 study_qa 指定学习 Agent。未获授权时返回 HTTP 403 和 PERMISSION_ERROR。直接调用医疗服务请使用千问健康的 MedicalAgentChat。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>study_qa</para>
-        /// </summary>
-        [NameInMap("directAgent")]
-        [Validation(Required=false)]
-        public string DirectAgent { get; set; }
+            /// <summary>
+            /// <para>Omit this field for standard conversations. If authorized, you can set this parameter to study_qa to specify the study agent. If you are not authorized, an HTTP 403 error and PERMISSION_ERROR are returned. To directly call medical services, use MedicalAgentChat of Qwen Health.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>study_qa</para>
+            /// </summary>
+            [NameInMap("directAgent")]
+            [Validation(Required=false)]
+            public string DirectAgent { get; set; }
 
-        /// <summary>
-        /// <para>可选布尔值，所选 Agent 已开放时控制图文混排输出。网关保留并下传；缺省行为与支持的卡片类型按 Agent 契约，不假定统一默认。公开消息和卡片仍按 mimeType/metaData 解析。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
-        /// </summary>
-        [NameInMap("enableTextImageMixed")]
-        [Validation(Required=false)]
-        public bool? EnableTextImageMixed { get; set; }
+            /// <summary>
+            /// <para>Optional Boolean value. Controls mixed text and image output when enabled by the selected agent. The gateway retains and passes down this parameter. The default behavior and supported card types follow the agent contract, and no unified default is assumed. Public messages and cards are still parsed based on mimeType and metaData.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("enableTextImageMixed")]
+            [Validation(Required=false)]
+            public bool? EnableTextImageMixed { get; set; }
 
-        /// <summary>
-        /// <para>可选，支持情况、范围、缺省和组合约束由所选 Agent 决定；网关不虚构统一默认。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>1024</para>
-        /// </summary>
-        [NameInMap("maxTokens")]
-        [Validation(Required=false)]
-        public int? MaxTokens { get; set; }
+            /// <summary>
+            /// <para>Optional. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default value.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1024</para>
+            /// </summary>
+            [NameInMap("maxTokens")]
+            [Validation(Required=false)]
+            public int? MaxTokens { get; set; }
 
-        /// <summary>
-        /// <para>可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
-        /// </summary>
-        [NameInMap("outputAudio")]
-        [Validation(Required=false)]
-        public bool? OutputAudio { get; set; }
+            /// <summary>
+            /// <para>Optional. If voice output is activated, set this parameter to true to read the answer aloud. Set this parameter to false or omit it to disable audio output.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
+            [NameInMap("outputAudio")]
+            [Validation(Required=false)]
+            public bool? OutputAudio { get; set; }
 
-        /// <summary>
-        /// <para>建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
-        /// </summary>
-        [NameInMap("responseStreaming")]
-        [Validation(Required=false)]
-        public bool? ResponseStreaming { get; set; }
+            /// <summary>
+            /// <para>Explicitly specify a JSON Boolean value. Set this parameter to false to return a full JSON response, or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, a full JSON response is returned.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
+            [NameInMap("responseStreaming")]
+            [Validation(Required=false)]
+            public bool? ResponseStreaming { get; set; }
 
-        /// <summary>
-        /// <para>可选，支持情况、范围、缺省和组合约束由所选 Agent 决定；网关不虚构统一默认。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0.7</para>
-        /// </summary>
-        [NameInMap("temperature")]
-        [Validation(Required=false)]
-        public float? Temperature { get; set; }
+            /// <summary>
+            /// <para>Optional. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default value.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0.7</para>
+            /// </summary>
+            [NameInMap("temperature")]
+            [Validation(Required=false)]
+            public float? Temperature { get; set; }
 
-        /// <summary>
-        /// <para>可选，支持情况、范围、缺省和组合约束由所选 Agent 决定；网关不虚构统一默认。</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>0.8</para>
-        /// </summary>
-        [NameInMap("topP")]
-        [Validation(Required=false)]
-        public float? TopP { get; set; }
+            /// <summary>
+            /// <para>Optional. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default value.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0.8</para>
+            /// </summary>
+            [NameInMap("topP")]
+            [Validation(Required=false)]
+            public float? TopP { get; set; }
+
+        }
 
     }
 

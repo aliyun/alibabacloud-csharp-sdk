@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
 {
     public class ManageAgentEntitlementsRequest : TeaModel {
         /// <summary>
-        /// <para>权益操作。QUERY 查询，UPGRADE 升级，DOWNGRADE 降级。</para>
+        /// <para>The entitlement operation. Valid values: QUERY, UPGRADE, and DOWNGRADE.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para>目标版本。升级和降级时必填。</para>
+        /// <para>The target edition. This parameter is required for upgrades and downgrades.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PROFESSIONAL</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261219.Models
         public string Edition { get; set; }
 
         /// <summary>
-        /// <para>幂等标识。升降级时必填。同一操作重试沿用原值，格式为 1 至 64 位字母、数字或 ._-。</para>
+        /// <para>The idempotency token. This parameter is required for upgrades and downgrades. Use the same value for retries of the same operation. The value must be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>entitlement-change-001</para>
