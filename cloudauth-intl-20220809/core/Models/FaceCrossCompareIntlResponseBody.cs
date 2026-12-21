@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The return result.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public FaceCrossCompareIntlResponseBodyResult Result { get; set; }
         public class FaceCrossCompareIntlResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The comparison score between A and B. Valid values: 0 to 1.</para>
+            /// <para>The comparison score of A against B. Valid values: 0 to 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.9999999999999999</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             public double? FaceComparisonScoreA2B { get; set; }
 
             /// <summary>
-            /// <para>The comparison score between B and C. Valid values: 0 to 1.</para>
+            /// <para>The comparison score of B against C. Valid values: 0 to 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.9999999999999999</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             public double? FaceComparisonScoreB2C { get; set; }
 
             /// <summary>
-            /// <para>The comparison score between C and A. Valid values: 0 to 1.</para>
+            /// <para>The comparison score of C against A. Valid values: 0 to 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.9999999999999999</para>

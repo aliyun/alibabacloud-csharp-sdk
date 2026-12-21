@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The return message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,28 +40,33 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The return result.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;SubCode&quot;: &quot;200&quot;, &quot;FaceAttributeInfo&quot;: &quot;***&quot;, &quot;Passed&quot;: &quot;Y&quot;}</para>
+        /// <para>{
+        ///     &quot;Passed&quot;: &quot;Y&quot;,
+        ///     &quot;FaceAttributeInfo&quot;: &quot;{&quot;glasses&quot;:0,&quot;tattoo&quot;:0,&quot;expression&quot;:0,&quot;gender&quot;:1,&quot;smoking&quot;:0,&quot;hat&quot;:0,&quot;env&quot;:&quot;other&quot;,&quot;age&quot;:37,&quot;others&quot;:0,&quot;mask&quot;:0}&quot;,
+        ///     &quot;SubCode&quot;: &quot;200&quot;,
+        ///     &quot;TransactionId&quot;: &quot;hk573be80f944d95ac812e0*******&quot;
+        ///   }</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public FaceAttributeCheckResponseBodyResult Result { get; set; }
         public class FaceAttributeCheckResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>Detects the facial attributes of the primary face in the input image. The primary face is the one closest to the camera, with the largest facial area, and in clear focus. The detection result is returned as a string for downstream decision-making.</para>
+            /// <para>Detects the facial attributes of the primary face in the uploaded image. The primary face is the one closest to the camera, with the largest facial area, and clearly visible. The detection result is returned as a string for decision-making.</para>
             /// <para>The returned fields are defined as follows:</para>
-            /// <para><b>gender</b>: the gender of the primary person. A value of 1 indicates male, and a value of 0 indicates female.</para>
-            /// <para><b>glasses</b>: whether the primary person is wearing glasses. A value of 1 indicates that glasses are detected, and a value of 0 indicates that no glasses are detected.</para>
-            /// <para><b>hat</b>: whether the primary person is wearing a hat, including scenarios with headscarves or veils. A value of 1 indicates that a hat is detected, and a value of 0 indicates that no hat is detected.</para>
-            /// <para><b>mask</b>: whether the primary person is wearing a mask. A value of 1 indicates that a mask is detected, and a value of 0 indicates that no mask is detected.</para>
-            /// <para><b>tattoo</b>: whether the primary person has visible tattoos. A value of 1 indicates that visible tattoos are detected, and a value of 0 indicates that no visible tattoos are detected.</para>
-            /// <para><b>smoking</b>: whether the primary person is smoking. A value of 1 indicates that smoking is detected, and a value of 0 indicates that no smoking is detected.</para>
-            /// <para><b>others</b>: whether other people appear in the image besides the primary person. A value of 1 indicates that other people are detected, and a value of 0 indicates that no other people are detected.</para>
-            /// <para><b>env</b>: the environment where the primary person is located, such as an office, factory, hospital, or inside a vehicle. Valid values: office, hospital, factory, vehical, and other.</para>
-            /// <para><b>expression</b>: whether the primary person has an exaggerated expression, which refers to a strong facial expression that is significantly different from a natural or calm state. A value of 1 indicates that an exaggerated expression is detected, and a value of 0 indicates that no exaggerated expression is detected.</para>
-            /// <para><b>age</b>: the actual age in years of the primary person.</para>
+            /// <para><b>gender</b>: The gender of the primary person. A value of 1 indicates male, and 0 indicates female.</para>
+            /// <para><b>glasses</b>: Indicates whether the primary person is wearing glasses. A value of 1 indicates that glasses are detected, and 0 indicates that no glasses are detected.</para>
+            /// <para><b>hat</b>: Indicates whether the primary person is wearing a hat, including a headscarf or veil. A value of 1 indicates that a hat is detected, and 0 indicates that no hat is detected.</para>
+            /// <para><b>mask</b>: Indicates whether the primary person is wearing a mask. A value of 1 indicates that a mask is detected, and 0 indicates that no mask is detected.</para>
+            /// <para><b>tattoo</b>: Indicates whether the primary person has a visible tattoo. A value of 1 indicates that a tattoo is detected, and 0 indicates that no tattoo is detected.</para>
+            /// <para><b>smoking</b>: Indicates whether the primary person is smoking. A value of 1 indicates that smoking is detected, and 0 indicates that no smoking is detected.</para>
+            /// <para><b>others</b>: Indicates whether other people appear in the image besides the primary person. A value of 1 indicates that other people are detected, and 0 indicates that no other people are detected.</para>
+            /// <para><b>env</b>: The environment where the primary person is located, such as an office, factory, hospital, or inside a vehicle. Valid values: office, hospital, factory, vehical, and other.</para>
+            /// <para><b>expression</b>: Indicates whether the primary person has an exaggerated expression, which refers to a strong facial expression that significantly differs from a natural or calm state. A value of 1 indicates that an exaggerated expression is detected, and 0 indicates that no exaggerated expression is detected.</para>
+            /// <para><b>age</b>: The actual age in years of the primary person.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -82,10 +87,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             public string FaceAttributeInfo { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the authentication passed. Valid values:</para>
+            /// <para>Indicates whether the authentication is passed. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Y: Passed.</description></item>
-            /// <item><description>N: Failed.</description></item>
+            /// <item><description>N: Not passed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

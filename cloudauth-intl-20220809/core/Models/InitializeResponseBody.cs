@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The return message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The response result.</para>
+        /// <para>The return result.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             /// <para>The client configuration.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>eyJ6aW1JZCI6ImVkNDZkOWQxZDM************</para>
             /// </summary>
             [NameInMap("ClientCfg")]
             [Validation(Required=false)]
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             /// <summary>
             /// <para>The standard encryption protocol for authentication.</para>
             /// <remarks>
-            /// <para>This field is required for H5 web access when iframe embedded integration is selected.</para>
+            /// <para>This field is required for H5 web access when using embedded iframe integration.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

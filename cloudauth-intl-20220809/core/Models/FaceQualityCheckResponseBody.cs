@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,10 +40,21 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The return result.</para>
+        /// <para>The returned result.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;SubCode&quot;: &quot;200&quot;, &quot;ExtFaceInfo&quot;: &quot;***&quot;, &quot;Passed&quot;: &quot;Y&quot;}</para>
+        /// <para>{
+        ///     &quot;Passed&quot;: &quot;Y&quot;,
+        ///     &quot;ExtFaceInfo&quot;: {
+        ///       &quot;FaceQualityScore&quot;: 74.39,
+        ///       &quot;SharpnessScore&quot;: 79.59,
+        ///       &quot;KaOcclusionScore&quot;: 100,
+        ///       &quot;OcclusionScore&quot;: 99.99,
+        ///       &quot;IlluminationScore&quot;: 79.3
+        ///     },
+        ///     &quot;SubCode&quot;: &quot;200&quot;,
+        ///     &quot;TransactionId&quot;: &quot;shsf35a86887d3c3e9**********&quot;
+        ///   }</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -118,7 +129,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the verification is passed. Valid values:</para>
+            /// <para>Indicates whether the authentication is passed. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Y: Passed.</description></item>
             /// <item><description>N: Failed.</description></item>
@@ -132,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             public string Passed { get; set; }
 
             /// <summary>
-            /// <para>The description of the verification result.</para>
+            /// <para>The description of the authentication result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -142,7 +153,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             public string SubCode { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the verification request.</para>
+            /// <para>The unique identifier of the authentication request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>shsf35a86887d3c3e937a2fed304764e</para>

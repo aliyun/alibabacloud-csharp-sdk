@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 {
     public class AddressVerifyProRequest : TeaModel {
         /// <summary>
+        /// <para>The list of allowed countries and regions. Only PHL (Philippines) is supported.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>PHL</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string AllowedCountry { get; set; }
 
         /// <summary>
+        /// <para>The device token collected by the client SDK.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>Tk9SSUQuMS*****************ZDNmNWY5NzQxOW1o</para>
         /// </summary>
@@ -26,6 +30,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string DeviceToken { get; set; }
 
         /// <summary>
+        /// <para>The product solution to be integrated. Valid values: ADD_VERIFY_PRO.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>ADD_VERIFY_PRO</para>
         /// </summary>

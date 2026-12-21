@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 {
     public class DeepfakeDetectIntlStreamResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code.</para>
+        /// <para>The response code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result information.</para>
+        /// <para>The returned result information.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -63,13 +63,21 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 
             /// <summary>
             /// <para>The risk score map.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{
+            ///  &quot;SuspectPSFace&quot;: &quot;0.9796&quot;,
+            ///  &quot;SuspectRemake&quot;: &quot;0.0000&quot;,
+            ///  &quot;SuspectDeepForgery&quot;: &quot;0.9500&quot;,
+            ///  &quot;SuspectAIGCFace&quot;: &quot;0.0001&quot;
+            ///  }</para>
             /// </summary>
             [NameInMap("RiskScore")]
             [Validation(Required=false)]
             public Dictionary<string, string> RiskScore { get; set; }
 
             /// <summary>
-            /// <para>The risk tags. Multiple tags are separated by commas (,). Valid values:</para>
+            /// <para>The risk tags. Multiple tags are separated by commas (,), including:</para>
             /// <list type="bullet">
             /// <item><description>SuspectDeepForgery: suspected deepfake.</description></item>
             /// <item><description>SuspectPSFace: suspected synthetic attack.</description></item>

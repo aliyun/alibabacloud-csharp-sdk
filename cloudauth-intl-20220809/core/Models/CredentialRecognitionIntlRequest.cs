@@ -15,7 +15,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <b>Example:</b>
         /// <para>{
         ///     &quot;address_rule&quot;: &quot;Includes Adrress Hangzhou***&quot;,
-        ///     &quot;name_rule&quot;: &quot;Includes Name Zhang*&quot;,
+        ///     &quot;name_rule&quot;: &quot;Includes Name  Zhang*&quot;,
         ///     &quot;date_of_issue_rule&quot;: &quot;Whthin 2026.05.20&quot;
         /// }</para>
         /// </summary>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string CheckRuleConfig { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded image. If you use the IdOcrPictureBase64 parameter to pass the Base64-encoded photo, check the photo size and do not pass oversized photos.</para>
+        /// <para>The Base64-encoded image. If you use IdOcrPictureBase64 to pass the photo, check the photo size and do not upload excessively large photos.</para>
         /// 
         /// <b>Example:</b>
         /// <para>base64</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string CredentialOcrPictureBase64 { get; set; }
 
         /// <summary>
-        /// <para>The URL of the image. The URL must be a publicly accessible HTTP or HTTPS link.</para>
+        /// <para>The image URL. The URL must be a publicly accessible HTTP or HTTPS link.</para>
         /// 
         /// <b>Example:</b>
         /// <para>https://***</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>The credential type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>01: transaction credentials, including electronic bills for utilities such as water, electricity, and gas, as well as credit card statements.</description></item>
+        /// <item><description>01: transaction credential, including electronic bill images for utilities and credit cards</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>The material input type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>IMAGE: image. This is the default value.</description></item>
+        /// <item><description>IMAGE: Image. This is the default value.</description></item>
         /// <item><description>PDF: PDF format.</description></item>
         /// </list>
         /// 
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FileInputType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable tampering detection. Valid values:</para>
+        /// <para>Specifies whether to enable tamper detection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: enabled.</description></item>
-        /// <item><description>false: disabled.</description></item>
+        /// <item><description>true: Enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -89,8 +89,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>Specifies whether to enable the quality check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Y: enabled.</description></item>
-        /// <item><description>N: disabled.</description></item>
+        /// <item><description>Y: Enabled.</description></item>
+        /// <item><description>N: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -117,8 +117,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>Specifies whether to enable translation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: disabled.</description></item>
-        /// <item><description>1: enabled.</description></item>
+        /// <item><description>0: Disabled.</description></item>
+        /// <item><description>1: Enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -131,8 +131,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>Specifies whether to enable OCR result standardization. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: disabled.</description></item>
-        /// <item><description>1: enabled.</description></item>
+        /// <item><description>0: Disabled.</description></item>
+        /// <item><description>1: Enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string OcrValueStandard { get; set; }
 
         /// <summary>
-        /// <para>The product solution to be integrated. Valid value: CREDENTIAL_RECOGNITION.</para>
+        /// <para>The product solution to be integrated. Valid values: CREDENTIAL_RECOGNITION.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

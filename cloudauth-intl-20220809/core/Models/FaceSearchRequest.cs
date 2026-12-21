@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 {
     public class FaceSearchRequest : TeaModel {
         /// <summary>
-        /// <para>The codes of the face databases created in the console. You can query up to 10 face databases at a time. Separate multiple face database codes with commas.</para>
+        /// <para>The codes of the face libraries created in the console. You can query up to 10 face libraries at a time. Separate multiple face library codes with commas.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -23,8 +23,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>Specifies whether to enable the face quality check feature. By default, this feature is disabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>N: disabled</description></item>
-        /// <item><description>Y: enabled</description></item>
+        /// <item><description>N: disables the feature.</description></item>
+        /// <item><description>Y: enables the feature.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FaceQualityCheck { get; set; }
 
         /// <summary>
-        /// <para>The custom user identifier defined by the merchant, or other identifiers that can identify the user, such as a phone number or email address. Desensitize or hash this field in advance.</para>
+        /// <para>The custom user ID defined by the merchant, or other user identifiers such as a phone number or email address. Mask or hash this field in advance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ReturnFaces { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload oversized images.</para>
+        /// <para>The Base64-encoded image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.</para>
         /// 
         /// <b>Example:</b>
         /// <para>base64</para>

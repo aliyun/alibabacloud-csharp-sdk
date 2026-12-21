@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string AppQualityCheck { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable authoritative identity verification. This feature currently applies only to second-generation ID cards in the Chinese mainland. This parameter is applicable to IDV products.</para>
+        /// <para>Specifies whether to enable authoritative identity verification. Currently, this feature applies only to the second-generation identity cards of the Chinese mainland. This parameter is applicable to IDV products.</para>
         /// 
         /// <b>Example:</b>
         /// <para>T</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Authorize { get; set; }
 
         /// <summary>
-        /// <para>The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to collect based on the specific document type code. For documents that are not configured, only the front side is collected.</para>
+        /// <para>The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to be captured based on the specific document type code. For documents that are not configured, only the front side is captured.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;BRA01001&quot;:&quot;01&quot;,&quot;BRA01002&quot;:&quot;01,02&quot;}</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string CallbackToken { get; set; }
 
         /// <summary>
-        /// <para>The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls this URL and automatically appends the transactionId, passed, and subcode fields.</para>
+        /// <para>The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically appends the transactionId, passed, and subcode fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.aliyun.com?callbackToken=1000004826&transactionId=shaxxxx&passed=Y&subCode=200">https://www.aliyun.com?callbackToken=1000004826&amp;transactionId=shaxxxx&amp;passed=Y&amp;subCode=200</a></para>
@@ -99,7 +99,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Crop { get; set; }
 
         /// <summary>
-        /// <para>The date of birth on the document, in the YYMMDD format (6 digits). This parameter is required when <b>MRTDInput</b> is set to <b>2</b>.</para>
+        /// <para>The date of birth on the document, in the YYMMDD format (6 digits).</para>
+        /// <para>This parameter is required when <b>MRTDInput</b> is set to <b>2</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>900101</para>
@@ -109,7 +110,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string DateOfBirth { get; set; }
 
         /// <summary>
-        /// <para>The expiration date on the document, in the YYMMDD format (6 digits). This parameter is required when <b>MRTDInput</b> is set to <b>2</b>.</para>
+        /// <para>The expiration date on the document, in the YYMMDD format (6 digits).</para>
+        /// <para>This parameter is required when <b>MRTDInput</b> is set to <b>2</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>301231</para>
@@ -139,7 +141,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string DocNo { get; set; }
 
         /// <summary>
-        /// <para>The custom configuration passed by the customer to specify whether to collect more pages.</para>
+        /// <para>The custom configuration passed by the customer to specify whether to capture more pages.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;OCR_ID_BACK&quot;]</para>
         /// </summary>
         [NameInMap("DocPageConfig")]
         [Validation(Required=false)]
@@ -160,12 +165,12 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string DocScanMode { get; set; }
 
         /// <summary>
-        /// <para>The document type. </para>
+        /// <para>The type of the identity document.</para>
         /// <remarks>
-        /// <para>For the eKYC_PRO and ID_OCR_MAX editions, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr">https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr</a></para>
+        /// <para>For the eKYC_PRO and ID_OCR_MAX solutions, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr">https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr</a></para>
         /// </remarks>
         /// <remarks>
-        /// <para>For the ID_OCR, eKYC, and eYKC_MIN editions, see the document type list in the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7">https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7</a></para>
+        /// <para>For the ID_OCR, eKYC, and eYKC_MIN solutions, see the identity document type list in the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7">https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7</a></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -180,11 +185,11 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <list type="bullet">
         /// <item><description><para>N: No. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para>Y: Yes. During the authentication process, a video of the user&quot;s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.</para>
+        /// <item><description><para>Y: Yes. During the authentication process, a video of the user&quot;s face scanning process (a 1- to 2-second video file) is captured and returned by using the query operation.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.</para>
+        /// <para>Note: Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -195,19 +200,18 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string DocVideo { get; set; }
 
         /// <summary>
-        /// <para>The document number. This parameter is required when <b>MRTDInput</b> is set to <b>2</b>.</para>
+        /// <para>The document number.</para>
+        /// <para>This parameter is required when <b>MRTDInput</b> is set to <b>2</b>.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>610112**********0012</para>
         /// </summary>
         [NameInMap("DocumentNumber")]
         [Validation(Required=false)]
         public string DocumentNumber { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the recognition result page is editable during the document OCR stage. Valid values:</para>
+        /// <para>Specifies whether the recognition result page can be edited during the document OCR phase. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>0</b>: Not editable.</para>
         /// </description></item>
@@ -247,7 +251,11 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ExperienceCode { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return additional face attribute information. Valid values: N: Do not return. This is the default value. Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.</para>
+        /// <para>Specifies whether to return additional face attribute information. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>N: Do not return. This is the default value.</description></item>
+        /// <item><description>Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>N</para>
@@ -257,7 +265,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FaceAttributeCheck { get; set; }
 
         /// <summary>
-        /// <para>The face databases for comparison.</para>
+        /// <para>The face libraries to be compared.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0e0c34a77f</para>
@@ -267,7 +275,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FaceGroupCodes { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded string of the photo. If you choose to pass the face photo by using FacePictureBase64, check the photo size and do not pass an excessively large photo.</para>
+        /// <para>The Base64-encoded string of the photo. If you choose to pass the face photo by using the FacePictureBase64 parameter, check the photo size and do not pass an excessively large photo.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Base64</para>
@@ -287,7 +295,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FacePictureFile { get; set; }
 
         /// <summary>
-        /// <para>The URL of the face photo. The URL must be a publicly accessible HTTP or HTTPS link.</para>
+        /// <para>The URL of the face photo. The URL must be an HTTP or HTTPS link accessible over the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://digital-face-prod8.oss-cn-hangzhou.aliyuncs.com/1669520556530-expo/default/face/20221127114236530_w3kx2e6t.jpg">https://digital-face-prod8.oss-cn-hangzhou.aliyuncs.com/1669520556530-expo/default/face/20221127114236530_w3kx2e6t.jpg</a></para>
@@ -297,7 +305,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FacePictureUrl { get; set; }
 
         /// <summary>
-        /// <para>The face database for registration.</para>
+        /// <para>The face library used for registration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0e0c34a77f</para>
@@ -353,10 +361,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string IdThreshold { get; set; }
 
         /// <summary>
-        /// <para>The forced centering configuration. Specifies whether to intercept the request when an off-center face is detected on the terminal. Valid values:</para>
+        /// <para>The forced centering configuration. Specifies whether to intercept the request when the terminal detects an off-center face. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Y: Intercept. The client prompts the user to scan their face again.</description></item>
-        /// <item><description>N: Do not intercept. This is the default value. The system extracts the largest face from the face scanning screen and sends it to the server for security detection.</description></item>
+        /// <item><description>N: Do not intercept. The system extracts the largest face from the face scanning screen and sends it to the server for security detection. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -377,7 +385,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string LanguageConfig { get; set; }
 
         /// <summary>
-        /// <para>The input source of the MRTD verification parameter. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:</para>
+        /// <para>The input source of the Machine Readable Travel Document (MRTD) verification parameters. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>0</b>: User input.</para>
         /// </description></item>
@@ -395,7 +403,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string MRTDInput { get; set; }
 
         /// <summary>
-        /// <para>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.</para>
+        /// <para>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can contain letters and digits, and must be up to 32 characters in length. Make sure that the value is unique.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a***353888</para>
@@ -425,7 +433,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string MetaInfo { get; set; }
 
         /// <summary>
-        /// <para>The Indonesian phone number. The format must be verified. It must start with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.</para>
+        /// <para>The Indonesian phone number. The format must be verified, starting with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.</para>
         /// <remarks>
         /// <list type="bullet">
         /// <item><description>This field is required only when the Indonesian data source is enabled.</description></item>
@@ -440,17 +448,17 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Mobile { get; set; }
 
         /// <summary>
-        /// <para>The type of liveness detection to perform. Valid values:</para>
+        /// <para>The type of liveness detection to be performed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>LIVENESS</b>: Liveness detection based on blinking. This is the default value.</para>
+        /// <item><description><para><b>LIVENESS</b>: Liveness detection based on blinking actions. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para><b>PHOTINUS_LIVENESS</b>: Dual liveness detection based on blinking and photinus.</para>
+        /// <item><description><para><b>PHOTINUS_LIVENESS</b>: Dual liveness detection based on blinking actions and photinus liveness.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>For supported SDK versions, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/sdk-publishing-record?spm=a2c63.p38356.0.i99">SDK release notes</a>.</description></item>
-        /// <item><description>Dual liveness detection based on photinus is not supported on PCs.</description></item>
+        /// <item><description>For the supported SDK versions for integration, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/sdk-publishing-record?spm=a2c63.p38356.0.i99">SDK release notes</a>.</description></item>
+        /// <item><description>Dual photinus liveness detection is not supported on the PC client.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -462,10 +470,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to intercept the request when multiple faces are detected on the terminal. Valid values:</para>
+        /// <para>Specifies whether to intercept the request when the terminal detects multiple faces. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Y: Intercept. The client prompts the user to scan their face again.</description></item>
-        /// <item><description>N: Do not intercept. This is the default value. The system extracts the largest face from the face scanning screen and sends it to the server for security detection.</description></item>
+        /// <item><description>N: Do not intercept. The system extracts the largest face from the face scanning screen and sends it to the server for security detection. This is the default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -476,7 +484,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string NeedMultiFaceCheck { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable OCR. This parameter is applicable to IDV products.</para>
+        /// <para>Specifies whether to enable optical character recognition (OCR). This parameter is applicable to IDV products.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Y</para>
@@ -486,11 +494,9 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string Ocr { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return additional standardized OCR recognition fields. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>0: No. This is the default value.</description></item>
-        /// <item><description>1: Yes.</description></item>
-        /// </list>
+        /// <para>Specifies whether to return additional standardized format fields for OCR recognition. Valid values:</para>
+        /// <para>0: No. This is the default value.</para>
+        /// <para>1: Yes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -500,15 +506,15 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string OcrValueStandard { get; set; }
 
         /// <summary>
-        /// <para>The configuration of the pages to collect. Separate multiple pages with commas (,). Valid values:</para>
+        /// <para>The configuration of the pages to be captured. Separate multiple pages with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>01</b>: The portrait side of the document.</para>
+        /// <item><description><para><b>01</b>: The portrait side of the identity document.</para>
         /// </description></item>
-        /// <item><description><para><b>01,02</b>: The portrait and back sides of the document.</para>
+        /// <item><description><para><b>01,02</b>: The portrait side and the back side of the identity document.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you set this parameter to 01,02, only Chinese ID cards and Vietnamese ID cards are supported.</para>
+        /// <para>Note: When this value is set to 01,02, only Chinese and Vietnamese identity cards are currently supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -521,15 +527,15 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>Specifies whether to allow degraded processing when compatibility issues occur during mobile H5 authentication. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>url</b>: Allow degradation. This is the default value. The page displays the authentication URL, and the user can copy the URL to open it or switch browsers to continue the authentication.</para>
+        /// <item><description><para><b>url</b>: Degradation is supported. The page displays the authentication URL, and the user can copy the URL to open it or switch to another browser to continue the authentication. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para><b>keep</b>: Do not allow degradation. The system directly returns the error cause and ends the authentication process.</para>
+        /// <item><description><para><b>keep</b>: Degradation is not supported. The system directly returns the error cause and ends the authentication flow.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This switch is not supported on PCs.</description></item>
-        /// <item><description>If the business scenario involves completing authentication in an embedded web page within an app, we recommend that you set this parameter to keep to disable URL degradation.</description></item>
+        /// <item><description>This switch is not supported on the PC client.</description></item>
+        /// <item><description>If your business scenario uses an in-app web page for authentication, we recommend setting this parameter to keep to prevent URL degradation.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -541,9 +547,9 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ProcedurePriority { get; set; }
 
         /// <summary>
-        /// <para>The product edition to integrate. </para>
+        /// <para>The product solution to be integrated.</para>
         /// <remarks>
-        /// <para>Note: For more information, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1">https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1</a></para>
+        /// <para>Note For more information, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1">https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1</a></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -559,9 +565,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <item><description>DOC_FACE: Document verification followed by face verification. This is the default value.</description></item>
         /// <item><description>FACE_DOC: Face verification followed by document verification.</description></item>
         /// </list>
-        /// <remarks>
         /// <para>Note: This parameter is required only when ProductCode is set to KYC_GLOBAL.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>DOC_FACE</para>
@@ -571,7 +575,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ProductFlow { get; set; }
 
         /// <summary>
-        /// <para>The number of duplicate faces returned.</para>
+        /// <para>The number of duplicate faces to be returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -612,10 +616,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 
         /// <summary>
         /// <para>The pattern that represents different security levels of the authentication flow. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>01: Normal pattern. This is the default value.</description></item>
-        /// <item><description>02: safe mode. This is a relatively strict pattern that is active in high-risk scenarios. This parameter is applicable to IDV products.</description></item>
-        /// </list>
+        /// <para>01: Normal pattern. This is the default value.
+        /// 02: safe mode. This is a relatively strict pattern and is active in high-risk scenarios. This parameter is applicable to IDV products.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01</para>
@@ -625,7 +627,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string SecurityLevel { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to display the album upload entry during the document OCR stage. Valid values:</para>
+        /// <para>Specifies whether to display the album upload entry during the document OCR phase. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>1</b>: Display. This is the default value.</para>
         /// </description></item>
@@ -657,7 +659,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ShowGuidePage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to display the recognition result page during the document OCR stage. Valid values:</para>
+        /// <para>Specifies whether to display the recognition result page during the document OCR phase. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>1</b>: Display. This is the default value.</para>
         /// </description></item>
@@ -673,7 +675,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ShowOcrResult { get; set; }
 
         /// <summary>
-        /// <para>The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it through this operation. For more information, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60">Customize IDV UI styles</a>.</para>
+        /// <para>The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it by using this operation. For more information, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60">Customize IDV UI styles</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -698,7 +700,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string TargetFacePicture { get; set; }
 
         /// <summary>
-        /// <para>The file stream of the base face image.</para>
+        /// <para>The file stream of the face photo in the base library.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InputStream</para>
@@ -708,7 +710,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string TargetFacePictureFile { get; set; }
 
         /// <summary>
-        /// <para>The URL of the portrait photo. The URL must be a publicly accessible HTTP or HTTPS link.</para>
+        /// <para>The URL of the portrait photo. The URL must be an HTTP or HTTPS link accessible over the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://www.xxxxx.com/1.jpg">https://www.xxxxx.com/1.jpg</a></para>
@@ -720,7 +722,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>The custom action pool configuration for liveness detection. This parameter is required when Model is set to TEMPLATE.
         /// Configuration rules: Separate multiple action codes with commas (,). Best Practices: We recommend that you include at least one frontal face action (such as blinking) and keep the total number of actions to a maximum of 3.
-        /// Action code lookup table:</para>
+        /// Action lookup table:</para>
         /// <list type="bullet">
         /// <item><description>Blink: 01</description></item>
         /// <item><description>Open Mouth: 02</description></item>
@@ -739,7 +741,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string TemplateConfig { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> The random mode is no longer recommended. This field is deprecated.</para>
+        /// <para><b>[Deprecated]</b> The random mode is no longer recommended, and this field is deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -762,7 +764,11 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string TemplateType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to overwrite the existing face with the current face if MerchantUserId already exists during automatic registration. Valid values: Y: Overwrite. N: Do not overwrite and return a message indicating that the UserId already exists.</para>
+        /// <para>Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Y: Overwrite.</description></item>
+        /// <item><description>N: Do not overwrite, and return a message indicating that the UserId already exists.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>N</para>

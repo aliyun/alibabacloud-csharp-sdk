@@ -14,9 +14,9 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// 
         /// <b>Example:</b>
         /// <para>{
-        ///     &quot;address_rule&quot;: &quot;Includes Adrress Hangzhou***&quot;,
-        ///     &quot;name_rule&quot;: &quot;Includes Name  Zhang*&quot;,
-        ///     &quot;date_of_issue_rule&quot;: &quot;Whthin 2026.05.20&quot;
+        ///     &quot;address_rule&quot;: &quot;Includes Address Hangzhou***&quot;,
+        ///     &quot;name_rule&quot;: &quot;Includes Name Zhang*&quot;,
+        ///     &quot;date_of_issue_rule&quot;: &quot;Within 2026.05.20&quot;
         /// }</para>
         /// </summary>
         [NameInMap("CheckRuleConfig")]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string CheckRuleConfig { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded image. If you choose this method to upload the image, check the image size and do not upload an excessively large image.</para>
+        /// <para>The Base64-encoded image. If you choose to pass the photo in this way, check the photo size and do not pass an excessively large photo.</para>
         /// 
         /// <b>Example:</b>
         /// <para>base64</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string CredentialOcrPictureBase64 { get; set; }
 
         /// <summary>
-        /// <para>The image URL, which must be a publicly accessible HTTP or HTTPS link.</para>
+        /// <para>The image URL, which must be an HTTP or HTTPS link accessible over the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>https://***</para>
@@ -89,7 +89,11 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FraudCheck { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable quality detection. Valid values: Y: Enabled. N: Disabled.</para>
+        /// <para>Specifies whether to enable quality check. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>Y: Enabled.</description></item>
+        /// <item><description>N: Disabled.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Y</para>
@@ -99,7 +103,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string IdQuality { get; set; }
 
         /// <summary>
-        /// <para>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The identifier can be up to 32 characters in length and can contain letters and digits. Make sure that the identifier is unique.</para>
+        /// <para>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -124,7 +128,11 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string OcrArea { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable translation. Valid values: 0: Disabled. 1: Enabled.</para>
+        /// <para>Specifies whether to enable translation. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Disabled.</description></item>
+        /// <item><description>1: Enabled.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -134,7 +142,11 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string OcrTranslation { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable OCR result standardization. Valid values: 0: Disabled. 1: Enabled.</para>
+        /// <para>Specifies whether to enable OCR result standardization. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>0: Disabled.</description></item>
+        /// <item><description>1: Enabled.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -155,7 +167,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The custom authentication scene ID, which is used to query related records in the console. The ID can be up to 10 characters in length and can contain letters, digits, and underscores (_).</para>
+        /// <para>The custom authentication scene ID, which is used to query related records by entering this scene ID in the console. The value can be up to 10 characters in length and can contain letters, digits, and underscores.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

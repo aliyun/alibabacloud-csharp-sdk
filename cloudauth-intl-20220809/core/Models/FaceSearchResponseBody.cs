@@ -43,7 +43,18 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <para>The returned result.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;SubCode&quot;: &quot;200&quot;, &quot;ExtFaceInfo&quot;: &quot;***&quot;, &quot;Passed&quot;: &quot;Y&quot;}</para>
+        /// <para>{
+        ///     &quot;Passed&quot;: &quot;Y&quot;,
+        ///     &quot;ExtFaceInfo&quot;: {
+        ///       &quot;FaceQualityScore&quot;: 74.39,
+        ///       &quot;SharpnessScore&quot;: 79.59,
+        ///       &quot;KaOcclusionScore&quot;: 100,
+        ///       &quot;OcclusionScore&quot;: 99.99,
+        ///       &quot;IlluminationScore&quot;: 79.3
+        ///     },
+        ///     &quot;SubCode&quot;: &quot;200&quot;,
+        ///     &quot;TransactionId&quot;: &quot;hksb7ba1b28130d24e015d694361****&quot;
+        ///   }</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -51,9 +62,9 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public class FaceSearchResponseBodyResult : TeaModel {
             /// <summary>
             /// <para>The duplicate face search result. This parameter is returned when a similar face is retrieved.</para>
-            /// <para>The following fields are returned:</para>
+            /// <para>The returned fields are defined as follows:</para>
             /// <list type="bullet">
-            /// <item><description>faceGroupCode: the code of the face database to which the similar face belongs.</description></item>
+            /// <item><description>faceGroupCode: the code of the face library to which the similar face belongs.</description></item>
             /// <item><description>faceId: the ID of the similar face.</description></item>
             /// <item><description>merchantUserId: the unique user ID of the similar face.</description></item>
             /// <item><description>score: the similarity score of the similar face.</description></item>
@@ -141,10 +152,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the authentication is passed. Valid values:</para>
+            /// <para>Indicates whether the authentication is passed.</para>
             /// <list type="bullet">
-            /// <item><description>Y: passed</description></item>
-            /// <item><description>N: failed</description></item>
+            /// <item><description>Y: passed.</description></item>
+            /// <item><description>N: not passed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

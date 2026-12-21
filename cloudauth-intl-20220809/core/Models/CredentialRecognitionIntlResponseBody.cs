@@ -72,8 +72,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             /// <summary>
             /// <para>The extraction result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>S: success.</description></item>
-            /// <item><description>F: failure.</description></item>
+            /// <item><description>S: Success.</description></item>
+            /// <item><description>F: Failure.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

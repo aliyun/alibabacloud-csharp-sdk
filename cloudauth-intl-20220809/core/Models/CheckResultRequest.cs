@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <para>The additional information to return.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>{&quot;extInfo&quot;:&quot;****&quot;}</para>
         /// </summary>
         [NameInMap("ExtraImageControlList")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string IsReturnImage { get; set; }
 
         /// <summary>
-        /// <para>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the identifier is unique.</para>
+        /// <para>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.</para>
         /// 
         /// <b>Example:</b>
         /// <para>djs20d***9-dsskc</para>

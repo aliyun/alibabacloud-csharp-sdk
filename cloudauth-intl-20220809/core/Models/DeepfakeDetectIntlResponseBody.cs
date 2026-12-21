@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result information.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("ResultObject")]
         [Validation(Required=false)]
@@ -63,6 +63,14 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 
             /// <summary>
             /// <para>The map of risk scores.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{
+            ///  &quot;SuspectPSFace&quot;: &quot;0.9796&quot;,
+            ///  &quot;SuspectRemake&quot;: &quot;0.0000&quot;,
+            ///  &quot;SuspectDeepForgery&quot;: &quot;0.9500&quot;,
+            ///  &quot;SuspectAIGCFace&quot;: &quot;0.0001&quot;
+            ///  }</para>
             /// </summary>
             [NameInMap("RiskScore")]
             [Validation(Required=false)]
@@ -75,7 +83,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             /// <item><description><b>SuspectPSFace</b>: Suspected synthetic attack.  </description></item>
             /// <item><description><b>SuspectWarterMark</b>: Suspected watermark.  </description></item>
             /// <item><description><b>SuspectTemple</b>: Suspected template attack.  </description></item>
-            /// <item><description><b>SuspectAIGCFace</b>: Suspected AIGC-generated face.  </description></item>
+            /// <item><description><b>SuspectAIGCFace</b>: Suspected AI-generated face.  </description></item>
             /// <item><description><b>SuspectRemake</b>: Suspected recaptured face.</description></item>
             /// </list>
             /// 
@@ -86,6 +94,12 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             [Validation(Required=false)]
             public string RiskTag { get; set; }
 
+            /// <summary>
+            /// <para>The unique identifier of the authentication request.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>hksb7ba1b28130d24e015d69********</para>
+            /// </summary>
             [NameInMap("TransactionId")]
             [Validation(Required=false)]
             public string TransactionId { get; set; }

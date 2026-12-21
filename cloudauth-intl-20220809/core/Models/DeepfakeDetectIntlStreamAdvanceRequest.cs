@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FaceBase64 { get; set; }
 
         /// <summary>
-        /// <para>The input stream of the image.</para>
+        /// <para>The file stream of the face image.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>InputStream</para>
         /// </summary>
         [NameInMap("FaceFile")]
         [Validation(Required=false)]
@@ -34,10 +32,11 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <summary>
         /// <para>The input type of the face material. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>IMAGE: face image. This is the default value.</description></item>
+        /// <item><description>IMAGE (default): face image.</description></item>
         /// <item><description>VIDEO: face video.</description></item>
         /// </list>
-        /// <para>Note: Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.</para>
+        /// <para>Note
+        /// Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>IMAGE</para>
@@ -57,7 +56,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string FaceUrl { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters consist of a custom merchant abbreviation, the middle part can contain a time period, and the latter part can be a random or incremental sequence.</para>
+        /// <para>The unique identifier of the merchant request. The value is a 32-character alphanumeric string.</para>
+        /// <para>The prefix consists of a custom merchant abbreviation, the middle part can contain a timestamp, and the suffix can be a random or incremental sequence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e0c34a***353888</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string MerchantBizId { get; set; }
 
         /// <summary>
-        /// <para>The product solution to be integrated. Valid values: FACE_DEEPFAKE.</para>
+        /// <para>The product solution to integrate. Valid value: FACE_DEEPFAKE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FACE_DEEPFAKE</para>
@@ -77,7 +77,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>The custom authentication scenario ID, which is used to query related records by entering this scenario ID in the console. The value must be 10 characters in length and can contain letters, digits, and underscores.</para>
+        /// <para>The custom authentication scene ID. You can use this ID to query related records in the console.</para>
+        /// <para>The value must be a 10-character string that consists of letters, digits, and underscores.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123****123</para>

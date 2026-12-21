@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 {
     public class FaceQualityCheckRequest : TeaModel {
         /// <summary>
-        /// <para>The custom user ID or other identifier that can identify a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.</para>
+        /// <para>The custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, such as by hashing the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string MerchantUserId { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded string of the image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.</para>
+        /// <para>The Base64-encoded string of the photo. If you use Base64 encoding to pass the face photo, check the photo size and do not upload excessively large photos.</para>
         /// 
         /// <b>Example:</b>
         /// <para>base64</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string SourceFacePicture { get; set; }
 
         /// <summary>
-        /// <para>The file stream of the face image.</para>
+        /// <para>The face image file transmitted as a file stream.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InputStream</para>

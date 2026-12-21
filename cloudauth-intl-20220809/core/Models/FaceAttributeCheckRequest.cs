@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
 {
     public class FaceAttributeCheckRequest : TeaModel {
         /// <summary>
-        /// <para>The custom user ID or another identifier that identifies a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.</para>
+        /// <para>The custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, for example, by hashing the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456789</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string MerchantUserId { get; set; }
 
         /// <summary>
-        /// <para>The Base64-encoded image. If you pass the face image by using Base64 encoding, check the image size and do not pass oversized images.</para>
+        /// <para>The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload an excessively large image.</para>
         /// 
         /// <b>Example:</b>
         /// <para>base64</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string SourceFacePicture { get; set; }
 
         /// <summary>
-        /// <para>The portrait image, transmitted as a file stream.</para>
+        /// <para>The face image transmitted as a file stream.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InputStream</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         public string SourceFacePictureFile { get; set; }
 
         /// <summary>
-        /// <para>The URL of the portrait image, which must be an HTTP or HTTPS link accessible over the Internet.</para>
+        /// <para>The URL of the face image. The URL must be a publicly accessible HTTP or HTTPS link.</para>
         /// 
         /// <b>Example:</b>
         /// <para>https://***face1.jpeg</para>

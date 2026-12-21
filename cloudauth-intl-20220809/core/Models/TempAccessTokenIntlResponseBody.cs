@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             /// <para>The AccessKey ID of the temporary credential for file upload.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>LTAI***************</para>
             /// </summary>
             [NameInMap("AccessKeyId")]
             [Validation(Required=false)]
             public string AccessKeyId { get; set; }
 
             /// <summary>
-            /// <para>The AccessKey Secret of the temporary credential.</para>
+            /// <para>The temporary authorization secret.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3hxuRpEJ3Jv2Rtzyg4HooFCYqps762XcNtzhn19wQymk</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
             /// <para>The security token of the temporary credential for file upload.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>CAISzgJ1q6Ft5B********************</para>
             /// </summary>
             [NameInMap("SecurityToken")]
             [Validation(Required=false)]
