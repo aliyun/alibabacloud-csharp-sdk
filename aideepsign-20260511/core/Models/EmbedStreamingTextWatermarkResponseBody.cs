@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class EmbedStreamingTextWatermarkResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. A value of &quot;OK&quot; is returned if the request is successful.</para>
+        /// <para>The business error code. &quot;OK&quot; is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The cumulative watermarked body text, encoded in Base64. Use this text to completely replace the published text.</para>
+        /// <para>The cumulative watermarked body text, encoded in Base64. Use this value to entirely replace the published text.</para>
         /// 
         /// <b>Example:</b>
         /// <para>...</para>

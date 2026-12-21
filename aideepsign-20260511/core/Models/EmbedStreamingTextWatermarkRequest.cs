@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class EmbedStreamingTextWatermarkRequest : TeaModel {
         /// <summary>
-        /// <para>The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and <c>ReasoningContent</c> must be non-empty. The total size of all decoded text must not exceed 256 KiB.</para>
+        /// <para>The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and ReasoningContent must be non-empty. The total size of all decoded text must be less than or equal to 256 KiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5paH5q2j...</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public long? ContentCommittedBytes { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the current frame is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.</para>
+        /// <para>Specifies whether this is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? IsFinal { get; set; }
 
         /// <summary>
-        /// <para>The prompt, encoded in Base64. The size must not exceed 64 KiB. The value must be identical to that of the first frame in every subsequent frame.</para>
+        /// <para>The prompt, encoded in Base64. The size must be less than or equal to 64 KiB. The value must be identical to the first frame in every subsequent frame.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6K+35L2c...</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Prompt { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the reasoning channel was finalized in the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.</para>
+        /// <para>The reasoning finalization flag from the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -80,7 +80,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ReasoningContent { get; set; }
 
         /// <summary>
-        /// <para>The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must not exceed 260 KiB.</para>
+        /// <para>The optional custom subkey. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If you do not specify this parameter, the server automatically assigns a key based on the tenant. You must use the same key for embedding and extraction to successfully detect the watermark.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>my-team-key-01</para>
+        /// </summary>
+        [NameInMap("Subkey")]
+        [Validation(Required=false)]
+        public string Subkey { get; set; }
+
+        /// <summary>
+        /// <para>The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must be less than or equal to 260 KiB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>...</para>

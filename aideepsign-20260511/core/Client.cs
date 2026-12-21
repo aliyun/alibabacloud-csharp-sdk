@@ -3010,19 +3010,19 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
+        /// <para>Embeds invisible watermarks into the Content and ReasoningContent channels synchronously in a single call. The Prompt channel is not a watermark embedding target and serves only as auxiliary context for embedding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at once, and embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>At least one non-empty text channel must be provided, and the total decoded bytes across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions, and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
-        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <item><description>The Prompt channel only participates in the embedding process and is not echoed in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermark products from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
@@ -3036,14 +3036,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>Text is fully generated, content and reasoning need separate embedding, prompt serves as auxiliary context</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. The total decoded size of the three channels ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>Text is being generated in a streaming manner, requiring watermark embedding during generation</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. History and cursors are managed by the caller. Cumulative decoded size ≤ 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3054,14 +3054,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to per-frame latency where text must be published as it is generated. The trade-off is that the caller must manage inter-frame history and cursors.</description></item>
+        /// <item><description>The embedding result for the same content is consistent across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
+        /// <item><description>For longer texts (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
+        /// <item><description>The watermark content is fixed and generated by the server. Users cannot customize it.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3091,6 +3091,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             {
                 query["ReasoningContent"] = request.ReasoningContent;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -3112,19 +3116,19 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
+        /// <para>Embeds invisible watermarks into the Content and ReasoningContent channels synchronously in a single call. The Prompt channel is not a watermark embedding target and serves only as auxiliary context for embedding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at once, and embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>At least one non-empty text channel must be provided, and the total decoded bytes across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions, and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
-        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <item><description>The Prompt channel only participates in the embedding process and is not echoed in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermark products from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
@@ -3138,14 +3142,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>Text is fully generated, content and reasoning need separate embedding, prompt serves as auxiliary context</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. The total decoded size of the three channels ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>Text is being generated in a streaming manner, requiring watermark embedding during generation</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. History and cursors are managed by the caller. Cumulative decoded size ≤ 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3156,14 +3160,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to per-frame latency where text must be published as it is generated. The trade-off is that the caller must manage inter-frame history and cursors.</description></item>
+        /// <item><description>The embedding result for the same content is consistent across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
+        /// <item><description>For longer texts (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
+        /// <item><description>The watermark content is fixed and generated by the server. Users cannot customize it.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3193,6 +3197,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             {
                 query["ReasoningContent"] = request.ReasoningContent;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -3214,19 +3222,19 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
+        /// <para>Embeds invisible watermarks into the Content and ReasoningContent channels synchronously in a single call. The Prompt channel is not a watermark embedding target and serves only as auxiliary context for embedding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at once, and embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>At least one non-empty text channel must be provided, and the total decoded bytes across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions, and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
-        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <item><description>The Prompt channel only participates in the embedding process and is not echoed in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermark products from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
@@ -3240,14 +3248,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>Text is fully generated, content and reasoning need separate embedding, prompt serves as auxiliary context</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. The total decoded size of the three channels ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>Text is being generated in a streaming manner, requiring watermark embedding during generation</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. History and cursors are managed by the caller. Cumulative decoded size ≤ 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3258,14 +3266,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to per-frame latency where text must be published as it is generated. The trade-off is that the caller must manage inter-frame history and cursors.</description></item>
+        /// <item><description>The embedding result for the same content is consistent across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
+        /// <item><description>For longer texts (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
+        /// <item><description>The watermark content is fixed and generated by the server. Users cannot customize it.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3284,19 +3292,19 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
+        /// <para>Embeds invisible watermarks into the Content and ReasoningContent channels synchronously in a single call. The Prompt channel is not a watermark embedding target and serves only as auxiliary context for embedding.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at once, and embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>At least one non-empty text channel must be provided, and the total decoded bytes across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions, and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
-        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <item><description>The Prompt channel only participates in the embedding process and is not echoed in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermark products from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
@@ -3310,14 +3318,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>Text is fully generated, content and reasoning need separate embedding, prompt serves as auxiliary context</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. The total decoded size of the three channels ≤ 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>Text is being generated in a streaming manner, requiring watermark embedding during generation</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. History and cursors are managed by the caller. Cumulative decoded size ≤ 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3328,14 +3336,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to per-frame latency where text must be published as it is generated. The trade-off is that the caller must manage inter-frame history and cursors.</description></item>
+        /// <item><description>The embedding result for the same content is consistent across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
         /// </ol>
         /// <list type="bullet">
-        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
+        /// <item><description>For longer texts (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
+        /// <item><description>The watermark content is fixed and generated by the server. Users cannot customize it.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3354,22 +3362,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
+        /// <para>Embeds invisible watermarks frame by frame into the text of streaming output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
-        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>This operation embeds invisible watermarks frame by frame into the text of streaming output, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless: there is no task_id. The client that invokes the operation must store and pass back the historical output and cursors required for frame connection in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point via synchronization.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not currently supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 validity after decoding.</description></item>
         /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The Content field in the response is the cumulative watermarked full text. Replace the published text entirely with this value. Do not append it, because appending causes exponential expansion.</description></item>
         /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
+        /// <item><description>Fetch: After streaming output ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming output limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3415,6 +3423,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             {
                 query["ReasoningContent"] = request.ReasoningContent;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WatermarkedContent))
             {
                 query["WatermarkedContent"] = request.WatermarkedContent;
@@ -3444,22 +3456,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
+        /// <para>Embeds invisible watermarks frame by frame into the text of streaming output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
-        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>This operation embeds invisible watermarks frame by frame into the text of streaming output, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless: there is no task_id. The client that invokes the operation must store and pass back the historical output and cursors required for frame connection in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point via synchronization.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not currently supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 validity after decoding.</description></item>
         /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The Content field in the response is the cumulative watermarked full text. Replace the published text entirely with this value. Do not append it, because appending causes exponential expansion.</description></item>
         /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
+        /// <item><description>Fetch: After streaming output ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming output limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3505,6 +3517,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             {
                 query["ReasoningContent"] = request.ReasoningContent;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WatermarkedContent))
             {
                 query["WatermarkedContent"] = request.WatermarkedContent;
@@ -3534,22 +3550,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
+        /// <para>Embeds invisible watermarks frame by frame into the text of streaming output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
-        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>This operation embeds invisible watermarks frame by frame into the text of streaming output, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless: there is no task_id. The client that invokes the operation must store and pass back the historical output and cursors required for frame connection in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point via synchronization.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not currently supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 validity after decoding.</description></item>
         /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The Content field in the response is the cumulative watermarked full text. Replace the published text entirely with this value. Do not append it, because appending causes exponential expansion.</description></item>
         /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
+        /// <item><description>Fetch: After streaming output ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming output limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3568,22 +3584,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
+        /// <para>Embeds invisible watermarks frame by frame into the text of streaming output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
-        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>This operation embeds invisible watermarks frame by frame into the text of streaming output, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless: there is no task_id. The client that invokes the operation must store and pass back the historical output and cursors required for frame connection in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point via synchronization.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not currently supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 validity after decoding.</description></item>
         /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The Content field in the response is the cumulative watermarked full text. Replace the published text entirely with this value. Do not append it, because appending causes exponential expansion.</description></item>
         /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
+        /// <item><description>Fetch: After streaming output ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming output limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3611,32 +3627,32 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, Watermarked is set to false.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
-        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
         /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
-        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// The EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark operations belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
-        /// <th>API operation</th>
+        /// <th>Operation</th>
         /// <th>Key features</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Text is fully generated, single body channel</td>
+        /// <td>The text is fully generated with a single content channel.</td>
         /// <td>EmbedTextWatermark</td>
-        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// <td>Returns the full watermarked text in a single request. The decoded size is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>The text is fully generated. The content and reasoning need to be embedded separately, and the prompt serves as auxiliary context.</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt is not embedded and has no output parameters. The total decoded size of the three channels is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>The text is generated in a streaming manner and needs to be published with watermarks as it is generated.</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// <td>Submits the accumulated original text frame by frame. The server is stateless. The caller manages the history and cursor. The total decoded size is up to 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3647,9 +3663,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing while generating. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across the single-channel and multi-channel operations. The choice depends only on whether channel-specific outputs are required.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -3670,6 +3686,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
             {
                 query["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -3701,32 +3721,32 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, Watermarked is set to false.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
-        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
         /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
-        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// The EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark operations belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
-        /// <th>API operation</th>
+        /// <th>Operation</th>
         /// <th>Key features</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Text is fully generated, single body channel</td>
+        /// <td>The text is fully generated with a single content channel.</td>
         /// <td>EmbedTextWatermark</td>
-        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// <td>Returns the full watermarked text in a single request. The decoded size is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>The text is fully generated. The content and reasoning need to be embedded separately, and the prompt serves as auxiliary context.</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt is not embedded and has no output parameters. The total decoded size of the three channels is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>The text is generated in a streaming manner and needs to be published with watermarks as it is generated.</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// <td>Submits the accumulated original text frame by frame. The server is stateless. The caller manages the history and cursor. The total decoded size is up to 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3737,9 +3757,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing while generating. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across the single-channel and multi-channel operations. The choice depends only on whether channel-specific outputs are required.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -3760,6 +3780,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
             {
                 query["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -3791,32 +3815,32 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, Watermarked is set to false.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
-        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
         /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
-        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// The EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark operations belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
-        /// <th>API operation</th>
+        /// <th>Operation</th>
         /// <th>Key features</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Text is fully generated, single body channel</td>
+        /// <td>The text is fully generated with a single content channel.</td>
         /// <td>EmbedTextWatermark</td>
-        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// <td>Returns the full watermarked text in a single request. The decoded size is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>The text is fully generated. The content and reasoning need to be embedded separately, and the prompt serves as auxiliary context.</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt is not embedded and has no output parameters. The total decoded size of the three channels is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>The text is generated in a streaming manner and needs to be published with watermarks as it is generated.</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// <td>Submits the accumulated original text frame by frame. The server is stateless. The caller manages the history and cursor. The total decoded size is up to 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3827,9 +3851,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing while generating. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across the single-channel and multi-channel operations. The choice depends only on whether channel-specific outputs are required.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -3857,32 +3881,32 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, Watermarked is set to false.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
-        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
         /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
-        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// The EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark operations belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
         /// <thead>
         /// <tr>
         /// <th>Scenario</th>
-        /// <th>API operation</th>
+        /// <th>Operation</th>
         /// <th>Key features</th>
         /// </tr>
         /// </thead>
         /// <tbody><tr>
-        /// <td>Text is fully generated, single body channel</td>
+        /// <td>The text is fully generated with a single content channel.</td>
         /// <td>EmbedTextWatermark</td>
-        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// <td>Returns the full watermarked text in a single request. The decoded size is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>The text is fully generated. The content and reasoning need to be embedded separately, and the prompt serves as auxiliary context.</td>
         /// <td>EmbedMultiChannelTextWatermark</td>
-        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt is not embedded and has no output parameters. The total decoded size of the three channels is up to 64 KiB.</td>
         /// </tr>
         /// <tr>
-        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>The text is generated in a streaming manner and needs to be published with watermarks as it is generated.</td>
         /// <td>EmbedStreamingTextWatermark</td>
-        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// <td>Submits the accumulated original text frame by frame. The server is stateless. The caller manages the history and cursor. The total decoded size is up to 256 KiB.</td>
         /// </tr>
         /// <tr>
         /// <td>Selection guidelines:</td>
@@ -3893,9 +3917,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </description></item>
         /// </list>
         /// <ol>
-        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
-        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
-        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing while generating. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across the single-channel and multi-channel operations. The choice depends only on whether channel-specific outputs are required.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -3914,20 +3938,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
+        /// <para>Synchronously detects whether text contains a blind text watermark for a specified account and provides detailed hit information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a piece of text contains a blind text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format. The decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>Watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large text close to the size limit. Set a reasonable timeout on the client.</description></item>
+        /// <item><description>When <c>Detected=false</c> and the request succeeds, it indicates that no watermark was detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional <c>FromStart</c> parameter specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3948,6 +3972,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromStart))
             {
                 query["FromStart"] = request.FromStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
             {
@@ -3974,20 +4002,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
+        /// <para>Synchronously detects whether text contains a blind text watermark for a specified account and provides detailed hit information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a piece of text contains a blind text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format. The decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>Watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large text close to the size limit. Set a reasonable timeout on the client.</description></item>
+        /// <item><description>When <c>Detected=false</c> and the request succeeds, it indicates that no watermark was detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional <c>FromStart</c> parameter specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4008,6 +4036,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromStart))
             {
                 query["FromStart"] = request.FromStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Subkey))
+            {
+                query["Subkey"] = request.Subkey;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
             {
@@ -4034,20 +4066,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
+        /// <para>Synchronously detects whether text contains a blind text watermark for a specified account and provides detailed hit information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a piece of text contains a blind text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format. The decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>Watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large text close to the size limit. Set a reasonable timeout on the client.</description></item>
+        /// <item><description>When <c>Detected=false</c> and the request succeeds, it indicates that no watermark was detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional <c>FromStart</c> parameter specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4066,20 +4098,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
+        /// <para>Synchronously detects whether text contains a blind text watermark for a specified account and provides detailed hit information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a piece of text contains a blind text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
-        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format. The decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>Watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large text close to the size limit. Set a reasonable timeout on the client.</description></item>
+        /// <item><description>When <c>Detected=false</c> and the request succeeds, it indicates that no watermark was detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional <c>FromStart</c> parameter specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 

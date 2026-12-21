@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class EmbedTextWatermarkResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. &quot;OK&quot; is returned if the request is successful.</para>
+        /// <para>The business error code. OK is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The number of input bytes confirmed as committed by the algorithm.</para>
+        /// <para>The number of input bytes committed by the algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2048</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public long? CommittedBytes { get; set; }
 
         /// <summary>
-        /// <para>The text with the embedded watermark, encoded in Base64 UTF-8. This can be directly passed as the Text parameter to ExtractTextWatermark. You must decode it before publishing.</para>
+        /// <para>The text with the embedded watermark, encoded in Base64 UTF-8. This can be directly passed as the Text parameter to ExtractTextWatermark. The text must be decoded before publishing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5paH5q2j...</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request-level description or error cause. For extraction operations, this provides the determination description upon success.</para>
+        /// <para>The request-level description or error cause. For extraction operations, this indicates the determination description when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short to provide sufficient embedding positions. This is not a failure.</para>
+        /// <para>Indicates whether the watermark is actually embedded. A value of false indicates that the text is too short and is returned as-is, which is not a failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class ExtractTextWatermarkResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the request is successful. &quot;OK&quot; is returned if the request is successful.</para>
+        /// <para>Indicates whether the request is successful. The value OK is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>

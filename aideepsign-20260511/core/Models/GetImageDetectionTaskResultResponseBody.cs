@@ -341,7 +341,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
             /// <para>The metadata AI identifier. This parameter is always returned.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>高风险</para>
+            /// <para>high risk</para>
             /// </summary>
             [NameInMap("MetadataAiFlag")]
             [Validation(Required=false)]
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
             /// <para><b>Determination result</b>. This parameter is always returned.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>高风险</para>
+            /// <para>high risk</para>
             /// </summary>
             [NameInMap("RiskLevel")]
             [Validation(Required=false)]

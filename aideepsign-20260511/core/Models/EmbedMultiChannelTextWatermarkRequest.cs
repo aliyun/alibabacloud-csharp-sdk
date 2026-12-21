@@ -39,6 +39,16 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         [Validation(Required=false)]
         public string ReasoningContent { get; set; }
 
+        /// <summary>
+        /// <para>The optional custom key, which must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to successfully detect the watermark.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>my-team-key-01</para>
+        /// </summary>
+        [NameInMap("Subkey")]
+        [Validation(Required=false)]
+        public string Subkey { get; set; }
+
     }
 
 }
