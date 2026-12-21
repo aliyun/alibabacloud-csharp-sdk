@@ -37,6 +37,16 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public List<ListUserInvitationCodesResponseBodyData> Data { get; set; }
         public class ListUserInvitationCodesResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>企业 AD 域名；便捷账号为空。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>corp.example.com</para>
+            /// </summary>
+            [NameInMap("AdDomain")]
+            [Validation(Required=false)]
+            public string AdDomain { get; set; }
+
+            /// <summary>
             /// <para>The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.</para>
             /// 
             /// <b>Example:</b>
@@ -145,6 +155,16 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             [NameInMap("UserName")]
             [Validation(Required=false)]
             public string UserName { get; set; }
+
+            /// <summary>
+            /// <para>账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>AD</para>
+            /// </summary>
+            [NameInMap("UserType")]
+            [Validation(Required=false)]
+            public string UserType { get; set; }
 
             /// <summary>
             /// <para>The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.</para>

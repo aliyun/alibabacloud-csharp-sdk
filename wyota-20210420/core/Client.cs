@@ -1554,6 +1554,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AdDomain))
+            {
+                body["AdDomain"] = request.AdDomain;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
             {
                 body["EndUserId"] = request.EndUserId;
@@ -1565,6 +1569,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
             {
                 body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserType))
+            {
+                body["UserType"] = request.UserType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ValidityMinutes))
             {
@@ -1623,6 +1631,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AdDomain))
+            {
+                body["AdDomain"] = request.AdDomain;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
             {
                 body["EndUserId"] = request.EndUserId;
@@ -1634,6 +1646,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
             {
                 body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserType))
+            {
+                body["UserType"] = request.UserType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ValidityMinutes))
             {
@@ -4436,6 +4452,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AdDomain))
+            {
+                body["AdDomain"] = request.AdDomain;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
             {
                 body["EndUserId"] = request.EndUserId;
@@ -4467,6 +4487,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserName))
             {
                 body["UserName"] = request.UserName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserType))
+            {
+                body["UserType"] = request.UserType;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -4511,6 +4535,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AdDomain))
+            {
+                body["AdDomain"] = request.AdDomain;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserId))
             {
                 body["EndUserId"] = request.EndUserId;
@@ -4542,6 +4570,10 @@ namespace AlibabaCloud.SDK.Wyota20210420
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserName))
             {
                 body["UserName"] = request.UserName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserType))
+            {
+                body["UserType"] = request.UserType;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -4762,7 +4794,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// <para>Modifies the egress mode of a single P2P desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4812,7 +4844,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// <para>Modifies the egress mode of a single P2P desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4862,7 +4894,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// <para>Modifies the egress mode of a single P2P desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4880,7 +4912,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the P2P single-desktop egress mode.</para>
+        /// <para>Modifies the egress mode of a single P2P desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">

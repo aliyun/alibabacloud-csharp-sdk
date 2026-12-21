@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class ListUserInvitationCodesRequest : TeaModel {
         /// <summary>
+        /// <para>按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>corp.example.com</para>
+        /// </summary>
+        [NameInMap("AdDomain")]
+        [Validation(Required=false)]
+        public string AdDomain { get; set; }
+
+        /// <summary>
         /// <para>The user logon name. Queries all matching records of the user by exact match of the logon name.</para>
         /// 
         /// <b>Example:</b>
@@ -88,6 +98,16 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         [NameInMap("UserName")]
         [Validation(Required=false)]
         public string UserName { get; set; }
+
+        /// <summary>
+        /// <para>按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>AD</para>
+        /// </summary>
+        [NameInMap("UserType")]
+        [Validation(Required=false)]
+        public string UserType { get; set; }
 
     }
 

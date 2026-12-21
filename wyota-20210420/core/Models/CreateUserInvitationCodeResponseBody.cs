@@ -27,6 +27,16 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public List<CreateUserInvitationCodeResponseBodyData> Data { get; set; }
         public class CreateUserInvitationCodeResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>企业 AD 域名；便捷账号为空。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>corp.example.com</para>
+            /// </summary>
+            [NameInMap("AdDomain")]
+            [Validation(Required=false)]
+            public string AdDomain { get; set; }
+
+            /// <summary>
             /// <para>The binding time when the terminal uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.</para>
             /// 
             /// <b>Example:</b>
@@ -132,6 +142,16 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
             [NameInMap("UserName")]
             [Validation(Required=false)]
             public string UserName { get; set; }
+
+            /// <summary>
+            /// <para>账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>AD</para>
+            /// </summary>
+            [NameInMap("UserType")]
+            [Validation(Required=false)]
+            public string UserType { get; set; }
 
             /// <summary>
             /// <para>The UUID of the terminal that uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.</para>

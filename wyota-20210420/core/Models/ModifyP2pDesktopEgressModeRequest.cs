@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string DesktopId { get; set; }
 
         /// <summary>
-        /// <para>The P2P single-desktop egress mode. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).</para>
+        /// <para>The egress mode for a single P2P desktop. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
