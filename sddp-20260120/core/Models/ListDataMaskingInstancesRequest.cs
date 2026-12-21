@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string ColumnName { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current query. Pages start from 1.</para>
+        /// <para>The current page number. Pages start from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string EngineType { get; set; }
 
         /// <summary>
-        /// <para>The database instance identity. You can obtain the value from the Items[].InstanceId parameter in the response of the ListDataMaskingInstances operation.</para>
+        /// <para>The database instance identity. You can obtain the identity from the Items[].InstanceId parameter in the response of the ListDataMaskingInstances operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-2ze1abcdefgh****</para>
@@ -74,10 +74,20 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string Lang { get; set; }
 
         /// <summary>
+        /// <para>The member accounts.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>12345678</para>
+        /// </summary>
+        [NameInMap("ManagedAccount")]
+        [Validation(Required=false)]
+        public long? ManagedAccount { get; set; }
+
+        /// <summary>
         /// <para>The column encryption status filter. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>NotEncrypted: Unencrypted.</description></item>
-        /// <item><description>Success: Encrypted successfully.</description></item>
+        /// <item><description>Success: Encryption succeeded.</description></item>
         /// <item><description>Failed: Encryption failed.</description></item>
         /// </list>
         /// 
@@ -109,7 +119,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The code of the cloud service. Column encryption supports RDS, PolarDB, and PolarDB-X 2.0. If this parameter is specified together with ProductId, the values must correspond to each other.</para>
+        /// <para>The code of the cloud service. Column encryption supports RDS, POLARDB, and PolarDBX2. If ProductId is also specified, the two parameters must match.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RDS</para>
@@ -122,9 +132,9 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <para>The ID of the cloud service type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>5: RDS.</description></item>
-        /// <item><description>8: PolarDB.</description></item>
-        /// <item><description>27: PolarDB-X 2.0.
-        /// If this parameter is specified together with ProductCode, the values must correspond to each other.</description></item>
+        /// <item><description>8: POLARDB.</description></item>
+        /// <item><description>27: PolarDBX2.
+        /// If ProductCode is also specified, the two parameters must match.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -135,7 +145,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public long? ProductId { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud service type IDs. Separate multiple values with commas (,). In column encryption scenarios, the valid values are 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).</para>
+        /// <para>The list of cloud service type IDs. Separate multiple values with commas (,). In column encryption scenarios, the valid values are 5 (RDS), 8 (POLARDB), and 27 (PolarDBX2).</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -145,7 +155,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string ProductIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the sensitivity level. You can obtain the value from the response list of the ListRiskLevels operation.</para>
+        /// <para>The ID of the sensitivity level. You can obtain the ID from the response list of the ListRiskLevels operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -155,7 +165,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public long? RiskLevelId { get; set; }
 
         /// <summary>
-        /// <para>The list of sensitivity level IDs. Separate multiple values with commas (,). Select the values from the response of the ListRiskLevels operation corresponding to the same TemplateId.</para>
+        /// <para>The list of sensitivity level IDs. Separate multiple values with commas (,). Select the values from the response of the ListRiskLevels operation that corresponds to the same TemplateId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1,2</para>
@@ -175,7 +185,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data classification template. You can obtain the value from the Items[].Id parameter in the response of the ListTemplates operation. The value must be consistent with the selected sensitivity level and identification model.</para>
+        /// <para>The ID of the data classification template. You can obtain the ID from the Items[].Id parameter in the response of the ListTemplates operation. The ID must be consistent with the selected sensitivity level and identification model.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -185,7 +195,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public long? TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The list of identification model IDs. Separate multiple values with commas (,). Select the values from the response of the ListIdentifyModels operation corresponding to the same TemplateId.</para>
+        /// <para>The list of identification model IDs. Separate multiple values with commas (,). Select the values from the response of the ListIdentifyModels operation that corresponds to the same TemplateId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1001,1002</para>

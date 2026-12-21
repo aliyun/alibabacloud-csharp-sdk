@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The list of records returned in this query.</para>
+        /// <para>The list of records returned in the current query.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string EncryptionAlgorithm { get; set; }
 
             /// <summary>
-            /// <para>The ID of the KMS key used by the instance. This parameter may not be returned in local key scenarios.</para>
+            /// <para>The ID of the Key Management Service (KMS) key used by the instance. This parameter may not be returned in local key scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345678-1234-1234-1234-12345678****</para>
@@ -87,6 +87,16 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string InstanceId { get; set; }
 
             /// <summary>
+            /// <para>The member accounts.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890</para>
+            /// </summary>
+            [NameInMap("MemberAccount")]
+            [Validation(Required=false)]
+            public long? MemberAccount { get; set; }
+
+            /// <summary>
             /// <para>The code of the cloud service.</para>
             /// 
             /// <b>Example:</b>
@@ -97,7 +107,12 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cloud service type. Valid values: 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).</para>
+            /// <para>The ID of the cloud service type. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>5: RDS.</description></item>
+            /// <item><description>8: POLARDB.</description></item>
+            /// <item><description>27: PolarDBX2.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -129,7 +144,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         }
 
         /// <summary>
-        /// <para>The number of entries returned per page in this query.</para>
+        /// <para>The number of entries returned per page in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -139,7 +154,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use the ID to locate this API call.</para>
+        /// <para>The ID of the request. You can use the ID to locate the API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7C6D8E9F-1234-5678-ABCD-0123456789AB</para>

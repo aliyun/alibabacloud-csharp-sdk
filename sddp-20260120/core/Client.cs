@@ -235,6 +235,10 @@ namespace AlibabaCloud.SDK.Sddp20260120
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AggConfig))
+            {
+                query["AggConfig"] = request.AggConfig;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
             {
                 query["Category"] = request.Category;
@@ -349,6 +353,10 @@ namespace AlibabaCloud.SDK.Sddp20260120
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AggConfig))
+            {
+                query["AggConfig"] = request.AggConfig;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Category))
             {
                 query["Category"] = request.Category;
@@ -478,6 +486,170 @@ namespace AlibabaCloud.SDK.Sddp20260120
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateAuditRuleWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+        /// After the request passes the verification, the service processes the authorization asynchronously. A returned <c>RequestId</c> indicates that the request is accepted. You can call <c>ListDataAssets</c> to query the feature status of the assets.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateDataAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataAssetResponse
+        /// </returns>
+        public CreateDataAssetResponse CreateDataAssetWithOptions(CreateDataAssetRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateDataAssetShrinkRequest request = new CreateDataAssetShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.DataAssetList))
+            {
+                request.DataAssetListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.DataAssetList, "DataAssetList", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataAssetListShrink))
+            {
+                query["DataAssetList"] = request.DataAssetListShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataAsset",
+                Version = "2026-01-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataAssetResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+        /// After the request passes the verification, the service processes the authorization asynchronously. A returned <c>RequestId</c> indicates that the request is accepted. You can call <c>ListDataAssets</c> to query the feature status of the assets.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateDataAssetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataAssetResponse
+        /// </returns>
+        public async Task<CreateDataAssetResponse> CreateDataAssetWithOptionsAsync(CreateDataAssetRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateDataAssetShrinkRequest request = new CreateDataAssetShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.DataAssetList))
+            {
+                request.DataAssetListShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.DataAssetList, "DataAssetList", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataAssetListShrink))
+            {
+                query["DataAssetList"] = request.DataAssetListShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                query["Lang"] = request.Lang;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataAsset",
+                Version = "2026-01-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataAssetResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+        /// After the request passes the verification, the service processes the authorization asynchronously. A returned <c>RequestId</c> indicates that the request is accepted. You can call <c>ListDataAssets</c> to query the feature status of the assets.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataAssetResponse
+        /// </returns>
+        public CreateDataAssetResponse CreateDataAsset(CreateDataAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDataAssetWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+        /// After the request passes the verification, the service processes the authorization asynchronously. A returned <c>RequestId</c> indicates that the request is accepted. You can call <c>ListDataAssets</c> to query the feature status of the assets.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateDataAssetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataAssetResponse
+        /// </returns>
+        public async Task<CreateDataAssetResponse> CreateDataAssetAsync(CreateDataAssetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDataAssetWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2754,15 +2926,15 @@ namespace AlibabaCloud.SDK.Sddp20260120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries instances with column encryption.</para>
+        /// <para>Queries column-encrypted instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
-        /// When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
-        /// The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
-        /// Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
+        /// <para>Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+        /// When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+        /// Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+        /// Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2802,6 +2974,10 @@ namespace AlibabaCloud.SDK.Sddp20260120
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ManagedAccount))
+            {
+                query["ManagedAccount"] = request.ManagedAccount;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaskingStatus))
             {
@@ -2868,15 +3044,15 @@ namespace AlibabaCloud.SDK.Sddp20260120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries instances with column encryption.</para>
+        /// <para>Queries column-encrypted instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
-        /// When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
-        /// The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
-        /// Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
+        /// <para>Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+        /// When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+        /// Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+        /// Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2916,6 +3092,10 @@ namespace AlibabaCloud.SDK.Sddp20260120
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ManagedAccount))
+            {
+                query["ManagedAccount"] = request.ManagedAccount;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaskingStatus))
             {
@@ -2982,15 +3162,15 @@ namespace AlibabaCloud.SDK.Sddp20260120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries instances with column encryption.</para>
+        /// <para>Queries column-encrypted instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
-        /// When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
-        /// The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
-        /// Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
+        /// <para>Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+        /// When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+        /// Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+        /// Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3008,15 +3188,15 @@ namespace AlibabaCloud.SDK.Sddp20260120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries instances with column encryption.</para>
+        /// <para>Queries column-encrypted instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
-        /// When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
-        /// The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
-        /// Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
+        /// <para>Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+        /// When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+        /// Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+        /// Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</para>
         /// </description>
         /// 
         /// <param name="request">

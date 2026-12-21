@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? Id { get; set; }
 
         /// <summary>
-        /// <para>The request ID. You can use this ID to locate and troubleshoot request issues.</para>
+        /// <para>The request ID, which is used to locate and troubleshoot request issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>769FB3C1-F4C9-4******</para>

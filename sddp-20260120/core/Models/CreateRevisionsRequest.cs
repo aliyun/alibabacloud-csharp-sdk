@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public bool? IsSyncReadOnlyResult { get; set; }
 
         /// <summary>
-        /// <para>The list of detection results to be corrected. Each item corresponds to a column to be corrected. No correction records are created if the list is empty.</para>
+        /// <para>The list of detection results to be corrected. Each item corresponds to a column to be corrected. If the list is empty, no correction records are created.</para>
         /// </summary>
         [NameInMap("RevisionList")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string ColumnName { get; set; }
 
             /// <summary>
-            /// <para>The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection result.</para>
+            /// <para>The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             /// <para>The name of the database.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sample name</para>
+            /// <para>SampleName</para>
             /// </summary>
             [NameInMap("DataSourceName")]
             [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The product code.</para>
+            /// <para>The product name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RDS</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public long? RevisionRiskLevelId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the detection rule used after correction.</para>
+            /// <para>The ID of the detection rule to be used after correction.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
             public string TableName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the task that generated the detection result to be corrected.</para>
+            /// <para>The ID of the task that generated the detection results to be corrected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

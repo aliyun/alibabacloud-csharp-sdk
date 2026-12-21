@@ -10,10 +10,20 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
 {
     public class CreateAuditRuleRequest : TeaModel {
         /// <summary>
+        /// <para>The aggregation configuration of the custom audit rule, which is a JSON character string.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;field&quot;:&quot;count&quot;,&quot;function&quot;:&quot;SUM&quot;,&quot;period&quot;:&quot;HOUR&quot;,&quot;operator&quot;:&quot;&gt;&quot;,&quot;value&quot;:100}</para>
+        /// </summary>
+        [NameInMap("AggConfig")]
+        [Validation(Required=false)]
+        public string AggConfig { get; set; }
+
+        /// <summary>
         /// <para>The type of the content in the sensitive data detection rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Keyword.</description></item>
-        /// <item><description><b>2</b>: Regular expression.</description></item>
+        /// <item><description><b>0</b>: keyword</description></item>
+        /// <item><description><b>2</b>: regular expression</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +34,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? Category { get; set; }
 
         /// <summary>
-        /// <para>The content of the sensitive data detection rule. Regular expressions or keywords are supported to match fields or text of sensitive data.</para>
+        /// <para>The content of the sensitive data detection rule. Regular expressions or keywords are supported and used to match fields or text of sensitive data.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -37,11 +47,11 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <summary>
         /// <para>The content type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: SQL injection exploitation attempt.</description></item>
-        /// <item><description><b>2</b>: SQL injection bypass attempt.</description></item>
-        /// <item><description><b>3</b>: Stored procedure abuse.</description></item>
-        /// <item><description><b>4</b>: Buffer overflow.</description></item>
-        /// <item><description><b>5</b>: Error-based SQL injection.</description></item>
+        /// <item><description><b>1</b>: SQL injection exploitation attempt</description></item>
+        /// <item><description><b>2</b>: SQL injection bypass attempt</description></item>
+        /// <item><description><b>3</b>: stored procedure abuse</description></item>
+        /// <item><description><b>4</b>: buffer overflow</description></item>
+        /// <item><description><b>5</b>: error-based SQL injection</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -55,7 +65,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <para>The description of the rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Multiple access attempts to unauthorized resources: The current threshold is set to 10 times</para>
+        /// <para>Multiple access attempts to unauthorized resources: the current threshold is set to 10</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -64,8 +74,8 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <summary>
         /// <para>The language of the data asset. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -78,8 +88,8 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <summary>
         /// <para>The match type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Rule match.</description></item>
-        /// <item><description><b>2</b>: Dictionary match.</description></item>
+        /// <item><description><b>1</b>: rule match</description></item>
+        /// <item><description><b>2</b>: dictionary match</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,7 +100,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? MatchType { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the models corresponding to the sensitive data audit.</para>
+        /// <para>The IDs of the models for sensitive data auditing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1452</para>
@@ -111,7 +121,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The name of the product to which the column data in the data asset table belongs. Valid values: <b>MaxCompute</b>, <b>OSS</b>, <b>ADS</b>, <b>OTS</b>, and <b>RDS</b>.</para>
+        /// <para>The name of the product to which the column data in the data asset table belongs. Valid values: <b>MaxCompute</b>, <b>OSS</b>, <b>ADS</b>, <b>OTS</b>, and <b>RDS</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>MaxCompute</para>
@@ -139,13 +149,13 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public long? ProductId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the sensitivity level for the sensitive data detection rule. Valid values:</para>
+        /// <para>The sensitivity level ID of the sensitive data detection rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: N/A: No sensitive data is detected.</description></item>
-        /// <item><description><b>2</b>: S1: Level 1 sensitive data.</description></item>
-        /// <item><description><b>3</b>: S2: Level 2 sensitive data.</description></item>
-        /// <item><description><b>4</b>: S3: Level 3 sensitive data.</description></item>
-        /// <item><description><b>5</b>: S4: Level 4 sensitive data.</description></item>
+        /// <item><description><b>1</b>: N/A: no sensitive data detected</description></item>
+        /// <item><description><b>2</b>: S1: level 1 sensitive data</description></item>
+        /// <item><description><b>3</b>: S2: level 2 sensitive data</description></item>
+        /// <item><description><b>4</b>: S3: level 3 sensitive data</description></item>
+        /// <item><description><b>5</b>: S4: level 4 sensitive data</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -158,10 +168,10 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <summary>
         /// <para>The feature type of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Data detection rule.</description></item>
-        /// <item><description><b>2</b>: Audit policy.</description></item>
-        /// <item><description><b>3</b>: Outlier detection rule.</description></item>
-        /// <item><description><b>99</b>: Custom rule.</description></item>
+        /// <item><description><b>1</b>: data detection rule.</description></item>
+        /// <item><description><b>2</b>: audit rule.</description></item>
+        /// <item><description><b>3</b>: outlier detection rule.</description></item>
+        /// <item><description><b>99</b>: custom rule.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -172,7 +182,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? RuleType { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b></para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>106.11.XX.XX</para>
@@ -194,8 +204,8 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <summary>
         /// <para>Specifies whether to enable or disable the detection feature of the sensitive data detection rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Disabled.  </description></item>
-        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: disabled  </description></item>
+        /// <item><description><b>1</b>: enabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -208,9 +218,9 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <summary>
         /// <para>The type of assets supported by the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: All assets.</description></item>
-        /// <item><description><b>1</b>: Structured assets.</description></item>
-        /// <item><description><b>2</b>: Unstructured assets.</description></item>
+        /// <item><description><b>0</b>: all assets</description></item>
+        /// <item><description><b>1</b>: structured assets</description></item>
+        /// <item><description><b>2</b>: unstructured assets</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -221,7 +231,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public int? SupportForm { get; set; }
 
         /// <summary>
-        /// <para>The code of the target product. Valid values: <b>MaxCompute</b>, <b>OSS</b>, <b>ADS</b>, <b>OTS</b>, and <b>RDS</b>.</para>
+        /// <para>The code of the target product. Valid values: <b>MaxCompute</b>, <b>OSS</b>, <b>ADS</b>, <b>OTS</b>, and <b>RDS</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>MaxCompute</para>
@@ -231,7 +241,7 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         public string Target { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the templates corresponding to the sensitive data audit.</para>
+        /// <para>The IDs of the templates for sensitive data auditing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -243,9 +253,9 @@ namespace AlibabaCloud.SDK.Sddp20260120.Models
         /// <summary>
         /// <para>The risk level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Low-risk.</description></item>
-        /// <item><description><b>2</b>: Medium-risk.</description></item>
-        /// <item><description><b>3</b>: High-risk.</description></item>
+        /// <item><description><b>1</b>: low risk</description></item>
+        /// <item><description><b>2</b>: medium risk</description></item>
+        /// <item><description><b>3</b>: high risk</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
