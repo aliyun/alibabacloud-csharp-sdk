@@ -1,3 +1,8 @@
+2026-12-21 Version: 1.1.1
+- Update API DescribeSasApplications: add response parameters Body.Applications.$.ApplicationConfig.DubboEnable.
+- Update API DescribeSasApplications: add response parameters Body.Applications.$.ApplicationConfig.URLCheckTimeout.
+
+
 2026-12-01 Version: 1.1.0
 - Support API DescribeSaeMsgByPodList.
 - Support API DescribeSasApplications.

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string EcsUuID { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the returned information. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh: Chinese.</description></item>
         /// <item><description>en: English.</description></item>
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Pages start from page 1.</para>
+        /// <para>The page number to query. Pages start from 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

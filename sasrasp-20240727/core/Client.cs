@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack prevention counters.</para>
+        /// <para>Retrieves attack prevention counts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack prevention counters.</para>
+        /// <para>Retrieves attack prevention counts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack prevention counters.</para>
+        /// <para>Retrieves attack prevention counts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack prevention counters.</para>
+        /// <para>Retrieves attack prevention counts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -454,7 +454,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -502,7 +502,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -550,7 +550,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -568,7 +568,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</para>
+        /// <para>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -786,7 +786,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// <para>Queries the RASP probe access records for a specified application by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -886,7 +886,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// <para>Queries the RASP probe access records for a specified application by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -986,7 +986,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// <para>Queries the RASP probe access records for a specified application by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1004,7 +1004,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</para>
+        /// <para>Queries the RASP probe access records for a specified application by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1022,7 +1022,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// <para>Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1078,7 +1078,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// <para>Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1134,7 +1134,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// <para>Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1152,7 +1152,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</para>
+        /// <para>Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1170,7 +1170,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// <para>Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1260,7 +1260,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// <para>Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1350,7 +1350,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// <para>Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1368,7 +1368,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</para>
+        /// <para>Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">

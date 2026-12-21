@@ -63,10 +63,10 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string ApplicationName { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether circuit breaking for protection is triggered. Valid values:</para>
+            /// <para>Specifies whether protection circuit breaking is triggered. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Triggered.</description></item>
-            /// <item><description>false: Not triggered.</description></item>
+            /// <item><description>true: Circuit breaking is triggered.</description></item>
+            /// <item><description>false: Circuit breaking is not triggered.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string OsVersion { get; set; }
 
             /// <summary>
-            /// <para>The process identifier of the instance.</para>
+            /// <para>The process ID of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12345</para>

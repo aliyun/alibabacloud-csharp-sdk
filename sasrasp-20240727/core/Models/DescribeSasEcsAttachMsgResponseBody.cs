@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             /// <list type="bullet">
             /// <item><description>0: Success.</description></item>
             /// <item><description>-1: Dynamic injection exception.</description></item>
-            /// <item><description>-2: No RASP instance exists for the specified PID.</description></item>
+            /// <item><description>-2: No RASP instance exists for the corresponding PID.</description></item>
             /// <item><description>-11: Dynamic installation timeout.</description></item>
             /// </list>
             /// 
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string CmdLine { get; set; }
 
             /// <summary>
-            /// <para>The error message generated during the RASP onboarding process.</para>
+            /// <para>The exception information during the RASP onboarding process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Manually onboarded</para>

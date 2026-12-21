@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
 {
     public class DescribeSasAttachRecordsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of RASP probe onboarding records, which can include host or SAE application onboarding records.</para>
+        /// <para>The list of RASP probe access records, which can include host or SAE application access records.</para>
         /// </summary>
         [NameInMap("AccessList")]
         [Validation(Required=false)]
         public List<DescribeSasAttachRecordsResponseBodyAccessList> AccessList { get; set; }
         public class DescribeSasAttachRecordsResponseBodyAccessList : TeaModel {
             /// <summary>
-            /// <para>The total number of onboarded assets.</para>
+            /// <para>The total number of accessed assets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1001</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? AllAttachNum { get; set; }
 
             /// <summary>
-            /// <para>The type of the onboarded asset. Valid values:</para>
+            /// <para>The type of the accessed asset. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>host: Host.</description></item>
             /// <item><description>sae: SAE application.</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string AssetType { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the onboarded asset.</para>
+            /// <para>The region ID of the accessed asset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -53,11 +53,11 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             /// <summary>
             /// <para>The accessed state of the RASP probe. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: All onboarded.</description></item>
-            /// <item><description>1: Partially onboarded.</description></item>
-            /// <item><description>2: Onboarding failed.</description></item>
-            /// <item><description>3: Onboarding.</description></item>
-            /// <item><description>4: Not onboarded.</description></item>
+            /// <item><description>0: All accessed.</description></item>
+            /// <item><description>1: Partially accessed.</description></item>
+            /// <item><description>2: Access failed.</description></item>
+            /// <item><description>3: Accessing.</description></item>
+            /// <item><description>4: Not accessed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public long? AttachState { get; set; }
 
             /// <summary>
-            /// <para>The RASP probe onboarding switch. Valid values:</para>
+            /// <para>The RASP probe access switch. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>ON: Enabled.</description></item>
             /// <item><description>OFF: Disabled.</description></item>
@@ -94,11 +94,11 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             /// <summary>
             /// <para>The RASP probe installation status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Installed.</description></item>
+            /// <item><description>0: Installation succeeded.</description></item>
             /// <item><description>1: Installing.</description></item>
             /// <item><description>2: Installation failed.</description></item>
             /// <item><description>3: Installation timed out.</description></item>
-            /// <item><description>4: Uninstalled.</description></item>
+            /// <item><description>4: Uninstallation succeeded.</description></item>
             /// <item><description>5: Uninstalling.</description></item>
             /// <item><description>6: Uninstallation failed.</description></item>
             /// <item><description>7: Uninstallation timed out.</description></item>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The number of successfully onboarded assets.</para>
+            /// <para>The number of successfully accessed assets.</para>
             /// 
             /// <b>Example:</b>
             /// <para>998</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of onboarding records. When SAE records are involved, the filtering and merging rules for the list and count are not completely consistent. This value is not guaranteed to be equal to the total number of entries counted based on the list rules.</para>
+        /// <para>The total number of access records. When SAE records are involved, the filtering and merging rules for the list and count are not completely consistent. This value is not guaranteed to be equal to the total number of records counted according to the list rules.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

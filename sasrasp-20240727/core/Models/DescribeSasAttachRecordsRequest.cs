@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string ApplicationId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the onboarded asset.</para>
+        /// <para>The region ID of the accessed asset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -33,11 +33,11 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         /// <summary>
         /// <para>The accessed state of the RASP probe. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: All onboarded.</description></item>
-        /// <item><description>1: Partially onboarded.</description></item>
-        /// <item><description>2: Onboarding failed.</description></item>
-        /// <item><description>3: Onboarding.</description></item>
-        /// <item><description>4: Not onboarded.</description></item>
+        /// <item><description>0: All accessed.</description></item>
+        /// <item><description>1: Partially accessed.</description></item>
+        /// <item><description>2: Access failed.</description></item>
+        /// <item><description>3: Accessing.</description></item>
+        /// <item><description>4: Not accessed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? AttachState { get; set; }
 
         /// <summary>
-        /// <para>The RASP probe onboarding switch. Valid values:</para>
+        /// <para>The RASP probe access switch. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>ON: Enabled.</description></item>
         /// <item><description>OFF: Disabled.</description></item>
@@ -81,16 +81,16 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         /// <summary>
         /// <para>The RASP probe installation status. The value is a numeric string and has the same meaning as the response parameter InstallState. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Installed.</description></item>
+        /// <item><description>0: Installation succeeded.</description></item>
         /// <item><description>1: Installing.</description></item>
         /// <item><description>2: Installation failed.</description></item>
         /// <item><description>3: Installation timed out.</description></item>
-        /// <item><description>4: Uninstalled.</description></item>
+        /// <item><description>4: Uninstallation succeeded.</description></item>
         /// <item><description>5: Uninstalling.</description></item>
         /// <item><description>6: Uninstallation failed.</description></item>
         /// <item><description>7: Uninstallation timed out.</description></item>
         /// </list>
-        /// <para>The list and count of host onboarding records are filtered based on this parameter. The list of SAE onboarding records is not filtered based on this parameter. If SaeAppId is specified, the SAE count is filtered based on this parameter. If SaeAppId is not specified, neither the merged SAE list nor the count is filtered based on this parameter.</para>
+        /// <para>The list and count of host access records are filtered by this parameter. The list of SAE access records is not filtered by this parameter. If SaeAppId is specified, the SAE count is filtered by this parameter. If SaeAppId is not specified, neither the merged SAE list nor the count is filtered by this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Serverless App Engine (SAE) application under the current account. The application is not required to belong to the application group specified by ApplicationId.</para>
+        /// <para>The application ID of Serverless App Engine (SAE) under the current account. The application is not required to belong to the application group specified by ApplicationId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7171a6ca-d1cd-4928-8642-7d5cfe69****</para>

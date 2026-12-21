@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string ApplicationId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query only instances that have triggered circuit breaking for protection. If you set this parameter to true, only instances with circuit breaking triggered are returned. If you set this parameter to false or do not specify this parameter, instances are not filtered by circuit breaking status.</para>
+        /// <para>Specifies whether to query only instances for which protection circuit breaking is triggered. If you set this parameter to true, only instances for which circuit breaking is triggered are returned. If you set this parameter to false or leave it empty, instances are not filtered by circuit breaking status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string HostName { get; set; }
 
         /// <summary>
-        /// <para>The compatibility parameter. This parameter does not take effect. Use HostName instead.</para>
+        /// <para>A compatibility parameter that does not take effect. Use HostName instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>myhost</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.SasRasp20240727.Models
         public string Ip { get; set; }
 
         /// <summary>
-        /// <para>The page number to query. Pages start from 1.</para>
+        /// <para>The page number. Pages start from 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
