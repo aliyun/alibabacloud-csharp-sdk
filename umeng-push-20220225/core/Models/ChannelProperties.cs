@@ -49,6 +49,14 @@ namespace AlibabaCloud.SDK.Umeng_push20220225.Models
         [Validation(Required=false)]
         public string OppoChannelId { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>{&quot;private_msg_template_id&quot;:&quot;oppo_template_id&quot;,&quot;private_title_parameters&quot;:{&quot;city&quot;:&quot;北京&quot;},&quot;private_content_parameters&quot;:{&quot;cityCode&quot;:123,&quot;userName&quot;:&quot;Tome&quot;}}</para>
+        /// </summary>
+        [NameInMap("oppoMsgTemplate")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> OppoMsgTemplate { get; set; }
+
         [NameInMap("oppoNotifyLevel")]
         [Validation(Required=false)]
         public string OppoNotifyLevel { get; set; }
@@ -85,9 +93,33 @@ namespace AlibabaCloud.SDK.Umeng_push20220225.Models
         [Validation(Required=false)]
         public string VivoPushMode { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>发送模版消息时必填，此时vivoCategory不用填</para>
+        /// </summary>
+        [NameInMap("vivoTemplateId")]
+        [Validation(Required=false)]
+        public string VivoTemplateId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>格式为{&quot;key1&quot;:&quot;v1&quot;,&quot;key2&quot;:&quot;v2&quot;}</para>
+        /// </summary>
+        [NameInMap("vivoTemplateParams")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> VivoTemplateParams { get; set; }
+
         [NameInMap("xiaomiChannelId")]
         [Validation(Required=false)]
         public string XiaomiChannelId { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>{&quot;template_id&quot;:&quot;abc&quot;,&quot;template_param&quot;:{&quot;name&quot;:&quot;lily&quot;}}</para>
+        /// </summary>
+        [NameInMap("xiaomiExtraProperties")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> XiaomiExtraProperties { get; set; }
 
     }
 
