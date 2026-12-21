@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The detailed content of the response.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;DataStorageRegionId&quot;:&quot;cn-shanghai&quot;,&quot;DataStorageTotalCapacity&quot;:1000,&quot;DataStorageUsedCapacity&quot;:41.2,&quot;LogProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;SasLogStores&quot;:[{&quot;LogName&quot;:&quot;Client Events&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{&quot;<b>topic</b>&quot;:&quot;aegis-log-client&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3}],&quot;NormalizationLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;UnusedLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;cloud-siem&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;RecordLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;alert-record&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;NormalizationLogViews&quot;:[{&quot;CategoryName&quot;:&quot;Endpoint Security&quot;,&quot;ActivityName&quot;:&quot;Host Activity&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{&quot;SCHEMA&quot;:&quot;host-activity&quot;}]&quot;,&quot;LogViewExisted&quot;:true}],&quot;ColdStorageUsedCapacity&quot;:0,&quot;DataStorageUsedCapacityDetail&quot;:&quot;{&quot;purchasedHotStorageCapacity&quot;:1000,&quot;usedHotStorageCapacity&quot;:41.2,&quot;usedColdStorageCapacity&quot;:0.0,&quot;usedHotStorageCapacityDetail&quot;:{&quot;cn-shanghai&quot;:41.2},&quot;usedColdStorageCapacityDetail&quot;:{&quot;cn-shanghai&quot;:0.0}}&quot;,&quot;DataStorageRegionPermission&quot;:&quot;allow&quot;,&quot;LogServiceDisabled&quot;:false,&quot;LogProjectStateChangeAllowed&quot;:true,&quot;LogProjectState&quot;:&quot;ACTIVE&quot;,&quot;DeliverySettings&quot;:{&quot;PrerequisiteEnabled&quot;:true,&quot;CanConfigure&quot;:true,&quot;Enabled&quot;:true,&quot;Initialized&quot;:true,&quot;DaAccountId&quot;:&quot;1234567890123456&quot;,&quot;TargetProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;TargetRegion&quot;:&quot;cn-shanghai&quot;,&quot;ConfigurationVersion&quot;:1,&quot;Accounts&quot;:[{&quot;AccountId&quot;:&quot;1234567890123456&quot;,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;DaAccount&quot;:true,&quot;Authorized&quot;:true}],&quot;Types&quot;:[{&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;SelectedAccountIds&quot;:[&quot;1234567890123456&quot;],&quot;AutoIncludeNewAccounts&quot;:true,&quot;Executions&quot;:[]}]}}</para>
+        /// <para>{&quot;DataStorageRegionId&quot;:&quot;cn-shanghai&quot;,&quot;DataStorageTotalCapacity&quot;:1000,&quot;DataStorageUsedCapacity&quot;:41.2,&quot;LogProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;SasLogStores&quot;:[{&quot;LogName&quot;:&quot;Client events&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{&quot;<b>topic</b>&quot;:&quot;aegis-log-client&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3}],&quot;NormalizationLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;UnusedLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;cloud-siem&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;RecordLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;alert-record&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;NormalizationLogViews&quot;:[{&quot;CategoryName&quot;:&quot;Endpoint security&quot;,&quot;ActivityName&quot;:&quot;Host activity&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{&quot;SCHEMA&quot;:&quot;host-activity&quot;}]&quot;,&quot;LogViewExisted&quot;:true}],&quot;ColdStorageUsedCapacity&quot;:0,&quot;DataStorageUsedCapacityDetail&quot;:&quot;{&quot;purchasedHotStorageCapacity&quot;:1000,&quot;usedHotStorageCapacity&quot;:41.2,&quot;usedColdStorageCapacity&quot;:0.0,&quot;usedHotStorageCapacityDetail&quot;:{&quot;cn-shanghai&quot;:41.2},&quot;usedColdStorageCapacityDetail&quot;:{&quot;cn-shanghai&quot;:0.0}}&quot;,&quot;DataStorageRegionPermission&quot;:&quot;allow&quot;,&quot;LogServiceDisabled&quot;:false,&quot;LogProjectStateChangeAllowed&quot;:true,&quot;LogProjectState&quot;:&quot;ACTIVE&quot;,&quot;DeliverySettings&quot;:{&quot;PrerequisiteEnabled&quot;:true,&quot;CanConfigure&quot;:true,&quot;Enabled&quot;:true,&quot;Initialized&quot;:true,&quot;DaAccountId&quot;:&quot;1234567890123456&quot;,&quot;TargetProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;TargetRegion&quot;:&quot;cn-shanghai&quot;,&quot;ConfigurationVersion&quot;:1,&quot;Accounts&quot;:[{&quot;AccountId&quot;:&quot;1234567890123456&quot;,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;DaAccount&quot;:true,&quot;Authorized&quot;:true}],&quot;Types&quot;:[{&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;SelectedAccountIds&quot;:[&quot;1234567890123456&quot;],&quot;AutoIncludeNewAccounts&quot;:true,&quot;Executions&quot;:[]}]}}</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public double? ColdStorageUsedCapacity { get; set; }
 
             /// <summary>
-            /// <para>The storage region for user-side logs.</para>
+            /// <para>The storage region of user-side logs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataStorageRegionId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the storage region can be modified. By default, the region cannot be modified. To reset the region, contact the product manager. The region can be reset only once. Valid values:</para>
+            /// <para>Specifies whether the storage region can be modified. By default, the region cannot be modified. Contact the product manager to reset the region. The region can be reset only once. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>allow: The region can be modified.</description></item>
             /// <item><description>deny: The region cannot be modified.</description></item>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataStorageRegionPermission { get; set; }
 
             /// <summary>
-            /// <para>The storage capacity purchased in subscription scenarios.</para>
+            /// <para>The purchased storage capacity in subscription scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public double? DataStorageUsedCapacity { get; set; }
 
             /// <summary>
-            /// <para>The storage usage details for the log management user.</para>
+            /// <para>The details of storage used by the log management user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;purchasedHotStorageCapacity&quot;:1000,&quot;usedHotStorageCapacity&quot;:4.2,&quot;usedHotStorageCapacityDetail&quot;:{&quot;ap-southeast-1&quot;:4.2,&quot;cn-shenzhen&quot;:0.0,&quot;cn-shanghai&quot;:0.0}}</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public bool? PrerequisiteEnabled { get; set; }
 
                 /// <summary>
-                /// <para>The destination Simple Log Service project for multi-account log delivery.</para>
+                /// <para>The target Simple Log Service project for multi-account log delivery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>aliyun-cloudsiem-data-1234567890123456-cn-shanghai</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string TargetProject { get; set; }
 
                 /// <summary>
-                /// <para>The destination region ID for multi-account log delivery.</para>
+                /// <para>The target region ID for multi-account log delivery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public List<GetDataStorageResponseBodyDataDeliverySettingsTypes> Types { get; set; }
                 public class GetDataStorageResponseBodyDataDeliverySettingsTypes : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to automatically include newly managed accounts in the delivery scope of this log type.</para>
+                    /// <para>Specifies whether to automatically include newly managed accounts in the delivery scope for this log type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                         public string ErrorCode { get; set; }
 
                         /// <summary>
-                        /// <para>The last successfully saved log delivery status of the source account. RUNNING indicates running, and STOPPED indicates stopped. This status does not represent the real-time arrival of current logs.</para>
+                        /// <para>The last successfully saved log delivery status of the source account. RUNNING indicates that the delivery is running, and STOPPED indicates that the delivery is stopped. This status does not represent the real-time arrival of current logs.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>RUNNING</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The cause of the failure to read the multi-account delivery settings.</para>
+            /// <para>The reason why the multi-account delivery settings failed to be read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DELIVERY_SETTINGS_UNAVAILABLE</para>
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string LogProjectState { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the status of the log project can be changed.</para>
+            /// <para>Specifies whether the log project status can be changed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -382,7 +382,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public bool? LogServiceDisabled { get; set; }
 
             /// <summary>
-            /// <para>The Logstore details for normalized data.</para>
+            /// <para>The Logstore details of normalized data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}]</para>
@@ -392,7 +392,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public List<GetDataStorageResponseBodyDataNormalizationLogStores> NormalizationLogStores { get; set; }
             public class GetDataStorageResponseBodyDataNormalizationLogStores : TeaModel {
                 /// <summary>
-                /// <para>The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.</para>
+                /// <para>The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If the value cannot be read, null is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -422,7 +422,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string LogStoreName { get; set; }
 
                 /// <summary>
-                /// <para>The storage duration for normalized data.</para>
+                /// <para>The storage duration of normalized data.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>180</para>
@@ -447,7 +447,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The details of normalized datasets.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;CategoryName&quot;:&quot;Endpoint Security&quot;,&quot;ActivityName&quot;:&quot;Host Activity&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{&quot;SCHEMA&quot;:&quot;host-activity&quot;}]&quot;,&quot;LogViewExisted&quot;:true}]</para>
+            /// <para>[{&quot;CategoryName&quot;:&quot;Endpoint security&quot;,&quot;ActivityName&quot;:&quot;Host activity&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{&quot;SCHEMA&quot;:&quot;host-activity&quot;}]&quot;,&quot;LogViewExisted&quot;:true}]</para>
             /// </summary>
             [NameInMap("NormalizationLogViews")]
             [Validation(Required=false)]
@@ -494,7 +494,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public List<string> DetectionRuleReferenceProductIds { get; set; }
 
                 /// <summary>
-                /// <para>The query statement used to query log types in the normalized dataset.</para>
+                /// <para>The query statement for querying log types in the normalized dataset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;SCHEMA&quot;:&quot;AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY&quot;}]</para>
@@ -582,17 +582,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The storage details of raw logs in Security Center.</para>
+            /// <para>The storage details of raw logs from Security Center.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;LogName&quot;:&quot;Client Events&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{&quot;<b>topic</b>&quot;:&quot;aegis-log-client&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3}]</para>
+            /// <para>[{&quot;LogName&quot;:&quot;Client events&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{&quot;<b>topic</b>&quot;:&quot;aegis-log-client&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3}]</para>
             /// </summary>
             [NameInMap("SasLogStores")]
             [Validation(Required=false)]
             public List<GetDataStorageResponseBodyDataSasLogStores> SasLogStores { get; set; }
             public class GetDataStorageResponseBodyDataSasLogStores : TeaModel {
                 /// <summary>
-                /// <para>The multi-account SAS log delivery details.</para>
+                /// <para>The details of multi-account Security Center log delivery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;AccountId&quot;:1234567890123456,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00Z&quot;,&quot;IsDaAccount&quot;:true}]</para>
@@ -602,7 +602,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public List<GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries> AccountDeliveries { get; set; }
                 public class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries : TeaModel {
                     /// <summary>
-                    /// <para>The UID of the source account.</para>
+                    /// <para>The UID of the log source account.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1234567890123456</para>
@@ -612,7 +612,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                     public long? AccountId { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the member account.</para>
+                    /// <para>The name of the member accounts.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1234567890123456</para>
@@ -622,7 +622,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                     public string AccountName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the account is a delegated administrator (DA) or the main account.</para>
+                    /// <para>Indicates whether the account is a delegated administrator (DA) or the primary account.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -642,7 +642,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                     public string LogDeliveryStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The last update time of the delivery status.</para>
+                    /// <para>The time when the account delivery status was last updated. The time is in ISO 8601 format. For example, the Z in 2026-10-19T14:00:00Z indicates UTC.</para>
                     /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
                     /// 
                     /// <b>Example:</b>
@@ -655,7 +655,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 }
 
                 /// <summary>
-                /// <para>The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.</para>
+                /// <para>The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If the value cannot be read, null is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -689,7 +689,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string LogDeliveryGroup { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether you are allowed to toggle the log delivery switch. Delivery is unavailable if the service is not purchased. Valid values:</para>
+                /// <para>Specifies whether you are allowed to operate the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>allow: Allowed.</description></item>
                 /// <item><description>deny: Not allowed.</description></item>
@@ -705,8 +705,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 /// <summary>
                 /// <para>The log delivery status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>enable: Delivery is enabled for the log.</description></item>
-                /// <item><description>disable: Delivery is disabled for the log.</description></item>
+                /// <item><description>enable: Log delivery is enabled.</description></item>
+                /// <item><description>disable: Log delivery is disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -727,7 +727,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string LogDeliveryUpdateTime { get; set; }
 
                 /// <summary>
-                /// <para>The log name.</para>
+                /// <para>The name of the log.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Process Snapshot</para>
@@ -737,7 +737,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string LogName { get; set; }
 
                 /// <summary>
-                /// <para>The default log query conditions. When multiple logs are stored in a single Logstore, you must use log query conditions to query a specific log.</para>
+                /// <para>The default log query conditions. When multiple logs are stored in the same Logstore, you must use query conditions to perform a single log query.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;<b>topic</b>&quot;:&quot;sas-net-block&quot;}]</para>
@@ -793,7 +793,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The list of SIEM V1 legacy Logstores.</para>
+            /// <para>The list of legacy SIEM V1 Logstores.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;LogStoreName&quot;:&quot;cloud-siem&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}]</para>

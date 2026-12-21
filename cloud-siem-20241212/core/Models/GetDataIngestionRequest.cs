@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class GetDataIngestionRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the data ingestion to query.</para>
+        /// <para>The ID of the data ingestion that you want to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataIngestionId { get; set; }
 
         /// <summary>
-        /// <para>The display language of the response. Valid values: zh: Chinese. en: English.</para>
+        /// <para>The display language of the returned content. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -41,7 +45,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The user ID of the member.</para>
+        /// <para>The user ID for the member perspective.</para>
         /// 
         /// <b>Example:</b>
         /// <para>173326****</para>

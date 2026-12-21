@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The data ingestion mode. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>realtime</description></item>
-            /// <item><description>scan.</description></item>
+            /// <item><description>scan</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <list type="bullet">
             /// <item><description>ingested</description></item>
             /// <item><description>uningested</description></item>
-            /// <item><description>abnormal.</description></item>
+            /// <item><description>abnormal</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionState { get; set; }
 
             /// <summary>
-            /// <para>The status code for the abnormal data ingestion state.</para>
+            /// <para>The state code for the abnormal data ingestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UserUnauthorized</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The data ingestion type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>preset</description></item>
-            /// <item><description>custom.</description></item>
+            /// <item><description>custom</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

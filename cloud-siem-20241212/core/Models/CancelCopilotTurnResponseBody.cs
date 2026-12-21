@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class CancelCopilotTurnResponseBody : TeaModel {
         /// <summary>
-        /// <para>The API version number, which is &quot;1.0.0&quot;.</para>
+        /// <para>The API version, which is &quot;1.0.0&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v1.2</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ConversationId { get; set; }
 
             /// <summary>
-            /// <para>The creation time in ISO 8601 format and the UTC time zone.</para>
+            /// <para>The creation time in ISO 8601 format in the UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-23T02:13:49Z</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? ReasoningTokens { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether retries are allowed.</para>
+            /// <para>Indicates whether retries are allowed.</para>
             /// </summary>
             [NameInMap("RetryAllowed")]
             [Validation(Required=false)]

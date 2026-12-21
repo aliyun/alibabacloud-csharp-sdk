@@ -35,10 +35,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located in regions outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string TraceId { get; set; }
 
         /// <summary>
-        /// <para>The turn ID, which is obtained from the streaming response of CreateCopilotChat.</para>
+        /// <para>The ID of the conversation turn, obtained from the streaming response of CreateCopilotChat.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

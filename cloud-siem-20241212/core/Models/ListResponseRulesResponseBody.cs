@@ -68,6 +68,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<ListResponseRulesResponseBodyResponseRules> ResponseRules { get; set; }
         public class ListResponseRulesResponseBodyResponseRules : TeaModel {
             /// <summary>
+            /// <para>The SHA-256 digest of the current version of the response rule, represented as a 64-character hexadecimal string. This value can be used to determine whether the rule configuration or status has changed.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>f47ac10b58cc4372a5670e02b2c3d479d953f519dda84eddb5724607520171a3</para>
+            /// </summary>
+            [NameInMap("ContentHash")]
+            [Validation(Required=false)]
+            public string ContentHash { get; set; }
+
+            /// <summary>
             /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
@@ -114,6 +124,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             [NameInMap("ResponseExecutionCondition")]
             [Validation(Required=false)]
             public string ResponseExecutionCondition { get; set; }
+
+            /// <summary>
+            /// <para>The execution mode of the response rule. EXECUTE indicates formal execution, and configured actions are executed when a match occurs. WATCH indicates observation only, where match results are recorded but no actions are executed. Legacy rules without a configured execution mode return EXECUTE.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>WATCH</para>
+            /// </summary>
+            [NameInMap("ResponseExecutionMode")]
+            [Validation(Required=false)]
+            public string ResponseExecutionMode { get; set; }
 
             /// <summary>
             /// <para>The ID of the automatic response rule.</para>

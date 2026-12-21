@@ -42,12 +42,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -105,12 +105,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -168,12 +168,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -191,12 +191,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
+        /// <para>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1010,13 +1010,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data connector.</para>
+        /// <para>Creates a collector.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1110,13 +1109,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data connector.</para>
+        /// <para>Creates a collector.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1210,13 +1208,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data connector.</para>
+        /// <para>Creates a collector.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1234,13 +1231,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data connector.</para>
+        /// <para>Creates a collector.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3724,6 +3720,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["ResponseExecutionCondition"] = request.ResponseExecutionCondition;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleName))
             {
                 body["ResponseRuleName"] = request.ResponseRuleName;
@@ -3818,6 +3818,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionCondition))
             {
                 body["ResponseExecutionCondition"] = request.ResponseExecutionCondition;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleName))
             {
@@ -7622,12 +7626,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the conversation turn status of the Security Operations agent.</para>
+        /// <para>Retrieves the status of a security operations agent conversation turn.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
+        /// <para>Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7685,12 +7689,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the conversation turn status of the Security Operations agent.</para>
+        /// <para>Retrieves the status of a security operations agent conversation turn.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
+        /// <para>Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7748,12 +7752,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the conversation turn status of the Security Operations agent.</para>
+        /// <para>Retrieves the status of a security operations agent conversation turn.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
+        /// <para>Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7771,12 +7775,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the conversation turn status of the Security Operations agent.</para>
+        /// <para>Retrieves the status of a security operations agent conversation turn.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
+        /// <para>Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7799,7 +7803,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
+        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7862,7 +7866,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
+        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7925,7 +7929,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
+        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7948,7 +7952,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
+        /// <para>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8127,7 +8131,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8190,7 +8194,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8253,7 +8257,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8276,7 +8280,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8294,12 +8298,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data ingestion details.</para>
+        /// <para>Queries the details of a data ingestion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// <para>Queries the details of a data ingestion based on the data ingestion ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8353,12 +8357,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data ingestion details.</para>
+        /// <para>Queries the details of a data ingestion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// <para>Queries the details of a data ingestion based on the data ingestion ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8412,12 +8416,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data ingestion details.</para>
+        /// <para>Queries the details of a data ingestion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// <para>Queries the details of a data ingestion based on the data ingestion ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8435,12 +8439,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data ingestion details.</para>
+        /// <para>Queries the details of a data ingestion.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries data ingestion details based on the data ingestion ID.</para>
+        /// <para>Queries the details of a data ingestion based on the data ingestion ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8458,12 +8462,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user logs in Log Management.</para>
+        /// <para>Retrieves the details of user logs in log management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.</para>
+        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8517,12 +8521,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user logs in Log Management.</para>
+        /// <para>Retrieves the details of user logs in log management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.</para>
+        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8576,12 +8580,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user logs in Log Management.</para>
+        /// <para>Retrieves the details of user logs in log management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.</para>
+        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8599,12 +8603,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of user logs in Log Management.</para>
+        /// <para>Retrieves the details of user logs in log management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.</para>
+        /// <para>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16096,6 +16100,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadOnly))
+            {
+                body["ReadOnly"] = request.ReadOnly;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 body["RegionId"] = request.RegionId;
@@ -16103,6 +16111,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseActionType))
             {
                 body["ResponseActionType"] = request.ResponseActionType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
+            {
+                body["ResponseRuleId"] = request.ResponseRuleId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleName))
             {
@@ -16191,6 +16207,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadOnly))
+            {
+                body["ReadOnly"] = request.ReadOnly;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 body["RegionId"] = request.RegionId;
@@ -16198,6 +16218,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseActionType))
             {
                 body["ResponseActionType"] = request.ResponseActionType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
+            {
+                body["ResponseRuleId"] = request.ResponseRuleId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleName))
             {
@@ -21700,6 +21728,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             {
                 body["ResponseExecutionCondition"] = request.ResponseExecutionCondition;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
             {
                 body["ResponseRuleId"] = request.ResponseRuleId;
@@ -21794,6 +21826,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionCondition))
             {
                 body["ResponseExecutionCondition"] = request.ResponseExecutionCondition;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
             {

@@ -96,6 +96,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ResponseExecutionCondition { get; set; }
 
         /// <summary>
+        /// <para>The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>WATCH</para>
+        /// </summary>
+        [NameInMap("ResponseExecutionMode")]
+        [Validation(Required=false)]
+        public string ResponseExecutionMode { get; set; }
+
+        /// <summary>
         /// <para>The name of the automated response rule.</para>
         /// 
         /// <b>Example:</b>

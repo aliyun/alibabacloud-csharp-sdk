@@ -67,6 +67,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to query only saved response rules. A value of true indicates a read-only query that does not trigger the initialization of preset rules. A value of false indicates a regular query. Default value: false. If you specify ResponseRuleId, you must set this parameter to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("ReadOnly")]
+        [Validation(Required=false)]
+        public bool? ReadOnly { get; set; }
+
+        /// <summary>
         /// <para>The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
@@ -97,6 +107,26 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         [NameInMap("ResponseActionType")]
         [Validation(Required=false)]
         public string ResponseActionType { get; set; }
+
+        /// <summary>
+        /// <para>Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>WATCH</para>
+        /// </summary>
+        [NameInMap("ResponseExecutionMode")]
+        [Validation(Required=false)]
+        public string ResponseExecutionMode { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the auto-response rule to query. The value must be a positive integer. If you specify this parameter, you must also set the ReadOnly Settings to true. If you do not specify this parameter, a paged query is performed based on other filter conditions by using paging.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>403235</para>
+        /// </summary>
+        [NameInMap("ResponseRuleId")]
+        [Validation(Required=false)]
+        public long? ResponseRuleId { get; set; }
 
         /// <summary>
         /// <para>The name of the automatic response rule.</para>

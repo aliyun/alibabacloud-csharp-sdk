@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The ID of the dataset record.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>tf-t0-3-record</para>
+        /// <para>record-demo</para>
         /// </summary>
         [NameInMap("DataSetRecordId")]
         [Validation(Required=false)]
         public string DataSetRecordId { get; set; }
 
         /// <summary>
-        /// <para>The fuzzy match filter for fields. The value is a JSON string. Example:
+        /// <para>The fuzzy match condition for fields, specified as a JSON string. Example:
         /// {&quot;field1&quot;:&quot;value1&quot;,&quot;field2&quot;:&quot;value2&quot;}</para>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.</para>
+        /// <para>The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -76,10 +76,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The sort direction. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>desc (default)</description></item>
-        /// <item><description>asc</description></item>
+        /// <item><description>desc (default): Descending order.</description></item>
+        /// <item><description>asc: Ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,8 +92,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The field by which to sort the results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>updatetime (default)</description></item>
-        /// <item><description>createtime</description></item>
+        /// <item><description>updatetime (default): Update time.</description></item>
+        /// <item><description>createtime: Creation time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -124,10 +124,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside China.</description></item>
+        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

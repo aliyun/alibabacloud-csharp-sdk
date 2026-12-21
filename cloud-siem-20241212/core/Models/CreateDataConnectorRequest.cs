@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class CreateDataConnectorRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the configuration item for the Kafka or S3 instance connected to the data connector in the multi-cloud configuration.</para>
+        /// <para>The ID of the configuration item for the Kafka or S3 instance connected to the collector in the multi-cloud configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>kafkaconsumer-ap-guangzhou.cls.tencentyun.com:9095_xxxxx</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AuthConfigVendor { get; set; }
 
         /// <summary>
-        /// <para>The configuration information of the data connector.</para>
+        /// <para>The configuration information of the collector.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,12 +51,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataConnectorConfig { get; set; }
 
         /// <summary>
-        /// <para>The enabling status. Valid values:</para>
+        /// <para>The enabled status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>&quot;enabled&quot;</description></item>
-        /// <item><description>&quot;disabled&quot;</description></item>
+        /// <item><description>enabled</description></item>
+        /// <item><description>disabled</description></item>
         /// </list>
-        /// <para>Default value: &quot;enabled&quot;.</para>
+        /// <para>Default value: enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enabled</para>
@@ -66,10 +66,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataConnectorStatus { get; set; }
 
         /// <summary>
-        /// <para>The type of the data connector. Valid values:
-        /// ● &quot;oss&quot;
-        /// ● &quot;s3&quot;
-        /// ● &quot;kafka&quot;</para>
+        /// <para>The type of the collector. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>oss</description></item>
+        /// <item><description>s3</description></item>
+        /// <item><description>kafka</description></item>
+        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -138,10 +140,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogStoreName { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -164,9 +166,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The type of the source data source. Examples:</para>
         /// <list type="bullet">
-        /// <item><description>&quot;oss&quot;</description></item>
-        /// <item><description>&quot;kafka&quot;</description></item>
-        /// <item><description>&quot;s3&quot;</description></item>
+        /// <item><description>oss</description></item>
+        /// <item><description>kafka</description></item>
+        /// <item><description>s3</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

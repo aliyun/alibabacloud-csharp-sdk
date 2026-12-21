@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class CreateDataConnectorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the data connector.</para>
+        /// <para>The ID of the collector.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dc-xxxxx</para>
