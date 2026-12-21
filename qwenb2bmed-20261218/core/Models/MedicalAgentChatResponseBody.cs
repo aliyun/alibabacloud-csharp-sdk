@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
 {
     public class MedicalAgentChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>可选的聚合音频帧列表。若返回音频，正常帧可含 type=audio、Base64 字符串 data 和布尔值 last，正常末帧的 data 可为空字符串。失败帧可含 type=error、code、requestId、last 和可选 message。各帧字段依类型而定。</para>
+        /// <para>The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.</para>
         /// </summary>
         [NameInMap("audioFrames")]
         [Validation(Required=false)]
         public List<MedicalAgentChatResponseBodyAudioFrames> AudioFrames { get; set; }
         public class MedicalAgentChatResponseBodyAudioFrames : TeaModel {
             /// <summary>
-            /// <para>音频失败帧（type 为 error）的错误码，与该帧 error.code 一致。正常音频帧不返回此字段。</para>
+            /// <para>The error code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SERVER_ERROR</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>音频帧的 Base64 数据。末帧的值可以为空字符串。</para>
+            /// <para>The encoded audio data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AAEC</para>
@@ -37,24 +37,24 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string Data { get; set; }
 
             /// <summary>
-            /// <para>true 表示本路音频的最后一帧。</para>
+            /// <para>Indicates whether it is the last audio frame.</para>
             /// </summary>
             [NameInMap("last")]
             [Validation(Required=false)]
             public bool? Last { get; set; }
 
             /// <summary>
-            /// <para>音频处理失败时按实际错误返回。</para>
+            /// <para>The error description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>音频生成失败</para>
+            /// <para>Audio generation failed</para>
             /// </summary>
             [NameInMap("message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>业务请求关联号</para>
+            /// <para>The business request correlation ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>med-agent-text-001</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>audio 表示音频，error 表示处理失败。</para>
+            /// <para>The audio or error frame type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>audio</para>
@@ -76,14 +76,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>关联原请求及会话的标识。</para>
+        /// <para>The information used to associate response frames with the original business request and session.</para>
         /// </summary>
         [NameInMap("communication")]
         [Validation(Required=false)]
         public MedicalAgentChatResponseBodyCommunication Communication { get; set; }
         public class MedicalAgentChatResponseBodyCommunication : TeaModel {
             /// <summary>
-            /// <para>存在时与业务请求 ID 相同</para>
+            /// <para>The business request ID when present.</para>
             /// 
             /// <b>Example:</b>
             /// <para>med-agent-text-001</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>业务响应帧标识。一次完整 JSON 聚合时可为 0。SSE 按事件到达顺序处理，responseId 无需连续。</para>
+            /// <para>The business response frame identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public long? ResponseId { get; set; }
 
             /// <summary>
-            /// <para>会话 ID</para>
+            /// <para>The session ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>med-agent-text-001-session</para>
@@ -115,14 +115,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>本次应答的业务数据，正文位于 messages。</para>
+        /// <para>The business data returned in this response, including messages and optional extension information.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public MedicalAgentChatResponseBodyData Data { get; set; }
         public class MedicalAgentChatResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>可选业务调试信息，可为任意 JSON 值（含 null）。是否返回、返回时机和内容按实际执行结果，不保证每轮或结束事件必有；不用于判断业务完成。</para>
+            /// <para>The optional business debug information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -132,21 +132,21 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public object Debug { get; set; }
 
             /// <summary>
-            /// <para>响应的可选补充信息。使用图片等资源时可读取 inputResources 中返回的对应资源信息。</para>
+            /// <para>The business extension information, which may include inputResources.</para>
             /// </summary>
             [NameInMap("extraInfo")]
             [Validation(Required=false)]
             public MedicalAgentChatResponseBodyDataExtraInfo ExtraInfo { get; set; }
             public class MedicalAgentChatResponseBodyDataExtraInfo : TeaModel {
                 /// <summary>
-                /// <para>可选的资源信息数组，通过 contentIndex 与请求中的内容块对应。未返回资源信息时可省略。</para>
+                /// <para>The transfer results of the input resources for this round.</para>
                 /// </summary>
                 [NameInMap("inputResources")]
                 [Validation(Required=false)]
                 public List<MedicalAgentChatResponseBodyDataExtraInfoInputResources> InputResources { get; set; }
                 public class MedicalAgentChatResponseBodyDataExtraInfoInputResources : TeaModel {
                     /// <summary>
-                    /// <para>原请求本轮 content 数组的索引，从 0 开始。文本块也占用索引。</para>
+                    /// <para>The original content block index.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public int? ContentIndex { get; set; }
 
                     /// <summary>
-                    /// <para>上游提供时返回资源文件名。</para>
+                    /// <para>The resource file name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>report.png</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public string FileName { get; set; }
 
                     /// <summary>
-                    /// <para>返回的输入资源标识，存在时可用于在业务记录中引用该资源。</para>
+                    /// <para>The resource ID after transfer.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ws_123</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public string ResourceId { get; set; }
 
                     /// <summary>
-                    /// <para>资源类型，例如图片引用。</para>
+                    /// <para>The input resource type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>image</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>返回的资源访问地址。客户端按实际返回值使用。</para>
+                    /// <para>The resource URL after transfer.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://example.com/report.png">https://example.com/report.png</a></para>
@@ -200,58 +200,58 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             }
 
             /// <summary>
-            /// <para>当前响应中的消息列表。读取消息的 mimeType、status 和 content。完整正文可通过 mimeType=multi_load/iframe 且 status=complete 的消息取得。</para>
+            /// <para>The list of messages returned in this business response or the current streaming response frame.</para>
             /// </summary>
             [NameInMap("messages")]
             [Validation(Required=false)]
             public List<MedicalAgentChatResponseBodyDataMessages> Messages { get; set; }
             public class MedicalAgentChatResponseBodyDataMessages : TeaModel {
                 /// <summary>
-                /// <para>消息正文，具体结构随 mimeType 变化。流式快照可能包含到当前为止的完整正文，收到新快照时更新原内容，避免重复拼接。</para>
+                /// <para>The text or content of the corresponding message type.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>血红蛋白用于携带氧气。解读报告时可结合报告上的参考范围。</para>
+                /// <para>Hemoglobin is used to carry oxygen. When interpreting the report, refer to the reference ranges on the report</para>
                 /// </summary>
                 [NameInMap("content")]
                 [Validation(Required=false)]
                 public object Content { get; set; }
 
                 /// <summary>
-                /// <para>可选的医疗进度或正文卡片信息，按所在消息的 mimeType 与实际返回类型解析。只需要正文时可忽略展示字段。</para>
+                /// <para>The extension metadata associated with this message.</para>
                 /// </summary>
                 [NameInMap("metaData")]
                 [Validation(Required=false)]
                 public MedicalAgentChatResponseBodyDataMessagesMetaData MetaData { get; set; }
                 public class MedicalAgentChatResponseBodyDataMessagesMetaData : TeaModel {
                     /// <summary>
-                    /// <para>状态栏进度消息可返回的标题。</para>
+                    /// <para>The status bar title.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>问题分析中</para>
+                    /// <para>Analyzing the issue</para>
                     /// </summary>
                     [NameInMap("barTitle")]
                     [Validation(Required=false)]
                     public string BarTitle { get; set; }
 
                     /// <summary>
-                    /// <para>结构由元数据类型决定。bar_thinking 可含 body、status；bar_ref_source_inline 可含 query_list、docs、status。检索词与资料数组可能为空，资料对象字段随来源变化。</para>
+                    /// <para>The metadata content.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{&quot;body&quot;:&quot;正在分析用户的问题。&quot;,&quot;status&quot;:&quot;processing&quot;}</para>
+                    /// <para>{&quot;body&quot;:&quot;Analyzing the user&quot;s issue.&quot;,&quot;status&quot;:&quot;processing&quot;}</para>
                     /// </summary>
                     [NameInMap("content")]
                     [Validation(Required=false)]
                     public object Content { get; set; }
 
                     /// <summary>
-                    /// <para>正文卡片列表，可为空或省略。正文中的 [(sourceSeq)] 与相同 sourceSeq 的卡片关联，卡片 type 和 content 按实际返回解析，不把普通资料列表自行当作卡片。</para>
+                    /// <para>The list of structured content associated with the body, such as image-text cards, returned by message type.</para>
                     /// </summary>
                     [NameInMap("multiLoad")]
                     [Validation(Required=false)]
                     public List<MedicalAgentChatResponseBodyDataMessagesMetaDataMultiLoad> MultiLoad { get; set; }
                     public class MedicalAgentChatResponseBodyDataMessagesMetaDataMultiLoad : TeaModel {
                         /// <summary>
-                        /// <para>可选，结构随卡片类型变化。图文卡片可含资源列表。</para>
+                        /// <para>The card content.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{&quot;list&quot;:[{&quot;image_url&quot;:&quot;<a href="https://example.com/image.jpg%22,%22image_width%22:%22800%22,%22image_height%22:%22600%22%7D%5D%7D">https://example.com/image.jpg&quot;,&quot;image_width&quot;:&quot;800&quot;,&quot;image_height&quot;:&quot;600&quot;}]}</a></para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                         public object Content { get; set; }
 
                         /// <summary>
-                        /// <para>与正文中的卡片引用关联。相同标识代表同一卡片。</para>
+                        /// <para>The card reference identifier.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>image_waterfall_1</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                         public string SourceSeq { get; set; }
 
                         /// <summary>
-                        /// <para>按类型选择卡片展示组件。</para>
+                        /// <para>The card type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>image_waterfall</para>
@@ -283,7 +283,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     }
 
                     /// <summary>
-                    /// <para>用于关联同一进度模块或正文卡片的可选标识，按实际值匹配状态更新。</para>
+                    /// <para>The source identifier.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bar_thinking_1</para>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                     public string SourceSeq { get; set; }
 
                     /// <summary>
-                    /// <para>用于区分进度模块，例如实际返回的 bar_thinking 或 bar_ref_source_inline；不保证每轮都有这些模块。</para>
+                    /// <para>The metadata type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bar_thinking</para>
@@ -305,7 +305,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                 }
 
                 /// <summary>
-                /// <para>该消息的内容类型，用于选择解析和展示方式。multi_load/iframe 表示正文；遇到应用不支持的类型，可跳过该消息。</para>
+                /// <para>The message type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>multi_load/iframe</para>
@@ -315,7 +315,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
                 public string MimeType { get; set; }
 
                 /// <summary>
-                /// <para>当前消息的处理状态。complete 表示这条消息已完成；流式请求是否结束以 SSE 结束事件为准。</para>
+                /// <para>The business message status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>complete</para>
@@ -329,14 +329,14 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>业务调用失败时返回。先检查 HTTP 状态和 error 对象。SSE 已开始时，HTTP 状态可保持 200，收到 event:error 即按失败处理。</para>
+        /// <para>The error details returned when a business call fails.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
         public MedicalAgentChatResponseBodyError Error { get; set; }
         public class MedicalAgentChatResponseBodyError : TeaModel {
             /// <summary>
-            /// <para>服务返回字符串错误码。AUTHENTICATION_ERROR 表示鉴权失败，INVALID_REQUEST_ERROR 表示请求或会话状态无效，PERMISSION_ERROR 表示权限不足，QUOTA_EXCEED_ERROR 表示触及限额，SERVER_ERROR 表示服务异常。请按 code 判断，勿匹配 message 文案。</para>
+            /// <para>The business error code for the client to identify the failure type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>INVALID_REQUEST_ERROR</para>
@@ -346,17 +346,17 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
             public object Code { get; set; }
 
             /// <summary>
-            /// <para>业务错误的说明文本。</para>
+            /// <para>The descriptive text for the business error.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>请求参数无效</para>
+            /// <para>Invalid request parameters</para>
             /// </summary>
             [NameInMap("message")]
             [Validation(Required=false)]
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>失败调用的业务请求关联号，用于定位问题。</para>
+            /// <para>The business request correlation ID of the failed call for troubleshooting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>med-agent-text-001</para>
@@ -368,7 +368,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261218.Models
         }
 
         /// <summary>
-        /// <para>可选业务请求关联号；POP 请求号见 x-acs-request-id</para>
+        /// <para>The optional business request correlation ID. For the POP request ID, see x-acs-request-id.</para>
         /// 
         /// <b>Example:</b>
         /// <para>med-agent-text-001</para>
