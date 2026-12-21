@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeSlowLogsRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</para>
+        /// <para>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,9 +31,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBName { get; set; }
 
         /// <summary>
-        /// <para>The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC).</para>
+        /// <para>The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC time).</para>
         /// <remarks>
-        /// <para>If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for up to 24 hours are queried.</para>
+        /// <para>If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for a maximum of 24 hours are queried.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Valid values: any positive integer up to the maximum value of the Integer type.</para>
+        /// <para>The page number. Valid values: greater than 0 and less than or equal to the maximum value of the Integer type.</para>
         /// <para>Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
@@ -84,10 +84,10 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The sorting criterion. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>TotalExecutionCounts</b>: total number of executions</description></item>
-        /// <item><description><b>TotalQueryTimes</b>: total execution time</description></item>
-        /// <item><description><b>TotalLogicalReads</b>: total number of logical reads</description></item>
-        /// <item><description><b>TotalPhysicalReads</b>: total number of physical reads</description></item>
+        /// <item><description><b>TotalExecutionCounts</b>: Most total executions.</description></item>
+        /// <item><description><b>TotalQueryTimes</b>: Most total execution time.</description></item>
+        /// <item><description><b>TotalLogicalReads</b>: Most total logical reads.</description></item>
+        /// <item><description><b>TotalPhysicalReads</b>: Most total physical reads.</description></item>
         /// </list>
         /// <remarks>
         /// <para>This parameter is supported only for ApsaraDB RDS for SQL Server 2008 R2 instances.</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SortKey { get; set; }
 
         /// <summary>
-        /// <para>The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC).</para>
+        /// <para>The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC time).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

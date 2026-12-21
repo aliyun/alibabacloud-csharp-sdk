@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeDBProxyPerformanceRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID. You can call the DescribeDBInstances operation to query the ID.</para>
+        /// <para>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The reserved parameter. You do not need to configure this parameter.</para>
+        /// <para>A reserved parameter. No configuration is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>normal</para>
@@ -45,13 +45,15 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBProxyInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The aggregation dimension. Valid values:</para>
+        /// <para>The aggregation dimension. You cannot specify both service and server at the same time. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>service: aggregates monitoring metrics by proxy endpoint.</description></item>
-        /// <item><description>node: aggregates monitoring metrics by proxy node.</description></item>
-        /// <item><description>server: aggregates monitoring metrics by database node.</description></item>
+        /// <item><description><para>service: aggregates monitoring metrics by proxy endpoint.</para>
+        /// </description></item>
+        /// <item><description><para>node: aggregates monitoring metrics by proxy node.</para>
+        /// </description></item>
+        /// <item><description><para>server: aggregates monitoring metrics by database node.</para>
+        /// </description></item>
         /// </list>
-        /// <para>You cannot specify both service and server at the same time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>service,node
@@ -74,7 +76,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The performance metric.</para>
+        /// <para>The performance metrics.</para>
         /// <para>ApsaraDB RDS for MySQL supports only <b>Maxscale_CpuUsage</b>: CPU utilization.</para>
         /// <para>ApsaraDB RDS for PostgreSQL supports the following performance metrics:</para>
         /// <list type="bullet">
@@ -101,7 +103,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the DescribeRegions operation to query the ID.</para>
+        /// <para>The region ID. You can call the DescribeRegions operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

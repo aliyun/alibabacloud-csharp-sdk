@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeSQLLogRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ETnLKlblzczshOTUbOCz****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</para>
+        /// <para>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The database name. By default, all databases are queried. You can also enter a specific database name to query. You can enter only one database name at a time.</para>
+        /// <para>The name of the database. By default, all databases are queried. You can also enter a database name to query a specific database. You can enter only one database name at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Database</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The end time of the query. The end time must be later than the start time, and the interval between the start time and the end time must be less than or equal to 7 days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activation information of the Enterprise Edition.</para>
+        /// <para>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <item><description><b>Stream</b>: returns a list of SQL records. This is the default value.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If this parameter is set to <b>File</b>, only ApsaraDB RDS for MySQL instances with Premium Local SSDs and ApsaraDB RDS for SQL Server instances are supported, and up to 1 million log entries are recorded.</para>
+        /// <para>When this parameter is set to <b>File</b>, only MySQL instances with Premium Local SSDs and SQL Server instances are supported, and up to 1 million log entries are recorded.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Valid values: any integer greater than 0 and up to the maximum value of the Integer type.</para>
+        /// <para>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer data type.</para>
         /// <para>Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>After you enter keywords, the system matches the keywords against the <b>Database</b>, <b>User</b>, and <b>QueryKeywords</b> parameters simultaneously. The logical relationship among these three request parameters is <b>AND</b>.</para>
+        /// <para>After you enter keywords, the system matches the keywords based on the <b>Database</b>, <b>User</b>, and <b>QueryKeywords</b> parameters at the same time. The logical relationship among these three request parameters is <b>AND</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -140,9 +140,9 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? SQLId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. You can query data within 7 days from the current date. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
+        /// <para>The start time of the query. You can query data within the last 7 days from the current date. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// <remarks>
-        /// <para>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activation information of the Enterprise Edition.</para>
+        /// <para>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The username. By default, all users are queried. You can also enter a specific username to query. You can enter only one username at a time.</para>
+        /// <para>The name of the user. By default, all users are queried. You can also enter a username to query a specific user. You can enter only one username at a time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user</para>

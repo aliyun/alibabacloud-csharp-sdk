@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <summary>
         /// <para>The status of the SQL Explorer (SQL Audit) feature. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Enable</b>: Enabled.</description></item>
-        /// <item><description><b>Disabled</b>: Disabled.</description></item>
+        /// <item><description><b>Enable</b>: The feature is enabled.</description></item>
+        /// <item><description><b>Disabled</b>: The feature is disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string SQLCollectorStatus { get; set; }
 
         /// <summary>
-        /// <para>A reserved parameter.</para>
+        /// <para>The reserved parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

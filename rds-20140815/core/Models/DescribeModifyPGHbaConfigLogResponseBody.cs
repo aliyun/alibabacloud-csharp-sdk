@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeModifyPGHbaConfigLogResponseBody : TeaModel {
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The ID of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pgm-bp1lymyn1v3i****</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public int? LogItemCount { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6D797E6B-E157-510C-A27F-6F9E6DA40633</para>

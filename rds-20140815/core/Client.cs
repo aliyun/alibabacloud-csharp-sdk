@@ -22278,12 +22278,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.</para>
+        /// <para>Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for SQL Server</description></item>
         /// </list>
@@ -22348,12 +22348,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.</para>
+        /// <para>Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for SQL Server</description></item>
         /// </list>
@@ -22418,12 +22418,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.</para>
+        /// <para>Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for SQL Server</description></item>
         /// </list>
@@ -22444,12 +22444,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.</para>
+        /// <para>Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for SQL Server</description></item>
         /// </list>
@@ -24515,10 +24515,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+        /// <para>Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
         /// If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-        /// The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.</para>
+        /// The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24538,6 +24538,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssumedStorageGB))
             {
                 query["AssumedStorageGB"] = request.AssumedStorageGB;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommodityCode))
+            {
+                query["CommodityCode"] = request.CommodityCode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
@@ -24573,10 +24577,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+        /// <para>Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
         /// If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-        /// The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.</para>
+        /// The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24596,6 +24600,10 @@ namespace AlibabaCloud.SDK.Rds20140815
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AssumedStorageGB))
             {
                 query["AssumedStorageGB"] = request.AssumedStorageGB;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommodityCode))
+            {
+                query["CommodityCode"] = request.CommodityCode;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DBInstanceId))
             {
@@ -24631,10 +24639,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+        /// <para>Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
         /// If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-        /// The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.</para>
+        /// The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24657,10 +24665,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+        /// <para>Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+        /// If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
         /// If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-        /// The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.</para>
+        /// The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -32523,12 +32531,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32596,12 +32604,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32669,12 +32677,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32698,12 +32706,12 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <list type="bullet">
-        /// <item><description>RDS MySQL</description></item>
-        /// <item><description>RDS PostgreSQL</description></item>
-        /// <item><description>RDS SQL Server</description></item>
-        /// <item><description>RDS MariaDB</description></item>
+        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
+        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
         /// </list>
         /// </description>
         /// 
@@ -36259,17 +36267,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL<remarks>
-        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</para>
+        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -36365,17 +36373,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL<remarks>
-        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</para>
+        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -36471,17 +36479,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL<remarks>
-        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</para>
+        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -36509,17 +36517,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL<remarks>
-        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</para>
+        /// <para>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</para>
+        /// <para>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></description></item>
-        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></description></item>
+        /// <item><description><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -39783,17 +39791,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>The ApsaraDB RDS instance must meet the following requirements:<list type="bullet">
         /// <item><description>Region: This feature is supported in all regions except China (Zhangjiakou).</description></item>
-        /// <item><description>Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.</description></item>
-        /// <item><description>Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.</description></item>
-        /// <item><description>Network type: VPC. To change the network type, see <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
-        /// <item><description>Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
+        /// <item><description>Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.</description></item>
+        /// <item><description>Instance type: general-purpose and dedicated. Shared instances are not supported.</description></item>
+        /// <item><description>Network type: VPC. To change the network type, refer to <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
+        /// <item><description>Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The logon account must be an <b>Alibaba Cloud account</b>.</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
         /// <a href="https://help.aliyun.com/document_detail/354862.html">Create a host account and log on</a></para>
         /// </remarks>
         /// </description>
@@ -39878,17 +39886,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>The ApsaraDB RDS instance must meet the following requirements:<list type="bullet">
         /// <item><description>Region: This feature is supported in all regions except China (Zhangjiakou).</description></item>
-        /// <item><description>Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.</description></item>
-        /// <item><description>Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.</description></item>
-        /// <item><description>Network type: VPC. To change the network type, see <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
-        /// <item><description>Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
+        /// <item><description>Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.</description></item>
+        /// <item><description>Instance type: general-purpose and dedicated. Shared instances are not supported.</description></item>
+        /// <item><description>Network type: VPC. To change the network type, refer to <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
+        /// <item><description>Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The logon account must be an <b>Alibaba Cloud account</b>.</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
         /// <a href="https://help.aliyun.com/document_detail/354862.html">Create a host account and log on</a></para>
         /// </remarks>
         /// </description>
@@ -39973,17 +39981,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>The ApsaraDB RDS instance must meet the following requirements:<list type="bullet">
         /// <item><description>Region: This feature is supported in all regions except China (Zhangjiakou).</description></item>
-        /// <item><description>Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.</description></item>
-        /// <item><description>Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.</description></item>
-        /// <item><description>Network type: VPC. To change the network type, see <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
-        /// <item><description>Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
+        /// <item><description>Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.</description></item>
+        /// <item><description>Instance type: general-purpose and dedicated. Shared instances are not supported.</description></item>
+        /// <item><description>Network type: VPC. To change the network type, refer to <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
+        /// <item><description>Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The logon account must be an <b>Alibaba Cloud account</b>.</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
         /// <a href="https://help.aliyun.com/document_detail/354862.html">Create a host account and log on</a></para>
         /// </remarks>
         /// </description>
@@ -40016,17 +40024,17 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>The ApsaraDB RDS instance must meet the following requirements:<list type="bullet">
         /// <item><description>Region: This feature is supported in all regions except China (Zhangjiakou).</description></item>
-        /// <item><description>Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.</description></item>
-        /// <item><description>Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.</description></item>
-        /// <item><description>Network type: VPC. To change the network type, see <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
-        /// <item><description>Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
+        /// <item><description>Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.</description></item>
+        /// <item><description>Instance type: general-purpose and dedicated. Shared instances are not supported.</description></item>
+        /// <item><description>Network type: VPC. To change the network type, refer to <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</description></item>
+        /// <item><description>Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the <b>creation time</b> of an instance in the <b>Running Status</b> section of the <b>Basic Information</b> page.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>The logon account must be an <b>Alibaba Cloud account</b>.</description></item>
         /// </list>
         /// <h3>Related documentation</h3>
         /// <remarks>
-        /// <para>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+        /// <para>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
         /// <a href="https://help.aliyun.com/document_detail/354862.html">Create a host account and log on</a></para>
         /// </remarks>
         /// </description>
@@ -43163,8 +43171,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS PostgreSQL.</para>
+        /// <h3>Applicable engine</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43243,8 +43251,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS PostgreSQL.</para>
+        /// <h3>Applicable engine</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43323,8 +43331,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS PostgreSQL.</para>
+        /// <h3>Applicable engine</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43347,8 +43355,8 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engines</h3>
-        /// <para>RDS PostgreSQL.</para>
+        /// <h3>Applicable engine</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52274,12 +52282,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</para>
+        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</para>
+        /// <para>This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> API operation instead.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52345,12 +52353,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</para>
+        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</para>
+        /// <para>This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> API operation instead.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52416,12 +52424,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</para>
+        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</para>
+        /// <para>This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> API operation instead.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52439,12 +52447,12 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</para>
+        /// <para>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</para>
+        /// <para>This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> API operation instead.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -52655,7 +52663,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -52666,10 +52674,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</description></item>
+        /// <item><description>This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
         /// <item><description>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <b>Form</b> request parameter set to <b>File</b>.</description></item>
-        /// <item><description>Files exported by using this operation are retained for only 2 days.<remarks>
-        /// <para>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
+        /// <item><description>Exported files are retained for only 2 days.<remarks>
+        /// <para>If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -52747,7 +52755,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -52758,10 +52766,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</description></item>
+        /// <item><description>This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
         /// <item><description>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <b>Form</b> request parameter set to <b>File</b>.</description></item>
-        /// <item><description>Files exported by using this operation are retained for only 2 days.<remarks>
-        /// <para>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
+        /// <item><description>Exported files are retained for only 2 days.<remarks>
+        /// <para>If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -52839,7 +52847,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -52850,10 +52858,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</description></item>
+        /// <item><description>This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
         /// <item><description>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <b>Form</b> request parameter set to <b>File</b>.</description></item>
-        /// <item><description>Files exported by using this operation are retained for only 2 days.<remarks>
-        /// <para>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
+        /// <item><description>Exported files are retained for only 2 days.<remarks>
+        /// <para>If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -52879,7 +52887,7 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported database engines</h3>
         /// <list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -52890,10 +52898,10 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</description></item>
+        /// <item><description>This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
         /// <item><description>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <b>Form</b> request parameter set to <b>File</b>.</description></item>
-        /// <item><description>Files exported by using this operation are retained for only 2 days.<remarks>
-        /// <para>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
+        /// <item><description>Exported files are retained for only 2 days.<remarks>
+        /// <para>If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -52914,16 +52922,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</para>
+        /// <para><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</para>
+        /// <para>This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</description></item>
-        /// <item><description>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
+        /// <item><description>You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.</description></item>
+        /// <item><description>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.</description></item>
         /// <item><description>When this API operation generates an audit file (the <b>Form</b> request parameter is set to <b>File</b>), it records up to 1 million log entries and does not support filtering logs by keyword.</description></item>
         /// </list>
         /// </description>
@@ -53023,16 +53031,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</para>
+        /// <para><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</para>
+        /// <para>This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</description></item>
-        /// <item><description>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
+        /// <item><description>You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.</description></item>
+        /// <item><description>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.</description></item>
         /// <item><description>When this API operation generates an audit file (the <b>Form</b> request parameter is set to <b>File</b>), it records up to 1 million log entries and does not support filtering logs by keyword.</description></item>
         /// </list>
         /// </description>
@@ -53132,16 +53140,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</para>
+        /// <para><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</para>
+        /// <para>This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</description></item>
-        /// <item><description>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
+        /// <item><description>You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.</description></item>
+        /// <item><description>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.</description></item>
         /// <item><description>When this API operation generates an audit file (the <b>Form</b> request parameter is set to <b>File</b>), it records up to 1 million log entries and does not support filtering logs by keyword.</description></item>
         /// </list>
         /// </description>
@@ -53161,16 +53169,16 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</para>
+        /// <para><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</para>
+        /// <para>This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</para>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</description></item>
-        /// <item><description>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</description></item>
+        /// <item><description>You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.</description></item>
+        /// <item><description>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.</description></item>
         /// <item><description>When this API operation generates an audit file (the <b>Form</b> request parameter is set to <b>File</b>), it records up to 1 million log entries and does not support filtering logs by keyword.</description></item>
         /// </list>
         /// </description>
@@ -54270,23 +54278,23 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the slow query log details of an instance.</para>
+        /// <para>Queries the details of slow query logs for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The response parameters of this API operation are updated every minute.</description></item>
-        /// <item><description>There may be a delay when you call this API operation to retrieve data. Wait for the response.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
+        /// <item><description>A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -54373,23 +54381,23 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the slow query log details of an instance.</para>
+        /// <para>Queries the details of slow query logs for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The response parameters of this API operation are updated every minute.</description></item>
-        /// <item><description>There may be a delay when you call this API operation to retrieve data. Wait for the response.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
+        /// <item><description>A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -54476,23 +54484,23 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the slow query log details of an instance.</para>
+        /// <para>Queries the details of slow query logs for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The response parameters of this API operation are updated every minute.</description></item>
-        /// <item><description>There may be a delay when you call this API operation to retrieve data. Wait for the response.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
+        /// <item><description>A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -54511,23 +54519,23 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the slow query log details of an instance.</para>
+        /// <para>Queries the details of slow query logs for an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Supported engines</h3>
         /// <list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
-        /// <item><description>ApsaraDB RDS for SQL Server</description></item>
-        /// <item><description>ApsaraDB RDS for MariaDB</description></item>
+        /// <item><description>RDS MySQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
+        /// <item><description>RDS SQL Server</description></item>
+        /// <item><description>RDS MariaDB</description></item>
         /// </list>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
         /// <item><description>The response parameters of this API operation are updated every minute.</description></item>
-        /// <item><description>There may be a delay when you call this API operation to retrieve data. Wait for the response.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
+        /// <item><description>A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -54567,7 +54575,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.</description></item>
         /// <item><description>If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.</description></item>
-        /// <item><description>Starting September 1, 2024, the value of the <b>SQLHash</b> field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>Starting September 1, 2024, the values of the <b>SQLHash</b> field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>.
+        /// <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>
+        /// <a href="https://help.aliyun.com/document_detail/2845725.html">【通知】SQL模板化算法优化</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -54671,7 +54681,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.</description></item>
         /// <item><description>If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.</description></item>
-        /// <item><description>Starting September 1, 2024, the value of the <b>SQLHash</b> field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>Starting September 1, 2024, the values of the <b>SQLHash</b> field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>.
+        /// <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>
+        /// <a href="https://help.aliyun.com/document_detail/2845725.html">【通知】SQL模板化算法优化</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -54775,7 +54787,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.</description></item>
         /// <item><description>If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.</description></item>
-        /// <item><description>Starting September 1, 2024, the value of the <b>SQLHash</b> field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>Starting September 1, 2024, the values of the <b>SQLHash</b> field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>.
+        /// <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>
+        /// <a href="https://help.aliyun.com/document_detail/2845725.html">【通知】SQL模板化算法优化</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -54815,7 +54829,9 @@ namespace AlibabaCloud.SDK.Rds20140815
         /// <list type="bullet">
         /// <item><description>Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.</description></item>
         /// <item><description>If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.</description></item>
-        /// <item><description>Starting September 1, 2024, the value of the <b>SQLHash</b> field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>Starting September 1, 2024, the values of the <b>SQLHash</b> field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>.
+        /// <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>
+        /// <a href="https://help.aliyun.com/document_detail/2845725.html">【通知】SQL模板化算法优化</a></description></item>
         /// </list>
         /// </description>
         /// 
@@ -79682,7 +79698,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</para>
+        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. <b>[Deprecated]</b> This operation is no longer maintained, but you can still call it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -79753,7 +79769,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</para>
+        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. <b>[Deprecated]</b> This operation is no longer maintained, but you can still call it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -79824,7 +79840,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</para>
+        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. <b>[Deprecated]</b> This operation is no longer maintained, but you can still call it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -79847,7 +79863,7 @@ namespace AlibabaCloud.SDK.Rds20140815
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</para>
+        /// <para>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. <b>[Deprecated]</b> This operation is no longer maintained, but you can still call it.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>

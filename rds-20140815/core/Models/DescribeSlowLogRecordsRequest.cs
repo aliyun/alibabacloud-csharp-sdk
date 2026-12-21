@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
 {
     public class DescribeSlowLogRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</para>
+        /// <para>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Valid values: any positive integer up to the maximum value of the Integer data type.</para>
+        /// <para>The page number. Valid values: any positive integer up to the maximum value of the Integer type.</para>
         /// <remarks>
         /// <para>Default value: <b>1</b>.</para>
         /// </remarks>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the slow query log details of the SQL statement.</para>
+        /// <para>The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the details of the slow query log for the SQL statement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>U2FsdGVk****</para>

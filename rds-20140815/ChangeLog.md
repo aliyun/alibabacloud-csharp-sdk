@@ -1,3 +1,7 @@
+2026-12-21 Version: 15.13.4
+- Update API DescribeAuditStoragePrice: add request parameters CommodityCode.
+
+
 2026-12-16 Version: 15.13.3
 - Generated csharp 2014-08-15 for Rds.
 

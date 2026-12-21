@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>The cause of the exception.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>Directory connection failed</para>
         /// </summary>
         [NameInMap("AbnormalReason")]
         [Validation(Required=false)]
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The username for the AD domain.</para>
+        /// <para>The username of the AD domain.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_01</para>

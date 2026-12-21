@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>Example****Passw0rd!</para>
         /// </summary>
         [NameInMap("AccountPassword")]
         [Validation(Required=false)]

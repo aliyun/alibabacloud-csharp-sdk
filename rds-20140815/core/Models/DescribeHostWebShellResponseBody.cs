@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Rds20140815.Models
         /// <para>The WebShell logon URL.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para><a href="https://example.com/webshell?ticket=sample">https://example.com/webshell?ticket=sample</a></para>
         /// </summary>
         [NameInMap("LoginUrl")]
         [Validation(Required=false)]
