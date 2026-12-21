@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetCrossCloudImportPipelineRunRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the import pipeline run in the destination workspace.</para>
+        /// <para>The ID of the import process in the destination workspace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

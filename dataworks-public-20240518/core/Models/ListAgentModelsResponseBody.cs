@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListAgentModelsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The recommended value for regular chat models available to the current caller and region. This is not the saved default model for the workspace, nor the current model for the session. This field is not returned when no regular models are available.</para>
+        /// <para>The recommended regular chat model available to the current caller in the current region. This recommendation is independent of the workspace&quot;s saved default model and the session&quot;s current model. The field is omitted if no regular chat model is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>qwen3.8-max</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The authorized and enabled chat and Fast candidates on the current page.</para>
+        /// <para>The chat and Fast candidate models on this page that are enabled and authorized for use.</para>
         /// </summary>
         [NameInMap("Models")]
         [Validation(Required=false)]
         public List<ListAgentModelsResponseBodyModels> Models { get; set; }
         public class ListAgentModelsResponseBodyModels : TeaModel {
             /// <summary>
-            /// <para>The model display name.</para>
+            /// <para>The display name of the model.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>Returns the isDefaultFastModel Boolean value of the model in the current governance directory as is, without additionally inferring independent Fast models. This flag does not indicate that the model is exclusively for Fast use, nor does it indicate that it cannot be used for regular sessions.</para>
+            /// <para>The model&quot;s <c>isDefaultFastModel</c> Boolean value, taken directly from the current governance directory. The API does not infer a separate Fast model. This flag alone does not determine whether the model can be used in regular sessions.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public bool? IsDefaultFastModel { get; set; }
 
             /// <summary>
-            /// <para>The model identifier. You can directly specify a known valid model to create a session without calling this list first. The actual availability is subject to validation by the session API.</para>
+            /// <para>The model identifier. You can specify a known valid model when creating a session without calling this operation first. The session API validates whether the model is available for use.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ModelId { get; set; }
 
             /// <summary>
-            /// <para>Returned based on the current model, invocation protocol, and capability declaration. Unknown does not mean unsupported.</para>
+            /// <para>Reasoning capabilities for the current model, invocation protocol, and declared capabilities. When support is unknown, whether the model supports reasoning is unconfirmed.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("Reasoning")]
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public ListAgentModelsResponseBodyModelsReasoning Reasoning { get; set; }
             public class ListAgentModelsResponseBodyModelsReasoning : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether thinking can be disabled. Returned only when this capability is confirmed. A value of true allows using none to disable thinking, and a value of false indicates that thinking cannot be disabled. Absence of this field indicates that it is undeclared and cannot be inferred as false.</para>
+                /// <para>This field is returned only when the capability is confirmed. A value of <c>true</c> means you can use <c>none</c> to disable reasoning. A value of <c>false</c> means reasoning cannot be disabled. If the field is omitted, the capability is undeclared.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public bool? CanDisable { get; set; }
 
                 /// <summary>
-                /// <para>Returned only when an authoritative default tier is declared, and the value must be one of the values in Efforts. Absence of this field does not mean that thinking is disabled.</para>
+                /// <para>The default reasoning effort level. This field is returned only when an authoritative declaration specifies a default level, and its value is one of the entries in <c>Efforts</c>. If the field is omitted, you cannot infer whether reasoning is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>medium</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DefaultEffort { get; set; }
 
                 /// <summary>
-                /// <para>Returns only the tiers actually supported by the current model. For models that are known to support thinking but can only toggle it on or off, this field can be omitted or return an empty array. none and default are control values, not depth tiers.</para>
+                /// <para>The reasoning effort levels supported by the current model. For models that support reasoning only as an on or off setting, the field may be omitted or returned as an empty array. The control values <c>none</c> and <c>default</c> are excluded from the effort levels.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;low&quot;,&quot;medium&quot;,&quot;xhigh&quot;]</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<string> Efforts { get; set; }
 
                 /// <summary>
-                /// <para>A value of known indicates that the capability is confirmed. A value of unknown indicates that an authoritative declaration is currently missing. In this case, only Status is returned, and no inference is made about support or tiers.</para>
+                /// <para>The capability confirmation status. A value of <c>known</c> means the capability is confirmed. A value of <c>unknown</c> means no authoritative declaration is available. In that case, the response returns only <c>Status</c> for the reasoning capability, leaving support and effort levels undetermined.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether thinking is supported. Returned when the status is known. A value of false indicates that thinking is confirmed to be unsupported. This field is not returned when the status is unknown.</para>
+                /// <para>Indicates whether the model supports reasoning. This field is returned when <c>Status</c> is <c>known</c>. A value of <c>false</c> means the model is confirmed to lack reasoning support. The field is omitted when <c>Status</c> is <c>unknown</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>This field is omitted on the last page.</para>
+        /// <para>The token for the next page. This field is omitted on the last page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cXdlbjMuOC1tYXg</para>

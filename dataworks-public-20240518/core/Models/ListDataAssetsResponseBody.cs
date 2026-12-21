@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public bool? AutoTraceEnabled { get; set; }
 
                     /// <summary>
-                    /// <para>The creator of the mapping relationship between the data asset and the tag.</para>
+                    /// <para>The user who created the mapping between the data asset and the tag.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12345</para>
@@ -138,8 +138,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The workspace environment to which the data asset belongs. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Dev: Development environment.</description></item>
-                /// <item><description>Prod: Production environment.</description></item>
+                /// <item><description>Dev: development environment.</description></item>
+                /// <item><description>Prod: production environment.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0bc1ec92159376</para>

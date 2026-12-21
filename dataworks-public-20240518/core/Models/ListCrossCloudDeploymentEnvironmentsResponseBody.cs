@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that meet the query conditions.</para>
+            /// <para>The total number of matching records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API request was successful.</para>
+        /// <para>Indicates whether the API request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

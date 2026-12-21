@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public SetAgentSessionConfigRequestParams Params { get; set; }
         public class SetAgentSessionConfigRequestParams : TeaModel {
             /// <summary>
-            /// <para>Optional. The target execution mode. Valid values: plan, default, auto-edit, auto, and yolo. The actual valid values depend on the modes allowed for the current session.</para>
+            /// <para>Optional. Specify <c>plan</c>, <c>default</c>, <c>auto-edit</c>, <c>auto</c>, or <c>yolo</c>, subject to the modes allowed by the current session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>plan</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Mode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the target model. Specify a model ID supported by the current session.</para>
+            /// <para>The ID of a model supported by the current session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen3.8-max</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ModelId { get; set; }
 
             /// <summary>
-            /// <para>Optional. The target reasoning effort. You can call ListAgentModels to query the reasoning effort levels supported by the target model. If you set this parameter to default, the default value of the model is used.</para>
+            /// <para>Optional. Call <c>ListAgentModels</c> to see the reasoning effort levels supported by the target model. Use <c>default</c> to apply the model&quot;s default level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>medium</para>

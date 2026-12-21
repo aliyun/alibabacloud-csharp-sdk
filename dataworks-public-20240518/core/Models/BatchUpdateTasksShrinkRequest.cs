@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.</para>
+        /// <para>The list of tasks to update. You can specify up to 50 items at a time. For each item, specify the task ID and the fields to update.</para>
         /// </summary>
         [NameInMap("Tasks")]
         [Validation(Required=false)]

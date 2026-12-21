@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ObjectType { get; set; }
 
                 /// <summary>
-                /// <para>The source publish baseline version at the time of the query.</para>
+                /// <para>The source release baseline version at the time of the query.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The page number. Pages start from 1.</para>
+            /// <para>The page number, starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

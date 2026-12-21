@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The batch update results keyed by node ID. The <c>Success</c> field in each item indicates whether the node was updated successfully. If the update fails, check the <c>Message</c> field.</para>
+        /// <para>The batch update results, keyed by task ID. The <c>Success</c> field in each item indicates whether the task was updated successfully. If the update fails, check the <c>Message</c> field for details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The task does not exist.&quot;}}</para>

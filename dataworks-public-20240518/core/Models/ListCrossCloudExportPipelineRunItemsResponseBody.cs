@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListCrossCloudExportPipelineRunItemsResponseBodyData Data { get; set; }
         public class ListCrossCloudExportPipelineRunItemsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The page number. Pages start from 1.</para>
+            /// <para>The page number, starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The deployment items that are actually packaged from the source.</para>
+            /// <para>The release items that were packaged at the source.</para>
             /// </summary>
             [NameInMap("PipelineRunItems")]
             [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ChangeType { get; set; }
 
                 /// <summary>
-                /// <para>The error code returned when the operation fails.</para>
+                /// <para>The error code returned when a failure occurs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DeploymentFailed</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned when the operation fails.</para>
+                /// <para>The error message returned when a failure occurs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Deployment failed</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ObjectType { get; set; }
 
                 /// <summary>
-                /// <para>The source publish version read for the current packaging. This parameter can be empty for offline items.</para>
+                /// <para>The source release version read when the package was created. This field can be empty for offline items.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The request ID.</para>
+            /// <para>The ID of the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-cross-cloud</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that meet the conditions.</para>
+            /// <para>The total number of matching records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>req-cross-cloud</para>

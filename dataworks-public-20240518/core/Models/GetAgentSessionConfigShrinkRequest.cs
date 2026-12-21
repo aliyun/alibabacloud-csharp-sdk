@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetAgentSessionConfigShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The request ID of the caller.</para>
+        /// <para>The ID of the caller request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>session-config-001</para>

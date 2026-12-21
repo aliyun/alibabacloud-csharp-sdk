@@ -53,8 +53,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The workspace environment to which the data asset belongs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Dev: Development environment.</description></item>
-        /// <item><description>Prod: Production environment.</description></item>
+        /// <item><description>Dev: development environment.</description></item>
+        /// <item><description>Prod: production environment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1. Default value: 1.</para>
+        /// <para>The page number. Page numbers start at 1. The default value is 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -105,10 +105,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags associated with the data assets. This parameter is used to filter query results based on tags:</para>
+        /// <para>The tags used to filter data assets.</para>
         /// <list type="bullet">
-        /// <item><description>Multiple values are evaluated with an OR logical operator. For example, if you specify <c>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</c>, the system queries data assets that contain any of the specified tags.</description></item>
-        /// <item><description>If this parameter is not specified or is left empty, no tag-based filtering is performed.</description></item>
+        /// <item><description>If you specify multiple tags, a data asset is returned if it has any of them. For example, <c>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</c> matches assets that have at least one of these three tags.</description></item>
+        /// <item><description>If you omit this parameter or leave it empty, the results are not filtered by tag.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Tags")]

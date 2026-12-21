@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListCrossCloudImportPipelineRunItemsResponseBodyData Data { get; set; }
         public class ListCrossCloudImportPipelineRunItemsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The page number. Pages start from 1.</para>
+            /// <para>The page number, starting at 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

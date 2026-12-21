@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListAlertRulesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Filters by alert rule name. Partial name matching is supported.</para>
+        /// <para>Filters alert rules by name. Partial name matching is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>error_rule</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The page number. Minimum value: 1.</para>
+        /// <para>The page number. The minimum value is 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: 100.</para>
+        /// <para>The number of entries per page. The maximum value is 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Receiver { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the scheduling tasks.</para>
+        /// <para>The list of scheduling task IDs.</para>
         /// </summary>
         [NameInMap("TaskIds")]
         [Validation(Required=false)]

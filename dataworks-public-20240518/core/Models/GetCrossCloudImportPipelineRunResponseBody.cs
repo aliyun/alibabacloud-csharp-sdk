@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetCrossCloudImportPipelineRunResponseBodyData Data { get; set; }
         public class GetCrossCloudImportPipelineRunResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The error code returned when the operation fails.</para>
+            /// <para>The error code returned when the request fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DeploymentFailed</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The reason returned when the operation fails.</para>
+            /// <para>The reason for the failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Deployment failed</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The ID of the import pipeline run in the destination workspace.</para>
+            /// <para>The ID of the import process in the destination workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d4ac6c7f-bd3a-42a9-8ed1-c17efa3ef656</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ImportPipelineRunId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the request.</para>
+            /// <para>The request ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-cross-cloud</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The status of the deployment pipeline run in the destination workspace.</para>
+            /// <para>The status of the release process at the destination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Success</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>req-cross-cloud</para>

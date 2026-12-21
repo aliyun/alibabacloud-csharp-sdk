@@ -2325,12 +2325,200 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies incremental updates to multiple nodes.</para>
+        /// <para>批量查询数据源的表详情</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation requires DataWorks Basic Edition or a higher edition.</para>
+        /// <h2>请求说明</h2>
+        /// <list type="bullet">
+        /// <item><description><b>Filter</b> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <c>table</c> 字段来指定要查询的表名。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchGetDataSourceTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetDataSourceTablesResponse
+        /// </returns>
+        public BatchGetDataSourceTablesResponse BatchGetDataSourceTablesWithOptions(BatchGetDataSourceTablesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchGetDataSourceTablesShrinkRequest request = new BatchGetDataSourceTablesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Tables))
+            {
+                request.TablesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Tables, "Tables", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                body["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TablesShrink))
+            {
+                body["Tables"] = request.TablesShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetDataSourceTables",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetDataSourceTablesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询数据源的表详情</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>请求说明</h2>
+        /// <list type="bullet">
+        /// <item><description><b>Filter</b> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <c>table</c> 字段来指定要查询的表名。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchGetDataSourceTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetDataSourceTablesResponse
+        /// </returns>
+        public async Task<BatchGetDataSourceTablesResponse> BatchGetDataSourceTablesWithOptionsAsync(BatchGetDataSourceTablesRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchGetDataSourceTablesShrinkRequest request = new BatchGetDataSourceTablesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Tables))
+            {
+                request.TablesShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Tables, "Tables", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                body["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TablesShrink))
+            {
+                body["Tables"] = request.TablesShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchGetDataSourceTables",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchGetDataSourceTablesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询数据源的表详情</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>请求说明</h2>
+        /// <list type="bullet">
+        /// <item><description><b>Filter</b> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <c>table</c> 字段来指定要查询的表名。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// BatchGetDataSourceTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetDataSourceTablesResponse
+        /// </returns>
+        public BatchGetDataSourceTablesResponse BatchGetDataSourceTables(BatchGetDataSourceTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return BatchGetDataSourceTablesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>批量查询数据源的表详情</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>请求说明</h2>
+        /// <list type="bullet">
+        /// <item><description><b>Filter</b> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <c>table</c> 字段来指定要查询的表名。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// BatchGetDataSourceTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchGetDataSourceTablesResponse
+        /// </returns>
+        public async Task<BatchGetDataSourceTablesResponse> BatchGetDataSourceTablesAsync(BatchGetDataSourceTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await BatchGetDataSourceTablesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Applies incremental updates to multiple tasks in a batch.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2382,12 +2570,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies incremental updates to multiple nodes.</para>
+        /// <para>Applies incremental updates to multiple tasks in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation requires DataWorks Basic Edition or a higher edition.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -2439,12 +2627,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies incremental updates to multiple nodes.</para>
+        /// <para>Applies incremental updates to multiple tasks in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation requires DataWorks Basic Edition or a higher edition.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2462,12 +2650,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies incremental updates to multiple nodes.</para>
+        /// <para>Applies incremental updates to multiple tasks in a batch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation requires DataWorks Basic Edition or a higher edition.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8773,6 +8961,150 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateDataSourceSharedRuleWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>指定数据源建表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDataSourceTableRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSourceTableResponse
+        /// </returns>
+        public CreateDataSourceTableResponse CreateDataSourceTableWithOptions(CreateDataSourceTableRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                body["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Ddl))
+            {
+                body["Ddl"] = request.Ddl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataSourceTable",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataSourceTableResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>指定数据源建表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDataSourceTableRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSourceTableResponse
+        /// </returns>
+        public async Task<CreateDataSourceTableResponse> CreateDataSourceTableWithOptionsAsync(CreateDataSourceTableRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                body["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Ddl))
+            {
+                body["Ddl"] = request.Ddl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateDataSourceTable",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateDataSourceTableResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>指定数据源建表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDataSourceTableRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSourceTableResponse
+        /// </returns>
+        public CreateDataSourceTableResponse CreateDataSourceTable(CreateDataSourceTableRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateDataSourceTableWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>指定数据源建表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateDataSourceTableRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateDataSourceTableResponse
+        /// </returns>
+        public async Task<CreateDataSourceTableResponse> CreateDataSourceTableAsync(CreateDataSourceTableRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateDataSourceTableWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -26049,6 +26381,202 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
+        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <ol>
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
+        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
+        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+        /// <b>Common issues and solutions</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableProjectExtensionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableProjectExtensionResponse
+        /// </returns>
+        public DisableProjectExtensionResponse DisableProjectExtensionWithOptions(DisableProjectExtensionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionCode))
+            {
+                body["ExtensionCode"] = request.ExtensionCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DisableProjectExtension",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DisableProjectExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
+        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <ol>
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
+        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
+        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+        /// <b>Common issues and solutions</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableProjectExtensionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableProjectExtensionResponse
+        /// </returns>
+        public async Task<DisableProjectExtensionResponse> DisableProjectExtensionWithOptionsAsync(DisableProjectExtensionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionCode))
+            {
+                body["ExtensionCode"] = request.ExtensionCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DisableProjectExtension",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DisableProjectExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
+        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <ol>
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
+        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
+        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+        /// <b>Common issues and solutions</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableProjectExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableProjectExtensionResponse
+        /// </returns>
+        public DisableProjectExtensionResponse DisableProjectExtension(DisableProjectExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DisableProjectExtensionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates a specified workspace from a workspace-level extension.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <c>dataworks:DisableProjectExtension</c> operation permission is also required.
+        /// <b>Confirm the impact scope before disabling.</b> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</para>
+        /// <ol>
+        /// <item><description>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <c>ExtensionCode</c> of the extension to be disabled.</description></item>
+        /// <item><description>Pass in <c>ProjectId</c> and <c>ExtensionCode</c>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</description></item>
+        /// <item><description>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <c>Extensions</c> no longer contains the target <c>ExtensionCode</c>. If multiple events are bound, check them separately.
+        /// You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+        /// <b>Common issues and solutions</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</description></item>
+        /// <item><description>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DisableProjectExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DisableProjectExtensionResponse
+        /// </returns>
+        public async Task<DisableProjectExtensionResponse> DisableProjectExtensionAsync(DisableProjectExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DisableProjectExtensionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Dissociates an image from a workspace.</para>
         /// </summary>
         /// 
@@ -27005,6 +27533,202 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await EnableProcessDefinitionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables a workspace-level extension for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <ol>
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
+        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
+        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableProjectExtensionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableProjectExtensionResponse
+        /// </returns>
+        public EnableProjectExtensionResponse EnableProjectExtensionWithOptions(EnableProjectExtensionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionCode))
+            {
+                body["ExtensionCode"] = request.ExtensionCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EnableProjectExtension",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EnableProjectExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables a workspace-level extension for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <ol>
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
+        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
+        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableProjectExtensionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableProjectExtensionResponse
+        /// </returns>
+        public async Task<EnableProjectExtensionResponse> EnableProjectExtensionWithOptionsAsync(EnableProjectExtensionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionCode))
+            {
+                body["ExtensionCode"] = request.ExtensionCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EnableProjectExtension",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EnableProjectExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables a workspace-level extension for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <ol>
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
+        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
+        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableProjectExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableProjectExtensionResponse
+        /// </returns>
+        public EnableProjectExtensionResponse EnableProjectExtension(EnableProjectExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return EnableProjectExtensionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables a workspace-level extension for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <c>dataworks:EnableProjectExtension</c> permission.</para>
+        /// <ol>
+        /// <item><description>Call ListExtensions to obtain the <c>ExtensionCode</c> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</description></item>
+        /// <item><description>Specify <c>ProjectId</c> and <c>ExtensionCode</c>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</description></item>
+        /// <item><description>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <c>commit-file</c>. If file type restrictions are configured, also specify <c>FileType</c>. Even if the request is successful, check whether the returned <c>Extensions</c> for the event contains the target <c>ExtensionCode</c>.
+        /// An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+        /// You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</description></item>
+        /// <item><description>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableProjectExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EnableProjectExtensionResponse
+        /// </returns>
+        public async Task<EnableProjectExtensionResponse> EnableProjectExtensionAsync(EnableProjectExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await EnableProjectExtensionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -28494,7 +29218,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</para>
+        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -28555,7 +29279,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</para>
+        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -28616,7 +29340,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</para>
+        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28639,7 +29363,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</para>
+        /// <para>Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31353,7 +32077,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the import pipeline run for a cross-cloud deployment package.</para>
+        /// <para>Queries the import process of a cross-cloud release package.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31399,7 +32123,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the import pipeline run for a cross-cloud deployment package.</para>
+        /// <para>Queries the import process of a cross-cloud release package.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31445,7 +32169,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the import pipeline run for a cross-cloud deployment package.</para>
+        /// <para>Queries the import process of a cross-cloud release package.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31463,7 +32187,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the import pipeline run for a cross-cloud deployment package.</para>
+        /// <para>Queries the import process of a cross-cloud release package.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31729,12 +32453,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a data integration task.</para>
+        /// <para>Queries a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or higher to use this feature.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31772,12 +32496,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a data integration task.</para>
+        /// <para>Queries a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or higher to use this feature.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31815,12 +32539,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a data integration task.</para>
+        /// <para>Queries a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or higher to use this feature.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31838,12 +32562,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a data integration task.</para>
+        /// <para>Queries a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or higher to use this feature.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34025,6 +34749,174 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetDeploymentPackageWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
+        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <b>FAQ and troubleshooting</b></para>
+        /// <list type="bullet">
+        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
+        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetExtensionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExtensionResponse
+        /// </returns>
+        public GetExtensionResponse GetExtensionWithOptions(GetExtensionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionCode))
+            {
+                body["ExtensionCode"] = request.ExtensionCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetExtension",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetExtensionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
+        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <b>FAQ and troubleshooting</b></para>
+        /// <list type="bullet">
+        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
+        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetExtensionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExtensionResponse
+        /// </returns>
+        public async Task<GetExtensionResponse> GetExtensionWithOptionsAsync(GetExtensionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExtensionCode))
+            {
+                body["ExtensionCode"] = request.ExtensionCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetExtension",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetExtensionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
+        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <b>FAQ and troubleshooting</b></para>
+        /// <list type="bullet">
+        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
+        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExtensionResponse
+        /// </returns>
+        public GetExtensionResponse GetExtension(GetExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetExtensionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
+        /// You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+        /// Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+        /// <b>FAQ and troubleshooting</b></para>
+        /// <list type="bullet">
+        /// <item><description>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</description></item>
+        /// <item><description>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetExtensionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExtensionResponse
+        /// </returns>
+        public async Task<GetExtensionResponse> GetExtensionAsync(GetExtensionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetExtensionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -42661,12 +43553,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.</para>
+        /// <para>Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</para>
+        /// <para>Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use <c>NextToken</c> to retrieve the next page. The response omits <c>NextToken</c> on the last page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42712,12 +43604,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.</para>
+        /// <para>Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</para>
+        /// <para>Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use <c>NextToken</c> to retrieve the next page. The response omits <c>NextToken</c> on the last page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42763,12 +43655,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.</para>
+        /// <para>Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</para>
+        /// <para>Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use <c>NextToken</c> to retrieve the next page. The response omits <c>NextToken</c> on the last page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42786,12 +43678,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.</para>
+        /// <para>Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</para>
+        /// <para>Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use <c>NextToken</c> to retrieve the next page. The response omits <c>NextToken</c> on the last page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43373,7 +44265,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of custom monitoring alert rules.</para>
+        /// <para>Queries custom monitoring alert rules by page.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -43449,7 +44341,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of custom monitoring alert rules.</para>
+        /// <para>Queries custom monitoring alert rules by page.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -43525,7 +44417,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of custom monitoring alert rules.</para>
+        /// <para>Queries custom monitoring alert rules by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -43543,7 +44435,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a paginated list of custom monitoring alert rules.</para>
+        /// <para>Queries custom monitoring alert rules by page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45929,7 +46821,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deployment items of a cross-cloud export pipeline.</para>
+        /// <para>Queries the release items of a cross-cloud export pipeline.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45983,7 +46875,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deployment items of a cross-cloud export pipeline.</para>
+        /// <para>Queries the release items of a cross-cloud export pipeline.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46037,7 +46929,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deployment items of a cross-cloud export pipeline.</para>
+        /// <para>Queries the release items of a cross-cloud export pipeline.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46055,7 +46947,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deployment items of a cross-cloud export pipeline.</para>
+        /// <para>Queries the release items of a cross-cloud export pipeline.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46073,7 +46965,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release items of a cross-cloud import pipeline.</para>
+        /// <para>Lists the release items for a cross-cloud import pipeline run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46127,7 +47019,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release items of a cross-cloud import pipeline.</para>
+        /// <para>Lists the release items for a cross-cloud import pipeline run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46181,7 +47073,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release items of a cross-cloud import pipeline.</para>
+        /// <para>Lists the release items for a cross-cloud import pipeline run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46199,7 +47091,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release items of a cross-cloud import pipeline.</para>
+        /// <para>Lists the release items for a cross-cloud import pipeline run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47937,12 +48829,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags.</para>
+        /// <para>Queries a list of tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Requires DataWorks Enterprise Edition or later.</para>
+        /// <para>DataWorks Enterprise Edition or later is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -47980,12 +48872,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags.</para>
+        /// <para>Queries a list of tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Requires DataWorks Enterprise Edition or later.</para>
+        /// <para>DataWorks Enterprise Edition or later is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -48023,12 +48915,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags.</para>
+        /// <para>Queries a list of tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Requires DataWorks Enterprise Edition or later.</para>
+        /// <para>DataWorks Enterprise Edition or later is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -48046,12 +48938,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of tags.</para>
+        /// <para>Queries a list of tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Requires DataWorks Enterprise Edition or later.</para>
+        /// <para>DataWorks Enterprise Edition or later is required.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -48069,12 +48961,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists DataWorks data assets associated with tags, with pagination.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -48122,12 +49014,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists DataWorks data assets associated with tags, with pagination.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -48175,12 +49067,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists DataWorks data assets associated with tags, with pagination.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -48198,12 +49090,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists DataWorks data assets associated with tags, with pagination.</para>
+        /// <para>Returns a paginated list of DataWorks data assets associated with tags.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</para>
+        /// <para>You must purchase DataWorks Enterprise Edition or higher to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -49897,6 +50789,206 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>查询数据源的表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>请求说明</h2>
+        /// <para>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataSourceTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataSourceTablesResponse
+        /// </returns>
+        public ListDataSourceTablesResponse ListDataSourceTablesWithOptions(ListDataSourceTablesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                body["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Database))
+            {
+                body["Database"] = request.Database;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schema))
+            {
+                body["Schema"] = request.Schema;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                body["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDataSourceTables",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDataSourceTablesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询数据源的表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>请求说明</h2>
+        /// <para>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataSourceTablesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataSourceTablesResponse
+        /// </returns>
+        public async Task<ListDataSourceTablesResponse> ListDataSourceTablesWithOptionsAsync(ListDataSourceTablesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DataSourceId))
+            {
+                body["DataSourceId"] = request.DataSourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Database))
+            {
+                body["Database"] = request.Database;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupId))
+            {
+                body["ResourceGroupId"] = request.ResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Schema))
+            {
+                body["Schema"] = request.Schema;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Table))
+            {
+                body["Table"] = request.Table;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDataSourceTables",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDataSourceTablesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询数据源的表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>请求说明</h2>
+        /// <para>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataSourceTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataSourceTablesResponse
+        /// </returns>
+        public ListDataSourceTablesResponse ListDataSourceTables(ListDataSourceTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListDataSourceTablesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询数据源的表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>请求说明</h2>
+        /// <para>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListDataSourceTablesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDataSourceTablesResponse
+        /// </returns>
+        public async Task<ListDataSourceTablesResponse> ListDataSourceTablesAsync(ListDataSourceTablesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListDataSourceTablesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the data sources that match the specified business information.</para>
         /// </summary>
         /// 
@@ -51289,6 +52381,198 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <list type="bullet">
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
+        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEnabledExtensionsForProjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEnabledExtensionsForProjectResponse
+        /// </returns>
+        public ListEnabledExtensionsForProjectResponse ListEnabledExtensionsForProjectWithOptions(ListEnabledExtensionsForProjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventCode))
+            {
+                body["EventCode"] = request.EventCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileType))
+            {
+                body["FileType"] = request.FileType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListEnabledExtensionsForProject",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListEnabledExtensionsForProjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <list type="bullet">
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
+        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEnabledExtensionsForProjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEnabledExtensionsForProjectResponse
+        /// </returns>
+        public async Task<ListEnabledExtensionsForProjectResponse> ListEnabledExtensionsForProjectWithOptionsAsync(ListEnabledExtensionsForProjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventCode))
+            {
+                body["EventCode"] = request.EventCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileType))
+            {
+                body["FileType"] = request.FileType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectId))
+            {
+                body["ProjectId"] = request.ProjectId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListEnabledExtensionsForProject",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListEnabledExtensionsForProjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <list type="bullet">
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
+        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEnabledExtensionsForProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEnabledExtensionsForProjectResponse
+        /// </returns>
+        public ListEnabledExtensionsForProjectResponse ListEnabledExtensionsForProject(ListEnabledExtensionsForProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListEnabledExtensionsForProjectWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</para>
+        /// <list type="bullet">
+        /// <item><description>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</description></item>
+        /// <item><description>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</description></item>
+        /// <item><description>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</description></item>
+        /// <item><description>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEnabledExtensionsForProjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEnabledExtensionsForProjectResponse
+        /// </returns>
+        public async Task<ListEnabledExtensionsForProjectResponse> ListEnabledExtensionsForProjectAsync(ListEnabledExtensionsForProjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListEnabledExtensionsForProjectWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries a list of entities in a collection in Data Map. Collections include categories and data albums. Entities can only be tables.</para>
         /// </summary>
         /// 
@@ -51425,6 +52709,190 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListEntitiesInMetaCollectionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// <list type="bullet">
+        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
+        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
+        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
+        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListExtensionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListExtensionsResponse
+        /// </returns>
+        public ListExtensionsResponse ListExtensionsWithOptions(ListExtensionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListExtensions",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListExtensionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// <list type="bullet">
+        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
+        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
+        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
+        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListExtensionsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListExtensionsResponse
+        /// </returns>
+        public async Task<ListExtensionsResponse> ListExtensionsWithOptionsAsync(ListExtensionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListExtensions",
+                Version = "2024-05-18",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListExtensionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// <list type="bullet">
+        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
+        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
+        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
+        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListExtensionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListExtensionsResponse
+        /// </returns>
+        public ListExtensionsResponse ListExtensions(ListExtensionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListExtensionsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+        /// Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</para>
+        /// <list type="bullet">
+        /// <item><description>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</description></item>
+        /// <item><description>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</description></item>
+        /// <item><description>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+        /// <b>FAQ and troubleshooting</b></description></item>
+        /// <item><description>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</description></item>
+        /// <item><description>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListExtensionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListExtensionsResponse
+        /// </returns>
+        public async Task<ListExtensionsResponse> ListExtensionsAsync(ListExtensionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListExtensionsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -68126,7 +69594,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</para>
+        /// <para>Updates the runtime configuration of a ready and idle session. Specify at least one of <c>ModelId</c>, <c>Mode</c>, or <c>ReasoningEffort</c>. An empty update returns <c>INVALID_SESSION_INITIAL_CONFIG</c>. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns <c>SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN</c>, or times out, call <c>GetAgentSessionConfig</c> to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -68187,7 +69655,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</para>
+        /// <para>Updates the runtime configuration of a ready and idle session. Specify at least one of <c>ModelId</c>, <c>Mode</c>, or <c>ReasoningEffort</c>. An empty update returns <c>INVALID_SESSION_INITIAL_CONFIG</c>. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns <c>SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN</c>, or times out, call <c>GetAgentSessionConfig</c> to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -68248,7 +69716,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</para>
+        /// <para>Updates the runtime configuration of a ready and idle session. Specify at least one of <c>ModelId</c>, <c>Mode</c>, or <c>ReasoningEffort</c>. An empty update returns <c>INVALID_SESSION_INITIAL_CONFIG</c>. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns <c>SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN</c>, or times out, call <c>GetAgentSessionConfig</c> to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68271,7 +69739,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</para>
+        /// <para>Updates the runtime configuration of a ready and idle session. Specify at least one of <c>ModelId</c>, <c>Mode</c>, or <c>ReasoningEffort</c>. An empty update returns <c>INVALID_SESSION_INITIAL_CONFIG</c>. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns <c>SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN</c>, or times out, call <c>GetAgentSessionConfig</c> to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68294,7 +69762,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or later to use this operation.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -68351,7 +69819,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or later to use this operation.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -68408,7 +69876,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or later to use this operation.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -68431,7 +69899,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must purchase DataWorks Basic Edition or later to use this operation.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -73737,12 +75205,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update a Data Integration task.</para>
+        /// <para>Updates a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature requires DataWorks Basic Edition or higher.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -73840,12 +75308,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update a Data Integration task.</para>
+        /// <para>Updates a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature requires DataWorks Basic Edition or higher.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -73943,12 +75411,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update a Data Integration task.</para>
+        /// <para>Updates a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature requires DataWorks Basic Edition or higher.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -73966,12 +75434,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update a Data Integration task.</para>
+        /// <para>Updates a Data Integration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature requires DataWorks Basic Edition or higher.</para>
+        /// <para>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</para>
         /// </description>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataAssetTagsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The paginated list of tags.</para>
+        /// <para>The paginated query results for the tag list.</para>
         /// </summary>
         [NameInMap("PagingInfo")]
         [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
                 /// <summary>
                 /// <para>The time when the tag was created.</para>
-                /// <para>The format is a 13-digit number, such as <c>1735890003000</c>.</para>
+                /// <para>The value is a 13-digit number, such as <c>1735890003000</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1735890003000</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 
                 /// <summary>
                 /// <para>The time when the tag was last modified.</para>
-                /// <para>The format is a 13-digit number, such as <c>1735890003000</c>.</para>
+                /// <para>The value is a 13-digit number, such as <c>1735890003000</c>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1735890003000</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ModifyUser { get; set; }
 
                 /// <summary>
-                /// <para>The value type of the tag.</para>
+                /// <para>The tag value type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>String</para>

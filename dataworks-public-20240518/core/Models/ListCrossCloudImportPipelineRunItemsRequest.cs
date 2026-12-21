@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ImportPipelineRunId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1.</para>
+        /// <para>The page number, starting at 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

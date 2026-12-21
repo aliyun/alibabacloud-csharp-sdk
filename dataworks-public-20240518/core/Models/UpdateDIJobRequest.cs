@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>This parameter is deprecated. Use the <c>Id</c> parameter instead.</para>
+        /// <para><b>[Deprecated]</b> Use the Id parameter instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11588</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIJobId { get; set; }
 
         /// <summary>
-        /// <para>The description of the synchronization job.</para>
+        /// <para>The description of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DI Job Demo</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The job configuration in script mode.</para>
+        /// <para>The code content in script mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileSpec { get; set; }
 
         /// <summary>
-        /// <para>The ID of the synchronization job.</para>
+        /// <para>The task ID. You must specify at least one of Id and DIJobId. DIJobId is deprecated, so we recommend that you use Id. You can obtain the task ID from <c>DIJobs[].Id</c> returned by calling the ListDIJobs operation with the ProjectId parameter specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11588</para>
@@ -234,37 +234,34 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The settings for the synchronization job. This includes DDL handling settings, data type mappings for columns between the source and destination, and runtime parameters.</para>
+        /// <para>The settings at the synchronization task level, including DDL handling policies, column data type mapping policies between the source and destination, and task runtime parameters.</para>
         /// </summary>
         [NameInMap("JobSettings")]
         [Validation(Required=false)]
         public UpdateDIJobRequestJobSettings JobSettings { get; set; }
         public class UpdateDIJobRequestJobSettings : TeaModel {
             /// <summary>
-            /// <para>The job settings for specific data synchronization channels. You can apply special configurations to certain channels. Currently, <c>Holo2Holo</c> (synchronization from Hologres to Hologres) and <c>Holo2Kafka</c> (synchronization from Hologres to Kafka) are supported.</para>
+            /// <para>The channel-related task settings. You can configure specific channels. Currently, Holo2Holo (synchronization from Hologres to Hologres) and Holo2Kafka (synchronization from Hologres to Kafka) are supported.</para>
             /// <ol>
-            /// <item><description><c>Holo2Kafka</c></description></item>
+            /// <item><description>Holo2Kafka</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description><para>Example: <c>{&quot;destinationChannelSettings&quot;:{&quot;kafkaClientProperties&quot;:[{&quot;key&quot;:&quot;linger.ms&quot;,&quot;value&quot;:&quot;100&quot;}],&quot;keyColumns&quot;:[&quot;col3&quot;],&quot;writeMode&quot;:&quot;canal&quot;}}</c>
-            /// <c>kafkaClientProperties</c>: The Kafka producer parameters used when writing to Kafka.</para>
-            /// </description></item>
-            /// <item><description><para><c>keyColumns</c>: The columns whose values are written to the key of a Kafka message.</para>
-            /// </description></item>
-            /// <item><description><para><c>writeMode</c>: The format for writing data to Kafka. Valid values: <c>json</c> and <c>canal</c>.</para>
-            /// </description></item>
+            /// <item><description>Example: {&quot;destinationChannelSettings&quot;:{&quot;kafkaClientProperties&quot;:[{&quot;key&quot;:&quot;linger.ms&quot;,&quot;value&quot;:&quot;100&quot;}],&quot;keyColumns&quot;:[&quot;col3&quot;],&quot;writeMode&quot;:&quot;canal&quot;}}</description></item>
+            /// <item><description>kafkaClientProperties: the Kafka producer parameters used when writing data to Kafka.</description></item>
+            /// <item><description>keyColumns: the columns whose values are written to Kafka.</description></item>
+            /// <item><description>writeMode: the Kafka write format. Valid values: json and canal.</description></item>
             /// </list>
             /// <ol start="2">
-            /// <item><description><c>Holo2Holo</c></description></item>
+            /// <item><description>Holo2Holo</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description><para>Example: <c>{&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</c></para>
+            /// <item><description><para>Example: {&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</para>
             /// </description></item>
-            /// <item><description><para><c>conflictMode</c>: The conflict handling policy for writing data to Hologres. Valid values: <c>replace</c> (overwrite) and <c>ignore</c> (ignore).</para>
+            /// <item><description><para>conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore the conflict).</para>
             /// </description></item>
-            /// <item><description><para><c>writeMode</c>: The method for writing data to Hologres. Valid values: <c>replay</c> and <c>insert</c>.</para>
+            /// <item><description><para>writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).</para>
             /// </description></item>
-            /// <item><description><para><c>dynamicColumnAction</c>: The action for handling dynamic columns when writing data to Hologres. Valid values: <c>replay</c>, <c>insert</c>, and <c>ignore</c>.</para>
+            /// <item><description><para>dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).</para>
             /// </description></item>
             /// </list>
             /// 
@@ -288,7 +285,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ChannelSettings { get; set; }
 
             /// <summary>
-            /// <para>An array of column data type mappings.</para>
+            /// <para>The column data type mapping array.</para>
             /// <remarks>
             /// <para>[&quot;ColumnDataTypeSettings&quot;:[ { &quot;SourceDataType&quot;:&quot;Bigint&quot;, &quot;DestinationDataType&quot;:&quot;Text&quot; } ]</para>
             /// </remarks>
@@ -298,7 +295,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<UpdateDIJobRequestJobSettingsColumnDataTypeSettings> ColumnDataTypeSettings { get; set; }
             public class UpdateDIJobRequestJobSettingsColumnDataTypeSettings : TeaModel {
                 /// <summary>
-                /// <para>The destination data type. Examples: <c>bigint</c>, <c>boolean</c>, <c>string</c>, <c>text</c>, <c>datetime</c>, <c>timestamp</c>, <c>decimal</c>, and <c>binary</c>. The supported data types depend on the destination data source.</para>
+                /// <para>The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. The supported data types vary based on the data source type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>text</para>
@@ -308,7 +305,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string DestinationDataType { get; set; }
 
                 /// <summary>
-                /// <para>The source data type. Examples: <c>bigint</c>, <c>boolean</c>, <c>string</c>, <c>text</c>, <c>datetime</c>, <c>timestamp</c>, <c>decimal</c>, and <c>binary</c>. The supported data types depend on the source data source.</para>
+                /// <para>The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. The supported data types vary based on the data source type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bigint</para>
@@ -320,7 +317,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The settings for periodic scheduling.</para>
+            /// <para>The periodic scheduling settings.</para>
             /// </summary>
             [NameInMap("CycleScheduleSettings")]
             [Validation(Required=false)]
@@ -339,7 +336,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>An array of DDL handling settings.</para>
+            /// <para>The DDL handling settings array.</para>
             /// <remarks>
             /// <para>[&quot;DDLHandlingSettings&quot;:[ { &quot;Type&quot;:&quot;Insert&quot;, &quot;Action&quot;:&quot;Normal&quot; } ]</para>
             /// </remarks>
@@ -351,9 +348,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The handling action. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><c>Ignore</c>: Ignores the DDL message.</description></item>
-                /// <item><description><c>Critical</c>: Reports an error.</description></item>
-                /// <item><description><c>Normal</c>: Processes the DDL message normally.</description></item>
+                /// <item><description>Ignore: ignores the DDL operation.</description></item>
+                /// <item><description>Critical: reports an error.</description></item>
+                /// <item><description>Normal: processes the DDL operation normally.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -364,7 +361,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Action { get; set; }
 
                 /// <summary>
-                /// <para>The DDL type. Valid values: RenameColumn (rename a column), ModifyColumn (modify a column), CreateTable (create a table), TruncateTable (clear a table), DropTable (delete a table), DropColumn (delete a column), and AddColumn (add a column).</para>
+                /// <para>The DDL type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>RenameColumn: renames a column.</description></item>
+                /// <item><description>ModifyColumn: modifies a column.</description></item>
+                /// <item><description>CreateTable: creates a table.</description></item>
+                /// <item><description>TruncateTable: truncates a table.</description></item>
+                /// <item><description>DropTable: drops a table.</description></item>
+                /// <item><description>DropColumn: drops a column.</description></item>
+                /// <item><description>AddColumn: adds a column.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AddColumn</para>
@@ -383,24 +389,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<UpdateDIJobRequestJobSettingsRuntimeSettings> RuntimeSettings { get; set; }
             public class UpdateDIJobRequestJobSettingsRuntimeSettings : TeaModel {
                 /// <summary>
-                /// <para>The name of the setting. Valid values:</para>
+                /// <para>The setting name. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>src.offline.datasource.max.connection</c>: The maximum number of concurrent connections to the source for an offline synchronization job.</para>
-                /// </description></item>
-                /// <item><description><para><c>dst.offline.truncate</c>: Specifies whether to truncate the destination table before an offline synchronization job.</para>
-                /// </description></item>
-                /// <item><description><para><c>runtime.offline.speed.limit.enable</c>: Specifies whether to enable speed limiting for an offline synchronization job.</para>
-                /// </description></item>
-                /// <item><description><para><c>runtime.offline.concurrent</c>: The concurrency level for an offline synchronization job.</para>
-                /// </description></item>
-                /// <item><description><para><c>runtime.enable.auto.create.schema</c>: Specifies whether to automatically create a schema at the destination.</para>
-                /// </description></item>
-                /// <item><description><para><c>runtime.realtime.concurrent</c>: The concurrency level for a real-time synchronization job.</para>
-                /// </description></item>
-                /// <item><description><para><c>runtime.realtime.failover.minute.dataxcdc</c>: The number of minutes to wait before a failover retry.</para>
-                /// </description></item>
-                /// <item><description><para><c>runtime.realtime.failover.times.dataxcdc</c>: The number of failover retries.</para>
-                /// </description></item>
+                /// <item><description>src.offline.datasource.max.connection: the maximum number of connections to the source for offline batch tasks.</description></item>
+                /// <item><description>dst.offline.truncate: specifies whether to truncate the destination table.</description></item>
+                /// <item><description>runtime.offline.speed.limit.enable: specifies whether to enable throttling for offline batch tasks.</description></item>
+                /// <item><description>runtime.offline.concurrent: the concurrency of offline batch synchronization tasks.</description></item>
+                /// <item><description>runtime.enable.auto.create.schema: specifies whether to automatically create a schema at the destination.</description></item>
+                /// <item><description>runtime.realtime.concurrent: the concurrency of real-time tasks.</description></item>
+                /// <item><description>runtime.realtime.failover.minute.dataxcdc: the wait time in minutes before restarting after a failover failure.</description></item>
+                /// <item><description>runtime.realtime.failover.times.dataxcdc: the number of restart attempts after a failover failure.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -411,7 +409,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The value of the setting.</para>
+                /// <para>The setting value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -425,7 +423,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The owner of the synchronization job.</para>
+        /// <para>The owner of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>95279527</para>
@@ -435,7 +433,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can call the <a href="https://help.aliyun.com/document_detail/178393.html">ListProjects</a> operation to get the workspace ID.</para>
+        /// <para>The DataWorks workspace ID. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/178393.html">ListProjects</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -445,21 +443,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The resource settings.</para>
+        /// <para>The resource settings. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error. The ResourceGroupIdentifier must belong to a resource group visible in the workspace where the task resides. You can obtain valid values by calling the ListResourceGroups operation with the ProjectId parameter specified. If the resource group is not within the visible scope, the API returns a 400 error.</para>
         /// </summary>
         [NameInMap("ResourceSettings")]
         [Validation(Required=false)]
         public UpdateDIJobRequestResourceSettings ResourceSettings { get; set; }
         public class UpdateDIJobRequestResourceSettings : TeaModel {
             /// <summary>
-            /// <para>The resource settings for the offline synchronization job.</para>
+            /// <para>The offline synchronization resources.</para>
             /// </summary>
             [NameInMap("OfflineResourceSettings")]
             [Validation(Required=false)]
             public UpdateDIJobRequestResourceSettingsOfflineResourceSettings OfflineResourceSettings { get; set; }
             public class UpdateDIJobRequestResourceSettingsOfflineResourceSettings : TeaModel {
                 /// <summary>
-                /// <para>The number of CUs for the Data Integration resource group used by the offline synchronization job.</para>
+                /// <para>The number of CUs of the Data Integration resource group used for offline synchronization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -469,7 +467,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public double? RequestedCu { get; set; }
 
                 /// <summary>
-                /// <para>The name of the Data Integration resource group used by the offline synchronization job.</para>
+                /// <para>The name of the Data Integration resource group used for offline synchronization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>S_res_group_111_222</para>
@@ -481,14 +479,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The resource settings for the real-time synchronization job.</para>
+            /// <para>The real-time synchronization resources.</para>
             /// </summary>
             [NameInMap("RealtimeResourceSettings")]
             [Validation(Required=false)]
             public UpdateDIJobRequestResourceSettingsRealtimeResourceSettings RealtimeResourceSettings { get; set; }
             public class UpdateDIJobRequestResourceSettingsRealtimeResourceSettings : TeaModel {
                 /// <summary>
-                /// <para>The number of CUs for the Data Integration resource group used by the real-time synchronization job.</para>
+                /// <para>The number of CUs of the Data Integration resource group used for real-time synchronization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -498,7 +496,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public double? RequestedCu { get; set; }
 
                 /// <summary>
-                /// <para>The name of the Data Integration resource group used by the real-time synchronization job.</para>
+                /// <para>The name of the Data Integration resource group used for real-time synchronization.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>S_res_group_111_222</para>
@@ -510,14 +508,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The scheduling resource settings.</para>
+            /// <para>The scheduling resources.</para>
             /// </summary>
             [NameInMap("ScheduleResourceSettings")]
             [Validation(Required=false)]
             public UpdateDIJobRequestResourceSettingsScheduleResourceSettings ScheduleResourceSettings { get; set; }
             public class UpdateDIJobRequestResourceSettingsScheduleResourceSettings : TeaModel {
                 /// <summary>
-                /// <para>The number of CUs for the scheduling resource group used by the offline synchronization job.</para>
+                /// <para>The number of CUs of the scheduling resource group used for the offline synchronization task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -527,7 +525,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public double? RequestedCu { get; set; }
 
                 /// <summary>
-                /// <para>The name of the scheduling resource group used by the offline synchronization job.</para>
+                /// <para>The name of the scheduling resource group used for the offline synchronization task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>S_res_group_222_333</para>
@@ -541,7 +539,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>A list of object transformation mappings. Each mapping specifies a set of selection rules for source objects and a list of transformation rules that apply to the selected objects.</para>
+        /// <para>The list of synchronization object transformation mappings. Each element in the list describes a set of source synchronization object selection rules and a list of synchronization object transformation rules applied to the selected objects. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error.</para>
         /// <remarks>
         /// <para>[ { &quot;SourceObjectSelectionRules&quot;:[ { &quot;ObjectType&quot;:&quot;Database&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;biz_db&quot; }, { &quot;ObjectType&quot;:&quot;Schema&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;s1&quot; }, { &quot;ObjectType&quot;:&quot;Table&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;table1&quot; } ], &quot;TransformationRuleNames&quot;:[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot; } ] } ]</para>
         /// </remarks>
@@ -551,14 +549,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<UpdateDIJobRequestTableMappings> TableMappings { get; set; }
         public class UpdateDIJobRequestTableMappings : TeaModel {
             /// <summary>
-            /// <para>The rules for selecting source objects. Each rule can select a different type of source object to synchronize, such as a source database or table.</para>
+            /// <para>The source object selection rules. Each rule can select different object types of the source objects to be synchronized, such as source databases and source tables.</para>
             /// </summary>
             [NameInMap("SourceObjectSelectionRules")]
             [Validation(Required=false)]
             public List<UpdateDIJobRequestTableMappingsSourceObjectSelectionRules> SourceObjectSelectionRules { get; set; }
             public class UpdateDIJobRequestTableMappingsSourceObjectSelectionRules : TeaModel {
                 /// <summary>
-                /// <para>The selection action. Valid values: <c>Include</c> and <c>Exclude</c>.</para>
+                /// <para>The selection action. Valid values: Include and Exclude.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Include</para>
@@ -578,7 +576,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Expression { get; set; }
 
                 /// <summary>
-                /// <para>The type of the expression. Valid values: <c>Exact</c> and <c>Regex</c>.</para>
+                /// <para>The expression type. Valid values: Exact and Regex.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Exact</para>
@@ -590,12 +588,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <summary>
                 /// <para>The object type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>Table</c> (table)</para>
-                /// </description></item>
-                /// <item><description><para><c>Schema</c> (schema)</para>
-                /// </description></item>
-                /// <item><description><para><c>Database</c> (database)</para>
-                /// </description></item>
+                /// <item><description>Table: table.</description></item>
+                /// <item><description>Schema: schema.</description></item>
+                /// <item><description>Database: database.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -608,23 +603,19 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The transformation rules for the source objects.</para>
+            /// <para>The transformation rules applied to the source objects.</para>
             /// </summary>
             [NameInMap("TransformationRules")]
             [Validation(Required=false)]
             public List<UpdateDIJobRequestTableMappingsTransformationRules> TransformationRules { get; set; }
             public class UpdateDIJobRequestTableMappingsTransformationRules : TeaModel {
                 /// <summary>
-                /// <para>The type of the action. Valid values:</para>
+                /// <para>The action type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>DefinePrimaryKey</c>: Defines a primary key.</para>
-                /// </description></item>
-                /// <item><description><para><c>Rename</c>: Renames an object.</para>
-                /// </description></item>
-                /// <item><description><para><c>AddColumn</c>: Adds a column.</para>
-                /// </description></item>
-                /// <item><description><para><c>HandleDml</c>: Handles DML operations.</para>
-                /// </description></item>
+                /// <item><description>DefinePrimaryKey: defines the primary key.</description></item>
+                /// <item><description>Rename: renames the object.</description></item>
+                /// <item><description>AddColumn: adds a column.</description></item>
+                /// <item><description>HandleDml: handles DML operations.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -635,7 +626,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RuleActionType { get; set; }
 
                 /// <summary>
-                /// <para>The name of the transformation rule. The name must be unique for a specific combination of <c>RuleActionType</c> and <c>RuleTargetType</c> and can be up to 50 characters long.</para>
+                /// <para>The rule name. The rule name must be unique under a specific combination of action type and target type. The name cannot exceed 50 characters in length.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rename_rule_1</para>
@@ -645,14 +636,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string RuleName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the target object. Valid values:</para>
+                /// <para>The target type of the action. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><c>Table</c> (table)</para>
-                /// </description></item>
-                /// <item><description><para><c>Schema</c> (schema)</para>
-                /// </description></item>
-                /// <item><description><para><c>Database</c> (database)</para>
-                /// </description></item>
+                /// <item><description>Table: table.</description></item>
+                /// <item><description>Schema: schema.</description></item>
+                /// <item><description>Database: database.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -667,7 +655,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>A list of transformation rule definitions.</para>
+        /// <para>The list of synchronization object transformation rule definitions.</para>
         /// <remarks>
         /// <para>[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot;, &quot;RuleExpression&quot;:&quot;{&quot;expression&quot;:&quot;${srcDatasoureName}_${srcDatabaseName}&quot;}&quot; } ]</para>
         /// </remarks>
@@ -677,22 +665,15 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<UpdateDIJobRequestTransformationRules> TransformationRules { get; set; }
         public class UpdateDIJobRequestTransformationRules : TeaModel {
             /// <summary>
-            /// <para>The type of the action. Valid values:</para>
+            /// <para>The action type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>DefinePrimaryKey</c>: Defines a primary key.</para>
-            /// </description></item>
-            /// <item><description><para><c>Rename</c>: Renames an object.</para>
-            /// </description></item>
-            /// <item><description><para><c>AddColumn</c>: Adds a column.</para>
-            /// </description></item>
-            /// <item><description><para><c>HandleDml</c>: Handles DML operations.</para>
-            /// </description></item>
-            /// <item><description><para><c>DefineIncrementalCondition</c>: Defines an incremental condition.</para>
-            /// </description></item>
-            /// <item><description><para><c>DefineCycleScheduleSettings</c>: Defines periodic scheduling settings.</para>
-            /// </description></item>
-            /// <item><description><para><c>DefinePartitionKey</c>: Defines a partition key.</para>
-            /// </description></item>
+            /// <item><description>DefinePrimaryKey: defines the primary key.</description></item>
+            /// <item><description>Rename: renames the object.</description></item>
+            /// <item><description>AddColumn: adds a column.</description></item>
+            /// <item><description>HandleDml: handles DML operations.</description></item>
+            /// <item><description>DefineIncrementalCondition: defines the incremental condition.</description></item>
+            /// <item><description>DefineCycleScheduleSettings: defines the periodic scheduling settings.</description></item>
+            /// <item><description>DefinePartitionKey: defines the partition key.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -703,62 +684,62 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RuleActionType { get; set; }
 
             /// <summary>
-            /// <para>The rule expression, specified as a JSON string.</para>
+            /// <para>The rule expression in JSON string format.</para>
             /// <ol>
-            /// <item><description>Rename rule (<c>Rename</c>)</description></item>
+            /// <item><description>Rename rule (Rename)</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description>Example: <c>{&quot;expression&quot;:&quot;${srcDatasourceName}_${srcDatabaseName}_0922&quot;}</c></description></item>
-            /// <item><description><c>expression</c>: The expression for the rename transformation rule. The expression supports variables, including <c>${srcDatasourceName}</c> (source data source name), <c>${srcDatabaseName}</c> (source database name), and <c>${srcTableName}</c> (source table name).</description></item>
+            /// <item><description>Example: {&quot;expression&quot;:&quot;${srcDatasourceName}_${srcDatabaseName}_0922&quot;}</description></item>
+            /// <item><description>expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).</description></item>
             /// </list>
             /// <ol start="2">
-            /// <item><description>Add column rule (<c>AddColumn</c>)</description></item>
+            /// <item><description>Add column rule (AddColumn)</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description>Example: <c>{&quot;columns&quot;:[{&quot;columnName&quot;:&quot;my_add_column&quot;,&quot;columnValueType&quot;:&quot;Constant&quot;,&quot;columnValue&quot;:&quot;123&quot;}]}</c></description></item>
-            /// <item><description>If this rule is not specified, no columns are added or copied.</description></item>
-            /// <item><description><c>columnName</c>: The name of the column to add.</description></item>
-            /// <item><description><c>columnValueType</c>: The value type of the added column. Valid values: <c>Constant</c> and <c>Variable</c>.</description></item>
-            /// <item><description><c>columnValue</c>: The value of the added column. If <c>columnValueType</c> is <c>Constant</c>, the value is a custom constant of the string type. If <c>columnValueType</c> is <c>Variable</c>, the value is a built-in variable. Valid built-in variables: <c>EXECUTE_TIME</c> (execution time, Long type), <c>DB_NAME_SRC</c> (source database name, String type), <c>DATASOURCE_NAME_SRC</c> (source data source name, String type), <c>TABLE_NAME_SRC</c> (source table name, String type), <c>DB_NAME_DEST</c> (destination database name, String type), <c>DATASOURCE_NAME_DEST</c> (destination data source name, String type), <c>TABLE_NAME_DEST</c> (destination table name, String type), and <c>DB_NAME_SRC_TRANSED</c> (transformed database name, String type).</description></item>
+            /// <item><description>Example: {&quot;columns&quot;:[{&quot;columnName&quot;:&quot;my_add_column&quot;,&quot;columnValueType&quot;:&quot;Constant&quot;,&quot;columnValue&quot;:&quot;123&quot;}]}</description></item>
+            /// <item><description>If not specified, the default rule is to add no columns and perform no replication.</description></item>
+            /// <item><description>columnName: the name of the added column.</description></item>
+            /// <item><description>columnValueType: the value type of the added column. Valid values: Constant and Variable.</description></item>
+            /// <item><description>columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</description></item>
             /// </list>
             /// <ol start="3">
-            /// <item><description>Define primary key rule (<c>DefinePrimaryKey</c>)</description></item>
+            /// <item><description>Specify the primary key column names for the destination table (DefinePrimaryKey)</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description>Example: <c>{&quot;columns&quot;:[&quot;ukcolumn1&quot;,&quot;ukcolumn2&quot;]}</c></description></item>
-            /// <item><description>If this rule is not specified, the primary key of the source is used by default.</description></item>
-            /// <item><description>Data Integration does not modify the structure of an existing destination table. If a specified primary key column does not exist in the table, the synchronization job fails to start.</description></item>
-            /// <item><description>When a destination table is automatically created, Data Integration includes the defined primary key columns in the structure. If a specified primary key column is not in the destination column set, the synchronization job fails to start.</description></item>
+            /// <item><description>Example: {&quot;columns&quot;:[&quot;ukcolumn1&quot;,&quot;ukcolumn2&quot;]}</description></item>
+            /// <item><description>If not specified, the source primary key columns are used by default.</description></item>
+            /// <item><description>When the destination is an existing table: the Data Integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</description></item>
+            /// <item><description>When the destination is an automatically created table: the Data Integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</description></item>
             /// </list>
             /// <ol start="4">
-            /// <item><description>DML handling rule (<c>HandleDml</c>)</description></item>
+            /// <item><description>DML handling rule (HandleDml)</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description>Example: <c>{&quot;dmlPolicies&quot;:[{&quot;dmlType&quot;:&quot;Delete&quot;,&quot;dmlAction&quot;:&quot;Filter&quot;,&quot;filterCondition&quot;:&quot;id &gt; 1&quot;}]}</c></description></item>
-            /// <item><description>If this rule is not specified, the default action for <c>Insert</c>, <c>Update</c>, and <c>Delete</c> operations is <c>Normal</c>.</description></item>
-            /// <item><description><c>dmlType</c>: The DML operation type. Valid values: <c>Insert</c>, <c>Update</c>, and <c>Delete</c>.</description></item>
-            /// <item><description><c>dmlAction</c>: The DML handling policy. Valid values: <c>Normal</c> (process the operation), <c>Ignore</c> (ignore the operation), <c>Filter</c> (conditionally process the operation, used when <c>dmlType</c> is <c>Update</c> or <c>Delete</c>), and <c>LogicalDelete</c> (perform a logical delete).</description></item>
-            /// <item><description><c>filterCondition</c>: The DML filter condition, used when <c>dmlAction</c> is <c>Filter</c>.</description></item>
+            /// <item><description>Example: {&quot;dmlPolicies&quot;:[{&quot;dmlType&quot;:&quot;Delete&quot;,&quot;dmlAction&quot;:&quot;Filter&quot;,&quot;filterCondition&quot;:&quot;id &gt; 1&quot;}]}</description></item>
+            /// <item><description>If not specified, the default rule is Normal for Insert, Update, and Delete.</description></item>
+            /// <item><description>dmlType: the DML operation type. Valid values: Insert, Update, and Delete.</description></item>
+            /// <item><description>dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</description></item>
+            /// <item><description>filterCondition: the DML filter condition, used when dmlAction is set to Filter.</description></item>
             /// </list>
             /// <ol start="5">
-            /// <item><description>Incremental condition rule (<c>DefineIncrementalCondition</c>)</description></item>
+            /// <item><description>Incremental condition (DefineIncrementalCondition)</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description>Example: <c>{&quot;where&quot;:&quot;id &gt; 0&quot;}</c></description></item>
-            /// <item><description>The <c>WHERE</c> clause for the incremental condition.</description></item>
+            /// <item><description>Example: {&quot;where&quot;:&quot;id &gt; 0&quot;}</description></item>
+            /// <item><description>Specifies the incremental filter condition.</description></item>
             /// </list>
             /// <ol start="6">
-            /// <item><description>Periodic scheduling rule (<c>DefineCycleScheduleSettings</c>)</description></item>
+            /// <item><description>Periodic scheduling parameters (DefineCycleScheduleSettings)</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description>Example: <c>{&quot;cronExpress&quot;:&quot; * * * * * *&quot;, &quot;cycleType&quot;:&quot;1&quot;}</c></description></item>
-            /// <item><description>Specifies the scheduling parameters for a periodic job.</description></item>
+            /// <item><description>Example: {&quot;cronExpress&quot;:&quot; * * * * * *&quot;, &quot;cycleType&quot;:&quot;1&quot;}</description></item>
+            /// <item><description>Specifies the scheduling parameters for periodically scheduled tasks.</description></item>
             /// </list>
             /// <ol start="7">
-            /// <item><description>Define partition key rule (<c>DefinePartitionKey</c>)</description></item>
+            /// <item><description>Specify the partition key (DefinePartitionKey)</description></item>
             /// </ol>
             /// <list type="bullet">
-            /// <item><description>Example: <c>{&quot;columns&quot;:[&quot;id&quot;]}</c></description></item>
+            /// <item><description>Example: {&quot;columns&quot;:[&quot;id&quot;]}</description></item>
             /// <item><description>Specifies the partition key.</description></item>
             /// </list>
             /// 
@@ -770,7 +751,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RuleExpression { get; set; }
 
             /// <summary>
-            /// <para>The name of the transformation rule. The name must be unique for a specific combination of <c>RuleActionType</c> and <c>RuleTargetType</c> and can be up to 50 characters long.</para>
+            /// <para>The rule name. The rule name must be unique when the action type and the target type of the action are the same. The name cannot exceed 50 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rename_rule_1</para>
@@ -780,14 +761,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The type of the target object. Valid values:</para>
+            /// <para>The target type of the action. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>Table</c> (table)</para>
-            /// </description></item>
-            /// <item><description><para><c>Schema</c> (schema)</para>
-            /// </description></item>
-            /// <item><description><para><c>Database</c> (database)</para>
-            /// </description></item>
+            /// <item><description>Table: table.</description></item>
+            /// <item><description>Schema: schema.</description></item>
+            /// <item><description>Database: database.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

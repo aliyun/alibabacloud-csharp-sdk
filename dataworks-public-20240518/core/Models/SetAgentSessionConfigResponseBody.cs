@@ -37,21 +37,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string Jsonrpc { get; set; }
 
             /// <summary>
-            /// <para>The current session configuration.</para>
+            /// <para>The current configuration of the session.</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]
             public SetAgentSessionConfigResponseBodyJsonRpcResponseResult Result { get; set; }
             public class SetAgentSessionConfigResponseBodyJsonRpcResponseResult : TeaModel {
                 /// <summary>
-                /// <para>The modes and reasoning effort levels reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh the options based on the latest response each time. To query model candidates, call ListAgentModels.</para>
+                /// <para>The modes and reasoning efforts reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh this field based on the latest response each time. To query model candidates, call ListAgentModels.</para>
                 /// </summary>
                 [NameInMap("ConfigOptions")]
                 [Validation(Required=false)]
                 public List<SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions> ConfigOptions { get; set; }
                 public class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions : TeaModel {
                     /// <summary>
-                    /// <para>The UI category. mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.</para>
+                    /// <para>The value mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mode</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Category { get; set; }
 
                     /// <summary>
-                    /// <para>The current selected value. This value is consistent with the corresponding effective field in the same response.</para>
+                    /// <para>Matches the corresponding active setting in the same response.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>plan</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string CurrentValue { get; set; }
 
                     /// <summary>
-                    /// <para>The configuration ID. mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.</para>
+                    /// <para>The value mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mode</para>
@@ -81,14 +81,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The candidate options for the current session. The options are returned in the runtime order and are still verified by the server during actual configuration.</para>
+                    /// <para>Returned in the runtime order. The actual settings are still verified by the server.</para>
                     /// </summary>
                     [NameInMap("Options")]
                     [Validation(Required=false)]
                     public List<SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions> Options { get; set; }
                     public class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions : TeaModel {
                         /// <summary>
-                        /// <para>The display name. This field is used only for display purposes. If no name is provided at runtime, the candidate value is used.</para>
+                        /// <para>Used only for display. If no name is provided at runtime, the candidate value is used.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Plan</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Name { get; set; }
 
                         /// <summary>
-                        /// <para>The candidate value. Pass this value to the corresponding Mode or ReasoningEffort field during configuration.</para>
+                        /// <para>Pass this value to the corresponding Mode or ReasoningEffort field when setting the configuration.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>plan</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The configuration type. A value of select indicates single selection from candidate values.</para>
+                    /// <para>The value select indicates single selection from candidate values.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>select</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 }
 
                 /// <summary>
-                /// <para>The current execution mode. This field is omitted if the value is not provided at runtime.</para>
+                /// <para>Omitted if the value is not provided at runtime.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>plan</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the effective model. This value corresponds to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.</para>
+                /// <para>The model ID corresponding to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>qwen3.8-max</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string ModelId { get; set; }
 
                 /// <summary>
-                /// <para>The effective reasoning effort. This field is omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.</para>
+                /// <para>Omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>medium</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The Unix timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1789549200000</para>

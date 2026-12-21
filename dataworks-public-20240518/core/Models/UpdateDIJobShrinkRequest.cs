@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>This parameter is deprecated. Use the <c>Id</c> parameter instead.</para>
+        /// <para><b>[Deprecated]</b> Use the Id parameter instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11588</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIJobId { get; set; }
 
         /// <summary>
-        /// <para>The description of the synchronization job.</para>
+        /// <para>The description of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DI Job Demo</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The job configuration in script mode.</para>
+        /// <para>The code content in script mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileSpec { get; set; }
 
         /// <summary>
-        /// <para>The ID of the synchronization job.</para>
+        /// <para>The task ID. You must specify at least one of Id and DIJobId. DIJobId is deprecated, so we recommend that you use Id. You can obtain the task ID from <c>DIJobs[].Id</c> returned by calling the ListDIJobs operation with the ProjectId parameter specified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11588</para>
@@ -234,14 +234,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The settings for the synchronization job. This includes DDL handling settings, data type mappings for columns between the source and destination, and runtime parameters.</para>
+        /// <para>The settings at the synchronization task level, including DDL handling policies, column data type mapping policies between the source and destination, and task runtime parameters.</para>
         /// </summary>
         [NameInMap("JobSettings")]
         [Validation(Required=false)]
         public string JobSettingsShrink { get; set; }
 
         /// <summary>
-        /// <para>The owner of the synchronization job.</para>
+        /// <para>The owner of the task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>95279527</para>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The ID of the DataWorks workspace. You can call the <a href="https://help.aliyun.com/document_detail/178393.html">ListProjects</a> operation to get the workspace ID.</para>
+        /// <para>The DataWorks workspace ID. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/178393.html">ListProjects</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -261,14 +261,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The resource settings.</para>
+        /// <para>The resource settings. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error. The ResourceGroupIdentifier must belong to a resource group visible in the workspace where the task resides. You can obtain valid values by calling the ListResourceGroups operation with the ProjectId parameter specified. If the resource group is not within the visible scope, the API returns a 400 error.</para>
         /// </summary>
         [NameInMap("ResourceSettings")]
         [Validation(Required=false)]
         public string ResourceSettingsShrink { get; set; }
 
         /// <summary>
-        /// <para>A list of object transformation mappings. Each mapping specifies a set of selection rules for source objects and a list of transformation rules that apply to the selected objects.</para>
+        /// <para>The list of synchronization object transformation mappings. Each element in the list describes a set of source synchronization object selection rules and a list of synchronization object transformation rules applied to the selected objects. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error.</para>
         /// <remarks>
         /// <para>[ { &quot;SourceObjectSelectionRules&quot;:[ { &quot;ObjectType&quot;:&quot;Database&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;biz_db&quot; }, { &quot;ObjectType&quot;:&quot;Schema&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;s1&quot; }, { &quot;ObjectType&quot;:&quot;Table&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;table1&quot; } ], &quot;TransformationRuleNames&quot;:[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot; } ] } ]</para>
         /// </remarks>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string TableMappingsShrink { get; set; }
 
         /// <summary>
-        /// <para>A list of transformation rule definitions.</para>
+        /// <para>The list of synchronization object transformation rule definitions.</para>
         /// <remarks>
         /// <para>[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot;, &quot;RuleExpression&quot;:&quot;{&quot;expression&quot;:&quot;${srcDatasoureName}_${srcDatabaseName}&quot;}&quot; } ]</para>
         /// </remarks>

@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public ListAlertRulesResponseBodyPagingInfo PagingInfo { get; set; }
         public class ListAlertRulesResponseBodyPagingInfo : TeaModel {
             /// <summary>
-            /// <para>The list of alert rules that meet the query conditions. You can pass the <c>Id</c> of a list item to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule">GetAlertRule</a> to query details such as notification configurations.</para>
+            /// <para>The list of alert rules that meet the query conditions. You can pass the Id of a list item to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule">GetAlertRule</a> to query details such as the notification configuration.</para>
             /// </summary>
             [NameInMap("AlertRules")]
             [Validation(Required=false)]
             public List<ListAlertRulesResponseBodyPagingInfoAlertRules> AlertRules { get; set; }
             public class ListAlertRulesResponseBodyPagingInfoAlertRules : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the alert rule is enabled.</para>
+                /// <para>Specifies whether the alert rule is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension Extension { get; set; }
                     public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension : TeaModel {
                         /// <summary>
-                        /// <para>The settings for alerts when a cycle has not finished.</para>
+                        /// <para>The alert configuration for uncompleted cycles.</para>
                         /// </summary>
                         [NameInMap("CycleUnfinished")]
                         [Validation(Required=false)]
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                                 public int? CycleId { get; set; }
 
                                 /// <summary>
-                                /// <para>The deadline for completion, in <c>hh:mm</c> format. Valid values for <c>hh</c>: 0 to 47. Valid values for <c>mm</c>: 0 to 59.</para>
+                                /// <para>The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>01:00</para>
@@ -142,14 +142,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The alert configuration for the number of error task instances.</para>
+                        /// <para>The alert configuration for the number of errored task instances.</para>
                         /// </summary>
                         [NameInMap("InstanceErrorCount")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount InstanceErrorCount { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount : TeaModel {
                             /// <summary>
-                            /// <para>The number of error task instances. Valid values: 1 to 10000.</para>
+                            /// <para>The number of errored task instances. Valid values: 1 to 10000.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -161,14 +161,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The alert configuration for the proportion of error task instances.</para>
+                        /// <para>The alert configuration for the percentage of errored task instances.</para>
                         /// </summary>
                         [NameInMap("InstanceErrorPercentage")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage InstanceErrorPercentage { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage : TeaModel {
                             /// <summary>
-                            /// <para>The proportion of error instances. Valid values: 1 to 100.</para>
+                            /// <para>The percentage of errored instances. Valid values: 1 to 100.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -180,14 +180,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The alert configuration for the fluctuation in the number of task-to-instance transfers.</para>
+                        /// <para>The alert configuration for the fluctuation in the number of transferred instances.</para>
                         /// </summary>
                         [NameInMap("InstanceTransferFluctuate")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate InstanceTransferFluctuate { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate : TeaModel {
                             /// <summary>
-                            /// <para>The percentage of fluctuation in task-to-instance transfers. Valid values: 1 to 100.</para>
+                            /// <para>The fluctuation percentage of transferred instances. Valid values: 1 to 100.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -197,11 +197,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                             public int? Percentage { get; set; }
 
                             /// <summary>
-                            /// <para>The type of fluctuation in task-to-instance transfers. Valid values:</para>
+                            /// <para>The fluctuation type of transferred instances. Valid values:</para>
                             /// <list type="bullet">
-                            /// <item><description>abs: Absolute value.</description></item>
-                            /// <item><description>increase: Increase.</description></item>
-                            /// <item><description>decrease: Decrease.</description></item>
+                            /// <item><description>abs: absolute value</description></item>
+                            /// <item><description>increase: increase</description></item>
+                            /// <item><description>decrease: decrease</description></item>
                             /// </list>
                             /// 
                             /// <b>Example:</b>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout Timeout { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout : TeaModel {
                             /// <summary>
-                            /// <para>The timeout period. Unit: minutes.</para>
+                            /// <para>The timeout period, in minutes.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>10</para>
@@ -233,14 +233,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         }
 
                         /// <summary>
-                        /// <para>The settings for alerts when an instance has not finished.</para>
+                        /// <para>The uncompleted alert configuration.</para>
                         /// </summary>
                         [NameInMap("UnFinished")]
                         [Validation(Required=false)]
                         public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished UnFinished { get; set; }
                         public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished : TeaModel {
                             /// <summary>
-                            /// <para>The deadline for completion, in <c>hh:mm</c> format. Valid values for <c>hh</c>: 0 to 47. Valid values for <c>mm</c>: 0 to 59.</para>
+                            /// <para>The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>12:00</para>
@@ -261,14 +261,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget Target { get; set; }
                     public class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget : TeaModel {
                         /// <summary>
-                        /// <para>The whitelist of monitored nodes.</para>
+                        /// <para>The whitelist of monitored tasks.</para>
                         /// </summary>
                         [NameInMap("AllowTasks")]
                         [Validation(Required=false)]
                         public List<long?> AllowTasks { get; set; }
 
                         /// <summary>
-                        /// <para>The IDs of the monitored objects.</para>
+                        /// <para>The list of monitored object IDs.</para>
                         /// </summary>
                         [NameInMap("Ids")]
                         [Validation(Required=false)]
@@ -277,10 +277,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         /// <summary>
                         /// <para>The monitored object type. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>Task: Node.</description></item>
-                        /// <item><description>Baseline: Baseline.</description></item>
-                        /// <item><description>Project: Workspace.</description></item>
-                        /// <item><description>BizProcess: Business flow.</description></item>
+                        /// <item><description>Task: node</description></item>
+                        /// <item><description>Baseline: baseline</description></item>
+                        /// <item><description>Project: workspace</description></item>
+                        /// <item><description>BizProcess: business process</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -293,21 +293,21 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     }
 
                     /// <summary>
-                    /// <para>The type of the alert trigger. Valid values:</para>
+                    /// <para>The alert trigger type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Finished: The instance is completed.</description></item>
-                    /// <item><description>UnFinished: The instance is not completed.</description></item>
-                    /// <item><description>Error: An error occurs on the instance.</description></item>
-                    /// <item><description>CycleUnfinished: The instance cycle is not completed.</description></item>
-                    /// <item><description>Timeout: The instance times out.</description></item>
-                    /// <item><description>InstanceTransferComplete: The task-to-instance transfer is completed.</description></item>
-                    /// <item><description>InstanceTransferFluctuate: The number of instances fluctuates.</description></item>
-                    /// <item><description>ExhaustedError: An error still occurs after automatic reruns.</description></item>
-                    /// <item><description>InstanceKeyword: The error instance contains a keyword.</description></item>
-                    /// <item><description>InstanceErrorCount: The number of error instances.</description></item>
-                    /// <item><description>InstanceErrorPercentage: The proportion of error instances. </description></item>
-                    /// <item><description>ResourceGroupPercentage: The resource group utilization rate.</description></item>
-                    /// <item><description>ResourceGroupWaitCount: The number of instances waiting for resources in the resource group.</description></item>
+                    /// <item><description>Finished: instance completion</description></item>
+                    /// <item><description>UnFinished: instance incompletion</description></item>
+                    /// <item><description>Error: instance error</description></item>
+                    /// <item><description>CycleUnfinished: uncompleted instance cycle</description></item>
+                    /// <item><description>Timeout: instance timeout</description></item>
+                    /// <item><description>InstanceTransferComplete: completed task-to-instance transfer</description></item>
+                    /// <item><description>InstanceTransferFluctuate: instance quantity fluctuation</description></item>
+                    /// <item><description>ExhaustedError: error after automatic reruns</description></item>
+                    /// <item><description>InstanceKeyword: keyword in errored instance</description></item>
+                    /// <item><description>InstanceErrorCount: number of errored instances</description></item>
+                    /// <item><description>InstanceErrorPercentage: percentage of errored instances </description></item>
+                    /// <item><description>ResourceGroupPercentage: resource group utilization rate</description></item>
+                    /// <item><description>ResourceGroupWaitCount: number of instances waiting for resources in the resource group</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the requested data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

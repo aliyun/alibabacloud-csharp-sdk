@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This field is deprecated. Use the Id field instead.</para>
+        /// <para><b>[Deprecated]</b> Use the Id field instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11588</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DIJobId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data integration synchronization task. You can obtain the ID from the <c>PagingInfo.DIJobs[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation.</para>
+        /// <para>The ID of the Data Integration synchronization task. You can obtain the ID from <c>PagingInfo.DIJobs[].Id</c> returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11588</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return detailed configuration information. The detailed configuration information includes TransformationRules, TableMappings, and JobSettings. Default value: true.</para>
+        /// <para>Specifies whether to return detailed configuration information, including TransformationRules, TableMappings, and JobSettings. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
