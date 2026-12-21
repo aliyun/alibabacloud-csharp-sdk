@@ -38,6 +38,9 @@ namespace AlibabaCloud.SDK.Push20160801.Models
 
             /// <summary>
             /// <para>The device brand.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>HUAWEI</para>
             /// </summary>
             [NameInMap("Brand")]
             [Validation(Required=false)]
@@ -85,6 +88,9 @@ namespace AlibabaCloud.SDK.Push20160801.Models
 
             /// <summary>
             /// <para>The device model.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>VOG-AL00</para>
             /// </summary>
             [NameInMap("Model")]
             [Validation(Required=false)]

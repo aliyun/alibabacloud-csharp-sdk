@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Push20160801.Models
         public string Body { get; set; }
 
         /// <summary>
-        /// <para>A custom ID for the push task. If \<c>JobKey\\</c> is not empty, this field is included in the receipt logs. For more information, see <a href="https://help.aliyun.com/document_detail/434651.html">Receipt logs</a>.</para>
+        /// <para>A custom ID for the push task. If `JobKey` is not empty, this field is included in the receipt logs. For more information, see <a href="https://help.aliyun.com/document_detail/434651.html">Receipt logs</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123</para>
@@ -76,17 +76,17 @@ namespace AlibabaCloud.SDK.Push20160801.Models
         public string Target { get; set; }
 
         /// <summary>
-        /// <para>Set this parameter based on the value of \<c>Target\\</c>. Use commas (,) to separate multiple values. If you exceed the limit, send the pushes in batches.</para>
+        /// <para>Set this parameter based on the value of `Target`. Use commas (,) to separate multiple values. If you exceed the limit, send the pushes in batches.</para>
         /// <list type="bullet">
-        /// <item><description><para>If \<c>Target\\</c> is set to \<c>DEVICE\\</c>, specify device IDs. Example: <c>deviceid111,deviceid1111</c>. You can specify up to 1,000 device IDs.</para>
+        /// <item><description><para>If `Target` is set to `DEVICE`, specify device IDs. Example: <c>deviceid111,deviceid1111</c>. You can specify up to 1,000 device IDs.</para>
         /// </description></item>
-        /// <item><description><para>If \<c>Target\\</c> is set to \<c>ACCOUNT\\</c>, specify account IDs. Example: <c>account111,account222</c>. You can specify up to 1,000 account IDs.</para>
+        /// <item><description><para>If `Target` is set to `ACCOUNT`, specify account IDs. Example: <c>account111,account222</c>. You can specify up to 1,000 account IDs.</para>
         /// </description></item>
-        /// <item><description><para>If \<c>Target\\</c> is set to \<c>ALIAS\\</c>, specify aliases. Example: <c>alias111,alias222</c>. You can specify up to 1,000 aliases.</para>
+        /// <item><description><para>If `Target` is set to `ALIAS`, specify aliases. Example: <c>alias111,alias222</c>. You can specify up to 1,000 aliases.</para>
         /// </description></item>
-        /// <item><description><para>If \<c>Target\\</c> is set to \<c>TAG\\</c>, you can specify one or more tags. For more information about the format, see <a href="https://help.aliyun.com/document_detail/434847.html">Tag format</a>.</para>
+        /// <item><description><para>If `Target` is set to `TAG`, you can specify one or more tags. For more information about the format, see <a href="https://help.aliyun.com/document_detail/434847.html">Tag format</a>.</para>
         /// </description></item>
-        /// <item><description><para>If \<c>Target\\</c> is set to \<c>ALL\\</c>, set the value to <b>all</b>.</para>
+        /// <item><description><para>If `Target` is set to `ALL`, set the value to <b>all</b>.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>

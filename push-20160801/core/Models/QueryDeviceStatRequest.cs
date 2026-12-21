@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Push20160801.Models
         /// <summary>
         /// <para>The end time of the query. The time format follows the ISO8601 standard and uses UTC time, in the format YYYY-MM-DDThh:mm:ssZ.</para>
         /// <remarks>
-        /// <para>The statistics end date is the end time\&quot;s day.</para>
+        /// <para>The statistics end date is the end time&quot;s day.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Push20160801.Models
         /// <summary>
         /// <para>The start time of the query. The time format follows the ISO8601 standard and uses UTC time, in the format YYYY-MM-DDThh:mm:ssZ.</para>
         /// <remarks>
-        /// <para>The statistics start date is 00:00 UTC+8 on the start time\&quot;s day.</para>
+        /// <para>The statistics start date is 00:00 UTC+8 on the start time&quot;s day.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

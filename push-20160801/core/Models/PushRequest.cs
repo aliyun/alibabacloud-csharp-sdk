@@ -1683,7 +1683,7 @@ namespace AlibabaCloud.SDK.Push20160801.Models
         public string IOSNotificationThreadId { get; set; }
 
         /// <summary>
-        /// <para>The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\].</para>
+        /// <para>The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1].</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.01</para>
@@ -1729,7 +1729,7 @@ namespace AlibabaCloud.SDK.Push20160801.Models
         /// <para>The subtitle of the iOS notification (iOS 10 and later).</para>
         /// 
         /// <b>Example:</b>
-        /// <para>su\&quot;b</para>
+        /// <para>su&quot;b</para>
         /// </summary>
         [NameInMap("iOSSubtitle")]
         [Validation(Required=false)]
