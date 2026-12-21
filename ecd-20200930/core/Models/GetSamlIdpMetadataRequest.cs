@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class GetSamlIdpMetadataRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the office network for which you want to query the SAML IdP metadata.</para>
+        /// <para>The ID of the workspace for which you want to query the SAML IdP metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou+dir-66xxxx</para>

@@ -104,6 +104,36 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         }
 
         /// <summary>
+        /// <para>The color of the mobile screenshot reminder prompt text in hexadecimal format.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>#000000</para>
+        /// </summary>
+        [NameInMap("AppScreenshotNoticeColor")]
+        [Validation(Required=false)]
+        public string AppScreenshotNoticeColor { get; set; }
+
+        /// <summary>
+        /// <para>The English prompt text for mobile screenshot reminders.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</para>
+        /// </summary>
+        [NameInMap("AppScreenshotNoticeEn")]
+        [Validation(Required=false)]
+        public string AppScreenshotNoticeEn { get; set; }
+
+        /// <summary>
+        /// <para>The Chinese prompt text for mobile screenshot reminders.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Taking screenshots or recording the screen of a cloud desktop is prohibited. Your screenshot and screen recording activities, along with the captured content, are reported to the administrator in real time and logged for auditing. Violations will be penalized in accordance with company policies.</para>
+        /// </summary>
+        [NameInMap("AppScreenshotNoticeZh")]
+        [Validation(Required=false)]
+        public string AppScreenshotNoticeZh { get; set; }
+
+        /// <summary>
         /// <para>The client IP address whitelist. After this parameter is configured, only IP addresses in the whitelisted CIDR blocks can access the cloud desktop.</para>
         /// </summary>
         [NameInMap("AuthorizeAccessPolicyRule")]
@@ -452,7 +482,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <para>The clipboard scope.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>GLOBAL</para>
+        /// <para>global</para>
         /// </summary>
         [NameInMap("ClipboardScope")]
         [Validation(Required=false)]
@@ -1108,6 +1138,16 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         [NameInMap("MemorySingleRateLimit")]
         [Validation(Required=false)]
         public int? MemorySingleRateLimit { get; set; }
+
+        /// <summary>
+        /// <para>The MindCenter policy configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</para>
+        /// </summary>
+        [NameInMap("MindCenterConfig")]
+        [Validation(Required=false)]
+        public string MindCenterConfig { get; set; }
 
         /// <summary>
         /// <para>Specifies whether to provide a restart button in the floating ball of the cloud computer when you connect to the cloud computer from a mobile client (Android client&lt;props=&quot;china&quot;&gt; and iOS client).</para>

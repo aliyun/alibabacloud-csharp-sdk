@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
     public class Permission : TeaModel {
         /// <summary>
         /// <para>The creation time.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2018-12-12T07:28:38Z</para>
         /// </summary>
         [NameInMap("CreateTime")]
         [Validation(Required=false)]
@@ -20,7 +23,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>示例安全组规则</para>
+        /// <para>Sample security group rule</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
@@ -38,6 +41,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The protocol type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>TCP</para>
         /// </summary>
         [NameInMap("IpProtocol")]
         [Validation(Required=false)]
@@ -45,6 +51,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The NIC type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>intranet</para>
         /// </summary>
         [NameInMap("NicType")]
         [Validation(Required=false)]
@@ -52,6 +61,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The policy.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Accept</para>
         /// </summary>
         [NameInMap("Policy")]
         [Validation(Required=false)]
@@ -59,6 +71,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The port range.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>80/80</para>
         /// </summary>
         [NameInMap("PortRange")]
         [Validation(Required=false)]
@@ -66,6 +81,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The priority.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("Priority")]
         [Validation(Required=false)]
@@ -83,6 +101,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The source port range.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>80/80</para>
         /// </summary>
         [NameInMap("SourcePortRange")]
         [Validation(Required=false)]

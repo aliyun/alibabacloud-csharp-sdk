@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class GetExportTransferFileRecordsResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the export task is complete.</para>
+        /// <para>Indicates whether the export task is completed.</para>
         /// </summary>
         [NameInMap("IsCompleted")]
         [Validation(Required=false)]
         public bool? IsCompleted { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the API request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A87DBB05-653A-5E4B-B72B-5F4A1E07****</para>

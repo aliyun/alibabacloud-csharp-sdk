@@ -121,6 +121,36 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             }
 
             /// <summary>
+            /// <para>The color of the mobile screenshot reminder text in hexadecimal format.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>#000000</para>
+            /// </summary>
+            [NameInMap("AppScreenshotNoticeColor")]
+            [Validation(Required=false)]
+            public string AppScreenshotNoticeColor { get; set; }
+
+            /// <summary>
+            /// <para>The mobile screenshot reminder text in English.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</para>
+            /// </summary>
+            [NameInMap("AppScreenshotNoticeEn")]
+            [Validation(Required=false)]
+            public string AppScreenshotNoticeEn { get; set; }
+
+            /// <summary>
+            /// <para>The mobile screenshot reminder text in Chinese.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Taking screenshots or recording the screen of cloud computers is prohibited. Your screenshot and screen recording activities, along with the captured content, are reported to the administrator in real time and recorded for auditing. Violations will be penalized according to company policies</para>
+            /// </summary>
+            [NameInMap("AppScreenshotNoticeZh")]
+            [Validation(Required=false)]
+            public string AppScreenshotNoticeZh { get; set; }
+
+            /// <summary>
             /// <para>The list of client IP address whitelists. Only IP addresses in the whitelisted CIDR blocks can access the cloud computer.</para>
             /// </summary>
             [NameInMap("AuthorizeAccessPolicyRules")]
@@ -1102,6 +1132,16 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             [NameInMap("MemorySingleRateLimit")]
             [Validation(Required=false)]
             public int? MemorySingleRateLimit { get; set; }
+
+            /// <summary>
+            /// <para>The MindCenter policy configuration.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</para>
+            /// </summary>
+            [NameInMap("MindCenterConfig")]
+            [Validation(Required=false)]
+            public string MindCenterConfig { get; set; }
 
             /// <summary>
             /// <para>Specifies whether to provide a restart button in the floating menu of the cloud desktop when you connect to the cloud desktop from a mobile client, including Android and iOS clients.</para>

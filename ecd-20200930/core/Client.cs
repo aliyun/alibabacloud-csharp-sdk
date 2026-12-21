@@ -7095,6 +7095,18 @@ namespace AlibabaCloud.SDK.Ecd20200930
             {
                 query["AppScreenshotBuckets"] = request.AppScreenshotBuckets;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeColor))
+            {
+                query["AppScreenshotNoticeColor"] = request.AppScreenshotNoticeColor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeEn))
+            {
+                query["AppScreenshotNoticeEn"] = request.AppScreenshotNoticeEn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeZh))
+            {
+                query["AppScreenshotNoticeZh"] = request.AppScreenshotNoticeZh;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthorizeAccessPolicyRule))
             {
                 query["AuthorizeAccessPolicyRule"] = request.AuthorizeAccessPolicyRule;
@@ -7342,6 +7354,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MemorySingleRateLimit))
             {
                 query["MemorySingleRateLimit"] = request.MemorySingleRateLimit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MindCenterConfig))
+            {
+                query["MindCenterConfig"] = request.MindCenterConfig;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MobileRestart))
             {
@@ -7717,6 +7733,18 @@ namespace AlibabaCloud.SDK.Ecd20200930
             {
                 query["AppScreenshotBuckets"] = request.AppScreenshotBuckets;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeColor))
+            {
+                query["AppScreenshotNoticeColor"] = request.AppScreenshotNoticeColor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeEn))
+            {
+                query["AppScreenshotNoticeEn"] = request.AppScreenshotNoticeEn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeZh))
+            {
+                query["AppScreenshotNoticeZh"] = request.AppScreenshotNoticeZh;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthorizeAccessPolicyRule))
             {
                 query["AuthorizeAccessPolicyRule"] = request.AuthorizeAccessPolicyRule;
@@ -7964,6 +7992,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MemorySingleRateLimit))
             {
                 query["MemorySingleRateLimit"] = request.MemorySingleRateLimit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MindCenterConfig))
+            {
+                query["MindCenterConfig"] = request.MindCenterConfig;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MobileRestart))
             {
@@ -14270,12 +14302,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.</para>
+        /// <para>Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud computer must be in the <b>Running</b> or <b>Stopped</b> state.</para>
+        /// <para>The cloud desktop must be in the <b>Running</b> or <b>Stopped</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14303,6 +14335,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RetentionDays))
+            {
+                query["RetentionDays"] = request.RetentionDays;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SnapshotName))
             {
@@ -14333,12 +14369,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.</para>
+        /// <para>Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud computer must be in the <b>Running</b> or <b>Stopped</b> state.</para>
+        /// <para>The cloud desktop must be in the <b>Running</b> or <b>Stopped</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14366,6 +14402,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RetentionDays))
+            {
+                query["RetentionDays"] = request.RetentionDays;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SnapshotName))
             {
@@ -14396,12 +14436,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.</para>
+        /// <para>Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud computer must be in the <b>Running</b> or <b>Stopped</b> state.</para>
+        /// <para>The cloud desktop must be in the <b>Running</b> or <b>Stopped</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14419,12 +14459,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.</para>
+        /// <para>Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud computer must be in the <b>Running</b> or <b>Stopped</b> state.</para>
+        /// <para>The cloud desktop must be in the <b>Running</b> or <b>Stopped</b> state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35482,7 +35522,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// <para>Queries the Object Storage Service (OSS) paths associated with a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35524,7 +35564,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// <para>Queries the Object Storage Service (OSS) paths associated with a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35566,7 +35606,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// <para>Queries the Object Storage Service (OSS) paths associated with a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35584,7 +35624,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// <para>Queries the Object Storage Service (OSS) paths associated with a specified user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40098,7 +40138,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the on-device network redirection credential.</para>
+        /// <para>Obtains the on-device network redirection credentials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40144,7 +40184,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the on-device network redirection credential.</para>
+        /// <para>Obtains the on-device network redirection credentials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40190,7 +40230,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the on-device network redirection credential.</para>
+        /// <para>Obtains the on-device network redirection credentials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -40208,7 +40248,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the on-device network redirection credential.</para>
+        /// <para>Obtains the on-device network redirection credentials.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44799,6 +44839,18 @@ namespace AlibabaCloud.SDK.Ecd20200930
             {
                 query["AppScreenshotBuckets"] = request.AppScreenshotBuckets;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeColor))
+            {
+                query["AppScreenshotNoticeColor"] = request.AppScreenshotNoticeColor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeEn))
+            {
+                query["AppScreenshotNoticeEn"] = request.AppScreenshotNoticeEn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeZh))
+            {
+                query["AppScreenshotNoticeZh"] = request.AppScreenshotNoticeZh;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthorizeAccessPolicyRule))
             {
                 query["AuthorizeAccessPolicyRule"] = request.AuthorizeAccessPolicyRule;
@@ -45042,6 +45094,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MemorySingleRateLimit))
             {
                 query["MemorySingleRateLimit"] = request.MemorySingleRateLimit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MindCenterConfig))
+            {
+                query["MindCenterConfig"] = request.MindCenterConfig;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MobileRestart))
             {
@@ -45429,6 +45485,18 @@ namespace AlibabaCloud.SDK.Ecd20200930
             {
                 query["AppScreenshotBuckets"] = request.AppScreenshotBuckets;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeColor))
+            {
+                query["AppScreenshotNoticeColor"] = request.AppScreenshotNoticeColor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeEn))
+            {
+                query["AppScreenshotNoticeEn"] = request.AppScreenshotNoticeEn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppScreenshotNoticeZh))
+            {
+                query["AppScreenshotNoticeZh"] = request.AppScreenshotNoticeZh;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthorizeAccessPolicyRule))
             {
                 query["AuthorizeAccessPolicyRule"] = request.AuthorizeAccessPolicyRule;
@@ -45672,6 +45740,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MemorySingleRateLimit))
             {
                 query["MemorySingleRateLimit"] = request.MemorySingleRateLimit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MindCenterConfig))
+            {
+                query["MindCenterConfig"] = request.MindCenterConfig;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MobileRestart))
             {
@@ -46993,8 +47065,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see <a href="https://help.aliyun.com/document_detail/188395.html">Billing overview</a>.</description></item>
-        /// <item><description>When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.</description></item>
-        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+        /// <item><description>Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:<list type="bullet">
+        /// <item><description>When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.</description></item>
+        /// <item><description>When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
         /// &lt;props=&quot;china&quot;&gt;When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see <a href="https://help.aliyun.com/document_detail/439964.html">Change the billing method from subscription to pay-as-you-go</a>.</description></item>
         /// </list>
         /// </description>
@@ -47077,8 +47153,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see <a href="https://help.aliyun.com/document_detail/188395.html">Billing overview</a>.</description></item>
-        /// <item><description>When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.</description></item>
-        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+        /// <item><description>Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:<list type="bullet">
+        /// <item><description>When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.</description></item>
+        /// <item><description>When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
         /// &lt;props=&quot;china&quot;&gt;When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see <a href="https://help.aliyun.com/document_detail/439964.html">Change the billing method from subscription to pay-as-you-go</a>.</description></item>
         /// </list>
         /// </description>
@@ -47161,8 +47241,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see <a href="https://help.aliyun.com/document_detail/188395.html">Billing overview</a>.</description></item>
-        /// <item><description>When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.</description></item>
-        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+        /// <item><description>Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:<list type="bullet">
+        /// <item><description>When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.</description></item>
+        /// <item><description>When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
         /// &lt;props=&quot;china&quot;&gt;When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see <a href="https://help.aliyun.com/document_detail/439964.html">Change the billing method from subscription to pay-as-you-go</a>.</description></item>
         /// </list>
         /// </description>
@@ -47189,8 +47273,12 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <description>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see <a href="https://help.aliyun.com/document_detail/188395.html">Billing overview</a>.</description></item>
-        /// <item><description>When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.</description></item>
-        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+        /// <item><description>Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:<list type="bullet">
+        /// <item><description>When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.</description></item>
+        /// <item><description>When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.</description></item>
+        /// </list>
+        /// </description></item>
+        /// <item><description>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
         /// &lt;props=&quot;china&quot;&gt;When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see <a href="https://help.aliyun.com/document_detail/439964.html">Change the billing method from subscription to pay-as-you-go</a>.</description></item>
         /// </list>
         /// </description>

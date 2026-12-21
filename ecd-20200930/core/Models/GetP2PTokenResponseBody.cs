@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class GetP2PTokenResponseBody : TeaModel {
         /// <summary>
-        /// <para>The short-lived P2P token, which is valid for 10 minutes.</para>
+        /// <para>The short-lived P2P credential, which is valid for 10 minutes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0123456789abcdef0123456789abcdef</para>

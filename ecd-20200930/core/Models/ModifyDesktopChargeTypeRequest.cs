@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class ModifyDesktopChargeTypeRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to automatically pay for the order when you change the billing method to subscription.</para>
+        /// <para>Specifies whether automatic payment is enabled for the order fees when you change to the subscription billing method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -34,18 +34,18 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>ecd-gx2x1dhsmucyy****</para>
+        /// <para>[&quot;ecd-gx2x1dhsmucyy****&quot;]</para>
         /// </summary>
         [NameInMap("DesktopId")]
         [Validation(Required=false)]
         public List<string> DesktopId { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration of the cloud desktop when you change the billing method to subscription. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.</para>
+        /// <para>The subscription duration of the cloud desktop when you change to the subscription billing method. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.</para>
         /// <list type="bullet">
         /// <item><description>If PeriodUnit is set to Week, the valid value is 1.</description></item>
-        /// <item><description>If PeriodUnit is set to Month, valid values for this parameter are 1, 2, 3, and 6.</description></item>
-        /// <item><description>If PeriodUnit is set to Year, valid values for this parameter are 1, 2, 3, 4, and 5.</description></item>
+        /// <item><description>If PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.</description></item>
+        /// <item><description>If PeriodUnit is set to Year, valid values are 1, 2, 3, 4, and 5.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public int? Period { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration when you change the billing method to subscription.</para>
+        /// <para>The unit of the subscription duration when you change to the subscription billing method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The ID of the promotion.</para>
+        /// <para>The promotion ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50003836003****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The user ID for resource ownership in the reseller mode. You do not need to specify this parameter in the non-reseller mode.</para>
+        /// <para>The user ID of the resource owner in reseller mode. You do not need to specify this parameter if you are not in reseller mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1422724566551XXX</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>This parameter is in closed beta and is not publicly available.</para>
+        /// <para>This parameter is in invitational preview and is not available to the public.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string AliasName { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Valid values:</para>
+        /// <para>The language of the request and response messages. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>zh: Chinese</description></item>
-        /// <item><description>en: English</description></item>
+        /// <item><description>zh: Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The RPM name. You can call <a href="https://help.aliyun.com/document_detail/223907.html">DescribeVulList</a> to obtain this value.</para>
+        /// <para>The RPM name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <summary>
         /// <para>The vulnerability type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cve: Linux software vulnerability</description></item>
-        /// <item><description>sys: Windows system vulnerability</description></item>
+        /// <item><description>cve: Linux software vulnerability.</description></item>
+        /// <item><description>sys: Windows system vulnerability.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

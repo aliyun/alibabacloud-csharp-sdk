@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeUserOssPathResponseBody : TeaModel {
         /// <summary>
-        /// <para>The OSS path associated with the current user by Elastic Desktop Service.</para>
+        /// <para>The OSS path associated with the current user by Wuying Workspace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss://example-bucket</para>

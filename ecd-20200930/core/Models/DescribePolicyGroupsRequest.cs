@@ -76,9 +76,6 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 
         /// <summary>
         /// <para>The IDs of the cloud desktop policies.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>system-all-enabled-policy</para>
         /// </summary>
         [NameInMap("PolicyGroupId")]
         [Validation(Required=false)]

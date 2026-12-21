@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class CreateSnapshotResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3EB7FCEE-D731-4948-85A3-4B2C341CA983</para>

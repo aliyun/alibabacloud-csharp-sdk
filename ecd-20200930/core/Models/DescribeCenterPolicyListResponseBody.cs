@@ -125,6 +125,36 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             }
 
             /// <summary>
+            /// <para>The color of the mobile screenshot reminder text in hexadecimal format.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>#000000</para>
+            /// </summary>
+            [NameInMap("AppScreenshotNoticeColor")]
+            [Validation(Required=false)]
+            public string AppScreenshotNoticeColor { get; set; }
+
+            /// <summary>
+            /// <para>The mobile screenshot reminder text in English.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</para>
+            /// </summary>
+            [NameInMap("AppScreenshotNoticeEn")]
+            [Validation(Required=false)]
+            public string AppScreenshotNoticeEn { get; set; }
+
+            /// <summary>
+            /// <para>The mobile screenshot reminder text in Chinese.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚</para>
+            /// </summary>
+            [NameInMap("AppScreenshotNoticeZh")]
+            [Validation(Required=false)]
+            public string AppScreenshotNoticeZh { get; set; }
+
+            /// <summary>
             /// <para>The IP address whitelist for client access.</para>
             /// </summary>
             [NameInMap("AuthorizeAccessPolicyRules")]
@@ -1121,6 +1151,16 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             [NameInMap("MemorySingleRateLimit")]
             [Validation(Required=false)]
             public int? MemorySingleRateLimit { get; set; }
+
+            /// <summary>
+            /// <para>The MindCenter policy configuration.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</para>
+            /// </summary>
+            [NameInMap("MindCenterConfig")]
+            [Validation(Required=false)]
+            public string MindCenterConfig { get; set; }
 
             /// <summary>
             /// <para>Specifies whether to provide a restart button on the floating ball when you connect to a cloud desktop from a mobile client (Android client&lt;props=&quot;china&quot;&gt; and iOS client).</para>
