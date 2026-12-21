@@ -34,8 +34,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The asset selection dimension. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: machine instance</description></item>
-        /// <item><description><b>1</b>: machine group</description></item>
+        /// <item><description><b>0</b>: server instance</description></item>
+        /// <item><description><b>1</b>: server group</description></item>
         /// <item><description><b>2</b>: VPC-connected instance ID</description></item>
         /// </list>
         /// 

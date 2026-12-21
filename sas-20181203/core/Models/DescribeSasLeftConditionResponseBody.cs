@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeSasLeftConditionResponseBodyConditionList> ConditionList { get; set; }
         public class DescribeSasLeftConditionResponseBodyConditionList : TeaModel {
             /// <summary>
-            /// <para>The number of assets for the filter option.</para>
+            /// <para>The number of assets under the filter option.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The value identifier of the filter option, which varies based on ConditionType. For example, if the condition type is region, the value is the region ID (such as cn-hangzhou). If the condition type is assetType, the value is the asset type code. If the condition type is tag, the value is the tag ID. If the condition type is clientStatus, the value is the client status. If the condition type is os, the value is the operating system name. If the condition type is safeStatus, the value is the risk type (healthCheck, vul, or suspicious). If the condition type is groupId, the value is the group ID. If the condition type is status, the value is the ECS instance status.</para>
+            /// <para>The value identifier of the filter option, which varies based on ConditionType. For example, if the condition type is region, the value identifier is the region ID (such as cn-hangzhou); if it is assetType, the value identifier is the asset type code; if it is tag, the value identifier is the tag ID; if it is clientStatus, the value identifier is the agent status; if it is os, the value identifier is the operating system name; if it is safeStatus, the value identifier is the risk type (healthCheck, vul, or suspicious); if it is groupId, the value identifier is the group ID; if it is status, the value identifier is the ECS instance status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The display name of the filter option, rendered in the language specified by Lang. For example, if the condition type is region, the display name is the region name. If the condition type is assetType, the display name is the asset type name. If the condition type is tag, the display name is the tag name. If the condition type is clientStatus, the display name is the client status name. If the condition type is safeStatus, the display name is the risk type name. For os and groupId, the display name is the same as the value identifier.</para>
+            /// <para>The display name of the filter option, rendered in the language specified by Lang. For example, if the condition type is region, the display name is the region name; if it is assetType, the display name is the asset type name; if it is tag, the display name is the tag name; if it is clientStatus, the display name is the agent status name; if it is safeStatus, the display name is the risk type name. For os and groupId, the display name is the same as the value identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>China (Hangzhou)</para>

@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The report name. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_&lt;13-digit millisecond timestamp&gt; format.</para>
+        /// <para>The name of the report. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_&lt;13-digit millisecond timestamp&gt; format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CSPM AI intelligent report</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative values:</para>
+        /// <para>The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>ALIYUN</b>: Alibaba Cloud</description></item>
         /// <item><description><b>TENCENT</b>: Tencent Cloud</description></item>

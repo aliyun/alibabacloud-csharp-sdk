@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAssetListRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page. Pages start from 1. Default value: 1.</para>
+        /// <para>The page number of the current page. Pages start from page 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The advanced filter conditions. The value is a JSON string. Supported keys: <b>assetType</b> (the machine_type encoding of the asset type, multiple values separated by commas), <b>tag</b> (the tag ID, multiple values separated by commas), <b>safeStatus</b> (healthCheck for baseline risks, vul for vulnerabilities, or suspicious for alerts, used to filter risky assets), <b>region</b> (the region, multiple values separated by commas), <b>clientStatus</b> (online, offline, or pause, multiple values separated by commas), <b>groupId</b> (the group ID, multiple values separated by commas), <b>os</b> (linux or windows, multiple values separated by commas), <b>remark</b> (fuzzy match for public or private IP addresses or instance names), <b>status</b> (the running status of the instance, such as Running), and <b>importentAssetName</b> (the enumeration constant name for importance: IMPORTANTASSETCODE, GENERALASSETCODE, or TESTASSETCODE).</para>
+        /// <para>The advanced filter conditions. The value is a JSON string. Supported keys: <b>assetType</b> (the asset type, which is the machine_type code. Separate multiple values with commas), <b>tag</b> (the tag ID. Separate multiple values with commas), <b>safeStatus</b> (healthCheck=baseline/vul=vulnerability/suspicious=alert. Filters risky assets), <b>region</b> (the region. Separate multiple values with commas), <b>clientStatus</b> (online/offline/pause. Separate multiple values with commas), <b>groupId</b> (the group ID. Separate multiple values with commas), <b>os</b> (linux/windows. Separate multiple values with commas), <b>remark</b> (the public IP, private IP, or instance name for fuzzy match), <b>status</b> (the running status of the instance, such as Running), and <b>importentAssetName</b> (the importance enumeration constant name: IMPORTANTASSETCODE, GENERALASSETCODE, or TESTASSETCODE).</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;assetType&quot;:&quot;0&quot;,&quot;clientStatus&quot;:&quot;online&quot;}</para>

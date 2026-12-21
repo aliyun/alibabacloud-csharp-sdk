@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateContainerScanTaskByAppNameRequest : TeaModel {
         /// <summary>
-        /// <para>The container application names.</para>
+        /// <para>The names of the container applications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>app-centos-01</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public CreateContainerScanTaskByAppNameResponseBodyData Data { get; set; }
         public class CreateContainerScanTaskByAppNameResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether you can continue to create scan tasks. Valid values:</para>
+            /// <para>Specifies whether you can continue to create scan tasks. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: You can continue to create scan tasks.</description></item>
             /// <item><description><b>false</b>: You cannot continue to create scan tasks.</description></item>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? CanCreate { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when image information was collected. Unit: milliseconds.</para>
+            /// <para>The timestamp when the image information was collected. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1644286364150</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CollectTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the scan task started running. Unit: milliseconds.</para>
+            /// <para>The timestamp when the scan task started to run. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1644286364150</para>
@@ -73,11 +73,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The execution result of the scan task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>SUCCESS</b>: The scan task was executed successfully.</description></item>
+            /// <item><description><b>SUCCESS</b>: The scan task is executed successfully.</description></item>
             /// <item><description><b>TASK_NOT_SUPPORT_REGION</b>: The image is in a region that does not support scanning.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>For the regions that support image security scanning, see the table of supported regions after the response parameters table in this topic.</para>
+            /// <para>For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -90,10 +90,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the scan task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: Initializing.</description></item>
-            /// <item><description><b>PRE_ANALYZER</b>: Pre-analyzing.</description></item>
-            /// <item><description><b>SUCCESS</b>: Succeeded.</description></item>
-            /// <item><description><b>FAIL</b>: Failed.</description></item>
+            /// <item><description><b>INIT</b>: Initializing</description></item>
+            /// <item><description><b>PRE_ANALYZER</b>: Pre-analyzing</description></item>
+            /// <item><description><b>SUCCESS</b>: Succeeded</description></item>
+            /// <item><description><b>FAIL</b>: Failed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The total number of containers to scan.</para>
+            /// <para>The total number of containers to be scanned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUserClawInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID used for exact match filtering. If you do not specify this parameter, all matched instances are returned.</para>
+        /// <para>The instance ID for exact filtering. If you do not specify this parameter, all matched instances are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b7e2f9a4c1d84e6f9a0b3c5d7e8f1a2b</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClawId { get; set; }
 
         /// <summary>
-        /// <para>The current page number. Default value: 1. Note: The server currently only echoes this value and does not actually paginate the list.</para>
+        /// <para>The page number. Default value: 1. Note: The server currently only echoes this value and does not actually paginate the list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>A reserved parameter. The server does not use this parameter in the current version, and specifying it does not take effect.</para>
+        /// <para>A reserved parameter. The current version of the server does not use this parameter. Specifying this parameter does not take effect.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 20. Note: The server currently only echoes this value and does not actually paginate the list. All matched instances are returned.</para>
+        /// <para>The number of entries to return on each page. Default value: 20. Note: The server currently only echoes this value and does not actually paginate the list. All matched instances are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

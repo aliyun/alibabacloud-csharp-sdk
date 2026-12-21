@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BlockIp { get; set; }
 
         /// <summary>
-        /// <para>The direction of the IP address blocked by the server policy to prevent brute-force attacks. Valid values:</para>
+        /// <para>The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>in</b>: Inbound.</description></item>
         /// <item><description><b>out</b>: Outbound.</description></item>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ExportCspmAiReportRequest : TeaModel {
         /// <summary>
-        /// <para><b>Specifies whether to forcibly re-export.</b> Default value: <c>false</c>.</para>
+        /// <para>Specifies whether to forcibly re-export the report. Default value: <c>false</c>.</para>
         /// </summary>
         [NameInMap("Force")]
         [Validation(Required=false)]
         public bool? Force { get; set; }
 
         /// <summary>
-        /// <para><b>The idempotency key.</b></para>
+        /// <para>The idempotency key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>export-rpt-202605190001-001</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string IdempotentKey { get; set; }
 
         /// <summary>
-        /// <para><b>The CSPM AI report task ID.</b></para>
+        /// <para>The task ID of the CSPM AI report.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

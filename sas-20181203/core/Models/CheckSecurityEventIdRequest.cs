@@ -14,9 +14,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <remarks>
         /// <para>Call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to retrieve this parameter.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;1234567&quot;,&quot;98765432&quot;]</para>
         /// </summary>
         [NameInMap("SecurityEventIds")]
         [Validation(Required=false)]

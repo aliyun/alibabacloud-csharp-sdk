@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListObjectScanEventRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the alert was detected by AI. Valid values:</para>
+        /// <para>Specifies whether AI detection is used. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The alert was detected by AI.</description></item>
-        /// <item><description>false: The alert was not detected by AI.</description></item>
+        /// <item><description>true: yes</description></item>
+        /// <item><description>false: no</description></item>
         /// </list>
         /// </summary>
         [NameInMap("AiDetect")]
@@ -21,11 +21,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? AiDetect { get; set; }
 
         /// <summary>
-        /// <para>The batch operation type. Valid values:</para>
+        /// <para>The type of batch operation. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>sha256</b>: same file content.</para>
+        /// <item><description><para><b>sha256</b>: same file content</para>
         /// </description></item>
-        /// <item><description><para><b>eventName</b>: same alerting type.</para>
+        /// <item><description><para><b>eventName</b>: same alerting type</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BatchType { get; set; }
 
         /// <summary>
-        /// <para>The bucket name.</para>
+        /// <para>The name of the bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ltrbuck****</para>
@@ -58,6 +58,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
+        /// <para>The deep analysis status of the file, subject to the Chinese report. Valid values: NONE (no accepted analysis), ANALYZING (analysis in progress), ANALYSIS_FAILED (analysis failed), EXPORTING (report generation in progress), EXPORT_FAILED (report generation failed), and READY (the report is ready). If this parameter is not specified, no filter is applied. To filter for reports analyzed by the agent, set this parameter to READY.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>READY</para>
+        /// </summary>
+        [NameInMap("DeepAnalyzeStatus")]
+        [Validation(Required=false)]
+        public string DeepAnalyzeStatus { get; set; }
+
+        /// <summary>
         /// <para>The event ID.</para>
         /// 
         /// <b>Example:</b>
@@ -68,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EventId { get; set; }
 
         /// <summary>
-        /// <para>The alert name.</para>
+        /// <para>The name of the alert.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WebShell</para>
@@ -80,8 +90,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -92,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The MD5 hash of the file.</para>
+        /// <para>The MD5 hash value of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0552c44e243abdea1729d4507bce****</para>
@@ -123,11 +133,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>If the file is a sub-file within a compressed archive, <b>ParentEventId</b> specifies the event ID of the alert for the compressed archive itself.</para>
-        /// <para>To retrieve and query alert events for sub-files within a compressed archive:</para>
+        /// <para>If the file is a subfile in a compressed package, <b>ParentEventId</b> indicates the event ID of the alert for the compressed package itself.</para>
+        /// <para>Procedure to obtain and query alert events for subfiles in a compressed package:</para>
         /// <ol>
-        /// <item><description>Call this operation and check the <b>HasSubEvent</b> response parameter. If the value is <b>true</b>, the corresponding <b>EventId</b> is the event ID of the alert for the compressed archive itself.</description></item>
-        /// <item><description>Call this operation again and pass the <b>EventId</b> value to <b>ParentEventId</b> to view the alert events for the sub-files within the compressed archive.</description></item>
+        /// <item><description>Call this operation first and check the <b>HasSubEvent</b> response parameter. If the value is <b>true</b>, the corresponding <b>EventId</b> is the event ID of the alert for the compressed package itself.</description></item>
+        /// <item><description>Call this operation again and pass the <b>EventId</b> value to <b>ParentEventId</b> to view the alert events for the subfiles in the compressed package.</description></item>
         /// </ol>
         /// 
         /// <b>Example:</b>
@@ -140,11 +150,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The risk level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>high</b>: High risk.</para>
+        /// <item><description><para><b>high</b>: high risk</para>
         /// </description></item>
-        /// <item><description><para><b>medium</b>: Medium risk.</para>
+        /// <item><description><para><b>medium</b>: medium risk</para>
         /// </description></item>
-        /// <item><description><para><b>low</b>: Low risk.</para>
+        /// <item><description><para><b>low</b>: low risk</para>
         /// </description></item>
         /// </list>
         /// 
@@ -158,8 +168,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>API</b>: API-based detection.</description></item>
-        /// <item><description><b>OSS</b>: OSS-based detection.</description></item>
+        /// <item><description><b>API</b>: API detection</description></item>
+        /// <item><description><b>OSS</b>: OSS detection</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -170,13 +180,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The event status. Valid values:</para>
+        /// <para>The status of the event. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Unhandled. </description></item>
-        /// <item><description>1: Manually handled.</description></item>
-        /// <item><description>2: Whitelisted.</description></item>
-        /// <item><description>3: Ignored.</description></item>
-        /// <item><description>4: Access blocked.</description></item>
+        /// <item><description>0: unhandled </description></item>
+        /// <item><description>1: manually handled</description></item>
+        /// <item><description>2: whitelisted</description></item>
+        /// <item><description>3: ignored</description></item>
+        /// <item><description>4: access denied</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -187,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The end time of the time range during which the anomalous event occurred.</para>
+        /// <para>The end time of the anomalous event. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1683862286000</para>
@@ -197,7 +207,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? TimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the time range during which the anomalous event occurred.</para>
+        /// <para>The start time of the anomalous event. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1683603086000</para>

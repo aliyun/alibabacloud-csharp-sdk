@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ExportCspmAiReportResponseBody : TeaModel {
         /// <summary>
-        /// <para>The OSS signed download URL of the report PDF file, which points to the cspm-ai-report/{aliUid}/{reportId}.pdf object. The validity period is determined by the server configuration (such as 3600 seconds). For the expiration time, see UrlExpiredTime. This parameter is an empty string if the export fails (ExportStatus=FAILED). If an unexpired export record is reused, the original URL is returned.</para>
+        /// <para>The signed OSS download URL for the PDF file of the report. The URL points to the <c>cspm-ai-report/{aliUid}/{reportId}.pdf</c> object. The validity period is determined by the server configuration (for example, 3600 seconds). For the expiration time, see UrlExpiredTime. This parameter is an empty string if the export fails (ExportStatus=FAILED). If an unexpired export record is reused, the original URL is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/cspm-ai-report/1234567890/e25d171bf21a487b819a96d607641e36.pdf?Expires=1779182000&OSSAccessKeyId=****&Signature=">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/cspm-ai-report/1234567890/e25d171bf21a487b819a96d607641e36.pdf?Expires=1779182000&amp;OSSAccessKeyId=****&amp;Signature=</a>****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExportDate { get; set; }
 
         /// <summary>
-        /// <para>The export task ID, which is the unique identifier of the export record. The value is a 32-character hexadecimal string (a UUID without hyphens). You can use this ID to call the GetCspmAiReportExportInfo operation to query the export status and download URL.</para>
+        /// <para>The ID of the export task, which is the unique identifier of the export record. The value is a 32-character hexadecimal string (a UUID without hyphens). You can use this ID to call GetCspmAiReportExportInfo to query the export status and download URL.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a3f5c9d2e7b1486092d4f6a8c0e2b4d6</para>
@@ -44,9 +44,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>PENDING</b>: Pending. This is a reserved value and is not returned in the current version.</description></item>
         /// <item><description><b>PROCESSING</b>: Processing. This is a reserved value and is not returned in the current version.</description></item>
-        /// <item><description><b>SUCCESS</b>: The export is successful and the file can be downloaded.</description></item>
+        /// <item><description><b>SUCCESS</b>: The export is successful and the report is available for download.</description></item>
         /// <item><description><b>FAILED</b>: The export failed.
-        /// The current export process is synchronous. Therefore, only SUCCESS or FAILED is returned.</description></item>
+        /// The current export process is synchronous. Only SUCCESS or FAILED is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ExportStatus { get; set; }
 
         /// <summary>
-        /// <para>The name of the exported file. This is a reserved field. The server does not return this field in the current version. The value is always empty. The actual OSS object file name is {reportId}.pdf, which is reflected in the DownloadUrl path.</para>
+        /// <para>The name of the exported file. This is a reserved field. The server does not return this field in the current version. The value is always empty. The actual name of the OSS object is <c>{reportId}.pdf</c>, which is reflected in the path of the DownloadUrl.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e25d171bf21a487b819a96d607641e36.pdf</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The associated report ID, which is the ReportId returned by SubmitCspmAiReport or in the ListCspmAiReportHistory response. The value is a 32-character hexadecimal string. This is the echo request ReportId.</para>
+        /// <para>The ID of the associated report. The value is the ReportId returned by SubmitCspmAiReport or included in the ListCspmAiReportHistory response. The value is a 32-character hexadecimal string, which is the ReportId of the echo request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e25d171bf21a487b819a96d607641e36</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ReportId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CB03A801-7A37-5686-8DC2-0B2A5E8B0011</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. It is calculated by adding the validity period in seconds × 1000 to the time when the signature is generated. The validity period is determined by the server configuration (such as 3600 seconds). After the URL expires, you can call the ExportCspmAiReport operation again to generate a new signed URL based on the same OSS object.</para>
+        /// <para>The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. It is calculated by adding the validity period in seconds multiplied by 1000 to the time when the signature is generated. The validity period is determined by the server configuration (for example, 3600 seconds). After the URL expires, you can call ExportCspmAiReport again to generate a new signed URL based on the same OSS object.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1779182000000</para>

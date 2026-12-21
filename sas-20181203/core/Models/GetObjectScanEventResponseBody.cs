@@ -10,21 +10,100 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetObjectScanEventResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The data details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetObjectScanEventResponseBodyData Data { get; set; }
         public class GetObjectScanEventResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The details of the alert event.</para>
+            /// <para>The file deep analysis information. This field may be empty if no analysis records exist or the query fails.</para>
+            /// </summary>
+            [NameInMap("DeepAnalyzeInfo")]
+            [Validation(Required=false)]
+            public GetObjectScanEventResponseBodyDataDeepAnalyzeInfo DeepAnalyzeInfo { get; set; }
+            public class GetObjectScanEventResponseBodyDataDeepAnalyzeInfo : TeaModel {
+                /// <summary>
+                /// <para>The time when the engine reported the analysis result, in the format of a Unix timestamp in milliseconds. If the engine does not provide a time, the server receipt time is used.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1796646482017</para>
+                /// </summary>
+                [NameInMap("AnalyzedAt")]
+                [Validation(Required=false)]
+                public long? AnalyzedAt { get; set; }
+
+                /// <summary>
+                /// <para>The AI conclusion of the file deep analysis.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>The sample can pull and execute subsequent scripts through PowerShell, potentially causing external code to run on the endpoint</para>
+                /// </summary>
+                [NameInMap("Conclusion")]
+                [Validation(Required=false)]
+                public string Conclusion { get; set; }
+
+                /// <summary>
+                /// <para>The duration of the file deep analysis, in milliseconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>100657</para>
+                /// </summary>
+                [NameInMap("DurationMs")]
+                [Validation(Required=false)]
+                public long? DurationMs { get; set; }
+
+                /// <summary>
+                /// <para>The temporary access URL for the deep analysis report in the current language. You can call this operation again to obtain a new URL after the link expires.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para><a href="https://example.com/report.html">https://example.com/report.html</a></para>
+                /// </summary>
+                [NameInMap("ReportUrl")]
+                [Validation(Required=false)]
+                public string ReportUrl { get; set; }
+
+                /// <summary>
+                /// <para>The analysis and report status for the current language. ANALYZING indicates that the analysis is in progress, ANALYSIS_FAILED indicates that the analysis failed, EXPORTING indicates that the report is being generated, EXPORT_FAILED indicates that the report generation failed, and READY indicates that the report is generated.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>READY</para>
+                /// </summary>
+                [NameInMap("Status")]
+                [Validation(Required=false)]
+                public string Status { get; set; }
+
+                /// <summary>
+                /// <para>The remediation suggestions for the file deep analysis. English requests prioritize English suggestions and fall back to the original text if no translation is available. This field is empty when the engine provides no suggestions.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Verify the script execution records and corresponding external network access on the endpoint</para>
+                /// </summary>
+                [NameInMap("Suggestion")]
+                [Validation(Required=false)]
+                public string Suggestion { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The file deep analysis status, based on the Chinese report. NONE indicates that no analysis has been accepted, ANALYZING indicates that the analysis is in progress, ANALYSIS_FAILED indicates that the analysis failed, EXPORTING indicates that the report is being generated, EXPORT_FAILED indicates that the report generation failed, and READY indicates that the report is ready.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>READY</para>
+            /// </summary>
+            [NameInMap("DeepAnalyzeStatus")]
+            [Validation(Required=false)]
+            public string DeepAnalyzeStatus { get; set; }
+
+            /// <summary>
+            /// <para>The details.</para>
             /// </summary>
             [NameInMap("Details")]
             [Validation(Required=false)]
             public List<GetObjectScanEventResponseBodyDataDetails> Details { get; set; }
             public class GetObjectScanEventResponseBodyDataDetails : TeaModel {
                 /// <summary>
-                /// <para>The type of the item.</para>
+                /// <para>The type of the detail item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>html</para>
@@ -34,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InfoType { get; set; }
 
                 /// <summary>
-                /// <para>The name of the item.</para>
+                /// <para>The name of the detail item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DownloadUrl。</para>
@@ -44,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the item.</para>
+                /// <para>The display name of the detail item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DownloadUrl。</para>
@@ -54,7 +133,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NameDisplay { get; set; }
 
                 /// <summary>
-                /// <para>The type of the item.</para>
+                /// <para>The type of the detail item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>html</para>
@@ -64,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The value of the item.</para>
+                /// <para>The value of the detail item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>http://****</para>
@@ -74,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Value { get; set; }
 
                 /// <summary>
-                /// <para>The display value of the item.</para>
+                /// <para>The displayed value of the detail item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>http://****</para>
@@ -86,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The name of the alert item.</para>
+            /// <para>The name of the alert metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WebShell</para>
@@ -96,7 +175,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EventName { get; set; }
 
             /// <summary>
-            /// <para>The name of the object.</para>
+            /// <para>The file name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sca_2023****</para>
@@ -106,7 +185,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The MD5 hash value of the object.</para>
+            /// <para>The MD5 hash of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0552c44e243abdea1729d4507bce****</para>
@@ -118,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. The ID is generated by Alibaba Cloud to uniquely identify the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30CBF632-109F-596F-97F2-451C8B2A****</para>

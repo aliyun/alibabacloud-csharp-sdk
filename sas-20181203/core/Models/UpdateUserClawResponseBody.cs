@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public UpdateUserClawResponseBodyData Data { get; set; }
         public class UpdateUserClawResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal string without hyphens, formatted as a UUID.</para>
+            /// <para>The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal UUID without hyphens.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b7e2f9a4c1d84e6f9a0b3c5d7e8f1a2b</para>

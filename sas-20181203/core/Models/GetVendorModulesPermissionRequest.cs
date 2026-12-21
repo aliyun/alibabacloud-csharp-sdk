@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetVendorModulesPermissionRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud vendor identifier. Required. The value is validated against the vendor enumeration in a case-insensitive manner. If the value is invalid, -101 (InvalidParameter) is returned. Valid values:</para>
+        /// <para>The cloud provider identifier. Required. The value is validated against the provider enumeration in a case-insensitive manner. If the value is invalid, the error code -101 (InvalidParameter) is returned. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>ALIYUN</b>: Alibaba Cloud</description></item>
         /// <item><description><b>OUT</b>: Off-cloud</description></item>
@@ -44,21 +44,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>SASE_EDR</b>: SASE_EDR</description></item>
         /// <item><description><b>ACS</b>: ACS</description></item>
         /// <item><description><b>VOLCENGINE</b>: Volcengine</description></item>
-        /// <item><description><b>RDS_CUSTOM</b>: RDS Custom</description></item>
+        /// <item><description><b>RDS_CUSTOM</b>: Semi-managed RDS</description></item>
         /// <item><description><b>google</b>: Google Cloud</description></item>
-        /// <item><description><b>StateCloud</b>: China Telecom Cloud</description></item>
+        /// <item><description><b>StateCloud</b>: e-Surfing Cloud</description></item>
         /// <item><description><b>BaiduCloud</b>: Baidu AI Cloud</description></item>
         /// <item><description><b>UCloud</b>: UCloud</description></item>
         /// <item><description><b>KingsoftCloud</b>: Kingsoft Cloud</description></item>
         /// <item><description><b>OracleCloud</b>: Oracle Cloud</description></item>
         /// <item><description><b>ALIYUN_ENS</b>: Alibaba Cloud ENS</description></item>
         /// <item><description><b>Dify</b>: Dify</description></item>
-        /// <item><description><b>Bailian</b>: Model Studio</description></item>
+        /// <item><description><b>Bailian</b>: Bailian</description></item>
         /// <item><description><b>PAIAgent</b>: PAIAgent</description></item>
         /// <item><description><b>VolcanoCloud</b>: VolcanoCloud</description></item>
         /// <item><description><b>OpenClaw</b>: OpenClaw</description></item>
         /// <item><description><b>AgentRun</b>: AgentRun
-        /// Only vendors configured in the server-side permission configuration (for multi-cloud authorization scenarios) return permission data. For other valid values, Data is empty.</description></item>
+        /// Permission data is returned only for providers configured in the server-side permission configuration for multi-cloud authorization scenarios. For other valid values, the Data parameter is empty.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

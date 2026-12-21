@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class InstallHybridProxyRequest : TeaModel {
         /// <summary>
-        /// <para>The cluster name.</para>
+        /// <para>The name of the cluster.</para>
+        /// <para>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>proxy-test</para>
@@ -20,7 +21,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The installation code.</para>
+        /// <para>The client installation code.</para>
+        /// <para>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Z9c8SA</para>
@@ -30,7 +32,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstallCode { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the proxy servers.</para>
+        /// <para>The list of UUIDs for the proxy machines.</para>
+        /// <para>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</para>
         /// </summary>
         [NameInMap("YundunUuids")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAutoFixVulListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data object, which contains pagination information (PageInfo) and a list of vulnerability records (VulRecords).</para>
+        /// <para>The data object returned in the response, which includes pagination information (PageInfo) and a list of vulnerability records (VulRecords).</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeAutoFixVulListResponseBodyData Data { get; set; }
         public class DescribeAutoFixVulListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The pagination information object. Fields may be empty in scenarios with empty results, such as no matching batches or an empty Uuid.</para>
+            /// <para>The pagination information object. Fields may be empty in scenarios with no results, such as when no matching batches are found or the Uuid is empty.</para>
             /// </summary>
             [NameInMap("PageInfo")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? Count { get; set; }
 
                 /// <summary>
-                /// <para>The page number of the current page. Pages start from 1. Default value: 1. The value is 0 in scenarios with empty results, such as no matching vulnerability IDs.</para>
+                /// <para>The page number of the current page. Pages start from 1. Default value: 1. The value is 0 in empty result scenarios, such as when no matching vulnerability IDs are found.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? CurrentPage { get; set; }
 
                 /// <summary>
-                /// <para>The token for the next page. It is returned when the current page is full and is the DES-encrypted ciphertext (in hexadecimal format) of the ID (PrimaryId) of the last vulnerability record on the current page. An empty value is returned if the page is not full or the list is empty. Note: The NextToken request parameter of this API is reserved and not consumed. This output value cannot be used for further pagination in this API. Use CurrentPage and PageSize for pagination.</para>
+                /// <para>The token for the next page. This token is returned when the current page is full and is the DES-encrypted ciphertext (in hexadecimal format) of the ID (PrimaryId) of the last vulnerability record on the current page. An empty value is returned if the page is not full or the list is empty. Note: The NextToken request parameter for this API is reserved and not consumed. This output value cannot be used for further pagination in this API. Use CurrentPage and PageSize for pagination.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>E17B501887A2D3AA5E8360A6EFA3B***</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NextToken { get; set; }
 
                 /// <summary>
-                /// <para>The number of vulnerability entries displayed per page during paging in a paged query. Default value: 20. Maximum value: 1000.</para>
+                /// <para>The number of vulnerability entries displayed per page during a paging query. Default value: 20. Maximum value: 1000.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -86,14 +86,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The list of vulnerability records. Each item represents a CVE (Linux software) vulnerability record for the server, including the status, fix progress, fix necessity, extended information, and machine and container information. It only includes vulnerabilities covered by automatic fix batches and with a status of 1, 2, 4, 6, 7, or 8.</para>
+            /// <para>The list of vulnerability records. Each item represents a CVE (Linux software) vulnerability record for the server, including the status, fix progress, fix necessity, extended information, and server and container information. This list includes only vulnerabilities covered by automatic fix batches and with a status of 1, 2, 4, 6, 7, or 8.</para>
             /// </summary>
             [NameInMap("VulRecords")]
             [Validation(Required=false)]
             public List<DescribeAutoFixVulListResponseBodyDataVulRecords> VulRecords { get; set; }
             public class DescribeAutoFixVulListResponseBodyDataVulRecords : TeaModel {
                 /// <summary>
-                /// <para>The alias of the vulnerability (title of the Security notices). If the requested language is Chinese (zh) and a Chinese risk description exists, the Chinese description overwrites this field. If no notice is available, the backoff is the &quot;CVE ID: title&quot; format.</para>
+                /// <para>The alias of the vulnerability, which is the title of the Security notices. If the requested language is Chinese (zh) and a Chinese risk description exists, the Chinese description overwrites this field. If no advisory is available, the value backoffs to the &quot;CVE ID: title&quot; format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RHSA-2019:0230-Important: polkit security update</para>
@@ -103,15 +103,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string AliasName { get; set; }
 
                 /// <summary>
-                /// <para>The Security Center authorization version bound to the asset. Valid values:</para>
+                /// <para>The Security Center authorization edition bound to the asset. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>1</b>: Free Edition.</description></item>
                 /// <item><description><b>6</b>: Anti-virus Edition.</description></item>
-                /// <item><description><b>5</b>: Advanced Edition.</description></item>
+                /// <item><description><b>5</b>: Premium Edition.</description></item>
                 /// <item><description><b>3</b>: Enterprise Edition.</description></item>
                 /// <item><description><b>7</b>: Ultimate Edition.</description></item>
                 /// <item><description><b>8</b>: Multi-edition.</description></item>
-                /// <item><description><b>10</b>: Value-added service edition (purchased separately).</description></item>
+                /// <item><description><b>10</b>: Value-added Service Edition.</description></item>
                 /// <item><description><b>33</b>: Free Enterprise Edition.</description></item>
                 /// </list>
                 /// 
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>Indicates whether the asset is bound to an authorization. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>true</b>: Bound.</description></item>
-                /// <item><description><b>false</b>: Not bound. The authorization is not purchased.</description></item>
+                /// <item><description><b>false</b>: Unbound. The authorization is not purchased.</description></item>
                 /// </list>
                 /// </summary>
                 [NameInMap("Bind")]
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson ExtendContentJson { get; set; }
                 public class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJson : TeaModel {
                     /// <summary>
-                    /// <para>The absolute path of the package or file related to the vulnerability, which is used for Web-CMS or application vulnerability fix records. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.</para>
+                    /// <para>The absolute path of the package or file related to the vulnerability. This is used for Web-CMS and application vulnerability fix records. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>/roo/www/web</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string AbsolutePath { get; set; }
 
                     /// <summary>
-                    /// <para>The name or alias of the vulnerability in the extended information. The semantics are the same as VulRecords.AliasName. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.</para>
+                    /// <para>The name or alias of the vulnerability within the extended information. The semantics are the same as those of VulRecords.AliasName. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>RHSA-2019:0230-Important: polkit security update</para>
@@ -161,14 +161,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string AliasName { get; set; }
 
                     /// <summary>
-                    /// <para>The list of CVE IDs associated with the vulnerability, which are used as input for calculating the fix necessity.</para>
+                    /// <para>The list of CVE IDs associated with the vulnerability. These are the CVE inputs used to calculate the fix necessity.</para>
                     /// </summary>
                     [NameInMap("CveList")]
                     [Validation(Required=false)]
                     public List<string> CveList { get; set; }
 
                     /// <summary>
-                    /// <para>The description text of the vulnerability, such as the kernel version description. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.</para>
+                    /// <para>The description text of the vulnerability, such as the kernel version description. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>kernel version:5.10.84-10.2.al8.x86_64</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Description { get; set; }
 
                     /// <summary>
-                    /// <para>The verification signature or PoC echo text for emergency vulnerabilities. Shared schema key for emergency or application vulnerability scenarios: This key is usually not output for CVE records in this API.</para>
+                    /// <para>The verification signature or PoC echo text for emergency vulnerabilities. Shared schema key for emergency and application vulnerability scenarios: This key is typically not output for CVE records in this API.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\n\tat com.xxl.rpc.remoting.net.impl.servlet.serve&quot;</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string EmgProof { get; set; }
 
                     /// <summary>
-                    /// <para>The public IP address of the asset associated with the vulnerability, which is the original IP address reported by the collection agent. Shared schema key for application vulnerability scenarios: This key is usually not output for CVE records in this API.</para>
+                    /// <para>The public IP address of the asset associated with the vulnerability, which is the original IP address reported by the collection agent. Shared schema key for application vulnerability scenarios: This key is typically not output for CVE records in this API.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.2.XX.XX</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Ip { get; set; }
 
                     /// <summary>
-                    /// <para>The timestamp when the vulnerability was last detected. This is a redundant field in the extended information, and the semantics are the same as VulRecords.LastTs. Unit: milliseconds. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.</para>
+                    /// <para>The timestamp when the vulnerability was last detected. This is a redundant field within the extended information, and the semantics are the same as those of VulRecords.LastTs. The value is in milliseconds. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1620404763000</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? LastTs { get; set; }
 
                     /// <summary>
-                    /// <para>The score factor object for the vulnerability fix necessity. The total score is calculated as TotalScore = max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor.</para>
+                    /// <para>The score factor object for the vulnerability fix necessity. The total score is calculated as follows: TotalScore = max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor.</para>
                     /// </summary>
                     [NameInMap("Necessity")]
                     [Validation(Required=false)]
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string AssetsFactor { get; set; }
 
                         /// <summary>
-                        /// <para>The CVSS factor, which is the CVSS3 base score (0 to 10) of the associated CVE that participates in the maximum product calculation. The CVE that maximizes the product of the CVSS3 score and the disclosure decay factor is selected.</para>
+                        /// <para>The CVSS factor. This is the CVSS3 base score (0 to 10) of the associated CVE that participates in the maximum product calculation. The CVE that maximizes the product of the CVSS3 score and the disclosure decay factor is selected.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>7.8</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string CvssFactor { get; set; }
 
                         /// <summary>
-                        /// <para>The environment factor. Default value: 1.0. The value is 1.5 if the machine has Internet connections (the number of connections is greater than 0).</para>
+                        /// <para>The environment factor. Default value: 1.0. The value is 1.5 if the server has Internet connections (the number of connections is greater than 0).</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1.0</para>
@@ -280,7 +280,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string Status { get; set; }
 
                         /// <summary>
-                        /// <para>The disclosure decay factor of the vulnerability. It is calculated based on the number of days from the vulnerability disclosure date and the PoC publication date to the current date, using a combination of sigmoid and Weibull formulas. If both dates are available, the average is used. If only one date is available, the single value is used. If neither is available, no calculation is performed.</para>
+                        /// <para>The disclosure decay factor of the vulnerability. This factor is calculated based on the number of days from the vulnerability disclosure date and the PoC publication date to the current date. A combined sigmoid and Weibull formula is used. If both dates are available, the average is used. If only one date is available, the single value is used. If neither date is available, no calculation is performed.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1.0</para>
@@ -290,7 +290,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string TimeFactor { get; set; }
 
                         /// <summary>
-                        /// <para>The urgency score for fixing the vulnerability, calculated as max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor. Grading: If the score is greater than or equal to the high threshold, the level is asap (high, fix as soon as possible). If the score is greater than or equal to the low threshold, the level is later (medium, can be delayed). Otherwise, the level is nntf (low, not required for now). The thresholds can be adjusted by server configuration. When the score is stored in the database, it is multiplied by 100 for actual risk determination. A score of 1350 or higher, which corresponds to 13.5, indicates an actual risk.</para>
+                        /// <para>The urgency score for fixing the vulnerability. The score is calculated as follows: max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor. Grading: If the score is greater than or equal to the high threshold, the priority is asap (high-priority vulnerability). If the score is greater than or equal to the low threshold, the priority is later (medium-priority vulnerability). Otherwise, the priority is nntf (low-priority vulnerability). The thresholds can be adjusted through server configurations. When the score is stored in the database, it is multiplied by 100 for actual risk determination. A score of 1350 or higher, which corresponds to 13.5, indicates an actual risk.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>7.8</para>
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string OsRelease { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the vulnerability record, which is the redundant primary key in the extended information. The semantics are the same as VulRecords.PrimaryId. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.</para>
+                    /// <para>The ID of the vulnerability record, which is a redundant primary key within the extended information. The semantics are the same as those of VulRecords.PrimaryId. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>111</para>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public List<DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRpmEntityList> RpmEntityList { get; set; }
                     public class DescribeAutoFixVulListResponseBodyDataVulRecordsExtendContentJsonRpmEntityList : TeaModel {
                         /// <summary>
-                        /// <para>The container name, which is an extended key reported by the collection agent and is common in application or component vulnerability scenarios. This key is usually not output for CVE records in this API.</para>
+                        /// <para>The container name. This is an extended key reported by the collection agent and is common in application and component vulnerability scenarios. This key is typically not output for CVE records in this API.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>k8s_67895c4_xxx</para>
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string ContainerName { get; set; }
 
                         /// <summary>
-                        /// <para>The extended information of the vulnerable package, which is a JSON string containing component detection tags reported by the collection agent, such as log4j detection items. This key is usually not output for CVE records in this API.</para>
+                        /// <para>The extended information of the vulnerable package. This is a JSON string containing component detection flags reported by the collection agent, such as log4j check items. This key is typically not output for CVE records in this API.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{&quot;msg_no_lookups_configured_CVE_2021_44228&quot;: &quot;false&quot;, &quot;jndi_class_not_exist&quot;: &quot;false&quot;}</para>
@@ -359,7 +359,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string ExtendField { get; set; }
 
                         /// <summary>
-                        /// <para>The full version number of the package, including the release number, such as the el7 suffix.</para>
+                        /// <para>The full version number of the package, including the release number such as the el7 suffix.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>3.10.0-693.2.2.el7</para>
@@ -369,7 +369,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string FullVersion { get; set; }
 
                         /// <summary>
-                        /// <para>The image name, which is an extended key reported by the collection agent and is common in container or image scanning scenarios. This key is usually not output for CVE records in this API.</para>
+                        /// <para>The image name. This is an extended key reported by the collection agent and is common in container and image scanning scenarios. This key is typically not output for CVE records in this API.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>registry_387ytb_xxx</para>
@@ -389,7 +389,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string MatchDetail { get; set; }
 
                         /// <summary>
-                        /// <para>The list of rule hits (a deduplicated set of character strings).</para>
+                        /// <para>The list of rule hits, which is a deduplicated set of character strings.</para>
                         /// </summary>
                         [NameInMap("MatchList")]
                         [Validation(Required=false)]
@@ -416,7 +416,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string Path { get; set; }
 
                         /// <summary>
-                        /// <para>The process ID, which is an extended key reported by the collection agent and is common in application or component vulnerability scenarios. This key is usually not output for CVE records in this API.</para>
+                        /// <para>The process ID. This is an extended key reported by the collection agent and is common in application and component vulnerability scenarios. This key is typically not output for CVE records in this API.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>8664</para>
@@ -426,7 +426,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string Pid { get; set; }
 
                         /// <summary>
-                        /// <para>The fix command, which is the package upgrade command in the format of yum update package_name. For Ubuntu systems with tag=oval, the server regenerates this command when the switch is enabled.</para>
+                        /// <para>The fix command, which is the package upgrade command. The format is similar to yum update <package_name>. For Ubuntu systems with tag=oval, the server regenerates this command when the switch is enabled.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>*** update python-perf</para>
@@ -436,7 +436,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string UpdateCmd { get; set; }
 
                         /// <summary>
-                        /// <para>The version number of the vulnerable package, which is the major version and differs from the full version in FullVersion.</para>
+                        /// <para>The version number of the vulnerable package. This is the major version, which is different from the full version in FullVersion.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>3.10.0</para>
@@ -448,7 +448,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     }
 
                     /// <summary>
-                    /// <para>The vulnerability status in string format. The enumeration semantics are the same as VulRecords.Status. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.</para>
+                    /// <para>The vulnerability status in string format. The enumeration semantics are the same as those of VulRecords.Status. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -458,7 +458,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>The vulnerability tag in the extended information. The semantics are the same as VulRecords.Tag (oval or custom). Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.</para>
+                    /// <para>The vulnerability tag within the extended information. The semantics are the same as those of VulRecords.Tag (oval or custom). Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>oval</para>
@@ -468,7 +468,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Tag { get; set; }
 
                     /// <summary>
-                    /// <para>The vulnerability address, which is the target URL for application vulnerabilities. Shared schema key for application vulnerability scenarios: This key is usually not output for CVE records in this API.</para>
+                    /// <para>The vulnerability address, which is the target URL for application vulnerabilities. Shared schema key for application vulnerability scenarios: This key is typically not output for CVE records in this API.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="http://39.99.XX.XX:30005/toLogin">http://39.99.XX.XX:30005/toLogin</a></para>
@@ -500,7 +500,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? GroupId { get; set; }
 
                 /// <summary>
-                /// <para>The image information (image repository address:tag). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.</para>
+                /// <para>The image information in the format of image repository address:tag. This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>registry-cn-<b>-vpc.ack.</b>.com/acs/ack-node-problem-detector:v0.8.16-8ed7053-**</para>
@@ -620,7 +620,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? ModifyTs { get; set; }
 
                 /// <summary>
-                /// <para>The vulnerability name, which is the OVAL definition ID, in the format of oval:com.redhat.rhsa:def:YYYYNNNN.</para>
+                /// <para>The vulnerability name, which is the OVAL definition ID. The format is similar to oval:com.redhat.rhsa:def:YYYYNNNN.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oval:com.redhat.rhsa:def:20170574</para>
@@ -630,7 +630,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The namespace (image or Kubernetes module vulnerability scenarios). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.</para>
+                /// <para>The namespace in image or Kubernetes module vulnerability scenarios. This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>kube-system</para>
@@ -642,9 +642,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The necessity level for fixing the vulnerability. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>asap</b>: High. Fix the vulnerability as soon as possible.</description></item>
-                /// <item><description><b>later</b>: Medium. The fix can be delayed.</description></item>
-                /// <item><description><b>nntf</b>: Low. The fix is not required for now.</description></item>
+                /// <item><description><b>asap</b>: High-priority vulnerability.</description></item>
+                /// <item><description><b>later</b>: Medium-priority vulnerability.</description></item>
+                /// <item><description><b>nntf</b>: Low-priority vulnerability.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -666,7 +666,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public bool? Online { get; set; }
 
                 /// <summary>
-                /// <para>The name of the operating system of the asset, such as CentOS 7.2 64-bit.</para>
+                /// <para>The name of the asset operating system, such as CentOS 7.2 64-bit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CentOS 7.2 64-bit</para>
@@ -700,7 +700,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? PrimaryId { get; set; }
 
                 /// <summary>
-                /// <para>The percentage of the vulnerability fix progress. Valid values: 0 to 100. The value is 0 when the status is Fixing or Verifying (status 4 or 6) and an active fix batch exists. Otherwise, the value increases linearly from 0 to 99 in 8-minute windows starting from the time the status was modified. The value is always 100 for other statuses.</para>
+                /// <para>The percentage of the vulnerability fix progress. Valid values range from 0 to 100. The value is 0 when the status is Fixing or Verifying (status 4 or 6) and an active fix batch exists. Otherwise, the value increases linearly from 0 to 99 in 8-minute windows starting from the time the status was modified. The value is always 100 for other statuses.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -725,13 +725,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? RaspDefend { get; set; }
 
                 /// <summary>
-                /// <para>The real-time Defense mode pattern of the RASP client. Valid values:</para>
+                /// <para>The real-time Defense mode of the RASP client. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Unprotected.</description></item>
-                /// <item><description><b>1</b>: monitoring.</description></item>
+                /// <item><description><b>1</b>: Monitoring.</description></item>
                 /// <item><description><b>2</b>: Block.</description></item>
                 /// <item><description><b>3</b>: Disabled.
-                /// This field has no padding for the CVE (host Linux software vulnerability) path in this API and is always empty. The example is provided only for reference of the field format.</description></item>
+                /// No padding is applied to this field for the CVE (host Linux software vulnerability) path in this API, and it is always empty. The example is provided only for reference of the field pattern.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -773,7 +773,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Related { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the vulnerability was fixed. The value is a UNIX timestamp in milliseconds. This field is available only when the fix is initiated from the console.</para>
+                /// <para>The timestamp when the vulnerability was fixed. The value is a UNIX timestamp in milliseconds. This field is populated only when the fix is initiated from the console.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1541207563000</para>
@@ -783,7 +783,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? RepairTs { get; set; }
 
                 /// <summary>
-                /// <para>The return code of the fix operation. A value of <b>0</b> indicates a successful fix. A non-zero value indicates a failure code. Known failure codes: 202 (check timeout), 8038 or 9003 (version mismatch), 9000 (incomplete fix information), 9001 (package not ready), 9002 (execution timeout), 9004 (communication failure), 9005 (system version too low), 9006 (fix exception), 9007 (retry timeout), and 9008 (RPM collection timeout). The pre-check success code is 8888. The pre_ prefix is removed during display.</para>
+                /// <para>The return code of the fix operation. A value of <b>0</b> indicates a successful fix. A non-zero value indicates a failure code. Known failure codes include: 202 (check timeout), 8038 or 9003 (version mismatch), 9000 (incomplete fix information), 9001 (package not ready), 9002 (execution timeout), 9004 (communication failure), 9005 (system version too low), 9006 (fix exception), 9007 (retry timeout), and 9008 (RPM collection timeout). The pre-check success code is 8888. The pre_ prefix is removed during display.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -793,7 +793,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ResultCode { get; set; }
 
                 /// <summary>
-                /// <para>The return message of the fix operation, which corresponds to ResultCode, such as timeout.</para>
+                /// <para>The return message of the fix operation, which corresponds to the ResultCode. Example: timeout.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>timeout</para>
@@ -803,7 +803,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ResultMessage { get; set; }
 
                 /// <summary>
-                /// <para>The vulnerability rule tag, such as <b>AI</b> (AI component vulnerabilities). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.</para>
+                /// <para>The vulnerability rule tag, such as <b>AI</b> (AI component vulnerabilities). This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AI</para>
@@ -831,11 +831,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? Status { get; set; }
 
                 /// <summary>
-                /// <para>The vulnerability label (source of the matching pattern). Valid values:</para>
+                /// <para>The vulnerability label, which indicates the source of the matching pattern. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>oval</b>: system vulnerability matched by the OVAL pattern.</description></item>
-                /// <item><description><b>custom</b>: Vulnerabilities matched by the custom pattern.
-                /// This field can be empty for other sources or historical data.</description></item>
+                /// <item><description><b>oval</b>: system vulnerability matched by using the OVAL pattern.</description></item>
+                /// <item><description><b>custom</b>: Vulnerabilities matched by using the custom pattern.
+                /// This field can be empty for vulnerabilities from other sources or historical data.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -846,7 +846,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Tag { get; set; }
 
                 /// <summary>
-                /// <para>The vulnerability type. This API always returns <b>cve</b> (Linux software vulnerability).</para>
+                /// <para>The vulnerability type. This value is fixed as <b>cve</b> (Linux software vulnerability) for this API.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cve</para>
@@ -870,7 +870,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2F26AB2A-1075-488F-8472-40E5DB486ACC</para>

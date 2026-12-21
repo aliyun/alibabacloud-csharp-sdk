@@ -46,9 +46,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <remarks>
         /// <para><b>HashKeyList</b> and <b>HashKeyContextList</b> cannot be empty at the same time.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>CreateFileDetectUploadUrl</para>
         /// </summary>
         [NameInMap("HashKeyList")]
         [Validation(Required=false)]

@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The selected asset scope. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>all_bucket</b>: All buckets.</description></item>
+            /// <item><description><b>all_bucket</b>: all buckets</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetSelectionFlag { get; set; }
 
             /// <summary>
-            /// <para>The list of buckets where the rule takes effect.</para>
+            /// <para>The list of buckets to which the rule applies.</para>
             /// </summary>
             [NameInMap("BucketList")]
             [Validation(Required=false)]
@@ -89,9 +89,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>high</b>: High-risk.</description></item>
-            /// <item><description><b>medium</b>: Medium-risk.</description></item>
-            /// <item><description><b>low</b>: Low-risk.</description></item>
+            /// <item><description><para><b>high</b>: high risk</para>
+            /// </description></item>
+            /// <item><description><para><b>medium</b>: medium risk</para>
+            /// </description></item>
+            /// <item><description><para><b>low</b>: low risk</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,11 +114,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The type of the matching item. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>MD5</b>: The MD5 hash of the file.</para>
+                /// <item><description><para><b>MD5</b>: file MD5 hash</para>
                 /// </description></item>
-                /// <item><description><para><b>SHA256</b>: The SHA-256 hash of the file.</para>
+                /// <item><description><para><b>SHA256</b>: file SHA-256 hash</para>
                 /// </description></item>
-                /// <item><description><para><b>PATH</b>: The file path.</para>
+                /// <item><description><para><b>PATH</b>: file path</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -139,15 +142,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The matching operator. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>str_equal</b>: Equal to.</para>
+                /// <item><description><para><b>str_equal</b>: string equal</para>
                 /// </description></item>
-                /// <item><description><para><b>str_not_equal</b>: Not equal to.</para>
+                /// <item><description><para><b>str_not_equal</b>: string not equal</para>
                 /// </description></item>
-                /// <item><description><para><b>contains</b>: Contains.</para>
+                /// <item><description><para><b>contains</b>: contains</para>
                 /// </description></item>
-                /// <item><description><para><b>not_contains</b>: Does not contain.</para>
+                /// <item><description><para><b>not_contains</b>: not contains</para>
                 /// </description></item>
-                /// <item><description><para><b>regex</b>: Regular expression match.</para>
+                /// <item><description><para><b>regex</b>: regular expression match</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -163,8 +166,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The product type for which the rule takes effect. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>OSS</b>: Object Storage Service (OSS).</description></item>
-            /// <item><description><b>NAS</b>: File Storage NAS.
+            /// <item><description><b>OSS</b>: Object Storage Service (OSS)</description></item>
+            /// <item><description><b>NAS</b>: File Storage NAS
             /// This parameter may be empty for historical rules.</description></item>
             /// </list>
             /// 
@@ -176,11 +179,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The status of the rule. Valid values:</para>
+            /// <para>The rule status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: Disabled.</para>
+            /// <item><description><para><b>0</b>: disabled</para>
             /// </description></item>
-            /// <item><description><para><b>1</b>: Enabled.</para>
+            /// <item><description><para><b>1</b>: enabled</para>
             /// </description></item>
             /// </list>
             /// 
@@ -211,7 +214,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number of the returned result.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -221,7 +224,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page in a paging query.</para>
+            /// <para>The maximum number of entries returned per page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

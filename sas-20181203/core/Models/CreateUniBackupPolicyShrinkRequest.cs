@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateUniBackupPolicyShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The username of the database account.</para>
+        /// <para>The name of the database account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>admin</para>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the database is manually added by the user. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The database is manually added.</description></item>
-        /// <item><description><b>false</b>: The database is not manually added.</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,9 +63,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The full backup policy. The value is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>start</b>: the start time of the backup.</description></item>
-        /// <item><description><b>interval</b>: the interval between backups.</description></item>
+        /// <item><description><b>interval</b>: the interval.</description></item>
         /// <item><description><b>type</b>: the unit of the interval.</description></item>
-        /// <item><description><b>days</b>: the days of the week on which backups are performed.</description></item>
+        /// <item><description><b>days</b>: the days of the week on which the backup is executed.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -80,9 +80,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The incremental backup policy. The value is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>start</b>: the start time of the backup.</description></item>
-        /// <item><description><b>interval</b>: the interval between backups.</description></item>
+        /// <item><description><b>interval</b>: the interval.</description></item>
         /// <item><description><b>type</b>: the unit of the interval.</description></item>
-        /// <item><description><b>days</b>: the days of the week on which backups are performed.</description></item>
+        /// <item><description><b>days</b>: the days of the week on which the backup is executed.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyName { get; set; }
 
         /// <summary>
-        /// <para>The number of days for which backup data is retained.</para>
+        /// <para>The number of days for which backups are retained.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Retention { get; set; }
 
         /// <summary>
-        /// <para>The network bandwidth throttling for backup network bandwidth. Unit: bytes.</para>
+        /// <para>The network bandwidth limit for backups. Unit: bytes.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? SpeedLimiter { get; set; }
 
         /// <summary>
-        /// <para>The region in which the server protected by the backup policy resides.</para>
+        /// <para>The region where the server protected by the backup policy resides.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

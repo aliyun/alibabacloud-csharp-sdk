@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageListRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page. Pages start from 1. Default value: 1.</para>
+        /// <para>The page number of the page to return. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The name of the image repository. This parameter supports exact match filtering. If you do not specify this parameter, no filter is applied.</para>
+        /// <para>The name of the image repository. Exact match filtering is applied. If you do not specify this parameter, no filter is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opa-test</para>
@@ -42,8 +42,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The risk status of the image for exact match filtering. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>YES</b>: Risks exist.</description></item>
-        /// <item><description><b>NO</b>: No risks exist.</description></item>
+        /// <item><description><b>YES</b>: The image has risks.</description></item>
+        /// <item><description><b>NO</b>: The image has no risks.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

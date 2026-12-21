@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUserClawInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The current page number. This value is echoed from the request. Default value: 1.</para>
+        /// <para>The current page number. The value is echoed from the request. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The list of SasClaw instances. Each item represents a user instance.</para>
+        /// <para>The SasClaw instances. Each item represents a user instance.</para>
         /// </summary>
         [NameInMap("Instances")]
         [Validation(Required=false)]
         public List<ListUserClawInstanceResponseBodyInstances> Instances { get; set; }
         public class ListUserClawInstanceResponseBodyInstances : TeaModel {
             /// <summary>
-            /// <para>A reserved field. This field is not populated in the list API and is always empty. Only the masked value in ApiKeyMasked is returned.</para>
+            /// <para>A reserved field. This field is not populated in the list operation and is always empty. Only the masked value in the ApiKeyMasked field is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sk-demo****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ApiKey { get; set; }
 
             /// <summary>
-            /// <para>The masked API key. The format is **** followed by the last 8 characters of the plaintext key.</para>
+            /// <para>The masked API key. The format is **** followed by the last eight characters of the plaintext API key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>****abcd1234</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ApiKeyMasked { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the instance. It is a 32-character hexadecimal string without hyphens, based on a UUID.</para>
+            /// <para>The unique ID of the instance. The value is a 32-character hexadecimal UUID without hyphens.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b7e2f9a4c1d84e6f9a0b3c5d7e8f1a2b</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The description or remark of the instance. The default value is - when the instance is created. You can modify it by calling UpdateUserClaw.</para>
+            /// <para>The description of the instance. The default value is - when the instance is created. You can modify this value by calling the UpdateUserClaw operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>demo-description</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The name of the model used by the instance. You can specify the model when you create the instance. If it is left empty, the default model of the server is used.</para>
+            /// <para>The name of the model used by the instance. You can specify the model when you create the instance. If you leave this parameter empty, the default server model is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen-plus</para>
@@ -123,8 +123,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>RUNNING</b>: The instance is running.</description></item>
             /// <item><description><b>DELETING</b>: The instance is being deleted.</description></item>
             /// <item><description><b>CREATE_FAILED</b>: The instance failed to be created.</description></item>
-            /// <item><description><b>DETETE_FAILED</b>: The instance failed to be deleted. Note the original spelling in the code.
-            /// The list does not include DELETED instances.</description></item>
+            /// <item><description><b>DETETE_FAILED</b>: The instance failed to be deleted. This is the original spelling in the code.
+            /// The list does not include instances in the DELETED state.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The chat access token of the instance. It is a 32-character hexadecimal string without hyphens, based on a UUID, and is rotated periodically. This is a sensitive field.</para>
+            /// <para>The chat access token of the instance. The value is a 32-character hexadecimal UUID without hyphens. The token is rotated on a regular basis. This is a sensitive field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9a8b7c6d5e4f3a2b1c0d9e8f7a6b****</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Token { get; set; }
 
             /// <summary>
-            /// <para>The access URL of the instance. The format is Public EIP:8000. This field is populated after the instance enters the RUNNING state.</para>
+            /// <para>The access URL of the instance. The format is public EIP:8000. This value is populated after the instance enters the RUNNING state.</para>
             /// 
             /// <b>Example:</b>
             /// <para>116.12.XX.XX:8000</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Url { get; set; }
 
             /// <summary>
-            /// <para>The source CIDR block in the security group whitelist, which is used to allow access to the instance from the source IP address. It is specified during creation. Default value: an empty string.</para>
+            /// <para>The source CIDR block in the security group whitelist. This CIDR block is used to allow access to the instance from the source IP addresses. You can specify this parameter when you create the instance. Default value: an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.2.XX.XX</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page. This value is echoed from the request. Default value: 20. The server does not currently paginate the list.</para>
+        /// <para>The number of entries per page. The value is echoed from the request. Default value: 20. The server does not currently paginate the list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. This ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32A73759-4C0F-4801-BE98-901223ACEE9A</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of instances that meet the conditions.</para>
+        /// <para>The total number of instances that meet the specified conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -114,9 +114,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>Specifies the UUIDs of the servers to protect.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the task is completed.</para>
+            /// <para>Indicates whether the task is completed. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Not completed.</description></item>
             /// <item><description><b>1</b>: Completed.</description></item>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? FinishCount { get; set; }
 
             /// <summary>
-            /// <para>The export progress percentage (%).</para>
+            /// <para>The export progress in percentage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>75</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Target { get; set; }
 
             /// <summary>
-            /// <para>The scan object type. Valid values:</para>
+            /// <para>The scanned object type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>IMAGE_REPO</b>: Image repository.</description></item>
             /// <item><description><b>IMAGE</b>: Image.</description></item>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The image scan information.</para>
+            /// <para>The information related to the image scan.</para>
             /// </summary>
             [NameInMap("TaskImageInfo")]
             [Validation(Required=false)]
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string AppName { get; set; }
 
                 /// <summary>
-                /// <para>The cluster ID.</para>
+                /// <para>The ID of the cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>a765ba1435e7f9446065370e9a41****</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ClusterId { get; set; }
 
                 /// <summary>
-                /// <para>The cluster name. This parameter is required to query the instance list of a specific cluster under the service.</para>
+                /// <para>The parameter required to query the list of instances in a cluster under the service.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACK-test-****</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Image { get; set; }
 
                 /// <summary>
-                /// <para>The node instance ID.</para>
+                /// <para>The instance ID of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-0xi5mxvtmfw9****</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The node IP address.</para>
+                /// <para>The IP address of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>172.18.XXX.XXX</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeIp { get; set; }
 
                 /// <summary>
-                /// <para>The node name.</para>
+                /// <para>The name of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pztest****</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeName { get; set; }
 
                 /// <summary>
-                /// <para>The image pod information.</para>
+                /// <para>The pod information of the image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>expoit-law-****</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Pod { get; set; }
 
                 /// <summary>
-                /// <para>The region where the server image resides.</para>
+                /// <para>The region where the server image is located.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The image repository ID.</para>
+                /// <para>The ID of the image repository.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>crr-r88w2vryp8m****</para>
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RepoId { get; set; }
 
                 /// <summary>
-                /// <para>The image repository name.</para>
+                /// <para>The name of the image repository.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testyyy</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RepoName { get; set; }
 
                 /// <summary>
-                /// <para>The image namespace.</para>
+                /// <para>The namespace of the image.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bitn***</para>
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The total count. This parameter takes effect during paged query with paging.</para>
+            /// <para>The total count. This parameter takes effect during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F5CF78A7-30AA-59DB-847F-13EE3AE7****</para>

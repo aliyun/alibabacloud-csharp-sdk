@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifySasContainerWebDefenseRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The list of defense paths for the rule.</para>
+        /// <para>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.</para>
         /// </summary>
         [NameInMap("PathConfDTOList")]
         [Validation(Required=false)]

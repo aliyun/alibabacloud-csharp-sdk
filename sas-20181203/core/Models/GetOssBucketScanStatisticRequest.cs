@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>API</b>: API-based scan.</description></item>
-        /// <item><description><b>OSS</b>: OSS-based scan.</description></item>
+        /// <item><description><b>API</b>: API detection.</description></item>
+        /// <item><description><b>OSS</b>: OSS detection.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

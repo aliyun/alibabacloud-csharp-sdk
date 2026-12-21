@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CheckId { get; set; }
 
         /// <summary>
-        /// <para>The list of analysis types. If this parameter is not specified or is empty, all types are returned.</para>
+        /// <para>The list of analysis types. If this parameter is not specified or is left empty, all types are returned.</para>
         /// </summary>
         [NameInMap("Types")]
         [Validation(Required=false)]

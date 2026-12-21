@@ -23,14 +23,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The list of AccessKey leak record IDs.</para>
+        /// <para>The IDs of the AccessKey leak records.</para>
         /// </summary>
         [NameInMap("IdList")]
         [Validation(Required=false)]
         public List<long?> IdList { get; set; }
 
         /// <summary>
-        /// <para>The remarks for processing the AccessKey leak record.</para>
+        /// <para>The remarks for handling the AccessKey leak record.</para>
         /// 
         /// <b>Example:</b>
         /// <para>disabled.</para>
@@ -40,11 +40,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The method used to process the AccessKey leak information. Valid values:</para>
+        /// <para>The method used to process AccessKey leak information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>manual</b>: Manually processes the record.</description></item>
-        /// <item><description><b>disable</b>: Disables the AccessKey.</description></item>
-        /// <item><description><b>add-whitelist</b>: Adds the AccessKey to the whitelist.</description></item>
+        /// <item><description><b>manual</b>: Manual processing.</description></item>
+        /// <item><description><b>disable</b>: Disable.</description></item>
+        /// <item><description><b>add-whitelist</b>: Add to the whitelist.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

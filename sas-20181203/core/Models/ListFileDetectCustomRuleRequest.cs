@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListFileDetectCustomRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The current page number. Default value: 1.</para>
+        /// <para>The page number. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -52,11 +52,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The risk level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>high</b>: High-risk.</para>
+        /// <item><description><para><b>high</b>: high risk</para>
         /// </description></item>
-        /// <item><description><para><b>medium</b>: Medium-risk.</para>
+        /// <item><description><para><b>medium</b>: medium risk</para>
         /// </description></item>
-        /// <item><description><para><b>low</b>: Low-risk.</para>
+        /// <item><description><para><b>low</b>: low risk</para>
         /// </description></item>
         /// </list>
         /// 
@@ -70,9 +70,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The product type for which the rule takes effect. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OSS</b>: Object Storage Service (OSS) file detection.</description></item>
-        /// <item><description><b>NAS</b>: File Storage NAS file detection.
-        /// If this parameter is not specified, rules are not filtered by product.</description></item>
+        /// <item><description><b>OSS</b>: Object Storage Service (OSS) file detection</description></item>
+        /// <item><description><b>NAS</b>: File Storage NAS file detection
+        /// If you do not specify this parameter, the rules are not filtered by product type.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -85,9 +85,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The enabling status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>0</b>: Disabled.</para>
+        /// <item><description><para><b>0</b>: disabled</para>
         /// </description></item>
-        /// <item><description><para><b>1</b>: Enabled.</para>
+        /// <item><description><para><b>1</b>: enabled</para>
         /// </description></item>
         /// </list>
         /// 

@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
     public class DescribeContainerServiceK8sClusterKritisStatusRequest : TeaModel {
         /// <summary>
         /// <para>The cluster ID.</para>
+        /// <remarks>
+        /// <para>Note: This parameter is actually required. If it is not provided, the operation returns InvalidParam (HTTP 400) with the error message The parameter ClusterId should not be empty.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>c0e9efc6dea5f41db93b7e977123c****</para>

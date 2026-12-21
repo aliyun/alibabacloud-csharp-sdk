@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeContainerServiceK8sClusterKritisStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The Kritis status information of the Container Service for Kubernetes cluster.</para>
+        /// <para>The Kritis status information of the ACK cluster.</para>
         /// </summary>
         [NameInMap("KritisStatus")]
         [Validation(Required=false)]

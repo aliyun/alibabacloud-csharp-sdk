@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeSasAssetStatisticsColumnRequest : TeaModel {
         /// <summary>
-        /// <pre><c>http(s)://[Endpoint]/?Action=DescribeSasAssetStatisticsColumn
-        /// &amp;&lt;Common request parameters&gt;
-        /// </c></pre>
+        /// <para>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>1.2.3.4</para>
+        /// <para>1.2.XXX.XXX</para>
         /// </summary>
         [NameInMap("SourceIp")]
         [Validation(Required=false)]

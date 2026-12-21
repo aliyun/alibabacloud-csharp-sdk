@@ -58,6 +58,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public bool? NoTargetAsOn { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>1766185894104675</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

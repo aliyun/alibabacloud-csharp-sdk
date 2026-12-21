@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<int?> AlertLevels { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the end time.</para>
+        /// <para>The end time. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1650470399999</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> ExcludeIdList { get; set; }
 
         /// <summary>
-        /// <para>The file path.</para>
+        /// <para>The path of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/etc/pam****</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Operation { get; set; }
 
         /// <summary>
-        /// <para>The process path.</para>
+        /// <para>The path of the process.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/root/1111/****</para>
@@ -127,7 +127,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProcPath { get; set; }
 
         /// <summary>
-        /// <para>The remark. This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.</para>
+        /// <para>The remark.</para>
+        /// <para>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]

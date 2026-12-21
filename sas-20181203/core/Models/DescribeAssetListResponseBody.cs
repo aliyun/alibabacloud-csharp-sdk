@@ -17,22 +17,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeAssetListResponseBodyAssetList> AssetList { get; set; }
         public class DescribeAssetListResponseBodyAssetList : TeaModel {
             /// <summary>
-            /// <para>The encoding of the asset type, which is the machine_type encoding in character string format. Valid values:</para>
+            /// <para>The encoding of the asset type, which is the machine_type encoding in string format. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: ECS cloud server</description></item>
+            /// <item><description><b>0</b>: ECS server</description></item>
             /// <item><description><b>1</b>: SLB load balancing</description></item>
             /// <item><description><b>2</b>: NAT gateway</description></item>
             /// <item><description><b>3</b>: ApsaraDB RDS instance</description></item>
             /// <item><description><b>4</b>: ApsaraDB for MongoDB instance</description></item>
             /// <item><description><b>5</b>: ApsaraDB for Redis instance</description></item>
-            /// <item><description><b>6</b>: container image</description></item>
-            /// <item><description><b>7</b>: container</description></item>
+            /// <item><description><b>6</b>: Container image</description></item>
+            /// <item><description><b>7</b>: Container</description></item>
             /// <item><description><b>8</b>: ACK cluster</description></item>
             /// <item><description><b>9</b>: VPC</description></item>
             /// <item><description><b>11</b>: ActionTrail</description></item>
-            /// <item><description><b>12</b>: Alibaba Cloud CDN</description></item>
+            /// <item><description><b>12</b>: CDN</description></item>
             /// <item><description><b>13</b>: SSL Certificates Service</description></item>
-            /// <item><description><b>14</b>: Apsara DevOps</description></item>
+            /// <item><description><b>14</b>: Yunxiao</description></item>
             /// <item><description><b>15</b>: RAM</description></item>
             /// <item><description><b>16</b>: Anti-DDoS</description></item>
             /// <item><description><b>17</b>: WAF</description></item>
@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetType { get; set; }
 
             /// <summary>
-            /// <para>The status of the agent. Valid values:</para>
+            /// <para>The status of the client (agent). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>online</b>: The agent is online and protected.</description></item>
-            /// <item><description><b>offline</b>: The agent is offline and unprotected.</description></item>
+            /// <item><description><b>online</b>: The client is online and protected.</description></item>
+            /// <item><description><b>offline</b>: The client is offline and unprotected.</description></item>
             /// <item><description><b>pause</b>: Protection is paused.</description></item>
             /// </list>
             /// 
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the asset. The IP address can be a public or private IP address based on the IP address type.</para>
+            /// <para>The IP address of the asset. The IP address is a public or private IP address based on the IP address type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.2.XX.XX</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The name of the region. The name is rendered in the language specified by the Lang parameter.</para>
+            /// <para>The name of the region. The name is rendered based on the language specified by the Lang parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>China (Hangzhou)</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The page number of the current page. Pages start from 1.</para>
+        /// <para>The page number of the current page. Pages start from page 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of assets that meet the filter conditions.</para>
+        /// <para>The total number of assets that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The check completion status. Valid values:</para>
+                /// <para>The completion status of the check. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Unprocessed.</description></item>
                 /// <item><description><b>1</b>: Collecting.</description></item>
@@ -73,10 +73,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The vulnerability type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>cve</b>: Linux software vulnerability</description></item>
-                /// <item><description><b>sys</b>: Windows system vulnerability</description></item>
-                /// <item><description><b>cms</b>: Web-CMS vulnerability</description></item>
-                /// <item><description><b>sca</b>: SCA vulnerability</description></item>
+                /// <item><description><b>cve</b>: Linux software vulnerability.</description></item>
+                /// <item><description><b>sys</b>: Windows system vulnerability.</description></item>
+                /// <item><description><b>cms</b>: Web-CMS vulnerability.</description></item>
+                /// <item><description><b>sca</b>: SCA vulnerability.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The total number of vulnerability subtasks for the server.</para>
+        /// <para>The total number of vulnerability subtasks corresponding to the server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
