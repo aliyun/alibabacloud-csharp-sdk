@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("8aa00e30-f8aa-11f1-a9cf-d5a10b04fcab")]
+[assembly: Guid("8852f870-fd61-11f1-93ab-0f38de24a26d")]
 
 // Version information for an assembly consists of the following four values:
 //
@@ -29,5 +29,5 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("1.13.5.0")]
-[assembly: AssemblyFileVersion("1.13.7.0")]
+[assembly: AssemblyVersion("1.13.7.0")]
+[assembly: AssemblyFileVersion("1.14.0.0")]
