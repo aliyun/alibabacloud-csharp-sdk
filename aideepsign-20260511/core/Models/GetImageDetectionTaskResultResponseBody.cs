@@ -23,9 +23,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         /// <para>The actual detection mode executed. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>aigc: AIGC detection only.</description></item>
-        /// <item><description>tamper: Tampering detection.
-        /// This parameter is returned only when Status is succeeded.</description></item>
+        /// <item><description>tamper: Tampering detection.</description></item>
         /// </list>
+        /// <para>This parameter is returned only when Status is succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tamper</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned. In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.</para>
+        /// <para>The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned (see the following table). In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.</para>
         /// </summary>
         [NameInMap("Labels")]
         [Validation(Required=false)]
@@ -96,10 +96,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         /// <summary>
         /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>pending: The task is waiting.</description></item>
-        /// <item><description>running: The task is running.</description></item>
-        /// <item><description>succeeded: The task is completed.</description></item>
-        /// <item><description>failed: The task failed.</description></item>
+        /// <item><description>pending: Waiting.</description></item>
+        /// <item><description>running: Running.</description></item>
+        /// <item><description>succeeded: Completed.</description></item>
+        /// <item><description>failed: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
             public string AiWatermark { get; set; }
 
             /// <summary>
-            /// <para><b>Basic algorithm detection results</b>, which include multi-dimensional detection scores and risk labels.</para>
+            /// <para><b>Basic algorithm detection results</b>, including multi-dimensional detection scores and risk labels.</para>
             /// </summary>
             [NameInMap("BaseResults")]
             [Validation(Required=false)]
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
                     /// <para><b>AIGC dimension risk label</b>.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>High risk</para>
+                    /// <para>高风险</para>
                     /// </summary>
                     [NameInMap("Risk")]
                     [Validation(Required=false)]
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
                     /// <para>The local PS/AI editing dimension risk label.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>High risk</para>
+                    /// <para>高风险</para>
                     /// </summary>
                     [NameInMap("Risk")]
                     [Validation(Required=false)]
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
                 public string ImgType { get; set; }
 
                 /// <summary>
-                /// <para>The PS tampering localization results.</para>
+                /// <para>The PS tampering localization result.</para>
                 /// </summary>
                 [NameInMap("PsLoc")]
                 [Validation(Required=false)]
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
                     /// <para>The description of the PS tampering localization result.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>1 suspected PS-modified region found</para>
+                    /// <para>One suspected PS-modified region found</para>
                     /// </summary>
                     [NameInMap("Desc")]
                     [Validation(Required=false)]
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
                         public List<float?> Bbox { get; set; }
 
                         /// <summary>
-                        /// <para>The tampering confidence of the region. Valid values: 0 to 1.</para>
+                        /// <para>The tampering confidence level of the region. Valid values: 0 to 1.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0.67</para>
@@ -297,14 +297,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
                     /// <para>The recapture/copy dimension risk label.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>High risk</para>
+                    /// <para>高风险</para>
                     /// </summary>
                     [NameInMap("Risk")]
                     [Validation(Required=false)]
                     public string Risk { get; set; }
 
                     /// <summary>
-                    /// <para><b>Recapture/copy detection score</b>. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copying.</para>
+                    /// <para><b>Recapture/copy detection score</b>. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copy.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.9998</para>
@@ -321,14 +321,14 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
             /// <para>The final conclusion.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The metadata data analytics result is verified as high risk.</para>
+            /// <para>The data analytics result of the metadata is verified as high risk.</para>
             /// </summary>
             [NameInMap("FinalConclusion")]
             [Validation(Required=false)]
             public string FinalConclusion { get; set; }
 
             /// <summary>
-            /// <para>The comprehensive analysis results of the large model.</para>
+            /// <para>The comprehensive analysis result of the large language model.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The image is detected to have AI generation traces, with an AIGC detection score of 0.95. Further verification of the image source is recommended</para>
@@ -338,17 +338,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
             public string LlmResult { get; set; }
 
             /// <summary>
-            /// <para>The metadata AI flag. This parameter is always returned.</para>
+            /// <para>The metadata AI identifier. This parameter is always returned.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>High risk</para>
+            /// <para>高风险</para>
             /// </summary>
             [NameInMap("MetadataAiFlag")]
             [Validation(Required=false)]
             public string MetadataAiFlag { get; set; }
 
             /// <summary>
-            /// <para>The source of the metadata AI flag. This parameter is generated only in large model mode and is empty in small model mode.</para>
+            /// <para>The source of the metadata AI identifier. This parameter is generated only in large model mode and is empty in small model mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Tongyi</para>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
             /// <para><b>Determination result</b>. This parameter is always returned.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>High risk</para>
+            /// <para>高风险</para>
             /// </summary>
             [NameInMap("RiskLevel")]
             [Validation(Required=false)]

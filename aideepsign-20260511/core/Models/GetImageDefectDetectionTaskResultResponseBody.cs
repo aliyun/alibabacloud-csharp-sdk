@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class GetImageDefectDetectionTaskResultResponseBody : TeaModel {
         /// <summary>
-        /// <para><b>The image abnormality reason.</b> This parameter is returned only when <c>Status</c> is <c>succeeded</c>.</para>
+        /// <para><b>The image abnormality reason.</b> This parameter is returned only when Status is set to succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Blurry main subject</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string AbnormalityReason { get; set; }
 
         /// <summary>
-        /// <para><b>The image abnormality score.</b> Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when <c>Status</c> is <c>succeeded</c>.</para>
+        /// <para><b>The image abnormality score.</b> Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when Status is set to succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.9667</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public float? AbnormalityScore { get; set; }
 
         /// <summary>
-        /// <para><b>Business error code.</b> &quot;OK&quot; is returned if the request is successful.</para>
+        /// <para><b>The business error code.</b> OK is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para><b>HTTP status code.</b> The value 200 is returned if the request is successful.</para>
+        /// <para><b>The HTTP status code.</b> 200 is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The failure reason when the task fails. This parameter is returned only when <c>Status</c> is <c>failed</c>.</para>
+        /// <para>The failure cause of the task. This parameter is returned only when Status is set to failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>poll timeout: no result within 30m0s</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The original downstream detection result as a JSON string. <c>AbnormalityScore</c> and <c>AbnormalityReason</c> are parsed from this original result. The original result is retained for troubleshooting and to pass through new fields added by the upstream service.</para>
+        /// <para>The original downstream detection result in JSON string format. The AbnormalityScore and AbnormalityReason parameters are parsed from this original result. The original result is retained for troubleshooting and to pass through new upstream fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;image_abnormality_score&quot;: 0.75, &quot;image_abnormality_reason&quot;: &quot;Blurry main subject&quot;}</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Result { get; set; }
 
         /// <summary>
-        /// <para>The risk code. <b>[Deprecated]</b> This field is deprecated and meaningless. To determine whether an abnormality exists, check fields such as AbnormalityScore, AbnormalityReason, and Result.</para>
+        /// <para>The risk code. <b>This field is deprecated and meaningless</b>. To determine whether an abnormality exists, check the AbnormalityScore, AbnormalityReason, and Result fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;0&quot;</para>
@@ -92,9 +92,9 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         /// <summary>
         /// <para><b>The task status.</b> Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>running</c>: The task is running.</description></item>
-        /// <item><description><c>succeeded</c>: The task is completed.</description></item>
-        /// <item><description><c>failed</c>: The task failed.</description></item>
+        /// <item><description>running: The task is running.</description></item>
+        /// <item><description>succeeded: The task is completed.</description></item>
+        /// <item><description>failed: The task failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

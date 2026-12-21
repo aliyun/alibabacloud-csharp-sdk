@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string FileType { get; set; }
 
         /// <summary>
-        /// <para>The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. <b>The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the site you are calling (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1).</b></para>
+        /// <para>The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only the HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. <b>The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1).</b></para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/demo.mp4">https://example.com/demo.mp4</a></para>

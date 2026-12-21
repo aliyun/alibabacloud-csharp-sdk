@@ -20,17 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? FromStart { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the hit point details in PointsDetailJson.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>false</para>
-        /// </summary>
-        [NameInMap("IncludePoints")]
-        [Validation(Required=false)]
-        public bool? IncludePoints { get; set; }
-
-        /// <summary>
-        /// <para>The Base64-encoded UTF-8 text to be detected. The size limit is 260 KiB based on the decoded raw UTF-8 byte count.</para>
+        /// <para>The Base64-encoded UTF-8 text to be detected. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

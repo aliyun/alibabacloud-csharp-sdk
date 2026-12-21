@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The number of input bytes committed as confirmed by the algorithm.</para>
+        /// <para>The number of input bytes confirmed as committed by the algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2048</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public long? CommittedBytes { get; set; }
 
         /// <summary>
-        /// <para>The watermarked text in Base64-encoded UTF-8 format. You can pass this directly as the Text parameter to ExtractTextWatermark. Decode the text before publishing.</para>
+        /// <para>The text with the embedded watermark, encoded in Base64 UTF-8. This can be directly passed as the Text parameter to ExtractTextWatermark. You must decode it before publishing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5paH5q2j...</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short, which is not a failure.</para>
+        /// <para>Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short to provide sufficient embedding positions. This is not a failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

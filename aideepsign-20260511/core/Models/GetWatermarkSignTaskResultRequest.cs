@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class GetWatermarkSignTaskResultRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency parameter.</para>
+        /// <para>The idempotency token.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>123xxx321</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the merged task returned by the CreateWatermarkSignTask operation.</para>
+        /// <para>The ID of the combined task returned by the CreateWatermarkSignTask operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

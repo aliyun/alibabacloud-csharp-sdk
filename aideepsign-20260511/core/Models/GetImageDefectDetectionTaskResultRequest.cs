@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The task ID returned by <c>CreateImageDefectDetectionTask</c>.</para>
+        /// <para>The task ID returned by CreateImageDefectDetectionTask.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

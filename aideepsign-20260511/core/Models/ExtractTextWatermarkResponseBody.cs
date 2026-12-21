@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The decision code. Valid values: 100: A watermark with the specified key is detected. 10: Insufficient evidence to draw a conclusion.</para>
+        /// <para>The decision code. A value of 100 indicates that a watermark with the specified key is detected. A value of 10 indicates insufficient evidence to draw a conclusion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -70,56 +70,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The hierarchical hit statistics. Each element contains <c>Layer</c> (the watermark layer identifier), <c>Detected</c> (the number of candidate points in the layer), and <c>Matched</c> (the number of matched points in the layer).</para>
-        /// </summary>
-        [NameInMap("PointSummary")]
-        [Validation(Required=false)]
-        public List<ExtractTextWatermarkResponseBodyPointSummary> PointSummary { get; set; }
-        public class ExtractTextWatermarkResponseBodyPointSummary : TeaModel {
-            /// <summary>
-            /// <para>The number of candidate points in the layer.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>485</para>
-            /// </summary>
-            [NameInMap("Detected")]
-            [Validation(Required=false)]
-            public int? Detected { get; set; }
-
-            /// <summary>
-            /// <para>The watermark layer identifier.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>content_formal</para>
-            /// </summary>
-            [NameInMap("Layer")]
-            [Validation(Required=false)]
-            public string Layer { get; set; }
-
-            /// <summary>
-            /// <para>The number of matched points in the layer.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>485</para>
-            /// </summary>
-            [NameInMap("Matched")]
-            [Validation(Required=false)]
-            public int? Matched { get; set; }
-
-        }
-
-        /// <summary>
-        /// <para>The hit point details in JSON format. This parameter is returned when <c>IncludePoints</c> is set to <c>true</c>. The size of the returned data may be large.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>{...}</para>
-        /// </summary>
-        [NameInMap("PointsDetailJson")]
-        [Validation(Required=false)]
-        public string PointsDetailJson { get; set; }
-
-        /// <summary>
-        /// <para>The probability of a suspected watermark. This parameter is returned only when the watermark is suspected.</para>
+        /// <para>The probability of a possible watermark. This parameter is returned only when the decision code is 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.42</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class EmbedMultiChannelTextWatermarkResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. &quot;OK&quot; is returned if the request is successful.</para>
+        /// <para>The business error code. A value of &quot;OK&quot; is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The embedded content channel, which is Base64-encoded UTF-8 text. Decode it before publishing.</para>
+        /// <para>The watermarked content channel. The text is Base64-encoded UTF-8 and must be decoded before publishing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5paH5q2j...</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request-level message or error cause. For extraction operations, this field provides the determination details upon success.</para>
+        /// <para>The request-level description or error cause. For extraction operations, this provides the determination description upon success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public long? ReasoningCommittedBytes { get; set; }
 
         /// <summary>
-        /// <para>The embedded reasoning channel, which is Base64-encoded UTF-8 text.</para>
+        /// <para>The watermarked reasoning channel. The text is Base64-encoded UTF-8.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5oCn6YeP...</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para><b>Indicates whether the request is successful</b>.</para>
+        /// <para><b>Indicates whether the request was successful</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

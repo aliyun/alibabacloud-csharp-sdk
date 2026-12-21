@@ -403,10 +403,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
-        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
+        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -446,6 +446,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileUrl))
             {
                 query["FileUrl"] = request.FileUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IngredientFileUrl))
+            {
+                query["IngredientFileUrl"] = request.IngredientFileUrl;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectKey))
             {
@@ -497,10 +501,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
-        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
+        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -540,6 +544,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileUrl))
             {
                 query["FileUrl"] = request.FileUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IngredientFileUrl))
+            {
+                query["IngredientFileUrl"] = request.IngredientFileUrl;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ObjectKey))
             {
@@ -591,10 +599,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
-        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
+        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -617,10 +625,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
-        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
+        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -646,10 +654,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
-        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>A task ID is returned immediately after a successful submission. Regardless of whether the task is completed instantly or is still being processed, you must call the GetImageDefectDetectionTaskResult operation to poll for the final detection result.</description></item>
+        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is returned directly without creating a task record.</description></item>
+        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -704,10 +712,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
-        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>A task ID is returned immediately after a successful submission. Regardless of whether the task is completed instantly or is still being processed, you must call the GetImageDefectDetectionTaskResult operation to poll for the final detection result.</description></item>
+        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is returned directly without creating a task record.</description></item>
+        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -762,10 +770,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
-        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>A task ID is returned immediately after a successful submission. Regardless of whether the task is completed instantly or is still being processed, you must call the GetImageDefectDetectionTaskResult operation to poll for the final detection result.</description></item>
+        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is returned directly without creating a task record.</description></item>
+        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -792,10 +800,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</description></item>
-        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</description></item>
-        /// <item><description>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</description></item>
-        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</description></item>
-        /// <item><description>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
+        /// <item><description><b>ImageUrl is required</b> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></description></item>
+        /// <item><description>A task ID is returned immediately after a successful submission. Regardless of whether the task is completed instantly or is still being processed, you must call the GetImageDefectDetectionTaskResult operation to poll for the final detection result.</description></item>
+        /// <item><description>If a parameter error or other issue occurs during the submission process, the corresponding error message is returned directly without creating a task record.</description></item>
+        /// <item><description>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1806,18 +1814,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous querying of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region). However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload files to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1) and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type, and the file type specified for extraction must match the one specified for embedding.</description></item>
         /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
-        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
-        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>Image resolution limits: the short side must be ≥ 128 px and the long side must be ≤ 10,000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 600 seconds.</description></item>
         /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
         /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
         /// Supported file formats (input/output)<table>
@@ -1830,18 +1838,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
-        /// <td>Same as the input format</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP</td>
+        /// <td>Retains the original input format</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
         /// <td>MP4, MOV, MKV, AVI, TS</td>
-        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// <td>Unified MP4 container (H.264, yuv420p) with the same resolution and frame rate as the input</td>
         /// </tr>
         /// <tr>
         /// <td>audio</td>
         /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
-        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// <td>Always WAV (PCM 16-bit) with the same sample rate and number of channels as the input</td>
         /// </tr>
         /// </tbody></table>
         /// </description></item>
@@ -1907,18 +1915,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous querying of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region). However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload files to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1) and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type, and the file type specified for extraction must match the one specified for embedding.</description></item>
         /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
-        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
-        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>Image resolution limits: the short side must be ≥ 128 px and the long side must be ≤ 10,000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 600 seconds.</description></item>
         /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
         /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
         /// Supported file formats (input/output)<table>
@@ -1931,18 +1939,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
-        /// <td>Same as the input format</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP</td>
+        /// <td>Retains the original input format</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
         /// <td>MP4, MOV, MKV, AVI, TS</td>
-        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// <td>Unified MP4 container (H.264, yuv420p) with the same resolution and frame rate as the input</td>
         /// </tr>
         /// <tr>
         /// <td>audio</td>
         /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
-        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// <td>Always WAV (PCM 16-bit) with the same sample rate and number of channels as the input</td>
         /// </tr>
         /// </tbody></table>
         /// </description></item>
@@ -2008,18 +2016,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous querying of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region). However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload files to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1) and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type, and the file type specified for extraction must match the one specified for embedding.</description></item>
         /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
-        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
-        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>Image resolution limits: the short side must be ≥ 128 px and the long side must be ≤ 10,000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 600 seconds.</description></item>
         /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
         /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
         /// Supported file formats (input/output)<table>
@@ -2032,18 +2040,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
-        /// <td>Same as the input format</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP</td>
+        /// <td>Retains the original input format</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
         /// <td>MP4, MOV, MKV, AVI, TS</td>
-        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// <td>Unified MP4 container (H.264, yuv420p) with the same resolution and frame rate as the input</td>
         /// </tr>
         /// <tr>
         /// <td>audio</td>
         /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
-        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// <td>Always WAV (PCM 16-bit) with the same sample rate and number of channels as the input</td>
         /// </tr>
         /// </tbody></table>
         /// </description></item>
@@ -2065,18 +2073,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</para>
+        /// <para>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous querying of the embedded output.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
-        /// <item><description><b>FileType</b> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region). However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload files to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1) and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType</b> must match the actual file type, and the file type specified for extraction must match the one specified for embedding.</description></item>
         /// <item><description>The maximum supported file size is <b>150 MB</b>.</description></item>
-        /// <item><description>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</description></item>
-        /// <item><description>Video duration limit: ≤ 180s.</description></item>
+        /// <item><description>Image resolution limits: the short side must be ≥ 128 px and the long side must be ≤ 10,000 px.</description></item>
+        /// <item><description>Video duration limit: ≤ 600 seconds.</description></item>
         /// <item><description>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</description></item>
         /// <item><description>If the submission fails, no task record is created, and a synchronous error is returned directly.
         /// Supported file formats (input/output)<table>
@@ -2089,18 +2097,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, WEBP</td>
-        /// <td>Same as the input format</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP</td>
+        /// <td>Retains the original input format</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
         /// <td>MP4, MOV, MKV, AVI, TS</td>
-        /// <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+        /// <td>Unified MP4 container (H.264, yuv420p) with the same resolution and frame rate as the input</td>
         /// </tr>
         /// <tr>
         /// <td>audio</td>
         /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
-        /// <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+        /// <td>Always WAV (PCM 16-bit) with the same sample rate and number of channels as the input</td>
         /// </tr>
         /// </tbody></table>
         /// </description></item>
@@ -2129,11 +2137,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region), but cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>First upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType must be consistent with the embedding time</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Artifacts embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
         /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
-        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// <item><description><b>Processing time</b>: Approximately equal to the actual playback time of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
         /// Supported file formats (input)<table>
         /// <thead>
         /// <tr>
@@ -2144,8 +2152,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
-        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and the watermark content.</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
@@ -2154,7 +2162,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </tr>
         /// <tr>
         /// <td>audio</td>
-        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>wav, mp3, m4a, aac, flac, ogg, wma, opus, and amr, identified by content</td>
         /// <td>Same as above</td>
         /// </tr>
         /// </tbody></table>
@@ -2220,11 +2228,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region), but cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>First upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType must be consistent with the embedding time</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Artifacts embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
         /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
-        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// <item><description><b>Processing time</b>: Approximately equal to the actual playback time of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
         /// Supported file formats (input)<table>
         /// <thead>
         /// <tr>
@@ -2235,8 +2243,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
-        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and the watermark content.</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
@@ -2245,7 +2253,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </tr>
         /// <tr>
         /// <td>audio</td>
-        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>wav, mp3, m4a, aac, flac, ogg, wma, opus, and amr, identified by content</td>
         /// <td>Same as above</td>
         /// </tr>
         /// </tbody></table>
@@ -2311,11 +2319,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region), but cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>First upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType must be consistent with the embedding time</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Artifacts embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
         /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
-        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// <item><description><b>Processing time</b>: Approximately equal to the actual playback time of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
         /// Supported file formats (input)<table>
         /// <thead>
         /// <tr>
@@ -2326,8 +2334,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
-        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and the watermark content.</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
@@ -2336,7 +2344,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </tr>
         /// <tr>
         /// <td>audio</td>
-        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>wav, mp3, m4a, aac, flac, ogg, wma, opus, and amr, identified by content</td>
         /// <td>Same as above</td>
         /// </tr>
         /// </tbody></table>
@@ -2366,11 +2374,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Site and file accessibility</b>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</description></item>
-        /// <item><description><b>FileType must match the embedding type</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
-        /// <item><description><b>Region isolation</b>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
+        /// <item><description><b>Site and file accessibility</b>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region), but cross-border link latency and source bucket ACLs are not guaranteed by this service. <b>First upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</b> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></description></item>
+        /// <item><description><b>FileType must be consistent with the embedding time</b>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</description></item>
+        /// <item><description><b>Region isolation</b>: Artifacts embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <c>Detected=false</c> (with a prompt in <c>Message</c>), and no irrelevant content from the local region is returned.</description></item>
         /// <item><description><b>File size limit</b>: The maximum file size is <b>150 MB</b>.</description></item>
-        /// <item><description><b>Processing duration</b>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+        /// <item><description><b>Processing time</b>: Approximately equal to the actual playback time of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
         /// Supported file formats (input)<table>
         /// <thead>
         /// <tr>
@@ -2381,8 +2389,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </thead>
         /// <tbody><tr>
         /// <td>image</td>
-        /// <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
-        /// <td>No media artifacts. Returns Detected and watermark content.</td>
+        /// <td>JPEG/JPG, PNG, BMP, WEBP (same tier as the embedding side)</td>
+        /// <td>No media artifacts. Returns Detected and the watermark content.</td>
         /// </tr>
         /// <tr>
         /// <td>video</td>
@@ -2391,7 +2399,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// </tr>
         /// <tr>
         /// <td>audio</td>
-        /// <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+        /// <td>wav, mp3, m4a, aac, flac, ogg, wma, opus, and amr, identified by content</td>
         /// <td>Same as above</td>
         /// </tr>
         /// </tbody></table>
@@ -2419,7 +2427,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies a DigiCert official C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2455,6 +2463,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileUrl))
             {
                 query["FileUrl"] = request.FileUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IngredientFileUrl))
+            {
+                query["IngredientFileUrl"] = request.IngredientFileUrl;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Level))
             {
@@ -2514,7 +2526,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies a DigiCert official C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2550,6 +2562,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileUrl))
             {
                 query["FileUrl"] = request.FileUrl;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IngredientFileUrl))
+            {
+                query["IngredientFileUrl"] = request.IngredientFileUrl;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Level))
             {
@@ -2609,7 +2625,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies a DigiCert official C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2632,7 +2648,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies a DigiCert official C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2994,21 +3010,58 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
+        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
-        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
-        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>Operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single content channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </list>
+        /// <ol>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3059,21 +3112,58 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
+        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
-        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
-        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>Operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single content channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </list>
+        /// <ol>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3124,21 +3214,58 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
+        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
-        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
-        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>Operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single content channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </list>
+        /// <ol>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3157,21 +3284,58 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
+        /// <para>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
-        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
-        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
-        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
-        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
-        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <b>The prompt channel is not processed and serves only as auxiliary context.</b> Each channel must contain Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <c>Watermarked=false</c>. This does not indicate a request failure.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>The prompt channel only participates in the embedding process and is not returned in the response.
+        /// This API belongs to the same algorithm family as the <c>EmbedStreamingTextWatermark</c> and <c>EmbedTextWatermark</c> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>Operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single content channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
+        /// </list>
+        /// <ol>
+        /// <item><description>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</description></item>
+        /// </ol>
+        /// <list type="bullet">
+        /// <item><description>For longer text (≤ 256 KiB), use the <c>EmbedStreamingTextWatermark</c> operation.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
-        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3190,22 +3354,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
-        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
-        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
-        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
-        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3280,22 +3444,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
-        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
-        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
-        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
-        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3370,22 +3534,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
-        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
-        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
-        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
-        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3404,22 +3568,22 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// <para>Embeds invisible watermarks into text in streaming output frame by frame.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
-        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
-        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
-        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
-        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
-        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
-        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
-        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
-        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// <item><description>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</description></item>
+        /// <item><description>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are text with Base64 encoding and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3443,15 +3607,50 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request instructions</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
         /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
+        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>API operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single body channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
+        /// <ol>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -3498,15 +3697,50 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request instructions</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
         /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
+        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>API operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single body channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
+        /// <ol>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -3553,15 +3787,50 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request instructions</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
         /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
+        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>API operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single body channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
+        /// <ol>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -3584,15 +3853,50 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request instructions</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
         /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
-        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked</c> is set to <c>false</c>.</description></item>
         /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
         /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
-        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
+        /// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+        /// <thead>
+        /// <tr>
+        /// <th>Scenario</th>
+        /// <th>API operation</th>
+        /// <th>Key features</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>Text is fully generated, single body channel</td>
+        /// <td>EmbedTextWatermark</td>
+        /// <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+        /// <td>EmbedMultiChannelTextWatermark</td>
+        /// <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+        /// <td>EmbedStreamingTextWatermark</td>
+        /// <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+        /// </tr>
+        /// <tr>
+        /// <td>Selection guidelines:</td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// </description></item>
         /// </list>
+        /// <ol>
+        /// <item><description>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</description></item>
+        /// <item><description>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</description></item>
+        /// <item><description>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -3610,20 +3914,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
         /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
         /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3644,10 +3948,6 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromStart))
             {
                 query["FromStart"] = request.FromStart;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludePoints))
-            {
-                query["IncludePoints"] = request.IncludePoints;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
             {
@@ -3674,20 +3974,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
         /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
         /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3708,10 +4008,6 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromStart))
             {
                 query["FromStart"] = request.FromStart;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludePoints))
-            {
-                query["IncludePoints"] = request.IncludePoints;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
             {
@@ -3738,20 +4034,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
         /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
         /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3770,20 +4066,20 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// <para>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request description</h2>
+        /// <h2>Operation description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
         /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
         /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
         /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
         /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
-        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
-        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// <item><description>When <c>Detected</c> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. Default value: <c>false</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3972,12 +4268,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling CreateImageDefectDetectionTask. Follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
-        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
-        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
-        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
+        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the running state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the result delivery.</description></item>
+        /// <item><description><b>Set the total timeout to 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as failed and attaches the message poll timeout: no result within 30m0s. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After the task reaches the succeeded or failed desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the Result field may be HTML-escaped JSON data. Unescape the data before parsing.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4030,12 +4326,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling CreateImageDefectDetectionTask. Follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
-        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
-        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
-        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
+        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the running state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the result delivery.</description></item>
+        /// <item><description><b>Set the total timeout to 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as failed and attaches the message poll timeout: no result within 30m0s. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After the task reaches the succeeded or failed desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the Result field may be HTML-escaped JSON data. Unescape the data before parsing.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4088,12 +4384,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling CreateImageDefectDetectionTask. Follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
-        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
-        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
-        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
+        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the running state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the result delivery.</description></item>
+        /// <item><description><b>Set the total timeout to 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as failed and attaches the message poll timeout: no result within 30m0s. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After the task reaches the succeeded or failed desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the Result field may be HTML-escaped JSON data. Unescape the data before parsing.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4118,12 +4414,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation queries the execution status and results of an image defect detection task created by calling <c>CreateImageDefectDetectionTask</c>. Make sure to follow these polling conventions:</para>
+        /// <para>This operation queries the execution status and results of an image defect detection task created by calling CreateImageDefectDetectionTask. Follow these polling conventions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Recommended polling interval of no less than 5 seconds</b>: When a task is in the <c>running</c> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</description></item>
-        /// <item><description><b>Total timeout of 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as <c>failed</c> and attaches the message <c>poll timeout: no result within 30m0s</c>. After that, the task no longer initiates new query requests to the downstream service.</description></item>
-        /// <item><description>After a task reaches the <c>succeeded</c> or <c>failed</c> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
-        /// Note that the content in the <c>Result</c> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</description></item>
+        /// <item><description><b>Set the polling interval to at least 5 seconds</b>: When the task is in the running state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the result delivery.</description></item>
+        /// <item><description><b>Set the total timeout to 30 minutes</b>: If no result is received within 30 minutes after the task is created, the server marks the task as failed and attaches the message poll timeout: no result within 30m0s. After that, the task no longer initiates new query requests to the downstream service.</description></item>
+        /// <item><description>After the task reaches the succeeded or failed desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+        /// Note that the content in the Result field may be HTML-escaped JSON data. Unescape the data before parsing.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4151,8 +4447,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure to use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, increase the polling interval to avoid frequent requests that cause resource waste.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4208,8 +4504,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure to use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, increase the polling interval to avoid frequent requests that cause resource waste.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4265,8 +4561,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure to use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, increase the polling interval to avoid frequent requests that cause resource waste.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4294,8 +4590,8 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <para>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</para>
         /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>Make sure that you use a valid TaskId for the query.</description></item>
-        /// <item><description>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</description></item>
+        /// <item><description>Make sure to use a valid TaskId for the query.</description></item>
+        /// <item><description>If the task is not completed, increase the polling interval to avoid frequent requests that cause resource waste.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4978,18 +5274,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and download URL of an invisible watermark embedding task.</para>
+        /// <para>Queries the status and the download URL of the watermarked file for an invisible watermark embedding task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
-        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling CreateWatermarkEmbedTask.</description></item>
+        /// <item><description>Tasks are processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the video (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
         /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
+        /// <item><description>When the task status is succeeded or failed, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5036,18 +5332,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and download URL of an invisible watermark embedding task.</para>
+        /// <para>Queries the status and the download URL of the watermarked file for an invisible watermark embedding task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
-        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling CreateWatermarkEmbedTask.</description></item>
+        /// <item><description>Tasks are processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the video (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
         /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
+        /// <item><description>When the task status is succeeded or failed, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5094,18 +5390,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and download URL of an invisible watermark embedding task.</para>
+        /// <para>Queries the status and the download URL of the watermarked file for an invisible watermark embedding task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
-        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling CreateWatermarkEmbedTask.</description></item>
+        /// <item><description>Tasks are processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the video (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
         /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
+        /// <item><description>When the task status is succeeded or failed, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5124,18 +5420,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and download URL of an invisible watermark embedding task.</para>
+        /// <para>Queries the status and the download URL of the watermarked file for an invisible watermark embedding task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling <c>CreateWatermarkEmbedTask</c>.</description></item>
-        /// <item><description>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
-        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
+        /// <item><description>This operation queries the execution status and results of an invisible watermark embedding task created by calling CreateWatermarkEmbedTask.</description></item>
+        /// <item><description>Tasks are processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the video (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</description></item>
         /// <item><description><b>Timeout mechanism</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</description></item>
-        /// <item><description>When the task status is <c>succeeded</c> or <c>failed</c>, the task reaches the desired state, and the result does not change afterwards.</description></item>
+        /// <item><description>When the task status is succeeded or failed, the task reaches the desired state, and the result does not change afterwards.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5159,11 +5455,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
-        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to no less than 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The result does not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5215,11 +5511,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
-        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to no less than 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The result does not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5271,11 +5567,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
-        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to no less than 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The result does not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5299,11 +5595,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Request notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Polling recommendation</b>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</description></item>
-        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</description></item>
-        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The results do not change after a task reaches a final state.</description></item>
+        /// <item><description><b>Polling recommendation</b>: Set the polling interval to no less than 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</description></item>
+        /// <item><description><b>Timeout handling</b>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to failed.</description></item>
+        /// <item><description><b>Final state confirmation</b>: succeeded and failed are final states. The result does not change after a task reaches a final state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5322,12 +5618,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and results of the combined task submitted by calling the CreateWatermarkSignTask operation, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final artifact.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5373,12 +5669,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and results of the combined task submitted by calling the CreateWatermarkSignTask operation, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final artifact.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5424,12 +5720,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and results of the combined task submitted by calling the CreateWatermarkSignTask operation, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final artifact.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5447,12 +5743,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
+        /// <para>Queries the status and results of the combined task submitted by calling the CreateWatermarkSignTask operation, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final artifact.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5466,6 +5762,162 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetWatermarkSignTaskResultWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the number of files in an OSS directory before C2PA batch signing.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Recursively counts the files in the caller\&quot;s OSS input directory, using the same quantity limit as C2PA batch signing tasks. Every regular file is counted, including zero-byte files and files with unsupported extensions for signing, excluding directory placeholder objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListOssObjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOssObjectResponse
+        /// </returns>
+        public ListOssObjectResponse ListOssObjectWithOptions(ListOssObjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketName))
+            {
+                query["BucketName"] = request.BucketName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketRegionId))
+            {
+                query["BucketRegionId"] = request.BucketRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourcePrefix))
+            {
+                query["SourcePrefix"] = request.SourcePrefix;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListOssObject",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListOssObjectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the number of files in an OSS directory before C2PA batch signing.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Recursively counts the files in the caller\&quot;s OSS input directory, using the same quantity limit as C2PA batch signing tasks. Every regular file is counted, including zero-byte files and files with unsupported extensions for signing, excluding directory placeholder objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListOssObjectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOssObjectResponse
+        /// </returns>
+        public async Task<ListOssObjectResponse> ListOssObjectWithOptionsAsync(ListOssObjectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketName))
+            {
+                query["BucketName"] = request.BucketName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BucketRegionId))
+            {
+                query["BucketRegionId"] = request.BucketRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourcePrefix))
+            {
+                query["SourcePrefix"] = request.SourcePrefix;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListOssObject",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListOssObjectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the number of files in an OSS directory before C2PA batch signing.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Recursively counts the files in the caller\&quot;s OSS input directory, using the same quantity limit as C2PA batch signing tasks. Every regular file is counted, including zero-byte files and files with unsupported extensions for signing, excluding directory placeholder objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListOssObjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOssObjectResponse
+        /// </returns>
+        public ListOssObjectResponse ListOssObject(ListOssObjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListOssObjectWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the number of files in an OSS directory before C2PA batch signing.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Recursively counts the files in the caller\&quot;s OSS input directory, using the same quantity limit as C2PA batch signing tasks. Every regular file is counted, including zero-byte files and files with unsupported extensions for signing, excluding directory placeholder objects.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListOssObjectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListOssObjectResponse
+        /// </returns>
+        public async Task<ListOssObjectResponse> ListOssObjectAsync(ListOssObjectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListOssObjectWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>

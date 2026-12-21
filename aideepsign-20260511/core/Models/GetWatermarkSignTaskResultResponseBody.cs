@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message of the task. The return condition is the same as that of ErrorCode.</para>
+        /// <para>The error message of the task. This parameter is returned under the same conditions as ErrorCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>the certificate service is temporarily unavailable</para>
@@ -90,7 +90,11 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string SignedFileUrl { get; set; }
 
         /// <summary>
-        /// <para>The current processing stage. Valid values: WATERMARK (invisible watermark embedding) and SIGNING (C2PA signing).</para>
+        /// <para>The current processing stage. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>WATERMARK: The invisible watermark embedding stage.</description></item>
+        /// <item><description>SIGNING: The C2PA signing stage.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>SIGNING</para>
@@ -100,7 +104,13 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Stage { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values: PROCESSING (processing), SUCCEEDED (succeeded), FAILED (failed), and CANCELED (canceled). SUCCEEDED, FAILED, and CANCELED are final states.</para>
+        /// <para>The status of the task. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>PROCESSING: The task is being processed.</description></item>
+        /// <item><description>SUCCEEDED: The task succeeded. This is a terminal state.</description></item>
+        /// <item><description>FAILED: The task failed. This is a terminal state.</description></item>
+        /// <item><description>CANCELED: The task is canceled. This is a terminal state.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCEEDED</para>
@@ -110,7 +120,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the request succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -120,7 +130,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the merged task.</para>
+        /// <para>The ID of the combined task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f47ac10b-58cc-4372-a567-0e02b2c3d479</para>

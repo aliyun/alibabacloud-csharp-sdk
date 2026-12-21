@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. If the request is successful, <c>200</c> is returned.</para>
+        /// <para>The HTTP status code. If the request is successful, 200 is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the combined task. You can use this ID to query the task result by calling GetWatermarkSignTaskResult.</para>
+        /// <para>The ID of the combined task, which is used for subsequent GetWatermarkSignTaskResult queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f47ac10b-58cc-4372-a567-0e02b2c3d479</para>

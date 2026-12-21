@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The cause of the task failure. This parameter is returned only when Status is failed.</para>
+        /// <para>The cause of the failure when the task fails. This parameter is returned only when Status is failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request has failed due to a temporary failure of the server.</para>
@@ -75,10 +75,13 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         /// <summary>
         /// <para>The task status. Valid values:</para>
         /// <list type="bullet">
+        /// <item><description>queueing: The task is queued.</description></item>
+        /// <item><description>submitting: The task is being submitted.</description></item>
         /// <item><description>running: The task is running.</description></item>
-        /// <item><description>succeeded: The task is completed.</description></item>
-        /// <item><description>failed: The task failed.</description></item>
+        /// <item><description>succeeded: The task is successful. This is a <b>final state</b>.</description></item>
+        /// <item><description>failed: The task fails. This is a <b>final state</b>.</description></item>
         /// </list>
+        /// <para>The normal lifecycle of a task: queueing -&gt; submitting -&gt; running -&gt; succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para>succeeded</para>

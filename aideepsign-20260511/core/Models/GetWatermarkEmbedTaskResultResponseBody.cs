@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class GetWatermarkEmbedTaskResultResponseBody : TeaModel {
         /// <summary>
-        /// <para><b>The business error code.</b> OK is returned if the request is successful.</para>
+        /// <para><b>The business error code.</b> A value of &quot;OK&quot; is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para><b>The HTTP status code.</b> 200 is returned if the request is successful.</para>
+        /// <para><b>The HTTP status code.</b> A value of 200 is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -50,7 +50,16 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.</para>
+        /// <para>The task status. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>queueing: The task is queued.</description></item>
+        /// <item><description>submitting: The task is being submitted.</description></item>
+        /// <item><description>running: The task is running.</description></item>
+        /// <item><description>succeeded: <b>desired state</b>, successful.</description></item>
+        /// <item><description>failed: <b>desired state</b>, failed.</description></item>
+        /// </list>
+        /// <para>Normal lifecycle of a task:
+        /// queueing -&gt; submitting -&gt; running -&gt; succeeded</para>
         /// 
         /// <b>Example:</b>
         /// <para>succeeded</para>
@@ -80,7 +89,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.</para>
+        /// <para>The pre-signed URL used to access the watermarked file. This parameter is returned only when Status is succeeded.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://oss-bucket.example.com/aideepsign/">https://oss-bucket.example.com/aideepsign/</a>...</para>
