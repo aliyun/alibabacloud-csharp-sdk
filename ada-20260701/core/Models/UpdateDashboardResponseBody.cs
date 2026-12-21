@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string PublishedVersion { get; set; }
 
             /// <summary>
-            /// <para>The concurrency control version.</para>
+            /// <para>The concurrency control version number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dash_0123456789abcdef0123456789abcdef.2</para>
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The updated concurrency control version.</para>
+        /// <para>The updated concurrency control version number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dash_0123456789abcdef0123456789abcdef.3</para>

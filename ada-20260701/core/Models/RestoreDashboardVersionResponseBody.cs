@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class RestoreDashboardVersionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</para>
+        /// <para>The unique identity of the request, which is used for Tracing Analysis and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The incremented dashboard <c>Revision</c> after a successful restoration. Pass this value as <c>ExpectedRevision</c> for subsequent write operations.</para>
+        /// <para>The incremented <c>Revision</c> of the dashboard after a successful restoration. Pass this value as <c>ExpectedRevision</c> in subsequent write operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dash_0123456789abcdef0123456789abcdef.4</para>

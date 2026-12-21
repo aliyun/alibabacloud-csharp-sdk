@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class ListDashboardsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of metadata for accessible dashboards on the current page.</para>
+        /// <para>The list of accessible dashboard metadata on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string DashboardId { get; set; }
 
             /// <summary>
-            /// <para>The description of the dashboard. The length cannot exceed 2,000 characters. If not set, an empty string is returned.</para>
+            /// <para>The description of the dashboard. The description can be up to 2,000 characters in length. If not set, an empty string is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Displays daily revenue and order trends for core channels</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public long? GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The latest saved version number of the dashboard. It monotonically increases starting from 1.</para>
+            /// <para>The latest saved version number of the dashboard. The version number monotonically increases starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string LatestVersion { get; set; }
 
             /// <summary>
-            /// <para>The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The length must be 1 to 128 characters.</para>
+            /// <para>The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The name must be 1 to 128 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>revenue-dashboard</para>
@@ -80,7 +80,12 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The permission level of the current caller on the dashboard. Valid values: OWNER (owner, including override rights for the Alibaba Cloud account administrator), EDIT (editable), and READ (read-only).</para>
+            /// <para>The permission level of the current caller on the dashboard. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>OWNER: Owner, including override rights for the primary account administrator.</description></item>
+            /// <item><description>EDIT: Editable.</description></item>
+            /// <item><description>READ: Read-only.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>OWNER</para>
@@ -100,7 +105,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string PublishedVersion { get; set; }
 
             /// <summary>
-            /// <para>The concurrency control version number of the dashboard (opaque string). You must pass this value as is for ExpectedRevision when performing subsequent write operations.</para>
+            /// <para>The concurrency control version of the dashboard. This is an opaque string. You must pass this value as ExpectedRevision in subsequent write operations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dash_0123456789abcdef0123456789abcdef.2</para>
@@ -110,7 +115,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string Revision { get; set; }
 
             /// <summary>
-            /// <para>The display title of the dashboard. The length must be 1 to 128 characters.</para>
+            /// <para>The display title of the dashboard. The title must be 1 to 128 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Revenue Overview Dashboard</para>
@@ -122,7 +127,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         }
 
         /// <summary>
-        /// <para>The actual maximum number of results per page that takes effect for this query.</para>
+        /// <para>The actual maximum number of results per page applied in this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -132,7 +137,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The opaque pagination token required to query the next page. This field is empty or not returned when the last page is reached.</para>
+        /// <para>The opaque pagination token required to query the next page. This field is empty or not returned if the last page is reached.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJrIjoiZGFzaGJvYXJkcyJ9.0123456789abcdef012345</para>
@@ -142,7 +147,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The unique identity of the request, used for Tracing Analysis and troubleshooting.</para>
+        /// <para>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</para>

@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string DashboardId { get; set; }
 
         /// <summary>
-        /// <para>The version number of the dashboard to publish externally. This value is a string representing a positive integer.</para>
+        /// <para>The dashboard version number to publish. The value is a positive integer string.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string DashboardVersion { get; set; }
 
         /// <summary>
-        /// <para>Pass the current Revision of the dashboard as-is for optimistic lock validation. Returns 409 Conflict.ResourceVersion if the value does not match.</para>
+        /// <para>Pass the current Revision of the dashboard as is for optimistic locking validation. Returns 409 Conflict.ResourceVersion if the value does not match.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

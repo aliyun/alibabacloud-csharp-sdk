@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class CreateDashboardSourceUploadRequest : TeaModel {
         /// <summary>
-        /// <para>The Object Storage Service (OSS) upload endpoint type. Valid values: PUBLIC (Internet endpoint, default) and VPC (Alibaba Cloud internal VPC endpoint).</para>
+        /// <para>The Object Storage Service (OSS) upload endpoint type. Valid values: <c>PUBLIC</c> (Internet endpoint, default) and <c>VPC</c> (Alibaba Cloud internal VPC endpoint).</para>
         /// 
         /// <b>Example:</b>
         /// <para>PUBLIC</para>

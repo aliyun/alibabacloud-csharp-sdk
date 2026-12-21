@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class GetDashboardExecutionResultRequest : TeaModel {
         /// <summary>
-        /// <para>The unique identifier of the associated dashboard.</para>
+        /// <para>The unique identifier of the dashboard.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string DashboardId { get; set; }
 
         /// <summary>
-        /// <para>The query execution ID. This can be obtained from the <c>PinnedExecutionId</c> returned by <c>GetDashboard</c> when <c>IncludeContent=true</c>, or the <c>ExecutionId</c> returned by <c>ExecuteDashboardQueries</c>.</para>
+        /// <para>The query execution ID. This can be the <c>PinnedExecutionId</c> returned by <c>GetDashboard</c> when <c>IncludeContent=true</c>, or the <c>ExecutionId</c> returned by <c>ExecuteDashboardQueries</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The <c>NextToken</c> (opaque pagination token) returned from the previous page. Do not specify this parameter for the first page query.</para>
+        /// <para>The <c>NextToken</c> (opaque pagination token) returned from the previous page. Do not pass this parameter when querying the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJrIjoicmVzdWx0In0.0123456789abcdef012345</para>

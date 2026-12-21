@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class ListDashboardsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters dashboards by substring match on the display title (or the URL name if no title is set). The length cannot exceed 128 characters.</para>
+        /// <para>Filters dashboards by substring match on the display title. If no title is set, the URL name is used. The keyword can be up to 128 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Revenue</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Filters dashboards by exact match on the URL name. The length cannot exceed 128 characters.</para>
+        /// <para>Filters dashboards by exact URL name. The name can be up to 128 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>revenue-dashboard</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The NextToken (opaque pagination token) returned from the previous page, used to retrieve the next page of data. Do not pass this parameter when querying the first page.</para>
+        /// <para>The NextToken returned from the previous page. This opaque pagination token is used to retrieve the next page of data. Do not specify this parameter for the first query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJrIjoiZGFzaGJvYXJkcyJ9.0123456789abcdef012345</para>
@@ -50,7 +50,11 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The field to sort by. Valid values: UPDATED_AT (sort by last modified time, default) and CREATED_AT (sort by creation time).</para>
+        /// <para>The field by which to sort the results. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>UPDATED_AT: Sort by last modified time. This is the default value.</description></item>
+        /// <item><description>CREATED_AT: Sort by creation time.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>UPDATED_AT</para>
@@ -60,7 +64,11 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values: DESC (descending order, default) and ASC (ascending order).</para>
+        /// <para>The sort order. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>DESC: Descending order. This is the default value.</description></item>
+        /// <item><description>ASC: Ascending order.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>DESC</para>

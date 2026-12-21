@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class GetDashboardExecutionResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>An ordered array of column metadata for the result set, including <c>Name</c>, <c>Type</c>, and <c>Nullable</c>. The order matches the cell order in each row of <c>Rows</c>.</para>
+        /// <para>The ordered array of column metadata for the result set, including <c>Name</c>, <c>Type</c>, and <c>Nullable</c>. The order matches the cell order in each row of <c>Rows</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Name&quot;:&quot;dt&quot;,&quot;Type&quot;:&quot;DATE&quot;,&quot;Nullable&quot;:false},{&quot;Name&quot;:&quot;revenue&quot;,&quot;Type&quot;:&quot;DECIMAL&quot;,&quot;Nullable&quot;:false}]</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>A serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings.</para>
+        /// <para>The serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, Boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[[&quot;2026-11-19&quot;,&quot;128450.5&quot;],[&quot;2026-11-20&quot;,&quot;135210.0&quot;]]</para>

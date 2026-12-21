@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class ExecuteDashboardQueriesRequest : TeaModel {
         /// <summary>
-        /// <para>Default value: <c>false</c>. If this parameter is set to <c>true</c> (only allowed for <c>EDIT</c> or <c>OWNER</c>), the results are automatically pinned to the target version and the current <c>FilterValues</c> are confirmed after all queries in the batch succeed. If the target is a published version, the data for readers is updated immediately.</para>
+        /// <para>Default value: false. If set to true, which is only allowed for the EDIT or OWNER role, the results are automatically pinned to the target version and the current FilterValues are confirmed after all queries in the batch succeed. If the target is a published version, the data for readers is updated immediately.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string DashboardVersion { get; set; }
 
         /// <summary>
-        /// <para>The filter value mapping used for this execution. The value is a JSON object string where the key is <c>filterId</c>. The size cannot exceed 2 MiB. If this parameter is not specified, the saved filter values of the target version are used.</para>
+        /// <para>The filter value mapping used for this execution. The value is a JSON object string where the keys are filterId values. The size cannot exceed 2 MiB. If this parameter is not provided, the saved filter values of the target version are used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string FilterValues { get; set; }
 
         /// <summary>
-        /// <para>The array of logical query IDs to be executed. You can specify 1 to 50 items, and duplicates are not allowed. If this parameter is omitted, all queries in the target version are executed.</para>
+        /// <para>The array of logical query IDs to execute. You can specify 1 to 50 unique IDs. If this parameter is omitted, all queries in the target version are executed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;q_revenue_daily&quot;]</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public List<string> QueryIds { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to reuse pinned successful results that have identical inputs. Default value: <c>false</c>. If this parameter is set to <c>true</c> and a reuse hit occurs, the corresponding item returns <c>Status: &quot;REUSED&quot;</c>. Only pinned results are reused, and unpinned executions are not reused. The <c>READ</c> role does not reuse author results.</para>
+        /// <para>Specifies whether to reuse pinned, successful results that have identical inputs. Default value: false. If set to true and a reuse match is found, the corresponding item returns Status: &quot;REUSED&quot;. Only pinned results are reused, and unpinned executions are not reused. Users with the READ role cannot reuse author results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

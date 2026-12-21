@@ -217,15 +217,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permission rules:<list type="bullet">
-        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
-        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// <item><description>Users who invoke this operation with <c>OWNER</c> or <c>EDIT</c> permissions can cancel the query execute for this dashboard.</description></item>
+        /// <item><description>Users who invoke this operation with only <c>READ</c> permissions can only cancel the query execute that they initiated in the current published version (<c>PublishedVersion</c>). Querying or canceling the execute records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Returns <c>403 Forbidden.Dashboard</c> if the user has no access permissions to the dashboard.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Cancellation results:<list type="bullet">
-        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
-        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
-        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLED&quot;</c> if the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLING&quot;</c> if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>Returns <c>Status: &quot;ALREADY_FINISHED&quot;</c> if the job reached a desired state (succeeded or failed) before cancellation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -281,15 +281,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permission rules:<list type="bullet">
-        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
-        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// <item><description>Users who invoke this operation with <c>OWNER</c> or <c>EDIT</c> permissions can cancel the query execute for this dashboard.</description></item>
+        /// <item><description>Users who invoke this operation with only <c>READ</c> permissions can only cancel the query execute that they initiated in the current published version (<c>PublishedVersion</c>). Querying or canceling the execute records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Returns <c>403 Forbidden.Dashboard</c> if the user has no access permissions to the dashboard.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Cancellation results:<list type="bullet">
-        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
-        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
-        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLED&quot;</c> if the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLING&quot;</c> if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>Returns <c>Status: &quot;ALREADY_FINISHED&quot;</c> if the job reached a desired state (succeeded or failed) before cancellation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -345,15 +345,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permission rules:<list type="bullet">
-        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
-        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// <item><description>Users who invoke this operation with <c>OWNER</c> or <c>EDIT</c> permissions can cancel the query execute for this dashboard.</description></item>
+        /// <item><description>Users who invoke this operation with only <c>READ</c> permissions can only cancel the query execute that they initiated in the current published version (<c>PublishedVersion</c>). Querying or canceling the execute records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Returns <c>403 Forbidden.Dashboard</c> if the user has no access permissions to the dashboard.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Cancellation results:<list type="bullet">
-        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
-        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
-        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLED&quot;</c> if the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLING&quot;</c> if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>Returns <c>Status: &quot;ALREADY_FINISHED&quot;</c> if the job reached a desired state (succeeded or failed) before cancellation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -381,15 +381,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permission rules:<list type="bullet">
-        /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can cancel queries that execute under this dashboard.</description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only cancel queries that they initiated to execute in the current published version (<c>PublishedVersion</c>). Querying or canceling execution records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
-        /// <item><description>If the caller does not have access permissions for the dashboard, <c>403 Forbidden.Dashboard</c> is returned.</description></item>
+        /// <item><description>Users who invoke this operation with <c>OWNER</c> or <c>EDIT</c> permissions can cancel the query execute for this dashboard.</description></item>
+        /// <item><description>Users who invoke this operation with only <c>READ</c> permissions can only cancel the query execute that they initiated in the current published version (<c>PublishedVersion</c>). Querying or canceling the execute records of other users or non-published versions returns <c>404 Execution.NotFound</c>.</description></item>
+        /// <item><description>Returns <c>403 Forbidden.Dashboard</c> if the user has no access permissions to the dashboard.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description>Cancellation results:<list type="bullet">
-        /// <item><description>A returned <c>Status: &quot;CANCELLED&quot;</c> indicates that the job is still in the queue and has been directly marked as canceled locally.</description></item>
-        /// <item><description>A returned <c>Status: &quot;CANCELLING&quot;</c> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <c>GetDashboardExecution</c> to check the final status.</description></item>
-        /// <item><description>A returned <c>Status: &quot;ALREADY_FINISHED&quot;</c> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLED&quot;</c> if the job is still in the queue and has been directly marked as canceled locally.</description></item>
+        /// <item><description>Returns <c>Status: &quot;CANCELLING&quot;</c> if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use <c>GetDashboardExecution</c> to check the final status.</description></item>
+        /// <item><description>Returns <c>Status: &quot;ALREADY_FINISHED&quot;</c> if the job reached a desired state (succeeded or failed) before cancellation.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -406,6 +406,170 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CancelDashboardExecutionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.</description></item>
+        /// <item><description>Strictly enforces tenant isolation. Returns <c>404 ResourceNotFound</c> if the task does not exist or does not belong to the current Alibaba Cloud account.</description></item>
+        /// <item><description>Tasks in the desired state (<c>succeeded</c>, <c>failed</c>, or <c>cancelled</c>) cannot be canceled. The API returns <c>409 EmbodiedOperator.OperationConflict</c>.</description></item>
+        /// <item><description>When a cancellation is initiated for an active task, the API returns <c>CancelRequested: true</c>. The <c>State</c> typically changes to <c>cancelling</c>, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll <c>GetEmbodiedOperatorTask</c> to confirm the desired state.</description></item>
+        /// <item><description>Repeated cancellation calls for a task already in the <c>cancelling</c> state are idempotent and return the current state.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelEmbodiedOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelEmbodiedOperatorTaskResponse
+        /// </returns>
+        public CancelEmbodiedOperatorTaskResponse CancelEmbodiedOperatorTaskWithOptions(CancelEmbodiedOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                body["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelEmbodiedOperatorTask",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelEmbodiedOperatorTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.</description></item>
+        /// <item><description>Strictly enforces tenant isolation. Returns <c>404 ResourceNotFound</c> if the task does not exist or does not belong to the current Alibaba Cloud account.</description></item>
+        /// <item><description>Tasks in the desired state (<c>succeeded</c>, <c>failed</c>, or <c>cancelled</c>) cannot be canceled. The API returns <c>409 EmbodiedOperator.OperationConflict</c>.</description></item>
+        /// <item><description>When a cancellation is initiated for an active task, the API returns <c>CancelRequested: true</c>. The <c>State</c> typically changes to <c>cancelling</c>, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll <c>GetEmbodiedOperatorTask</c> to confirm the desired state.</description></item>
+        /// <item><description>Repeated cancellation calls for a task already in the <c>cancelling</c> state are idempotent and return the current state.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelEmbodiedOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelEmbodiedOperatorTaskResponse
+        /// </returns>
+        public async Task<CancelEmbodiedOperatorTaskResponse> CancelEmbodiedOperatorTaskWithOptionsAsync(CancelEmbodiedOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                body["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelEmbodiedOperatorTask",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelEmbodiedOperatorTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.</description></item>
+        /// <item><description>Strictly enforces tenant isolation. Returns <c>404 ResourceNotFound</c> if the task does not exist or does not belong to the current Alibaba Cloud account.</description></item>
+        /// <item><description>Tasks in the desired state (<c>succeeded</c>, <c>failed</c>, or <c>cancelled</c>) cannot be canceled. The API returns <c>409 EmbodiedOperator.OperationConflict</c>.</description></item>
+        /// <item><description>When a cancellation is initiated for an active task, the API returns <c>CancelRequested: true</c>. The <c>State</c> typically changes to <c>cancelling</c>, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll <c>GetEmbodiedOperatorTask</c> to confirm the desired state.</description></item>
+        /// <item><description>Repeated cancellation calls for a task already in the <c>cancelling</c> state are idempotent and return the current state.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelEmbodiedOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelEmbodiedOperatorTaskResponse
+        /// </returns>
+        public CancelEmbodiedOperatorTaskResponse CancelEmbodiedOperatorTask(CancelEmbodiedOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CancelEmbodiedOperatorTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.</description></item>
+        /// <item><description>Strictly enforces tenant isolation. Returns <c>404 ResourceNotFound</c> if the task does not exist or does not belong to the current Alibaba Cloud account.</description></item>
+        /// <item><description>Tasks in the desired state (<c>succeeded</c>, <c>failed</c>, or <c>cancelled</c>) cannot be canceled. The API returns <c>409 EmbodiedOperator.OperationConflict</c>.</description></item>
+        /// <item><description>When a cancellation is initiated for an active task, the API returns <c>CancelRequested: true</c>. The <c>State</c> typically changes to <c>cancelling</c>, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll <c>GetEmbodiedOperatorTask</c> to confirm the desired state.</description></item>
+        /// <item><description>Repeated cancellation calls for a task already in the <c>cancelling</c> state are idempotent and return the current state.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelEmbodiedOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelEmbodiedOperatorTaskResponse
+        /// </returns>
+        public async Task<CancelEmbodiedOperatorTaskResponse> CancelEmbodiedOperatorTaskAsync(CancelEmbodiedOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CancelEmbodiedOperatorTaskWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -797,11 +961,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
         /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -875,11 +1039,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
         /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -953,11 +1117,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
         /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -983,11 +1147,11 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>You must specify either <c>Source</c> or <c>SourceUploadId</c>, but not both. To use the upload method, first call <c>CreateDashboardSourceUpload</c> to obtain a ticket and upload the envelope JSON (<c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>), and then pass the <c>SourceUploadId</c>.</description></item>
-        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor object.</description></item>
-        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and overwrite the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overwrites <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
-        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server uses the generated <c>DashboardId</c> by default.</description></item>
+        /// <item><description>If the uploaded envelope already contains <c>filterValues</c>, do not pass <c>FilterValues</c> again in the request. If <c>FilterValues</c> is omitted, the server automatically populates it with the default filter values from the descriptor.</description></item>
+        /// <item><description><c>Title</c> and <c>Description</c> are persisted in the dashboard body and override the fields with the same names in <c>Source.descriptor.metadata</c>. <c>CommitMessage</c> similarly overrides <c>descriptor.commitMessage</c>. To modify metadata later, call <c>UpdateDashboard</c>.</description></item>
+        /// <item><description><c>Name</c> must be unique within the current tenant. If <c>Name</c> is not provided, the server defaults to the generated <c>DashboardId</c>.</description></item>
         /// <item><description>Repeated calls using the same <c>SourceUploadId</c> are idempotent and return the same dashboard and initial version.</description></item>
-        /// <item><description>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <c>ExecuteDashboardQueries(AutoPin=true)</c> and polling <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>, and then call <c>PublishDashboardVersion</c>.</description></item>
+        /// <item><description>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<c>ExecuteDashboardQueries(AutoPin=true)</c> → poll <c>GetDashboardExecution</c> until <c>Status=SUCCEEDED</c> and <c>AutoPinStatus=PINNED</c>), and then call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1006,15 +1170,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1061,15 +1225,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1116,15 +1280,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1143,15 +1307,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a temporary upload ticket for the dashboard authoring source.</para>
+        /// <para>Creates a temporary upload ticket for the dashboard author source.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</description></item>
-        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</description></item>
-        /// <item><description>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
+        /// <item><description>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <c>POST</c> request with <c>multipart/form-data</c> to upload the envelope JSON file according to the returned <c>FormFields</c> and <c>UploadUrl</c>. Finally, pass the <c>UploadId</c> to the <c>SourceUploadId</c> parameter of <c>CreateDashboard</c> or <c>UpdateDashboard</c>.</description></item>
+        /// <item><description>The uploaded file content must be a UTF-8 encoded JSON object envelope: <c>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</c>. The actual byte length must strictly match the <c>SizeBytes</c> value passed in the request (1 byte to 2 MiB).</description></item>
+        /// <item><description><c>UploadUrl</c>, <c>FormFields</c>, and <c>UploadId</c> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1936,8 +2100,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
-        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or those without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.</description></item>
         /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// </list>
         /// </description>
@@ -1991,8 +2155,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
-        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or those without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.</description></item>
         /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// </list>
         /// </description>
@@ -2046,8 +2210,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
-        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or those without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.</description></item>
         /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// </list>
         /// </description>
@@ -2073,8 +2237,8 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
-        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</description></item>
+        /// <item><description>Only the dashboard owner (<c>OWNER</c>) can delete the dashboard. Callers with <c>EDIT</c> or <c>READ</c> permissions, or those without permissions, receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
+        /// <item><description>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.</description></item>
         /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// </list>
         /// </description>
@@ -2285,19 +2449,19 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permissions:<list type="bullet">
-        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
-        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// <item><description>Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.</description></item>
+        /// <item><description>Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
-        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
-        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
-        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
-        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// <item><description>Write operations and AutoPin semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description>AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.</description></item>
+        /// <item><description>If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.</description></item>
+        /// <item><description>ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: &quot;SUPERSEDED&quot;. In this case, call GetDashboard with IncludeContent=true to verify the version binding results.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
-        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2373,19 +2537,19 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permissions:<list type="bullet">
-        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
-        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// <item><description>Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.</description></item>
+        /// <item><description>Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
-        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
-        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
-        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
-        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// <item><description>Write operations and AutoPin semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description>AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.</description></item>
+        /// <item><description>If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.</description></item>
+        /// <item><description>ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: &quot;SUPERSEDED&quot;. In this case, call GetDashboard with IncludeContent=true to verify the version binding results.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
-        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2461,19 +2625,19 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permissions:<list type="bullet">
-        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
-        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// <item><description>Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.</description></item>
+        /// <item><description>Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
-        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
-        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
-        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
-        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// <item><description>Write operations and AutoPin semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description>AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.</description></item>
+        /// <item><description>If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.</description></item>
+        /// <item><description>ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: &quot;SUPERSEDED&quot;. In this case, call GetDashboard with IncludeContent=true to verify the version binding results.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
-        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2499,19 +2663,19 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <description>
         /// <list type="bullet">
         /// <item><description>Permissions:<list type="bullet">
-        /// <item><description><c>OWNER</c> or <c>EDIT</c> can execute queries on any saved version and can set <c>AutoPin=true</c>.</description></item>
-        /// <item><description><c>READ</c> can only trigger query execution on the <c>PublishedVersion</c> (for real-time queries or filter switching by readers). Setting <c>AutoPin=true</c> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <c>429 Throttling.Dashboard</c>.</description></item>
+        /// <item><description>Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.</description></item>
+        /// <item><description>Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Write operations and <c>AutoPin</c> semantics (RAM authorization is required for write operations):<list type="bullet">
-        /// <item><description><c>AutoPin=true</c> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <c>Revision</c>, and the current <c>FilterValues</c> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <c>AutoPin=true</c> is only allowed for the current latest version or a published version. Calls to other historical versions return <c>409 Conflict.VersionNotPinnable</c>.</description></item>
-        /// <item><description>If <c>AutoPin=true</c> and <c>FilterValues</c> change, <c>QueryIds</c> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <c>400 InvalidParameter</c>.</description></item>
-        /// <item><description><c>ReuseSucceededResults=true</c> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <c>AutoPin=true</c> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
-        /// <item><description>When <c>AutoPin=true</c> and all queries in the batch hit <c>REUSED</c>, the server synchronously completes pinning with a new batch and returns the original <c>ExecutionId</c>. Because the original execution belongs to the old batch, subsequent polling of <c>GetDashboardExecution</c> may observe <c>AutoPinStatus: &quot;SUPERSEDED&quot;</c>. In this case, call <c>GetDashboard</c> with <c>IncludeContent=true</c> to verify the version binding results.</description></item>
+        /// <item><description>Write operations and AutoPin semantics (RAM authorization is required for write operations):<list type="bullet">
+        /// <item><description>AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.</description></item>
+        /// <item><description>If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.</description></item>
+        /// <item><description>ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</description></item>
+        /// <item><description>When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: &quot;SUPERSEDED&quot;. In this case, call GetDashboard with IncludeContent=true to verify the version binding results.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>If <c>QueryIds</c> is omitted, all queries declared in the target version are executed. If <c>QueryIds</c> is provided, only the specified queries (1 to 50, no duplicates) are executed.</description></item>
-        /// <item><description>This operation asynchronously returns an execution receipt (<c>ExecutionId</c>). Poll <c>GetDashboardExecution</c> (strictly read-only, including <c>AutoPinStatus</c>) until the status changes to <c>SUCCEEDED</c>, and then call <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.</description></item>
+        /// <item><description>This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3040,14 +3204,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
-        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3108,14 +3272,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
-        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3176,14 +3340,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
-        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3208,14 +3372,14 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can query by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight <c>Dashboard</c> metadata is returned.</description></item>
-        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the caller\&quot;s permissions:<list type="bullet">
-        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime <c>Content</c>, host configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
-        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, and <c>GmtCreate</c>, as well as <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are strictly excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
+        /// <item><description>Supports querying by <c>DashboardId</c> or <c>Name</c>. Specify only one of these parameters. If <c>IncludeContent</c> is not specified or is set to <c>false</c>, only the lightweight metadata <c>Dashboard</c> is returned.</description></item>
+        /// <item><description>When <c>IncludeContent</c> is set to <c>true</c>, the response parameters are filtered based on the permissions of the caller:<list type="bullet">
+        /// <item><description>All authorized roles (<c>READ</c>, <c>EDIT</c>, and <c>OWNER</c>) return the server-compiled secure runtime content <c>Content</c>, dashboard configurations (<c>ViewMode</c>, <c>RefreshPolicy</c>, <c>RefreshIntervalSeconds</c>, <c>TimeZone</c>, <c>Filters</c>, <c>InsightSlots</c>, <c>HasUnpublishedChanges</c>, <c>PublishedVersion</c>, and <c>DataUpdateTime</c>), and the binding and pinned result references for each query.</description></item>
+        /// <item><description>Only the <c>EDIT</c> and <c>OWNER</c> roles return edit-mode fields (<c>Source</c>, <c>FilterValues</c>, <c>CommitMessage</c>, <c>ChangeOrigin</c>, <c>RestoredFromVersion</c>, <c>GmtCreate</c>, and <c>ConnectorId</c>, <c>Sql</c>, <c>Dialect</c>, and <c>ExecutionConfig</c> for each query). These fields are excluded for the <c>READ</c> role, and <c>HasUnpublishedChanges</c> is always <c>false</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Callers with only <c>READ</c> permissions can only read the <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is uniformly returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when a non-published <c>DashboardVersion</c> is specified.</description></item>
-        /// <item><description>Data reading loop: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
+        /// <item><description>Callers with only <c>READ</c> permissions can only read <c>PublishedVersion</c>. A <c>403 Forbidden.Dashboard</c> error is returned for unpublished versions, unauthorized access, non-existent <c>Name</c> values, or when an unpublished <c>DashboardVersion</c> is specified.</description></item>
+        /// <item><description>Data retrieval workflow: When <c>ViewMode</c> is <c>SNAPSHOT</c>, the system preferentially calls <c>GetDashboardExecutionResult</c> by <c>Queries[].PinnedExecutionId</c> to read pinned data in pages. When <c>ViewMode</c> is <c>LIVE</c>, the reader switches filters, or the pinned results have expired, the system calls <c>ExecuteDashboardQueries</c> for asynchronous execution, polls <c>GetDashboardExecution</c> until the status is <c>SUCCEEDED</c>, and then calls <c>GetDashboardExecutionResult</c> to read the data.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3240,15 +3404,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
-        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
-        /// <item><description><c>Status</c> state machine:<list type="bullet">
-        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
-        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// <item><description>This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with the <c>OWNER</c> or <c>EDIT</c> role can query the execution records of queries in the dashboard. Users with the <c>READ</c> role can only query the execution records that they initiated in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine description:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue to poll.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (canceled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
-        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// <item><description>If the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, the <c>AutoPinStatus</c> parameter is additionally returned. Valid values: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (a failure or timeout occurred in the batch, or the pinning validation failed).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only when the execution reaches a non-success terminal state or fails. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3301,15 +3465,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
-        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
-        /// <item><description><c>Status</c> state machine:<list type="bullet">
-        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
-        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// <item><description>This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with the <c>OWNER</c> or <c>EDIT</c> role can query the execution records of queries in the dashboard. Users with the <c>READ</c> role can only query the execution records that they initiated in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine description:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue to poll.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (canceled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
-        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// <item><description>If the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, the <c>AutoPinStatus</c> parameter is additionally returned. Valid values: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (a failure or timeout occurred in the batch, or the pinning validation failed).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only when the execution reaches a non-success terminal state or fails. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3362,15 +3526,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
-        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
-        /// <item><description><c>Status</c> state machine:<list type="bullet">
-        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
-        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// <item><description>This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with the <c>OWNER</c> or <c>EDIT</c> role can query the execution records of queries in the dashboard. Users with the <c>READ</c> role can only query the execution records that they initiated in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine description:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue to poll.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (canceled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
-        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// <item><description>If the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, the <c>AutoPinStatus</c> parameter is additionally returned. Valid values: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (a failure or timeout occurred in the batch, or the pinning validation failed).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only when the execution reaches a non-success terminal state or fails. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3395,15 +3559,15 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</description></item>
-        /// <item><description>Users with <c>OWNER</c> or <c>EDIT</c> permissions can query the query executions under the dashboard. Users with <c>READ</c> permissions can only query the execution records initiated by themselves in the current <c>PublishedVersion</c>.</description></item>
-        /// <item><description><c>Status</c> state machine:<list type="bullet">
-        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue polling.</description></item>
-        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (cancelled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
+        /// <item><description>This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.</description></item>
+        /// <item><description>Users with the <c>OWNER</c> or <c>EDIT</c> role can query the execution records of queries in the dashboard. Users with the <c>READ</c> role can only query the execution records that they initiated in the current <c>PublishedVersion</c>.</description></item>
+        /// <item><description><c>Status</c> state machine description:<list type="bullet">
+        /// <item><description>Non-terminal states: <c>QUEUED</c> (queued) and <c>RUNNING</c> (executing or writing results). The caller can continue to poll.</description></item>
+        /// <item><description>Terminal states: <c>SUCCEEDED</c> (execution succeeded, and you can call <c>GetDashboardExecutionResult</c> to read the results), <c>FAILED</c> (execution failed, see <c>Error</c> for details), <c>CANCELLED</c> (canceled), and <c>EXPIRED</c> (the execution deadline <c>DeadlineAt</c> is exceeded, and you must call <c>ExecuteDashboardQueries</c> again).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>When the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, <c>AutoPinStatus</c> is additionally returned: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (failures or timeouts exist in the batch, or pinning validation fails).</description></item>
-        /// <item><description>The <c>Error</c> object is returned only in non-success terminal states or when a failure occurs. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
+        /// <item><description>If the execution is initiated by <c>ExecuteDashboardQueries(AutoPin=true)</c>, the <c>AutoPinStatus</c> parameter is additionally returned. Valid values: <c>PENDING</c> (waiting for the entire batch to complete pinning), <c>PINNED</c> (the current batch is pinned), <c>SUPERSEDED</c> (overwritten by a newer batch), and <c>FAILED</c> (a failure or timeout occurred in the batch, or the pinning validation failed).</description></item>
+        /// <item><description>The <c>Error</c> object is returned only when the execution reaches a non-success terminal state or fails. You can use <c>Error.Retryable</c> to determine whether a retry is recommended.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3422,7 +3586,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// <para>Retrieves the paginated tabular result data of a dashboard query execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3433,9 +3597,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
-        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
-        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Only execution results with the <c>SUCCEEDED</c> status are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, Boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> when querying the first page. <c>NextToken</c> is empty or not returned when there are no more rows.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3490,7 +3654,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// <para>Retrieves the paginated tabular result data of a dashboard query execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3501,9 +3665,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
-        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
-        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Only execution results with the <c>SUCCEEDED</c> status are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, Boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> when querying the first page. <c>NextToken</c> is empty or not returned when there are no more rows.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3558,7 +3722,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// <para>Retrieves the paginated tabular result data of a dashboard query execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3569,9 +3733,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
-        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
-        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Only execution results with the <c>SUCCEEDED</c> status are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, Boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> when querying the first page. <c>NextToken</c> is empty or not returned when there are no more rows.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3590,7 +3754,7 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves paginated tabular result data for a dashboard query execution.</para>
+        /// <para>Retrieves the paginated tabular result data of a dashboard query execution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -3601,9 +3765,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <item><description>Callers with <c>OWNER</c> or <c>EDIT</c> permissions can read published results and successful trial run results that are not yet pinned.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Only execution results with a status of <c>SUCCEEDED</c> are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
-        /// <item><description><c>Rows</c> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
-        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> for the first page query. When there are no more rows, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Only execution results with the <c>SUCCEEDED</c> status are readable. If the execution is not finished, <c>409 Execution.NotFinished</c> is returned. If the result has expired, <c>409 Execution.ResultExpired</c> is returned.</description></item>
+        /// <item><description><c>Rows</c> is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in <c>Columns</c>. Cell types can be string, number, Boolean, or <c>null</c>. <c>DECIMAL</c> values are uniformly output as strings, and <c>DATETIME</c> values are uniformly output in ISO 8601 UTC format.</description></item>
+        /// <item><description>Use <c>NextToken</c> (an opaque pagination token returned by the server) and <c>MaxResults</c> (1 to 500 rows per page, default 100) for pagination. Do not pass <c>NextToken</c> when querying the first page. <c>NextToken</c> is empty or not returned when there are no more rows.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3618,6 +3782,174 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetDashboardExecutionResultWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.</description></item>
+        /// <item><description>Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.</description></item>
+        /// <item><description>When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.</description></item>
+        /// <item><description>Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.</description></item>
+        /// <item><description>Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.</description></item>
+        /// <item><description>ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEmbodiedOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEmbodiedOperatorTaskResponse
+        /// </returns>
+        public GetEmbodiedOperatorTaskResponse GetEmbodiedOperatorTaskWithOptions(GetEmbodiedOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEmbodiedOperatorTask",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEmbodiedOperatorTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.</description></item>
+        /// <item><description>Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.</description></item>
+        /// <item><description>When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.</description></item>
+        /// <item><description>Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.</description></item>
+        /// <item><description>Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.</description></item>
+        /// <item><description>ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEmbodiedOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEmbodiedOperatorTaskResponse
+        /// </returns>
+        public async Task<GetEmbodiedOperatorTaskResponse> GetEmbodiedOperatorTaskWithOptionsAsync(GetEmbodiedOperatorTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetEmbodiedOperatorTask",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetEmbodiedOperatorTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.</description></item>
+        /// <item><description>Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.</description></item>
+        /// <item><description>When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.</description></item>
+        /// <item><description>Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.</description></item>
+        /// <item><description>Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.</description></item>
+        /// <item><description>ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEmbodiedOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEmbodiedOperatorTaskResponse
+        /// </returns>
+        public GetEmbodiedOperatorTaskResponse GetEmbodiedOperatorTask(GetEmbodiedOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetEmbodiedOperatorTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.</description></item>
+        /// <item><description>Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.</description></item>
+        /// <item><description>When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.</description></item>
+        /// <item><description>Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.</description></item>
+        /// <item><description>Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.</description></item>
+        /// <item><description>ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetEmbodiedOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetEmbodiedOperatorTaskResponse
+        /// </returns>
+        public async Task<GetEmbodiedOperatorTaskResponse> GetEmbodiedOperatorTaskAsync(GetEmbodiedOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetEmbodiedOperatorTaskWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -4554,7 +4886,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
         /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
-        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> for the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4613,7 +4945,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
         /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
-        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> for the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4672,7 +5004,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
         /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
-        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> for the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4699,7 +5031,7 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <list type="bullet">
         /// <item><description>Only callers with <c>OWNER</c> or <c>EDIT</c> permissions can query the version history. Callers with <c>READ</c> or no permissions will receive a <c>403 Forbidden.Dashboard</c> error.</description></item>
         /// <item><description>Versions are returned in descending order of version number, with the latest version first.</description></item>
-        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> in the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
+        /// <item><description>Cursor-based pagination is used. If the response returns a non-empty <c>NextToken</c>, use it as the <c>NextToken</c> for the next request to retrieve more results. If no more results are available, <c>NextToken</c> is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4718,15 +5050,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4789,15 +5121,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4860,15 +5192,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4887,15 +5219,15 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the dashboards accessible to the current caller by using paging.</para>
+        /// <para>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
-        /// <item><description>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</description></item>
-        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</description></item>
+        /// <item><description>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</description></item>
+        /// <item><description>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</description></item>
+        /// <item><description>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4910,6 +5242,202 @@ namespace AlibabaCloud.SDK.Ada20260701
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListDashboardsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of operator tasks.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.</description></item>
+        /// <item><description>Supports combined filtering by <c>OperatorId</c>, <c>Keyword</c>, and <c>Statuses</c>. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.</description></item>
+        /// <item><description>The <c>NextToken</c> is attached to the current invoke operation and the set of filter conditions. You can adjust <c>MaxResults</c> when fetching the next page, but changing any filter condition invalidates the original token and returns a <c>400 InvalidNextToken</c> error.</description></item>
+        /// <item><description>The default value of <c>MaxResults</c> is <c>20</c>. If you pass <c>0</c>, the default value is used. If you pass a value greater than <c>100</c>, it is processed as <c>100</c>.</description></item>
+        /// <item><description>If undeclared or duplicate query parameters are passed, a <c>400 InvalidParameter</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEmbodiedOperatorTasksRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEmbodiedOperatorTasksResponse
+        /// </returns>
+        public ListEmbodiedOperatorTasksResponse ListEmbodiedOperatorTasksWithOptions(ListEmbodiedOperatorTasksRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorId))
+            {
+                query["OperatorId"] = request.OperatorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Statuses))
+            {
+                query["Statuses"] = request.Statuses;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListEmbodiedOperatorTasks",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListEmbodiedOperatorTasksResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of operator tasks.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.</description></item>
+        /// <item><description>Supports combined filtering by <c>OperatorId</c>, <c>Keyword</c>, and <c>Statuses</c>. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.</description></item>
+        /// <item><description>The <c>NextToken</c> is attached to the current invoke operation and the set of filter conditions. You can adjust <c>MaxResults</c> when fetching the next page, but changing any filter condition invalidates the original token and returns a <c>400 InvalidNextToken</c> error.</description></item>
+        /// <item><description>The default value of <c>MaxResults</c> is <c>20</c>. If you pass <c>0</c>, the default value is used. If you pass a value greater than <c>100</c>, it is processed as <c>100</c>.</description></item>
+        /// <item><description>If undeclared or duplicate query parameters are passed, a <c>400 InvalidParameter</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEmbodiedOperatorTasksRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEmbodiedOperatorTasksResponse
+        /// </returns>
+        public async Task<ListEmbodiedOperatorTasksResponse> ListEmbodiedOperatorTasksWithOptionsAsync(ListEmbodiedOperatorTasksRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["Keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorId))
+            {
+                query["OperatorId"] = request.OperatorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Statuses))
+            {
+                query["Statuses"] = request.Statuses;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListEmbodiedOperatorTasks",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListEmbodiedOperatorTasksResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of operator tasks.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.</description></item>
+        /// <item><description>Supports combined filtering by <c>OperatorId</c>, <c>Keyword</c>, and <c>Statuses</c>. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.</description></item>
+        /// <item><description>The <c>NextToken</c> is attached to the current invoke operation and the set of filter conditions. You can adjust <c>MaxResults</c> when fetching the next page, but changing any filter condition invalidates the original token and returns a <c>400 InvalidNextToken</c> error.</description></item>
+        /// <item><description>The default value of <c>MaxResults</c> is <c>20</c>. If you pass <c>0</c>, the default value is used. If you pass a value greater than <c>100</c>, it is processed as <c>100</c>.</description></item>
+        /// <item><description>If undeclared or duplicate query parameters are passed, a <c>400 InvalidParameter</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEmbodiedOperatorTasksRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEmbodiedOperatorTasksResponse
+        /// </returns>
+        public ListEmbodiedOperatorTasksResponse ListEmbodiedOperatorTasks(ListEmbodiedOperatorTasksRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListEmbodiedOperatorTasksWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of operator tasks.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.</description></item>
+        /// <item><description>Supports combined filtering by <c>OperatorId</c>, <c>Keyword</c>, and <c>Statuses</c>. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.</description></item>
+        /// <item><description>The <c>NextToken</c> is attached to the current invoke operation and the set of filter conditions. You can adjust <c>MaxResults</c> when fetching the next page, but changing any filter condition invalidates the original token and returns a <c>400 InvalidNextToken</c> error.</description></item>
+        /// <item><description>The default value of <c>MaxResults</c> is <c>20</c>. If you pass <c>0</c>, the default value is used. If you pass a value greater than <c>100</c>, it is processed as <c>100</c>.</description></item>
+        /// <item><description>If undeclared or duplicate query parameters are passed, a <c>400 InvalidParameter</c> error is returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListEmbodiedOperatorTasksRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListEmbodiedOperatorTasksResponse
+        /// </returns>
+        public async Task<ListEmbodiedOperatorTasksResponse> ListEmbodiedOperatorTasksAsync(ListEmbodiedOperatorTasksRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListEmbodiedOperatorTasksWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -5738,17 +6266,17 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// <para>Publishes a specified version of a dashboard as a publicly visible version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
-        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
-        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
-        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// <item><description>Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (viewMode: &quot;snapshot&quot;), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: &quot;live&quot;), query results do not need to be pinned in advance.</description></item>
+        /// <item><description>Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.</description></item>
+        /// <item><description>Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5799,17 +6327,17 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// <para>Publishes a specified version of a dashboard as a publicly visible version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
-        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
-        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
-        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// <item><description>Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (viewMode: &quot;snapshot&quot;), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: &quot;live&quot;), query results do not need to be pinned in advance.</description></item>
+        /// <item><description>Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.</description></item>
+        /// <item><description>Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5860,17 +6388,17 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// <para>Publishes a specified version of a dashboard as a publicly visible version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
-        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
-        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
-        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// <item><description>Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (viewMode: &quot;snapshot&quot;), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: &quot;live&quot;), query results do not need to be pinned in advance.</description></item>
+        /// <item><description>Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.</description></item>
+        /// <item><description>Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5889,17 +6417,17 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Publishes a specified version of a dashboard as an externally visible version.</para>
+        /// <para>Publishes a specified version of a dashboard as a publicly visible version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions. Returns <c>403 Forbidden.Dashboard</c> if you lack the required permissions.</description></item>
-        /// <item><description>When the target version is in snapshot pattern (<c>viewMode: &quot;snapshot&quot;</c>), all queries in the version must have been executed by using <c>ExecuteDashboardQueries</c> (Settings <c>AutoPin=true</c>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <c>409 Dashboard.ResultsNotPinned</c> if any query lacks pinned valid results. Returns <c>400 InvalidParameter</c> if the pinned results do not meet the output contract or budget limits. The real-time mode (<c>viewMode: &quot;live&quot;</c>) does not require pre-pinned query results.</description></item>
-        /// <item><description>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <c>409 Conflict</c>.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrent control. Returns <c>409 Conflict.ResourceVersion</c> if the dashboard has been modified by another request.</description></item>
-        /// <item><description>After the version is published, callers with only <c>READ</c> permissions can retrieve the published version and its compiled runtime content by calling <c>GetDashboard</c> (Settings <c>IncludeContent=true</c>).</description></item>
+        /// <item><description>Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.</description></item>
+        /// <item><description>When the target version is in snapshot pattern (viewMode: &quot;snapshot&quot;), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: &quot;live&quot;), query results do not need to be pinned in advance.</description></item>
+        /// <item><description>Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.</description></item>
+        /// <item><description>Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.</description></item>
+        /// <item><description>After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6108,9 +6636,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
-        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The <c>ChangeOrigin</c> of the new version is recorded as <c>MANUAL</c>, and the <c>RestoredFromVersion</c> is recorded as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Optimistic concurrency control is implemented by using <c>ExpectedRevision</c>. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
@@ -6168,9 +6696,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
-        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The <c>ChangeOrigin</c> of the new version is recorded as <c>MANUAL</c>, and the <c>RestoredFromVersion</c> is recorded as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Optimistic concurrency control is implemented by using <c>ExpectedRevision</c>. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
@@ -6228,9 +6756,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
-        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The <c>ChangeOrigin</c> of the new version is recorded as <c>MANUAL</c>, and the <c>RestoredFromVersion</c> is recorded as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Optimistic concurrency control is implemented by using <c>ExpectedRevision</c>. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
@@ -6256,9 +6784,9 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <c>ChangeOrigin</c> of the new version as <c>MANUAL</c> and the <c>RestoredFromVersion</c> as the source version number.</description></item>
-        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you lack the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>Uses <c>ExpectedRevision</c> for optimistic concurrency control. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
+        /// <item><description>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The <c>ChangeOrigin</c> of the new version is recorded as <c>MANUAL</c>, and the <c>RestoredFromVersion</c> is recorded as the source version number.</description></item>
+        /// <item><description>You must have <c>OWNER</c> or <c>EDIT</c> permissions. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>Optimistic concurrency control is implemented by using <c>ExpectedRevision</c>. If the dashboard has been modified by another request, a <c>409 Conflict.ResourceVersion</c> error is returned.</description></item>
         /// <item><description>The new version generated by the restoration is not automatically published. To make it take effect, call <c>PublishDashboardVersion</c>.</description></item>
         /// </list>
         /// </description>
@@ -6606,6 +7134,254 @@ namespace AlibabaCloud.SDK.Ada20260701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Submits an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Submits a fully managed embodied operator task. Currently, <c>embodied_precheck_mc</c> (post-collection video quality check, default version <c>v1.0.0</c>) is publicly available.</description></item>
+        /// <item><description>A successful acceptance only indicates that the task has been created and a <c>TaskId</c> and an initial <c>State</c> (typically <c>accepted</c>) are returned. It does not mean that the remote execution is complete. Use <c>GetEmbodiedOperatorTask</c> to query the execution status, progress, and actual result directory.</description></item>
+        /// <item><description><c>ClientToken</c> provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns <c>409 EmbodiedOperator.IdempotencyConflict</c>.</description></item>
+        /// <item><description>The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, <c>403 EmbodiedOperator.AccessDenied</c> is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, <c>409 McOperatorProductNotOpened</c>, <c>McOperatorProductInactive</c>, or <c>EmbodiedOperator.McProductNotReady</c> is returned, respectively.</description></item>
+        /// <item><description><c>TargetSourceId</c> is only allowed for native OSS HTTPS signed videos (<c>OSS_VIDEO</c> without <c>SourceId</c>) or read-only public datasets (<c>DATASET_VERSION</c>) of <c>embodied_precheck_mc</c>. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns <c>400 InvalidParameter</c>. For the preceding two input types, if only the customer <c>OutputUri</c> is specified without <c>TargetSourceId</c>, <c>403 Forbidden</c> is returned. After <c>TargetSourceId</c> is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.</description></item>
+        /// <item><description>For a single-video quality check task (<c>OSS_VIDEO</c>), if <c>OutputUri</c> is explicitly specified, the report is written to this directory with the file name <c>&lt;TaskId&gt;.json</c>. If no directory is specified or batch input (<c>OSS_PATH</c> or <c>DATASET_VERSION</c>) is used, refer to the actual result directory returned by <c>GetEmbodiedOperatorTask</c>. <c>OutputUri</c> must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.</description></item>
+        /// <item><description>In <c>DATASET_VERSION</c> mode, if <c>VersionId</c> is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same <c>ClientToken</c> will not drift due to the release of a new version.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// SubmitEmbodiedOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitEmbodiedOperatorTaskResponse
+        /// </returns>
+        public SubmitEmbodiedOperatorTaskResponse SubmitEmbodiedOperatorTaskWithOptions(SubmitEmbodiedOperatorTaskRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SubmitEmbodiedOperatorTaskShrinkRequest request = new SubmitEmbodiedOperatorTaskShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Input))
+            {
+                request.InputShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Input, "Input", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Parameters))
+            {
+                request.ParametersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Parameters, "Parameters", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputShrink))
+            {
+                body["Input"] = request.InputShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorId))
+            {
+                body["OperatorId"] = request.OperatorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorVersion))
+            {
+                body["OperatorVersion"] = request.OperatorVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutputUri))
+            {
+                body["OutputUri"] = request.OutputUri;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParametersShrink))
+            {
+                body["Parameters"] = request.ParametersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetSourceId))
+            {
+                body["TargetSourceId"] = request.TargetSourceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitEmbodiedOperatorTask",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitEmbodiedOperatorTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Submits a fully managed embodied operator task. Currently, <c>embodied_precheck_mc</c> (post-collection video quality check, default version <c>v1.0.0</c>) is publicly available.</description></item>
+        /// <item><description>A successful acceptance only indicates that the task has been created and a <c>TaskId</c> and an initial <c>State</c> (typically <c>accepted</c>) are returned. It does not mean that the remote execution is complete. Use <c>GetEmbodiedOperatorTask</c> to query the execution status, progress, and actual result directory.</description></item>
+        /// <item><description><c>ClientToken</c> provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns <c>409 EmbodiedOperator.IdempotencyConflict</c>.</description></item>
+        /// <item><description>The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, <c>403 EmbodiedOperator.AccessDenied</c> is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, <c>409 McOperatorProductNotOpened</c>, <c>McOperatorProductInactive</c>, or <c>EmbodiedOperator.McProductNotReady</c> is returned, respectively.</description></item>
+        /// <item><description><c>TargetSourceId</c> is only allowed for native OSS HTTPS signed videos (<c>OSS_VIDEO</c> without <c>SourceId</c>) or read-only public datasets (<c>DATASET_VERSION</c>) of <c>embodied_precheck_mc</c>. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns <c>400 InvalidParameter</c>. For the preceding two input types, if only the customer <c>OutputUri</c> is specified without <c>TargetSourceId</c>, <c>403 Forbidden</c> is returned. After <c>TargetSourceId</c> is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.</description></item>
+        /// <item><description>For a single-video quality check task (<c>OSS_VIDEO</c>), if <c>OutputUri</c> is explicitly specified, the report is written to this directory with the file name <c>&lt;TaskId&gt;.json</c>. If no directory is specified or batch input (<c>OSS_PATH</c> or <c>DATASET_VERSION</c>) is used, refer to the actual result directory returned by <c>GetEmbodiedOperatorTask</c>. <c>OutputUri</c> must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.</description></item>
+        /// <item><description>In <c>DATASET_VERSION</c> mode, if <c>VersionId</c> is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same <c>ClientToken</c> will not drift due to the release of a new version.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// SubmitEmbodiedOperatorTaskRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitEmbodiedOperatorTaskResponse
+        /// </returns>
+        public async Task<SubmitEmbodiedOperatorTaskResponse> SubmitEmbodiedOperatorTaskWithOptionsAsync(SubmitEmbodiedOperatorTaskRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            SubmitEmbodiedOperatorTaskShrinkRequest request = new SubmitEmbodiedOperatorTaskShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Input))
+            {
+                request.InputShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Input, "Input", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Parameters))
+            {
+                request.ParametersShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Parameters, "Parameters", "json");
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputShrink))
+            {
+                body["Input"] = request.InputShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorId))
+            {
+                body["OperatorId"] = request.OperatorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperatorVersion))
+            {
+                body["OperatorVersion"] = request.OperatorVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OutputUri))
+            {
+                body["OutputUri"] = request.OutputUri;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParametersShrink))
+            {
+                body["Parameters"] = request.ParametersShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetSourceId))
+            {
+                body["TargetSourceId"] = request.TargetSourceId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitEmbodiedOperatorTask",
+                Version = "2026-07-01",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitEmbodiedOperatorTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Submits a fully managed embodied operator task. Currently, <c>embodied_precheck_mc</c> (post-collection video quality check, default version <c>v1.0.0</c>) is publicly available.</description></item>
+        /// <item><description>A successful acceptance only indicates that the task has been created and a <c>TaskId</c> and an initial <c>State</c> (typically <c>accepted</c>) are returned. It does not mean that the remote execution is complete. Use <c>GetEmbodiedOperatorTask</c> to query the execution status, progress, and actual result directory.</description></item>
+        /// <item><description><c>ClientToken</c> provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns <c>409 EmbodiedOperator.IdempotencyConflict</c>.</description></item>
+        /// <item><description>The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, <c>403 EmbodiedOperator.AccessDenied</c> is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, <c>409 McOperatorProductNotOpened</c>, <c>McOperatorProductInactive</c>, or <c>EmbodiedOperator.McProductNotReady</c> is returned, respectively.</description></item>
+        /// <item><description><c>TargetSourceId</c> is only allowed for native OSS HTTPS signed videos (<c>OSS_VIDEO</c> without <c>SourceId</c>) or read-only public datasets (<c>DATASET_VERSION</c>) of <c>embodied_precheck_mc</c>. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns <c>400 InvalidParameter</c>. For the preceding two input types, if only the customer <c>OutputUri</c> is specified without <c>TargetSourceId</c>, <c>403 Forbidden</c> is returned. After <c>TargetSourceId</c> is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.</description></item>
+        /// <item><description>For a single-video quality check task (<c>OSS_VIDEO</c>), if <c>OutputUri</c> is explicitly specified, the report is written to this directory with the file name <c>&lt;TaskId&gt;.json</c>. If no directory is specified or batch input (<c>OSS_PATH</c> or <c>DATASET_VERSION</c>) is used, refer to the actual result directory returned by <c>GetEmbodiedOperatorTask</c>. <c>OutputUri</c> must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.</description></item>
+        /// <item><description>In <c>DATASET_VERSION</c> mode, if <c>VersionId</c> is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same <c>ClientToken</c> will not drift due to the release of a new version.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitEmbodiedOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitEmbodiedOperatorTaskResponse
+        /// </returns>
+        public SubmitEmbodiedOperatorTaskResponse SubmitEmbodiedOperatorTask(SubmitEmbodiedOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SubmitEmbodiedOperatorTaskWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an operator task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Submits a fully managed embodied operator task. Currently, <c>embodied_precheck_mc</c> (post-collection video quality check, default version <c>v1.0.0</c>) is publicly available.</description></item>
+        /// <item><description>A successful acceptance only indicates that the task has been created and a <c>TaskId</c> and an initial <c>State</c> (typically <c>accepted</c>) are returned. It does not mean that the remote execution is complete. Use <c>GetEmbodiedOperatorTask</c> to query the execution status, progress, and actual result directory.</description></item>
+        /// <item><description><c>ClientToken</c> provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns <c>409 EmbodiedOperator.IdempotencyConflict</c>.</description></item>
+        /// <item><description>The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, <c>403 EmbodiedOperator.AccessDenied</c> is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, <c>409 McOperatorProductNotOpened</c>, <c>McOperatorProductInactive</c>, or <c>EmbodiedOperator.McProductNotReady</c> is returned, respectively.</description></item>
+        /// <item><description><c>TargetSourceId</c> is only allowed for native OSS HTTPS signed videos (<c>OSS_VIDEO</c> without <c>SourceId</c>) or read-only public datasets (<c>DATASET_VERSION</c>) of <c>embodied_precheck_mc</c>. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns <c>400 InvalidParameter</c>. For the preceding two input types, if only the customer <c>OutputUri</c> is specified without <c>TargetSourceId</c>, <c>403 Forbidden</c> is returned. After <c>TargetSourceId</c> is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.</description></item>
+        /// <item><description>For a single-video quality check task (<c>OSS_VIDEO</c>), if <c>OutputUri</c> is explicitly specified, the report is written to this directory with the file name <c>&lt;TaskId&gt;.json</c>. If no directory is specified or batch input (<c>OSS_PATH</c> or <c>DATASET_VERSION</c>) is used, refer to the actual result directory returned by <c>GetEmbodiedOperatorTask</c>. <c>OutputUri</c> must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.</description></item>
+        /// <item><description>In <c>DATASET_VERSION</c> mode, if <c>VersionId</c> is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same <c>ClientToken</c> will not drift due to the release of a new version.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// SubmitEmbodiedOperatorTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitEmbodiedOperatorTaskResponse
+        /// </returns>
+        public async Task<SubmitEmbodiedOperatorTaskResponse> SubmitEmbodiedOperatorTaskAsync(SubmitEmbodiedOperatorTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SubmitEmbodiedOperatorTaskWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Updates the configuration of an agent.</para>
         /// </summary>
         /// 
@@ -6836,13 +7612,13 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
-        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6927,13 +7703,13 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
-        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7018,13 +7794,13 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
-        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7049,13 +7825,13 @@ namespace AlibabaCloud.SDK.Ada20260701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Supports two types of updates. Both types are protected by the <c>ExpectedRevision</c> optimistic concurrency lock:<list type="bullet">
-        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <c>FilterValues</c> or <c>CommitMessage</c> alone.</description></item>
-        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c>. Choose one of these parameters. You can also pass it with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>. After the server performs static compilation and security validation, a new version is created. The <c>Version</c> and the latest <c>Revision</c> are returned. The <c>Patch</c> parameter is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c>. Direct modification of HTML is not supported.</description></item>
+        /// <item><description>Supports two types of updates (both protected by the <c>ExpectedRevision</c> optimistic concurrency lock):<list type="bullet">
+        /// <item><description><b>Metadata-only update</b>: Pass only <c>Name</c>, <c>Title</c>, or <c>Description</c> (at least one is required). This does not create a new version or change the currently published version number. <c>FilterValues</c> or <c>CommitMessage</c> cannot be passed alone.</description></item>
+        /// <item><description><b>Content version update</b>: Pass <c>Source</c>, <c>SourceUploadId</c>, or <c>Patch</c> (choose one; can be passed along with <c>Name</c>, <c>Title</c>, <c>Description</c>, <c>FilterValues</c>, or <c>CommitMessage</c>). After static compilation and security validation on the server side, a new version is created and the <c>Version</c> and latest <c>Revision</c> are returned. <c>Patch</c> is limited to 64 KiB and only allows partial merging of <c>meta</c>, <c>filters</c>, and <c>queries</c> (direct modification of HTML is not supported).</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have the required permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
-        /// <item><description>An optimistic concurrency conflict returns a <c>409 Conflict.ResourceVersion</c> error. Call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
+        /// <item><description>Requires <c>OWNER</c> or <c>EDIT</c> permissions for the dashboard. If you do not have permissions, a <c>403 Forbidden.Dashboard</c> error is returned.</description></item>
+        /// <item><description>An optimistic concurrency conflict returns <c>409 Conflict.ResourceVersion</c>. The caller should call <c>GetDashboard</c> again to obtain the latest <c>Revision</c> and then retry.</description></item>
         /// </list>
         /// </description>
         /// 

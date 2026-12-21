@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The incremented dashboard Revision after a successful publish. Use this value as ExpectedRevision in subsequent write operations.</para>
+        /// <para>The incremented Revision of the dashboard after a successful publish. Pass this value as ExpectedRevision in subsequent write operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dash_0123456789abcdef0123456789abcdef.3</para>

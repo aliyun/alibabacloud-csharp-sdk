@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public List<ExecuteDashboardQueriesResponseBodyExecutions> Executions { get; set; }
         public class ExecuteDashboardQueriesResponseBodyExecutions : TeaModel {
             /// <summary>
-            /// <para>The query execution ID generated or reused for this submission. It is used to query the progress, read the results, or cancel the execution.</para>
+            /// <para>The query execution ID generated or reused for this submission. This ID is used to query the progress, read the results, or cancel the execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dqe_exampleOpaqueExecutionToken01</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string QueryId { get; set; }
 
             /// <summary>
-            /// <para>The status of the submission receipt. Valid values: <c>QUEUED</c> (queued for execution) and <c>REUSED</c> (reuses an existing successful result, no waiting required).</para>
+            /// <para>The status of the submission receipt. Valid values: QUEUED (queued for execution) and REUSED (reused an existing successful result, no waiting required).</para>
             /// 
             /// <b>Example:</b>
             /// <para>QUEUED</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         }
 
         /// <summary>
-        /// <para>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</para>
+        /// <para>The unique identity of this request, used for Tracing Analysis and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</para>

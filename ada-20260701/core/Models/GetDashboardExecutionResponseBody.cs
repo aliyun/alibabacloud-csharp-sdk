@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class GetDashboardExecutionResponseBody : TeaModel {
         /// <summary>
-        /// <para>This field is returned only when the execution is submitted with <c>AutoPin=true</c> (strictly read-only computation). Valid values: <c>PENDING</c>, <c>PINNED</c>, <c>SUPERSEDED</c>, and <c>FAILED</c>.</para>
+        /// <para>This parameter is returned only when the execution is submitted with <c>AutoPin=true</c> (strictly read-only computation). Valid values: <c>PENDING</c>, <c>PINNED</c>, <c>SUPERSEDED</c>, and <c>FAILED</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PINNED</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string AutoPinStatus { get; set; }
 
         /// <summary>
-        /// <para>The latest time by which the execution is allowed to complete (UNIX timestamp, in milliseconds). If the execution is not completed within the timeout period, the status is <c>EXPIRED</c>.</para>
+        /// <para>The latest time by which the execution must be completed. The value is a UNIX timestamp in milliseconds. If the execution is not completed within this time limit, the status is <c>EXPIRED</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1795140540000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public long? DeadlineAt { get; set; }
 
         /// <summary>
-        /// <para>The error details when the execution fails, is cancelled, or times out. This field is empty or not returned when no error occurs.</para>
+        /// <para>The error details when the execution fails, is canceled, or times out. This parameter is empty or not returned if no error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Code&quot;:&quot;EXECUTION_EXPIRED&quot;,&quot;Message&quot;:&quot;Dashboard Result execution deadline exceeded; run again to create a new Result&quot;,&quot;Retryable&quot;:false}</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the error is a retryable fault. A value of <c>true</c> indicates that the error is retryable. A value of <c>false</c> indicates that the query or configuration must be corrected.</para>
+            /// <para>Indicates whether the error is a retryable fault. A value of <c>true</c> indicates that the error is retryable. A value of <c>false</c> indicates that you must modify the query or configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public bool? Retryable { get; set; }
 
             /// <summary>
-            /// <para>The raw error code from the upstream.</para>
+            /// <para>The raw error code from the upstream service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CONNECTOR_QUERY_TIMEOUT</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string ExecutionId { get; set; }
 
         /// <summary>
-        /// <para>The time when the execution reaches a terminal state (UNIX timestamp, in milliseconds). This field is empty or not returned if the execution is not completed.</para>
+        /// <para>The time when the execution reaches a terminal state. The value is a UNIX timestamp in milliseconds. This parameter is empty or not returned if the execution is not completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1795140270000</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public long? FinishedAt { get; set; }
 
         /// <summary>
-        /// <para>The time when the execution record is created (UNIX timestamp, in milliseconds).</para>
+        /// <para>The time when the execution record was created. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1795140240000</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public long? GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The logical query ID corresponding to the execution.</para>
+        /// <para>The ID of the logical query that corresponds to the execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>q_revenue_daily</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string QueryId { get; set; }
 
         /// <summary>
-        /// <para>The unique identity of the request, which is used for Tracing Analysis and troubleshooting.</para>
+        /// <para>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The dashboard version number specified when the execution is submitted.</para>
+        /// <para>The dashboard version number specified when the execution was submitted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

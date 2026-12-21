@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string DashboardId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the current <c>Revision</c> of the dashboard for optimistic locking validation. If the value does not match, a <c>409 Conflict.ResourceVersion</c> error is returned.</para>
+        /// <para>Specifies the current <c>Revision</c> of the dashboard for optimistic lock verification. If the value does not match, a <c>409 Conflict.ResourceVersion</c> error is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

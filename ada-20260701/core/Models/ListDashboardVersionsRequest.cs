@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned from the previous page. This opaque token is used to retrieve earlier versions. Do not specify this parameter when querying the first page.</para>
+        /// <para>The <c>NextToken</c> (opaque pagination token) returned from the previous page, used to retrieve earlier versions. Do not pass this parameter when querying the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJrIjoidmVyc2lvbnMifQ.0123456789abcdef012345</para>

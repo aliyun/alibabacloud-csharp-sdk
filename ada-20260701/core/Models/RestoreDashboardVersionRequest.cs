@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string DashboardVersion { get; set; }
 
         /// <summary>
-        /// <para>The current <c>Revision</c> of the dashboard, passed as is for optimistic locking verification. If the value does not match, a <c>409 Conflict.ResourceVersion</c> error is returned.</para>
+        /// <para>The current <c>Revision</c> of the dashboard, which is passed as-is for optimistic locking validation. If the value does not match, a <c>409 Conflict.ResourceVersion</c> error is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

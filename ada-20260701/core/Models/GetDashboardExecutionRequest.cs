@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string DashboardId { get; set; }
 
         /// <summary>
-        /// <para>The query execution ID returned by <c>ExecuteDashboardQueries</c>.</para>
+        /// <para>The ID of the query execution returned by <c>ExecuteDashboardQueries</c>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

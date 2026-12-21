@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
 {
     public class GetDashboardResponseBody : TeaModel {
         /// <summary>
-        /// <para>The change origin.</para>
+        /// <para>The source of the change.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MANUAL</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string CommitMessage { get; set; }
 
         /// <summary>
-        /// <para>The secure runtime payload compiled by the server, which is returned when <c>IncludeContent</c> is set to <c>true</c>. It includes the <c>htmlSource</c> object, validated insight snippets, and <c>contentHash</c>. For the specific structure, refer to the supplementary description of response parameters.</para>
+        /// <para>The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;protocolVersion&quot;:1,&quot;contentHash&quot;:&quot;0123456789abcdef&quot;,&quot;htmlSource&quot;:{&quot;html&quot;:&quot;<!doctype html><html><head><title>Dashboard</title>&lt;script src=&quot;<a href="https://cdn.tailwindcss.com%5C%22%3E">https://cdn.tailwindcss.com\&quot;&gt;</a></script></head><body>&lt;main data-ada-node-id=&quot;root&quot;&gt;<h1>Revenue Overview Dashboard</h1></main></body></html>&quot;,&quot;queries&quot;:{&quot;q_revenue_daily&quot;:{&quot;queryId&quot;:&quot;q_revenue_daily&quot;,&quot;allowedFields&quot;:[&quot;dt&quot;,&quot;revenue&quot;]}}}}</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The dashboard metadata object, including the current permission level and the concurrency control version number <c>Revision</c>.</para>
+        /// <para>The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}</para>
+        /// <para>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays the daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}</para>
         /// </summary>
         [NameInMap("Dashboard")]
         [Validation(Required=false)]
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string DashboardId { get; set; }
 
             /// <summary>
-            /// <para>The description of the dashboard. The maximum length is 2,000 characters. If not set, an empty string is returned.</para>
+            /// <para>The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Displays daily revenue and order trends for core channels</para>
+            /// <para>Displays the daily revenue and order trends for core channels</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public long? GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The latest saved version number of the dashboard. It monotonically increases starting from 1.</para>
+            /// <para>The latest saved version number of the dashboard. The version number monotonically increases starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The permission level of the current caller for the dashboard. Valid values: <c>OWNER</c> (owner, including the override permission of the Alibaba Cloud account administrator), <c>EDIT</c> (editable), and <c>READ</c> (read-only).</para>
+            /// <para>The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).</para>
             /// 
             /// <b>Example:</b>
             /// <para>OWNER</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string PublishedVersion { get; set; }
 
             /// <summary>
-            /// <para>The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to <c>ExpectedRevision</c> when performing subsequent write operations.</para>
+            /// <para>The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dash_0123456789abcdef0123456789abcdef.2</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
             public string Revision { get; set; }
 
             /// <summary>
-            /// <para>The display title of the dashboard, which is 1 to 128 characters in length.</para>
+            /// <para>The display title of the dashboard. It must be 1 to 128 characters in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Revenue Overview Dashboard</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string Filters { get; set; }
 
         /// <summary>
-        /// <para>The version creation time.</para>
+        /// <para>The time when the version was created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1795140000000</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string InsightSlots { get; set; }
 
         /// <summary>
-        /// <para>The current permission level.</para>
+        /// <para>The current permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OWNER</para>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.Ada20260701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The restored source version number.</para>
+        /// <para>The source version number for the restoration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
