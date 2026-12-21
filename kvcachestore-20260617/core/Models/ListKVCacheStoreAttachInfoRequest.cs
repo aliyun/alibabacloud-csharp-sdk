@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
 {
     public class ListKVCacheStoreAttachInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The list of KvcsIds of the KVCacheStores to query. You can specify up to 100 KvcsIds.</para>
+        /// <para>The compute instance ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>i-dhag651dsda</para>
+        /// </summary>
+        [NameInMap("InstanceId")]
+        [Validation(Required=false)]
+        public string InstanceId { get; set; }
+
+        /// <summary>
+        /// <para>The list of KVCacheStore KvcsIds to query. You can specify up to 100 IDs.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("KvcsIds")]
@@ -29,7 +39,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public long? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.</para>
+        /// <para>The query token. Set the value to the NextToken value returned in the last call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>your-client-token</para>
@@ -39,7 +49,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number for paging. This parameter is used together with PageSize for a paged query. If the specified page number exceeds the total number of pages, the last page is returned.</para>
+        /// <para>The page number for paging. This parameter is used together with PageSize. If the specified page number exceeds the total number of pages, the last page is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>
@@ -49,7 +59,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The settings for the number of entries per page for paging in a paged query.</para>
+        /// <para>The settings for the number of entries per page in paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -59,7 +69,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID, such as cn-hangzhou.</para>
+        /// <para>The region ID. Example: cn-hangzhou.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -70,7 +80,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the compute-side VSC. If you specify this parameter, the mount records are filtered by the specified VSC.</para>
+        /// <para>The compute-side VSC ID. If you specify this parameter, the mount records are filtered by the specified VSC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vsc-dhag651dsda</para>

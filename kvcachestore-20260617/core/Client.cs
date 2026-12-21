@@ -1167,7 +1167,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.</para>
+        /// <para>This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.</para>
         /// <list type="bullet">
         /// <item><description>A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.</description></item>
         /// <item><description>This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.</description></item>
@@ -1189,6 +1189,10 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KvcsIds))
             {
                 query["KvcsIds"] = request.KvcsIds;
@@ -1243,7 +1247,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.</para>
+        /// <para>This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.</para>
         /// <list type="bullet">
         /// <item><description>A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.</description></item>
         /// <item><description>This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.</description></item>
@@ -1265,6 +1269,10 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KvcsIds))
             {
                 query["KvcsIds"] = request.KvcsIds;
@@ -1319,7 +1327,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.</para>
+        /// <para>This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.</para>
         /// <list type="bullet">
         /// <item><description>A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.</description></item>
         /// <item><description>This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.</description></item>
@@ -1347,7 +1355,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.</para>
+        /// <para>This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.</para>
         /// <list type="bullet">
         /// <item><description>A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.</description></item>
         /// <item><description>This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.</description></item>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public List<ListKVCacheStoreAttachInfoResponseBodyAttachInfos> AttachInfos { get; set; }
         public class ListKVCacheStoreAttachInfoResponseBodyAttachInfos : TeaModel {
             /// <summary>
-            /// <para>The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.</para>
+            /// <para>The time of the last mount operation. The time follows the ISO 8601 standard. If the instance is not mounted, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-06-20T08:30:00Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
             public long? Capacity { get; set; }
 
             /// <summary>
-            /// <para>The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.</para>
+            /// <para>The NVMe controller SN. This parameter is returned only when protocol is set to nvme.</para>
             /// 
             /// <b>Example:</b>
             /// <para>kvaaaaaaaaaaaaaaaa</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
             public string MountPointId { get; set; }
 
             /// <summary>
-            /// <para>The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.</para>
+            /// <para>The NGUID of the NVMe channel device. This parameter is returned only when protocol is set to nvme.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00000000-0000-0000-0000-000000000001</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.</para>
+            /// <para>The mount status. Valid values: Attaching, Attached, and Detaching. The record is deleted and not returned after the unmount operation is completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Attached</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The ID of the compute-side VSC.</para>
+            /// <para>The compute-side VSC ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsc-001</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         }
 
         /// <summary>
-        /// <para>The query token, which is used to query the next batch of data.</para>
+        /// <para>The query token. This token is used to query the next batch of data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAARbaCuN6hiD08qrLdwJ9Fh3NUkN7qf+fcWj7joK8M6tU</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Kvcachestore20260617.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned for paging in a paged query.</para>
+        /// <para>The total number of entries returned for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
