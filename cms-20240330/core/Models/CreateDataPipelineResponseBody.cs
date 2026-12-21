@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public CreateDataPipelineResponseBodyPipeline Pipeline { get; set; }
         public class CreateDataPipelineResponseBodyPipeline : TeaModel {
             /// <summary>
-            /// <para>The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.</para>
+            /// <para>The creation time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:00:00Z.</para>
             /// <para>This parameter is required.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<CreateDataPipelineResponseBodyPipelineOutputs> Outputs { get; set; }
             public class CreateDataPipelineResponseBodyPipelineOutputs : TeaModel {
                 /// <summary>
-                /// <para>The name of the output.</para>
+                /// <para>The output name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>checkout_route</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public List<CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules> Rules { get; set; }
                         public class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules : TeaModel {
                             /// <summary>
-                            /// <para>The length of the prefix to retain.</para>
+                            /// <para>The length of the retained prefix.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                             public int? KeepPrefix { get; set; }
 
                             /// <summary>
-                            /// <para>The length of the suffix to retain.</para>
+                            /// <para>The length of the retained suffix.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>2</para>
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget Target { get; set; }
                         public class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget : TeaModel {
                             /// <summary>
-                            /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                            /// <para>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>target-license-key</para>
@@ -431,7 +431,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                             public string RegionId { get; set; }
 
                             /// <summary>
-                            /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                            /// <para>The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1234567890123456</para>
@@ -604,7 +604,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<CreateDataPipelineResponseBodyPipelineProcessorsConfigRules> Rules { get; set; }
                     public class CreateDataPipelineResponseBodyPipelineProcessorsConfigRules : TeaModel {
                         /// <summary>
-                        /// <para>The length of the prefix to retain.</para>
+                        /// <para>The length of the retained prefix.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -614,7 +614,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public int? KeepPrefix { get; set; }
 
                         /// <summary>
-                        /// <para>The length of the suffix to retain.</para>
+                        /// <para>The length of the retained suffix.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -834,7 +834,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget Target { get; set; }
                     public class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget : TeaModel {
                         /// <summary>
-                        /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                        /// <para>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>target-license-key</para>
@@ -854,7 +854,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string RegionId { get; set; }
 
                         /// <summary>
-                        /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                        /// <para>The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1234567890123456</para>
@@ -1067,7 +1067,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string StatusMessage { get; set; }
 
             /// <summary>
-            /// <para>The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.</para>
+            /// <para>The update time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:10:00Z.</para>
             /// <para>This parameter is required.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 

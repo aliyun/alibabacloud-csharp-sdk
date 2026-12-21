@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public Dictionary<string, object> MetaKeys { get; set; }
 
         /// <summary>
-        /// <para>The type of the dictionary to query. Valid values: <c>exception</c> (exception), <c>exceptionType</c> (exception type), <c>exceptionMessage</c> (exception message), <c>sql</c> (SQL), and <c>api</c> (API).</para>
+        /// <para>The type of the dictionary to query. Valid values: <c>exception</c> (exception), <c>exceptionType</c> (exception type), <c>exceptionMessage</c> (exception message), <c>sql</c> (SQL statement), and <c>api</c> (API operation).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? IsDirectory { get; set; }
 
             /// <summary>
-            /// <para>The last modification time of the current artifact entry.</para>
+            /// <para>The last modified time of the current artifact entry.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-04-30T16:03:54Z</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results used in this paging query.</para>
+        /// <para>The maximum number of results used in this paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

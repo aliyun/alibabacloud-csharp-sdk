@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<PreviewDataPipelineRequestOutputsProcessorsConfigRules> Rules { get; set; }
                     public class PreviewDataPipelineRequestOutputsProcessorsConfigRules : TeaModel {
                         /// <summary>
-                        /// <para>The length of the retained prefix.</para>
+                        /// <para>The length of the prefix to retain.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public int? KeepPrefix { get; set; }
 
                         /// <summary>
-                        /// <para>The length of the retained suffix.</para>
+                        /// <para>The length of the suffix to retain.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string Mode { get; set; }
 
                         /// <summary>
-                        /// <para>The built-in sensitive types.</para>
+                        /// <para>The built-in sensitive data types.</para>
                         /// </summary>
                         [NameInMap("types")]
                         [Validation(Required=false)]
@@ -400,7 +400,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public PreviewDataPipelineRequestOutputsProcessorsConfigTarget Target { get; set; }
                     public class PreviewDataPipelineRequestOutputsProcessorsConfigTarget : TeaModel {
                         /// <summary>
-                        /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                        /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>target-license-key</para>
@@ -591,7 +591,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<PreviewDataPipelineRequestProcessorsConfigRules> Rules { get; set; }
                 public class PreviewDataPipelineRequestProcessorsConfigRules : TeaModel {
                     /// <summary>
-                    /// <para>The length of the retained prefix.</para>
+                    /// <para>The length of the prefix to retain.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -601,7 +601,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public int? KeepPrefix { get; set; }
 
                     /// <summary>
-                    /// <para>The length of the retained suffix.</para>
+                    /// <para>The length of the suffix to retain.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -638,7 +638,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Mode { get; set; }
 
                     /// <summary>
-                    /// <para>The built-in sensitive types.</para>
+                    /// <para>The built-in sensitive data types.</para>
                     /// </summary>
                     [NameInMap("types")]
                     [Validation(Required=false)]
@@ -821,7 +821,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public PreviewDataPipelineRequestProcessorsConfigTarget Target { get; set; }
                 public class PreviewDataPipelineRequestProcessorsConfigTarget : TeaModel {
                     /// <summary>
-                    /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                    /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>target-license-key</para>

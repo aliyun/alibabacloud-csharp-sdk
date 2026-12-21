@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>The scope of pipeline processing.</para>
+                    /// <para>The effective scope of pipeline processing.</para>
                     /// </summary>
                     [NameInMap("scope")]
                     [Validation(Required=false)]
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                             }
 
                             /// <summary>
-                            /// <para>The match type.</para>
+                            /// <para>The matching method.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>EXACT</para>
@@ -305,14 +305,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         }
 
                         /// <summary>
-                        /// <para>The scope of the metric name.</para>
+                        /// <para>The scope of metric names.</para>
                         /// </summary>
                         [NameInMap("metricName")]
                         [Validation(Required=false)]
                         public UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName MetricName { get; set; }
                         public class UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName : TeaModel {
                             /// <summary>
-                            /// <para>The match type.</para>
+                            /// <para>The matching method.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>EXACT</para>
@@ -341,7 +341,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public UpdateDataPipelineRequestOutputsProcessorsConfigScopeServiceName ServiceName { get; set; }
                         public class UpdateDataPipelineRequestOutputsProcessorsConfigScopeServiceName : TeaModel {
                             /// <summary>
-                            /// <para>The match type.</para>
+                            /// <para>The matching method.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>GLOB</para>
@@ -400,7 +400,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public UpdateDataPipelineRequestOutputsProcessorsConfigTarget Target { get; set; }
                     public class UpdateDataPipelineRequestOutputsProcessorsConfigTarget : TeaModel {
                         /// <summary>
-                        /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                        /// <para>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>target-license-key</para>
@@ -410,7 +410,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string LicenseKey { get; set; }
 
                         /// <summary>
-                        /// <para>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</para>
+                        /// <para>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>cn-beijing</para>
@@ -420,7 +420,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string RegionId { get; set; }
 
                         /// <summary>
-                        /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                        /// <para>The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1234567890123456</para>
@@ -697,7 +697,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         }
 
                         /// <summary>
-                        /// <para>The match type.</para>
+                        /// <para>The matching method.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>GLOB</para>
@@ -716,14 +716,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>The scope of the metric name.</para>
+                    /// <para>The scope of metric names.</para>
                     /// </summary>
                     [NameInMap("metricName")]
                     [Validation(Required=false)]
                     public UpdateDataPipelineRequestProcessorsConfigScopeMetricName MetricName { get; set; }
                     public class UpdateDataPipelineRequestProcessorsConfigScopeMetricName : TeaModel {
                         /// <summary>
-                        /// <para>The match type.</para>
+                        /// <para>The matching method.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>EXACT</para>
@@ -752,7 +752,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public UpdateDataPipelineRequestProcessorsConfigScopeServiceName ServiceName { get; set; }
                     public class UpdateDataPipelineRequestProcessorsConfigScopeServiceName : TeaModel {
                         /// <summary>
-                        /// <para>The match type.</para>
+                        /// <para>The matching method.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>EXACT</para>
@@ -811,7 +811,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public UpdateDataPipelineRequestProcessorsConfigTarget Target { get; set; }
                 public class UpdateDataPipelineRequestProcessorsConfigTarget : TeaModel {
                     /// <summary>
-                    /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                    /// <para>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>target-license-key</para>
@@ -821,7 +821,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string LicenseKey { get; set; }
 
                     /// <summary>
-                    /// <para>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</para>
+                    /// <para>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-beijing</para>
@@ -831,7 +831,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                    /// <para>The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1234567890123456</para>
@@ -877,7 +877,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The output destination.</para>
+        /// <para>The output destinations.</para>
         /// </summary>
         [NameInMap("sinks")]
         [Validation(Required=false)]
@@ -957,7 +957,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string RunMode { get; set; }
 
                 /// <summary>
-                /// <para>The read start point.</para>
+                /// <para>The start position.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>latest</para>

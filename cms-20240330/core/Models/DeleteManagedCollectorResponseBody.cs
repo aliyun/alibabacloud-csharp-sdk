@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string CollectorId { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request, used to locate server-side requests and troubleshoot issues.</para>
+        /// <para>The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.</para>
+        /// <para>The revision number of the instance, which indicates the instance change revision accepted by the control plane. When you update the instance, pass the current value obtained from the query to expectedVersion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,16 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? Revision { get; set; }
 
         /// <summary>
-        /// <para>Instance status of the instance. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Creating: The instance is being created.</description></item>
-        /// <item><description>Running: The instance is running.</description></item>
-        /// <item><description>Updating: The instance is being updated.</description></item>
-        /// <item><description>Failed: The instance failed.</description></item>
-        /// <item><description>Deleting: The instance is being deleted.</description></item>
-        /// <item><description>Deleted: The instance is deleted.
-        /// Instance status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</description></item>
-        /// </list>
+        /// <para>Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after the operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Deleting</para>

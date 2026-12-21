@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdateManagedCollectorRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token, which is required for create and update requests that are not dry runs. The token must be 1 to 64 printable ASCII characters in length. Use the original value when you retry the same request, and use a new value for different configuration changes.</para>
+        /// <para>The idempotency token. It is required for create and update requests that are not dry runs. The length is 1 to 64 printable ASCII characters. Use the original value when retrying the same request, and use a new value for different configuration changes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>collector-create-20261210-001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When you switch versions, submit the complete configYaml that matches the target version at the same time.</para>
+        /// <para>The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.165.0</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string CollectorVersion { get; set; }
 
         /// <summary>
-        /// <para>The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</para>
+        /// <para>The complete native YAML string used by this version of the Collector. The UTF-8 encoded size must not exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ConfigYaml { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a control plane dry run. If you set this parameter to true, only the dry run result is returned, and no instance is created or updated. If you set this parameter to false, the actual changes are processed. Default value: false.</para>
+        /// <para>Specifies whether to perform a control plane dry run only. A value of true returns only the dry run results without creating or updating the instance. A value of false accepts the actual changes. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. The update request is rejected if the revision does not match.</para>
+        /// <para>The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. If the revision does not match, the current update is not accepted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? ExpectedVersion { get; set; }
 
         /// <summary>
-        /// <para>The set of enabled OTLP receiver protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.</para>
+        /// <para>The set of enabled OTLP receiving protocols. It can include grpc and http, which correspond to ports 4317 and 4318, respectively.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;grpc&quot;, &quot;http&quot;]</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> Protocols { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to restore the previous running configuration. If you set this parameter to true, do not submit new values for collectorVersion, configYaml, protocols, or tlsSecretRef at the same time. Default value: false.</para>
+        /// <para>Specifies whether to restore the previous running configuration. If set to true, do not submit it together with new values for collectorVersion, configYaml, protocols, or tlsSecretRef. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? RestorePrevious { get; set; }
 
         /// <summary>
-        /// <para>The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.</para>
+        /// <para>The configurations or results of delivering Collector self-monitoring logs and metrics to the customer&quot;s Simple Log Service (SLS) project.</para>
         /// </summary>
         [NameInMap("telemetry")]
         [Validation(Required=false)]
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Project { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the destination SLS project for self-monitoring. This value must be consistent with the actual region of the specified project.</para>
+            /// <para>The region ID of the destination SLS project for self-monitoring. It must be consistent with the actual region of the specified project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>

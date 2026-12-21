@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ListManagedCollectorRuntimeVersionsRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of versions to return on the current page. Default value: 20. If the value is 0, the default value is used. If the value is greater than 100, a maximum of 100 versions are returned.</para>
+        /// <para>The maximum number of versions to return on the current page. Default value: 20. If you set this parameter to 0, the default value is used. If you set this parameter to a value greater than 100, a maximum of 100 versions are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

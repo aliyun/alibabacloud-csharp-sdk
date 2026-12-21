@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CreateManagedCollectorRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token. This parameter is required for create and update requests that are not dry runs. The token must be 1 to 64 characters in length and can contain only printable ASCII characters. Use the same token when you retry the same request, and use a new token for different configuration changes.</para>
+        /// <para>The idempotency token. It is required for create and update requests that are not dry runs. The length must be 1 to 64 visible ASCII characters. Use the original value when retrying the same request, and use a new value for different configuration changes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>collector-create-20261210-001</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <summary>
         /// <para>Specifies whether to perform only a control plane dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Only the dry run result is returned. The instance is not created or updated.</description></item>
-        /// <item><description>false: The actual changes are processed.
+        /// <item><description>true: Returns only the dry run result without creating or updating the instance.</description></item>
+        /// <item><description>false: Processes the actual changes.
         /// Default value: false.</description></item>
         /// </list>
         /// 
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public CreateManagedCollectorRequestSpec Spec { get; set; }
         public class CreateManagedCollectorRequestSpec : TeaModel {
             /// <summary>
-            /// <para>The open source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.</para>
+            /// <para>The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.165.0</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string CollectorVersion { get; set; }
 
             /// <summary>
-            /// <para>The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB in size. The OTLP receiver protocol must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</para>
+            /// <para>The complete native YAML string used by this version of the Collector. The UTF-8 encoded size must not exceed 256 KiB. The OTLP receiver protocol must match the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</para>
@@ -72,14 +72,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ConfigYaml { get; set; }
 
             /// <summary>
-            /// <para>The customer VPC, vSwitch, security group, OTLP receiver protocols, and TLS credential references used by the instance.</para>
+            /// <para>The customer VPC, vSwitch, security group, OTLP receiving protocols, and TLS credential references used by the instance.</para>
             /// </summary>
             [NameInMap("network")]
             [Validation(Required=false)]
             public CreateManagedCollectorRequestSpecNetwork Network { get; set; }
             public class CreateManagedCollectorRequestSpecNetwork : TeaModel {
                 /// <summary>
-                /// <para>The set of enabled OTLP receiver protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.</para>
+                /// <para>The set of enabled OTLP receiving protocols. It can include grpc and http, which correspond to ports 4317 and 4318, respectively.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;grpc&quot;, &quot;http&quot;]</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<string> Protocols { get; set; }
 
                 /// <summary>
-                /// <para>The resource specifications for running the Collector. Currently, only standard is supported. If this parameter is omitted, the platform standard specifications are used.</para>
+                /// <para>The resource specifications for running the Collector. Currently, standard is supported. If omitted, the platform standard specifications are used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>standard</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string ResourceProfile { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the security group in the customer VPC. The security group must belong to the specified vpcId. Configure appropriate network rules based on the receiver protocols and access sources.</para>
+                /// <para>The ID of the security group in the customer VPC. It must belong to the specified vpcId, and the corresponding network rules must be configured based on the receiving protocols and access sources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-uf6abcdefghijklmnopqr</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string TlsSecretRef { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the vSwitch in the customer VPC. The vSwitch is used to allocate the IP address of the elastic network interface (ENI) that connects to the customer network. The vSwitch must belong to the specified vpcId.</para>
+                /// <para>The ID of the vSwitch in the customer VPC, which is used to allocate the elastic network interface (ENI) address for accessing the customer network. It must belong to the specified vpcId.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-uf6abcdefghijklmnopqr</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string VSwitchId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the customer VPC. The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the instance region.</para>
+                /// <para>The ID of the customer VPC. It must belong to the same VPC as the vSwitch and security group, and the region must match the instance region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-uf6abcdefghijklmnopqr</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.</para>
+        /// <para>The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.</para>
         /// </summary>
         [NameInMap("telemetry")]
         [Validation(Required=false)]
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Project { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the destination SLS project for self-monitoring. The region ID must be the same as the actual region of the specified project.</para>
+            /// <para>The region ID of the destination SLS project for self-monitoring. It must match the actual region of the specified project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>

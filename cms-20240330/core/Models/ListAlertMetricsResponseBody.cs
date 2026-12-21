@@ -146,10 +146,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The extended properties related to business scenarios:</para>
+            /// <para>Contains extended properties related to business scenarios:</para>
             /// <list type="bullet">
-            /// <item><description>previewPromContent: Used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.</description></item>
-            /// <item><description>previewPromLabel: Used to generate label filter options in the preview chart.</description></item>
+            /// <item><description>previewPromContent: used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.</description></item>
+            /// <item><description>previewPromLabel: used to generate label filter options in the preview chart.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -177,10 +177,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Group { get; set; }
 
             /// <summary>
-            /// <para>The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level.</para>
-            /// <list type="bullet">
-            /// <item><description>If a parameter value references other parameters, the referenced parameters must be defined first.</description></item>
-            /// </list>
+            /// <para>The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.</para>
             /// </summary>
             [NameInMap("params")]
             [Validation(Required=false)]
@@ -209,7 +206,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results to return.</para>
+        /// <para>The maximum number of results returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

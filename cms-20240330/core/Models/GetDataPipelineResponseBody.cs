@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public GetDataPipelineResponseBodyPipeline Pipeline { get; set; }
         public class GetDataPipelineResponseBodyPipeline : TeaModel {
             /// <summary>
-            /// <para>The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.</para>
+            /// <para>The creation time in UTC format compliant with ISO 8601, such as 2026-08-10T05:00:00Z.</para>
             /// <para>This parameter is required.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 
@@ -411,7 +411,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget Target { get; set; }
                         public class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget : TeaModel {
                             /// <summary>
-                            /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.</para>
+                            /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>target-license-key</para>
@@ -431,7 +431,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                             public string RegionId { get; set; }
 
                             /// <summary>
-                            /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.</para>
+                            /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1234567890123456</para>
@@ -660,7 +660,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>The effective scope of the pipeline processing.</para>
+                    /// <para>The effective scope of pipeline processing.</para>
                     /// </summary>
                     [NameInMap("scope")]
                     [Validation(Required=false)]
@@ -834,7 +834,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public GetDataPipelineResponseBodyPipelineProcessorsConfigTarget Target { get; set; }
                     public class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget : TeaModel {
                         /// <summary>
-                        /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.</para>
+                        /// <para>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>target-license-key</para>
@@ -854,7 +854,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string RegionId { get; set; }
 
                         /// <summary>
-                        /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.</para>
+                        /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1234567890123456</para>
@@ -911,7 +911,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string SignalType { get; set; }
 
             /// <summary>
-            /// <para>The output destinations.</para>
+            /// <para>The output destination.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("sinks")]
@@ -1067,7 +1067,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string StatusMessage { get; set; }
 
             /// <summary>
-            /// <para>The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.</para>
+            /// <para>The update time in UTC format compliant with ISO 8601, such as 2026-08-10T05:10:00Z.</para>
             /// <para>This parameter is required.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
             /// 

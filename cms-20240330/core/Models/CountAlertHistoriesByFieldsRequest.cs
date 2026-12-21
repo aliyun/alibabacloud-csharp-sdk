@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CountAlertHistoriesByFieldsRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the alert rule used to filter the alert history.</para>
+        /// <para>The ID of the alert rule used to filter alert history records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rule-abc123</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AlertRuleId { get; set; }
 
         /// <summary>
-        /// <para>The business source, such as CI--CloudInsight.</para>
+        /// <para>The business source, such as CI for CloudInsight.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> FieldList { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the alert object.</para>
+        /// <para>The unique identifier of the alerted object.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp1234567890abcdef</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public AlertRuleLabelFilter LabelFilter { get; set; }
 
         /// <summary>
-        /// <para>The latest alert level of the alert record.</para>
+        /// <para>The latest alert level of the alert history records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WARNING</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string LatestLevel { get; set; }
 
         /// <summary>
-        /// <para>The maximum alert level of the alert record.</para>
+        /// <para>The maximum alert level of the alert history records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CRITICAL</para>
@@ -85,18 +85,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string MaxLevel { get; set; }
 
         /// <summary>
-        /// <para>Filters the alert rule list. Only rules that contain at least one notification recipient specified in notifyTargets are included in the result list.</para>
+        /// <para>The notification filter used to filter the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.</para>
         /// </summary>
         [NameInMap("notificationFilter")]
         [Validation(Required=false)]
         public AlertRuleNotificationFilter NotificationFilter { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to filter the alert history by the global monitoring scope. Valid values:</para>
+        /// <para>Specifies whether to filter alert history records based on the global monitoring scope. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Counts only the alert history within the global monitoring scope and ignores observeResourceInstanceId.</description></item>
-        /// <item><description>false: Filters by instance. You must also specify observeResourceInstanceId.
-        /// You must explicitly specify this parameter when specifying an instance ID.</description></item>
+        /// <item><description>true: Counts only alert history records within the global monitoring scope and ignores observeResourceInstanceId.</description></item>
+        /// <item><description>false: Filters by instance. You must also specify observeResourceInstanceId. When you specify an instance ID, you must explicitly pass this parameter.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("observeResourceGlobalScope")]
@@ -104,7 +103,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? ObserveResourceGlobalScope { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the resource instances used to filter the alert history. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the alert history is filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.</para>
+        /// <para>The IDs of the resource instances used to filter alert history records. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the records are filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demoapp123@demo</para>
@@ -114,7 +113,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The observable resource type used to filter the alert history. For example, apm.service indicates the application monitoring service.</para>
+        /// <para>The type of the observable resource used to filter alert history records. For example, apm.service indicates the application monitoring service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apm.service</para>
@@ -124,7 +123,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceType { get; set; }
 
         /// <summary>
-        /// <para>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 30 days ago.</para>
+        /// <para>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is 30 days ago.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1739866071668</para>
@@ -134,7 +133,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? StartTimeFrom { get; set; }
 
         /// <summary>
-        /// <para>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.</para>
+        /// <para>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1739866071668</para>
@@ -144,7 +143,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? StartTimeTo { get; set; }
 
         /// <summary>
-        /// <para>The status used to filter the alert history.</para>
+        /// <para>The status used to filter alert history records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ALARM</para>

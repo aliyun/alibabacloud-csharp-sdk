@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdateTransformerSortIdRequest : TeaModel {
         /// <summary>
-        /// <para>The execution sort order.</para>
+        /// <para>The execution sort ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -722,7 +722,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Counts the number of alert history records grouped by field values.</para>
+        /// <para>Counts the number of alert history records grouped by specified field values.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -842,7 +842,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Counts the number of alert history records grouped by field values.</para>
+        /// <para>Counts the number of alert history records grouped by specified field values.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -962,7 +962,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Counts the number of alert history records grouped by field values.</para>
+        /// <para>Counts the number of alert history records grouped by specified field values.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -981,7 +981,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Counts the number of alert history records grouped by field values.</para>
+        /// <para>Counts the number of alert history records grouped by specified field values.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1698,6 +1698,158 @@ namespace AlibabaCloud.SDK.Cms20240330
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await CreateAlertActionWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an integration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation creates an event integration.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAlertEventIntegrationPolicyRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertEventIntegrationPolicyResponse
+        /// </returns>
+        public CreateAlertEventIntegrationPolicyResponse CreateAlertEventIntegrationPolicyWithOptions(CreateAlertEventIntegrationPolicyRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Workspace))
+            {
+                query["workspace"] = request.Workspace;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(request.Body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAlertEventIntegrationPolicy",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertEventIntegrationPolicies",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAlertEventIntegrationPolicyResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an integration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation creates an event integration.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAlertEventIntegrationPolicyRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertEventIntegrationPolicyResponse
+        /// </returns>
+        public async Task<CreateAlertEventIntegrationPolicyResponse> CreateAlertEventIntegrationPolicyWithOptionsAsync(CreateAlertEventIntegrationPolicyRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Workspace))
+            {
+                query["workspace"] = request.Workspace;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(request.Body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAlertEventIntegrationPolicy",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/alertEventIntegrationPolicies",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAlertEventIntegrationPolicyResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an integration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation creates an event integration.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAlertEventIntegrationPolicyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertEventIntegrationPolicyResponse
+        /// </returns>
+        public CreateAlertEventIntegrationPolicyResponse CreateAlertEventIntegrationPolicy(CreateAlertEventIntegrationPolicyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateAlertEventIntegrationPolicyWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an integration.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation creates an event integration.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAlertEventIntegrationPolicyRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAlertEventIntegrationPolicyResponse
+        /// </returns>
+        public async Task<CreateAlertEventIntegrationPolicyResponse> CreateAlertEventIntegrationPolicyAsync(CreateAlertEventIntegrationPolicyRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateAlertEventIntegrationPolicyWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -9446,12 +9598,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DataPipeline.</para>
+        /// <para>Deletes a data pipeline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a data pipeline from a specified workspace.</para>
+        /// <para>Deletes a data pipeline in a specified workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9491,12 +9643,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DataPipeline.</para>
+        /// <para>Deletes a data pipeline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a data pipeline from a specified workspace.</para>
+        /// <para>Deletes a data pipeline in a specified workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9536,12 +9688,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DataPipeline.</para>
+        /// <para>Deletes a data pipeline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a data pipeline from a specified workspace.</para>
+        /// <para>Deletes a data pipeline in a specified workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9560,12 +9712,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a DataPipeline.</para>
+        /// <para>Deletes a data pipeline.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes a data pipeline from a specified workspace.</para>
+        /// <para>Deletes a data pipeline in a specified workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10096,12 +10248,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// <para>Deletes an architecture document from the entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10141,12 +10293,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// <para>Deletes an architecture document from the entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10186,12 +10338,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// <para>Deletes an architecture document from the entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10210,12 +10362,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an architecture document from the entity portrait.</para>
+        /// <para>Deletes an architecture document from the entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10632,12 +10784,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10677,12 +10829,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10722,12 +10874,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10746,12 +10898,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</para>
+        /// <para>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11992,7 +12144,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the RUM symbol files.</para>
+        /// <para>Deletes RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12046,7 +12198,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the RUM symbol files.</para>
+        /// <para>Deletes RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12100,7 +12252,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the RUM symbol files.</para>
+        /// <para>Deletes RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12119,7 +12271,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the RUM symbol files.</para>
+        /// <para>Deletes RUM symbol files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18400,12 +18552,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the profile of an entity.</para>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18451,12 +18603,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the profile of an entity.</para>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18502,12 +18654,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the profile of an entity.</para>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18526,12 +18678,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the profile of an entity.</para>
+        /// <para>Retrieves the cognitive profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18550,12 +18702,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity profile.</para>
+        /// <para>Retrieves the fact graph for an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18613,12 +18765,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity profile.</para>
+        /// <para>Retrieves the fact graph for an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18676,12 +18828,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity profile.</para>
+        /// <para>Retrieves the fact graph for an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18700,12 +18852,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity profile.</para>
+        /// <para>Retrieves the fact graph for an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18729,7 +18881,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18774,7 +18926,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18819,7 +18971,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18843,7 +18995,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19720,12 +19872,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19771,12 +19923,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19822,12 +19974,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19846,12 +19998,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</para>
+        /// <para>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24764,7 +24916,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metric groups of CloudMonitor 2.0.</para>
+        /// <para>Queries the alert metric groups in CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24834,7 +24986,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metric groups of CloudMonitor 2.0.</para>
+        /// <para>Queries the alert metric groups in CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24904,7 +25056,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metric groups of CloudMonitor 2.0.</para>
+        /// <para>Queries the alert metric groups in CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24923,7 +25075,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metric groups of CloudMonitor 2.0.</para>
+        /// <para>Queries the alert metric groups in CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24942,7 +25094,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metrics for CloudMonitor 2.0.</para>
+        /// <para>Queries the list of alert metrics for CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25008,7 +25160,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metrics for CloudMonitor 2.0.</para>
+        /// <para>Queries the list of alert metrics for CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25074,7 +25226,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metrics for CloudMonitor 2.0.</para>
+        /// <para>Queries the list of alert metrics for CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25093,7 +25245,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert metrics for CloudMonitor 2.0.</para>
+        /// <para>Queries the list of alert metrics for CloudMonitor 2.0.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26722,7 +26874,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DataPipelines.</para>
+        /// <para>Queries the list of data pipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -26777,7 +26929,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DataPipelines.</para>
+        /// <para>Queries the list of data pipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -26832,7 +26984,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DataPipelines.</para>
+        /// <para>Queries the list of data pipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -26856,7 +27008,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of DataPipelines.</para>
+        /// <para>Queries the list of data pipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -29174,6 +29326,164 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves the resource information of the access center policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// ListIntegrationPolicyResourcesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIntegrationPolicyResourcesResponse
+        /// </returns>
+        public ListIntegrationPolicyResourcesResponse ListIntegrationPolicyResourcesWithOptions(string policyId, ListIntegrationPolicyResourcesRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListIntegrationPolicyResourcesShrinkRequest request = new ListIntegrationPolicyResourcesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.LabelSelectors))
+            {
+                request.LabelSelectorsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.LabelSelectors, "labelSelectors", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Kind))
+            {
+                query["kind"] = request.Kind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LabelSelectorsShrink))
+            {
+                query["labelSelectors"] = request.LabelSelectorsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Namespace))
+            {
+                query["namespace"] = request.Namespace;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListIntegrationPolicyResources",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/integration-policies/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(policyId) + "/resources",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListIntegrationPolicyResourcesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the resource information of the access center policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="tmpReq">
+        /// ListIntegrationPolicyResourcesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIntegrationPolicyResourcesResponse
+        /// </returns>
+        public async Task<ListIntegrationPolicyResourcesResponse> ListIntegrationPolicyResourcesWithOptionsAsync(string policyId, ListIntegrationPolicyResourcesRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            ListIntegrationPolicyResourcesShrinkRequest request = new ListIntegrationPolicyResourcesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.LabelSelectors))
+            {
+                request.LabelSelectorsShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.LabelSelectors, "labelSelectors", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Kind))
+            {
+                query["kind"] = request.Kind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LabelSelectorsShrink))
+            {
+                query["labelSelectors"] = request.LabelSelectorsShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Namespace))
+            {
+                query["namespace"] = request.Namespace;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListIntegrationPolicyResources",
+                Version = "2024-03-30",
+                Protocol = "HTTPS",
+                Pathname = "/integration-policies/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(policyId) + "/resources",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListIntegrationPolicyResourcesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the resource information of the access center policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListIntegrationPolicyResourcesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIntegrationPolicyResourcesResponse
+        /// </returns>
+        public ListIntegrationPolicyResourcesResponse ListIntegrationPolicyResources(string policyId, ListIntegrationPolicyResourcesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListIntegrationPolicyResourcesWithOptions(policyId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the resource information of the access center policy.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListIntegrationPolicyResourcesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIntegrationPolicyResourcesResponse
+        /// </returns>
+        public async Task<ListIntegrationPolicyResourcesResponse> ListIntegrationPolicyResourcesAsync(string policyId, ListIntegrationPolicyResourcesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListIntegrationPolicyResourcesWithOptionsAsync(policyId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the ServiceMonitor information of an Integration Center policy.</para>
         /// </summary>
         /// 
@@ -29704,12 +30014,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29759,12 +30069,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29814,12 +30124,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29838,12 +30148,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</para>
+        /// <para>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29862,12 +30172,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29929,12 +30239,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29996,12 +30306,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30020,12 +30330,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</para>
+        /// <para>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -33254,7 +33564,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
+        /// <para>Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -33323,7 +33633,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
+        /// <para>Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -33392,7 +33702,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
+        /// <para>Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -33416,7 +33726,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
+        /// <para>Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -33923,7 +34233,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.</para>
+        /// <para>Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34006,7 +34316,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.</para>
+        /// <para>Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34089,7 +34399,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.</para>
+        /// <para>Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34113,7 +34423,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.</para>
+        /// <para>Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34667,7 +34977,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34738,7 +35048,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34809,7 +35119,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34833,7 +35143,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</para>
+        /// <para>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34852,12 +35162,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity profile.</para>
+        /// <para>Performs inference based on an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34915,12 +35225,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity profile.</para>
+        /// <para>Performs inference based on an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34978,12 +35288,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity profile.</para>
+        /// <para>Performs inference based on an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35002,12 +35312,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity profile.</para>
+        /// <para>Performs inference based on an entity portrait.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
+        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38555,7 +38865,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
+        /// <para>Modifies the specified data pipeline by using a full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38630,7 +38940,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
+        /// <para>Modifies the specified data pipeline by using a full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38705,7 +39015,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
+        /// <para>Modifies the specified data pipeline by using a full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -38729,7 +39039,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
+        /// <para>Modifies the specified data pipeline by using a full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39564,12 +39874,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39647,12 +39957,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39730,12 +40040,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39754,12 +40064,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
+        /// <para>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -41852,7 +42162,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the execution order of event processing flows.</para>
+        /// <para>Modifies the execution order of an event processing flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41902,7 +42212,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the execution order of event processing flows.</para>
+        /// <para>Modifies the execution order of an event processing flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41952,7 +42262,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the execution order of event processing flows.</para>
+        /// <para>Modifies the execution order of an event processing flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41971,7 +42281,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adjusts the execution order of event processing flows.</para>
+        /// <para>Modifies the execution order of an event processing flow.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42594,12 +42904,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes entity profile materials.</para>
+        /// <para>Writes materials to an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42673,12 +42983,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes entity profile materials.</para>
+        /// <para>Writes materials to an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42752,12 +43062,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes entity profile materials.</para>
+        /// <para>Writes materials to an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42776,12 +43086,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Writes entity profile materials.</para>
+        /// <para>Writes materials to an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">

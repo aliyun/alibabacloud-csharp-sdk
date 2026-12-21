@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetManagedCollectorRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return the effective native YAML. If you set this parameter to true, collector.configYaml is returned. Default value: false, which indicates that the configuration body is not returned.</para>
+        /// <para>Specifies whether to return the effective native YAML configuration. If set to true, the collector.configYaml field is returned. Default value: false, which indicates that the configuration body is not returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

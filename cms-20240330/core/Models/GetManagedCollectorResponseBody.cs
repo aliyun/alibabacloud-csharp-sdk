@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public Dictionary<string, long?> Ports { get; set; }
 
                 /// <summary>
-                /// <para>The server name used by the client to verify the TLS certificate of the receiver. It is used in conjunction with the private access address.</para>
+                /// <para>The server name used by the client to validate the receiver TLS certificate. It is used in conjunction with the private access address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>collector.example.com</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public GetManagedCollectorResponseBodyCollectorLastChange LastChange { get; set; }
             public class GetManagedCollectorResponseBodyCollectorLastChange : TeaModel {
                 /// <summary>
-                /// <para>The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.</para>
+                /// <para>The reason for the result or the desensitized diagnostic information. This parameter can be empty if there is no diagnostic reason.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ConfigurationRestored</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public GetManagedCollectorResponseBodyCollectorNetwork Network { get; set; }
             public class GetManagedCollectorResponseBodyCollectorNetwork : TeaModel {
                 /// <summary>
-                /// <para>The enabled OTLP receiving protocols, which can include grpc and http, corresponding to ports 4317 and 4318 respectively.</para>
+                /// <para>The enabled OTLP receiving protocols. The collection can include grpc and http, which correspond to ports 4317 and 4318 respectively.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;grpc&quot;, &quot;http&quot;]</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<string> Protocols { get; set; }
 
                 /// <summary>
-                /// <para>The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.</para>
+                /// <para>The resource specifications for running the collector. Currently, standard is supported. If omitted, the platform standard specifications are used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>standard</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string DeliveryStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.</para>
+                    /// <para>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-12-10T02:00:00Z</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string LastDeliveredAt { get; set; }
 
                     /// <summary>
-                    /// <para>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</para>
+                    /// <para>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WaitingForLogSample</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Reason { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.</para>
+                    /// <para>The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>managed-collector-logs-0123456789abcdef</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 }
 
                 /// <summary>
-                /// <para>The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring monitoring metrics.</para>
+                /// <para>The target storage, status, success time, and diagnostic reason for self-monitoring metrics delivery.</para>
                 /// </summary>
                 [NameInMap("metrics")]
                 [Validation(Required=false)]
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string DeliveryStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.</para>
+                    /// <para>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-12-10T02:00:00Z</para>
@@ -337,7 +337,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string LastDeliveredAt { get; set; }
 
                     /// <summary>
-                    /// <para>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</para>
+                    /// <para>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WaitingForLogSample</para>
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Reason { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.</para>
+                    /// <para>The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>managed-collector-logs-0123456789abcdef</para>
@@ -369,7 +369,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Project { get; set; }
 
                 /// <summary>
-                /// <para>The region ID of the target Simple Log Service project for self-monitoring. It must be the same as the actual region of the specified project.</para>
+                /// <para>The region ID of the target Simple Log Service project for self-monitoring. The region ID must be the same as the actual region of the specified project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -391,7 +391,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The name of the workspace. The workspace must exist under the current account and in the requested region. For the default workspace, use default.</para>
+            /// <para>The name of the workspace. The workspace must exist in the current account and the requested region. Set this parameter to default to use the default workspace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>

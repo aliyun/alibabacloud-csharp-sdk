@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<ListManagedCollectorsResponseBodyItems> Items { get; set; }
         public class ListManagedCollectorsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the current active configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.</para>
+            /// <para>Indicates whether the current effective configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? ArmsExportEnabled { get; set; }
 
             /// <summary>
-            /// <para>The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</para>
+            /// <para>The instance identity of the managed collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mc-0123456789abcdef0123456789abcdef</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string CollectorId { get; set; }
 
             /// <summary>
-            /// <para>The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</para>
+            /// <para>The open-source version number of the collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.165.0</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string CollectorVersion { get; set; }
 
             /// <summary>
-            /// <para>The active native YAML configuration provided by the customer. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an active configuration exists. List queries do not return the configuration content.</para>
+            /// <para>The effective native customer YAML. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an effective configuration exists. List queries do not return the configuration content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ConfigYaml { get; set; }
 
             /// <summary>
-            /// <para>The private access address, protocol ports, and TLS server name provided by the instance to the customer VPC.</para>
+            /// <para>The private access endpoint, protocol ports, and TLS server name provided by the instance to the customer VPC.</para>
             /// </summary>
             [NameInMap("endpoint")]
             [Validation(Required=false)]
             public ListManagedCollectorsResponseBodyItemsEndpoint Endpoint { get; set; }
             public class ListManagedCollectorsResponseBodyItemsEndpoint : TeaModel {
                 /// <summary>
-                /// <para>The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this value and the protocol ports in ports to establish a connection. The actual address is subject to the value returned by the instance.</para>
+                /// <para>The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this return value and the protocol ports in ports to connect. The actual address is subject to the value returned by the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10.0.1.10</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Host { get; set; }
 
                 /// <summary>
-                /// <para>The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to port 4317, and the http protocol corresponds to port 4318.</para>
+                /// <para>The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to 4317, and the http protocol corresponds to 4318.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;grpc&quot;:4317,&quot;http&quot;:4318}</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public Dictionary<string, long?> Ports { get; set; }
 
                 /// <summary>
-                /// <para>The server name used by the client to validate the TLS certificate of the receiver. This is used in conjunction with the private access address.</para>
+                /// <para>The server name used by the client to verify the TLS certificate of the receiver. This is used in conjunction with the private access address.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>collector.example.com</para>
@@ -96,14 +96,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The accepted revision, processing result, and desensitized reason for the latest runtime configuration change.</para>
+            /// <para>The accepted revision, processing result, and desensitized reason of the latest runtime configuration change.</para>
             /// </summary>
             [NameInMap("lastChange")]
             [Validation(Required=false)]
             public ListManagedCollectorsResponseBodyItemsLastChange LastChange { get; set; }
             public class ListManagedCollectorsResponseBodyItemsLastChange : TeaModel {
                 /// <summary>
-                /// <para>The reason for the result or the desensitized diagnostic information. This field can be empty if no diagnostic reason is available.</para>
+                /// <para>The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ConfigurationRestored</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Reason { get; set; }
 
                 /// <summary>
-                /// <para>The result of the latest runtime configuration change. Valid values: Pending, Succeeded, and Failed. If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.</para>
+                /// <para>The result of the latest runtime configuration change. Valid values: Pending (processing), Succeeded (successful), and Failed (failed). If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Succeeded</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Result { get; set; }
 
                 /// <summary>
-                /// <para>The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.</para>
+                /// <para>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The name of the managed Collector instance.</para>
+            /// <para>The name of the managed collector instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>production-otel-collector</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public ListManagedCollectorsResponseBodyItemsNetwork Network { get; set; }
             public class ListManagedCollectorsResponseBodyItemsNetwork : TeaModel {
                 /// <summary>
-                /// <para>The set of enabled OTLP receiving protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.</para>
+                /// <para>The set of enabled OTLP receiving protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;grpc&quot;, &quot;http&quot;]</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<string> Protocols { get; set; }
 
                 /// <summary>
-                /// <para>The resource profile for running the Collector. Currently, only standard is supported. If omitted, the platform standard profile is used.</para>
+                /// <para>The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>standard</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string ResourceProfile { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the security group in the customer VPC. It must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.</para>
+                /// <para>The ID of the security group in the customer VPC. The security group must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sg-uf6abcdefghijklmnopqr</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string TlsSecretRef { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the vSwitch in the customer VPC. This vSwitch is used to allocate network interface addresses for accessing the customer network. It must belong to the specified vpcId.</para>
+                /// <para>The ID of the vSwitch in the customer VPC, which is used to allocate the ENI address for accessing the customer network. The vSwitch must belong to the specified vpcId.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-uf6abcdefghijklmnopqr</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string VSwitchId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.</para>
+                /// <para>The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-uf6abcdefghijklmnopqr</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.</para>
+            /// <para>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public long? Revision { get; set; }
 
             /// <summary>
-            /// <para>Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</para>
+            /// <para>The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Running</para>
@@ -244,14 +244,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.</para>
+            /// <para>The configuration or result of delivering collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.</para>
             /// </summary>
             [NameInMap("telemetry")]
             [Validation(Required=false)]
             public ListManagedCollectorsResponseBodyItemsTelemetry Telemetry { get; set; }
             public class ListManagedCollectorsResponseBodyItemsTelemetry : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to deliver Collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.</para>
+                /// <para>Specifies whether to deliver collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public ListManagedCollectorsResponseBodyItemsTelemetryLogs Logs { get; set; }
                 public class ListManagedCollectorsResponseBodyItemsTelemetryLogs : TeaModel {
                     /// <summary>
-                    /// <para>The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.</para>
+                    /// <para>The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Active</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string LastDeliveredAt { get; set; }
 
                     /// <summary>
-                    /// <para>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</para>
+                    /// <para>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WaitingForLogSample</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Reason { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.</para>
+                    /// <para>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>managed-collector-logs-0123456789abcdef</para>
@@ -310,14 +310,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 }
 
                 /// <summary>
-                /// <para>The target storage, status, success time, and diagnostic reason for the delivery of monitoring metrics for self-monitoring.</para>
+                /// <para>The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring metrics.</para>
                 /// </summary>
                 [NameInMap("metrics")]
                 [Validation(Required=false)]
                 public ListManagedCollectorsResponseBodyItemsTelemetryMetrics Metrics { get; set; }
                 public class ListManagedCollectorsResponseBodyItemsTelemetryMetrics : TeaModel {
                     /// <summary>
-                    /// <para>The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.</para>
+                    /// <para>The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Active</para>
@@ -337,7 +337,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string LastDeliveredAt { get; set; }
 
                     /// <summary>
-                    /// <para>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</para>
+                    /// <para>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WaitingForLogSample</para>
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Reason { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.</para>
+                    /// <para>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>managed-collector-logs-0123456789abcdef</para>
@@ -369,7 +369,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Project { get; set; }
 
                 /// <summary>
-                /// <para>The region ID of the target SLS project for self-monitoring. This must match the actual region of the specified project.</para>
+                /// <para>The region ID of the target SLS project for self-monitoring. This must be consistent with the actual region of the specified project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -381,7 +381,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.</para>
+            /// <para>The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-uf6abcdefghijklmnopqr</para>
@@ -391,7 +391,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The name of the workspace. The workspace must exist in the current account and the requested region. To use the default workspace, set this parameter to default.</para>
+            /// <para>The name of the workspace. The workspace must exist within the current account and the requested region. To use the default workspace, set this parameter to default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -403,7 +403,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The actual page size used. If omitted or set to 0, the default value 20 is used. The maximum value is 100.</para>
+        /// <para>The actual page size used. If omitted or set to 0, the default value is 20. The maximum value is 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -413,7 +413,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned from the previous response. Make sure that the account, region, workspace, and filter conditions remain the same. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not manually construct the token for actual requests.</para>
+        /// <para>The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the pagination token returned from the previous response, and keep the account, region, workspace, and filter conditions unchanged. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not construct the token in actual requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDptYy0wMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZg</para>
@@ -423,7 +423,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. This ID is used to locate server-side requests and troubleshoot issues.</para>
+        /// <para>The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>

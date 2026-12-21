@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AlertMetricGroupId { get; set; }
 
         /// <summary>
-        /// <para>Filters alert metric groups by the prefix of the group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.</para>
+        /// <para>Filters the results by the prefix of the alert metric group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>group-</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? IncludeDetails { get; set; }
 
         /// <summary>
-        /// <para>Specifies the display language for the alert metric group content. If <c>en</c> is specified, the English version of the group content is queried. The value <c>en</c> is case-insensitive.</para>
+        /// <para>Specifies the display language for the alert metric group content. If you specify <c>en</c>, the English version of the group content is queried. The value <c>en</c> is case-insensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>

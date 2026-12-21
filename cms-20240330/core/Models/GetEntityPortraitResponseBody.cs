@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetEntityPortraitResponseBody : TeaModel {
         /// <summary>
-        /// <para>The entity identifier.</para>
+        /// <para>The entity ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c1a2b3c4d5e6f7890</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string EntityType { get; set; }
 
         /// <summary>
-        /// <para>The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.</para>
+        /// <para>The profile sections grouped by cognitive dimension. Each section includes the architecture source text, extraction progress, and summary context. Inspection source text is not included here and can be obtained by querying evidence or reasoning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;dimension&quot;:&quot;infrastructure&quot;,&quot;name&quot;:&quot;基础设施与运行底座&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;context&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;sourceDocuments&quot;:[{&quot;docSlug&quot;:&quot;vpc-plan&quot;,&quot;title&quot;:&quot;生产集群 VPC 规划&quot;,&quot;source&quot;:&quot;gitops&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;}],&quot;extractionStatus&quot;:&quot;ready&quot;,&quot;structuredOutput&quot;:{&quot;nodePool&quot;:&quot;spot&quot;},&quot;isStale&quot;:false,&quot;refreshPaused&quot;:false,&quot;lastRefreshedAt&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;unconsolidatedUpdates&quot;:[]}]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<GetEntityPortraitResponseBodySections> Sections { get; set; }
         public class GetEntityPortraitResponseBodySections : TeaModel {
             /// <summary>
-            /// <para>The profile content, which is the same text as the context.</para>
+            /// <para>The main profile text, which is identical to the context.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The node pool uses pay-as-you-go elastic nodes</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The profile context after extraction and summarization. This is an empty string if the summary has not been generated.</para>
+            /// <para>The profile context after summary extraction. If the summary has not been generated, this parameter is an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The node pool uses pay-as-you-go elastic nodes</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Context { get; set; }
 
             /// <summary>
-            /// <para>The dimension identifier.</para>
+            /// <para>The dimension ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>infrastructure</para>
@@ -70,14 +70,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Dimension { get; set; }
 
             /// <summary>
-            /// <para>The extraction progress. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>none: No original architecture text is available.</description></item>
-            /// <item><description>pending: The original text is saved, but fact extraction is not complete.</description></item>
-            /// <item><description>extracting: Facts are extracted, but the summary is not up to date.</description></item>
-            /// <item><description>ready: The summary is up to date.</description></item>
-            /// <item><description>failed: The most recent summary refresh failed.</description></item>
-            /// </list>
+            /// <para>The extraction progress. Valid values: none (no architecture source text is available), pending (the source text is saved but fact extraction is incomplete), extracting (facts are extracted but the summary is not up to date), ready (the summary is up to date), and failed (the most recent summary refresh failed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>ready</para>
@@ -87,7 +80,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ExtractionStatus { get; set; }
 
             /// <summary>
-            /// <para>The fact types read for this dimension.</para>
+            /// <para>The types of facts read for this dimension.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;observation&quot;]</para>
@@ -97,7 +90,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<string> FactTypes { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the profile is stale.</para>
+            /// <para>Indicates whether the profile is stale.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -107,7 +100,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? IsStale { get; set; }
 
             /// <summary>
-            /// <para>The memory watermark read by the profile. This is null if the profile has not been refreshed.</para>
+            /// <para>The memory watermark read by the profile. If the profile has not been refreshed, this parameter is null.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T11:51:00Z</para>
@@ -120,7 +113,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string LastMemorySeenAt { get; set; }
 
             /// <summary>
-            /// <para>The time of the last refresh. This is null if the profile has not been refreshed.</para>
+            /// <para>The time of the most recent refresh. If the profile has not been refreshed, this parameter is null.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -143,7 +136,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the profile refresh is paused.</para>
+            /// <para>Indicates whether the profile refresh is paused.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -153,7 +146,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? RefreshPaused { get; set; }
 
             /// <summary>
-            /// <para>The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.</para>
+            /// <para>The architecture source documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;docSlug&quot;:&quot;vpc-plan&quot;,&quot;title&quot;:&quot;生产集群 VPC 规划&quot;,&quot;source&quot;:&quot;gitops&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;}]</para>
@@ -163,7 +156,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<GetEntityPortraitResponseBodySectionsSourceDocuments> SourceDocuments { get; set; }
             public class GetEntityPortraitResponseBodySectionsSourceDocuments : TeaModel {
                 /// <summary>
-                /// <para>The original architecture text at the time of writing.</para>
+                /// <para>The original text of the architecture document at the time of writing.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>The node pool uses pay-as-you-go elastic nodes</para>
@@ -183,7 +176,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string DocSlug { get; set; }
 
                 /// <summary>
-                /// <para>The source of the architecture document. This is null if no source is provided.</para>
+                /// <para>The source of the architecture document. If no source is provided, this parameter is null.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>gitops</para>
@@ -196,7 +189,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The title of the architecture document. This is null if no title is provided.</para>
+                /// <para>The title of the architecture document. If no title is provided, this parameter is null.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Production cluster VPC planning</para>
@@ -211,7 +204,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The structured output. This is null if no structured results are available.</para>
+            /// <para>The structured output. If no structured result is available, this parameter is null.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;nodePool&quot;:&quot;spot&quot;}</para>

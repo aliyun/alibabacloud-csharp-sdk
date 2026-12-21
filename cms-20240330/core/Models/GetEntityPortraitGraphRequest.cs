@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetEntityPortraitGraphRequest : TeaModel {
         /// <summary>
-        /// <para>Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
+        /// <para>Filters facts within a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>infrastructure</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The text used to filter facts.</para>
+        /// <para>Filters facts by text.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Node pool</para>

@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The playback threshold.</para>
+        /// <para>The replay threshold.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of nodes actually returned in the current request.</para>
+        /// <para>The actual maximum number of nodes returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The fact nodes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;label&quot;:&quot;world&quot;,&quot;text&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;context&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;entities&quot;:&quot;nodepool&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;occurredStart&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;mentionedAt&quot;:&quot;2026-12-01T06:00:00Z&quot;}]</para>
+        /// <para>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;label&quot;:&quot;world&quot;,&quot;text&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;context&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;,&quot;entities&quot;:&quot;nodepool&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;occurredStart&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;mentionedAt&quot;:&quot;2026-12-01T06:00:00Z&quot;}]</para>
         /// </summary>
         [NameInMap("nodes")]
         [Validation(Required=false)]
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Context { get; set; }
 
             /// <summary>
-            /// <para>The time when the fact was written. This value is null if the write time is not available.</para>
+            /// <para>The time when the fact was written in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the write time is not available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Entities { get; set; }
 
             /// <summary>
-            /// <para>The event date of the fact. This value is null if the event date is not available.</para>
+            /// <para>The event date of the fact in the YYYY-MM-DD HH:mm format. This value is null if the event date is not available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01 06:00</para>
@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Label { get; set; }
 
             /// <summary>
-            /// <para>The time when the fact was mentioned. This value is null if the mentioned time is not available.</para>
+            /// <para>The time when the fact was mentioned. This value is null if the mention time is not available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>

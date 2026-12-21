@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<ListAlertMetricGroupsResponseBodyData> Data { get; set; }
         public class ListAlertMetricGroupsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the hierarchical structure.</para>
+            /// <para>The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the structure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>group-ecs</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             /// <para>The Chinese display name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>ECS instance monitoring</para>
+            /// <para>ECS实例监控</para>
             /// </summary>
             [NameInMap("displayNameCn")]
             [Validation(Required=false)]
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public int? OrderIndex { get; set; }
 
             /// <summary>
-            /// <para>The shared parameters for the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.</para>
+            /// <para>The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.</para>
             /// </summary>
             [NameInMap("params")]
             [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<GetEntityPortraitStatusResponseBodyDimensions> Dimensions { get; set; }
         public class GetEntityPortraitStatusResponseBodyDimensions : TeaModel {
             /// <summary>
-            /// <para>The dimension ID.</para>
+            /// <para>The dimension identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>infrastructure</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Dimension { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the portrait is stale.</para>
+            /// <para>Specifies whether the portrait is stale.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? IsStale { get; set; }
 
             /// <summary>
-            /// <para>The last refresh failure time. This value is null if there are no failure records.</para>
+            /// <para>The time of the last refresh failure. The value is null if there are no failure records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string LastRefreshFailedAt { get; set; }
 
             /// <summary>
-            /// <para>The last refresh time. This value is null if the portrait has not been refreshed.</para>
+            /// <para>The time of the last refresh. The value is null if the portrait has not been refreshed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? FailedOperations { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether a refresh failure alert exists.</para>
+        /// <para>Specifies whether a refresh failure alert exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? HasRefreshAlert { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the portrait template is ready.</para>
+        /// <para>Specifies whether the portrait template is ready.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

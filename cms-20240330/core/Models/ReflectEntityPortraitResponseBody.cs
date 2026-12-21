@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The inference answer.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The node pool uses pay-as-you-go auto scaling nodes</para>
+        /// <para>The node pool uses pay-as-you-go elastic nodes</para>
         /// </summary>
         [NameInMap("answer")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public ReflectEntityPortraitResponseBodyCitations Citations { get; set; }
         public class ReflectEntityPortraitResponseBodyCitations : TeaModel {
             /// <summary>
-            /// <para>The names of the cited directives.</para>
+            /// <para>The cited behavioral directives.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;prefer-spot&quot;]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<string> MemoryIds { get; set; }
 
             /// <summary>
-            /// <para>The IDs of the cited mental models.</para>
+            /// <para>The IDs of the cited portraits.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;infrastructure&quot;]</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The structured answer parsed according to the JSON Schema. This value is null if no structured answer is available.</para>
+        /// <para>The structured answer parsed based on the JSON Schema. The value is null if no structured answer is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;summary&quot;:&quot;节点池使用按量付费弹性节点。&quot;}</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public Dictionary<string, object> StructuredOutput { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the answer lacks supporting evidence.</para>
+        /// <para>Indicates whether the answer lacks evidence support.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

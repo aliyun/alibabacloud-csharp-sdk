@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The evidence.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;text&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;timestamp&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;entities&quot;:[&quot;nodepool&quot;]}]</para>
+        /// <para>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;text&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;timestamp&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;entities&quot;:[&quot;nodepool&quot;]}]</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Text { get; set; }
 
             /// <summary>
-            /// <para>The fact timestamp. This value is null if the evidence has no timestamp.</para>
+            /// <para>The fact time in ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the evidence has no time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The raw evidence chunks. This field is empty if need_raw_evidence is set to false.</para>
+        /// <para>The raw evidence chunks. This field is empty if needRawEvidence is set to false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The source facts corresponding to the evidence.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;mem_01&quot;:{&quot;text&quot;:&quot;节点池使用按量付费弹性节点。&quot;}}</para>
+        /// <para>{&quot;mem_01&quot;:{&quot;text&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;}}</para>
         /// </summary>
         [NameInMap("sourceFacts")]
         [Validation(Required=false)]

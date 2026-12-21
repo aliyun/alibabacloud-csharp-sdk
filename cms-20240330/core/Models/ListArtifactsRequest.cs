@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token used to query the next page. Use the nextToken value from the previous response.</para>
+        /// <para>The token used to query the next page. Use the <c>nextToken</c> value from the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agents/1234567890123456/de-report-demo/home/starops/missions/mission-report-demo/artifacts/summary.md</para>

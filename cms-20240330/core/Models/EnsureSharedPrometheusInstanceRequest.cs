@@ -10,12 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class EnsureSharedPrometheusInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the returned information. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>zh: Chinese.</description></item>
-        /// <item><description>en: English.
-        /// Default value: zh.</description></item>
-        /// </list>
+        /// <para>The language of the returned information. Valid values: zh for Chinese and en for English. Default value: zh.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -25,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string AliyunLang { get; set; }
 
         /// <summary>
-        /// <para>The share scope. Currently, only Workspace is supported, which indicates the shared Prometheus instance for the workspace in the requested region. Workspaces in the same region share the same instance, and no additional instances are created. Policy and Environment are not currently supported.</para>
+        /// <para>The sharing scope. Currently, only Workspace is supported, which indicates that the workspace shares a Prometheus instance in the requested region. Regions within the same workspace share the same instance, and no additional instances are created. Policy and Environment are not currently supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

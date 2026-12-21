@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? IncludeDetails { get; set; }
 
         /// <summary>
-        /// <para>Specifies the language for the alert metric text. If you pass <c>en</c> (case-insensitive), English metric data is used. If you omit this parameter or pass other values, the default metric data is used.</para>
+        /// <para>Specifies the language for the alert metric text. If you pass <c>en</c> (case-insensitive), the English metric data is used. If you omit this parameter or pass other values, the default metric data is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en</para>

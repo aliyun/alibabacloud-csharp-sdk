@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UpdateManagedCollectorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</para>
+        /// <para>The managed Collector instance identity. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mc-0123456789abcdef0123456789abcdef</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string CollectorId { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.</para>
+        /// <para>The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The instance revision number, which indicates the instance change revision accepted by the control plane. Pass the current value obtained from a query to expectedVersion when you update the instance.</para>
+        /// <para>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating, pass the current value obtained from the query to expectedVersion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? Revision { get; set; }
 
         /// <summary>
-        /// <para>Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</para>
+        /// <para>The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Updating</para>
@@ -50,17 +50,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.</para>
+        /// <para>The control plane dry run results. This is returned only for dry run requests and does not start the Collector.</para>
         /// </summary>
         [NameInMap("validation")]
         [Validation(Required=false)]
         public UpdateManagedCollectorResponseBodyValidation Validation { get; set; }
         public class UpdateManagedCollectorResponseBodyValidation : TeaModel {
             /// <summary>
-            /// <para>Specifies whether this change involves listener adjustments for the private network receiver protocols. Valid values:</para>
+            /// <para>Specifies whether the current change involves listener adjustments for the private network receiving protocols. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Adjustment is required.</description></item>
-            /// <item><description>false: Adjustment is not required.</description></item>
+            /// <item><description>true: Required.</description></item>
+            /// <item><description>false: Not required.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -71,10 +71,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? ListenersChange { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether this change involves workload replacement. Valid values:</para>
+            /// <para>Specifies whether the current change involves workload replacement. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Replacement is required.</description></item>
-            /// <item><description>false: Replacement is not required.</description></item>
+            /// <item><description>true: Required.</description></item>
+            /// <item><description>false: Not required.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? PodReplacement { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector or replace the configuration compatibility verification after the target open-source version runs.</para>
+            /// <para>Specifies whether the current control plane dry run is passed. A value of true indicates that the validation is passed. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open-source version is running.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>

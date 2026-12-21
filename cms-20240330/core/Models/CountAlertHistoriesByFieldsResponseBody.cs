@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class CountAlertHistoriesByFieldsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The aggregation data. The key is the name of the field used for grouping.</para>
+        /// <para>The key is the name of the field used for grouping.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;workspace&quot;:{&quot;test2&quot;:15}}</para>

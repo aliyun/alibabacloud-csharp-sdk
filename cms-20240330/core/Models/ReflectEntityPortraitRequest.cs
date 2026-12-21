@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ReflectEntityPortraitRequest : TeaModel {
         /// <summary>
-        /// <para>Performs inference based on a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, observability.</para>
+        /// <para>Specifies the cognitive dimension for inference. Only one dimension can be specified. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>infrastructure</para>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>What is the auto scaling policy for the node pool in this cluster?</para>
+        /// <para>What is the auto scaling policy for the node pool of this cluster?</para>
         /// </summary>
         [NameInMap("question")]
         [Validation(Required=false)]
         public string Question { get; set; }
 
         /// <summary>
-        /// <para>The required JSON Schema for the answer.</para>
+        /// <para>The JSON Schema that the answer is required to conform to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;summary&quot;:{&quot;type&quot;:&quot;string&quot;}}}</para>

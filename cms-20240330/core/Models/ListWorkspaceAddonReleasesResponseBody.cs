@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries> EntityQueries { get; set; }
             public class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries : TeaModel {
                 /// <summary>
-                /// <para>The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</para>
+                /// <para>The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs.ecs.instance</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string EntityType { get; set; }
 
                 /// <summary>
-                /// <para>The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.</para>
+                /// <para>The SPL query for this entity type. Filter conditions are retained in this statement.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>.entity with(type=&quot;acs.ecs.instance&quot;)</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string EnvType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the integration policy used to install this release.</para>
+            /// <para>The ID of the access policy used to install this release.</para>
             /// 
             /// <b>Example:</b>
             /// <para>env-0123456789abcdef</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ReleaseName { get; set; }
 
             /// <summary>
-            /// <para>The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.</para>
+            /// <para>The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Ready</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string InterURL { get; set; }
 
                     /// <summary>
-                    /// <para>The internal network access endpoint of the storage instance.</para>
+                    /// <para>The internal access endpoint of the storage instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://cn-hangzhou-intranet.arms.aliyuncs.com">https://cn-hangzhou-intranet.arms.aliyuncs.com</a></para>
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The actual project to which data is written.</para>
+                    /// <para>The project to which data is actually written.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cms-project</para>
