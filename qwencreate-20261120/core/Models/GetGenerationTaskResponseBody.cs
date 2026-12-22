@@ -138,6 +138,75 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             [Validation(Required=false)]
             public string TaskType { get; set; }
 
+            /// <summary>
+            /// <para>The usage information returned after a video is generated or a viral video is successfully replicated. Durations are rounded to two decimal places, and fields that cannot be retrieved are omitted.</para>
+            /// </summary>
+            [NameInMap("usage")]
+            [Validation(Required=false)]
+            public GetGenerationTaskResponseBodyDataUsage Usage { get; set; }
+            public class GetGenerationTaskResponseBodyDataUsage : TeaModel {
+                /// <summary>
+                /// <para>The sum of the input video duration and the output video duration, in seconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>10.75</para>
+                /// </summary>
+                [NameInMap("duration")]
+                [Validation(Required=false)]
+                public double? Duration { get; set; }
+
+                /// <summary>
+                /// <para>The total duration of the input videos, in seconds. For viral video replication, only the main video is counted.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>5.23</para>
+                /// </summary>
+                [NameInMap("inputVideoDuration")]
+                [Validation(Required=false)]
+                public double? InputVideoDuration { get; set; }
+
+                /// <summary>
+                /// <para>The total duration of the actually generated videos, in seconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>5.52</para>
+                /// </summary>
+                [NameInMap("outputVideoDuration")]
+                [Validation(Required=false)]
+                public double? OutputVideoDuration { get; set; }
+
+                /// <summary>
+                /// <para>The aspect ratio of the output video.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>16:9</para>
+                /// </summary>
+                [NameInMap("ratio")]
+                [Validation(Required=false)]
+                public string Ratio { get; set; }
+
+                /// <summary>
+                /// <para>The output resolution tier. For example, 720 indicates 720p.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>720</para>
+                /// </summary>
+                [NameInMap("sr")]
+                [Validation(Required=false)]
+                public int? Sr { get; set; }
+
+                /// <summary>
+                /// <para>The number of generated videos.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("videoCount")]
+                [Validation(Required=false)]
+                public int? VideoCount { get; set; }
+
+            }
+
         }
 
         /// <summary>

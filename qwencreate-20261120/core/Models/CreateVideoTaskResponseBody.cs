@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
         public CreateVideoTaskResponseBodyData Data { get; set; }
         public class CreateVideoTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The error code when the task execution fails, which is used to locate the cause of the task failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.</para>
+            /// <para>The error code when the task execution fails, which is used to locate the cause of the failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InvalidParameter</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
             public string SubmitTime { get; set; }
 
             /// <summary>
-            /// <para>The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.</para>
+            /// <para>The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tsk_8a7247f39b2c4d80a6e51c70fd93b142</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.QwenCreate20261120.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.</para>
+        /// <para>The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo-request-001</para>
