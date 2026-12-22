@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class ListDataSourceTablesRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the data source.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? DataSourceId { get; set; }
 
         /// <summary>
+        /// <para>The database name. Fuzzy match is supported for some data source types.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>test_db_1</para>
         /// </summary>
@@ -28,6 +31,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Database { get; set; }
 
         /// <summary>
+        /// <para>The page number. Minimum value: 1. Default value: 1.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -36,6 +41,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
+        /// <para>The number of entries to return per page. Default value: 10. Maximum value: 100.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>10</para>
         /// </summary>
@@ -44,6 +51,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,6 +62,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
+        /// <para>The unique identifier of the resource group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,6 +73,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
+        /// <para>The schema name. Fuzzy match is supported for some data source types.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>test_schema_1</para>
         /// </summary>
@@ -72,6 +83,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Schema { get; set; }
 
         /// <summary>
+        /// <para>The table name. Fuzzy match is supported.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>test_table_1</para>
         /// </summary>

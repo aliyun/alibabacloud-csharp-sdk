@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateAgentShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of sub-agents that this agent can call.</para>
+        /// <para>The list of child agents that can be called by this agent.</para>
         /// </summary>
         [NameInMap("CallableAgents")]
         [Validation(Required=false)]
@@ -35,6 +35,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         [NameInMap("DisplayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
+
+        /// <summary>
+        /// <para>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;reportMode&quot;:&quot;compact&quot;}</para>
+        /// </summary>
+        [NameInMap("EnvVars")]
+        [Validation(Required=false)]
+        public string EnvVarsShrink { get; set; }
 
         /// <summary>
         /// <para>The list of expert suite references.</para>

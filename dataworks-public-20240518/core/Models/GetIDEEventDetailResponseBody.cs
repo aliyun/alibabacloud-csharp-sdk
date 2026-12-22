@@ -18,7 +18,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public GetIDEEventDetailResponseBodyEventDetail EventDetail { get; set; }
         public class GetIDEEventDetailResponseBodyEventDetail : TeaModel {
             /// <summary>
-            /// <para>The snapshot captured when a file is committed or deployed. This field applies only to <c>IDE_FILE_SUBMIT_BEFORE</c> and <c>IDE_FILE_DEPLOY_BEFORE</c> messages.</para>
+            /// <para>The snapshot when a file is committed and deployed.</para>
+            /// <para>This field is valid only when the Message type is IDE_FILE_SUBMIT_BEFORE or IDE_FILE_DEPLOY_BEFORE.</para>
             /// </summary>
             [NameInMap("CommittedFile")]
             [Validation(Required=false)]
@@ -212,7 +213,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string CycleType { get; set; }
 
                     /// <summary>
-                    /// <para>The IDs of the nodes on which the current file depends when <c>DependentType</c> is set to <c>USER_DEFINE</c>. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).</para>
+                    /// <para>The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).</para>
+                    /// <para>This parameter corresponds to the Settings in &quot;Scheduling Settings &gt; Scheduling dependencies &gt; Cross-epoch dependencies (formerly Previous epoch)&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> when &quot;Other nodes&quot; is selected for the dependent item.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>5,10,15,20</para>
@@ -574,7 +576,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The snapshot captured when a table is committed or deployed. This field applies to <c>IDE_TABLE_SUBMIT_BEFORE</c> and <c>IDE_TABLE_DEPLOY_BEFORE</c> messages.</para>
+            /// <para>The snapshot when a table is committed and deployed. This field is valid when the Message type is IDE_TABLE_SUBMIT_BEFORE or IDE_TABLE_DEPLOY_BEFORE.</para>
             /// </summary>
             [NameInMap("TableModel")]
             [Validation(Required=false)]

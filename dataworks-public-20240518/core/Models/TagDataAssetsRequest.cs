@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class TagDataAssetsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable automatic data lineage backtracking.</para>
+        /// <para>Specifies whether to enable automatic lineage tracing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -28,10 +28,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public List<string> DataAssetIds { get; set; }
 
         /// <summary>
-        /// <para>The data asset type.</para>
+        /// <para>The data asset type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DataWorks table (<c>ACS::DataWorks::Table</c>)</description></item>
-        /// <item><description>DataWorks scheduled task (<c>ACS::DataWorks::Task</c>)</description></item>
+        /// <item><description><para>Data table (ACS::DataWorks::Table)</para>
+        /// </description></item>
+        /// <item><description><para>Scheduling node (ACS::DataWorks::Task)</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -45,8 +47,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         /// <summary>
         /// <para>The workspace environment to which the data asset belongs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Dev (development environment)</description></item>
-        /// <item><description>Prod (production environment)</description></item>
+        /// <item><description>Dev: development environment.</description></item>
+        /// <item><description>Prod: production environment.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -67,7 +69,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags to attach to the data assets.</para>
+        /// <para>The list of data asset tags to be attached.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Tags")]

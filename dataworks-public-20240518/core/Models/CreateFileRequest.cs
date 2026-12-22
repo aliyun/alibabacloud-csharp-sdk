@@ -93,10 +93,10 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to create the directory specified by <c>FileFolderPath</c> if it does not exist. Valid values:</para>
+        /// <para>Specifies whether to enable automatic creation of the directory specified by the FileFolderPath parameter if it does not exist in the system. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: Create the directory if it does not exist.</description></item>
-        /// <item><description><c>false</c>: The request fails if the directory does not exist.</description></item>
+        /// <item><description>true: Enables automatic creation of the directory if it does not exist.</description></item>
+        /// <item><description>false: The invoke failed if the directory does not exist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -152,7 +152,8 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string CycleType { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the nodes on which the current file depends when <c>DependentType</c> is set to <c>USER_DEFINE</c>. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).</para>
+        /// <para>The IDs of the nodes on which the current file depends. This parameter takes effect when the parameter settings of DependentType is USER_DEFINE. Separate multiple node IDs with commas (,).</para>
+        /// <para>This parameter corresponds to the Settings when you set Scheduling Dependency to Cross-epoch Dependency (formerly Previous Epoch) and select Other Nodes for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>abc</para>

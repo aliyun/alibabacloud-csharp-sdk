@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Owner { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks workspace ID. You can find it on the workspace management page in the DataWorks console.</para>
+        /// <para>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the storage management page to view the ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>
@@ -61,7 +61,11 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ProjectIdentifier { get; set; }
 
         /// <summary>
-        /// <para>The functional module to which the workflow belongs. Valid values: <c>NORMAL</c> (Data Studio) and <c>MANUAL_BIZ</c> (manual workflow).</para>
+        /// <para>The functional module to which the workflow belongs. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>NORMAL: DataStudio.</description></item>
+        /// <item><description>MANUAL_BIZ: Manual workflow.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>NORMAL</para>

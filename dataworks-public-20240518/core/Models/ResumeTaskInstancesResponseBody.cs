@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The batch operation results keyed by task instance ID. The <c>Success</c> field in each item indicates whether the instance was resumed successfully. If the operation fails, check the <c>Message</c> field for details.</para>
+        /// <para>The batch operation results with the task instance ID as the key. The <c>Success</c> field in each item indicates whether the instance was resumed successfully. If the operation fails, you can view the <c>Message</c> field for details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The instance does not exist.&quot;}}</para>

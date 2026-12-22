@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 /// <para>The suite description of the bound version.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Data analytics expert capability set</para>
+                /// <para>Data analytics expert capability collection</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]

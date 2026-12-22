@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateAgentRequest : TeaModel {
         /// <summary>
-        /// <para>The list of sub-agents that this agent can call.</para>
+        /// <para>The list of child agents that can be called by this agent.</para>
         /// </summary>
         [NameInMap("CallableAgents")]
         [Validation(Required=false)]
@@ -47,6 +47,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         [NameInMap("DisplayName")]
         [Validation(Required=false)]
         public string DisplayName { get; set; }
+
+        /// <summary>
+        /// <para>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;reportMode&quot;:&quot;compact&quot;}</para>
+        /// </summary>
+        [NameInMap("EnvVars")]
+        [Validation(Required=false)]
+        public Dictionary<string, string> EnvVars { get; set; }
 
         /// <summary>
         /// <para>The list of expert suite references.</para>
@@ -300,7 +310,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public List<string> McpItems { get; set; }
 
             /// <summary>
-            /// <para>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.</para>
+            /// <para>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mcp-a</para>

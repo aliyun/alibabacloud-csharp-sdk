@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ClassName { get; set; }
 
         /// <summary>
-        /// <para>The command format for calling the function. This corresponds to the Command Format field in the Create Function form.</para>
+        /// <para>The invoke command format for function calling. This parameter corresponds to the Command Format field in the Create Function form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>StringConcat(String... substrs)</para>
@@ -31,10 +31,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string CmdDescription { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to create the folder specified by <c>FileFolderPath</c> if it does not exist. Valid values:</para>
+        /// <para>Specifies whether to perform automatic creation of the folder specified by the FileFolderPath parameter if it does not exist in the system. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>true</c>: Create the folder if it does not exist.</description></item>
-        /// <item><description><c>false</c>: The request fails if the folder does not exist.</description></item>
+        /// <item><description><para>true: Performs automatic creation of the folder if it does not exist.</para>
+        /// </description></item>
+        /// <item><description><para>false: The invoke is failed if the folder does not exist.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public bool? CreateFolderIfNotExists { get; set; }
 
         /// <summary>
-        /// <para>An example of calling the function. This corresponds to the Example field in the Create Function form.</para>
+        /// <para>The invoke example for function calling. This parameter corresponds to the Example field in the Create Function form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>StringConcat(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)</para>
@@ -88,7 +90,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FunctionType { get; set; }
 
         /// <summary>
-        /// <para>The description of the function&quot;s input parameters. This corresponds to the parameter description in the function creation form.</para>
+        /// <para>The description of the input parameters for the function. This parameter corresponds to the metric description field in the Create Function form.</para>
         /// 
         /// <b>Example:</b>
         /// <para>List of strings to be connected</para>
@@ -98,7 +100,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string ParameterDescription { get; set; }
 
         /// <summary>
-        /// <para>The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page. Specify at least one of <c>ProjectId</c> and <c>ProjectIdentifier</c> to identify the workspace for this operation.</para>
+        /// <para>The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the storage management page and view the ID. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this invoke operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10000</para>

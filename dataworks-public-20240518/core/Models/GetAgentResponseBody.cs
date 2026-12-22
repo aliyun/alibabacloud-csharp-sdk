@@ -106,6 +106,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string DisplayName { get; set; }
 
             /// <summary>
+            /// <para>The workspace environment variables configured for this version. This field may not be returned if no variables are configured. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;reportMode&quot;:&quot;compact&quot;}</para>
+            /// </summary>
+            [NameInMap("EnvVars")]
+            [Validation(Required=false)]
+            public Dictionary<string, string> EnvVars { get; set; }
+
+            /// <summary>
             /// <para>The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.</para>
             /// </summary>
             [NameInMap("ExpertSuites")]
@@ -153,7 +163,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public string PackageVersion { get; set; }
 
                 /// <summary>
-                /// <para>An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.</para>
+                /// <para>An optional suite summary field. Not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.2.0</para>

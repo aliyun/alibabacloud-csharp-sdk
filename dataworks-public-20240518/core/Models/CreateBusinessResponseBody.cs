@@ -20,7 +20,12 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public long? BusinessId { get; set; }
 
         /// <summary>
-        /// <para>The error code. The <c>ErrorCode</c> field is returned only when the request fails. For details, see the error code list for this operation.</para>
+        /// <para>The error code. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>If the request is successful, the ErrorCode parameter is not returned.</description></item>
+        /// <item><description>If the request fails, the ErrorCode parameter is returned.</description></item>
+        /// </list>
+        /// <para>For more information, see the error code list in this topic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Invalid.Tenant.ConnectionNotExists</para>

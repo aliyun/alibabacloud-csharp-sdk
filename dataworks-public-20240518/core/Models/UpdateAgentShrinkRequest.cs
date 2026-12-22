@@ -40,6 +40,16 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string DisplayName { get; set; }
 
         /// <summary>
+        /// <para>The optional workspace environment variables. If omitted, the original values are retained. Passing an empty object clears the values, and passing a non-empty object replaces them entirely. The changes take effect for new managed sessions after publication. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;reportMode&quot;:&quot;compact&quot;}</para>
+        /// </summary>
+        [NameInMap("EnvVars")]
+        [Validation(Required=false)]
+        public string EnvVarsShrink { get; set; }
+
+        /// <summary>
         /// <para>The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</para>
         /// 
         /// <b>Example:</b>

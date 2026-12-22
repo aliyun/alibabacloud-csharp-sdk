@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string CommitUser { get; set; }
 
             /// <summary>
-            /// <para>The file code in this version.</para>
+            /// <para>The file code that generated this file version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SHOW TABLES;</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string FileContent { get; set; }
 
             /// <summary>
-            /// <para>The file name in this version.</para>
+            /// <para>The name of the file that generated this file version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ods_user_info_d</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string FileName { get; set; }
 
             /// <summary>
-            /// <para>The basic properties of the file in this version.</para>
+            /// <para>The basic information of the file that generated this file version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</para>

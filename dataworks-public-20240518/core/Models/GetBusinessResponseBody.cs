@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public string ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The functional module to which the workflow belongs. Valid values: <c>NORMAL</c> (Data Studio) and <c>MANUAL_BIZ</c> (manual workflow).</para>
+            /// <para>The functional module to which the workflow belongs. Valid values: NORMAL (data development) and MANUAL_BIZ (manual workflow).</para>
             /// 
             /// <b>Example:</b>
             /// <para>NORMAL</para>

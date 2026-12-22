@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class CreateCrossCloudImportPipelineRunRequest : TeaModel {
         /// <summary>
-        /// <para>The release note.</para>
+        /// <para>The release notes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Publish premium statistics</para>

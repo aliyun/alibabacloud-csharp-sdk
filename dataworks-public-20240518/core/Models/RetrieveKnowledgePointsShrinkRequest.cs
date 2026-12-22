@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FocusObjectsShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.</para>
+        /// <para>The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, each is authenticated individually. If the caller lacks permissions for any specified knowledge base, the entire request fails.</para>
         /// </summary>
         [NameInMap("KnowledgeBaseIds")]
         [Validation(Required=false)]
         public string KnowledgeBaseIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The types of knowledge points to include in the search. Specify 1 to 3 distinct types: <c>GRAPH</c> (knowledge graph), <c>WIKI</c> (wiki page), or <c>KNOWLEDGE_CONTENT</c> (knowledge content). If omitted, no type filter is applied. If you specify <c>FocusObjects</c>, the list must include <c>GRAPH</c>. The service returns results for a selected type only if it finds relevant matches of that type.</para>
+        /// <para>The knowledge point types to restrict the search. You can specify 1 to 3 unique types: GRAPH (knowledge graph), WIKI (wiki page), and KNOWLEDGE_CONTENT (knowledge content). If this parameter is omitted, no type filtering is applied. If FocusObjects is specified, the type list must include GRAPH. If no relevant hits are found for a specified type, no results of that type are returned.</para>
         /// </summary>
         [NameInMap("KnowledgePointTypes")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.</para>
+        /// <para>The natural language question. The value cannot be empty after leading and trailing whitespaces are removed, and can contain up to 256 Unicode code points.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

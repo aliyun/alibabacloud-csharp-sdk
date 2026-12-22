@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
 {
     public class GetKnowledgePointResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.</para>
+        /// <para>The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InvalidParameter</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                         public string Cardinality { get; set; }
 
                         /// <summary>
-                        /// <para>The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.</para>
+                        /// <para>The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.</para>
                         /// </summary>
                         [NameInMap("JoinKeys")]
                         [Validation(Required=false)]
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                 public List<GetKnowledgePointResponseBodyDataGraphNodes> Nodes { get; set; }
                 public class GetKnowledgePointResponseBodyDataGraphNodes : TeaModel {
                     /// <summary>
-                    /// <para>The list of reliable aliases for the node. This field may be omitted when no aliases are available.</para>
+                    /// <para>The list of reliable aliases for the node. This field is omitted when no aliases are available.</para>
                     /// </summary>
                     [NameInMap("Aliases")]
                     [Validation(Required=false)]
@@ -205,17 +205,17 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string EntityId { get; set; }
 
                     /// <summary>
-                    /// <para>The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.</para>
+                    /// <para>The calculation expression of the metric node, such as COUNT(DISTINCT refund_id). Omitted when no expression is available.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>COUNT(DISTINCT refund_id)</para>
+                    /// <para>SUM(paid_amount)</para>
                     /// </summary>
                     [NameInMap("Expression")]
                     [Validation(Required=false)]
                     public string Expression { get; set; }
 
                     /// <summary>
-                    /// <para>The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.</para>
+                    /// <para>The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>sql</para>
@@ -255,10 +255,20 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
                     public string NodeId { get; set; }
 
                     /// <summary>
+                    /// <para>The semantic context of the metric node in the graph. The object can include the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specification, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;Definition&quot;: &quot;The sum of the actual payment amounts of successfully paid orders.&quot;, &quot;Expression&quot;: &quot;SUM(paid_amount)&quot;, &quot;ExpressionDialect&quot;: &quot;sql&quot;, &quot;CalculationInstructions&quot;: &quot;Only counts successfully paid orders, with each order counted once.&quot;}</para>
+                    /// </summary>
+                    [NameInMap("SemanticContext")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, object> SemanticContext { get; set; }
+
+                    /// <summary>
                     /// <para>The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>TABLE</para>
+                    /// <para>METRIC</para>
                     /// </summary>
                     [NameInMap("Type")]
                     [Validation(Required=false)]
@@ -316,7 +326,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetKnowledgePointResponseBodyDataKnowledgeContent KnowledgeContent { get; set; }
             public class GetKnowledgePointResponseBodyDataKnowledgeContent : TeaModel {
                 /// <summary>
-                /// <para>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
+                /// <para>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sales are aggregated by the actual paid amount of paid orders</para>
@@ -377,7 +387,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             }
 
             /// <summary>
-            /// <para>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</para>
+            /// <para>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJvZmZzZXQiOjIwfQ</para>
@@ -433,7 +443,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
             public GetKnowledgePointResponseBodyDataWiki Wiki { get; set; }
             public class GetKnowledgePointResponseBodyDataWiki : TeaModel {
                 /// <summary>
-                /// <para>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
+                /// <para>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Sales are aggregated by the actual paid amount of paid orders</para>
@@ -496,7 +506,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         }
 
         /// <summary>
-        /// <para>The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.</para>
+        /// <para>The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The request parameters are invalid.</para>

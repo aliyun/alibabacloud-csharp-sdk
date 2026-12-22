@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// <para>The list of IDs of the task instances to resume. You can specify up to 100 IDs at a time. You can obtain the IDs from the <c>PagingInfo.TaskInstances[].Id</c> parameter in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation.</para>
+        /// <para>The list of IDs of the task instances to resume. You can specify up to 100 IDs at a time. You can obtain the IDs from the <c>PagingInfo.TaskInstances[].Id</c> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation.</para>
         /// </summary>
         [NameInMap("Ids")]
         [Validation(Required=false)]

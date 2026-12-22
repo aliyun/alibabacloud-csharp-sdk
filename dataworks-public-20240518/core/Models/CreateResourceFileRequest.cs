@@ -52,7 +52,9 @@ namespace AlibabaCloud.SDK.Dataworks_public20240518.Models
         public string FileName { get; set; }
 
         /// <summary>
-        /// <para>The code type of the file. The code format depends on the file type. For more information, see DataWorks node types. To query the code type, call <c>ListFileType</c>.</para>
+        /// <para>The code type of the file.</para>
+        /// <para>The code varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node collection</a>.
+        /// You can also call the <a href="https://help.aliyun.com/document_detail/212428.html">ListFileType</a> operation to query the code type of the file.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
