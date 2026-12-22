@@ -10,26 +10,37 @@ namespace AlibabaCloud.SDK.Waf_openapi20190910.Models
 {
     public class DescribeInstanceInfoRequest : TeaModel {
         /// <summary>
-        /// The ID of the WAF instance.
+        /// <para>The ID of the WAF instance to query.</para>
+        /// <para>If you do not specify this parameter, the information about all WAF instances in the Chinese mainland or outside the Chinese mainland is queried.</para>
         /// 
-        /// If you do not configure this parameter, all WAF instances in the Chinese mainland or all WAF instances outside the Chinese mainland are queried.
+        /// <b>Example:</b>
+        /// <para>waf-cn-tl32ast****</para>
         /// </summary>
         [NameInMap("InstanceId")]
         [Validation(Required=false)]
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// The region in which the WAF instance is deployed. Valid values:
+        /// <para>The region where the WAF instance resides. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><para><b>cn-hangzhou</b>: the Chinese mainland.</para>
+        /// </description></item>
+        /// <item><description><para><b>ap-southeast-1</b>: outside the Chinese mainland.</para>
+        /// </description></item>
+        /// </list>
         /// 
-        /// *   **cn-hangzhou**: Chinese mainland.
-        /// *   **ap-southeast-1**: outside the Chinese mainland.
+        /// <b>Example:</b>
+        /// <para>cn-hangzhou</para>
         /// </summary>
         [NameInMap("RegionId")]
         [Validation(Required=false)]
         public string RegionId { get; set; }
 
         /// <summary>
-        /// The ID of the resource group to which the WAF instance belongs in Resource Management. If you do not configure this parameter, the WAF instance belongs to the default resource group.
+        /// <para>The ID of the resource group to which the WAF instance belongs in Resource Management. If you do not specify this parameter, the default resource group is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>rg-atstuj3rtop****</para>
         /// </summary>
         [NameInMap("ResourceGroupId")]
         [Validation(Required=false)]
