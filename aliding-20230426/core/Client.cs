@@ -22474,6 +22474,136 @@ namespace AlibabaCloud.SDK.Aliding20230426
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>查询DWS个人事件逻辑订阅详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDwsEventSubscriptionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDwsEventSubscriptionResponse
+        /// </returns>
+        public GetDwsEventSubscriptionResponse GetDwsEventSubscriptionWithOptions(GetDwsEventSubscriptionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubscriptionId))
+            {
+                body["subscriptionId"] = request.SubscriptionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDwsEventSubscription",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/subscription/get",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDwsEventSubscriptionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询DWS个人事件逻辑订阅详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDwsEventSubscriptionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDwsEventSubscriptionResponse
+        /// </returns>
+        public async Task<GetDwsEventSubscriptionResponse> GetDwsEventSubscriptionWithOptionsAsync(GetDwsEventSubscriptionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubscriptionId))
+            {
+                body["subscriptionId"] = request.SubscriptionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetDwsEventSubscription",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/subscription/get",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetDwsEventSubscriptionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询DWS个人事件逻辑订阅详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDwsEventSubscriptionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDwsEventSubscriptionResponse
+        /// </returns>
+        public GetDwsEventSubscriptionResponse GetDwsEventSubscription(GetDwsEventSubscriptionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetDwsEventSubscriptionWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询DWS个人事件逻辑订阅详情</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDwsEventSubscriptionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetDwsEventSubscriptionResponse
+        /// </returns>
+        public async Task<GetDwsEventSubscriptionResponse> GetDwsEventSubscriptionAsync(GetDwsEventSubscriptionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetDwsEventSubscriptionWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>查询单个日程详情</para>
         /// </summary>
         /// 
@@ -35890,7 +36020,7 @@ namespace AlibabaCloud.SDK.Aliding20230426
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>InvokeDesktopService2</para>
+        /// <para>支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35977,7 +36107,7 @@ namespace AlibabaCloud.SDK.Aliding20230426
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>InvokeDesktopService2</para>
+        /// <para>支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36064,7 +36194,7 @@ namespace AlibabaCloud.SDK.Aliding20230426
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>InvokeDesktopService2</para>
+        /// <para>支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36083,7 +36213,7 @@ namespace AlibabaCloud.SDK.Aliding20230426
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>InvokeDesktopService2</para>
+        /// <para>支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37274,6 +37404,176 @@ namespace AlibabaCloud.SDK.Aliding20230426
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             ListDriveSpacesHeaders headers = new ListDriveSpacesHeaders();
             return await ListDriveSpacesWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询DWS个人事件逻辑订阅列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDwsEventSubscriptionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDwsEventSubscriptionsResponse
+        /// </returns>
+        public ListDwsEventSubscriptionsResponse ListDwsEventSubscriptionsWithOptions(ListDwsEventSubscriptionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorId))
+            {
+                body["cursorId"] = request.CursorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventKey))
+            {
+                body["eventKey"] = request.EventKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeItems))
+            {
+                body["includeItems"] = request.IncludeItems;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                body["limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.State))
+            {
+                body["state"] = request.State;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDwsEventSubscriptions",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/subscription/list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDwsEventSubscriptionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询DWS个人事件逻辑订阅列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDwsEventSubscriptionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDwsEventSubscriptionsResponse
+        /// </returns>
+        public async Task<ListDwsEventSubscriptionsResponse> ListDwsEventSubscriptionsWithOptionsAsync(ListDwsEventSubscriptionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CursorId))
+            {
+                body["cursorId"] = request.CursorId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventKey))
+            {
+                body["eventKey"] = request.EventKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeItems))
+            {
+                body["includeItems"] = request.IncludeItems;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                body["limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.State))
+            {
+                body["state"] = request.State;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListDwsEventSubscriptions",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/subscription/list",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListDwsEventSubscriptionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询DWS个人事件逻辑订阅列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDwsEventSubscriptionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDwsEventSubscriptionsResponse
+        /// </returns>
+        public ListDwsEventSubscriptionsResponse ListDwsEventSubscriptions(ListDwsEventSubscriptionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListDwsEventSubscriptionsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>分页查询DWS个人事件逻辑订阅列表</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListDwsEventSubscriptionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListDwsEventSubscriptionsResponse
+        /// </returns>
+        public async Task<ListDwsEventSubscriptionsResponse> ListDwsEventSubscriptionsAsync(ListDwsEventSubscriptionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListDwsEventSubscriptionsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -53288,6 +53588,160 @@ namespace AlibabaCloud.SDK.Aliding20230426
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>应用订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubscribeDwsEventRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubscribeDwsEventResponse
+        /// </returns>
+        public SubscribeDwsEventResponse SubscribeDwsEventWithOptions(SubscribeDwsEventRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["clientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventKey))
+            {
+                body["eventKey"] = request.EventKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterConditions))
+            {
+                body["filterConditions"] = request.FilterConditions;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubscribeDwsEvent",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/subscribe",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubscribeDwsEventResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>应用订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubscribeDwsEventRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubscribeDwsEventResponse
+        /// </returns>
+        public async Task<SubscribeDwsEventResponse> SubscribeDwsEventWithOptionsAsync(SubscribeDwsEventRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["clientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventKey))
+            {
+                body["eventKey"] = request.EventKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterConditions))
+            {
+                body["filterConditions"] = request.FilterConditions;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
+            {
+                body["userId"] = request.UserId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubscribeDwsEvent",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/subscribe",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubscribeDwsEventResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>应用订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubscribeDwsEventRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubscribeDwsEventResponse
+        /// </returns>
+        public SubscribeDwsEventResponse SubscribeDwsEvent(SubscribeDwsEventRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SubscribeDwsEventWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>应用订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubscribeDwsEventRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubscribeDwsEventResponse
+        /// </returns>
+        public async Task<SubscribeDwsEventResponse> SubscribeDwsEventAsync(SubscribeDwsEventRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SubscribeDwsEventWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>订阅文件变更事件</para>
         /// </summary>
         /// 
@@ -54416,6 +54870,144 @@ namespace AlibabaCloud.SDK.Aliding20230426
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             UnsubscribeCalendarHeaders headers = new UnsubscribeCalendarHeaders();
             return await UnsubscribeCalendarWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>应用取消订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnsubscribeDwsEventRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnsubscribeDwsEventResponse
+        /// </returns>
+        public UnsubscribeDwsEventResponse UnsubscribeDwsEventWithOptions(UnsubscribeDwsEventRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterConditions))
+            {
+                body["filterConditions"] = request.FilterConditions;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubscriptionId))
+            {
+                body["subscriptionId"] = request.SubscriptionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnsubscribeDwsEvent",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/unsubscribe",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnsubscribeDwsEventResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>应用取消订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnsubscribeDwsEventRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnsubscribeDwsEventResponse
+        /// </returns>
+        public async Task<UnsubscribeDwsEventResponse> UnsubscribeDwsEventWithOptionsAsync(UnsubscribeDwsEventRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FilterConditions))
+            {
+                body["filterConditions"] = request.FilterConditions;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SubscriptionId))
+            {
+                body["subscriptionId"] = request.SubscriptionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnsubscribeDwsEvent",
+                Version = "2023-04-26",
+                Protocol = "HTTPS",
+                Pathname = "/ai/v1/dws/event/unsubscribe",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnsubscribeDwsEventResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>应用取消订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnsubscribeDwsEventRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnsubscribeDwsEventResponse
+        /// </returns>
+        public UnsubscribeDwsEventResponse UnsubscribeDwsEvent(UnsubscribeDwsEventRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UnsubscribeDwsEventWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>应用取消订阅DWS个人事件</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnsubscribeDwsEventRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnsubscribeDwsEventResponse
+        /// </returns>
+        public async Task<UnsubscribeDwsEventResponse> UnsubscribeDwsEventAsync(UnsubscribeDwsEventRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UnsubscribeDwsEventWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
