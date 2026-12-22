@@ -46,9 +46,6 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/185342.html">DescribeDBClusters</a> operation to query the details of all clusters under your account, including the node IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;pi-************&quot;]</para>
         /// </summary>
         [NameInMap("DBNodeId")]
         [Validation(Required=false)]

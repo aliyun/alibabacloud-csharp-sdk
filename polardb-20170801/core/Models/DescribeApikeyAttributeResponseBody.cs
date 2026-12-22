@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
     public class DescribeApikeyAttributeResponseBody : TeaModel {
         /// <summary>
         /// <para>The list of consumer objects.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;consumer&quot;:{&quot;consumerId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;name&quot;:&quot;campaign-user-1&quot;,&quot;consumerGroupId&quot;:&quot;cg-example&quot;,&quot;consumerTag&quot;:&quot;campaign-user-1&quot;,&quot;apiKey&quot;:&quot;sk-****&quot;,&quot;status&quot;:&quot;Active&quot;,&quot;gmtCreated&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;gmtModified&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;expireTime&quot;:&quot;2026-12-21T09:42:13Z&quot;,&quot;budgetLimit&quot;:12345,&quot;budgetUsed&quot;:271,&quot;budgetRemaining&quot;:12074},&quot;usageStatistics&quot;:[{&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;dimensionType&quot;:&quot;Consumer&quot;,&quot;dimensionRefId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;totalInputToken&quot;:&quot;1200&quot;,&quot;totalOutputToken&quot;:&quot;300&quot;,&quot;totalCacheToken&quot;:&quot;0&quot;,&quot;totalCostPoints&quot;:&quot;271&quot;,&quot;monthlyInputToken&quot;:&quot;1200&quot;,&quot;monthlyOutputToken&quot;:&quot;300&quot;,&quot;monthlyCacheToken&quot;:&quot;0&quot;,&quot;monthlyCostPoints&quot;:&quot;271&quot;,&quot;totalToken&quot;:&quot;1500&quot;,&quot;monthlyToken&quot;:&quot;1500&quot;}]}]</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -18,6 +21,9 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         public class DescribeApikeyAttributeResponseBodyItems : TeaModel {
             /// <summary>
             /// <para>The consumer information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;consumerId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;name&quot;:&quot;campaign-user-1&quot;,&quot;consumerGroupId&quot;:&quot;cg-example&quot;,&quot;consumerTag&quot;:&quot;campaign-user-1&quot;,&quot;apiKey&quot;:&quot;sk-****&quot;,&quot;status&quot;:&quot;Active&quot;,&quot;gmtCreated&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;gmtModified&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;expireTime&quot;:&quot;2026-12-21T09:42:13Z&quot;,&quot;budgetLimit&quot;:12345,&quot;budgetUsed&quot;:271,&quot;budgetRemaining&quot;:12074}</para>
             /// </summary>
             [NameInMap("Consumer")]
             [Validation(Required=false)]
@@ -34,7 +40,37 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string ApiKey { get; set; }
 
                 /// <summary>
-                /// <para>The user group ID.</para>
+                /// <para>The total quota of the current API key, in points. This parameter is not returned if the API key does not have an independent quota or the quota cannot be queried.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>12345</para>
+                /// </summary>
+                [NameInMap("BudgetLimit")]
+                [Validation(Required=false)]
+                public long? BudgetLimit { get; set; }
+
+                /// <summary>
+                /// <para>The remaining quota of the current API key, in points. The remaining quota is calculated by subtracting the used quota from the total quota, with a minimum value of 0. This parameter is not returned if any quota is unknown.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>12074</para>
+                /// </summary>
+                [NameInMap("BudgetRemaining")]
+                [Validation(Required=false)]
+                public long? BudgetRemaining { get; set; }
+
+                /// <summary>
+                /// <para>The used quota of the current API key, in points. Quota control takes effect asynchronously, so the used quota may exceed the total quota. This parameter is not returned if the quota cannot be queried.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>271</para>
+                /// </summary>
+                [NameInMap("BudgetUsed")]
+                [Validation(Required=false)]
+                public long? BudgetUsed { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the consumer group.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cg-bq6rcdjp02vt</para>
@@ -54,7 +90,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string ConsumerId { get; set; }
 
                 /// <summary>
-                /// <para>The consumer tag.</para>
+                /// <para>The tag of the consumer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -64,7 +100,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string ConsumerTag { get; set; }
 
                 /// <summary>
-                /// <para>The creation time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).</para>
+                /// <para>The time when the consumer was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2021-07-18T07:32:30Z</para>
@@ -72,6 +108,16 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 [NameInMap("CreateTime")]
                 [Validation(Required=false)]
                 public string CreateTime { get; set; }
+
+                /// <summary>
+                /// <para>The expiration time of the prepaid API key. The time follows the ISO 8601 standard and includes the time zone. This parameter is not returned if the expiration time is not set or cannot be queried.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-12-21T09:42:13Z</para>
+                /// </summary>
+                [NameInMap("ExpireTime")]
+                [Validation(Required=false)]
+                public string ExpireTime { get; set; }
 
                 /// <summary>
                 /// <para>The gateway instance ID.</para>
@@ -84,7 +130,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string GwClusterId { get; set; }
 
                 /// <summary>
-                /// <para>The last modification time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).</para>
+                /// <para>The time when the consumer was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-04-10T01:48:25Z</para>
@@ -94,7 +140,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string ModifyTime { get; set; }
 
                 /// <summary>
-                /// <para>The consumer name.</para>
+                /// <para>The name of the consumer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -104,7 +150,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The consumer status.</para>
+                /// <para>The status of the consumer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Enabled</para>
@@ -116,7 +162,10 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
             }
 
             /// <summary>
-            /// <para>The usage statistics records for the consumer.</para>
+            /// <para>The usage statistics records of the consumer.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;dimensionType&quot;:&quot;Consumer&quot;,&quot;dimensionRefId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;totalInputToken&quot;:&quot;1200&quot;,&quot;totalOutputToken&quot;:&quot;300&quot;,&quot;totalCacheToken&quot;:&quot;0&quot;,&quot;totalCostPoints&quot;:&quot;271&quot;,&quot;monthlyInputToken&quot;:&quot;1200&quot;,&quot;monthlyOutputToken&quot;:&quot;300&quot;,&quot;monthlyCacheToken&quot;:&quot;0&quot;,&quot;monthlyCostPoints&quot;:&quot;271&quot;,&quot;totalToken&quot;:&quot;1500&quot;,&quot;monthlyToken&quot;:&quot;1500&quot;}]</para>
             /// </summary>
             [NameInMap("UsageStatistics")]
             [Validation(Required=false)]
@@ -133,7 +182,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string DimensionRefId { get; set; }
 
                 /// <summary>
-                /// <para>The statistical dimension. Typically, the value is Consumer.</para>
+                /// <para>The statistical dimension, which is typically Consumer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Consumer</para>
@@ -153,7 +202,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string GwClusterId { get; set; }
 
                 /// <summary>
-                /// <para>The number of cached tokens for the current month.</para>
+                /// <para>The number of cached tokens in the current month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -163,7 +212,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string MonthlyCacheToken { get; set; }
 
                 /// <summary>
-                /// <para>The number of consumed points for the current month.</para>
+                /// <para>The number of consumed points in the current month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -173,7 +222,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string MonthlyCostPoints { get; set; }
 
                 /// <summary>
-                /// <para>The number of input tokens for the current month.</para>
+                /// <para>The number of input tokens in the current month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -183,7 +232,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string MonthlyInputToken { get; set; }
 
                 /// <summary>
-                /// <para>The number of output tokens for the current month.</para>
+                /// <para>The number of output tokens in the current month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -193,7 +242,7 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
                 public string MonthlyOutputToken { get; set; }
 
                 /// <summary>
-                /// <para>The number of tokens for the current month.</para>
+                /// <para>The number of tokens in the current month.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>

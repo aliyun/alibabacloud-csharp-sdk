@@ -52,9 +52,6 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <summary>
         /// <para>The ID of the cluster.</para>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;pc-***************&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -81,9 +78,6 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
         /// <summary>
         /// <para>The tag key.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;type&quot;]</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]

@@ -69,10 +69,6 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         [Validation(Required=false)]
         public string EndTime { get; set; }
 
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>[]</para>
-        /// </summary>
         [NameInMap("PerformanceKeys")]
         [Validation(Required=false)]
         public DescribeApplicationComponentPerformanceResponseBodyPerformanceKeys PerformanceKeys { get; set; }

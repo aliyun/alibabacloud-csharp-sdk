@@ -53,17 +53,6 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
 
         }
 
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>[
-        ///     {
-        ///       &quot;ProjectId&quot;: &quot;proj-xxxxxxxxxxxxxxxxxxxxxxxxxx&quot;,
-        ///       &quot;SecurityIps&quot;: &quot;192.168.1.1,192.168.2.0/24&quot;,
-        ///       &quot;DefaultOpen&quot;: false,
-        ///       &quot;Revision&quot;: 3
-        ///     }
-        ///   ]</para>
-        /// </summary>
         [NameInMap("ProjectItems")]
         [Validation(Required=false)]
         public DescribeDBClusterAccessWhitelistResponseBodyProjectItems ProjectItems { get; set; }

@@ -46,9 +46,6 @@ namespace AlibabaCloud.SDK.Polardb20170801.Models
         /// <item><description>If you specify the ResourceId.N parameter, you can add up to 50 cluster IDs at a time.</description></item>
         /// </list>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[&quot;pc-***************&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
