@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
 {
     public class ListRowPermissionByUserIdResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. OK indicates that the request is successful.</para>
+        /// <para>The error code. A value of OK indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public ListRowPermissionByUserIdResponseBodyPageResult PageResult { get; set; }
         public class ListRowPermissionByUserIdResponseBodyPageResult : TeaModel {
             /// <summary>
-            /// <para>The query results.</para>
+            /// <para>The query result.</para>
             /// </summary>
             [NameInMap("Data")]
             [Validation(Required=false)]
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public List<ListRowPermissionByUserIdResponseBodyPageResultDataRulesExpressions> Expressions { get; set; }
                     public class ListRowPermissionByUserIdResponseBodyPageResultDataRulesExpressions : TeaModel {
                         /// <summary>
-                        /// <para>The name of the mapped field.</para>
+                        /// <para>The name of the mapped column.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>business_id</para>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public List<ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingList> UserMappingList { get; set; }
                     public class ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingList : TeaModel {
                         /// <summary>
-                        /// <para>The type of the account bound to the rule.</para>
+                        /// <para>The type of the bound account.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>PERSONAL</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                         public List<ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingListAccounts> Accounts { get; set; }
                         public class ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingListAccounts : TeaModel {
                             /// <summary>
-                            /// <para>The ID of the account bound to the rule.</para>
+                            /// <para>The ID of the bound account.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>30008888</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string ColumnName { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the mapped field.</para>
+                    /// <para>The name of the mapped column.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Interception rule</para>

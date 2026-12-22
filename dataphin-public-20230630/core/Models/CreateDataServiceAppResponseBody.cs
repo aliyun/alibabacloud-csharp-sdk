@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>The application ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>-809333788831</para>
+        /// <para>770</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

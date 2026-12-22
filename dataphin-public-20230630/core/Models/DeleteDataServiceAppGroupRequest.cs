@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>550980364236</para>
+        /// <para>2862</para>
         /// </summary>
         [NameInMap("GroupId")]
         [Validation(Required=false)]

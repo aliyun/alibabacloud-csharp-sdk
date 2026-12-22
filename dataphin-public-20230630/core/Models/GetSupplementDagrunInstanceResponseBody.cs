@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The business date. The format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2024-04-01</para>
+            /// <para>1767323045000</para>
             /// </summary>
             [NameInMap("BizDate")]
             [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The scheduled date. The format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2024-04-02</para>
+            /// <para>1767323045000</para>
             /// </summary>
             [NameInMap("DueTime")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The time when the execution ended.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2024-04-12 00:25:02</para>
+            /// <para>1767323105000</para>
             /// </summary>
             [NameInMap("EndExecuteTime")]
             [Validation(Required=false)]
@@ -385,7 +385,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The time when the execution started.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2024-04-12 00:00:00</para>
+            /// <para>1767323045000</para>
             /// </summary>
             [NameInMap("StartExecuteTime")]
             [Validation(Required=false)]

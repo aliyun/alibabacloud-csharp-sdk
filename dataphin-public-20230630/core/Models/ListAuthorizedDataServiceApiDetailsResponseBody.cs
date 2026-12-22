@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public long? AppId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the permission.</para>
+                /// <para>The permission type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Usage permission</para>
@@ -133,20 +133,20 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The data type of the parameter. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>3: long integer</description></item>
-                    /// <item><description>0: string</description></item>
-                    /// <item><description>4: single-precision floating-point number</description></item>
-                    /// <item><description>11: array</description></item>
-                    /// <item><description>8: binary data</description></item>
-                    /// <item><description>2: short integer</description></item>
-                    /// <item><description>10: date and time (yyyy-MM-dd HH:mm:ss)</description></item>
-                    /// <item><description>1: integer</description></item>
-                    /// <item><description>12: integer array</description></item>
-                    /// <item><description>9: high-precision decimal number</description></item>
-                    /// <item><description>6: byte</description></item>
-                    /// <item><description>5: double-precision floating-point number</description></item>
-                    /// <item><description>13: string array</description></item>
-                    /// <item><description>7: boolean value</description></item>
+                    /// <item><description>3: Long integer.</description></item>
+                    /// <item><description>0: String.</description></item>
+                    /// <item><description>4: Single-precision floating-point number.</description></item>
+                    /// <item><description>11: Array.</description></item>
+                    /// <item><description>8: Binary data.</description></item>
+                    /// <item><description>2: Short integer.</description></item>
+                    /// <item><description>10: Date and time in the yyyy-MM-dd HH:mm:ss format.</description></item>
+                    /// <item><description>1: Integer.</description></item>
+                    /// <item><description>12: Integer array.</description></item>
+                    /// <item><description>9: High-precision decimal number.</description></item>
+                    /// <item><description>6: Byte.</description></item>
+                    /// <item><description>5: Double-precision floating-point number.</description></item>
+                    /// <item><description>13: String array.</description></item>
+                    /// <item><description>7: Boolean.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -208,20 +208,20 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     /// <summary>
                     /// <para>The data type of the parameter. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>3: long integer</description></item>
-                    /// <item><description>0: string</description></item>
-                    /// <item><description>4: single-precision floating-point number</description></item>
-                    /// <item><description>11: array</description></item>
-                    /// <item><description>8: binary data</description></item>
-                    /// <item><description>2: short integer</description></item>
-                    /// <item><description>10: date and time (yyyy-MM-dd HH:mm:ss)</description></item>
-                    /// <item><description>1: integer</description></item>
-                    /// <item><description>12: integer array</description></item>
-                    /// <item><description>9: high-precision decimal number</description></item>
-                    /// <item><description>6: byte</description></item>
-                    /// <item><description>5: double-precision floating-point number</description></item>
-                    /// <item><description>13: string array</description></item>
-                    /// <item><description>7: boolean value</description></item>
+                    /// <item><description>3: Long integer.</description></item>
+                    /// <item><description>0: String.</description></item>
+                    /// <item><description>4: Single-precision floating-point number.</description></item>
+                    /// <item><description>11: Array.</description></item>
+                    /// <item><description>8: Binary data.</description></item>
+                    /// <item><description>2: Short integer.</description></item>
+                    /// <item><description>10: Date and time in the yyyy-MM-dd HH:mm:ss format.</description></item>
+                    /// <item><description>1: Integer.</description></item>
+                    /// <item><description>12: Integer array.</description></item>
+                    /// <item><description>9: High-precision decimal number.</description></item>
+                    /// <item><description>6: Byte.</description></item>
+                    /// <item><description>5: Double-precision floating-point number.</description></item>
+                    /// <item><description>13: String array.</description></item>
+                    /// <item><description>7: Boolean.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The validity period of the API permission in the development environment.</para>
+                /// <para>The validity period of API permissions in the development environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2035-12-31</para>
@@ -274,7 +274,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string DevAuthPeriod { get; set; }
 
                 /// <summary>
-                /// <para>The validity period of the API permission in the production environment.</para>
+                /// <para>The validity period of API permissions in the production environment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2035-12-31</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             }
 
             /// <summary>
-            /// <para>The total number of returned entries.</para>
+            /// <para>The total count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

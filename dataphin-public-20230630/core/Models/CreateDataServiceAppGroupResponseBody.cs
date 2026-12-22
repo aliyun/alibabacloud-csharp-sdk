@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         /// <para>The group ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>538893915703</para>
+        /// <para>9346</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

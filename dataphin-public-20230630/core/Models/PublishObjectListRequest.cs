@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public PublishObjectListRequestPublishCommand PublishCommand { get; set; }
         public class PublishObjectListRequestPublishCommand : TeaModel {
             /// <summary>
-            /// <para>The publish message. The maximum string length is 1,024 characters.</para>
+            /// <para>The publish information. The maximum length of the string is 1,024 characters.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>Specifies whether to enable publish approval. Default value: false.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>true/false</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("OpenPublishApprove")]
             [Validation(Required=false)]
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public long? ProjectId { get; set; }
 
             /// <summary>
-            /// <para>The list of IDs of the submit records to be published. A maximum of 50 submit IDs are supported.</para>
+            /// <para>The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("SubmitIdList")]

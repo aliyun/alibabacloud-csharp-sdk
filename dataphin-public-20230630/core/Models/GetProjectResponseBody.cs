@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The ID of the dependent data module.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Business unit ID</para>
+            /// <para>8798110261502316</para>
             /// </summary>
             [NameInMap("BizUnitId")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The compute source ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Dependent compute source ID</para>
+            /// <para>2069892475239384</para>
             /// </summary>
             [NameInMap("ComputeSourceId")]
             [Validation(Required=false)]
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The real-time compute source ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Dependent real-time compute source ID</para>
+            /// <para>2663991483850497</para>
             /// </summary>
             [NameInMap("StreamComputeSourceId")]
             [Validation(Required=false)]

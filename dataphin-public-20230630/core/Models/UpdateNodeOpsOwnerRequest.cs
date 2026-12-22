@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>123456</para>
+            /// <para>[&quot;30010012&quot;]</para>
             /// </summary>
             [NameInMap("OpsOwnerList")]
             [Validation(Required=false)]

@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public UpdateRowPermissionRequestUpdateRowPermissionCommand UpdateRowPermissionCommand { get; set; }
         public class UpdateRowPermissionRequestUpdateRowPermissionCommand : TeaModel {
             /// <summary>
-            /// <para>The mapping columns.</para>
+            /// <para>The mapped columns.</para>
             /// <para>This parameter is required.</para>
             /// </summary>
             [NameInMap("MappingColumns")]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns> MappingColumns { get; set; }
             public class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns : TeaModel {
                 /// <summary>
-                /// <para>The description of the mapping column.</para>
+                /// <para>The description of the mapped column.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Business ID</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ColumnDesc { get; set; }
 
                 /// <summary>
-                /// <para>The name of the mapping column.</para>
+                /// <para>The name of the mapped column.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ColumnName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the mapping column.</para>
+                /// <para>The type of the mapped column.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public List<UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions> Expressions { get; set; }
                 public class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions : TeaModel {
                     /// <summary>
-                    /// <para>The name of the mapping column.</para>
+                    /// <para>The name of the mapped column.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string MappingColumnName { get; set; }
 
                     /// <summary>
-                    /// <para>The expression operator.</para>
+                    /// <para>The operator of the expression.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public List<object> SubConditions { get; set; }
 
                     /// <summary>
-                    /// <para>The expression type.</para>
+                    /// <para>The type of the expression.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The operand values of the expression.</para>
+                    /// <para>The values of the expression operands.</para>
                     /// </summary>
                     [NameInMap("Values")]
                     [Validation(Required=false)]
@@ -188,18 +188,18 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public bool? IsDelete { get; set; }
 
                 /// <summary>
-                /// <para>The rule name.</para>
+                /// <para>The name of the rule.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Control business ID greater than 100</para>
+                /// <para>Control business IDs greater than 100</para>
                 /// </summary>
                 [NameInMap("RuleName")]
                 [Validation(Required=false)]
                 public string RuleName { get; set; }
 
                 /// <summary>
-                /// <para>The rule scope type.</para>
+                /// <para>The scope type of the rule.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ScopeType { get; set; }
 
                 /// <summary>
-                /// <para>The rule status.</para>
+                /// <para>The status of the rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             public List<UpdateRowPermissionRequestUpdateRowPermissionCommandTables> Tables { get; set; }
             public class UpdateRowPermissionRequestUpdateRowPermissionCommandTables : TeaModel {
                 /// <summary>
-                /// <para>The table column.</para>
+                /// <para>The column of the table.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
                 public string ColumnName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the mapping column.</para>
+                /// <para>The name of the mapped column.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>

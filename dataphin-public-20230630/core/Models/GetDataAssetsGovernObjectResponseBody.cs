@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
         public GetDataAssetsGovernObjectResponseBodyGovernObjectInfo GovernObjectInfo { get; set; }
         public class GetDataAssetsGovernObjectResponseBodyGovernObjectInfo : TeaModel {
             /// <summary>
-            /// <para>The submission time.</para>
+            /// <para>The report time in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-31 10:06:01</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>The properties.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;properties&quot;: {
+            /// <para>{
             ///                 &quot;gmt_create&quot;: &quot;2026-08-24 06:00:19.649&quot;,
             ///                 &quot;index_compute_type&quot;: &quot;&quot;,
             ///                 &quot;table_env&quot;: &quot;PROD&quot;,

@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Dataphin_public20230630.Models
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Average</para>
+            /// <para>948193027</para>
             /// </summary>
             [NameInMap("WatchId")]
             [Validation(Required=false)]
