@@ -15874,6 +15874,258 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+        /// A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListResponseRuleExecutionLogsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListResponseRuleExecutionLogsResponse
+        /// </returns>
+        public ListResponseRuleExecutionLogsResponse ListResponseRuleExecutionLogsWithOptions(ListResponseRuleExecutionLogsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                body["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionMode))
+            {
+                body["ExecutionMode"] = request.ExecutionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MatchResult))
+            {
+                body["MatchResult"] = request.MatchResult;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
+            {
+                body["ResponseRuleId"] = request.ResponseRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleType))
+            {
+                body["RoleType"] = request.RoleType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceId))
+            {
+                body["SourceId"] = request.SourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                body["StartTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListResponseRuleExecutionLogs",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListResponseRuleExecutionLogsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+        /// A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListResponseRuleExecutionLogsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListResponseRuleExecutionLogsResponse
+        /// </returns>
+        public async Task<ListResponseRuleExecutionLogsResponse> ListResponseRuleExecutionLogsWithOptionsAsync(ListResponseRuleExecutionLogsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                body["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExecutionMode))
+            {
+                body["ExecutionMode"] = request.ExecutionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MatchResult))
+            {
+                body["MatchResult"] = request.MatchResult;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
+            {
+                body["ResponseRuleId"] = request.ResponseRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleType))
+            {
+                body["RoleType"] = request.RoleType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceId))
+            {
+                body["SourceId"] = request.SourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                body["StartTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListResponseRuleExecutionLogs",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListResponseRuleExecutionLogsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+        /// A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListResponseRuleExecutionLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListResponseRuleExecutionLogsResponse
+        /// </returns>
+        public ListResponseRuleExecutionLogsResponse ListResponseRuleExecutionLogs(ListResponseRuleExecutionLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListResponseRuleExecutionLogsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the match status and condition details of automatic response rules within a specified time range.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+        /// A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListResponseRuleExecutionLogsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListResponseRuleExecutionLogsResponse
+        /// </returns>
+        public async Task<ListResponseRuleExecutionLogsResponse> ListResponseRuleExecutionLogsAsync(ListResponseRuleExecutionLogsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListResponseRuleExecutionLogsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the field list of automated response rules.</para>
         /// </summary>
         /// 
@@ -22506,6 +22758,262 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ValidateNormalizationRuleWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ValidateResponseRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ValidateResponseRuleResponse
+        /// </returns>
+        public ValidateResponseRuleResponse ValidateResponseRuleWithOptions(ValidateResponseRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputMode))
+            {
+                body["InputMode"] = request.InputMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseActionConfig))
+            {
+                body["ResponseActionConfig"] = request.ResponseActionConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseActionType))
+            {
+                body["ResponseActionType"] = request.ResponseActionType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionCondition))
+            {
+                body["ResponseExecutionCondition"] = request.ResponseExecutionCondition;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
+            {
+                body["ResponseRuleId"] = request.ResponseRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseTriggerType))
+            {
+                body["ResponseTriggerType"] = request.ResponseTriggerType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReturnSamples))
+            {
+                body["ReturnSamples"] = request.ReturnSamples;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleType))
+            {
+                body["RoleType"] = request.RoleType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SamplesJson))
+            {
+                body["SamplesJson"] = request.SamplesJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIdsJson))
+            {
+                body["SourceIdsJson"] = request.SourceIdsJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceType))
+            {
+                body["SourceType"] = request.SourceType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ValidateResponseRule",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ValidateResponseRuleResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ValidateResponseRuleRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ValidateResponseRuleResponse
+        /// </returns>
+        public async Task<ValidateResponseRuleResponse> ValidateResponseRuleWithOptionsAsync(ValidateResponseRuleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputMode))
+            {
+                body["InputMode"] = request.InputMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
+            {
+                body["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseActionConfig))
+            {
+                body["ResponseActionConfig"] = request.ResponseActionConfig;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseActionType))
+            {
+                body["ResponseActionType"] = request.ResponseActionType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionCondition))
+            {
+                body["ResponseExecutionCondition"] = request.ResponseExecutionCondition;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseExecutionMode))
+            {
+                body["ResponseExecutionMode"] = request.ResponseExecutionMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseRuleId))
+            {
+                body["ResponseRuleId"] = request.ResponseRuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseTriggerType))
+            {
+                body["ResponseTriggerType"] = request.ResponseTriggerType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReturnSamples))
+            {
+                body["ReturnSamples"] = request.ReturnSamples;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleFor))
+            {
+                body["RoleFor"] = request.RoleFor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RoleType))
+            {
+                body["RoleType"] = request.RoleType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SamplesJson))
+            {
+                body["SamplesJson"] = request.SamplesJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIdsJson))
+            {
+                body["SourceIdsJson"] = request.SourceIdsJson;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceType))
+            {
+                body["SourceType"] = request.SourceType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ValidateResponseRule",
+                Version = "2024-12-12",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ValidateResponseRuleResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ValidateResponseRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ValidateResponseRuleResponse
+        /// </returns>
+        public ValidateResponseRuleResponse ValidateResponseRule(ValidateResponseRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ValidateResponseRuleWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Simulates an automatic response rule using samples to check whether each sample matches.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+        /// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ValidateResponseRuleRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ValidateResponseRuleResponse
+        /// </returns>
+        public async Task<ValidateResponseRuleResponse> ValidateResponseRuleAsync(ValidateResponseRuleRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ValidateResponseRuleWithOptionsAsync(request, runtime);
         }
 
     }
